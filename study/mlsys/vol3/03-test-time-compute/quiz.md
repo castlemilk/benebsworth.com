@@ -2,7 +2,7 @@
 
 1. A diagnostic probe is already prepared. Its execution takes 75 ms, and collecting the required trace takes another 225 ms. A speculative analysis takes 9 s. Assuming neither route has other costs and the probe separates the hypotheses, how many times longer is the analysis, and which route supplies the runtime observation?
 
-2. A repair runtime has room for three simultaneous sandbox jobs. The code's lock rules are already known, but the team needs to observe which of three possible event orderings occurs in a running test before revising one patch. Each test takes 2 s and produces a distinct trace; a revision takes 5 s after all traces arrive. Which allocation should the runtime choose to obtain the observations with the shortest dependency path, assuming no queueing?
+2. A repair runtime has room for three simultaneous sandbox jobs. The code's lock rules are already known, but the team needs to observe which of three possible event orderings occurs in a running test before revising one patch. Each test takes 2 s and produces a distinct trace; a revision takes 5 s after all traces arrive. Which allocation should the runtime choose to get the observations with the shortest dependency path, assuming no queueing?
    - A. Run one longer reasoning call, then revise the patch without test traces.
    - B. Run the three tests concurrently, then revise the patch using their traces.
    - C. Run the three tests sequentially, then revise the patch using their traces.
@@ -42,7 +42,7 @@
 
 ## Answer key
 
-1. The probe and trace take 75 ms + 225 ms = 300 ms = 0.300 s. The analysis takes 9 s / 0.300 s = 30 times as long. Run the probe to obtain the runtime observation; the analysis alone predicts behavior but does not observe it.
+1. The probe and trace take 75 ms + 225 ms = 300 ms = 0.300 s. The analysis takes 9 s / 0.300 s = 30 times as long. Run the probe to get the runtime observation; the analysis alone predicts behavior but does not observe it.
 
 2. B. Concurrent tests provide the required observations in 2 s, followed by a 5 s revision. Sequential tests provide the same traces but take 6 s before revision; concurrency is available and there is no queueing. Reasoning or parallel patch generation alone does not observe the event ordering.
 

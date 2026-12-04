@@ -21,7 +21,7 @@ The model proposes an operation and arguments. The runtime verifies that the pro
 
 A restart proposal names a container and an operation; it does not itself send a request. The runtime first checks that the call is complete and matches the restart tool’s schema. It resolves the name to the target resource, then checks whether the current task grant permits a restart of that resource. The handler enforces its own preconditions and limits before the adapter sends the request. ==Authority follows the resolved target=={A permitted-looking name cannot authorize an action on a different resource reached through resolution.} This check applies on every invocation, including reads that could disclose private data.
 
-A prompt saying “restart only staging” can guide the model, and a decoding grammar can ensure that its arguments have the right shape. Neither establishes what the name resolves to now or what the session may do. Even a required tool call remains a proposal until the boundary approves it. A rejection before dispatch establishes that this invocation was not sent; a deadline after dispatch establishes only that the caller stopped waiting.
+A prompt saying “restart only staging” can guide the model, and a decoding grammar can force its arguments into the right shape. Neither establishes what the name resolves to now or what the session may do. Even a required tool call remains a proposal until the boundary approves it. A rejection before dispatch establishes that this invocation was not sent; a deadline after dispatch establishes only that the caller stopped waiting.
 
 The runtime records the dispatched attempt and returns its observation under the same call ID. ==Correlation identifies the attempt, not its effect=={A timeout attached to the right call still does not establish whether the restart occurred.} The next turn must retain that uncertainty: the request may have completed, may still be running or delayed, or may never have arrived. A retry needs an endpoint contract or reconciliation evidence that also addresses a delayed first attempt.
 
@@ -59,7 +59,7 @@ When the other operation reaches its commit point, the file is at `r18`, so its 
 
 A stale-version diagnostic is evidence that the proposed baseline no longer matched at commit, not evidence that the task lacks write authority. Retrying the same replacement without a guard would risk erasing the first writer’s work. The observable test is the guarded commit’s mismatch response; the action is to reread and recompute, then validate the resulting repair.
 
-Conversely, changing arguments after an authorization denial cannot create a grant. The caller must stop that write or obtain an appropriately authorized task. The same separation matters when a tool is discovered through a server: finding an operation describes what can be requested, while the runtime must still identify the server and authorize the actual call.
+Conversely, changing arguments after an authorization denial cannot create a grant. The caller must stop that write or get an appropriately authorized task. The same separation matters when a tool is discovered through a server: finding an operation describes what can be requested, while the runtime must still identify the server and authorize the actual call.
 
 ### Discover a tool, identify its server, then authorize the call
 
@@ -101,7 +101,7 @@ The event ordering illustrates a separate cause of duplication. Read downward in
 
 ::fig[delayed-restart-overtaken]
 
-The same tool name and arguments do not identify an intention: two transmissions can be one requested restart, and two separately requested restarts can have identical arguments. Creating a new key after every timeout defeats deduplication; reusing a key for a later deliberate restart can suppress work the operator actually requested. Inspect the endpoint’s operation record by ID and compare its arguments, status, retention window, and any linked target event. If the record establishes completion, report that result; if it establishes a safely retryable outcome under the contract, retry with the same ID. If it cannot settle the attempt before the checking deadline, escalate with the uncertainty intact. Long-running work also needs supervision and bounded output so that the runtime can obtain useful evidence without overwhelming the model.
+The same tool name and arguments do not identify an intention: two transmissions can be one requested restart, and two separately requested restarts can have identical arguments. Creating a new key after every timeout defeats deduplication; reusing a key for a later deliberate restart can suppress work the operator actually requested. Inspect the endpoint’s operation record by ID and compare its arguments, status, retention window, and any linked target event. If the record establishes completion, report that result; if it establishes a safely retryable outcome under the contract, retry with the same ID. If it cannot settle the attempt before the checking deadline, escalate with the uncertainty intact. Long-running work also needs supervision and bounded output so that the runtime can get useful evidence without overwhelming the model.
 
 ### Drain the process continuously and select what the model sees
 
@@ -260,7 +260,7 @@ The ==scope of a result=={Evidence can support a narrower claim than the decisio
 - **Process disposition**: The observed manner in which a child process ended, such as normal exit or termination by a signal.
 - **Job handle**: A reference to a submitted background job used to check its state, inspect output, or request cancellation within the task's authority.
 - **Catalog staging**: Selection of the tool descriptors presented to the model on a given turn.
-- **Confused deputy**: A component that uses its own authority to perform an access the requesting party is unauthorized to obtain.
+- **Confused deputy**: A component that uses its own authority to perform an access the requesting party is unauthorized to receive.
 
 ## → Ben's world
 

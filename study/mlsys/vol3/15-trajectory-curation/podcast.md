@@ -74,7 +74,7 @@ B: And across rounds, coverage narrows: distinct action sequences fall, pass-at-
 
 A: Now the systems plumbing, which is my favorite section because it's a queueing problem hiding inside a data pipeline. Collection credits: every admitted run holds one credit reserving its maximum payload until durable disposition. Not the mean size, the ceiling. Because means size steady state; ceilings bound the burst.
 
-B: And the burst scenario is terrifying. A thousand concurrent rollouts completing twenty-two point eight records per second. Five hundred twelve verifier slots at sixteen point nine seconds mean service, capacity thirty per second, utilization seventy-five percent. Comfortable. Then one defective fixture forces every verifier to run to its two-minute timeout.
+B: And the burst scenario is terrifying. A thousand concurrent rollouts completing twenty-two point eight records per second. Five hundred twelve verifier slots at sixteen point nine seconds mean service, capacity thirty per second, load seventy-five percent. Comfortable. Then one defective fixture forces every verifier to run to its two-minute timeout.
 
 A: Capacity collapses to four point three records per second. Staging grows a hundred forty-eight megabytes per second at the eight-megabyte ceiling. The thirty-two gigabyte store is fully reserved in two hundred sixteen seconds. Three point six minutes, from a healthy-looking pool.
 

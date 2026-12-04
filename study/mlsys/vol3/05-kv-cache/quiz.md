@@ -16,7 +16,7 @@
    - C. Prefill the request under its current adapter instead of attaching.
    - D. Attach the cached blocks once their token IDs are confirmed to match.
 
-5. A prompt is split into two chunks. The first contains global positions 0–255; the second contains 256–511. An engineer resets the second chunk’s position indices to 0–255 and permits its queries to read only that chunk’s KV. Explain why this can change the result and what the engine must preserve.
+5. A prompt is split into two chunks. The first contains global positions 0 through 255; the second contains 256–511. An engineer resets the second chunk’s position indices to 0 through 255 and permits its queries to read only that chunk’s KV. Explain why this can change the result and what the engine must preserve.
 
 6. A paused request has 6 GB of uniquely reclaimable KV state and will wait 30 seconds. Host space is available. Effective bandwidth is 100 GB/s in each direction, with negligible queueing, and exact recomputation takes 0.8 seconds. The node is under HBM pressure and the request can tolerate 0.1 seconds of restoration after the tool returns. Which policy best fits these conditions?
    - A. Keep the state resident in accelerator memory throughout the wait.

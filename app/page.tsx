@@ -9,11 +9,11 @@ import { JsonLd, personLd, websiteLd } from '@/components/seo/json-ld'
 
 export const metadata: Metadata = {
   description:
-    'Ben Ebsworth — software, platform & hardware engineer in Melbourne, Australia. Writing, projects and generative experiments across Kubernetes, distributed systems, embedded hardware and AI.',
+    'Ben Ebsworth · software, platform & hardware engineer in Melbourne, Australia. Writing, projects and generative experiments across Kubernetes, distributed systems, embedded hardware and AI.',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
-    title: 'Ben Ebsworth — Software, Platform & Hardware Engineer',
+    title: 'Ben Ebsworth · Software, Platform & Hardware Engineer',
     description: 'Software, platform & hardware engineer · AI-native · Melbourne, Australia.',
     url: '/',
     siteName: 'Ben Ebsworth',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ben Ebsworth — Software, Platform & Hardware Engineer',
+    title: 'Ben Ebsworth · Software, Platform & Hardware Engineer',
     description: 'Software, platform & hardware engineer · AI-native · Melbourne, Australia.',
     creator: '@benebsworth',
       site: '@benebsworth',
@@ -81,7 +81,7 @@ export default function Home() {
         <ul className="elsewhere-list">
           <li>
             <Link href="/learning/">Learning</Link>
-            <span>Chapter packets, original diagrams and self-tests for Machine Learning Systems — a full read-through of the book.</span>
+            <span>Chapter packets, original diagrams and self-tests for Machine Learning Systems: a full read-through of the book.</span>
           </li>
           <li>
             <Link href="/hiking/">Hiking</Link>
@@ -89,7 +89,7 @@ export default function Home() {
           </li>
           <li>
             <Link href="/knowledge/">Knowledge</Link>
-            <span>A console over the writing corpus — concepts, claims and how they connect.</span>
+            <span>A console over the writing corpus. Concepts, claims and how they connect.</span>
           </li>
           <li>
             <Link href="/vectors/">Vectors</Link>

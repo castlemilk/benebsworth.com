@@ -1,12 +1,12 @@
 'use client'
 
 /**
- * FairnessCriteriaDemo — the criteria measure different errors, and they conflict.
+ * FairnessCriteriaDemo: the criteria measure different errors, and they conflict.
  *
  * The book's credit example live: Group A approves 55% with a 10% false-
  * negative rate; Group B approves 40% with a 40% FNR. Three criteria
- * evaluated side by side — parity ratio against the four-fifths line,
- * equal-opportunity TPR gap, calibration — showing a system that passes
+ * evaluated side by side. Parity ratio against the four-fifths line,
+ * equal-opportunity TPR gap, calibration. Showing a system that passes
  * calibration while failing odds: the criteria are different commitments,
  * not stronger and weaker versions of one fairness.
  *
@@ -16,14 +16,14 @@
  * does nothing for who bears the misses.
  *
  * Arithmetic verified against the chapter: 40/55 = 0.727 ≈ 0.73 < 0.8.
- * Pure calculation on input events — no animation loop. React + SVG.
+ * Pure calculation on input events: no animation loop. React + SVG.
  */
 
 import { useMemo, useState } from 'react'
 
 const A_SEL = 55 // group A selection rate (fixed, book)
 const A_TPR = 90 // group A true positive rate (fixed, book)
-const B_TPR = 60 // group B true positive rate (fixed, book — FNR 40%)
+const B_TPR = 60 // group B true positive rate (fixed, book. FNR 40%)
 
 export function FairnessCriteriaDemo() {
   const [bSel, setBSel] = useState(40) // group B selection rate; book default 40
@@ -48,7 +48,7 @@ export function FairnessCriteriaDemo() {
   return (
     <figure className="my-6 rounded-xl border border-border bg-card/40 p-4 sm:p-5">
       <figcaption className="mb-3 text-sm text-muted-foreground">
-        The criteria conflict, live: the book's credit example with Group B's selection rate under your control. Push approvals up until parity passes — and watch the error-rate violation refuse to move.
+        The criteria conflict, live: the book's credit example with Group B's selection rate under your control. Push approvals up until parity passes, and watch the error-rate violation refuse to move.
       </figcaption>
 
       <label className="mb-4 flex items-center gap-2 text-xs text-muted-foreground">
@@ -93,7 +93,7 @@ export function FairnessCriteriaDemo() {
             ratio <span style={{ color: verdict(m.parityPass) }} className="font-bold">{m.ratio.toFixed(2)}</span>
             {' '}<span style={{ color: verdict(m.parityPass) }}>{m.parityPass ? 'PASS' : 'FAIL'}</span>
           </div>
-          <div className="mt-1 text-[11px] text-muted-foreground">who gets approved — selection rates compared</div>
+          <div className="mt-1 text-[11px] text-muted-foreground">who gets approved. Selection rates compared</div>
         </div>
         <div className="rounded-lg border border-border p-2.5">
           <div className="text-[10px] uppercase tracking-wide text-muted-foreground">equal opportunity</div>
@@ -101,23 +101,23 @@ export function FairnessCriteriaDemo() {
             TPR gap <span className="font-bold" style={{ color: verdict(m.oddsPass) }}>{m.tprGap}pp</span>
             {' '}<span style={{ color: verdict(m.oddsPass) }}>{m.oddsPass ? 'PASS' : 'FAIL'}</span>
           </div>
-          <div className="mt-1 text-[11px] text-muted-foreground">who bears the misses — 90% vs 60% of the qualified approved, whatever approvals do</div>
+          <div className="mt-1 text-[11px] text-muted-foreground">who bears the misses. 90% vs 60% of the qualified approved, whatever approvals do</div>
         </div>
         <div className="rounded-lg border border-border p-2.5">
           <div className="text-[10px] uppercase tracking-wide text-muted-foreground">calibration</div>
           <div className="mt-1 font-mono text-xs">
             0.8 means 0.8 <span className="font-bold" style={{ color: verdict(true) }}>PASS</span>
           </div>
-          <div className="mt-1 text-[11px] text-muted-foreground">what scores mean — the COMPAS shape: calibrated while violating odds</div>
+          <div className="mt-1 text-[11px] text-muted-foreground">what scores mean: the COMPAS shape: calibrated while violating odds</div>
         </div>
       </div>
 
       <p className="mt-3 text-xs text-muted-foreground">
         {bSel === 40
-          ? 'The book’s case: ratio 0.73 — below the four-fifths line — and a 30-point opportunity gap, while calibration passes throughout. Three criteria, three different verdicts, one model. Choosing among them is a policy decision engineering must surface.'
+          ? 'The book’s case: ratio 0.73, below the four-fifths line, and a 30-point opportunity gap, while calibration passes throughout. Three criteria, three different verdicts, one model. Choosing among them is a policy decision engineering must surface.'
           : m.parityPass
-            ? 'Parity passes now — and the 30-point opportunity gap is exactly where you left it. Selection rates and error rates are independent axes: you can buy one criterion and change nothing about who bears the misses. That independence is the lesson.'
-            : 'Still failing parity — and even when you push it past the line, watch the opportunity gap: it does not move. The criteria measure different errors.'}
+            ? 'Parity passes now, and the 30-point opportunity gap is exactly where you left it. Selection rates and error rates are independent axes: you can buy one criterion and change nothing about who bears the misses. That independence is the lesson.'
+            : 'Still failing parity, and even when you push it past the line, watch the opportunity gap: it does not move. The criteria measure different errors.'}
       </p>
     </figure>
   )

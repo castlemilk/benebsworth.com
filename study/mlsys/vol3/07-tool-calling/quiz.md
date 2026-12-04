@@ -1,7 +1,7 @@
 # Tool Calling self-test
 
 1. A runtime receives three complete calls in one batch: read `config/a`, read `config/b`, and replace `config/a` using contents returned by the first read. The adapter confirms that the two reads have no shared mutable state. Which scheduling decision preserves the dependency?
-   - A. Run all three calls concurrently and match their results by call ID, since the ID is issued before dispatch begins.
+   - A. Run all three calls concurrently and match their results by call ID, since the ID is issued before dispatch starts.
    - B. Run both reads concurrently, then construct and submit the replacement after the `config/a` result arrives.
    - C. Run the replacement first, then run both reads concurrently, because the runtime buffers output for the caller.
    - D. Run the two reads sequentially and submit the replacement without their results, matching how synchronous local reads behave.
@@ -16,7 +16,7 @@
 
 4. A deployment runtime sends one authorized restart with operation ID R. Its reply times out. The endpoint retains IDs for one hour, rejects changed arguments under an existing ID, and guarantees that concurrent or recovered requests with the same ID produce at most one restart. Five minutes later, the runtime still needs the result of that same intended restart. What should it do, and why?
 
-5. An adapter reports that a test exited with status 0. Its observation contains the first and last 4 KiB of stdout; the notice says the intervening bytes were discarded during capture and no raw artifact exists. The visible tail refers to a failure detail that is absent. What should the engineer do to obtain evidence of that detail?
+5. An adapter reports that a test exited with status 0. Its observation contains the first and last 4 KiB of stdout; the notice says the intervening bytes were discarded during capture and no raw artifact exists. The visible tail refers to a failure detail that is absent. What should the engineer do to get evidence of that detail?
    - A. Read the missing range through an inspection handle for this run in the next call.
    - B. Accept status 0 as proof that the missing detail is immaterial in the next call.
    - C. Increase the model payload limit and resend the existing capture in the next call.

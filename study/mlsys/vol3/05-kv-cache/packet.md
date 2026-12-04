@@ -11,7 +11,7 @@ openingQuestion: "A repair agent's 32,768-token request pauses for a 45-second i
 
 ## Thesis
 
-When r18's paused KV blocks can be reclaimed and the host link can restore them within the resume deadline, offload them for the 45-second integration test. Keeping the full state occupies about 10.7 GB of accelerator memory throughout the wait. Offloading and reloading each take about 21 ms at the reference link's peak bandwidth or 84 ms at quarter utilization, while rebuilding the state costs about 1.3 seconds in the reference calculation. A short wait favors retention when release would save little memory time. On a busy node, the decision depends on which resource is scarce. HBM pressure raises the value of release, transfer congestion raises reload latency, and prefill congestion raises recompute latency. The serving engine can make that decision from physical block ownership, expected time until return, and the service available on each restoration path.
+When r18's paused KV blocks can be reclaimed and the host link can restore them within the resume deadline, offload them for the 45-second integration test. Keeping the full state occupies about 10.7 GB of accelerator memory throughout the wait. Offloading and reloading each take about 21 ms at the reference link's peak bandwidth or 84 ms at a quarter of peak bandwidth, while rebuilding the state costs about 1.3 seconds in the reference calculation. A short wait favors retention when release would save little memory time. On a busy node, the decision depends on which resource is scarce. HBM pressure raises the value of release, transfer congestion raises reload latency, and prefill congestion raises recompute latency. The serving engine can make that decision from physical block ownership, expected time until return, and the service available on each restoration path.
 
 ## Guided notes
 
@@ -121,7 +121,7 @@ A completed request can release its active references while the cache retains it
 
 ::fig[radix-prefix-and-eviction]
 
-Suppose blocks hold 16 tokens and the first 4,090 positions match. If configuration, availability and permission all pass, complete-block attachment yields floor(4,090/16) = 255 blocks, covering 4,080 tokens. Prefill begins at position 4,080, including the ten matching tokens in the unattached partial block. If the adapter differs, this cached state is incompatible and the request needs fresh prefill under the new adapter.
+Suppose blocks hold 16 tokens and the first 4,090 positions match. If configuration, availability and permission all pass, complete-block attachment yields floor(4,090/16) = 255 blocks, covering 4,080 tokens. Prefill starts at position 4,080, including the ten matching tokens in the unattached partial block. If the adapter differs, this cached state is incompatible and the request needs fresh prefill under the new adapter.
 
 In the illustrated tree, the common path holds the system prompt, tools and history; the two leaves are separate continuations. An eligible dormant leaf can be reclaimed while the live leaf and its needed ancestor remain. The cited 168.6 ms rebuild and 1.27 ms suffix-hit timings cover different work. Their ratio is about 133, but a ==matched timing boundary=={Only comparable start and end points support an end-to-end latency ratio.} is needed to establish a request-level speedup.
 
@@ -196,7 +196,7 @@ For the illustrative burst, 32 returns need approximately 343 GB in total. Divid
 
 For the 45-second wait, the scenario places a released request's prefetch return at 44.96 seconds and its on-demand return at 44.98 seconds. Prefetch can prepare priority state before the tool returns, but those blocks occupy HBM earlier. Compare that byte-time cost with the delay from prefetching too late; bound prefetch concurrency if it would crowd out active work. Staggering deadlines or limiting concurrent pauses can also reduce the burst presented to the link.
 
-A deadline based only on the isolated 21 ms copy ignores work already queued on the shared path. It can lead an operator to offload every pause even when a return burst misses its resume targets. Reproduce the burst alongside active inference, inspect link utilization and reload queue delay, and compare tail resume latency with the deadline. If reloads are late, adjust admission, scheduling or prefetch; consider dropping only after checking the prefill queue and input availability. The next capacity calculation counts the HBM time those choices release, while keeping restoration service as a separate limit.
+A deadline based only on the isolated 21 ms copy ignores work already queued on the shared path. It can lead an operator to offload every pause even when a return burst misses its resume targets. Reproduce the burst alongside active inference, inspect link load and reload queue delay, and compare tail resume latency with the deadline. If reloads are late, adjust admission, scheduling or prefetch; consider dropping only after checking the prefill queue and input availability. The next capacity calculation counts the HBM time those choices release, while keeping restoration service as a separate limit.
 
 ::fig[r18-reload-burst]
 

@@ -1,24 +1,24 @@
 'use client'
 
 /**
- * AlphaBetaDemo — the elephants move in lockstep.
+ * AlphaBetaDemo: the elephants move in lockstep.
  *
  * The alpha-beta model made tangible: T(n) = alpha + n/beta for NDR
  * (alpha 1.5 us, beta 50 GB/s) and RoCEv2 (5 us, 12.5 GB/s). A message
  * size slider sweeps the operating point across the regimes:
- *   4 KB control message: 1.58 us vs 5.32 us — a 3.4x gap almost all alpha
- *   350 MB gradient shard: 7.0 ms vs 28.0 ms — a 4x gap almost all beta
+ *   4 KB control message: 1.58 us vs 5.32 us: a 3.4x gap almost all alpha
+ *   350 MB gradient shard: 7.0 ms vs 28.0 ms: a 4x gap almost all beta
  * Crossover n* = alpha*beta = 75 KB on NDR: below it the transfer term
  * is a rounding error and doubling link rate cannot fix the wrong half.
  *
- * Pure calculation on input events — no animation loop. React + SVG.
+ * Pure calculation on input events: no animation loop. React + SVG.
  */
 
 import { useMemo, useState } from 'react'
 
 const TRANSPORTS = {
-  NDR: { alpha: 1.5e-6, beta: 50e9, color: '#7c86ff', label: 'NDR — α 1.5 µs · 50 GB/s' },
-  RoCE: { alpha: 5e-6, beta: 12.5e9, color: '#d4a24e', label: 'RoCEv2 — α 5 µs · 12.5 GB/s' },
+  NDR: { alpha: 1.5e-6, beta: 50e9, color: '#7c86ff', label: 'NDR: α 1.5 µs · 50 GB/s' },
+  RoCE: { alpha: 5e-6, beta: 12.5e9, color: '#d4a24e', label: 'RoCEv2: α 5 µs · 12.5 GB/s' },
 }
 const xfer = (t: typeof TRANSPORTS.NDR, bytes: number) => t.alpha + bytes / t.beta
 const fmtT = (s: number) => (s < 1e-3 ? `${(s * 1e6).toFixed(2)} µs` : `${(s * 1e3).toFixed(2)} ms`)
@@ -60,7 +60,7 @@ export function AlphaBetaDemo() {
   return (
     <figure className="my-6 rounded-xl border border-border bg-card/40 p-4 sm:p-5">
       <figcaption className="mb-3 text-sm text-muted-foreground">
-        One line of physics — time is startup plus size over rate — sweeping the two regimes. Small messages buy latency, not bandwidth; large ones the reverse. Doubling the link rate cannot fix the wrong half.
+        One line of physics, time is startup plus size over rate, sweeping the two regimes. Small messages buy latency, not bandwidth; large ones the reverse. Doubling the link rate cannot fix the wrong half.
       </figcaption>
 
       <label className="mb-3 flex items-center gap-2 text-xs text-muted-foreground">
@@ -93,7 +93,7 @@ export function AlphaBetaDemo() {
         {/* measured floor honesty line */}
         <line x1={padL} y1={ly(17e-6)} x2={lx(6.3)} y2={ly(17e-6)} stroke="#dc2626" strokeWidth={0.8} strokeDasharray="3 3" opacity={0.55} />
         <text x={lx(6.3)} y={ly(17e-6) - 4} fontSize={8} textAnchor="end" fill="#dc2626" opacity={0.8} fontFamily="var(--font-mono), monospace">
-          measured NCCL floor ~17 µs — the model ranks, it does not predict the floor
+          measured NCCL floor ~17 µs: the model ranks, it does not predict the floor
         </text>
         {/* curves */}
         <path d={curve(TRANSPORTS.NDR)} fill="none" stroke={TRANSPORTS.NDR.color} strokeWidth={2.5} />
@@ -129,10 +129,10 @@ export function AlphaBetaDemo() {
       </div>
       <p className="mt-2 text-xs text-muted-foreground">
         {m.alphaShareNdr > 60
-          ? `Alpha-dominated: ${m.alphaShareNdr.toFixed(0)}% of the time is startup. This is the control-message regime — the 4 KB gap of 3.4× is almost all latency, and doubling the link rate would move nothing. Measured reality is worse still: the red line is the real NCCL floor, 10× above the model.`
+          ? `Alpha-dominated: ${m.alphaShareNdr.toFixed(0)}% of the time is startup. This is the control-message regime: the 4 KB gap of 3.4× is almost all latency, and doubling the link rate would move nothing. Measured reality is worse still: the red line is the real NCCL floor, 10× above the model.`
           : bytes > m.nstar * 100
-            ? 'Beta-dominated: the 350 MB gradient shard lives here — a 4× transport gap that is almost all sustained rate. Latency protocols buy nothing; only bandwidth moves the number.'
-            : 'Near the crossover the two terms split the bill. The crossover itself — alpha times beta, 75 KB on NDR — is the size where the transfer term stops being a rounding error.'}
+            ? 'Beta-dominated: the 350 MB gradient shard lives here: a 4× transport gap that is almost all sustained rate. Latency protocols buy nothing; only bandwidth moves the number.'
+            : 'Near the crossover the two terms split the bill. The crossover itself, alpha times beta, 75 KB on NDR, is the size where the transfer term stops being a rounding error.'}
       </p>
     </figure>
   )

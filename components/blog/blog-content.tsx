@@ -1,7 +1,7 @@
 'use client'
 
 import styles from './archive-discovery.module.css'
-import { useState, useMemo, useRef } from 'react'
+import { useMemo, useRef, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { TOPIC, topicFor } from '@/lib/topics'
 import type { BlogPostSummary } from '@/lib/content'
@@ -23,9 +23,50 @@ function topicKey(post: BlogPostSummary): string {
   return TOPIC_ACCENT_REVERSE[t.label] ?? 'technology'
 }
 
+const ARCHIVE_URL_CHANGE = 'blog-archive-url-change'
+
+function subscribeToArchiveLocation(notify: () => void) {
+  for (const event of ['popstate', 'pageshow', ARCHIVE_URL_CHANGE]) {
+    window.addEventListener(event, notify)
+  }
+  return () => {
+    for (const event of ['popstate', 'pageshow', ARCHIVE_URL_CHANGE]) {
+      window.removeEventListener(event, notify)
+    }
+  }
+}
+
+function archiveLocation() {
+  return window.location.search
+}
+
+function serverArchiveLocation() {
+  // Keep the canonical export static. A shared URL is applied on hydration.
+  return ''
+}
+
+function updateArchiveLocation(changes: { archiveQuery?: string; topic?: string | null }) {
+  const url = new URL(window.location.href)
+  const before = url.href
+  for (const [key, value] of Object.entries(changes)) {
+    if (value) url.searchParams.set(key, value)
+    else url.searchParams.delete(key)
+  }
+  if (before === url.href) return
+  // Update this entry, rather than turning individual keystrokes into Back stops.
+  // Next.js synchronizes with native history and preserves its router state.
+  window.history.replaceState(null, '', url)
+  window.dispatchEvent(new Event(ARCHIVE_URL_CHANGE))
+}
+
 export function BlogContent({ posts }: { posts: BlogPostSummary[] }) {
-  const [query, setQuery] = useState('')
-  const [topicFilter, setTopicFilter] = useState<string | null>(null)
+  const archiveSearch = useSyncExternalStore(
+    subscribeToArchiveLocation, archiveLocation, serverArchiveLocation,
+  )
+  const params = new URLSearchParams(archiveSearch)
+  // The distinct q parameter belongs to the site-wide search dialog.
+  const query = params.get('archiveQuery') ?? ''
+  const requestedTopic = params.get('topic')
   const searchInputRef = useRef<HTMLInputElement>(null)
 
   const navItems: BlogFilterItem[] = useMemo(() => {
@@ -44,6 +85,8 @@ export function BlogContent({ posts }: { posts: BlogPostSummary[] }) {
       }))
       .sort((a, b) => b.count - a.count)
   }, [posts])
+
+  const topicFilter = navItems.some(item => item.key === requestedTopic) ? requestedTopic : null
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -80,9 +123,9 @@ export function BlogContent({ posts }: { posts: BlogPostSummary[] }) {
       <BlogFilter
         topics={navItems}
         searchQuery={query}
-        onSearchChange={setQuery}
+        onSearchChange={q => updateArchiveLocation({ archiveQuery: q })}
         activeTopic={topicFilter}
-        onTopicChange={setTopicFilter}
+        onTopicChange={topic => updateArchiveLocation({ topic })}
         searchInputRef={searchInputRef}
       />
 
@@ -108,8 +151,7 @@ export function BlogContent({ posts }: { posts: BlogPostSummary[] }) {
                 type="button"
                 variant="secondary"
                 onClick={() => {
-                  setQuery('')
-                  setTopicFilter(null)
+                  updateArchiveLocation({ archiveQuery: '', topic: null })
                   searchInputRef.current?.focus()
                 }}
               >Clear filters</GammaButton>}

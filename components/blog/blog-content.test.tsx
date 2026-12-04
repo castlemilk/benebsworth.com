@@ -1,11 +1,14 @@
 // @vitest-environment jsdom
 import React from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render } from '@testing-library/react'
+import { act, cleanup, fireEvent, render } from '@testing-library/react'
 import { BlogContent } from './blog-content'
 import type { BlogPostSummary } from '@/lib/content'
 vi.mock('@/components/motion/reveal', () => ({ Reveal: ({ children }: { children: React.ReactNode }) => <div>{children}</div> }))
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  history.replaceState(null, '', '/')
+})
 const posts: BlogPostSummary[] = [
   { slug: 'first', title: 'Signal alpha', description: 'A shared description', tags: ['Kubernetes', 'rare-tag'], date: '2026-10-22', readingTime: 5, heroImage: '/first.webp' },
   { slug: 'second', title: 'Second note', description: 'Signal in a description', tags: ['React'], date: '2026-10-21', readingTime: 4, heroImage: '' },
@@ -52,7 +55,7 @@ describe('archive discovery interactions', () => {
     expect(input.value).toBe('signal')
     expect(titles(v.container)).toEqual(['Signal alpha', 'Second note'])
   })
-  it('announces no results and recovers without URL changes or invented links', () => {
+  it('announces no results and returns to the original URL without invented links', () => {
     const v = render(<BlogContent posts={posts} />)
     const url = window.location.href
     fireEvent.change(v.getByRole('searchbox'), { target: { value: 'unmatched phrase' } })
@@ -94,6 +97,28 @@ describe('archive discovery interactions', () => {
     fireEvent.click(v.getByRole('button', { name: 'Clear filters' }))
     expect(document.activeElement).toBe(input)
     expect(titles(v.container)).toEqual(posts.map(p => p.title))
+  })
+  it('restores known URL values and keeps unrelated query parameters and the fragment', () => {
+    history.replaceState(null, '', '/blog/?ref=reading&topic=kubernetes&archiveQuery=signal#archive-index')
+    const v = render(<BlogContent posts={posts} />)
+    const input = v.getByRole('searchbox') as HTMLInputElement
+    expect(input.value).toBe('signal')
+    expect(titles(v.container)).toEqual(['Signal alpha'])
+    fireEvent.click(v.getByRole('button', { name: 'Clear search' }))
+    expect(location.search).toBe('?ref=reading&topic=kubernetes')
+    expect(location.hash).toBe('#archive-index')
+    const length = history.length
+    fireEvent.change(input, { target: { value: 'ordinary' } })
+    expect(history.length).toBe(length)
+    expect(new URLSearchParams(location.search).get('archiveQuery')).toBe('ordinary')
+
+    act(() => {
+      history.replaceState(null, '', '/blog/?topic=unknown&archiveQuery=signal')
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    })
+    expect(input.value).toBe('signal')
+    expect(v.getByRole('button', { name: /All topics\s*4/ }).getAttribute('aria-pressed')).toBe('true')
+    expect(titles(v.container)).toEqual(['Signal alpha', 'Second note'])
   })
   it('distinguishes empty source data from filtered no-results', () => {
     const v = render(<BlogContent posts={[]} />)

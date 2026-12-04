@@ -68,11 +68,24 @@ it('the production checker rejects the former HTML-only index', async () => {
     await fs.writeFile(path.join(directory, 'index.html'), '<html lang="en"><body><article data-pagefind-body><h1>Article only</h1>Search still works for posts.</article></body></html>')
     const { index } = await createIndex()
     if (!index) throw new Error('Missing fixture index')
-    await index.addDirectory({ path: directory })
-    await index.writeFiles({ outputPath: path.join(directory, 'pagefind') })
+    const html = await index.addDirectory({ path: directory })
+    expect(html.errors).toEqual([])
+    expect(html.page_count).toBe(1)
+    // As in buildSearch, finish writing the bundle before closing the native
+    // worker. writeFiles can acknowledge before all bytes reach disk.
+    const bundle = await index.getFiles()
+    expect(bundle.errors).toEqual([])
+    const outputPath = path.join(directory, 'pagefind')
+    for (const file of bundle.files) {
+      const target = path.join(outputPath, file.path)
+      await fs.mkdir(path.dirname(target), { recursive: true })
+      await fs.writeFile(target, file.content)
+    }
     await close()
+    const entry = JSON.parse(await fs.readFile(path.join(outputPath, 'pagefind-entry.json'), 'utf8'))
+    expect(entry.languages.en.page_count).toBe(1)
     const checked = cli('scripts/check-study-search.mts', directory)
-    expect(checked.status).not.toBe(0)
+    expect(checked.status, checked.stderr).toBe(1)
     expect(checked.stderr).toContain('Study search failed:')
   } finally { await close(); await fs.rm(directory, { recursive: true, force: true }) }
 }, 30000)

@@ -1,0 +1,8 @@
+<svg id="revision-at-commit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 232" class="study-fig-fit" aria-labelledby="study-svg-revision-at-commit-title" aria-describedby="study-svg-revision-at-commit-desc" role="img">
+<style>.dark #revision-at-commit [stroke="#12604b"] { stroke:#4fae91 }
+.dark #revision-at-commit [fill="#182840"] { fill:#dce6f2 }
+.dark #revision-at-commit [stroke="#913d27"] { stroke:#e07a5a }
+.dark #revision-at-commit [fill="#e0f2eb"] { fill:#173d29 }
+.dark #revision-at-commit [fill="#f3f6fb"] { fill:#171d24 }
+.dark #revision-at-commit [fill="#fae9e3"] { fill:#452420 }
+</style><desc id="study-svg-revision-at-commit-desc">Both proposals were prepared from r17. The revision at commit determines whether the replacement proceeds.</desc><title id="study-svg-revision-at-commit-title">The same patch proposal meets two different revisions</title><rect width="344" height="232" rx="12" fill="#f3f6fb"/><g font-family="system-ui,sans-serif" font-size="15" fill="#182840"><text x="16" y="26">Patch expects r17 in both cases</text><rect x="14" y="42" width="316" height="75" rx="8" fill="#e0f2eb"/><text x="26" y="67" font-weight="700">File still at r17</text><path d="M27 87H65l-6-5m6 5-6 5" fill="none" stroke="#12604b" stroke-width="2"/><text x="77" y="93">Commit patch and return r18</text><rect x="14" y="127" width="316" height="89" rx="8" fill="#fae9e3"/><text x="26" y="152" font-weight="700">File already changed</text><path d="M27 173H65l-6-5m6 5-6 5" fill="none" stroke="#913d27" stroke-width="2"/><text x="77" y="179">Reject stale patch</text><text x="77" y="201">Reread the current revision</text></g></svg>

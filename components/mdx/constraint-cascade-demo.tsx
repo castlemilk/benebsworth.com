@@ -180,7 +180,7 @@ export function ConstraintCascadeDemo() {
               {/* exposed label */}
               {r.dependent && r.exposed > 12 && (
                 <text x={xStart + exposedW / 2} y={y + laneH / 2 + 4} fontSize={11} fontWeight={700} fill="#1a1a1a" textAnchor="middle">
-                  {fmtWk(r.exposed)} wk exposed
+                  {`${fmtWk(r.exposed)} wk exposed`}
                 </text>
               )}
             </g>

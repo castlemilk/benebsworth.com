@@ -1,0 +1,18 @@
+<svg id="probe-explanation-time" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 150" class="study-fig-fit" role="img" aria-label="On a logarithmic time axis, a prepared test takes 40 milliseconds and a speculative explanation takes 21.6 seconds, 540 times longer" aria-labelledby="study-svg-probe-explanation-time-title" aria-describedby="study-svg-probe-explanation-time-desc"><style>.dark #probe-explanation-time [fill="#006b68"] { fill:#63b3a8 }
+.dark #probe-explanation-time [stroke="#006b68"] { stroke:#63b3a8 }
+@media (prefers-color-scheme: dark) { svg:root#probe-explanation-time [fill="#006b68"] { fill:#63b3a8 } svg:root#probe-explanation-time [stroke="#006b68"] { stroke:#63b3a8 } }
+.dark #probe-explanation-time [fill="#172d3c"] { fill:#d8e2ec }
+.dark #probe-explanation-time [stroke="#172d3c"] { stroke:#d8e2ec }
+@media (prefers-color-scheme: dark) { svg:root#probe-explanation-time [fill="#172d3c"] { fill:#d8e2ec } svg:root#probe-explanation-time [stroke="#172d3c"] { stroke:#d8e2ec } }
+.dark #probe-explanation-time [fill="#475f70"] { fill:#8a9ab0 }
+.dark #probe-explanation-time [stroke="#475f70"] { stroke:#8a9ab0 }
+@media (prefers-color-scheme: dark) { svg:root#probe-explanation-time [fill="#475f70"] { fill:#8a9ab0 } svg:root#probe-explanation-time [stroke="#475f70"] { stroke:#8a9ab0 } }
+.dark #probe-explanation-time [fill="#8fa1ad"] { fill:#9fb2bd }
+.dark #probe-explanation-time [stroke="#8fa1ad"] { stroke:#9fb2bd }
+@media (prefers-color-scheme: dark) { svg:root#probe-explanation-time [fill="#8fa1ad"] { fill:#9fb2bd } svg:root#probe-explanation-time [stroke="#8fa1ad"] { stroke:#9fb2bd } }
+.dark #probe-explanation-time [fill="#934619"] { fill:#f0956a }
+.dark #probe-explanation-time [stroke="#934619"] { stroke:#f0956a }
+@media (prefers-color-scheme: dark) { svg:root#probe-explanation-time [fill="#934619"] { fill:#f0956a } svg:root#probe-explanation-time [stroke="#934619"] { stroke:#f0956a } }
+.dark #probe-explanation-time [fill="#f7fafc"] { fill:#252c33 }
+.dark #probe-explanation-time [stroke="#f7fafc"] { stroke:#252c33 }
+@media (prefers-color-scheme: dark) { svg:root#probe-explanation-time [fill="#f7fafc"] { fill:#252c33 } svg:root#probe-explanation-time [stroke="#f7fafc"] { stroke:#252c33 } }</style><desc id="study-svg-probe-explanation-time-desc">Illustrative elapsed times. A logarithmic time axis keeps 40 ms and 21.6 s readable together. The 540-fold ratio covers execution of an already prepared probe.</desc><title id="study-svg-probe-explanation-time-title">Prepared probe and speculative explanation</title><rect width="340" height="150" fill="#f7fafc"/><g font-family="system-ui,sans-serif" fill="#172d3c" text-anchor="middle"><text x="175" y="19" font-size="15" font-weight="700">540× as long</text><path d="M87 32V26H263V32" fill="none" stroke="#475f70" stroke-width="1.5"/><text x="87" y="52" font-size="12">Prepared probe</text><text x="87" y="70" font-size="15" font-weight="700">40 ms</text><text x="263" y="52" font-size="12">Speculative explanation</text><text x="263" y="70" font-size="15" font-weight="700">21.6 s</text><path d="M87 77V102M263 77V102" stroke="#8fa1ad" stroke-dasharray="3 3"/><path d="M48 102H306M48 102v5m64.5-5v5m64.5-5v5m64.5-5v5m64.5-5v5" stroke="#475f70" fill="none"/><circle cx="87" cy="102" r="5" fill="#006b68"/><rect x="258" y="97" width="10" height="10" fill="#934619"/><g font-size="11"><text x="48" y="122">10 ms</text><text x="112.5" y="122">100 ms</text><text x="177" y="122">1 s</text><text x="241.5" y="122">10 s</text><text x="306" y="122">100 s</text><text x="177" y="140">Elapsed time (log scale)</text></g></g></svg>

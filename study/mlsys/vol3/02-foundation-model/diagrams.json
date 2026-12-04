@@ -1,0 +1,44 @@
+[
+  {
+    "id": "inspection-call-path",
+    "title": "Where the inspection proposal becomes a read",
+    "caption": "The inference service returns a proposal. A workspace read happens only after the runtime validates and authorizes it.",
+    "file": "inspection-call-path.svg"
+  },
+  {
+    "id": "context-capacity",
+    "title": "The prompt crosses into reserved output space",
+    "caption": "Assumed token counts for a combined window. Trim 2,028 input tokens to keep the full 4,096-token output reservation.",
+    "file": "context-capacity.svg"
+  },
+  {
+    "id": "deadline-and-remote-stop",
+    "title": "The caller can time out while the service keeps decoding",
+    "caption": "Illustrative timing for a single invocation. The segment past the deadline is possible remote work, with final usage reconciled separately.",
+    "file": "deadline-and-remote-stop.svg"
+  },
+  {
+    "id": "defects-among-passes",
+    "title": "Both defective and clean patches contribute to the passes",
+    "caption": "Illustrative counts for one named defect. The 20 defective passes and 760 clean passes form the denominator for residual risk.",
+    "file": "defects-among-passes.svg"
+  },
+  {
+    "id": "first-turn-output-shares",
+    "title": "Output uses 2.4% of tokens and 88% of modeled time",
+    "caption": "First-turn reference estimate at the unbatched floors. The two strips use the same 0–100% scale and different denominators.",
+    "file": "first-turn-output-shares.svg"
+  },
+  {
+    "id": "fresh-prefill-reuse",
+    "title": "Reusable prefixes reduce fresh prefill 17-fold",
+    "caption": "The reference trajectory normalized to one unit with prefix reuse. Both cases transmit the growing history. Reuse requires the matching prefix to stay available.",
+    "file": "fresh-prefill-reuse.svg"
+  },
+  {
+    "id": "repair-deadline-comparison",
+    "title": "Modeled service work against the 15-second deadline",
+    "caption": "Illustrative service-work estimates compare time only. Actual deadline eligibility requires an end-to-end measurement through response normalization.",
+    "file": "repair-deadline-comparison.svg"
+  }
+]

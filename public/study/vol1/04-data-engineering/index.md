@@ -4,7 +4,10 @@ source: "Machine Learning Systems, Vijay Janapa Reddi (Harvard CS249r), CC-BY-NC
 book_url: "https://mlsysbook.ai/vol1/04_data_engineering/04_data_engineering.html"
 canonical_url: "https://benebsworth.com/study/vol1/04-data-engineering/"
 ---
+
 # Data Engineering: Study Packet
+
+The model is bit-identical and the serving code unchanged, but Monday's retrain is four points worse and git bisect finds nothing. What changed?
 
 *Working through Machine Learning Systems (Reddi, Harvard CS249r, mlsysbook.ai, CC-BY-NC-SA 4.0).
 Chapter 4 of Volume I: data as the system's source code, data cascades, the two contracts data keeps, and the physics of keeping the accelerator fed.*
@@ -83,14 +86,50 @@ $$
 
 **Expected false wakes per month vs per-window rejection**
 
-| Per-window rejection tier | Expected false wakes/month |
+| False-accept rate per window | false wakes/month |
 |---|---|
-| 99% | 25900 |
-| 99.9% | 2590 |
-| 99.99% | 259 |
-| 99.999% | 26 |
+| 1e-07 | 0.259 |
+| 1.343e-07 | 0.348 |
+| 1.805e-07 | 0.467 |
+| 2.424e-07 | 0.628 |
+| 3.257e-07 | 0.844 |
+| 4.375e-07 | 1.133 |
+| 5.878e-07 | 1.522 |
+| 7.897e-07 | 2.045 |
+| 1.061e-06 | 2.748 |
+| 1.425e-06 | 3.691 |
+| 1.914e-06 | 4.959 |
+| 2.572e-06 | 6.661 |
+| 3.455e-06 | 8.949 |
+| 4.642e-06 | 12.022 |
+| 6.236e-06 | 16.15 |
+| 8.377e-06 | 21.696 |
+| 1.125e-05 | 29.146 |
+| 1.512e-05 | 39.155 |
+| 2.031e-05 | 52.601 |
+| 2.728e-05 | 70.664 |
+| 3.665e-05 | 94.93 |
+| 4.924e-05 | 127.529 |
+| 6.615e-05 | 171.322 |
+| 8.886e-05 | 230.154 |
+| 0.0001194 | 309.188 |
+| 0.0001604 | 415.363 |
+| 0.0002154 | 557.999 |
+| 0.0002894 | 749.615 |
+| 0.0003888 | 1007.032 |
+| 0.0005223 | 1352.846 |
+| 0.0007017 | 1817.413 |
+| 0.0009427 | 2441.511 |
+| 0.001266 | 3279.925 |
+| 0.001701 | 4406.249 |
+| 0.002285 | 5919.351 |
+| 0.00307 | 7952.053 |
+| 0.004125 | 10682.782 |
+| 0.005541 | 14351.243 |
+| 0.007444 | 19279.45 |
+| 0.01 | 25900 |
 
-*Packet-owned illustration of the book's margin arithmetic: ~2.59M non-keyword windows/month means even 99.999% per-window rejection leaves ~26 expected false wakes — 26x over a one-per-month budget. Against the 1/month budget this shows why commercial assistants add a second, larger verification stage rather than asking the always-on detector to meet the bound alone.*
+*Packet-owned illustration of the book's margin arithmetic: ~2.59M non-keyword windows/month means even 99.999% per-window rejection — a false-accept rate of 10⁻⁵ — leaves ~26 expected false wakes, 26x over a one-per-month budget. The budget line sits at a false-accept rate of ~4×10⁻⁷, which is why commercial assistants add a second, larger verification stage rather than asking the always-on detector to meet the bound alone.*
 
 - Zero-event evidence: observing zero false wakes over $T$ hours bounds the rate
   only with uncertainty, the **rule of three** *(why it matters: If zero events are observed over $n$ trials, the one-sided ~95% upper bound on the true rate is ≈ 3/n. A "one false wake per month" claim needs ~3 months of representative listening with zero observed wakes, and less proves less, not "it's fine.")* means a
@@ -361,7 +400,7 @@ $$
 
 - **Ch 1 (D·A·M, iron law, bitter lesson, silent degradation):** data sits in
   both Data-Algorithm and Data-Machine overlaps; the iron law's
-  $\DataVolume/\Bandwidth$ data-movement term is this chapter's throughput
+  $D/B$ data-movement term is this chapter's throughput
   half; the degradation equation is why drift statistics exist.
 - **Ch 2 (data gravity, bottleneck principle, memory wall):** gravity decides
   where compute runs; the feeding problem is the bottleneck principle applied

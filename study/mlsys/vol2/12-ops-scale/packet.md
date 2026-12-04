@@ -88,6 +88,8 @@ n=\frac{(z_{\alpha}+z_{\beta})^{2}\,2p(1-p)}{\delta^{2}}
 $$
 
 - The chapter's worked cases: detecting a 10 percent relative lift on a 5 percent CTR needs about 30,000 samples per variant, under 2 hours at 1 million requests per day. Detecting 5 percent relative on a 1 percent CTR needs about 621,000 per variant, about 30 hours. ==Small effects on rare events are calendar problems=={The experiment design, not the deploy, sets the release schedule.}.
+
+::chart[ab-sizing]
 - SUTVA, the assumption that one unit's outcome is unaffected by others' assignments, breaks in social products. In the book's worked example, treatment users' engagement bleeds into control users through shared content; the naive read shows +1.4 minutes while the true effect is +2.9, halved by spillover. Detection looks for treated-neighbor fractions; mitigations include graph cluster randomization, ego-exclusion, switchbacks and geo experiments.
 
 ::fig[evaluation-contract]

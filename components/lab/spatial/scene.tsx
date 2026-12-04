@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import type { SpatialFrame } from '@/lib/lab/spatial/types'
-import { SpatialFallback, type CameraView } from './fallback'
+import type { CameraView, SpatialFrame } from '@/lib/lab/spatial/types'
+import { SpatialFallback } from './fallback'
 
 type SceneApi = { update: (frame: SpatialFrame) => void; view: (view: CameraView) => void }
 type Renderable = THREE.Line<THREE.BufferGeometry, THREE.LineBasicMaterial> | THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>

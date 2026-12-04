@@ -1,11 +1,13 @@
 ---
 name: blog
-description: Turn a seed into a researched, illustrated draft for benebsworth.com, or dry-run its brief. Use for a blog seed request in this repository; orchestrates its editorial, image and validation workflows without publishing.
+description: Turn a seed into a researched, illustrated draft for benebsworth.com, or dry-run its brief. Use for blog seeds and companion Lab diagrams or animation revisions in this repository; orchestrates its editorial, image and validation workflows without publishing.
 ---
 
 # Blog from a seed
 
 Turn the user's seed into a reviewable site-native draft. Use the relevant skills and context deeply; do not load every installed skill or invoke tools just because they exist. This entry point authors drafts. Publishing, pushing, merging, external messages and new scheduled jobs are outside this workflow.
+
+For an existing blog/Lab animation review, go directly to [designing the experiment and essay](references/lab-visuals.md). Start with the published or draft passage and its running experiment.
 
 ## Invocation and arguments
 
@@ -51,6 +53,7 @@ For `--dry-run`, stop after that brief and one composed image prompt (or a reuse
 | Technical deep dive | The relevant code/specification and nearby technical post. Use an available domain skill only if its scope matches, such as cloud architecture for cloud design. Use CI-fix skills only for an actual CI investigation, not merely an article mentioning CI. |
 | Personal essay | Supplied observations and the early first-person voice. Separate what Ben did from what a vendor advertises. If observations are absent, use an explicitly provisional outline or opinion framing; never invent lived experience or measured savings. |
 | Science/maths explainer | A primary source or authoritative reference, existing MDX/lab components and the actual model. Use the circuit-simulator skill for circuit-specific work when relevant. Verify the relationship and maths; generated artwork is not scientific evidence. |
+| Companion Lab, linked chart or motion study | Use the [blog/Lab visual workflow](references/lab-visuals.md) to choose a mechanism, design the resting frame, and check the result on both routes. |
 | New interactive figure/UI | Follow [interactive-study-diagrams](../interactive-study-diagrams/SKILL.md) and inspect the registered MDX palette before implementing. |
 | Artwork | Read [style + theme + topic](../../../.claude/skills/writing-blog-posts/references/blog-image-composition.md) and the available/requested imagegen skill. Keep art theme, site taxonomy and authorship independent. |
 | Current OpenAI claims | Use available official OpenAI documentation tools/guidance. Check current capabilities against official sources; label predictions as opinions, not roadmaps. |

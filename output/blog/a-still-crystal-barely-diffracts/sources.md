@@ -1,0 +1,23 @@
+# Sources (all checked 2026-12-02)
+
+| Source | URL | Supports | Status |
+| --- | --- | --- | --- |
+| P. P. Ewald, Z. Kristallogr. 56, 129-156 (1921) | https://doi.org/10.1524/zkri.1921.56.1.129 | Reciprocal lattice and sphere of reflection | Verified via Crossref (title carries a "VII." prefix). Reviewer: this is the full exposition, not the first appearance of the sphere |
+| P. P. Ewald, Phys. Z. 14, 465-472 (1913), "Zur Theorie der Interferenzen der Röntgenstrahlen in Kristallen" | none (no DOI; journal predates Crossref coverage) | First appearance of the sphere of reflection | Reviewer: title, volume, pages and "he invented the sphere of reflection (1913)" confirmed from the Dictionary of Scientific Biography entry at encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/ewald-paul-peter. Primary scan not opened, so cited without a URL |
+| Friedrich, Knipping, Laue, Ann. Phys. 346, 971-988 (1913) | https://doi.org/10.1002/andp.19133461004 | 1912 discovery, white beam | Verified via Crossref. The 1912 Sitzungsberichte page range (303-322) was NOT confirmed and is not cited |
+| W. L. Bragg, Proc. Camb. Phil. Soc. 17, 43-57 (1913) | none given | Bragg's law | Volume, pages and date confirmed from historyofinformation.com/detail.php?entryid=4409. Reviewer: title wording "by a Crystal" and "Proc. Camb. Phil. Soc. 17, 43-57 (1913), read 11 November 1912" confirmed from the Crossref record of the 1966 Pergamon reprint (10.1016/b978-0-08-011999-1.50015-8). The original has no DOI of its own, so it stays without a URL |
+| J. D. Bernal, Proc. R. Soc. A 113, 117-160 (1926) | https://doi.org/10.1098/rspa.1926.0143 | Rotation method, ξ and ζ coordinates | Verified via Crossref |
+| Z. Dauter, Acta Cryst. D55, 1703-1717 (1999) | https://doi.org/10.1107/S0907444999008367 | "Blind region" or cusp near the rotation axis | Verified, sentence read |
+| B. E. Warren, X-Ray Diffraction, Dover 1990 (Addison-Wesley 1969), ISBN 978-0-486-66317-3 | https://openlibrary.org/isbn/9780486663173 | Standard text | Verified record; chapter contents not checked |
+| NIST X-ray Transition Energies Database | https://physics.nist.gov/cgi-bin/XrayTrans/search.pl?element=Cu&trans=KL3&lower=&upper=&units=A | Cu Kα1 1.54059290(50) Å; Mo Kα1 0.70931715(41) Å | Verified; model rounds to 1.5406 and 0.7093 |
+| NBS Circular 539 vol. I (1953), vol. IV (1955) | https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular539v1.pdf | Cu a = 3.6150 Å, Al 4.0494 Å, α-Fe 2.8664 Å at 25 °C; Cu 111 d = 2.088 Å | Verified. Differs by 0.0001 Å from the values used, whose source is the next row |
+| WebElements crystal-structure pages | https://www.webelements.com/copper/crystal_structure.html (also /iron/, /aluminium/) | Cu a = 361.49 pm, from Straumanis & Yu, Acta Cryst. A25, 676 (1969); α-Fe 286.65 pm, from Kohlhaas, Donner & Schmitz-Pranghe, Z. Angew. Phys. 23, 245 (1967); Al 404.95 pm, from Witt, Z. Naturforsch. 22a, 92 (1967) | Reviewer: the three pages read 2026-12-02 and match the model to 0.0001 Å. The primary papers were not opened |
+| NIST SRM 640f certificate | https://tsapps.nist.gov/srmext/certificates/archives/640f.pdf | Si a = 5.431144 Å, 111 at 28.441° (test anchor only) | Verified |
+| IUCr Online Dictionary, "Ewald sphere" (LibreTexts mirror) | https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Online_Dictionary_of_Crystallography_(IUCr_Commission)/03%3A_X-rays/3.12%3A_Ewald_sphere | Radius 1/λ through the origin | Verified on the mirror; "limiting sphere" wording seen only in a search snippet |
+
+Unverified or derived:
+- Electron wavelength 0.02508 Å at 200 kV is computed from CODATA constants. Reviewer: recomputed independently (0.0250793 Å; non-relativistic 0.0274237 Å, 9.3% longer, matching the 9.3% quoted at 200 keV in a PMC figure, PMC9479085). Web sources give 0.0251 Å to three figures; no four-figure printed table was opened. The globalsino 2.5107 pm is not reproduced by the formula.
+- Sign convention of the excitation error in TEM texts (positive inside the sphere) confirmed only from G. Thomas, UCRL-11751 (1965); Williams and Carter not opened. The essay uses |s| only.
+- The τd probability, 3π/16 torus fraction and all counts are my own derivations, checked numerically in the model tests.
+- Ewald's 1913 Phys. Z. paper is now cited without a URL (see table); the essay's "published in 1921" was corrected to "introduced in 1913 and set out in full in 1921".
+- Reviewer removed the claim that a 200 kV beam "rescatters within a few tens of ångströms": no source was given and extinction distances for strong low-order reflections are longer than that. The sentence no longer carries a number.

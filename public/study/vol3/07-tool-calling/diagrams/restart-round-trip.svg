@@ -1,0 +1,31 @@
+<svg id="restart-round-trip" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 470" role="img" aria-labelledby="study-svg-restart-round-trip-title" aria-describedby="study-svg-restart-round-trip-desc" class="study-fig-fit" font-family="system-ui, sans-serif">
+<style>.dark #restart-round-trip { --surface:#2b302c; --fg:#ece7d8; --border:#4b5450; --blog:#ffab7c; --surface-2:#3d4340 }
+</style>
+  <title id="study-svg-restart-round-trip-title">What the next turn learns about the staging restart</title>
+  <desc id="study-svg-restart-round-trip-desc">The return path preserves the original proposal and associates the timeout with that attempt, so the next turn sees an unresolved restart. Model proposes: Request a restart of srv-stage-04. Then Runtime checks: Validate the call and check the task grant for the resolved container. Then Adapter dispatches: Send the restart and record which call was sent. Then Socket times out: After two seconds the client stops waiting. The effect is unknown. Then Runtime returns: Attach the uncertain outcome to the original call ID.</desc>
+  <g font-family="ui-monospace, monospace">
+  <rect x="3" y="3" width="338" height="60" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="27" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Model proposes</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="47">Request a restart of srv-stage-04.</tspan></text>
+  <path d="M172 67v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="87" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="111" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Runtime checks</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="131">Validate the call and check the task</tspan>
+    <tspan x="19" y="148">grant for the resolved container.</tspan></text>
+  <path d="M172 168v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="188" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="212" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Adapter dispatches</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="232">Send the restart and record which</tspan>
+    <tspan x="19" y="249">call was sent.</tspan></text>
+  <path d="M172 269v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="289" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="313" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Socket times out</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="333">After two seconds the client stops</tspan>
+    <tspan x="19" y="350">waiting. The effect is unknown.</tspan></text>
+  <path d="M172 370v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="390" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="414" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Runtime returns</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="434">Attach the uncertain outcome to the</tspan>
+    <tspan x="19" y="451">original call ID.</tspan></text>
+  </g>
+</svg>

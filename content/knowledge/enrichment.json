@@ -1,0 +1,17 @@
+{
+  "study:research/kolibri": {
+    "digest": "a00305126b89d693b6c9944c4125b815989347e33daaf14d375f84c637e487ee",
+    "model": "[\"openai-responses\",\"https://api.openai.com/v1\",\"gpt-4.1-mini\",1]",
+    "enrichment": {
+      "summary": "Kolibri is a decoder-only transformer supporting English and German, which routes each token through a combination of attention mechanisms and gated feed-forward experts to efficiently manage computational resources. It employs grouped-query attention and alternating sliding-window and full-context layers to handle long sequences, and uses supervised fine-tuning and reinforcement learning to control reasoning effort and improve performance across tasks.",
+      "concepts": [
+        "Decoder-only transformer",
+        "Mixture of experts routing",
+        "Grouped-query attention",
+        "Sliding-window attention",
+        "Supervised fine-tuning",
+        "Reasoning effort control"
+      ]
+    }
+  }
+}

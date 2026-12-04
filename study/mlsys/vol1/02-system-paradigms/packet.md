@@ -1,3 +1,7 @@
+---
+openingQuestion: "A drone needs a collision decision in 100 milliseconds. The frame is 24 megabytes, the uplink 20 megabits a second, the datacenter 2,000 km away. What do you move — the data or the model?"
+---
+
 # System Paradigms: Study Packet
 
 *Working through Machine Learning Systems (Reddi, Harvard CS249r, mlsysbook.ai, CC-BY-NC-SA 4.0).

@@ -1,0 +1,13 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Weigh the chain along its own length": {
+      "figure": "./hero.webp",
+      "teaches": "The catenary parameter is horizontal tension divided by weight per unit length.",
+      "source": "https://mathworld.wolfram.com/Catenary.html"
+    },
+    "Fit the sag and the spare length": {
+      "proseOnly": "Equal lengths of chain occupy different horizontal distances. The worked example uses the equations beside the text."
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "source": "packet.md",
+  "sections": {
+    "Thesis": {
+      "proseOnly": "Introduce the decision that connects the worked sections."
+    },
+    "Probe the runtime premise before drafting a repair": {
+      "figure": "::fig[probe-explanation-time]",
+      "teaches": "An idle connection and a stalled client are consistent with both a premature acquisition timeout and a lost wake-up. A prepared harness can distinguish those explanations on a controlled schedule by establishing that a waiter is blocked, returning a connection, and tracing whether the waiter wakes before its timeout. In the worked timing case, the prepared probe takes 40 ms and a speculative explanation takes 21.6 seconds. The explanation takes 540 times as long, and the probe supplies the dynamic observation the repair decision depends on. The probe settles what happened on the exercised schedule. The repaired synchronization behavior still needs a final check across the schedules and regressions the service cares about.",
+      "source": "Limits of a Single Response, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/03_test_time_compute/03_test_time_compute.qmd#L67-L139; Fallacies and Pitfalls, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/03_test_time_compute/03_test_time_compute.qmd#L1534-L1557"
+    },
+    "Spend the same output ceiling on different work": {
+      "figure": "::fig[equal-output-critical-paths]",
+      "teaches": "Depth spends output sequentially on one candidate. It can trace a complicated lock interaction, and every generated token extends the same critical path. Breadth samples several candidate paths and can overlap their decoding when capacity is available, while paying for repeated inputs and retaining multiple streams. Feedback runs a check and puts its observation into a later request, adding a serial dependency and potentially enlarging later prompts. All three can consume 4,096 output tokens and still differ in critical-path time, input bills, and peak live state. A model's internal reasoning budget controls work it may do before emitting a visible answer. The external runtime controls calls, tools, and acceptance, and must reserve enough of the internal allowance for an actual patch.",
+      "source": "Three Axes of Test-Time Compute, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/03_test_time_compute/03_test_time_compute.qmd#L151-L183"
+    },
+    "Separate finding a valid candidate from choosing it": {
+      "figure": "::fig[pool-coverage-and-vote]",
+      "teaches": "A pool succeeds in two stages. Generation must first produce at least one candidate that meets the evaluation criterion. Selection must then return one of those candidates. Pass@k measures the first event across tasks and caps the success rate of any selector confined to the same k candidates and evaluated by the same criterion. Large Language Monkeys illustrates the gap on sampled math answers. For the evaluated MATH problems, coverage counts problems with any benchmark-correct sampled final answer, while majority vote grades the single answer selected by frequency. Coverage can keep rising once vote accuracy plateaus. For the evaluated repository issue tasks in SWE-bench Lite, coverage counts tasks with at least one sampled patch that passes the benchmark's execution checks. That coverage is bounded by the suite's definition of resolution. The chapter excerpt supplies the qualitative comparison and omits the measured row values. For the pool repair, group samples by behavior so that repeated timeout workarounds never stand in for distinct diagnoses.",
+      "source": "Selecting from a Candidate Pool, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/03_test_time_compute/03_test_time_compute.qmd#L402-L566"
+    },
+    "Price a passing verdict when valid patches are rare": {
+      "figure": "::fig[composition-of-positive-verdicts]",
+      "teaches": "A verifier answers a scoped question. Compilation checks syntax and types, an intermediate trace checks a particular claim, and a sealed outcome suite checks the finished patch against the cases it exercises. Positive predictive value depends on the mix entering the check. If p is candidate validity, r is false rejection among valid candidates, and f is false acceptance among invalid candidates, the pass probability is p(1 − r) + (1 − p)f. Precision divides the true-pass term by that total. In the sparse-pool case, 5% validity and 2% false acceptance, with an illustrative 10% false rejection rate, produce a passing pool that is about 70% valid and 30% defective. At the assumed loss and generation prices, the expected defect loss for an accepted selection is about 149 times its generation bill. Audit the cases the policy actually accepts before treating a pass as grounds to ship.",
+      "source": "Verifying Candidates, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/03_test_time_compute/03_test_time_compute.qmd#L664-L719"
+    },
+    "Account for the noise that wins a ranking": {
+      "figure": "::fig[noise-scale-by-pool-size]",
+      "teaches": "Picking the highest scorer puts pressure on both random error and systematic blind spots. For N candidates of equal true quality with independent, centered Gaussian score errors of standard deviation σ, the winning error has leading scale σ√(2 ln N). That scale grows with the pool even when the generator delivers no improvement in true quality. A candidate that exploits a checker blind spot can also receive a systematic score bonus. The Gaussian expression describes the random component under its assumptions. The presence and size of a blind-spot bonus require separate evidence. For the pool repair, keep the final regression check independent of repeated ranking and measure whether larger pools produce better repairs or merely higher scores.",
+      "source": "Verifying Candidates, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/03_test_time_compute/03_test_time_compute.qmd#L703-L906; Fallacies and Pitfalls, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/03_test_time_compute/03_test_time_compute.qmd#L1534-L1563"
+    },
+    "Revise the artifacts that depend on a refuted premise": {
+      "figure": "::fig[timeout-plan-invalidation]",
+      "teaches": "A revisable candidate plan is a directed acyclic graph of proposed artifacts and their prerequisites. When the schedule probe refutes the timeout diagnosis, traverse edges from that diagnosis to the patch, test choices, and claims that depended on it. Keep independent work, such as a review of the public API contract. A recorded passing test for a prior patch remains a true observation about that patch. Its relevance to the active candidate expires when the code digest or another test precondition changes. Match observations to their source revision, patch digest, suite and environment, then rebuild only the affected work. A new premise that changes downstream interfaces calls for a wider rebuild than a local correction with stable prerequisites.",
+      "source": "Revising Candidate Plans, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/03_test_time_compute/03_test_time_compute.qmd#L936-L958"
+    },
+    "Prune early enough to control search growth": {
+      "figure": "::fig[branching-at-critical-rejection]",
+      "teaches": "Flat sampling spends a full rollout on every candidate it checks. A beam keeps a limited set of promising partial candidates, and a tree policy can choose which prefixes to extend or probe. Step checks trade the cost of checking a partial state against the future work they can avoid. If each retained node proposes b extensions and each child has rejection probability r, the expected branching factor is b(1 − r). At b = 5 and r = 0.68, the expected branching factor is 1.6, so level width still grows geometrically under the worked model. Critical rejection is 1 − 1/5 = 0.8, where expected width stays flat. The expectation gives a growth diagnostic. A width cap and reserved resources provide operational bounds.",
+      "source": "Bounded Search, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/03_test_time_compute/03_test_time_compute.qmd#L1067-L1166"
+    },
+    "Reserve the work before launching another branch": {
+      "proseOnly": "The worked timeline supplies the inference directly. Subtract 54 s from the deadline, compare the entire generation-to-check path with the 21 s left, then check the separate token reservation."
+    },
+    "Choose an operating point under a 75-second deadline": {
+      "figure": "::fig[deadline-policy-operating-points]",
+      "teaches": "In the stipulated software-repair comparison, the acceptance boundary is a sealed regression-suite pass within 75 seconds, and every initiated task counts. A single attempt passes 40% at \\$0.053 per pass. Eight independent attempts admitted concurrently pass 98.3% at \\$0.172 per pass when the required checks also fit. Feedback passes 61% at \\$0.059 per pass when one revision can follow an initial failure. At 30 seconds per complete round, two rounds fit and a third would finish after the deadline. The single attempt buys the cheapest accepted repairs on average, breadth buys the highest acceptance rate, and feedback buys an intermediate rate near the single attempt's cost per pass. Use feedback if the required rate fits its operating point, breadth if a higher required rate justifies the additional spend, and the single attempt if 40% is sufficient and cost is the priority. These results are from a stipulated scenario. The deployment choice turns on measured timely acceptance, total spend, and the reliability of the acceptance check for each feasible policy.",
+      "source": "Evaluating Deliberation Policies, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/03_test_time_compute/03_test_time_compute.qmd#L1508-L1528"
+    },
+    "Reuse search ideas when their evidence still applies": {
+      "proseOnly": "The paired examples provide the mapping in words. Move evaluation maps to candidate selection, and a changed build prerequisite maps to a refuted plan premise."
+    },
+    "The physics": {
+      "proseOnly": "Compare the quantities and conditions in a lookup table."
+    },
+    "Glossary": {
+      "proseOnly": "Look up a term encountered in the worked sections."
+    },
+    "→ Ben's world": {
+      "proseOnly": "Apply the mechanisms to concrete engineering decisions."
+    },
+    "Open questions": {
+      "proseOnly": "Identify an experiment or evidence the chapter leaves open."
+    }
+  }
+}

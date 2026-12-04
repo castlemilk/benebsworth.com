@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 233" role="img" aria-labelledby="study-svg-rollouts-per-informative-group-title" aria-describedby="study-svg-rollouts-per-informative-group-desc" class="study-fig-fit" font-family="system-ui, sans-serif">
+  <title id="study-svg-rollouts-per-informative-group-title">Cost per group with reward contrast</title>
+  <desc id="study-svg-rollouts-per-informative-group-desc">These are expectations under illustrative independent rollouts. The two 5% rows change group size. The 50% row changes the task mixture while keeping eight attempts per task. 5% pass, 8 attempts: 23.8 rollouts per group. 5% pass, 16 attempts: 28.6 rollouts per group. 50% pass, 8 attempts: 8.1 rollouts per group.</desc>
+  <rect x="0" y="0" width="344" height="233" rx="8" fill="var(--surface, #fbf7f0)"/>
+  <g fill="var(--fg, #31251d)" font-family="ui-monospace, monospace">
+  <text x="328" y="22" font-size="13.5" text-anchor="end">rollouts per group</text>
+  <text x="16" y="43" font-size="15">5% pass, 8 attempts</text>
+  <text x="328" y="81" font-size="14" text-anchor="end">23.8</text>
+  <rect x="16" y="51" width="312" height="12" rx="3" fill="var(--surface-2, #e7dbcb)"/>
+  <rect x="16" y="51" width="260" height="12" rx="3" fill="var(--blog, #984720)"/>
+  <line x1="16" x2="16" y1="50" y2="64" stroke="var(--fg, #4b3a2d)"/>
+  <text x="16" y="109" font-size="15">5% pass, 16 attempts</text>
+  <text x="328" y="147" font-size="14" text-anchor="end">28.6</text>
+  <rect x="16" y="117" width="312" height="12" rx="3" fill="var(--surface-2, #e7dbcb)"/>
+  <rect x="16" y="117" width="312" height="12" rx="3" fill="var(--blog, #984720)"/>
+  <line x1="16" x2="16" y1="116" y2="130" stroke="var(--fg, #4b3a2d)"/>
+  <text x="16" y="175" font-size="15">50% pass, 8 attempts</text>
+  <text x="328" y="213" font-size="14" text-anchor="end">8.1</text>
+  <rect x="16" y="183" width="312" height="12" rx="3" fill="var(--surface-2, #e7dbcb)"/>
+  <rect x="16" y="183" width="88" height="12" rx="3" fill="var(--blog, #984720)"/>
+  <line x1="16" x2="16" y1="182" y2="196" stroke="var(--fg, #4b3a2d)"/>
+  </g>
+</svg>

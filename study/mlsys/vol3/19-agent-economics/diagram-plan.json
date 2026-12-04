@@ -1,0 +1,64 @@
+{
+ "source": "packet.md",
+ "sections": {
+  "Thesis": {
+   "proseOnly": "Frame the bill behind one accepted repair and the organizing ratio."
+  },
+  "Price the accepted task, not the token": {
+   "figure": "::fig[token-price-fallacy]",
+   "teaches": "The frontier model is accepted on 75 of 100 tickets at \\$0.55 per accepted task; the tenth-price model on 25 at \\$1.32. Per-attempt costs barely differ because environment and verification charges do not scale with token price. The figure pairs per-attempt bars against per-accepted bars so the ranking reversal is visible.",
+   "source": "The Bill Behind an Accepted Repair, https://mlsysbook.ai#L65-L213; Cohort cost per accepted task, https://mlsysbook.ai#L240-L389"
+  },
+  "Reuse the prefix, then price the compaction": {
+   "figure": "::fig[compaction-payback]",
+   "teaches": "Compaction at turn 16 costs \\$0.0585 up front and saves \\$0.00555 per turn, paying back in 12 turns against 15 remaining. At half the cache discount payback stretches to 23 turns, past the horizon. The figure draws cumulative savings crossing the upfront line inside or outside the horizon.",
+   "source": "Pricing prefix cache hits, https://mlsysbook.ai#L398-L513; The price of compaction, https://mlsysbook.ai#L514-L544"
+  },
+  "Budget retries against acceptance, not against hope": {
+   "figure": "::fig[retry-coverage]",
+   "teaches": "Independent identical attempts under early stopping cost exactly c/p per accepted task regardless of the cap. Five cheap attempts cover 83.2 percent at \\$0.333 per accepted against the strong call's 70 percent at \\$0.571. The curve saturates ideally; real mixed workloads bend log-linear.",
+   "source": "Reasoning and retry budgets, https://mlsysbook.ai#L545-L622"
+  },
+  "Accelerate the critical path, not the model": {
+   "figure": "::fig[episode-amdahl]",
+   "teaches": "Model calls are 29.25 of 312.4 episode seconds. A 4x inference acceleration saves 21.94 seconds for a 1.08x episode speedup against a 1.10x ceiling; halving tests saves 122.8 seconds. Stacked bars make the small accelerated share visible.",
+   "source": "The payoff of faster inference, https://mlsysbook.ai#L645-L727; Dependency graphs and elapsed time, https://mlsysbook.ai#L627-L644"
+  },
+  "Cascade models, and price the gate errors": {
+   "figure": "::fig[cascade-funnel]",
+   "teaches": "100,000 tasks cascade through tiers accepting 60,000 + 28,000 + 11,400 = 99,400 for \\$992, 6.3x cheaper per accepted than direct routing's \\$6,100 for 97,000. The funnel shows per-tier acceptance; the ledger notes the time cost.",
+   "source": "Direct routing and conditional escalation, https://mlsysbook.ai#L968-L1094; Gate errors and the decision to continue, https://mlsysbook.ai#L1095-L1119"
+  },
+  "Size capacity per resource boundary": {
+   "figure": "::fig[queue-price]",
+   "teaches": "Kingman wait rises from 7 seconds at 70 percent load to 27 at 90, a 3.9x increase for a 28.6 percent throughput gain, each waiting second leasing sandboxes at \\$0.002. The curve's acceleration near saturation is the teaching point.",
+   "source": "The price of queueing, https://mlsysbook.ai#L1229-L1353; Residence, service, and quota, https://mlsysbook.ai#L1124-L1228"
+  },
+  "Buy capacity or rent it: the break-even crossing": {
+   "proseOnly": "The crossing arithmetic is a single comparison of two hourly costs at one load; the prose carries it without a figure."
+  },
+  "Govern spend as a conserved quantity": {
+   "figure": "::fig[budget-ledger]",
+   "teaches": "Settled plus reserved plus free equals the \\$5 root across the tree. The stopped fuzz child's apparent free \\$1.65 hides true free \\$0.65 against the \\$1 pending invoice; the final ledger settles exactly once per charge. The tree diagram carries the conservation invariant.",
+   "source": "Budget conservation across descendants, https://mlsysbook.ai#L1483-L1622; Liability bounds and admission, https://mlsysbook.ai#L1467-L1482"
+  },
+  "Price the architecture, not the ideology": {
+   "proseOnly": "The three-architecture comparison is tabular arithmetic best carried by the combined-resolution derivation in prose."
+  },
+  "Read the bill as a design instrument": {
+   "proseOnly": "Synthesis closes the packet; no new mechanism needs a figure."
+  },
+  "The physics": {
+   "proseOnly": "Compare the quantities and conditions in a lookup table."
+  },
+  "Glossary": {
+   "proseOnly": "Look up a term encountered in the worked sections."
+  },
+  "\u2192 Ben's world": {
+   "proseOnly": "Apply the mechanisms to concrete engineering decisions."
+  },
+  "Open questions": {
+   "proseOnly": "Identify an experiment or evidence the chapter leaves open."
+  }
+ }
+}

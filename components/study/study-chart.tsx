@@ -7,10 +7,13 @@ import { Bar } from '@/components/charts/bar'
 import { Grid } from '@/components/charts/grid'
 import { XAxis } from '@/components/charts/x-axis'
 import { BarYAxis } from '@/components/charts/bar-y-axis'
+import { BarXAxis } from '@/components/charts/bar-x-axis'
 import { ChartTooltip } from '@/components/charts/tooltip/chart-tooltip'
 import { ChartKind, type StudyChart } from '@/lib/gen/study'
 import { IronLawExplorer } from './iron-law-explorer'
+import { XYFigure } from './study-xy-chart'
 import { useReducedMotion } from './use-reduced-motion'
+import { ScrollReveal } from '@/components/ui/scroll-reveal'
 
 /**
  * Renders a StudyChart (proto) onto the vendored bklit primitives in
@@ -20,7 +23,9 @@ import { useReducedMotion } from './use-reduced-motion'
 function StudyChartFigureInner({ chart }: { chart: StudyChart }) {
   if (chart.kind === ChartKind.IRON_LAW_EXPLORER) return <IronLawExplorer chart={chart} />
   if (chart.kind === ChartKind.LINE) return <LineFigure chart={chart} />
+  if (chart.kind === ChartKind.XY) return <XYFigure chart={chart} />
   if (chart.kind === ChartKind.BAR_STACKED) return <StackedBarFigure chart={chart} />
+  if (chart.kind === ChartKind.BAR_GROUPED) return <GroupedBarFigure chart={chart} />
   return null
 }
 
@@ -63,7 +68,7 @@ function LineFigure({ chart }: { chart: StudyChart }) {
     [chart],
   )
   return (
-    <div role="img" aria-label={`${chart.title}: line chart, ${chart.yLabel} over ${chart.xLabel}`}>
+    <ScrollReveal><div role="img" aria-label={`${chart.title}: line chart, ${chart.yLabel} over ${chart.xLabel}`}>
       <LineChart
         data={data}
         xDataKey="date"
@@ -78,7 +83,7 @@ function LineFigure({ chart }: { chart: StudyChart }) {
         <ChartTooltip />
       </LineChart>
       <SeriesLegend chart={chart} />
-    </div>
+    </div></ScrollReveal>
   )
 }
 
@@ -97,7 +102,7 @@ function StackedBarFigure({ chart }: { chart: StudyChart }) {
     [chart],
   )
   return (
-    <div role="img" aria-label={`${chart.title}: stacked bar chart in ${chart.yLabel}`}>
+    <ScrollReveal><div role="img" aria-label={`${chart.title}: stacked bar chart in ${chart.yLabel}`}>
       <BarChart
         data={data}
         xDataKey="name"
@@ -121,11 +126,48 @@ function StackedBarFigure({ chart }: { chart: StudyChart }) {
         <ChartTooltip />
       </BarChart>
       <SeriesLegend chart={chart} />
-    </div>
+    </div></ScrollReveal>
   )
 }
 
-export function SeriesLegend({ chart }: { chart: StudyChart }) {
+export function GroupedBarFigure({ chart }: { chart: StudyChart }) {
+  const reduced = useReducedMotion()
+  const data = useMemo(
+    () =>
+      chart.xPoints.map((name, i) => {
+        const row: Record<string, unknown> = { name }
+        for (const s of chart.series) row[s.key] = s.values[i]
+        return row
+      }),
+    [chart],
+  )
+  return (
+    <ScrollReveal><div role="img" aria-label={`${chart.title}: grouped bar chart in ${chart.yLabel}`}>
+      <BarChart
+        data={data}
+        xDataKey="name"
+        margin={{ top: 8, right: 12, bottom: 24, left: 8 }}
+        animationDuration={reduced ? 0 : 900}
+      >
+        <Grid horizontal />
+        {chart.series.map((s) => (
+          <Bar
+            key={s.key}
+            dataKey={s.key}
+            fill={s.color || undefined}
+            showValue
+            valueLabelFormatter={compactFmt}
+          />
+        ))}
+        <BarXAxis />
+        <ChartTooltip />
+      </BarChart>
+      <SeriesLegend chart={chart} />
+    </div></ScrollReveal>
+  )
+}
+
+function SeriesLegend({ chart }: { chart: StudyChart }) {
   return (
     <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-muted-foreground" aria-label="series legend">
       {chart.series.map((s) => (

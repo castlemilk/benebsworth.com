@@ -1,0 +1,28 @@
+<svg id="commitment-region-reorder" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" class="study-fig-fit" role="img" aria-label="Two columns compare naive and reordered publication plans: validation and staging move ahead of the publish pivot, so a caught defect never becomes public; expected loss falls from 480 to 134 dollars" aria-labelledby="comm-t"><style>.dark #commitment-region-reorder [fill="#202d3a"] { fill:#d7e2ef }
+.dark #commitment-region-reorder [stroke="#202d3a"] { stroke:#d7e2ef }
+.dark #commitment-region-reorder [fill="#236358"] { fill:#74cdb0 }
+.dark #commitment-region-reorder [stroke="#236358"] { stroke:#74cdb0 }
+.dark #commitment-region-reorder [fill="#49637a"] { fill:#9db4c8 }
+.dark #commitment-region-reorder [stroke="#49637a"] { stroke:#9db4c8 }
+.dark #commitment-region-reorder [fill="#8699aa"] { fill:#8ba0b3 }
+.dark #commitment-region-reorder [stroke="#8699aa"] { stroke:#8ba0b3 }
+.dark #commitment-region-reorder [fill="#984720"] { fill:#d98b5f }
+.dark #commitment-region-reorder [stroke="#984720"] { stroke:#d98b5f }
+.dark #commitment-region-reorder [fill="#f4f7fa"] { fill:#161e26 }
+.dark #commitment-region-reorder [stroke="#f4f7fa"] { stroke:#161e26 }</style><title id="comm-t">Hoisting checks ahead of the pivot prices the reorder</title><rect width="340" height="190" rx="10" fill="#f4f7fa"/>
+<g font-family="sans-serif" font-size="9" fill="#202d3a">
+<text x="80" y="20" text-anchor="middle">naive order</text><text x="250" y="20" text-anchor="middle">reordered</text></g>
+<g font-family="sans-serif" font-size="8">
+<rect x="24" y="30" width="112" height="20" rx="3" fill="#984720" opacity="0.8"/><text x="80" y="43" text-anchor="middle" fill="#f4f7fa">publish (pivot)</text>
+<rect x="24" y="56" width="112" height="20" rx="3" fill="#49637a" opacity="0.7"/><text x="80" y="69" text-anchor="middle" fill="#f4f7fa">validate signature</text>
+<rect x="24" y="82" width="112" height="20" rx="3" fill="#49637a" opacity="0.7"/><text x="80" y="95" text-anchor="middle" fill="#f4f7fa">release notes</text>
+<rect x="24" y="108" width="112" height="20" rx="3" fill="#984720" opacity="0.8"/><text x="80" y="121" text-anchor="middle" fill="#f4f7fa">notify (pivot)</text>
+<rect x="194" y="30" width="112" height="20" rx="3" fill="#236358" opacity="0.75"/><text x="250" y="43" text-anchor="middle" fill="#f4f7fa">validate locally</text>
+<rect x="194" y="56" width="112" height="20" rx="3" fill="#236358" opacity="0.75"/><text x="250" y="69" text-anchor="middle" fill="#f4f7fa">stage privately</text>
+<rect x="194" y="82" width="112" height="20" rx="3" fill="#984720" opacity="0.85"/><text x="250" y="95" text-anchor="middle" fill="#f4f7fa">publish (pivot)</text>
+<rect x="194" y="108" width="112" height="20" rx="3" fill="#49637a" opacity="0.7"/><text x="250" y="121" text-anchor="middle" fill="#f4f7fa">notify after evidence</text>
+</g>
+<text x="80" y="146" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#984720">defect escapes publicly</text>
+<text x="250" y="146" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#236358">nothing public before the pivot</text>
+<text x="170" y="168" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#202d3a">every check that can precede commitment does</text>
+<text x="170" y="183" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#49637a">$480 expected loss becomes $134 in the remediation scenario</text></svg>

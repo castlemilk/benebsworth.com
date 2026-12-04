@@ -9,13 +9,19 @@
     "id": "alpha-beta-map",
     "file": "alpha-beta-map.svg",
     "title": "Two regimes, one line",
-    "caption": "Message time T(n) = alpha + n/beta on log axes: the alpha floor rules below the crossover (75 KB on NDR), the beta slope rules above. The 4 KB control message lives on the flat part at 1.58 us; the 350 MB shard lives on the slope at 7.0 ms. Doubling beta halves the slope and leaves the floor untouched."
+    "caption": "Calculated with decimal bytes and the chapter’s NDR parameters. At 75 KB, startup and transfer each cost 1.5 µs. A 4 KB control message takes 1.58 µs and a 350 MB shard takes about 7.0 ms. The dashed 17 µs line is the separate measured NCCL collective floor."
   },
   {
     "id": "fattree-cut",
     "file": "fattree-cut.svg",
     "title": "Oversubscription prices the cut",
     "caption": "A two-tier fat-tree at radix 64 reaching 2,048 hosts at 1:1 (bisection 25.6 TB/s) versus the same leaves oversubscribed 4:1 (6.4 TB/s). Worst-case ring AllReduce crossing the cut: 0.20 s vs 0.80 s. The 2:1 middle still costs 23.1% of throughput and, on the book's \\$300M cluster, the 4:1 choice burns ~\\$142.1M."
+  },
+  {
+    "id": "torus-bisection",
+    "file": "torus-bisection.svg",
+    "title": "Counting both boundaries of a torus",
+    "caption": "The four-node ring isolates the two x-links crossing the partition. Every dot on the end face represents one such ring. The 16 × 16 end face in the chapter has 256 rings and 512 crossing links."
   },
   {
     "id": "incast-cascade",

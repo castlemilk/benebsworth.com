@@ -7,8 +7,26 @@ const nextConfig = {
   pageExtensions: ['ts', 'tsx', 'mdx'],
   images: { unoptimized: true },
   reactStrictMode: true,
+  // React Compiler: automatic memoization for client islands (quiz runner,
+  // audio player, chart tooltips). Client-only transform — server components
+  // are skipped by design in Next's integration.
+  reactCompiler: true,
+  typescript: {
+    // Type checking already gates twice outside the build: the pre-commit
+    // hook runs tsc on every commit and `task verify`/`task lint` run it
+    // standalone. The build's own pass costs ~18s of wall time on every
+    // build (including deploy builds) checking the same files with the same
+    // tsconfig — pure duplication. Export-time failures (bad MDX, missing
+    // demo exports) are unaffected: those surface during static generation
+    // regardless of this flag.
+    ignoreBuildErrors: true,
+  },
+
   experimental: {
     optimizePackageImports: ['lucide-react'],
+    // Persistent Turbopack compile cache across builds — the dominant build
+    // cost is compilation, and most modules don't change between builds.
+    turbopackFileSystemCacheForBuild: true,
   },
 }
 

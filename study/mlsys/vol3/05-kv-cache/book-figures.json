@@ -1,0 +1,32 @@
+[
+ {
+  "id": "paged-vs-static",
+  "file": "kv_paged_vs_static_margin.svg",
+  "title": "Paged versus Static Allocation",
+  "caption": "The book's comparison of paged incremental allocation against the stranded full-capacity reservation. Our treatment prices both in the 16x capacity multiplier."
+ },
+ {
+  "id": "radix-tree-architecture",
+  "file": "radix_prefix_tree_architecture.svg",
+  "title": "Radix Prefix Cache Architecture",
+  "caption": "The book's content-keyed radix tree with leaf-first eviction. Our treatment adds the compatibility-availability-permission test that decides whether a matched prefix is actually usable."
+ },
+ {
+  "id": "reload-vs-recompute",
+  "file": "kv_reload_vs_recompute_margin.svg",
+  "title": "Reload versus Recompute",
+  "caption": "The book's eviction-hierarchy comparison for paused state. Our equation prices the same trade: 62x undiscounted, 15.5x derated, with the burst-of-32-returns qualifier."
+ },
+ {
+  "id": "residency-tax",
+  "file": "kv_residency_tax_margin.svg",
+  "title": "The Residency Tax",
+  "caption": "The book's rendering of held memory as a GB-second cost. Our Little's-law treatment converts the same occupancy into a sustainable turn rate."
+ },
+ {
+  "id": "chunked-prefill-timeline",
+  "file": "chunked_prefill_scheduling_timeline.svg",
+  "title": "Chunked Prefill Scheduling",
+  "caption": "The book's scheduling timeline: monolithic prefill blocking decodes versus chunks interleaving with them. The 7.8x gap-ratio improvement is the same arithmetic."
+ }
+]

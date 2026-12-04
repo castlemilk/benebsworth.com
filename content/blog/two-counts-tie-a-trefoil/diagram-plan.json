@@ -1,0 +1,13 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Walk both directions at once": {
+      "figure": "./hero.webp",
+      "teaches": "A torus admits two independent directions of travel.",
+      "source": "https://mathworld.wolfram.com/TorusKnot.html"
+    },
+    "Test the first possible return": {
+      "proseOnly": "Coprime counts keep the trace from closing early. The worked example uses the equations beside the text."
+    }
+  }
+}

@@ -1,0 +1,5 @@
+/* The SPEC-01 hardware skin is only used inside <Hardware> on the
+   knowledge console. Kept out of globals.css so the other 900+ pages
+   don't ship ~400KB of unused component skin. The layer(components)
+   ordering against Tailwind is preserved from the original global import. */
+@import "@ui-sdk/core/web.css" layer(components);

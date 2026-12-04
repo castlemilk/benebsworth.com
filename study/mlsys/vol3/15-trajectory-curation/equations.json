@@ -1,0 +1,161 @@
+[
+ {
+  "id": "split-straddle",
+  "number": 1,
+  "title": "Random-split task survival",
+  "latex": "P_{\\mathrm{whole}} = f^{k} + (1-f)^{k}",
+  "caption": "A task stays on one side of a random trace split only if every one of its k attempts lands there together. With 8 attempts at an 80/20 split the survival probability is 0.1678, so 83.2 percent of tasks straddle and the test measures recall of solved siblings.",
+  "symbols": [
+   {
+    "symbol": "P_{\\mathrm{whole}}",
+    "name": "whole-task probability",
+    "meaning": "probability that every attempt of one task lands in the same partition"
+   },
+   {
+    "symbol": "f",
+    "name": "training fraction",
+    "meaning": "probability that one independently assigned trace enters training"
+   },
+   {
+    "symbol": "k",
+    "name": "attempts per task",
+    "meaning": "independent rollouts collected on the same underlying fixture"
+   }
+  ]
+ },
+ {
+  "id": "lsh-candidate",
+  "number": 2,
+  "title": "Banded retrieval probability",
+  "latex": "P_{\\mathrm{cand}} = 1 - \\left(1 - J^{r}\\right)^{b}",
+  "caption": "A pair becomes a review candidate when every row of at least one band matches. The S-shaped curve has its knee near (1/b)^(1/r); with 32 bands of 4 rows it retrieves 87.3 percent of pairs at Jaccard 0.5 and virtually all at 0.8.",
+  "symbols": [
+   {
+    "symbol": "P_{\\mathrm{cand}}",
+    "name": "candidate probability",
+    "meaning": "probability that banding presents a pair for review"
+   },
+   {
+    "symbol": "J",
+    "name": "Jaccard similarity",
+    "meaning": "intersection over union of the two feature sets"
+   },
+   {
+    "symbol": "r",
+    "name": "rows per band",
+    "meaning": "signature components that must all match within one band"
+   },
+   {
+    "symbol": "b",
+    "name": "band count",
+    "meaning": "independent chances for a pair to collide"
+   }
+  ]
+ },
+ {
+  "id": "cost-per-rejection",
+  "number": 3,
+  "title": "Admission order rule",
+  "latex": "\\frac{t_A}{1 - p_A} < \\frac{t_B}{1 - p_B}",
+  "caption": "For independent fixed-cost predicates, running A before B is cheaper exactly when A has the lower cost per rejection. Any adjacent pair violating the inequality can be profitably swapped, so the optimal cascade orders checks by ascending cost per rejection at an unchanged admitted set.",
+  "symbols": [
+   {
+    "symbol": "t_A",
+    "name": "slot time",
+    "meaning": "expected verifier seconds the check occupies when reached"
+   },
+   {
+    "symbol": "p_A",
+    "name": "conditional pass probability",
+    "meaning": "probability the check passes given all earlier checks passed"
+   },
+   {
+    "symbol": "1 - p_A",
+    "name": "rejection probability",
+    "meaning": "probability the check ends the route for a candidate that reaches it"
+   }
+  ]
+ },
+ {
+  "id": "informative-fraction",
+  "number": 4,
+  "title": "Informative-task fraction",
+  "latex": "\\Phi(p, k) = 1 - (1-p)^{k} - p^{k}",
+  "caption": "The fraction of fixtures whose batch contains at least one success and at least one failure. It is symmetric in p and 1-p, peaks at middle difficulty (0.992 at p = 0.5, k = 8), and falls to 0.337 at both 0.05 and 0.95, so easy and hopeless fixtures burn attempts without contrast.",
+  "symbols": [
+   {
+    "symbol": "\\Phi",
+    "name": "informative fraction",
+    "meaning": "share of fixtures carrying within-group contrast"
+   },
+   {
+    "symbol": "p",
+    "name": "per-attempt pass probability",
+    "meaning": "success rate of the current policy on this fixture"
+   },
+   {
+    "symbol": "k",
+    "name": "attempts per fixture",
+    "meaning": "independent rollouts in one collection batch"
+   }
+  ]
+ },
+ {
+  "id": "staging-exhaustion",
+  "number": 5,
+  "title": "Staging exhaustion time",
+  "latex": "T_{\\mathrm{full}} = \\frac{C}{\\left(\\lambda - W/\\tau\\right) R_{\\max}}",
+  "caption": "When a fixture defect drives every verifier to its hard timeout, service capacity collapses from W/mean-service to W/timeout and staging fills at the net rate times the per-record ceiling. The illustrative fleet exhausts 32 GB in 216 seconds despite 0.75 nominal utilization.",
+  "symbols": [
+   {
+    "symbol": "T_{\\mathrm{full}}",
+    "name": "exhaustion time",
+    "meaning": "seconds until an initially empty store is fully reserved"
+   },
+   {
+    "symbol": "C",
+    "name": "staging capacity",
+    "meaning": "total reservable bytes in the staging pool"
+   },
+   {
+    "symbol": "\\lambda",
+    "name": "arrival rate",
+    "meaning": "completed rollouts reaching assessment per second"
+   },
+   {
+    "symbol": "W/\\tau",
+    "name": "degraded service capacity",
+    "meaning": "verifier slots divided by the hard timeout, records per second"
+   },
+   {
+    "symbol": "R_{\\max}",
+    "name": "record ceiling",
+    "meaning": "maximum payload each admission reserves"
+   }
+  ]
+ },
+ {
+  "id": "cost-per-artifact",
+  "number": 6,
+  "title": "Cost per emitted artifact",
+  "latex": "c_{\\mathrm{artifact}} = \\frac{C_{\\mathrm{cohort}}}{N_{\\mathrm{emitted}}} = \\frac{c_{\\mathrm{attempt}}}{y_{\\mathrm{emit}}}",
+  "caption": "Every initiated attempt is charged whether or not it reaches the manifest, so the unit price equals attempt cost divided by emission yield. In the cohort scenario 500 attempts at 300 dollars emit 15 artifacts: 20 dollars each, halving to 10 if the yield doubles. Yield, not compute, is the lever.",
+  "symbols": [
+   {
+    "symbol": "C_{\\mathrm{cohort}}",
+    "name": "cohort cost",
+    "meaning": "fully accounted spend across generation, verification, review, and storage"
+   },
+   {
+    "symbol": "N_{\\mathrm{emitted}}",
+    "name": "emitted artifacts",
+    "meaning": "artifacts emitted for one consumer by the accounting cutoff"
+   },
+   {
+    "symbol": "y_{\\mathrm{emit}}",
+    "name": "emission yield",
+    "meaning": "emitted artifacts per initiated attempt, caps and pending included"
+   }
+  ]
+ }
+]

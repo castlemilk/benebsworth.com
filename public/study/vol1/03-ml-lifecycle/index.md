@@ -4,7 +4,10 @@ source: "Machine Learning Systems, Vijay Janapa Reddi (Harvard CS249r), CC-BY-NC
 book_url: "https://mlsysbook.ai/vol1/03_ml_lifecycle/03_ml_lifecycle.html"
 canonical_url: "https://benebsworth.com/study/vol1/03-ml-lifecycle/"
 ---
+
 # ML Lifecycle: Study Packet
+
+On day 153 of the project, someone writes down for the first time that the target device has 500 MB of memory. The model already needs 620. Everything until that day was green. What did the sentence cost?
 
 *Working through Machine Learning Systems (Reddi, Harvard CS249r, mlsysbook.ai, CC-BY-NC-SA 4.0).
 Chapter 3 of Volume I: the six-stage loop, constraint propagation, and the contracts that carry artifacts between stages.*

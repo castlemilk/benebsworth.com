@@ -42,7 +42,7 @@ export async function invokeCodex({ model, effort, prompt }) {
     ];
     const stdout = await new Promise((resolve, reject) => {
       const child = execFile('codex', args, {
-        cwd, timeout: 5 * 60_000, killSignal: 'SIGKILL', maxBuffer: 16 * 1024 * 1024,
+        cwd, timeout: Number(process.env.STUDY_ENGINE_CALL_TIMEOUT_MS ?? 5 * 60_000), killSignal: 'SIGKILL', maxBuffer: 16 * 1024 * 1024,
       }, (error, stdout, stderr) => {
         if (error) {
           const details = stderr.trim().slice(-1200);

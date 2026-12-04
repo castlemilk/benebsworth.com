@@ -1,0 +1,27 @@
+# Sources
+
+All checked 2026-12-02. Bibliographic data from Crossref; DOI resolution via doi.org.
+
+| Source | URL | Status | Claim it supports |
+| --- | --- | --- | --- |
+| H. A. Jahn, E. Teller, "Stability of polyatomic molecules in degenerate electronic states. I. Orbital degeneracy", Proc. R. Soc. Lond. A 161, 220–235 (1937) | https://doi.org/10.1098/rspa.1937.0142 | Verified | A non-linear molecule in an orbitally degenerate state has a linearly splitting distortion. |
+| H. C. Longuet-Higgins, U. Öpik, M. H. L. Pryce, R. A. Sack, "Studies of the Jahn-Teller effect. II. The dynamical problem", Proc. R. Soc. Lond. A 244, 1–16 (1958) | https://doi.org/10.1098/rspa.1958.0022 | Verified (citation); content from memory | Double-valued electronic factor; half-odd-integer pseudorotation quantum number. |
+| G. Herzberg, H. C. Longuet-Higgins, "Intersection of potential energy surfaces in polyatomic molecules", Discuss. Faraday Soc. 35, 77–82 (1963) | https://doi.org/10.1039/DF9633500077 | Verified (last page from one index only) | Sign change of the electronic wavefunction around a conical intersection. |
+| M. V. Berry, "Quantal phase factors accompanying adiabatic changes", Proc. R. Soc. Lond. A 392, 45–57 (1984) | https://doi.org/10.1098/rspa.1984.0023 | Verified | General geometric phase; half-solid-angle rule used in the opened-cone callout. |
+| J. W. Zwanziger, E. R. Grant, "Topological phase in molecular bound states: Application to the E⊗e system", J. Chem. Phys. 87, 2954–2964 (1987) | https://doi.org/10.1063/1.453083 | Verified; abstract states the three extra degeneracies "lie on a radius ρ=2k/g" | Three outer intersections. |
+| I. B. Bersuker, The Jahn-Teller Effect, Cambridge University Press (2006) | https://doi.org/10.1017/CBO9780511524769 | Book verified; text NOT viewed | Equation 5 and the well, saddle and barrier formulas. |
+| H. Koizumi, I. B. Bersuker, "Multiconical intersections and nondegenerate ground state in E⊗e Jahn-Teller systems", Phys. Rev. Lett. 83, 3009–3012 (1999) | https://doi.org/10.1103/PhysRevLett.83.3009 | Verified (abstract) | Strong quadratic coupling: tunnelling path around four cones, non-degenerate ground state. Cited in prose without a link. |
+| G. Delacrétaz, E. R. Grant, R. L. Whetten, L. Wöste, J. W. Zwanziger, "Fractional quantization of molecular pseudorotation in Na₃", Phys. Rev. Lett. 56, 2598–2601 (1986) | https://doi.org/10.1103/PhysRevLett.56.2598 | Verified | First experimental claim, Na₃ B state. |
+| W. E. Ernst, S. Rakowsky, "Integer quantization of the pseudorotational motion in Na₃ B", Phys. Rev. Lett. 74, 58–61 (1995) | https://doi.org/10.1103/PhysRevLett.74.58 | Verified (abstract) | B-state band reassigned with integer quantisation. |
+| H. von Busch et al., "Unambiguous proof for Berry's phase in the sodium trimer: analysis of the transition A ²E″ ← X ²E′", Phys. Rev. Lett. 81, 4584–4587 (1998) | https://doi.org/10.1103/PhysRevLett.81.4584 | Verified (Crossref + APS abstract, second reader) | The A ← X band is reproduced only with a geometric phase of π imposed (in both states), so the essay says "a different band", not "a different state". The erratum the author listed was not checked and is not cited. |
+| J. Schön, H. Köppel, "Geometric phases and quantum dynamics in spin–orbit coupled systems", J. Chem. Phys. 108, 1503–1513 (1998) | https://doi.org/10.1063/1.475522 | Verified (Crossref record and abstract, second reader) | Spin-orbit plus vibronic coupling gives a geometric phase varying smoothly between 0 and π. Sources the warning callout. |
+| H. Köppel, lecture notes "B.5 The theorem of Jahn and Teller", Universität Heidelberg (WS 2013/14) | https://www.pci.uni-heidelberg.de/tc/usr/horst/Vorlesungen/WS_13_14/Sec-B5-JT.pdf | Read (second reader); not cited in the essay | Convention check: off-diagonal element kρe^{iχ} + ½gρ²e^{−2iχ}, V = ½ωρ² ± √(k²ρ² + ¼g²ρ⁴ + gkρ³cos 3χ). |
+
+## Flags
+
+- **Bersuker's own text was not accessible.** The form of equation 5 and ρ = F/(K−2G), E = F²/2(K−2G), δ = 4E·G/(K+2G) were confirmed through Abtew et al., Phys. Rev. Lett. 107, 146403 (2011), Eq. (2), which credits Bersuker 2006, and independently derived and tested here. No equation numbers or quotations from the book are used.
+- **Outer cones at ρ = F/G.** This is the essay's own algebra from equation 5 (tested numerically). In the standard k, g notation the quadratic term carries a factor ½ (Köppel's notes above: kρe^{iχ} + ½gρ²e^{−2iχ}), so F = k, G = g/2 and F/G = 2k/g, the radius in Zwanziger and Grant's abstract. Their paper body was still not viewed, so the essay says "in their notation the radius reads 2k/g" and no more. A model test pins the correspondence.
+- **Longuet-Higgins et al. 1958 content** (half-odd-integer quantum numbers) is stated from general knowledge of the paper; the paper body was not read.
+- **Spin-orbit coupling** (resolved in review). The callout no longer says that spin-orbit coupling "is" an mσy term per spin projection. It presents mσy as a term that makes the Hamiltonian complex, and cites Schön and Köppel (1998) for the statement that spin-orbit coupling moves the phase smoothly between π and 0. The 52.7° figure is this essay's calculation from Berry's rule (tested).
+- **Na₃ geometry** (obtuse ground state, Martin and Davidson 1978) was checked but an 80° apex figure was weakly supported, so the essay quotes no Na₃ geometry or numbers.
+- The Lab explainer links Herzberg and Longuet-Higgins (1963) only.

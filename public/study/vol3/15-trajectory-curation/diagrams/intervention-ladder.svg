@@ -1,0 +1,32 @@
+<svg id="intervention-ladder" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 521" role="img" aria-labelledby="study-svg-intervention-ladder-title" aria-describedby="study-svg-intervention-ladder-desc" class="study-fig-fit" font-family="system-ui, sans-serif">
+  <title id="study-svg-intervention-ladder-title">Two system fixes leave 300 behavioral failures</title>
+  <desc id="study-svg-intervention-ladder-desc">In the illustrative monthly cohort, the schema and sandbox fixes address 2,700 of 3,000 failures. The all-failure training run costs about $58.48. The justified residual run costs about $5.85. Probe context: Restore missing evidence and rerun the same task. Then Probe the schema: Supplying the required field addresses 2,100 failures. Then Probe the runtime: Repairing sandbox startup addresses a further 600 failures. Then Test supervised tuning: Use verified demonstrations for recurring decisions in the 300 residual cases. Then Test reinforcement: Explore fresh continuations when a verified grader can score the objective.</desc>
+  <g font-family="ui-monospace, monospace">
+  <rect x="3" y="3" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="27" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Probe context</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="47">Restore missing evidence and rerun</tspan>
+    <tspan x="19" y="64">the same task.</tspan></text>
+  <path d="M172 84v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="104" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="128" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Probe the schema</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="148">Supplying the required field</tspan>
+    <tspan x="19" y="165">addresses 2,100 failures.</tspan></text>
+  <path d="M172 185v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="205" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="229" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Probe the runtime</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="249">Repairing sandbox startup addresses</tspan>
+    <tspan x="19" y="266">a further 600 failures.</tspan></text>
+  <path d="M172 286v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="306" width="338" height="94" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="330" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Test supervised tuning</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="350">Use verified demonstrations for</tspan>
+    <tspan x="19" y="367">recurring decisions in the 300</tspan>
+    <tspan x="19" y="384">residual cases.</tspan></text>
+  <path d="M172 404v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="424" width="338" height="94" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="448" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Test reinforcement</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="468">Explore fresh continuations when a</tspan>
+    <tspan x="19" y="485">verified grader can score the</tspan>
+    <tspan x="19" y="502">objective.</tspan></text>
+  </g>
+</svg>

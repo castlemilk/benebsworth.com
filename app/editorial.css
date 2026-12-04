@@ -82,8 +82,8 @@ a:focus-visible>.folio-entry{outline:2px solid var(--blog);outline-offset:4px}
 .annotation-layout:not(:has([data-annotation-note])){grid-template-columns:minmax(0,1fr)}
 
 /* Red editorial handwriting and annotations, independent of diagram ink. */
-.research-article,.folio-archive,.folio-study,.lab-discovery{--folio-handwriting:#b32624}
-.dark .research-article,.dark .folio-archive,.dark .lab-discovery{--folio-handwriting:#ffaaa5}
+.research-article,.folio-archive,.folio-study,.lab-discovery,.study-chapter{--folio-handwriting:#b32624}
+.dark .research-article,.dark .folio-archive,.dark .lab-discovery,.dark .study-chapter{--folio-handwriting:#ffaaa5}
 .folio-study .handwritten-note,.research-article .handwritten-note,.folio-focus-note,.folio-note-label,.folio-note[data-kind=caution] .folio-note-label,.folio-archive-note>p{color:var(--folio-handwriting,#b32624)}
 
 /* Sketch marks share the note ink; scientific SVG strokes retain their own colours. */
@@ -522,3 +522,19 @@ a.ao-eq:focus-visible{outline:2px solid var(--ao-a);outline-offset:2px}
    the right margin like marginalia, so wide studies keep the >=896px their
    layouts need (e2e/article-reading-canvas.spec.ts, memory-chip-ecosystem). */
 @media(min-width:1024px){.folio-article-grid{margin-right:calc(min(0px, (72rem - 100vw)/2 + 1rem));grid-template-columns:minmax(0,1fr) 11rem;gap:2.5rem}}
+
+/* Opening-question hook card on study chapter pages: structural rules, no
+   tinted fill — the editorial counterpart to the page's learning chrome. */
+.study-opening-question{margin-top:1.4rem;padding:1.35rem 0 1.5rem;border-block:1px solid var(--color-border)}
+.study-opening-question-label{margin:0 0 .65rem;font-family:'Folio Hand',cursive;font-size:1.45rem;line-height:1.2;color:var(--folio-handwriting,#b32624)}
+.study-opening-question-text{margin:0;max-width:52ch;font-family:'Folio Serif',Georgia,serif;font-style:italic;font-weight:450;font-size:clamp(1.3rem,2.3vw,1.65rem);line-height:1.42;letter-spacing:-.012em;color:var(--color-fg)}
+@media print{.study-opening-question{break-inside:avoid}}
+
+/* Elsewhere — the homepage's secondary section index. Links read as part of
+   the editorial system: condensed caps for the destination, serif-lede-sized
+   description, rule lines matching the reading entries. */
+.elsewhere-list{list-style:none;margin:0;padding:0}
+.elsewhere-list li{display:flex;align-items:baseline;gap:1.2rem;padding:.85rem 0;border-top:1px solid var(--border);flex-wrap:wrap}
+.elsewhere-list li:last-child{border-bottom:1px solid var(--border)}
+.elsewhere-list a{font:550 1.05rem/1.4 'Folio Condensed',sans-serif;letter-spacing:.01em;text-decoration:underline;text-underline-offset:.3em;min-width:7rem;min-height:44px;display:inline-flex;align-items:center}
+.elsewhere-list span{flex:1;min-width:16rem;font-size:.95rem;line-height:1.55;color:var(--muted-foreground)}

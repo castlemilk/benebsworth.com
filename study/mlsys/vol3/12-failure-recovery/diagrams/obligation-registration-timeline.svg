@@ -1,0 +1,30 @@
+<svg id="obligation-registration-timeline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" class="study-fig-fit" role="img" aria-label="A timeline: cleanup template registered unbound, then forward dispatch, then evidence arrives, then the environment identifier binds; the crash window opens if registration waits for the reply" aria-labelledby="obli-t"><style>.dark #obligation-registration-timeline [fill="#202d3a"] { fill:#d7e2ef }
+.dark #obligation-registration-timeline [stroke="#202d3a"] { stroke:#d7e2ef }
+.dark #obligation-registration-timeline [fill="#236358"] { fill:#74cdb0 }
+.dark #obligation-registration-timeline [stroke="#236358"] { stroke:#74cdb0 }
+.dark #obligation-registration-timeline [fill="#49637a"] { fill:#9db4c8 }
+.dark #obligation-registration-timeline [stroke="#49637a"] { stroke:#9db4c8 }
+.dark #obligation-registration-timeline [fill="#8699aa"] { fill:#8ba0b3 }
+.dark #obligation-registration-timeline [stroke="#8699aa"] { stroke:#8ba0b3 }
+.dark #obligation-registration-timeline [fill="#984720"] { fill:#d98b5f }
+.dark #obligation-registration-timeline [stroke="#984720"] { stroke:#d98b5f }
+.dark #obligation-registration-timeline [fill="#f4f7fa"] { fill:#161e26 }
+.dark #obligation-registration-timeline [stroke="#f4f7fa"] { stroke:#161e26 }</style><title id="obli-t">Register the cleanup before the effect, bind the handle on evidence</title><rect width="340" height="190" rx="10" fill="#f4f7fa"/>
+<path d="M30 30h290" stroke="#8699aa" stroke-width="1.5" fill="none"/>
+<g font-family="sans-serif" font-size="8" fill="#49637a">
+<rect x="30" y="40" width="86" height="26" rx="4" fill="none" stroke="#236358" stroke-width="1.5"/>
+<text x="73" y="51" text-anchor="middle" fill="#236358">cleanup template</text><text x="73" y="61" text-anchor="middle" fill="#236358">registered, unbound</text>
+<rect x="128" y="40" width="62" height="26" rx="4" fill="none" stroke="#984720" stroke-width="1.5"/>
+<text x="159" y="51" text-anchor="middle" fill="#984720">forward</text><text x="159" y="61" text-anchor="middle" fill="#984720">dispatch</text>
+<rect x="202" y="40" width="62" height="26" rx="4" fill="none" stroke="#49637a" stroke-width="1.5"/>
+<text x="233" y="51" text-anchor="middle" fill="#49637a">evidence</text><text x="233" y="61" text-anchor="middle" fill="#49637a">arrives</text>
+<rect x="276" y="40" width="50" height="26" rx="4" fill="none" stroke="#236358" stroke-width="1.5"/>
+<text x="301" y="51" text-anchor="middle" fill="#236358">binding</text><text x="301" y="61" text-anchor="middle" fill="#236358">env id</text>
+</g>
+<path d="M233 66v14h68v-6" stroke="#236358" stroke-width="1.2" stroke-dasharray="3 2" fill="none"/>
+<rect x="200" y="96" width="126" height="18" rx="3" fill="#984720" opacity="0.18"/>
+<text x="196" y="109" text-anchor="start" font-family="sans-serif" font-size="8" fill="#984720">registration must precede dispatch</text>
+<g font-family="sans-serif" font-size="10" fill="#202d3a">
+<text x="24" y="140">the obligation precedes the effect it cleans up;</text>
+<text x="24" y="156">the endpoint-generated handle is bound</text>
+<text x="24" y="172">only when correlated evidence supports it</text></g></svg>

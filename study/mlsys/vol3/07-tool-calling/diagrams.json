@@ -1,0 +1,50 @@
+[
+  {
+    "id": "restart-round-trip",
+    "title": "What the next turn learns about the staging restart",
+    "caption": "The return path preserves the original proposal and associates the timeout with that attempt, so the next turn sees an unresolved restart.",
+    "file": "restart-round-trip.svg"
+  },
+  {
+    "id": "revision-at-commit",
+    "title": "The same patch proposal meets two different revisions",
+    "caption": "Both proposals were prepared from r17. The revision at commit determines whether the replacement proceeds.",
+    "file": "revision-at-commit.svg"
+  },
+  {
+    "id": "delayed-restart-overtaken",
+    "title": "A delayed restart is overtaken by its retry",
+    "caption": "In this illustrative ordering, the probe sees the container before either request arrives. B restarts it first, then the original request A restarts it again.",
+    "file": "delayed-restart-overtaken.svg"
+  },
+  {
+    "id": "retained-log-and-visible-slices",
+    "title": "The model sees two slices of one retained log",
+    "caption": "With the assumed 100 KiB retained and 16 KiB sent, the middle 84 KiB remains available for inspection under the applicable retention and access policy.",
+    "file": "retained-log-and-visible-slices.svg"
+  },
+  {
+    "id": "pending-check-context-cost",
+    "title": "Inference input spent before a five-minute job finishes",
+    "caption": "This hypothetical compares pending-state detection only. Each of 59 model checks reads 32,768 input tokens. Runtime polling and completion events use zero model input tokens until resumption, while the control plane still handles status or event traffic.",
+    "file": "pending-check-context-cost.svg"
+  },
+  {
+    "id": "catalog-metric-comparison",
+    "title": "Tool-name accuracy leaves the repair outcome unresolved",
+    "caption": "The 12-tool and one-tool catalogs are illustrative alternatives. Compare them on the same repair tasks and measure verified completion, side effects, and recovery cost.",
+    "file": "catalog-metric-comparison.svg"
+  },
+  {
+    "id": "same-point-different-dialog",
+    "title": "The same click point lands on a different container",
+    "caption": "The dialogs are schematic. Their hit points represent the same screen coordinates, (640, 420). A focus change brings production to that point, so the adapter holds the click.",
+    "file": "same-point-different-dialog.svg"
+  },
+  {
+    "id": "github-mcp-task-grant",
+    "title": "The private-repository read needed a task-grant check",
+    "caption": "In the GitHub MCP leak, the first private-repository read was schema-valid and within the credential's reach. The enforced path shows where a task-level check would have stopped the read.",
+    "file": "github-mcp-task-grant.svg"
+  }
+]

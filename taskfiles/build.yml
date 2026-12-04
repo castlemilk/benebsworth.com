@@ -57,6 +57,7 @@ tasks:
       - study/mlsys/**/*
       - study/research/**/*
       - public/**/*
+      - exclude: public/knowledge-data/**/*
       - exclude: public/blog/*/index.md
       - exclude: public/lab-data/**/*
       - exclude: public/artwork/grounded/**/*
@@ -66,6 +67,8 @@ tasks:
       - tsconfig.json
       - package.json
       - package-lock.json
+      - vendor/loom-core-*.tgz
+      - scripts/index-knowledge.mts
       - taskfiles/build.yml
       - scripts/og-rewrite.mjs
       - scripts/build-search.mts
@@ -77,12 +80,14 @@ tasks:
     generates:
       - '{{.OUT_DIR}}/index.html'
       - '{{.OUT_DIR}}/pagefind/pagefind.js'
+      - '{{.OUT_DIR}}/knowledge-data/catalog.json'
     method: checksum
     cmds:
       - task: gen:grounded
       - task: gen:md
       - task: gen:study-md
       - task: gen:outputs
+      - task: :knowledge:index
       - '{{.BIN}}/next build'
       - task: post
 
@@ -93,15 +98,27 @@ tasks:
       wrong in a running app, or before any production deploy where you want
       zero ambiguity about what is in out/.
 
-      Clears BOTH .next and out/ — clearing only .next/cache does not reliably
-      evict stale chunks. Runs generation before rebuilding so a fresh checkout
-      includes fixed artwork, Markdown siblings and benchmark output assets.
+      Clears out/ only — correctness lives there (see the cmds for why .next
+      stays). For a genuinely cold checkout with no .next at all this is the
+      same pipeline, just with a cold compile. Runs generation before
+      rebuilding so a fresh checkout includes fixed artwork, Markdown
+      siblings and benchmark output assets.
     cmds:
-      - rm -rf .next {{.OUT_DIR}}
+      # Correctness lives in out/, speed lives in .next — so clean means
+      # deleting ONLY out/. Every build already rewrites out/ completely, so
+      # a fresh out/ contains exactly this working tree: no stale pages, no
+      # orphan chunks. .next stays fully intact because the Turbopack cache
+      # is content-addressed and self-validating, and measured builds show
+      # compile dropping from ~70-100s to ~3s when its session state survives
+      # (deleting any of .next beyond the cache degrades it to partial
+      # revalidation). If output is ever suspect, `rm -rf .next out` by hand
+      # and accept a cold ~5 minute compile.
+      - rm -rf {{.OUT_DIR}}
       - task: gen:grounded
       - task: gen:md
       - task: gen:study-md
       - task: gen:outputs
+      - task: :knowledge:index
       - '{{.BIN}}/next build'
       - task: post
 

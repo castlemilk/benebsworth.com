@@ -1,0 +1,32 @@
+[
+ {
+  "id": "hnsw-routing",
+  "file": "hnsw_hierarchical_routing.svg",
+  "title": "HNSW Hierarchical Routing",
+  "caption": "The book's layered proximity-graph traversal: greedy descent through sparse upper layers, then a careful beam search in the dense base layer. Our treatment prices what the index saves against the exact scan's 307.2 ms floor and what its maintenance costs on every write."
+ },
+ {
+  "id": "wal-flow",
+  "file": "episodic_wal_flow.svg",
+  "title": "Write-Ahead Memory Flow",
+  "caption": "The book's write path: admission checks and durable commit before any derived index hears about the mutation. Ordering is what makes coordinated exclusion possible; the 220,000x write-path ratio is what makes it cheap."
+ },
+ {
+  "id": "access-prefilter",
+  "file": "retrieval_access_control_prefilter.svg",
+  "title": "Access-Aware Index Traversal",
+  "caption": "The book's scope-filtering dilemma in an HNSW graph: pre-filtering can stall the greedy walk at masked boundaries, post-filtering can return an empty set. Our treatment connects the fallback decision back to the exact-scan feasibility screen."
+ },
+ {
+  "id": "rrf-fusion",
+  "file": "vol3_ch06_hnsw_rrf.svg",
+  "title": "Hybrid Retrieval and Reciprocal Rank Fusion",
+  "caption": "The book's hybrid architecture: lexical and dense candidates joined on full identity, then fused by rank rather than raw score. The worked RRF example in the packet shows why document A wins on two second-place finishes."
+ },
+ {
+  "id": "memory-stack",
+  "file": "episodic_memory_stack.svg",
+  "title": "The Episodic Memory Stack",
+  "caption": "The book's layered view of agent memory from durable sources through indexes to the staged payload. Our treatment prices each layer separately: roles, contract, matching method, write lifecycle, and invalidation cascade."
+ }
+]

@@ -2,6 +2,7 @@
 title: "Sustainable AI"
 chapter: "vol2/15"
 description: "Power is a hard physical ceiling that capital cannot bypass, and efficiency per task is not fleet energy. Sustainable AI is the accounting discipline that makes both facts measurable: fixed boundaries, lifecycle carbon, and an absolute budget that rebound cannot erode."
+openingQuestion: "A hyperscaler plans a 500 MW campus. The utility caps the interconnection at 320 MW for three years, and the capital to buy the electricity exists several times over. Why doesn't the money matter?"
 ---
 
 ## Thesis

@@ -4,7 +4,10 @@ source: "Machine Learning Systems, Vijay Janapa Reddi (Harvard CS249r), CC-BY-NC
 book_url: "https://mlsysbook.ai/vol2/07_fault_tolerance/07_fault_tolerance.html"
 canonical_url: "https://benebsworth.com/study/vol2/07-fault-tolerance/"
 ---
+
 # Fault Tolerance: Study Packet
+
+One GPU fails every 50,000 hours. A 10,000-GPU cluster therefore expects a failure every five hours, and each minute unnoticed costs about $340 in idle compute. The resumable checkpoint is 2.45 TB. How often should the run save itself?
 
 ## Thesis
 
@@ -40,13 +43,56 @@ The 10,000-GPU cascade lands near **3.9 hours** *(why it matters: Series systems
 
 **GPU-only MTBF vs fleet size**
 
-| accelerators in the job | hours between GPU failures (50,000 h MTTF / N) |
+| accelerators in the job | GPU-only MTBF |
 |---|---|
-| 1,000 | 50 |
-| 2,000 | 25 |
-| 4,000 | 12.5 |
-| 8,000 | 6.25 |
-| 10,000 | 5 |
+| 1000 | 50 |
+| 1061 | 47.13 |
+| 1126 | 44.4 |
+| 1195 | 41.84 |
+| 1269 | 39.4 |
+| 1346 | 37.15 |
+| 1429 | 34.99 |
+| 1517 | 32.96 |
+| 1610 | 31.06 |
+| 1708 | 29.27 |
+| 1813 | 27.58 |
+| 1924 | 25.99 |
+| 2042 | 24.49 |
+| 2167 | 23.07 |
+| 2300 | 21.74 |
+| 2441 | 20.48 |
+| 2591 | 19.3 |
+| 2750 | 18.18 |
+| 2918 | 17.14 |
+| 3097 | 16.14 |
+| 3287 | 15.21 |
+| 3488 | 14.33 |
+| 3702 | 13.51 |
+| 3929 | 12.73 |
+| 4170 | 11.99 |
+| 4426 | 11.3 |
+| 4697 | 10.65 |
+| 4985 | 10.03 |
+| 5290 | 9.45 |
+| 5615 | 8.9 |
+| 5959 | 8.39 |
+| 6324 | 7.91 |
+| 6712 | 7.45 |
+| 7123 | 7.02 |
+| 7560 | 6.61 |
+| 8023 | 6.23 |
+| 8515 | 5.87 |
+| 9037 | 5.53 |
+| 9591 | 5.21 |
+| 10179 | 4.91 |
+| 10803 | 4.63 |
+| 11465 | 4.36 |
+| 12168 | 4.11 |
+| 12914 | 3.87 |
+| 13706 | 3.65 |
+| 14546 | 3.44 |
+| 15438 | 3.24 |
+| 16384 | 3.05 |
 
 *The 50,000 h per-GPU MTTF divided by fleet size: a job's expected GPU-failure cadence halves with every doubling. The full-system cascade (PCIe, NIC, power shares) lands lower still — about 3.9 h at 10,000 — and measured production cadences sit near 3.1 h on 16,384 GPUs.*
 

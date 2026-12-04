@@ -199,7 +199,12 @@ function processChapter(volDir, slugDir) {
     }
   }
 
-  writeFileSync(join(outDir, 'index.md'), md)
+  // Write only when content actually changed: an unconditional rewrite bumps
+  // the mtime, which invalidates downstream consumers — the Turbopack build
+  // cache keys on traced-file state, and task fingerprints hash these files.
+  if (!existsSync(join(outDir, 'index.md')) || readFileSync(join(outDir, 'index.md'), 'utf8') !== md) {
+    writeFileSync(join(outDir, 'index.md'), md)
+  }
   return relative(ROOT, join(outDir, 'index.md'))
 }
 

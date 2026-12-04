@@ -1,0 +1,20 @@
+<svg id="watchdog-loop-cost" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" class="study-fig-fit" role="img" aria-label="Cumulative dollar cost of an undetected loop curves upward to 4.42 dollars at the 50-turn ceiling while a watchdog stop at turn 4 costs 5 cents, an 89 times ratio" aria-labelledby="watc-t"><style>.dark #watchdog-loop-cost [fill="#202d3a"] { fill:#d7e2ef }
+.dark #watchdog-loop-cost [stroke="#202d3a"] { stroke:#d7e2ef }
+.dark #watchdog-loop-cost [fill="#236358"] { fill:#74cdb0 }
+.dark #watchdog-loop-cost [stroke="#236358"] { stroke:#74cdb0 }
+.dark #watchdog-loop-cost [fill="#49637a"] { fill:#9db4c8 }
+.dark #watchdog-loop-cost [stroke="#49637a"] { stroke:#9db4c8 }
+.dark #watchdog-loop-cost [fill="#8699aa"] { fill:#8ba0b3 }
+.dark #watchdog-loop-cost [stroke="#8699aa"] { stroke:#8ba0b3 }
+.dark #watchdog-loop-cost [fill="#984720"] { fill:#d98b5f }
+.dark #watchdog-loop-cost [stroke="#984720"] { stroke:#d98b5f }
+.dark #watchdog-loop-cost [fill="#f4f7fa"] { fill:#161e26 }
+.dark #watchdog-loop-cost [stroke="#f4f7fa"] { stroke:#161e26 }</style><title id="watc-t">The loop bill grows faster than the turn count</title><rect width="340" height="190" rx="10" fill="#f4f7fa"/>
+<path d="M40 24v126h280" fill="none" stroke="#8699aa"/>
+<path d="M40,140 L45,140 L50,140 L56,139 L61,139 L66,139 L71,138 L76,137 L82,136 L87,136 L92,135 L97,134 L102,132 L108,131 L113,130 L118,129 L123,127 L128,126 L134,124 L139,122 L144,121 L149,119 L154,117 L160,115 L165,113 L170,111 L175,108 L180,106 L186,104 L191,101 L196,99 L201,96 L206,94 L212,91 L217,88 L222,85 L227,82 L232,79 L238,76 L243,73 L248,70 L253,67 L258,63 L264,60 L269,57 L274,53 L279,49 L284,46 L290,42 L295,38 L300,34" fill="none" stroke="#984720" stroke-width="2.5"/>
+<path d="M61 24v116" stroke="#236358" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="65" y="20" font-family="sans-serif" font-size="9" fill="#236358">watchdog stop, turn 4: $0.05</text>
+<circle cx="300" cy="33" r="3.5" fill="#984720"/>
+<text x="296" y="28" text-anchor="end" font-family="sans-serif" font-size="9" fill="#984720">turn ceiling: $4.42</text>
+<text x="46" y="162" font-family="sans-serif" font-size="8" fill="#49637a">turns →</text>
+<text x="170" y="180" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#202d3a">every looped turn resends the whole growing context: 89× the cost</text></svg>

@@ -1,0 +1,16 @@
+<svg id="budget-ledger" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" class="study-fig-fit" role="img" aria-label="Delegation tree splitting a five dollar root budget into child allocations with late invoice settlement conserved exactly once" aria-labelledby="budget-ledger-t"><style>.dark #budget-ledger [fill="#202d3a"] { fill:#d7e2ef }
+.dark #budget-ledger [stroke="#202d3a"] { stroke:#d7e2ef }
+.dark #budget-ledger [fill="#236358"] { fill:#74cdb0 }
+.dark #budget-ledger [stroke="#236358"] { stroke:#74cdb0 }
+.dark #budget-ledger [fill="#49637a"] { fill:#9db4c8 }
+.dark #budget-ledger [stroke="#49637a"] { stroke:#9db4c8 }
+.dark #budget-ledger [fill="#65538d"] { fill:#b5a6e8 }
+.dark #budget-ledger [stroke="#65538d"] { stroke:#b5a6e8 }
+.dark #budget-ledger [fill="#8699aa"] { fill:#8ba0b3 }
+.dark #budget-ledger [stroke="#8699aa"] { stroke:#8ba0b3 }
+.dark #budget-ledger [fill="#984720"] { fill:#d98b5f }
+.dark #budget-ledger [stroke="#984720"] { stroke:#d98b5f }
+.dark #budget-ledger [fill="#a33d33"] { fill:#df8278 }
+.dark #budget-ledger [stroke="#a33d33"] { stroke:#df8278 }
+.dark #budget-ledger [fill="#f4f7fa"] { fill:#161e26 }
+.dark #budget-ledger [stroke="#f4f7fa"] { stroke:#161e26 }</style><title id="budget-ledger-t">Budget conservation across the tree</title><rect x="0" y="0" width="340" height="190" rx="10" fill="#f4f7fa"/><text x="170" y="15" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#202d3a" font-weight="600">settled + reserved + free = $5.00, always</text><rect x="120" y="26" width="100" height="24" rx="4" fill="none" stroke="#202d3a" stroke-width="1.2"/><text x="170" y="41" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#202d3a">root budget $5.00</text><line x1="150" y1="50" x2="85" y2="70" stroke="#8699aa" stroke-width="1"/><line x1="190" y1="50" x2="255" y2="70" stroke="#8699aa" stroke-width="1"/><rect x="35" y="70" width="100" height="24" rx="4" fill="none" stroke="#49637a" stroke-width="1.2"/><text x="85" y="85" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#49637a">trace child $1.20</text><rect x="205" y="70" width="100" height="24" rx="4" fill="none" stroke="#65538d" stroke-width="1.2"/><text x="255" y="85" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#65538d">fuzz child $2.50</text><rect x="205" y="104" width="118" height="40" rx="4" fill="none" stroke="#a33d33" stroke-width="1"/><text x="211" y="116" text-anchor="start" font-family="sans-serif" font-size="7" fill="#a33d33">stopped: $1.00 still pending</text><text x="211" y="127" text-anchor="start" font-family="sans-serif" font-size="7" fill="#202d3a">apparent free $1.65, true $0.65</text><text x="211" y="138" text-anchor="start" font-family="sans-serif" font-size="7" fill="#984720">invoice $0.70 arrives late</text><rect x="20" y="152" width="300" height="30" rx="4" fill="none" stroke="#236358" stroke-width="1.2"/><text x="28" y="165" text-anchor="start" font-family="sans-serif" font-size="7" fill="#202d3a">final: settled $1.972 = plan 0.042 + trace 0.38 + fuzz 0.85 + late 0.70</text><text x="28" y="177" text-anchor="start" font-family="sans-serif" font-size="7.5" fill="#236358">free $3.028, reserved $0: every charge enters exactly once</text></svg>

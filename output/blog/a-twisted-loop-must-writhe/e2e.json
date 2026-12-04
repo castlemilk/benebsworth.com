@@ -1,0 +1,37 @@
+{
+  "slug": "supercoiling",
+  "defaultReadouts": [
+    "Wr −4.526 · ΔTw −1.474",
+    "−6.000 · edges link −6.000",
+    "26.35 E₀",
+    "n = 5.12, Wr/ΔLk = 0.75"
+  ],
+  "defaultPlateTitle": "writhe −4.526 and excess twist −1.474",
+  "steps": [
+    {
+      "kind": "preset",
+      "button": "Below the buckling threshold",
+      "expectReadouts": [
+        "Wr 0.000 · ΔTw −1.000",
+        "flat ring, n = 0; ring buckles above |ΔLk| = 1.155"
+      ]
+    },
+    {
+      "kind": "preset",
+      "button": "Fat loop, aspect ≤ 4",
+      "expectReadouts": [
+        "Wr −1.432 · ΔTw −4.568",
+        "n = 2.43, Wr/ΔLk = 0.24"
+      ]
+    },
+    {
+      "kind": "stop",
+      "button": "Flat ring, all twist",
+      "expectReadouts": [
+        "Wr 0.000 · ΔTw −6.000",
+        "73.00 E₀ = 201.8 kT"
+      ],
+      "expectPlateTitle": "writhe 0.000 and excess twist −6.000"
+    }
+  ]
+}

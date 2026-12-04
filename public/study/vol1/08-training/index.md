@@ -4,7 +4,10 @@ source: "Machine Learning Systems, Vijay Janapa Reddi (Harvard CS249r), CC-BY-NC
 book_url: "https://mlsysbook.ai/vol1/08_training/08_training.html"
 canonical_url: "https://benebsworth.com/study/vol1/08-training/"
 ---
+
 # Model Training: Study Packet
+
+Training a 7B model with Adam needs 112 GB of memory for optimizer state alone — more than one H100 holds, before a single activation exists. Inference needed 14. What is training doing that inference is not?
 
 *Working through Machine Learning Systems (Reddi, Harvard CS249r, mlsysbook.ai, CC-BY-NC-SA 4.0).
 Chapter 8 of Volume I: the training-time law, the four-term memory budget, MFU versus busy time, and why optimization is a sequential diagnostic discipline -- fit first, profile, attack the limiting term, scale last.*

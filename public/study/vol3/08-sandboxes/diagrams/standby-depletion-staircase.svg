@@ -1,0 +1,14 @@
+<svg id="standby-depletion-staircase" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 230" class="study-fig-fit" role="img" aria-labelledby="study-svg-standby-depletion-staircase-title" aria-describedby="study-svg-standby-depletion-staircase-desc"><style>.dark #standby-depletion-staircase [fill="#12604b"] { fill:#74cdb0 }
+.dark #standby-depletion-staircase [stroke="#12604b"] { stroke:#74cdb0 }
+.dark #standby-depletion-staircase [fill="#15243a"] { fill:#d7e2ef }
+.dark #standby-depletion-staircase [stroke="#15243a"] { stroke:#d7e2ef }
+.dark #standby-depletion-staircase [fill="#254f98"] { fill:#91b5e8 }
+.dark #standby-depletion-staircase [stroke="#254f98"] { stroke:#91b5e8 }
+.dark #standby-depletion-staircase [fill="#687993"] { fill:#9dafc2 }
+.dark #standby-depletion-staircase [stroke="#687993"] { stroke:#9dafc2 }
+.dark #standby-depletion-staircase [fill="#aab8cb"] { fill:#617386 }
+.dark #standby-depletion-staircase [stroke="#aab8cb"] { stroke:#617386 }
+.dark #standby-depletion-staircase [fill="#d9f2ea"] { fill:#173d29 }
+.dark #standby-depletion-staircase [stroke="#d9f2ea"] { stroke:#173d29 }
+.dark #standby-depletion-staircase [fill="#f5f7fb"] { fill:#171d24 }
+.dark #standby-depletion-staircase [stroke="#f5f7fb"] { stroke:#171d24 }</style><desc id="study-svg-standby-depletion-staircase-desc">The book's deterministic burst: 12 arrivals, four ready workers, two restore slots, and 15 ms per restore. Positions 1 through 4 wait 0 ms, positions 5 and 6 wait 15 ms, positions 7 and 8 wait 30 ms, positions 9 and 10 wait 45 ms, and positions 11 and 12 wait 60 ms.</desc><title id="study-svg-standby-depletion-staircase-title">Wait rises in 15 ms restore rounds after four standby workers are consumed</title><rect x="1" y="1" width="318" height="228" rx="10" fill="#f5f7fb"/><g font-family="sans-serif" font-size="13" fill="#15243a"><text x="13" y="23" font-weight="bold">Admission wait (ms)</text><rect x="48" y="34" width="84" height="144" fill="#d9f2ea"/><text x="56" y="55" fill="#12604b">Standby</text><text x="56" y="72" fill="#12604b">available</text><path d="M48 37v141h253M48 44h252M48 88h252M48 132h252" fill="none" stroke="#aab8cb"/><text x="39" y="49" text-anchor="end">60</text><text x="39" y="93" text-anchor="end">40</text><text x="39" y="137" text-anchor="end">20</text><text x="39" y="181" text-anchor="end">0</text><path d="M48 174h84v-32h42v-33h42v-32h42v-33h42" fill="none" stroke="#254f98" stroke-width="4" stroke-linejoin="round"/><path d="M132 178v8m42-8v8m42-8v8m42-8v8m42-8v8" stroke="#687993"/><text x="90" y="201" text-anchor="middle">1–4</text><text x="153" y="201" text-anchor="middle">5–6</text><text x="195" y="201" text-anchor="middle">7–8</text><text x="237" y="201" text-anchor="middle">9–10</text><text x="279" y="201" text-anchor="middle">11–12</text><text x="174" y="220" text-anchor="middle">Arrival position</text></g></svg>

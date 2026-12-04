@@ -1,0 +1,15 @@
+<svg id="context-capacity" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 157" class="study-fig-fit" role="img" aria-label="The 30,700-token prompt exceeds the 28,672-token input ceiling. A trimmed prompt fits beside the 4,096-token output reservation." aria-labelledby="study-svg-context-capacity-title" aria-describedby="study-svg-context-capacity-desc"><style>.dark #context-capacity [fill="#172638"] { fill:#d8e2ec }
+.dark #context-capacity [stroke="#172638"] { stroke:#d8e2ec }
+@media (prefers-color-scheme: dark) { svg:root#context-capacity [fill="#172638"] { fill:#d8e2ec } svg:root#context-capacity [stroke="#172638"] { stroke:#d8e2ec } }
+.dark #context-capacity [fill="#23716d"] { fill:#63b3a8 }
+.dark #context-capacity [stroke="#23716d"] { stroke:#63b3a8 }
+@media (prefers-color-scheme: dark) { svg:root#context-capacity [fill="#23716d"] { fill:#63b3a8 } svg:root#context-capacity [stroke="#23716d"] { stroke:#63b3a8 } }
+.dark #context-capacity [fill="#ad4b21"] { fill:#f0956a }
+.dark #context-capacity [stroke="#ad4b21"] { stroke:#f0956a }
+@media (prefers-color-scheme: dark) { svg:root#context-capacity [fill="#ad4b21"] { fill:#f0956a } svg:root#context-capacity [stroke="#ad4b21"] { stroke:#f0956a } }
+.dark #context-capacity [fill="#cfdaea"] { fill:#3a4552 }
+.dark #context-capacity [stroke="#cfdaea"] { stroke:#3a4552 }
+@media (prefers-color-scheme: dark) { svg:root#context-capacity [fill="#cfdaea"] { fill:#3a4552 } svg:root#context-capacity [stroke="#cfdaea"] { stroke:#3a4552 } }
+.dark #context-capacity [fill="#f3f6fa"] { fill:#252c33 }
+.dark #context-capacity [stroke="#f3f6fa"] { stroke:#252c33 }
+@media (prefers-color-scheme: dark) { svg:root#context-capacity [fill="#f3f6fa"] { fill:#252c33 } svg:root#context-capacity [stroke="#f3f6fa"] { stroke:#252c33 } }</style><desc id="study-svg-context-capacity-desc">Assumed token counts for a combined window. Trim 2,028 input tokens to keep the full 4,096-token output reservation.</desc><title id="study-svg-context-capacity-title">The prompt crosses into reserved output space</title><rect width="340" height="157" rx="8" fill="#f3f6fa"/><g font-family="system-ui,sans-serif" fill="#172638"><text x="20" y="22" font-size="12">Context capacity (tokens)</text><text x="308" y="22" text-anchor="end" font-size="12" font-weight="700">32,768</text><text x="20" y="49" font-size="13" font-weight="600">30,700 prompt · blocked</text><text x="20" y="97" font-size="13" font-weight="600">28,672 prompt · admitted</text></g><rect x="20" y="57" width="288" height="15" rx="3" fill="#cfdaea"/><rect x="20" y="57" width="252" height="15" rx="3" fill="#23716d"/><rect x="272" y="57" width="18" height="15" fill="#ad4b21"/><rect x="20" y="105" width="288" height="15" rx="3" fill="#cfdaea"/><rect x="20" y="105" width="252" height="15" rx="3" fill="#23716d"/><path d="M272 53v26m0 22v25" fill="none" stroke="#172638" stroke-width="1.5" stroke-dasharray="3 2"/><text x="20" y="143" font-family="system-ui,sans-serif" font-size="12" fill="#172638">Input ceiling 28,672 · output reserve 4,096</text></svg>

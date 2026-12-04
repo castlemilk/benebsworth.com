@@ -1,0 +1,56 @@
+[
+ {
+  "id": "repair-command-reach",
+  "title": "One admitted command reaches several boundaries",
+  "caption": "The README can influence the proposed command. Execution policy allows repository reads while blocking host secrets and direct outbound sockets. An authorized report channel can still disclose repository contents, so its content needs a separate check.",
+  "file": "repair-command-reach.svg"
+ },
+ {
+  "id": "csv-failure-domains",
+  "title": "Where the CSV script runs determines what it shares",
+  "caption": "The lower arrangement pairs a separate address space with an explicit input and result boundary. Identity, descriptors, and access policy still require configuration.",
+  "file": "csv-failure-domains.svg"
+ },
+ {
+  "id": "repair-edit-expiry",
+  "title": "The edit deadline and the open handle",
+  "caption": "The assumed 300-second edit grant stops authorizing new opens at expiry. The existing writable handle continues to confer access until revocation reaches it.",
+  "file": "repair-edit-expiry.svg"
+ },
+ {
+  "id": "execution-interface-paths",
+  "title": "Four paths from workload to host",
+  "caption": "Each row makes the first mediation point visible. An accelerator adds a device path that also needs explicit enforcement and a reuse policy.",
+  "file": "execution-interface-paths.svg"
+ },
+ {
+  "id": "repair-overhead-by-lifetime",
+  "title": "Added overhead over 20 repair commands",
+  "caption": "Illustrative inputs are 80 ms per setup and 80 ms of mediation across the full trajectory. Each bar includes both costs.",
+  "file": "repair-overhead-by-lifetime.svg"
+ },
+ {
+  "id": "r18-workspace-and-copy-up",
+  "title": "One private workspace spans three repair calls",
+  "caption": "The lease preserves r18 and its build artifacts through edit, compile, and test. The first write to a large fixture can still dominate private allocation.",
+  "file": "r18-workspace-and-copy-up.svg"
+ },
+ {
+  "id": "egress-decision-points",
+  "title": "A request can pass the destination check and still be denied",
+  "caption": "In the illustrative policy, the repair can fetch its dependency. A push fails the operation check, and submit_report carrying source fails the payload check.",
+  "file": "egress-decision-points.svg"
+ },
+ {
+  "id": "clean-worker-lifecycle",
+  "title": "Warm admission without carrying a prior tenant forward",
+  "caption": "A clean restore supplies each new lease. A failed reset check removes the affected worker from circulation. Evaluation and training use the same boundary to preserve grader integrity.",
+  "file": "clean-worker-lifecycle.svg"
+ },
+ {
+  "id": "standby-depletion-staircase",
+  "title": "Wait rises in batches after standby is depleted",
+  "caption": "The book's deterministic burst: 12 arrivals, four ready workers, two restore slots, and 15 ms per restore. The last admission waits 60 ms; rebuilding the four-worker reserve finishes at 90 ms under the stated assumptions.",
+  "file": "standby-depletion-staircase.svg"
+ }
+]

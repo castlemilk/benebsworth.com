@@ -71,6 +71,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Feed and llms.txt autodiscovery on every page (hoisted into <head>). */}
         <link rel="alternate" type="application/rss+xml" title="Ben Ebsworth" href="/feed.xml" />
         <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+        <link rel="alternate" type="text/plain" title="llms-full.txt" href="/llms-full.txt" />
+        <link rel="ai-catalog" type="application/json" href="/.well-known/ai-catalog.json" />
         <a
           href="#main-content"
           className="skip-link"

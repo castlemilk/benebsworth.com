@@ -1,0 +1,62 @@
+{
+ "source": "packet.md",
+ "sections": {
+  "Thesis": {
+   "proseOnly": "Introduce the decision that connects the worked sections."
+  },
+  "What makes a patch an accepted repair?": {
+   "proseOnly": "Following one patch through proposal, application, and evaluation makes the three distinct outcomes visible in the worked case."
+  },
+  "Put execution authority in the runtime": {
+   "figure": "::fig[repair-computer-map]",
+   "teaches": "The stochastic computer maps an agentic system onto familiar computing roles. During the repair, the foundation model proposes the next action, active context and external stores hold working information, and tools provide input and output through operations such as reading files and running tests. The runtime assembles what the model sees, interprets its response, and controls which operations execute. The stored-program analogy changes at the point of authority. Classical central control fetches and executes instructions. Here, the model's output reaches the runtime as a proposal that must pass runtime checks. A second band operates across tasks. Recorded trajectories and verified outcomes give engineers evidence for evaluating and improving subsequent runs.",
+   "source": "The Stochastic Computer, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/01_introduction/01_introduction.qmd#L285-L299"
+  },
+  "Size the safeguards to horizon, state, and authority": {
+   "figure": "::fig[hsa-exposure-space]",
+   "teaches": "Exposure is a coordinate with independent axes: horizon bounds how far errors compound, state decides what restoration must preserve, authority sets the blast radius. The four lighthouse workloads occupy different cells, so no single mechanism serves all four.",
+   "source": "The H\u00b7S\u00b7A Exposure Space, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/01_introduction/01_introduction.qmd#L301-L451"
+  },
+  "Enforce the bounds and verify the repair": {
+   "proseOnly": "The lock-removal example gives opposite outcomes for the permission and acceptance checks, so the reader can infer why each check is necessary."
+  },
+  "Follow a repair turn from context to recorded evidence": {
+   "figure": "::fig[six-phases-of-repair]",
+   "teaches": "The runtime starts in an isolated working copy, authorizes the failing test, and records the deadlock it reports. That observation guides inspection of the connection pool. The next model call proposes changing mutex acquisition, and the runtime checks the destination before applying the edit. A later build reports an unclosed bracket, so the runtime supplies the diagnostic and current revision to another turn. For each turn, the runtime assembles context, invokes the model, checks the proposal, dispatches the permitted operation, records its effects and observations, and decides whether to continue. The model supplies the proposal. The runtime and its tools own the other responsibilities, including verification when the model claims it has finished.",
+   "source": "Anatomy of a Repair Trajectory, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/01_introduction/01_introduction.qmd#L987-L1198"
+  },
+  "Calculate how success compounds across unchecked turns": {
+   "figure": "::fig[unchecked-repair-curve]",
+   "teaches": "If every one of T turns must be correct, the probability of an all-correct run is the product of each turn's correctness probability conditional on every preceding turn being correct. Under the illustrative assumptions of independent turns, uniform correctness q, and no recovery, this reduces to q^T. For the 100-turn repair at q = 0.99, the result is 0.99^100 = 0.3660, or about 36.6 percent. A wrong reading of the deadlock trace can lead to an inspection of the wrong file and waste later work. Checks can limit how far such an error propagates when they detect it in time and the runtime can restore or correct the state. Predicting the benefit requires evidence about what the checks catch and how often recovery succeeds.",
+   "source": "Reliability and Cost over a Horizon, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/01_introduction/01_introduction.qmd#L568-L975"
+  },
+  "Count the input resent on each turn": {
+   "figure": "::fig[append-only-resend]",
+   "teaches": "An append-only repair transcript resubmits the original prompt and accumulated history on every call. With B tokens in the first prompt and d net tokens appended after each turn, call t submits B + (t \u2212 1)d input tokens. Across T calls the input sum is TB + dT(T \u2212 1)/2. The last prompt grows linearly with T, while cumulative submitted input has a quadratic term. A larger window can fit more history, including obsolete diagnoses and superseded edits. The runtime still needs to identify the current revision and choose observations relevant to it. A recorded SWE-bench repair trajectory (django__django-12050, 22 calls) measured the same growth: per-call context rising from 5,499 to 29,594 characters while cumulative input reached 397,000 characters, 13.4 times the distinct transcript.",
+   "source": "Reliability and Cost over a Horizon, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/01_introduction/01_introduction.qmd#L845-L968; Fallacies and Pitfalls, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/01_introduction/01_introduction.qmd#L1343-L1380"
+  },
+  "Charge every attempt to the accepted repairs": {
+   "figure": "::fig[repair-cost-options]",
+   "teaches": "Estimate cost per accepted repair by dividing the total spend on attempts by the number accepted under the same contract. If average attempt cost is C and the acceptance probability is p, the corresponding long-run ratio is C/p. A drop in token price acts only on the token portion of C, while an acceptance gain divides the whole attempt cost, sandbox, tests, and review included. A rise from 40 to 60 percent acceptance at unchanged attempt cost multiplies the original ratio by 0.40/0.60, or two-thirds. If tokens account for fraction f of attempt cost, halving their price multiplies the original ratio by 1 \u2212 f/2. Halving the price wins when f exceeds two-thirds, and the two interventions tie at that threshold. These illustrative acceptance rates are separate assumptions from the unchecked-turn reliability calculation.",
+   "source": "Reliability and Cost over a Horizon, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/01_introduction/01_introduction.qmd#L845-L938"
+  },
+  "Fix the known workflow and test the value of diagnosis": {
+   "proseOnly": "The common setup and evaluator leave one control choice to compare, and the break-even calculation identifies the missing measurement."
+  },
+  "Build the repair system in dependency order": {
+   "proseOnly": "The crash example uses the same revision, evidence, and runtime boundaries introduced earlier, so it exposes the dependencies through a familiar repair."
+  },
+  "The physics": {
+   "proseOnly": "Compare the quantities and conditions in a lookup table."
+  },
+  "Glossary": {
+   "proseOnly": "Look up a term encountered in the worked sections."
+  },
+  "\u2192 Ben's world": {
+   "proseOnly": "Apply the mechanisms to concrete engineering decisions."
+  },
+  "Open questions": {
+   "proseOnly": "Identify an experiment or evidence the chapter leaves open."
+  }
+ }
+}

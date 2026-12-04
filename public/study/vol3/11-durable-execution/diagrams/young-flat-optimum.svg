@@ -1,0 +1,24 @@
+<svg id="young-flat-optimum" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" class="study-fig-fit" role="img" aria-label="The overhead curve falls steeply to a flat minimum at the 49 second Young interval then rises slowly; annotations: 2x miss costs 1.25x, 10x miss costs 5.05x, waste at optimum 8.2 percent" aria-labelledby="youn-t"><style>.dark #young-flat-optimum [fill="#202d3a"] { fill:#d7e2ef }
+.dark #young-flat-optimum [stroke="#202d3a"] { stroke:#d7e2ef }
+.dark #young-flat-optimum [fill="#236358"] { fill:#74cdb0 }
+.dark #young-flat-optimum [stroke="#236358"] { stroke:#74cdb0 }
+.dark #young-flat-optimum [fill="#49637a"] { fill:#9db4c8 }
+.dark #young-flat-optimum [stroke="#49637a"] { stroke:#9db4c8 }
+.dark #young-flat-optimum [fill="#8699aa"] { fill:#8ba0b3 }
+.dark #young-flat-optimum [stroke="#8699aa"] { stroke:#8ba0b3 }
+.dark #young-flat-optimum [fill="#984720"] { fill:#d98b5f }
+.dark #young-flat-optimum [stroke="#984720"] { stroke:#d98b5f }
+.dark #young-flat-optimum [fill="#f4f7fa"] { fill:#161e26 }
+.dark #young-flat-optimum [stroke="#f4f7fa"] { stroke:#161e26 }</style><title id="youn-t">The checkpoint optimum is flat near, steep far</title><rect width="340" height="190" rx="10" fill="#f4f7fa"/>
+<path d="M40 24v126h280" fill="none" stroke="#8699aa"/>
+<path d="M40,42 L44,76 L49,93 L53,103 L58,110 L62,114 L66,118 L71,120 L75,122 L80,124 L84,125 L88,126 L93,126 L97,127 L102,127 L106,128 L110,128 L115,128 L119,128 L124,128 L128,128 L132,128 L137,128 L141,128 L146,128 L150,128 L154,127 L159,127 L163,127 L168,127 L172,126 L176,126 L181,126 L185,125 L190,125 L194,125 L198,124 L203,124 L207,124 L212,123 L216,123 L220,122 L225,122 L229,122 L234,121 L238,121 L242,120 L247,120 L251,119 L256,119 L260,119 L264,118 L269,118 L273,117 L278,117 L282,116 L286,116 L291,116 L295,115 L300,115 L304,114" fill="none" stroke="#236358" stroke-width="2.5"/>
+<path d="M116 24v126" stroke="#984720" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="118" y="20" font-family="sans-serif" font-size="9" fill="#984720">49 s optimum</text>
+<g font-family="sans-serif" font-size="8" fill="#49637a">
+<text x="46" y="162">interval →</text>
+<text x="18" y="30" transform="rotate(-90 18 30)"></text>
+</g>
+<text x="230" y="120" font-family="sans-serif" font-size="9" fill="#236358">flat near the minimum</text>
+<text x="230" y="132" font-family="sans-serif" font-size="9" fill="#236358">steep far away</text>
+<text x="24" y="176" font-family="sans-serif" font-size="9" fill="#984720">2× miss: 1.25× · 10× miss: 5.05×</text>
+<text x="320" y="176" text-anchor="end" font-family="sans-serif" font-size="9" fill="#49637a">waste at optimum 8.2%</text></svg>

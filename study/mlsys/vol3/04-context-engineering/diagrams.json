@@ -1,0 +1,44 @@
+[
+  {
+    "id": "repair-window-and-trajectory",
+    "title": "An 81k observation budget inside a 128k window",
+    "caption": "The proportional strip shows one request. The figures below it report aggregate token accounting for the thirty-turn reference trajectory. Append first exceeds the request limit at turn 21.",
+    "file": "repair-window-and-trajectory.svg"
+  },
+  {
+    "id": "attention-share-by-key-count",
+    "title": "More competing keys dilute one target’s attention share",
+    "caption": "The curve uses illustrative fixed logits of 8 for the target and 0 for each distractor. The chapter’s measured fiction-by-length curve instead records answer accuracy on fiction tasks at the tested lengths.",
+    "file": "attention-share-by-key-count.svg"
+  },
+  {
+    "id": "stable-prefix-layout",
+    "title": "Where a changed token ends prefix reuse",
+    "caption": "Block widths are schematic. The repair-staging comparison reports a 76.8% cache hit rate for stable ordering and a 3.24× unstable-to-stable bill ratio.",
+    "file": "stable-prefix-layout.svg"
+  },
+  {
+    "id": "compaction-watermark-gaps",
+    "title": "A deeper target gives the leaf more room to grow",
+    "caption": "Both reference cases use the same 92k trigger. The arrows show the number of input tokens that can accumulate after compaction before the request reaches that trigger. The shallow case compacts four times as often in the reference comparison.",
+    "file": "compaction-watermark-gaps.svg"
+  },
+  {
+    "id": "repair-evidence-chain",
+    "title": "The evidence chain the record must preserve",
+    "caption": "The audit checks each event against the host log and keeps the compatibility obligation open after the scoped pass.",
+    "file": "repair-evidence-chain.svg"
+  },
+  {
+    "id": "constraint-survival-across-rounds",
+    "title": "Reported survival across the three-round comparison",
+    "caption": "The two policy populations are evaluated on the same workload against the same inventory of 12 task constraints over three compaction rounds. The bars report overall survival; boundary-by-boundary records are needed to identify gaps and distinguish uninterrupted survival from final presence. Costs cover each full policy trajectory, including audit charges for the checked policy, divided by accepted repairs: $9.98 for unchecked compaction and $3.99 for audited compaction.",
+    "file": "constraint-survival-across-rounds.svg"
+  },
+  {
+    "id": "rewrite-versus-notice",
+    "title": "An early rewrite breaks a long prefix match",
+    "caption": "The bars show order and cache boundaries schematically. In the reference comparison, an in-place rewrite invalidates about 31k cached tokens, versus 128 tokens added by a superseding notice. The reported token-length ratio is 243×.",
+    "file": "rewrite-versus-notice.svg"
+  }
+]

@@ -1,0 +1,14 @@
+<svg id="egress-decision-points" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 232" class="study-fig-fit" role="img" aria-labelledby="study-svg-egress-decision-points-node-egress-title" aria-describedby="study-svg-egress-decision-points-desc"><style>.dark #egress-decision-points [fill="#12604b"] { fill:#74cdb0 }
+.dark #egress-decision-points [stroke="#12604b"] { stroke:#74cdb0 }
+.dark #egress-decision-points [fill="#15243a"] { fill:#d7e2ef }
+.dark #egress-decision-points [stroke="#15243a"] { stroke:#d7e2ef }
+.dark #egress-decision-points [fill="#8b3326"] { fill:#e28b7d }
+.dark #egress-decision-points [stroke="#8b3326"] { stroke:#e28b7d }
+.dark #egress-decision-points [fill="#d9f2ea"] { fill:#173d29 }
+.dark #egress-decision-points [stroke="#d9f2ea"] { stroke:#173d29 }
+.dark #egress-decision-points [fill="#e1ebfa"] { fill:#22303f }
+.dark #egress-decision-points [stroke="#e1ebfa"] { stroke:#22303f }
+.dark #egress-decision-points [fill="#f5f7fb"] { fill:#171d24 }
+.dark #egress-decision-points [stroke="#f5f7fb"] { stroke:#171d24 }
+.dark #egress-decision-points [fill="#f9e4e0"] { fill:#452420 }
+.dark #egress-decision-points [stroke="#f9e4e0"] { stroke:#452420 }</style><desc id="study-svg-egress-decision-points-desc">In the illustrative policy, the repair can fetch its dependency. A push fails the operation check, and submit_report carrying source fails the payload check.</desc><title id="study-svg-egress-decision-points-node-egress-title">A broker authorizes the destination, operation, and payload, allowing a fetch and denying a push or report containing source</title><rect x="1" y="1" width="318" height="230" rx="10" fill="#f5f7fb"/><g font-family="sans-serif" font-size="14" fill="#15243a"><rect x="12" y="13" width="296" height="30" rx="5" fill="#e1ebfa"/><text x="22" y="33" font-weight="bold">Outside the guest</text><text x="12" y="64">Destination → operation → payload</text><rect x="12" y="78" width="296" height="38" rx="5" fill="#d9f2ea"/><text x="22" y="102">Approved dependency fetch</text><text x="298" y="102" text-anchor="end" fill="#12604b">Allow</text><rect x="12" y="122" width="296" height="43" rx="5" fill="#f9e4e0"/><text x="22" y="140">Push to the same host</text><text x="22" y="157" font-size="12" fill="#8b3326">Denied at operation</text><rect x="12" y="171" width="296" height="48" rx="5" fill="#f9e4e0"/><text x="22" y="191">submit_report with source</text><text x="22" y="209" font-size="12" fill="#8b3326">Denied at payload</text></g></svg>

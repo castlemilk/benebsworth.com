@@ -230,6 +230,78 @@ export function hikeLd(
   }
 }
 
+
+/**
+ * TechArticle for a study chapter packet. The packet is Ben's own study
+ * writing *based on* the open Machine Learning Systems book — `author` is Ben
+ * (he wrote the packet), `isBasedOn` points at the source book with its own
+ * author. When a generated podcast exists it is exposed as an AudioObject so
+ * audio search surfaces can discover it.
+ */
+export function studyChapterLd({
+  slug,
+  volumeId,
+  volumeNumber,
+  volumeTitle,
+  title,
+  description,
+  sectionTitles,
+  audioPath,
+  audioSeconds,
+}: {
+  slug: string
+  volumeId: string
+  volumeNumber: number
+  volumeTitle: string
+  title: string
+  description: string
+  sectionTitles: string[]
+  audioPath?: string | null
+  audioSeconds?: number | null
+}) {
+  const url = `${SITE_URL}/study/${volumeId}/${slug}/`
+  const bookUrl = 'https://mlsysbook.ai/'
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: title,
+    description,
+    url,
+    inLanguage: 'en',
+    isAccessibleForFree: true,
+    author: authorLd,
+    image: `${SITE_URL}/opengraph-image.png`,
+    keywords: sectionTitles.join(', '),
+    articleSection: volumeTitle,
+    isPartOf: {
+      '@type': 'CreativeWorkSeries',
+      name: `Machine Learning Systems — study packets, volume ${volumeNumber}`,
+      url: `${SITE_URL}/learning/ml-systems/`,
+    },
+    isBasedOn: {
+      '@type': 'Book',
+      name: 'Machine Learning Systems',
+      url: bookUrl,
+      author: { '@type': 'Person', name: 'Vijay Janapa Reddi' },
+      license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+    },
+    ...(audioPath
+      ? {
+          associatedMedia: {
+            '@type': 'AudioObject',
+            name: `${title} — audio overview`,
+            contentUrl: `${SITE_URL}${audioPath}`,
+            encodingFormat: 'audio/mp4',
+            inLanguage: 'en',
+            ...(audioSeconds
+              ? { duration: `PT${Math.floor(audioSeconds / 60)}M${Math.round(audioSeconds % 60)}S` }
+              : {}),
+          },
+        }
+      : {}),
+  }
+}
+
 /** ProfilePage wrapping the Person — used on the about page. */
 export const profilePageLd = {
   '@context': 'https://schema.org',

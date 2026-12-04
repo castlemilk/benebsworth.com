@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="hsa-space" class="study-fig-fit" viewBox="0 0 380 430" role="img" aria-labelledby="hsa-space-title hsa-space-desc">
+  <title id="hsa-space-title">The H·S·A exposure space, flattened</title>
+  <desc id="hsa-space-desc">A grid of horizon in turns against authority level. Four lighthouse workloads sit in different cells: support agent near the origin at read-only authority with an escalation arrow upward, remediation agent at twenty turns with irreversible authority, repair agent at one hundred turns with workspace authority, and research agent at a thousand turns with read-only authority. Each marker carries pips for its state level. A single model call sits at the origin.</desc>
+  <style>
+    .dark #hsa-space { --fig-paper:#252a27; --fig-ink:#efece1; --fig-mark:#ffab7c; --fig-outline:#acd4d6; --fig-rule:#93a094; --fig-danger:#e88a7c }
+    @media (prefers-color-scheme: dark) { svg:root#hsa-space { --fig-paper:#252a27; --fig-ink:#efece1; --fig-mark:#ffab7c; --fig-outline:#acd4d6; --fig-rule:#93a094; --fig-danger:#e88a7c } }
+  </style>
+  <rect width="380" height="430" rx="8" fill="var(--fig-paper, #f7f3e9)"/>
+  <g font-family="system-ui, sans-serif" fill="var(--fig-ink, #252923)">
+    <text x="20" y="30" font-size="18" font-weight="650">One task, one coordinate</text>
+    <text x="20" y="48" font-size="11" fill="var(--fig-rule, #6e6a5b)">exposure belongs to the task, not the model</text>
+
+    <!-- authority bands: A3 top, A0 bottom. grid x 52..352, y 70..330, band height 65 -->
+    <g>
+      <rect x="52" y="70" width="300" height="65" fill="var(--fig-danger, #b6492e)" fill-opacity="0.10"/>
+      <rect x="52" y="70" width="300" height="260" fill="none" stroke="var(--fig-rule, #b8ad96)" stroke-width="1"/>
+      <line x1="52" y1="135" x2="352" y2="135" stroke="var(--fig-rule, #b8ad96)" stroke-width="0.7"/>
+      <line x1="52" y1="200" x2="352" y2="200" stroke="var(--fig-rule, #b8ad96)" stroke-width="0.7"/>
+      <line x1="52" y1="265" x2="352" y2="265" stroke="var(--fig-rule, #b8ad96)" stroke-width="0.7"/>
+      <text x="47" y="106" font-size="10" text-anchor="end" font-weight="650">A3</text>
+      <text x="56" y="118" font-size="8.5" fill="var(--fig-rule, #6e6a5b)">irreversible</text>
+      <text x="47" y="171" font-size="10" text-anchor="end" font-weight="650">A2</text>
+      <text x="56" y="183" font-size="8.5" fill="var(--fig-rule, #6e6a5b)">compensable</text>
+      <text x="47" y="236" font-size="10" text-anchor="end" font-weight="650">A1</text>
+      <text x="56" y="248" font-size="8.5" fill="var(--fig-rule, #6e6a5b)">workspace</text>
+      <text x="47" y="301" font-size="10" text-anchor="end" font-weight="650">A0</text>
+      <text x="56" y="313" font-size="8.5" fill="var(--fig-rule, #6e6a5b)">read-only</text>
+    </g>
+
+    <!-- horizon axis: log ticks at x = 82, 172, 262, 337 for 1, 10, 100, 1000 -->
+    <g font-size="9.5" fill="var(--fig-rule, #6e6a5b)" text-anchor="middle">
+      <line x1="82" y1="330" x2="82" y2="336" stroke="var(--fig-rule, #b8ad96)"/>
+      <line x1="172" y1="330" x2="172" y2="336" stroke="var(--fig-rule, #b8ad96)"/>
+      <line x1="262" y1="330" x2="262" y2="336" stroke="var(--fig-rule, #b8ad96)"/>
+      <line x1="337" y1="330" x2="337" y2="336" stroke="var(--fig-rule, #b8ad96)"/>
+      <text x="82" y="348">1</text>
+      <text x="172" y="348">10</text>
+      <text x="262" y="348">100</text>
+      <text x="337" y="348">1000</text>
+      <text x="202" y="364" font-size="10.5">horizon H, turns (log)</text>
+    </g>
+    <text x="30" y="200" font-size="10.5" fill="var(--fig-rule, #6e6a5b)" transform="rotate(-90 30 200)" text-anchor="middle">authority</text>
+
+    <!-- origin: single model call -->
+    <circle cx="82" cy="297" r="4" fill="none" stroke="var(--fig-ink, #252923)" stroke-width="1.4"/>
+    <text x="76" y="266" font-size="9" text-anchor="middle" fill="var(--fig-rule, #6e6a5b)">one model call</text>
+
+    <!-- support agent: H~3 x=100, A0 with escalation arrow to A3 -->
+    <g>
+      <path d="M 100 288 L 100 96" stroke="var(--fig-rule, #6e6a5b)" stroke-width="1.2" stroke-dasharray="3 3" fill="none" marker-end="url(#hsa-arrow)"/>
+      <circle cx="100" cy="288" r="5" fill="var(--fig-outline, #364c50)"/>
+      <text x="112" y="292" font-size="10" font-weight="650">support</text>
+      <text x="112" y="304" font-size="8.5" fill="var(--fig-rule, #6e6a5b)">A0→A3 in one session</text>
+      <circle cx="112" cy="312" r="2.2" fill="var(--fig-ink, #252923)"/>
+      <text x="118" y="315" font-size="8.5" fill="var(--fig-rule, #6e6a5b)">S1</text>
+    </g>
+
+    <!-- remediation agent: H~20 x=192, A3 -->
+    <g>
+      <circle cx="192" cy="102" r="5" fill="var(--fig-danger, #b6492e)"/>
+      <text x="204" y="98" font-size="10" font-weight="650">remediation</text>
+      <text x="204" y="110" font-size="8.5" fill="var(--fig-rule, #6e6a5b)">blast radius dominates</text>
+      <circle cx="204" cy="118" r="2.2" fill="var(--fig-ink, #252923)"/>
+      <circle cx="210" cy="118" r="2.2" fill="var(--fig-ink, #252923)"/>
+      <circle cx="216" cy="118" r="2.2" fill="var(--fig-ink, #252923)"/>
+      <text x="222" y="121" font-size="8.5" fill="var(--fig-rule, #6e6a5b)">S3</text>
+    </g>
+
+    <!-- repair agent: H~100 x=262, A1 -->
+    <g>
+      <circle cx="262" cy="232" r="5.5" fill="var(--fig-mark, #a33c20)"/>
+      <text x="274" y="228" font-size="10" font-weight="650">repair</text>
+      <text x="274" y="240" font-size="8.5" fill="var(--fig-rule, #6e6a5b)">compounding + resend</text>
+      <circle cx="274" cy="248" r="2.2" fill="var(--fig-ink, #252923)"/>
+      <circle cx="280" cy="248" r="2.2" fill="var(--fig-ink, #252923)"/>
+      <text x="286" y="251" font-size="8.5" fill="var(--fig-rule, #6e6a5b)">S2</text>
+    </g>
+
+    <!-- research agent: H~1000 x=337, A0 -->
+    <g>
+      <circle cx="337" cy="297" r="5" fill="var(--fig-outline, #364c50)"/>
+      <text x="325" y="284" font-size="10" font-weight="650" text-anchor="end">research</text>
+      <text x="325" y="272" font-size="8.5" fill="var(--fig-rule, #6e6a5b)" text-anchor="end">untrusted input</text>
+      <circle cx="299" cy="312" r="2.2" fill="var(--fig-ink, #252923)"/>
+      <circle cx="305" cy="312" r="2.2" fill="var(--fig-ink, #252923)"/>
+      <circle cx="311" cy="312" r="2.2" fill="var(--fig-ink, #252923)"/>
+      <text x="317" y="315" font-size="8.5" fill="var(--fig-rule, #6e6a5b)">S3</text>
+    </g>
+
+    <defs>
+      <marker id="hsa-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+        <path d="M 0 0 L 6 3.5 L 0 7 z" fill="var(--fig-rule, #6e6a5b)"/>
+      </marker>
+    </defs>
+
+    <!-- legend / reading -->
+    <line x1="20" y1="384" x2="360" y2="384" stroke="var(--fig-rule, #b8ad96)" stroke-dasharray="3 3"/>
+    <text x="20" y="402" font-size="11" font-weight="620">filled pips count carried state, S0 to S3</text>
+    <text x="20" y="418" font-size="10.5" fill="var(--fig-rule, #6e6a5b)">distance from the origin is the closure the runtime must build</text>
+  </g>
+</svg>

@@ -1,0 +1,66 @@
+{
+  "source": "packet.md",
+  "sections": {
+    "Thesis": {
+      "proseOnly": "Introduce the decision that connects the worked sections."
+    },
+    "A tool call is a proposal until the runtime dispatches it": {
+      "figure": "::fig[restart-round-trip]",
+      "teaches": "The model proposes an operation and arguments. The runtime verifies that the proposal is complete, validates it against the tool schema, and checks the task's authority over the resolved resource. The handler enforces the execution preconditions and resource limits. On the way back, the runtime correlates the observation with the proposal by call ID, bounds its contents, and preserves the outcome in the conversation. For the restart of `srv-stage-04`, the socket timeout two seconds after dispatch establishes that the client stopped waiting. The operation's outcome is still unknown. Keeping that attempt visible gives the next model turn a sound basis for deciding what to do. The same boundary governs the connection-pool repair. A patch derived from `src/pool.py` depends on the read that supplied its contents, so submitting both in one batch creates a dependency the dispatcher must respect.",
+      "source": "The Tool Boundary, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/07_tool_calling/07_tool_calling.qmd#L67-L82; Tool Subsystem Architecture, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/07_tool_calling/07_tool_calling.qmd#L87-L156"
+    },
+    "Bind a write to the revision the agent inspected": {
+      "figure": "::fig[revision-at-commit]",
+      "teaches": "A tool descriptor gives the operation a contract for its arguments, return values, and side effects. A replacement tool must define the meaning of an empty replacement and reject an incomplete invocation before parsing arguments. Structural validation can then check types, ranges, and relationships between fields. After that, the runtime still needs to establish that the task can write the resolved file and that the write's precondition holds at commit. In the connection-pool repair, the agent reads `src/pool.py` at `r17` and proposes a replacement with `expected_version` set to `r17`. The tool compares the expected revision and commits the replacement as one guarded operation. A match permits the transition to `r18`. If another writer has advanced the file, a stale-version diagnostic lets the agent reread and recompute its patch without overwriting the intervening edit.",
+      "source": "Tool Interface Schemas, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/07_tool_calling/07_tool_calling.qmd#L170-L221"
+    },
+    "Discover a tool, identify its server, then authorize the call": {
+      "proseOnly": "The reader can follow the identity carried from discovery to invocation and verify the adapter count directly from the assumed numbers of hosts and services."
+    },
+    "Retry only when the effect contract makes replay safe": {
+      "figure": "::fig[delayed-restart-overtaken]",
+      "teaches": "After the restart request for `srv-stage-04` times out, several states fit the evidence. The request could be lost or delayed, the daemon could still be running it, an effect could be partial, or the restart could be complete with its reply lost. An unchanged status probe leaves delayed delivery possible. If retry B arrives before delayed attempt A, each can produce a restart. Setting `timeout_ms` to `5000` twice leaves that field at the same value, while restarting twice produces two events. Review the relevant side effects before treating an operation as idempotent. For a restart endpoint that supports deduplication, the runtime reuses one logical operation ID for attempts at the same intended restart and issues a new ID for a deliberate later restart. The endpoint must bind that ID to the intended operation and make concurrent attempts and crash recovery consistent with its replay guarantee. When the endpoint lacks such a contract, reconcile using authorized evidence tied to the attempt and preserve uncertainty if that evidence falls short.",
+      "source": "Retrying Uncertain Actions, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/07_tool_calling/07_tool_calling.qmd#L359-L407"
+    },
+    "Drain the process continuously and select what the model sees": {
+      "figure": "::fig[retained-log-and-visible-slices]",
+      "teaches": "A test runner can finish with a definite exit status and produce far more output than the model can use. Capture controls the host resources spent draining and retaining raw bytes. Observation selection controls the evidence attached to an inference request. The adapter reads output while the child runs. If the adapter waits to finish a large stdin write before reading stdout, the child can fill stdout and block before reading the rest of stdin. Each process is then waiting for the other to drain a pipe. The adapter needs bounded buffers, an explicit policy for excess output, and a separate budget for what reaches the model. A head-and-tail excerpt should identify the included byte ranges, the omitted ranges, and their availability. If the raw output was retained, a scoped inspection handle lets the repair agent retrieve evidence from the same test run against `r18`.",
+      "source": "Observation Stream Truncation, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/07_tool_calling/07_tool_calling.qmd#L562-L598"
+    },
+    "Match terminal evidence to the claim the repair must satisfy": {
+      "proseOnly": "The reader can compare the reported test count directly with the acceptance threshold and identify which process produced each status signal."
+    },
+    "Let the runtime supervise work while inference pauses": {
+      "figure": "::fig[pending-check-context-cost]",
+      "teaches": "An asynchronous tool returns acceptance and a job handle. Queued, running, and terminal states have different meanings, and a failed status query leaves the job's current state uncertain. Moving the connection-pool test suite into the background keeps the host responsive to inspection and cancellation. It also creates a risk that later workspace edits alter what the tests read. Bind the run to an immutable `r18` snapshot or prevent edits to the files under test until the run finishes. When the agent has no useful work while waiting, let the runtime detect completion through status polling or events and resume inference when there is a result to interpret. The runtime continues to enforce deadlines, resource limits, permitted side effects, and output budgets while the model is paused.",
+      "source": "Asynchronous Tool Dispatch, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/07_tool_calling/07_tool_calling.qmd#L744-L861"
+    },
+    "Choose tool scope and catalog size by testing whole repairs": {
+      "figure": "::fig[catalog-metric-comparison]",
+      "teaches": "Tool granularity determines how much work a single invocation performs. Catalog staging determines which descriptors the model sees on a given turn. A conditional patch tool can own file manipulation, version checks, and cleanup, and return a diff or revision that later calls can use. Building the same edit from open, seek, write, and close makes the model coordinate those mechanics across calls. Static staging makes the active catalog predictable and repeatedly spends context on its descriptors. On-demand staging can keep the list small, with a recovery cost if it omits the tool needed next. A one-tool `run_shell` catalog has no alternative tool name to select by mistake. A comparison with 12 structured tools must therefore assess complete repairs, including scope violations, wrong commands, and recovery turns. The right catalog size follows from those measurements on the tasks the system must handle.",
+      "source": "Designing the Active Toolkit, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/07_tool_calling/07_tool_calling.qmd#L918-L1007"
+    },
+    "Recheck which resource will receive the click": {
+      "figure": "::fig[same-point-different-dialog]",
+      "teaches": "A computer-use tool turns screenshots into observations and model proposals into clicks, keystrokes, or scrolls. The screen can change between observation and actuation. In the staging dashboard, the agent saw a restart dialog for `srv-stage-04` and proposed a click at `(640, 420)`. A production dialog then took focus with its Restart button at the same coordinates. Before sending input, the adapter checks the current application, focused window, and target dialog against the authorized intent, using accessibility or windowing state where available. If the action cannot be bound to staging at dispatch, the adapter holds the click. The observation policy has its own budget. A downscaled overview can preserve focus and warnings while losing fine text, and a detail crop can show the container name while losing the surrounding context. Choose views that keep the deciding evidence readable.",
+      "source": "Visual Actuation and Computer Use, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/07_tool_calling/07_tool_calling.qmd#L1041-L1067"
+    },
+    "Use each result only for the decision it supports": {
+      "figure": "::fig[github-mcp-task-grant]",
+      "teaches": "The recurring failure at the tool boundary is assigning evidence from one stage to a different decision. In the GitHub MCP leak discussed in the source, the calls were schema-valid and within the credential's reach. The first private-repository read exceeded the task grant, and the system omitted the task-level authorization check that would have caught it. Operating-system security supplies the reference monitor, complete mediation, and the confused-deputy explanation for how a component can misuse its own broader authority on someone's behalf. Distributed systems supply another constraint. As Birrell and Nelson's RPC work illustrates, a caller can lose the ability to tell whether a remote operation took effect. ReAct makes the returning observation part of the next model decision. Across both running cases, the next action depends on the evidence available at that boundary. Keep the staging restart unresolved until outcome evidence settles it, and accept the `r18` repair only when the intended tests are verified against that revision.",
+      "source": "Fallacies and Pitfalls, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/07_tool_calling/07_tool_calling.qmd#L1078-L1113; Historical Perspective and Further Reading, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/07_tool_calling/07_tool_calling.qmd#L1150-L1163"
+    },
+    "The physics": {
+      "proseOnly": "Compare the quantities and conditions in a lookup table."
+    },
+    "Glossary": {
+      "proseOnly": "Look up a term encountered in the worked sections."
+    },
+    "→ Ben's world": {
+      "proseOnly": "Apply the mechanisms to concrete engineering decisions."
+    },
+    "Open questions": {
+      "proseOnly": "Identify an experiment or evidence the chapter leaves open."
+    }
+  }
+}

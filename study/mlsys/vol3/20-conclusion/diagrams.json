@@ -1,0 +1,32 @@
+[
+  {
+    "id": "incident-attempt-costs",
+    "title": "Where incident_42 spends its money",
+    "caption": "The stated 10-turn workload costs $20.45 per attempt. Approval accounts for 97.8 percent of the total and model calls account for about 0.7 percent. At 70 percent full-contract acceptance, the derived cost is $29.21 per accepted incident.",
+    "file": "incident-attempt-costs.svg"
+  },
+  {
+    "id": "incident-evidence-before-and-after",
+    "title": "The same observation changes roles",
+    "caption": "The confirmed rollback moves config_v7 into history and makes config_v8 current in context_manifest_42. The KV entry for the old tokens stays valid for those tokens under the same weights. The updated prompt can reuse its prefix up to the first changed token.",
+    "file": "incident-evidence-before-and-after.svg"
+  },
+  {
+    "id": "incident-lost-reply-branches",
+    "title": "What the runtime can conclude after the rollback request",
+    "caption": "The blue path is incident_42. Durable intent precedes dispatch, a lost reply leaves the outcome unknown, and correlated endpoint status establishes config_v8 before health assessment. The other branches show what the runtime can conclude if admission fails or status follow-up expires. Operations_owner_42 retains the reservation and reconciliation duty in the unresolved branch.",
+    "file": "incident-lost-reply-branches.svg"
+  },
+  {
+    "id": "incident-mitigation-time",
+    "title": "How much of incident_42 can diagnostic workers compress?",
+    "caption": "The stated time-to-mitigate is 30 minutes. Diagnosis contributes 6 minutes, approval 15 minutes, and the remaining stages 9 minutes by subtraction. Diagnostic delegation can compress at most the 6-minute portion. This incident closed without delegation.",
+    "file": "incident-mitigation-time.svg"
+  },
+  {
+    "id": "unchecked-success-by-horizon",
+    "title": "Unchecked success drops as the horizon grows",
+    "caption": "Illustrative inputs assume independent steps with 99 percent success each. Each bar is the chance that every step succeeds. These probabilities are derived from the assumed per-step rate.",
+    "file": "unchecked-success-by-horizon.svg"
+  }
+]

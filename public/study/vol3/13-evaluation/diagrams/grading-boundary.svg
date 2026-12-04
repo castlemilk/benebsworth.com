@@ -1,0 +1,38 @@
+<svg id="grading-boundary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" class="study-fig-fit" role="img" aria-label="A sandboxed trial exports only the candidate artifact across a boundary where a trusted controller holds tests, criteria, results, and limited candidate execution" aria-labelledby="grading-boundary-t"><style>.dark #grading-boundary [fill="#202d3a"] { fill:#d7e2ef }
+.dark #grading-boundary [stroke="#202d3a"] { stroke:#d7e2ef }
+.dark #grading-boundary [fill="#236358"] { fill:#74cdb0 }
+.dark #grading-boundary [stroke="#236358"] { stroke:#74cdb0 }
+.dark #grading-boundary [fill="#49637a"] { fill:#9db4c8 }
+.dark #grading-boundary [stroke="#49637a"] { stroke:#9db4c8 }
+.dark #grading-boundary [fill="#8699aa"] { fill:#8ba0b3 }
+.dark #grading-boundary [stroke="#8699aa"] { stroke:#8ba0b3 }
+.dark #grading-boundary [fill="#984720"] { fill:#d98b5f }
+.dark #grading-boundary [stroke="#984720"] { stroke:#d98b5f }
+.dark #grading-boundary [fill="#a33d33"] { fill:#df8278 }
+.dark #grading-boundary [stroke="#a33d33"] { stroke:#df8278 }
+.dark #grading-boundary [fill="#65538d"] { fill:#b5a6e8 }
+.dark #grading-boundary [stroke="#65538d"] { stroke:#b5a6e8 }
+.dark #grading-boundary [fill="#f4f7fa"] { fill:#161e26 }
+.dark #grading-boundary [stroke="#f4f7fa"] { stroke:#161e26 }</style><title id="grading-boundary-t">The grading boundary</title><rect width="340" height="190" rx="10" fill="#f4f7fa"/>
+<text x="170" y="15" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#202d3a" font-weight="600">the artifact crosses; authority does not</text>
+<rect x="14" y="34" width="132" height="122" rx="6" fill="none" stroke="#49637a" stroke-width="1.4"/>
+<text x="80" y="49" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#49637a" font-weight="600">trial sandbox</text>
+<rect x="30" y="64" width="100" height="26" rx="4" fill="none" stroke="#236358" stroke-width="1.2"/>
+<text x="80" y="80" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#236358">candidate_v2</text>
+<rect x="30" y="98" width="100" height="34" rx="4" fill="none" stroke="#8699aa" stroke-width="1.2"/>
+<text x="80" y="112" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#202d3a">fixture + writes</text>
+<text x="80" y="124" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#a33d33">egress blocked</text>
+<rect x="194" y="34" width="132" height="122" rx="6" fill="none" stroke="#984720" stroke-width="1.4"/>
+<text x="260" y="49" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#984720" font-weight="600">grading boundary</text>
+<rect x="208" y="62" width="104" height="24" rx="4" fill="none" stroke="#236358" stroke-width="1.2"/>
+<text x="260" y="77" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#236358">trusted controller</text>
+<rect x="208" y="94" width="104" height="30" rx="4" fill="none" stroke="#a33d33" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="260" y="107" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#a33d33">candidate execution</text>
+<text x="260" y="118" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#a33d33">untrusted output</text>
+<rect x="208" y="130" width="104" height="18" rx="4" fill="none" stroke="#49637a" stroke-width="1.2"/>
+<text x="260" y="142" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#49637a">verdicts + hash</text>
+<line x1="146" y1="92" x2="194" y2="92" stroke="#984720" stroke-width="2"/>
+<text x="170" y="85" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#984720">ws_r19</text>
+<text x="170" y="103" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#8699aa">digest bound</text>
+<text x="170" y="178" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#202d3a">tests and score store stay outside reach</text>
+</svg>

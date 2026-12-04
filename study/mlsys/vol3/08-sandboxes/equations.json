@@ -1,0 +1,59 @@
+[
+ {
+  "id": "cow-workspace-ratio",
+  "number": 1,
+  "title": "The copy-on-write workspace ratio",
+  "latex": "\\frac{B_{\\mathrm{file}}}{B_{\\mathrm{block}}} = \\frac{38.4\\ \\mathrm{GB}}{2.048\\ \\mathrm{MB}} > 10{,}000\\times",
+  "caption": "For 32 repair workspaces, editing one byte in a shared 1.2 GB fixture copies 38.4 GB at file granularity against 2.048 MB at 64 KiB block granularity, a ratio of 18,750 to one. The logical changes total only 32 bytes. Separately, full provisioning of the 2.4 GB base moves 76.8 GB against 1.28 GB of copy-on-write writes, a 60\u00d7 reduction under the book's assumptions.",
+  "symbols": [
+   {
+    "symbol": "B_{\\mathrm{file}}",
+    "name": "file-copy bytes",
+    "meaning": "Cost of duplicating the workspace by copying whole files, 38.4 GB"
+   },
+   {
+    "symbol": "B_{\\mathrm{block}}",
+    "name": "block-copy bytes",
+    "meaning": "Cost of copy-on-write duplication at block granularity, 2.048 MB"
+   }
+  ]
+ },
+ {
+  "id": "envelope-amortization",
+  "number": 2,
+  "title": "Envelope setup amortization",
+  "latex": "\\begin{aligned} T_{\\mathrm{fresh}} &= 100(15\\ \\mathrm{ms}+3\\ \\mathrm{ms}) = 1800\\ \\mathrm{ms} \\\\ T_{\\mathrm{lease}} &= 15\\ \\mathrm{ms}+100(3\\ \\mathrm{ms}) = 315\\ \\mathrm{ms} \\end{aligned}",
+  "caption": "One hundred parser calls of 3 milliseconds perform 300 milliseconds of useful work. Creating the envelope before every call charges 15 milliseconds of setup 100 times and totals 1,800 milliseconds; creating it once per trajectory totals 315 milliseconds. Fresh calls are 83.3 percent setup, and holding setup to a 10 percent share requires at least 135 milliseconds of useful work per call.",
+  "symbols": [
+   {
+    "symbol": "T_{\\mathrm{fresh}}",
+    "name": "fresh-per-call time",
+    "meaning": "Total setup plus useful time when every parser call pays setup, 1,800 ms"
+   },
+   {
+    "symbol": "T_{\\mathrm{lease}}",
+    "name": "per-trajectory time",
+    "meaning": "Total setup plus useful time when one envelope is retained, 315 ms"
+   }
+  ]
+ },
+ {
+  "id": "pool-littles-law",
+  "number": 3,
+  "title": "The sandbox pool population",
+  "latex": "N = \\lambda \\cdot W = 2\\ \\mathrm{s^{-1}} \\times 300\\ \\mathrm{s} = 600\\ \\mathrm{sandboxes}",
+  "caption": "Little's law again, now for isolation: at two admissions per second and a 300-second mean sandbox lifetime, 600 sandboxes are concurrently active. The pool reserve question is separate: with Poisson arrivals, a warm reserve of 2 covers the cold-start miss probability at the book's target, rising to 4 when initialization slows. Warm pools trade resident memory, 2,184 megabytes in the book's sizing, against admission latency.",
+  "symbols": [
+   {
+    "symbol": "\\lambda",
+    "name": "admission rate",
+    "meaning": "Sandbox creations per second, 2 in the scenario"
+   },
+   {
+    "symbol": "W",
+    "name": "mean lifetime",
+    "meaning": "Mean sandbox occupancy, 300 seconds"
+   }
+  ]
+ }
+]

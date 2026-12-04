@@ -1,0 +1,68 @@
+{
+ "source": "packet.md",
+ "sections": {
+  "Thesis": {
+   "proseOnly": "Introduce the decision that connects the worked sections."
+  },
+  "Find the failure that belongs in the weights": {
+   "figure": "::fig[intervention-ladder]",
+   "teaches": "Counterfactual probes route failures to reversible system repairs; only the residual earns a weight update, and the small accelerator bill proves compute never orders the ladder.",
+   "source": "From Trajectory Records to a Training Corpus, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/15_trajectory_curation/15_trajectory_curation.qmd#L67-L79; Capability Gap Diagnosis, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/15_trajectory_curation/15_trajectory_curation.qmd#L83-L120"
+  },
+  "Give each learning use its own admission rule": {
+   "figure": "::fig[learning-artifact-routes]",
+   "teaches": "One recorded run can feed imitation, preference, or rollout-fixture artifacts, each with its own admission conditions; outcome alone never decides.",
+   "source": "Capability Gap Diagnosis, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/15_trajectory_curation/15_trajectory_curation.qmd#L99-L240; Task Fixture Design, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/15_trajectory_curation/15_trajectory_curation.qmd#L248-L269"
+  },
+  "Split task families at the boundary the claim requires": {
+   "figure": "::fig[similarity-retrieval-curve]",
+   "teaches": "Random trace splits straddle most tasks; groups must follow the evaluation claim, and banded MinHash screening tunes candidate volume to review capacity.",
+   "source": "Split Design, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/15_trajectory_curation/15_trajectory_curation.qmd#L355-L373; Historical Perspective and Further Reading, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/15_trajectory_curation/15_trajectory_curation.qmd#L1719-L1732"
+  },
+  "Reduce verifier time while keeping admission evidence intact": {
+   "figure": "::fig[cascade-order-cost]",
+   "teaches": "Ordering independent predicates by cost per rejection cuts verifier time at an unchanged admitted set; loosening a predicate buys a different corpus.",
+   "source": "Staged Verifier Cascades, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/15_trajectory_curation/15_trajectory_curation.qmd#L516-L536"
+  },
+  "Keep the refusal in context and supervise the correction": {
+   "figure": "::fig[repair-recovery-target-mask]",
+   "teaches": "The mistake stays as zero-loss conditioning context while only the assessed correction is supervised; deleting the error makes the correction look arbitrary.",
+   "source": "Recovery Demonstration Curation, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/15_trajectory_curation/15_trajectory_curation.qmd#L784-L873; Fallacies and Pitfalls, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/15_trajectory_curation/15_trajectory_curation.qmd#L1643-L1676; Historical Perspective and Further Reading, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/15_trajectory_curation/15_trajectory_curation.qmd#L1721-L1732"
+  },
+  "Count records, stored tokens, and selected target tokens": {
+   "figure": "::fig[recovery-token-denominators]",
+   "teaches": "One class has different shares by records, stored tokens, and target tokens; mixtures are specified in targets and budgeted in processed tokens.",
+   "source": "Recovery Demonstration Curation, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/15_trajectory_curation/15_trajectory_curation.qmd#L806-L896"
+  },
+  "Track coverage as the policy learns from its own successes": {
+   "figure": "::fig[self-training-mixed-groups]",
+   "teaches": "Contrast peaks at middle difficulty and vanishes at the extremes; self-selection narrows coverage unless anchors, caps, and diversity telemetry bound it.",
+   "source": "The Self-Improvement Loop, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/15_trajectory_curation/15_trajectory_curation.qmd#L996-L1012; Historical Perspective and Further Reading, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/15_trajectory_curation/15_trajectory_curation.qmd#L1721-L1732"
+  },
+  "Reserve staging space before admitting another rollout": {
+   "figure": "::fig[staging-timeout-headroom]",
+   "teaches": "Staging is sized for the verifier-timeout burst, not average utilization; credits charge the record ceiling until durable disposition.",
+   "source": "Collection Pipeline Architecture, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/15_trajectory_curation/15_trajectory_curation.qmd#L1115-L1311"
+  },
+  "Re-admit the redacted version and keep its ancestry": {
+   "proseOnly": "Following `trace_r19_01` into `trace_r19_01_redacted_v1` gives the reader two explicit versions to compare. The repeated path, retained event relationship, and rebuilt token spans make the consequences of the edit directly inspectable."
+  },
+  "Release the recovery demonstration and price what reaches the manifest": {
+   "figure": "::fig[published-repair-artifact-routes]",
+   "teaches": "The manifest binds mask, lineage, and split; cost per emitted artifact is attempt cost over emission yield, and 97 percent of attempts emitted nothing.",
+   "source": "Case Study: Curating the Repair Record, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/15_trajectory_curation/15_trajectory_curation.qmd#L1527-L1541; Fallacies and Pitfalls, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/15_trajectory_curation/15_trajectory_curation.qmd#L1643-L1676"
+  },
+  "The physics": {
+   "proseOnly": "Compare the quantities and conditions in a lookup table."
+  },
+  "Glossary": {
+   "proseOnly": "Look up a term encountered in the worked sections."
+  },
+  "\u2192 Ben's world": {
+   "proseOnly": "Apply the mechanisms to concrete engineering decisions."
+  },
+  "Open questions": {
+   "proseOnly": "Identify an experiment or evidence the chapter leaves open."
+  }
+ }
+}

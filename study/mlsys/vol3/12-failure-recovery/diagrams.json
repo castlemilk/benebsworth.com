@@ -1,0 +1,44 @@
+[
+ {
+  "id": "evidence-states",
+  "title": "Three evidence states govern every dispatched operation",
+  "caption": "Every outcome begins unknown and moves to established or established absent only through correlated evidence read through the endpoint's contract. A timeout, an absent query result, or an accepted-but-pending status moves nothing, and the unknown outcome keeps its liability reservation, its named owner, and its block on forward actions that presuppose either branch.",
+  "file": "evidence-states.svg"
+ },
+ {
+  "id": "obligation-registration-timeline",
+  "title": "Register the cleanup before the effect, bind the handle on evidence",
+  "caption": "The cleanup template is written durably before forward dispatch, riding the forward attempt's own storage acknowledgment. The endpoint-generated environment identifier binds only when correlated evidence arrives. Waiting for the reply to register the cleanup would open a crash window in which a dropped connection orphans live, billed infrastructure with no recovery record.",
+  "file": "obligation-registration-timeline.svg"
+ },
+ {
+  "id": "repair-vs-rebuild-breakeven",
+  "title": "Repair first pays above a small break-even probability",
+  "caption": "The expected cost of attempting one bounded repair before falling back is the attempt cost plus the failure probability times the fallback cost. It crosses the immediate-fallback line at a break-even probability of 4.7 percent on time and 6.1 percent on dollars; one success in sixteen justifies the try, and at even odds the expected time to readiness is nearly halved.",
+  "file": "repair-vs-rebuild-breakeven.svg"
+ },
+ {
+  "id": "commitment-region-reorder",
+  "title": "Hoisting checks ahead of the pivot prices the reorder",
+  "caption": "The naive plan publishes first and validates second, so a caught defect is already public. The reordered plan runs every legitimate check and compensable preparation before the publish pivot, then notifies in a second region after publication evidence. In the remediation scenario the same reordering cuts expected irreversible loss from 480 dollars to 134, a 3.6 times reduction.",
+  "file": "commitment-region-reorder.svg"
+ },
+ {
+  "id": "watchdog-loop-cost",
+  "title": "The loop bill grows faster than the turn count",
+  "caption": "An undetected oscillating loop resends the whole append-only context every turn, so cost accumulates superlinearly: 1.4 million input tokens, 4.42 dollars, and 500 seconds by the 50-turn ceiling. A watchdog stop after 4 turns spends 10,600 tokens, 5 cents, and 40 seconds, an 89 times ratio. Detection latency, not the budget ceiling, is the price that matters.",
+  "file": "watchdog-loop-cost.svg"
+ },
+ {
+  "id": "retry-amplification-stack",
+  "title": "Independent retry allowances multiply against the failure",
+  "caption": "Three attempts in the agent loop, each retried three times by the gateway, each of those retried three times by the client library, produce 27 wire attempts against a dependency that is already failing, where a single coordinated retry owner would send 3. The fix is architectural: one owner per dependency, with other layers surfacing failure upward.",
+  "file": "retry-amplification-stack.svg"
+ },
+ {
+  "id": "knight-capital-timeline",
+  "title": "Recovery failures compounded the deployment defect",
+  "caption": "The 2012 Knight Capital incident: a deployment missed one of eight servers, a reused flag woke retired Power Peg code, and 97 automated warning emails were disregarded. Operators then uninstalled the good code from the seven correct servers, routing everything into the defective path: 45 minutes, over 4 million executions, 397 million shares, 460 million dollars lost. Halts and conservation checks must live outside the component they check, and recovery actions must pass the same admission as forward work.",
+  "file": "knight-capital-timeline.svg"
+ }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "intervention-ladder",
+    "title": "Two system fixes leave 300 behavioral failures",
+    "caption": "In the illustrative monthly cohort, the schema and sandbox fixes address 2,700 of 3,000 failures. The all-failure training run costs about $58.48. The justified residual run costs about $5.85.",
+    "file": "intervention-ladder.svg"
+  },
+  {
+    "id": "learning-artifact-routes",
+    "title": "A single trace can supply evidence for three routes",
+    "caption": "Each branch has its own admission condition. A correct abstention can supply an imitation target, and a failed execution can motivate a resettable fixture.",
+    "file": "learning-artifact-routes.svg"
+  },
+  {
+    "id": "similarity-retrieval-curve",
+    "title": "Candidate retrieval rises sharply near Jaccard 0.42",
+    "caption": "The curve is derived for 32 bands of four independent MinHash rows. At similarity 0.5, retrieval is 87.3%. At 0.8, it exceeds 99.99999%. Grouping known relatives remains essential in the illustrative 80/20 split, where 83.2% of tasks would otherwise straddle partitions.",
+    "file": "similarity-retrieval-curve.svg"
+  },
+  {
+    "id": "cascade-order-cost",
+    "title": "Process first saves verifier time at the same yield",
+    "caption": "Illustrative baseline with target review held last. Both orders admit 20,520 of 100,000 attempts. In the checkpoint variant, the process audit rises to 40 seconds per rejection and the outcome check goes first.",
+    "file": "cascade-order-cost.svg"
+  },
+  {
+    "id": "repair-recovery-target-mask",
+    "title": "The refusal and check summary support three target decisions",
+    "caption": "The sequence comes from `collection_run_r19_01`, whose candidate `ws_r20` passed acceptance. The refusal and check summary stay visible to the learner. Loss applies to the inspection, corrected edit, and bounded report.",
+    "file": "repair-recovery-target-mask.svg"
+  },
+  {
+    "id": "recovery-token-denominators",
+    "title": "A quarter of records takes almost half the processed tokens",
+    "caption": "Illustrative inventory of 50,000 records. Negatives count toward stored volume and carry zero selected targets. The processed share assumes one pass over both positive classes at their stored lengths.",
+    "file": "recovery-token-denominators.svg"
+  },
+  {
+    "id": "self-training-mixed-groups",
+    "title": "Eight-attempt batches give the most contrast near a 50% pass rate",
+    "caption": "The illustrative independent-attempt model gives 33.7% mixed batches at both 5% and 95% pass probability, and 99.2% at 50%. At 5%, an all-eight batch policy that keeps one success spends about 24 attempts per retained success.",
+    "file": "self-training-mixed-groups.svg"
+  },
+  {
+    "id": "staging-timeout-headroom",
+    "title": "The staging watermark leaves room for work already in motion",
+    "caption": "Illustrative timeout scenario at the 8 MB ceiling. Arrivals of 22.76 records/s and timeout service of 4.27 records/s produce 147.9 MB/s net growth. The credits notebook stops dispatch with four queued and eight running records. The steady-state bottleneck notebook needs seven verifier slots to keep up.",
+    "file": "staging-timeout-headroom.svg"
+  },
+  {
+    "id": "published-repair-artifact-routes",
+    "title": "The redacted repair qualifies for one of the three routes",
+    "caption": "`trace_r19_01_redacted_v1` enters `repair_demonstrations_v1` with its target mask and lineage. Its refusal and correction have different prefixes, and its static bytes supply no resettable environment. In the illustrative emission cohort, $300 buys 15 artifacts at $20 each. At the same spend, 30 useful artifacts cost $10 each.",
+    "file": "published-repair-artifact-routes.svg"
+  }
+]

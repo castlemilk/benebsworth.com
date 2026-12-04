@@ -1,0 +1,20 @@
+<svg id="repair-command-reach" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" class="study-fig-fit" role="img" aria-labelledby="study-svg-repair-command-reach-node-reach-title" aria-describedby="study-svg-repair-command-reach-node-reach-desc"><style>.dark #repair-command-reach [fill="#12604b"] { fill:#74cdb0 }
+.dark #repair-command-reach [stroke="#12604b"] { stroke:#74cdb0 }
+.dark #repair-command-reach [fill="#15243a"] { fill:#d7e2ef }
+.dark #repair-command-reach [stroke="#15243a"] { stroke:#d7e2ef }
+.dark #repair-command-reach [fill="#52647e"] { fill:#a8bdd1 }
+.dark #repair-command-reach [stroke="#52647e"] { stroke:#a8bdd1 }
+.dark #repair-command-reach [fill="#8b3326"] { fill:#e28b7d }
+.dark #repair-command-reach [stroke="#8b3326"] { stroke:#e28b7d }
+.dark #repair-command-reach [fill="#d9f2ea"] { fill:#173d29 }
+.dark #repair-command-reach [stroke="#d9f2ea"] { stroke:#173d29 }
+.dark #repair-command-reach [fill="#e1ebfa"] { fill:#22303f }
+.dark #repair-command-reach [stroke="#e1ebfa"] { stroke:#22303f }
+.dark #repair-command-reach [fill="#eee3fa"] { fill:#2d2640 }
+.dark #repair-command-reach [stroke="#eee3fa"] { stroke:#2d2640 }
+.dark #repair-command-reach [fill="#f5f7fb"] { fill:#171d24 }
+.dark #repair-command-reach [stroke="#f5f7fb"] { stroke:#171d24 }
+.dark #repair-command-reach [fill="#f9e4e0"] { fill:#452420 }
+.dark #repair-command-reach [stroke="#f9e4e0"] { stroke:#452420 }
+.dark #repair-command-reach [fill="#fff0ce"] { fill:#3a2f17 }
+.dark #repair-command-reach [stroke="#fff0ce"] { stroke:#3a2f17 }</style><title id="study-svg-repair-command-reach-node-reach-title">An admitted repair command has repository access while host secrets and direct outbound sockets are blocked</title><desc id="study-svg-repair-command-reach-node-reach-desc">A permitted report channel can still carry repository contents to a recipient, so report content requires a separate authorization check.</desc><rect x="1" y="1" width="358" height="268" rx="10" fill="#f5f7fb"/><g fill="#15243a" font-family="sans-serif" font-size="14" text-anchor="middle"><rect x="82" y="12" width="196" height="30" rx="6" fill="#eee3fa"/><text x="180" y="32">Untrusted README</text><path d="M180 43v18m-5-5 5 5 5-5" fill="none" stroke="#52647e" stroke-width="2"/><rect x="61" y="64" width="238" height="42" rx="6" fill="#e1ebfa"/><text x="180" y="82">Admitted repair command</text><text x="180" y="98" font-size="12">Execution policy applies</text><path d="M180 106v14H84v13m96-13h96v13" fill="none" stroke="#52647e" stroke-width="2"/><rect x="10" y="135" width="148" height="45" rx="6" fill="#d9f2ea"/><text x="84" y="153">Repository read</text><text x="84" y="171" fill="#12604b">Allowed</text><rect x="168" y="135" width="182" height="45" rx="6" fill="#f9e4e0"/><text x="259" y="153">Secrets and direct sockets</text><text x="259" y="171" fill="#8b3326">Blocked</text><path d="M84 180v18m-5-5 5 5 5-5" fill="none" stroke="#52647e" stroke-width="2"/><rect x="10" y="201" width="340" height="55" rx="6" fill="#fff0ce"/><text x="180" y="220">Authorized report channel</text><text x="180" y="239" font-size="12">Check content: repository data may be disclosed</text></g></svg>

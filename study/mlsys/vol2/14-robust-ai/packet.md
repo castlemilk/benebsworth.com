@@ -2,6 +2,7 @@
 title: "Robust AI"
 chapter: "vol2/14"
 description: "Latency and uptime can stay green while predictions quietly stop being reliable. Robustness is the behavioral contract that spans environmental shifts, input-level attacks, and system-level faults — and every defense spends the fleet's compute, communication, or coordination budget."
+openingQuestion: "Flip one exponent bit of one FP32 weight and its value explodes toward 10^37 — finite, so it passes every NaN check. Every dashboard stays green while the model quietly stops being right. What would ever catch it?"
 ---
 
 ## Thesis

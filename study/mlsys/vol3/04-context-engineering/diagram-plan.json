@@ -1,0 +1,61 @@
+{
+  "source": "packet.md",
+  "sections": {
+    "Thesis": {
+      "proseOnly": "Introduce the decision that connects the worked sections."
+    },
+    "Budget the next repair decision": {
+      "figure": "::fig[repair-window-and-trajectory]",
+      "teaches": "Each invocation of the repair agent starts from the context the runtime assembles. At revision `r17`, `test_waiter_notified_on_return` showed a connection returning to the pool while a waiting client stayed blocked. That observation weakens the timeout explanation and supports investigating missed notification. To propose a patch, the next call needs the relevant code from `src/pool.py` and `tests/test_pool.py`, the scoped test result, the public API constraints, and the open diagnostic question. Earlier speculation can stay in the durable trace and be retrieved if it becomes relevant.\n\nThe reference repair has a 128,000-token window and reserves 8,000 tokens for output. System material takes 3,000 tokens, tool definitions take 12,000, and state takes 24,000, leaving 81,000 tokens for observations in each serialized request. Over the thirty-turn trajectory, the reference accounting totals 3.03 million tokens for append and 1.41 million for selection, a ratio of about 2.15. Append first exceeds the admission limit at turn 21, so its trajectory total cannot be read as a bill for thirty successful invocations.",
+      "source": "Carrying a Repair Across Turns, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/04_context_engineering/04_context_engineering.qmd#L67-L83; The Working-Set Decision, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/04_context_engineering/04_context_engineering.qmd#L87-L213"
+    },
+    "Measure usable context on the repair task": {
+      "figure": "::fig[attention-share-by-key-count]",
+      "teaches": "Nominal capacity sets the admission limit. A usable working budget comes from the quality of decisions made with the staged input. A retrieval probe can establish that the model finds a planted fact. The pool repair also requires linking the failure to the relevant code and schedule, respecting the public API, and choosing a check that could disconfirm the diagnosis. These obligations can become harder as the input fills with irrelevant or conflicting evidence.\n\nIn the fixed-logit toy attention comparison, one target receives 96.8% of the attention weight among 100 keys and 2.9% among 100,000 keys. Those values describe the output of one illustrative attention calculation. The chapter’s measured fiction-by-length curve concerns answer accuracy on fiction inputs at the tested lengths. Its numerical points and scoring details are unavailable in the supplied evidence. To set the repair budget, measure the rate of accepted repairs at candidate lengths with representative evidence and distractors, then compare the full costs of the policies that meet the quality floor.",
+      "source": "Usable Working Context, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/04_context_engineering/04_context_engineering.qmd#L263-L288"
+    },
+    "Keep stable tokens ahead of volatile evidence": {
+      "figure": "::fig[stable-prefix-layout]",
+      "teaches": "Serialize the request in order of change rate. The root carries stable material such as the task contract and tool definitions. The trunk carries the slower-changing progress record. The leaf carries fresh observations and the next action request. These zones describe update cadence. Provenance and source labels establish which entries are instructions, host observations, and working hypotheses. A test observation moving into the trunk retains its test name, revision, run identifier, and configuration so later reasoning can recover its scope.\n\nPrefix caching can reuse computed attention state along an identical leading token sequence. A change near the beginning ends that match even when later text is unchanged. In the chapter’s repair-staging comparison, stable ordering has a reported 76.8% cache hit rate and a \\$1.31 bill, versus \\$4.23 under unstable ordering. The reported unstable-to-stable bill ratio is 3.24×. The displayed dollar totals are rounded. The comparison covers the staged repair requests in that workload, under its cache and accounting conditions.",
+      "source": "Staging the Next Invocation, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/04_context_engineering/04_context_engineering.qmd#L501-L655"
+    },
+    "Compact for the next action and leave room to grow": {
+      "figure": "::fig[compaction-watermark-gaps]",
+      "teaches": "Compaction replaces part of the active context with a shorter representation. Every method preserves some features and discards others. A source outline may be sufficient for checking a public signature, while a missed wakeup diagnosis needs the locking code and the thread interleaving. A deterministic log filter can discard the decisive event, and a model-written summary can misstate a test result. Protect the revision, test identity, and concurrency schedule while those fields remain necessary to reproduce the fault. Keep raw evidence addressable for restoration.\n\nUse a trigger and a lower target, both measured in total serialized input tokens. The gap lets the leaf grow before the next trunk rewrite. In the reference scheduling comparison, a 92,000-token trigger and a 47,000-token target yield a twelve-turn cycle. A shallow target of 81,000 tokens causes compaction four times as often in that comparison. The 128,000-token window and 8,000-token output reserve impose a 120,000-token input ceiling. Check the projected serialized request against that ceiling after staging fresh output, since one large tool result can cross the trigger in a single turn.",
+      "source": "Context Compaction, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/04_context_engineering/04_context_engineering.qmd#L663-L727"
+    },
+    "Audit the record before it replaces active history": {
+      "figure": "::fig[repair-evidence-chain]",
+      "teaches": "A structured progress record carries the active contract, verified observations, working hypotheses, artifact versions, and open obligations across compactions. For the pool repair it connects three events. The reproducer failed at `r17` under a recorded schedule. The patch wrote `r18`. A subsequent run passed at `r18` under its recorded configuration. The historical failure explains the patch, and the scoped pass supports continuing to broader compatibility checks. The missed-notification diagnosis belongs in the hypothesis field with its supporting evidence.\n\nTreat a generated record as a candidate until two checks pass. A structural check verifies that the record has the required fields and valid types. A factual audit compares the candidate’s values, scope, and provenance with host events and the task contract. The host owns the required-field inventory, so an omitted no-deploy rule can be detected even if the summarizer also leaves it out of a proposed checklist. Once verified, the record enters the trunk. The runtime can later recover omitted details from original artifacts through their handles.",
+      "source": "Structured Progress Records, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/04_context_engineering/04_context_engineering.qmd#L850-L942"
+    },
+    "Test what survives repeated compaction": {
+      "figure": "::fig[constraint-survival-across-rounds]",
+      "teaches": "The compaction comparison tracks survival of 12 task constraints through three rounds. Unchecked compaction reports 33.4% survival for those constraints and \\$9.98 per accepted repair for that policy. Compaction with an audited protected-field check reports 89.7% survival for the same inventory and round count, with \\$3.99 per accepted repair. The survival percentages concern the protected information across the compaction sequence. The dollar figures use accepted repairs as the denominator. Together they show that, in this comparison, the checked policy preserves more constraints and costs less per accepted outcome.\n\nMeasure survival against the host’s inventory at each round. A constraint survives when its value, scope, and provenance remain correct. Track uninterrupted survival separately from final presence so recovering a dropped constraint does not hide the earlier gap.",
+      "source": "Structured Progress Records, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/04_context_engineering/04_context_engineering.qmd#L852-L947; Evaluating Context Policies, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/04_context_engineering/04_context_engineering.qmd#L1215-L1273"
+    },
+    "Refresh evidence when its dependencies change": {
+      "figure": "::fig[rewrite-versus-notice]",
+      "teaches": "When the patch writes `r18`, the `r17` source excerpt becomes historical. The `r17` test failure remains evidence about the unpatched code under its recorded harness and schedule. The current code requires a fresh read, and repair success remains an open obligation until the reproducer runs at `r18`. A dependency graph makes these effects explicit by tying excerpts, observations, and hypotheses to the artifacts and conditions that support them. Writes are direct invalidation signals. A timeout can leave partial edits, and external changes can be confirmed with a content hash or a repository revision that covers the affected bytes.\n\nThe runtime can remove stale material, replace it in place, or append a superseding notice. In the chapter’s invalidation comparison, rewriting an 850-token superseded excerpt in history invalidates about 31,000 cached tokens, while a notice at the end adds 128 tokens and preserves the preceding prefix. The reported ratio is 243× at the reference counts. It compares affected token lengths. A notice keeps old text visible, so use it only where the superseded scope is clear and the model reliably follows the notice. Remove or refresh the old material when a stale read would jeopardize the next action.",
+      "source": "Context Invalidation, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/04_context_engineering/04_context_engineering.qmd#L955-L1020"
+    },
+    "Choose by cost per accepted repair": {
+      "proseOnly": "The worked calculation exposes both numerators and denominators directly. The ordered diagnostic questions identify which trace evidence to inspect when an accepted-repair rate changes."
+    },
+    "Give each piece of state a durable home": {
+      "proseOnly": "The two-slot replay names every resident artifact and future access, so the reader can infer the eviction and reload consequences directly."
+    },
+    "The physics": {
+      "proseOnly": "Compare the quantities and conditions in a lookup table."
+    },
+    "Glossary": {
+      "proseOnly": "Look up a term encountered in the worked sections."
+    },
+    "→ Ben's world": {
+      "proseOnly": "Apply the mechanisms to concrete engineering decisions."
+    },
+    "Open questions": {
+      "proseOnly": "Identify an experiment or evidence the chapter leaves open."
+    }
+  }
+}

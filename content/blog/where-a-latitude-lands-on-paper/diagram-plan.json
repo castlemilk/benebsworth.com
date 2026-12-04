@@ -1,0 +1,13 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Put the eye at the north pole": {
+      "figure": "./hero.webp",
+      "teaches": "A straight line from the pole locates each point on the map.",
+      "source": "https://mathworld.wolfram.com/StereographicProjection.html"
+    },
+    "Measure a pair of circles": {
+      "proseOnly": "The north pole has no finite image in this construction. The worked example uses the equations beside the text."
+    }
+  }
+}

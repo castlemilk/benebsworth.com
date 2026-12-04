@@ -1,3 +1,7 @@
+---
+openingQuestion: "Training a 7B model with Adam needs 112 GB of memory for optimizer state alone — more than one H100 holds, before a single activation exists. Inference needed 14. What is training doing that inference is not?"
+---
+
 # Model Training: Study Packet
 
 *Working through Machine Learning Systems (Reddi, Harvard CS249r, mlsysbook.ai, CC-BY-NC-SA 4.0).

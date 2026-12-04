@@ -37,7 +37,7 @@ beforeEach(() => {
   vi.spyOn(HTMLCanvasElement.prototype,'getContext').mockReturnValue({ setTransform: vi.fn() } as unknown as CanvasRenderingContext2D)
 })
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals() })
-const search = () => fireEvent.change(screen.getByPlaceholderText('search nodes…'), {target:{value:'Shared'}})
+const search = () => fireEvent.change(screen.getByPlaceholderText('Title, topic or phrase'), {target:{value:'Shared'}})
 
 describe('knowledge layer-derived selection and discovery', () => {
   it.skip(/* TODO(knowledge-fluid-ui): unmet regression — feature WIP, see publish 2026-11-26 */ 'removes hidden layers from search and restores them on re-enable', () => {

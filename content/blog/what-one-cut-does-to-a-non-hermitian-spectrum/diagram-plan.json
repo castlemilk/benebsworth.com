@@ -1,0 +1,18 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Close the ring": {
+      "figure": "./ring.svg",
+      "teaches": "Distinguish the 32 allowed ring momenta from the continuous point-gap winding.",
+      "source": "https://arxiv.org/abs/2005.01704"
+    },
+    "Cut the end bond": {
+      "figure": "./cut.svg",
+      "teaches": "Identify which boundary condition admits the similarity transformation and which contour recovers the real band.",
+      "source": "https://arxiv.org/abs/2005.01704"
+    },
+    "Measure the skin profile": {
+      "proseOnly": "The comparison table reports the right-density centre for opposite biases and the reciprocal limit at fixed eigenvalue."
+    }
+  }
+}

@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import matter from 'gray-matter'
 import { SPATIAL_CATALOG } from './catalog'
+import { curveLesson } from './curve-studies'
+import { isGraduateStudy } from './graduate-studies'
 import { loadSpatialLesson } from './loaders'
 import { getEffect } from '../registry'
 import { labPosterFor } from '../posters'
@@ -20,7 +22,8 @@ describe('spatial science publishing contract', () => {
       expect(getEffect(entry.slug)?.category).toBe(entry.category)
       expect(labPosterFor(entry.slug)).toBe(`/blog/${entry.blogSlug}/hero.webp`)
       const { data, content } = matter(fs.readFileSync(`content/blog/${entry.blogSlug}/index.mdx`, 'utf8'))
-      expect(data.release).toBe(true)
+      if ((curveLesson(entry.slug) || ['kelvin-shear', 'hatano-nelson'].includes(entry.slug) || isGraduateStudy(entry.slug)) && data.draft === true) expect(data.release).toBe(false)
+      else expect(data.release).toBe(true)
       expect(data.takeaways.length).toBeGreaterThanOrEqual(3)
       expect(content).toContain(`<SpatialLab slug="${entry.slug}"`)
       expect(content).toContain(`/lab/${entry.slug}/`)

@@ -1,0 +1,111 @@
+[
+ {
+  "id": "attention-dilution",
+  "number": 1,
+  "title": "Attention dilution",
+  "latex": "w_{\\mathrm{target}} = \\frac{e^{8}}{e^{8} + (N-1)}",
+  "caption": "Softmax attention weight on the target key when one relevant key carries logit 8 and every background key carries logit 0. At 100 staged keys the target keeps 96.8 percent of the weight; at 100,000 keys it keeps 2.9 percent. Nothing breaks and nothing warns: dilution is the arithmetic of a fixed logit gap spread over more keys. Usable context is therefore an empirical property found by decision-level evaluation, never the window size the interface accepts.",
+  "symbols": [
+   {
+    "symbol": "N",
+    "name": "staged keys",
+    "meaning": "Total keys in the attention row, target plus background"
+   },
+   {
+    "symbol": "w_{\\mathrm{target}}",
+    "name": "target attention weight",
+    "meaning": "Share of softmax weight the relevant key receives"
+   }
+  ]
+ },
+ {
+  "id": "working-set-partition",
+  "number": 2,
+  "title": "The working-set partition",
+  "latex": "S_{\\mathrm{sys}} + S_{\\mathrm{tools}} + S_{\\mathrm{state}} + S_{\\mathrm{obs}} \\le W - K",
+  "caption": "The input allowance divides among instructions, tool declarations, task state, and observations, and observations are the term that grows. In the reference budget: 3,000 + 12,000 + 24,000 fixed against an 81,000-token observation share inside the 128,000 window with 8,000 reserved for output. Appending 4,000 raw tokens per turn overflows the input limit at turn 21; selecting holds the request flat at 47,000.",
+  "symbols": [
+   {
+    "symbol": "W",
+    "name": "window",
+    "meaning": "Combined context window, 128,000 tokens in the reference budget"
+   },
+   {
+    "symbol": "K",
+    "name": "output reserve",
+    "meaning": "Tokens reserved for generation before admission, 8,000"
+   },
+   {
+    "symbol": "S_{\\mathrm{obs}}",
+    "name": "observation share",
+    "meaning": "What remains for evidence after fixed roles, 81,000 tokens in the reference budget"
+   }
+  ]
+ },
+ {
+  "id": "append-bill",
+  "number": 3,
+  "title": "The append bill",
+  "latex": "\\sum_{t=1}^{30}\\bigl(39{,}000 + 4{,}000\\,t\\bigr) = 3{,}030{,}000",
+  "caption": "Cumulative input tokens an append-only policy transmits over thirty turns: fixed 39,000 plus the growing transcript every call. The bill reaches 3.03 million tokens against 1.41 million for a selecting policy that holds each request at 47,000 \u2014 2.15 times the cost, and the append policy cannot even finish: it overflows the input limit at turn 21. Resend cost and eviction risk compound; neither buys evidence.",
+  "symbols": [
+   {
+    "symbol": "t",
+    "name": "turn",
+    "meaning": "Trajectory turn index, 1 to 30 in the reference repair"
+   }
+  ]
+ },
+ {
+  "id": "constraint-survival",
+  "number": 4,
+  "title": "Constraint survival",
+  "latex": "P_{\\mathrm{survive}} = (1 - \\epsilon)^{H}",
+  "caption": "Survival of one constraint across $H$ compaction rounds when each round independently loses it with probability $\\epsilon$. At 5 percent loss per round, survival is 59.9 percent after 10 turns and 12.9 percent after 40 \u2014 the horizon where survival first drops below half is 14. Holding even a 50-percent floor at horizon 40 requires per-round loss of 1.7 percent, nearly three times better than the unchecked baseline. Compaction loss compounds like interest in reverse.",
+  "symbols": [
+   {
+    "symbol": "\\epsilon",
+    "name": "per-round loss probability",
+    "meaning": "Chance one compaction round drops the constraint, 0.05 in the scenario"
+   },
+   {
+    "symbol": "H",
+    "name": "horizon",
+    "meaning": "Compaction rounds the constraint must survive"
+   }
+  ]
+ },
+ {
+  "id": "cost-per-accepted-context",
+  "number": 5,
+  "title": "Cost per accepted repair",
+  "latex": "\\frac{\\$2.15}{0.538} = \\$3.99 \\;\\text{vs}\\; \\frac{\\$2.00}{0.200} = \\$9.98",
+  "caption": "Cost per accepted repair with and without the protected-field audit. Checking costs 15 cents more per attempt (three rounds at 5 cents over a \\$2 attempt) but holds constraint survival at 89.7 percent against 33.4 percent, so acceptance rises from 20.0 to 53.8 percent and cost per accepted task falls from \\$9.98 to \\$3.99. The audit is not overhead; it is the cheapest part of the pipeline.",
+  "symbols": [
+   {
+    "symbol": "C_{\\mathrm{eff}}",
+    "name": "cost per accepted task",
+    "meaning": "Total spend divided by accepted outcomes \u2014 the only honest comparison of context policies"
+   }
+  ]
+ },
+ {
+  "id": "invalidation-suffix-cost",
+  "number": 6,
+  "title": "The invalidation suffix cost",
+  "latex": "\\frac{31{,}150}{128} \\approx 243",
+  "caption": "The cache cost of correcting history. Appending a 128-token invalidation notice preserves the entire reusable prefix; editing the 850-token superseded excerpt in place invalidates 31,150 tokens of cached suffix \u2014 243 times the notice's size. Correctness always overrides cache economics, but the append-only notice achieves the same truthful state for almost nothing. Writes withdraw current-state authority from bound observations without erasing their historical truth.",
+  "symbols": [
+   {
+    "symbol": "T_{\\mathrm{suffix}}",
+    "name": "invalidated suffix tokens",
+    "meaning": "Cached tokens lost when history is edited mid-trajectory, 31,150 in the scenario"
+   },
+   {
+    "symbol": "T_{\\mathrm{notice}}",
+    "name": "notice tokens",
+    "meaning": "Size of the append-only invalidation marker, 128 tokens"
+   }
+  ]
+ }
+]

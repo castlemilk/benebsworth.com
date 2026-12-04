@@ -1,0 +1,38 @@
+[
+ {
+  "id": "hsa-taxonomy",
+  "file": "hsa_taxonomy.svg",
+  "title": "The H·S·A Exposure Space",
+  "caption": "Book rendering of the three-axis exposure space with the four lighthouse workloads plotted. Our sketch flattens the same space into a horizon-by-authority grid so the reader can compare workload positions at phone width."
+ },
+ {
+  "id": "stochastic-computer-architecture",
+  "file": "stochastic_computer_architecture.svg",
+  "title": "The Stochastic Computer",
+  "caption": "Book rendering of the agent stack as a computer, with the live execution band above and the cross-task learning band below. Our sketch keeps only the live band and follows one repair proposal through it."
+ },
+ {
+  "id": "ch01-execution-lifecycle",
+  "file": "ch01_execution_lifecycle.svg",
+  "title": "The Six-Phase Turn Lifecycle",
+  "caption": "Book rendering of the six phases arranged in a U, colored by responsible component, including the rejected-action shortcut that skips tool execution. Our flow sketch keeps the phase order and the rejection path but compresses the layout for phone reading."
+ },
+ {
+  "id": "open-vs-closed-loop-control",
+  "file": "open_vs_closed_loop_control.svg",
+  "title": "Open- and Closed-Loop Control",
+  "caption": "Book rendering contrasting the human-mediated generative loop with the runtime-mediated agentic loop. We teach the same contrast in prose and carry it into the stochastic-computer sketch rather than redrawing it."
+ },
+ {
+  "id": "horizon-compounding-margin",
+  "file": "horizon_compounding_margin.svg",
+  "title": "Unchecked Success against Horizon",
+  "caption": "Book margin curve of all-correct probability falling from 90.4 percent at 10 turns to 36.6 percent at 100. Our sketch uses the same two labelled points and adds the 90-percent target line the worked example solves against."
+ },
+ {
+  "id": "fault-models-margin",
+  "file": "fault_models_margin.svg",
+  "title": "Fault Models Compared",
+  "caption": "Book margin comparison of fail-stop, Byzantine, and fail-plausible faults. We cover the comparison in a note and the closure prose rather than redrawing it."
+ }
+]

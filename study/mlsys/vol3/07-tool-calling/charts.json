@@ -1,0 +1,48 @@
+[
+ {
+  "id": "retry-loss-probabilities",
+  "kind": "BAR_GROUPED",
+  "title": "Rare per call, routine per day",
+  "caption": "The book's blind-retry arithmetic at two percent loss in each direction. The per-call probabilities look small: a 3.96 percent chance of any timeout and a 1.92 percent chance of duplicate execution. Scaled to the fleet's 200,000 mutating calls a day, the duplicate path fires 3,842 times daily. Reliability at fleet scale is decided by the tail, not the mean.",
+  "xLabel": "loss outcome",
+  "yLabel": "probability per call (%)",
+  "xPoints": [
+   "timeout (any loss)",
+   "duplicate execution"
+  ],
+  "series": [
+   {
+    "key": "prob",
+    "label": "probability per call (%)",
+    "color": "var(--chart-1)",
+    "values": [
+     3.96,
+     1.92
+    ]
+   }
+  ]
+ },
+ {
+  "id": "catalog-capacity-released",
+  "kind": "BAR_GROUPED",
+  "title": "Toolkit selection releases context capacity",
+  "caption": "The book's catalog accounting: carrying all fifty tool descriptors costs 15,000 tokens of every call. Selecting the six the task needs costs 2,200 tokens including selection overhead, releasing 12,800 back to evidence and observation. The active toolkit is a runtime capacity decision, and it pays for itself after fewer than two unused descriptors are removed.",
+  "xLabel": "catalog policy",
+  "yLabel": "context tokens per call",
+  "xPoints": [
+   "full catalog (50 tools)",
+   "selected toolkit (6 tools)"
+  ],
+  "series": [
+   {
+    "key": "tokens",
+    "label": "descriptor tokens per call",
+    "color": "var(--chart-1)",
+    "values": [
+     15000,
+     2200
+    ]
+   }
+  ]
+ }
+]

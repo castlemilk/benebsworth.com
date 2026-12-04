@@ -1,0 +1,64 @@
+{
+  "source": "packet.md",
+  "sections": {
+    "Thesis": {
+      "proseOnly": "Introduce the decision that connects the worked sections."
+    },
+    "A model proposes the read and the runtime performs it": {
+      "figure": "::fig[inspection-call-path]",
+      "teaches": "The repair agent needs to inspect the connection-pool implementation before proposing a change. The foundation model computes conditional token scores, and the inference service uses those scores to generate a response. When the response proposes read_file(\"src/pool.py\"), the agent runtime owns every step that can affect the workspace. It validates the arguments, checks the resolved path against the workspace grant, performs the authorized read, and records the actual outcome. The invocation carries the context needed for one turn and grants the model zero authority. To make the next turn aware of the read, the runtime appends the assistant's proposal and a matching tool observation to the next request. A denial, a missing file, and a truncated excerpt are possible observations with different implications for what the agent can infer.",
+      "source": "One Turn of the Repair Loop, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/02_foundation_model/02_foundation_model.qmd#L70-L79; The Model Call Boundary, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/02_foundation_model/02_foundation_model.qmd#L83-L177"
+    },
+    "Reserve space for the reply before admitting the prompt": {
+      "figure": "::fig[context-capacity]",
+      "teaches": "For a service with a combined context window, admit the request only when the fully serialized input fits inside the window minus the output limit. The input count includes role framing, tool schemas, instructions, history, file content, and any other context positions introduced by the serving frontend. A model tokenizer works with vocabulary fragments, so code indentation and unfamiliar identifiers can change the count even when a word counter or source lexer reports the same structure. An image also consumes context positions. Its cost depends on service preprocessing such as resizing, tiling, and pooling. Use the actual serialization and the service's image accounting when making the admission decision. Reserving space prevents the prompt from crowding out the configured reply budget. A reply that needs more than that budget can still end at the cap.",
+      "source": "Tokenizing the Request, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/02_foundation_model/02_foundation_model.qmd#L181-L212"
+    },
+    "Each generated token changes what comes next": {
+      "proseOnly": "The two odds calculations share the same logit gap, so the reader can see the effect of temperature directly. Following one changed path fragment through the conditioning formula shows where two replies can diverge."
+    },
+    "Use terminal status to decide whether a payload may proceed": {
+      "figure": "::fig[deadline-and-remote-stop]",
+      "teaches": "The invocation contract pairs a bounded request with a normalized response. The request fixes six fields, covering serialized prompt tokens, a pinned model identity, an output limit, a completion deadline, stop sequences, and sampling parameters. The response envelope carries status, payload, and metadata. Preserve the provider's raw stop reason, response kind, reported usage, request identifiers, latency timestamps, and serving settings in that metadata. The status gate distinguishes normal completion from outcomes such as a length stop, refusal, timeout, or failure before the runtime considers the payload for dispatch. Streaming can expose an unrecoverable structural error early when the runtime parses fragments using the provider's framing protocol. On early rejection, record the rejection and request cancellation. Track acknowledgment and final usage separately because the service can continue decoding after the caller's deadline or cancellation request.",
+      "source": "The Invocation Contract, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/02_foundation_model/02_foundation_model.qmd#L485-L501"
+    },
+    "Measure what can still be defective after a check passes": {
+      "figure": "::fig[defects-among-passes]",
+      "teaches": "Once a completed proposal reaches validation, pair each required property with a check that can establish it. A schema validator checks allowed keys and types. Path resolution and workspace authorization check scope, and the read itself establishes whether the file was available. A compiler checks whether the patch builds under a specified configuration. A concurrency test checks behavior under the schedules it exercises. Model likelihood reflects fit to the prompt and learned patterns, while model self-review can suggest revisions and can repeat the same mistaken assumption. Stage checks from cheap structural and authorization gates to behavioral checks. To estimate the residual defect rate after a pass, let p be the prevalence of a named defect among candidates entering that check, s the fraction of defective candidates it catches, and c the fraction of clean candidates it passes. The defective share of passes is p(1 − s) / [p(1 − s) + (1 − p)c]. The numerator counts escaped defects, and the denominator counts all passes.",
+      "source": "Checking Candidate Outputs, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/02_foundation_model/02_foundation_model.qmd#L605-L682"
+    },
+    "Keep each emitted token on a path to legal syntax": {
+      "proseOnly": "The reader can compare the literal continuations after the colon and determine which can reach an accepting state. The authorization decision then follows from the runtime check already established for the same path."
+    },
+    "A small output can dominate inference time": {
+      "figure": "::fig[first-turn-output-shares]",
+      "teaches": "Measure invocation latency from request preparation to the normalized response being ready for validation. Account for preparation, service queueing, prefill, decode, and postprocessing as separate, non-overlapping phases. Prefill processes known prompt positions in parallel. Decode advances one new token at a time for a given sequence. In the reference dense-model work estimate, the prompt floor is roughly twice the parameter count in floating-point operations per token, divided by effective arithmetic throughput. The unbatched, weight-dominated decode floor follows from the bytes of weights moved per step divided by memory bandwidth. At the reference floors, one output token costs about as much accelerator time as 300 prompt tokens. In the first-turn estimate, output accounts for 2.4 percent of tokens and 88 percent of the modeled accelerator time. The estimate describes prefill and decode under those assumptions. The runtime needs observed phase timings to diagnose service latency.",
+      "source": "The Cost of a Model Call, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/02_foundation_model/02_foundation_model.qmd#L802-L1098"
+    },
+    "Growing history drives quadratic resend": {
+      "figure": "::fig[fresh-prefill-reuse]",
+      "teaches": "An append-only repair log has a linear increase in prompt length and a quadratic increase in cumulative prompt tokens sent. With B base tokens and A tokens appended after each turn, K calls send KB + A × K(K − 1)/2 tokens. The quadratic term comes from sending each early observation repeatedly. If every previously prefetched prompt prefix is identical and remains reusable, the service can prefill B base tokens once and then only the newly appended A positions per later call. Under that accounting boundary, fresh prefill totals B + (K − 1)A. The chapter's reference trajectory illustrates a 17-fold reduction in fresh prefill with prefix reuse. Track prompt tokens sent, cached and fresh positions, and output tokens as separate counters. Apply the service's usage and rates to estimate the bill, including usage on rejected or canceled calls when reported.",
+      "source": "The Cost of a Model Call, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/02_foundation_model/02_foundation_model.qmd#L796-L1098"
+    },
+    "Compare accepted repairs under the same deadline": {
+      "figure": "::fig[repair-deadline-comparison]",
+      "teaches": "The interface makes three independent choices: edit granularity, wire framing, and decoding constraints. A whole-file rewrite regenerates unchanged code and can be easy to apply. A localized diff saves output tokens and depends on the runtime finding the intended target in the expected file snapshot. In an illustrative reference scenario, the rewrite emits 1,850 output tokens and the diff emits 80. Their modeled service-work times are 39.6 seconds and 2.3 seconds against a 15-second deadline. The scenario assigns the diff a 57 percent accepted-repair yield and describes rewrite application as nearly universal; neither claim identifies a measured task population or repository snapshots. These are different outcomes, so neither establishes a measured repair advantage. For a matched comparison, start each paired trial from the same repository snapshot and defect description. Hold the model weights, sampling, input and output budgets, deadline, retry policy, and acceptance checks fixed, then vary the interface dimension of interest. Count late, unappliable, and failed-test trials in the initiated-trial denominator. An extension of the deadline can admit the rewrite, and matched acceptance rates under that limit can settle which eligible interface yields more accepted repairs per attempt.",
+      "source": "Comparing Output Interfaces, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/02_foundation_model/02_foundation_model.qmd#L1106-L1171"
+    },
+    "Follow the evidence from generation to acceptance": {
+      "proseOnly": "The inspection and deadline figures already show where execution occurs and where the caller can stop waiting. The trace example asks the reader to match each question to the record produced at that boundary."
+    },
+    "The physics": {
+      "proseOnly": "Compare the quantities and conditions in a lookup table."
+    },
+    "Glossary": {
+      "proseOnly": "Look up a term encountered in the worked sections."
+    },
+    "→ Ben's world": {
+      "proseOnly": "Apply the mechanisms to concrete engineering decisions."
+    },
+    "Open questions": {
+      "proseOnly": "Identify an experiment or evidence the chapter leaves open."
+    }
+  }
+}

@@ -1,0 +1,61 @@
+---
+title: "The bottom of a wheel stands still"
+date: "2026-12-01T00:00:00.000Z"
+description: "Move a mark along a spoke and trace its path over one wheel revolution."
+labels: physics,mechanics,kinematics
+draft: true
+release: false
+heroImage: /blog/the-bottom-of-a-wheel-stands-still/hero.webp
+takeaways:
+  - "A rolling axle travels one circumference per turn."
+  - "At contact, the rim has zero speed relative to the road."
+  - "A point beyond the rim briefly travels backwards."
+---
+
+A dab of paint on a bicycle tyre makes a sharp corner in its path every time it touches the road. The axle carries the paint forward throughout the turn. Where does the corner come from?
+
+## Give the paint two motions
+
+Imagine watching the axle pass a ruler on the ground. If the tyre rolls without slipping, a rotation of one radian advances the axle by one tyre radius. The paint also rotates around that moving axle. Call the tyre radius $r$ and put the paint a distance $kr$ from the centre. Measure the angle from the instant the mark points down.
+
+<Equation id="eqn:rolling-wheel-1" number="1" caption="Horizontal position of the mark, with the axle initially at x = 0." latex="x=r(\theta-k\sin\theta)">
+
+$$
+x=r(\theta-k\sin\theta)
+$$
+
+</Equation>
+
+<Equation id="eqn:rolling-wheel-2" number="2" caption="Height above the road for a mark at radius kr." latex="y=r(1-k\cos\theta)">
+
+$$
+y=r(1-k\cos\theta)
+$$
+
+</Equation>
+
+
+At half a turn the axle has travelled half a circumference. A mark on the rim now sits two radii above the road. A mark halfway down the spoke reaches only one and a half radii. They share the same axle position.
+
+![A spoke meets the marked path of a wheel rolling to the right](./hero.webp)
+
+<SpatialLab slug="rolling-wheel" />
+
+## A pin that briefly reverses
+
+Watch the spoke pass through six o’clock. The axle moves right at speed $v$. At that instant the rotation carries the mark left at speed $kv$. The vertical velocity is zero, so adding the horizontal velocities gives the whole answer.
+
+<Equation id="eqn:rolling-wheel-3" number="3" caption="Horizontal speed at the bottom of a turn, relative to the road." latex="v_x(0)=v(1-k)">
+
+$$
+v_x(0)=v(1-k)
+$$
+
+</Equation>
+
+
+For the rim, $k=1$ and the two motions cancel. For the halfway mark the remaining speed is half the axle speed. Choose **Beyond the rim** and the pin moves left at 0.3 times the axle speed. Scrub across the start of the turn and watch the little loop develop below the road line.
+
+A physical tyre still rests on the road. The extended pin is a drawing device that lets us ask where a point outside the rolling circle would go. The cusp on the ordinary cycloid sits exactly at the boundary between a smooth arch and a loop.
+
+[Open the Rolling wheel Lab](/lab/rolling-wheel/) · [Cycloid](https://mathworld.wolfram.com/Cycloid.html)

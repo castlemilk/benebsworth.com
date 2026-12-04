@@ -1,6 +1,6 @@
 ---
 name: interactive-study-diagrams
-description: Plan, build, and verify visual coverage throughout Study packets and technical blog posts on benebsworth.com. Use for chapter packets, model reports, science explainers, and interactive diagrams.
+description: Plan, build, and verify visual coverage throughout Study packets and technical blog posts on benebsworth.com. Use for chapter packets, model reports, science explainers, chart selection or conversion, and interactive diagrams.
 metadata:
   internal: true
 ---
@@ -71,8 +71,36 @@ At 390 px, cover the caption and read the smallest decisive nonzero mark, its co
 
 - **Mechanism or sequence**. Use a labelled SVG, a layer stack, or a flow. Organise it by what changes during a step. Read [Diagram Design](https://github.com/cathrynlavery/diagram-design) for layout and semantic patterns. Use the site's surface, foreground, and accent tokens. Give nodes and edges meaning and cap complexity by splitting a diagram into consecutive views.
 - **Spatial mechanism**. Read `../anatomy/SKILL.md` for React and isometric construction. [Hairline](https://github.com/lucasmarkes/hairline) is a reference for quiet linework, layering, and pointer response. Use projected depth when it helps the reader locate a part or follow a path. Keep selection available through a named keyboard control and mirror it in the geometry.
-- **Quantity that changes**. Reuse the vendored [Bklit](https://bklit.com) components in `components/charts/` for axes, grouped or stacked data, scales, and tooltips. Start with `components/study/study-chart.tsx` and `components/study/iron-law-explorer.tsx`. Put exact numbers in the DOM with units. Label a derived estimate and its inputs. Use colour and labels together.
+- **Quantity that changes**. Pick the kind from the axis semantics — read [Choose the chart kind](#choose-the-chart-kind) below before defaulting to bars. The renderers live in `components/study/study-chart.tsx` (dispatch), `study-xy-chart.tsx` (continuous numeric) and `iron-law-explorer.tsx`, built on the vendored [Bklit](https://bklit.com) primitives in `components/charts/`. Put exact numbers in the DOM with units. Label a derived estimate and its inputs. Use colour and labels together.
 - **Control**. Follow `../ui-sdk/SKILL.md` and `AGENTS.md`. Compare composition in [the UI SDK Sink](https://ui-sdk.dev/sink) and use the installed docs to verify APIs. Use tabs for independent views, radios for discrete values, and a slider for an ordered range. Use shipped entry points and named parts.
+
+### Choose the chart kind
+
+Read the x-axis before reaching for a kind — the axis semantics decide, not the shape of the data at hand:
+
+| What x means | Kind | The teaching lives in |
+|---|---|---|
+| A continuous numeric quantity — context length, batch size, fleet size, probability, interval, intensity | `XY` | the crossing, the minimum, the slope — invisible at four or five bar positions |
+| A small set of categories forming a whole — layers, devices, causes, pipeline stages | `BAR_STACKED` | composition: the parts genuinely sum to a total |
+| Independent quantities across categories — rates, measurements, group comparisons | `BAR_GROUPED` | side-by-side magnitude comparison; stacking non-additive series invents meaningless sums |
+| Calendar time | `LINE` | trend over ISO dates |
+| A movement/compute/overhead budget the reader should re-price | `IRON_LAW_EXPLORER` | interactive re-pricing under a compute-rate slider |
+
+**`XY`** — continuous numeric relationships. Dense, formula-true sampling (tens of points, not five); log or linear scales on both axes (`xScale`, `yScale`); dashed `markers` for crossings and thresholds (`{x, label}`); series carry de-collided end-of-line labels, so keep labels short. Use for crossovers, scaling laws, growth and collapse, cost minima, saturation and tail curves. Scale choice is a teaching decision: log-log straightens power laws and spreads small magnitudes apart, linear preserves honest proportions — a crossover usually wants log-log, a cost minimum in currency usually wants linear. Two to four series at most; a second series that stays flat (weights against a climbing cache) is often the most honest way to make the caption's comparison visible. When replacing sparse bars, regenerate the points densely from the caption's own formula — never interpolate the old bar positions — and verify the formula against every original point first, as with `retrain-cost` in vol1/14, where cost(T) = 5000/T + 564T reproduces all five legacy bars exactly.
+
+**`BAR_STACKED`** — horizontal categorical composition. Legitimate uses: budget decomposition across a few categories (where the step time goes, memory by training state), per-case magnitude comparison (per-layer MACs, interruptions by cause), one or two category groups. The stacking itself is a claim: the series must be parts that genuinely sum to a meaningful whole (time, memory, energy, cost). Not for: numeric x dressed as categories, trends, independent measurements, or more than about five groups — beyond that the bars become an unreadable stripe pattern. If the x-points are numbers with units or percent signs, the chart is almost always a misused `XY`.
+
+**`BAR_GROUPED`** — vertical grouped columns for independent quantities across categories: rates by group, advertised versus effective per method, before/after measurements. The test is additivity — if series A plus series B is a meaningless number (89% TPR for group A stacked on 60% for group B implies a 149% nothing), the chart must be grouped, never stacked. The corpus audit found stacking almost everywhere legitimate precisely because authors chose decompositions; the fairness worked example (vol2/16) was the exception.
+
+**`LINE`** — time series only. The vendored machinery feeds x-points to `new Date(x)` and validation requires ISO dates. Do not bend it to numeric axes — that limitation is exactly what produced the bar monoculture, and `XY` exists now.
+
+**`IRON_LAW_EXPLORER`** — the one interactive budget explorer: series are the movement/compute/overhead terms with a single baseline value each, and the UI derives sequential and overlapped scenarios under a compute-rate slider.
+
+**The misuse diagnostic.** A bar chart is probably a misused `XY` when the title pairs a quantity with "vs" a numeric variable, the id or title says "curve", "growth", "decay" or "collapse", the caption carries a formula, or the x-points are numerics dressed as labels ("batch 8", "99.9%", "5 runs"). Known remaining candidates in the corpus: `intensity-batch` (vol1/05), `amortized-roi` (vol1/09), `false-wake-curve` (vol1/04) — batch size, run count and rejection probability are all continuous axes. Genuine categorical use looks like `mac-share` (vol1/05): the x-points are layer identities, not numbers.
+
+**Vary the treatment across the packet.** Audit the chapter's charts as a set, not one at a time. Consecutive sections answering different questions with the same bar geometry flatten the reading experience — the reader stops looking because every figure demands the same decoding work. Levers, in rough order of information gained: (1) fix misused kinds first, per the diagnostic; (2) choose scale per chart — a log-log scaling law beside a linear cost decomposition beside a categorical budget bar each asks a different visual question; (3) annotate the decisive point with a marker rather than leaving the reader to find the crossing; (4) consider whether some quantitative content wants a mechanism diagram, an explorer or a worked table instead of a chart at all — the chart kinds depict relationships between quantities, not mechanisms, and a third chart in a row often means the section actually wants a flow or a swimlane from the treatments table above.
+
+**Authoring mechanics.** `charts.json` keys are camelCase (`xPoints`, `xLabel`, `xScale`, `yScale`, `markers`); `xPoints` are numeric strings for `XY` ("512", "1024") and series `values` must match their length exactly — validation in `lib/study/load.ts` fails the build otherwise, and also rejects non-date `LINE` points and non-numeric `XY` points. After editing any chart manifest, regenerate the compiled study artifacts (`node scripts/gen-study-md.mjs`) or the publish pipeline's dirty-checkout guard will refuse to stamp. The schema in `proto/study.proto` is the source of truth; regenerating it wipes the hand-written `LabCategory` block in `lib/gen/content.ts` — re-apply from the diff, per the CLAUDE.md footgun.
 
 ## Author and integrate
 

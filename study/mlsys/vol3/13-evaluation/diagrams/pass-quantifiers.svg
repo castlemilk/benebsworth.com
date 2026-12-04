@@ -1,0 +1,49 @@
+<svg id="pass-quantifiers" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" class="study-fig-fit" role="img" aria-label="At ninety percent per run, pass at k rises toward certainty while pass to the k falls to forty three percent at eight recurrences" aria-labelledby="pass-quantifiers-t"><style>.dark #pass-quantifiers [fill="#202d3a"] { fill:#d7e2ef }
+.dark #pass-quantifiers [stroke="#202d3a"] { stroke:#d7e2ef }
+.dark #pass-quantifiers [fill="#236358"] { fill:#74cdb0 }
+.dark #pass-quantifiers [stroke="#236358"] { stroke:#74cdb0 }
+.dark #pass-quantifiers [fill="#49637a"] { fill:#9db4c8 }
+.dark #pass-quantifiers [stroke="#49637a"] { stroke:#9db4c8 }
+.dark #pass-quantifiers [fill="#8699aa"] { fill:#8ba0b3 }
+.dark #pass-quantifiers [stroke="#8699aa"] { stroke:#8ba0b3 }
+.dark #pass-quantifiers [fill="#984720"] { fill:#d98b5f }
+.dark #pass-quantifiers [stroke="#984720"] { stroke:#d98b5f }
+.dark #pass-quantifiers [fill="#a33d33"] { fill:#df8278 }
+.dark #pass-quantifiers [stroke="#a33d33"] { stroke:#df8278 }
+.dark #pass-quantifiers [fill="#65538d"] { fill:#b5a6e8 }
+.dark #pass-quantifiers [stroke="#65538d"] { stroke:#b5a6e8 }
+.dark #pass-quantifiers [fill="#f4f7fa"] { fill:#161e26 }
+.dark #pass-quantifiers [stroke="#f4f7fa"] { stroke:#161e26 }</style><title id="pass-quantifiers-t">Availability and consistency diverge</title><rect width="340" height="190" rx="10" fill="#f4f7fa"/>
+<text x="170" y="15" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#202d3a" font-weight="600">availability rises; consistency falls</text>
+<line x1="45" y1="146.0" x2="305" y2="146.0" stroke="#8699aa" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="38" y="149.0" text-anchor="end" font-family="sans-serif" font-size="7" fill="#8699aa">0%</text>
+<line x1="45" y1="92.0" x2="305" y2="92.0" stroke="#8699aa" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="38" y="95.0" text-anchor="end" font-family="sans-serif" font-size="7" fill="#8699aa">50%</text>
+<line x1="45" y1="38.0" x2="305" y2="38.0" stroke="#8699aa" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="38" y="41.0" text-anchor="end" font-family="sans-serif" font-size="7" fill="#8699aa">100%</text>
+<text x="45.0" y="160" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#8699aa">1</text>
+<text x="82.14285714285714" y="160" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#8699aa">2</text>
+<text x="156.42857142857144" y="160" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#8699aa">4</text>
+<text x="305.0" y="160" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#8699aa">8</text>
+<polyline points="45.0,48.8 82.14285714285714,39.08 119.28571428571429,38.10799999999999 156.42857142857144,38.01080000000002 193.57142857142858,38.00108 230.71428571428572,38.000108 267.8571428571429,38.000010799999984 305.0,38.00000108000002" fill="none" stroke="#236358" stroke-width="2"/>
+<polyline points="45.0,48.8 82.14285714285714,58.519999999999996 119.28571428571429,67.26799999999999 156.42857142857144,75.1412 193.57142857142858,82.22708 230.71428571428572,88.604372 267.8571428571429,94.3439348 305.0,99.50954131999998" fill="none" stroke="#65538d" stroke-width="2"/>
+<circle cx="45.0" cy="48.8" r="2.5" fill="#236358"/>
+<circle cx="82.14285714285714" cy="39.08" r="2.5" fill="#236358"/>
+<circle cx="119.28571428571429" cy="38.10799999999999" r="2.5" fill="#236358"/>
+<circle cx="156.42857142857144" cy="38.01080000000002" r="2.5" fill="#236358"/>
+<circle cx="193.57142857142858" cy="38.00108" r="2.5" fill="#236358"/>
+<circle cx="230.71428571428572" cy="38.000108" r="2.5" fill="#236358"/>
+<circle cx="267.8571428571429" cy="38.000010799999984" r="2.5" fill="#236358"/>
+<circle cx="305.0" cy="38.00000108000002" r="2.5" fill="#236358"/>
+<circle cx="45.0" cy="48.8" r="2.5" fill="#65538d"/>
+<circle cx="82.14285714285714" cy="58.519999999999996" r="2.5" fill="#65538d"/>
+<circle cx="119.28571428571429" cy="67.26799999999999" r="2.5" fill="#65538d"/>
+<circle cx="156.42857142857144" cy="75.1412" r="2.5" fill="#65538d"/>
+<circle cx="193.57142857142858" cy="82.22708" r="2.5" fill="#65538d"/>
+<circle cx="230.71428571428572" cy="88.604372" r="2.5" fill="#65538d"/>
+<circle cx="267.8571428571429" cy="94.3439348" r="2.5" fill="#65538d"/>
+<circle cx="305.0" cy="99.50954131999998" r="2.5" fill="#65538d"/>
+<text x="300.0" y="36.0" text-anchor="end" font-family="sans-serif" font-size="8" fill="#236358">pass@8 ≈ 100%</text>
+<text x="300.0" y="109.56" text-anchor="end" font-family="sans-serif" font-size="8" fill="#65538d">pass^8 = 43%</text>
+<text x="170" y="178" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#202d3a">at 90% per run, k = 8</text>
+</svg>

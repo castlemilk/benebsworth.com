@@ -1,0 +1,15 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Draw the normal before the ray": {
+      "figure": "./hero.webp",
+      "teaches": "Angles in Snell’s law use the surface normal.",
+      "source": "https://www.feynmanlectures.caltech.edu/I_26.html"
+    },
+    "Time two equal pieces of the path": {
+      "figure": "./measurement.svg",
+      "teaches": "The slope of distance against time drops at the interface even at normal incidence.",
+      "source": "https://www.feynmanlectures.caltech.edu/I_26.html"
+    }
+  }
+}

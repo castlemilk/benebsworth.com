@@ -1,0 +1,57 @@
+{
+  "source": "packet.md",
+  "sections": {
+    "Thesis": {
+      "proseOnly": "Introduce the decision that connects the worked sections."
+    },
+    "Price the accepted incident": {
+      "figure": "::fig[incident-attempt-costs]",
+      "teaches": "A model-directed decision earns its place when interpreting changing, unstructured evidence raises acceptance proportionally more than it raises attempt cost. Compare that decision against a deterministic baseline on comparable incidents under one adopted contract. For the stated incident_42 workload, a database remediation attempt takes 10 turns and costs \\$20.45. That includes \\$0.15 for model calls, \\$0.10 for telemetry and change tools, \\$0.20 for health-window assessment, and \\$20 for on-call approval review. At 70 percent acceptance, dividing mean attempt cost by the acceptance fraction gives \\$29.21 per accepted incident. The denominator counts incidents that meet the whole contract. The second architectural question is what machinery that contract requires. State calls for selective retrieval, budgeted serving state, and durable evidence records. Authority adds typed, mediated actions, definitive settlement before retry, and containment beneath the model. Horizon adds supervision, durable intent, and compensating workflows. A read-only lookup needs a lighter envelope than autonomous production remediation. The third question is how to verify success. The contract must name the required strength of closure evidence, the authoritative endpoints that supply it, and the owner and quantified scope of residual uncertainty. A model's completion report remains a claim for those checks to evaluate.",
+      "source": "Answers to the Three Questions, https://mlsysbook.ai/books/vol3/20_conclusion/20_conclusion.html#L66-L78; One Incident Through the System, https://mlsysbook.ai/books/vol3/20_conclusion/20_conclusion.html#L124-L179"
+    },
+    "Bind the change to the incident contract": {
+      "proseOnly": "The five contract commitments each name the condition and the record that bears on it. The two-event read-and-write example exposes the race directly, and the loss calculation uses two stated inputs."
+    },
+    "Refresh evidence when the source changes": {
+      "figure": "::fig[incident-evidence-before-and-after]",
+      "teaches": "When the configuration service confirms the rollback as config_v8, the config_v7 observation in context_manifest_42 changes from current state to historical evidence for the approved decision. The configuration service is the source record for current configuration. The runtime operation log is the event log, model-written summaries are agent-written memory, and diagnostic indexes are derived retrieval records. The manifest is the selected view assembled from these inputs for a particular turn. It must preserve provenance, freshness, and omissions so a later decision can distinguish current evidence from an earlier observation. Only the source's read or version contract establishes what is current. The serving runtime has a separate guarantee. Under the same model weights, KV tensors for an unchanged token prefix remain valid for that prefix even after the service changes. Substituting the new observation ends reuse at the first changed token. A cache hit establishes computational reuse. The source establishes semantic freshness. A trusted store can also carry untrusted text, so instructions found in diagnostic data have the authority of evidence and cannot confer action privileges.",
+      "source": "State and Evidence Across Boundaries, https://mlsysbook.ai/books/vol3/20_conclusion/20_conclusion.html#L330-L370; One Incident Through the System, https://mlsysbook.ai/books/vol3/20_conclusion/20_conclusion.html#L132-L179"
+    },
+    "Settle the effect before retry": {
+      "figure": "::fig[incident-lost-reply-branches]",
+      "teaches": "Before the approved rollback leaves the runtime, write durable intent and register the external obligation. The record binds the operation identifier to the request, approval, endpoint recovery contract, budget reservation, and operations_owner_42. Registering that obligation after a reply would leave a gap in which the endpoint could mutate production while recovery has no accountable owner or operation to query. A database can redo or undo updates covered by its own log. The runtime's log gives recovery the identity and terms of the remote operation to ask about. When the rollback reply is lost, the expired timer establishes that the wait ended and the intent establishes what was dispatched. The outcome remains unknown until an idempotent status query supplies correlated evidence. In incident_42, that query established that the rollback applied as config_v8. The runtime recorded settlement and collected health evidence separately. If status stays unavailable through the follow-up allowance, the watchdog ends the active continuation as unresolved and retains the operation, available evidence, open reservation, and handoff to operations_owner_42.",
+      "source": "Execution, Settlement, and Recovery, https://mlsysbook.ai/books/vol3/20_conclusion/20_conclusion.html#L378-L421; One Incident Through the System, https://mlsysbook.ai/books/vol3/20_conclusion/20_conclusion.html#L124-L179"
+    },
+    "Look up the principles at the boundary": {
+      "proseOnly": "Each entry starts with the exposure and names the incident boundary and its consequence. The handoff example shows how to select two entries and assign their records and owners."
+    },
+    "Choose the remedy that addresses the failure": {
+      "figure": "::fig[incident-mitigation-time]",
+      "teaches": "A trace establishes the sequence of decisions and effects. To attribute a failure, reconstruct the saved input, tool contract, runtime state, and authoritative outcome, then vary a suspected cause in a controlled replay. If a settled rollback leaves config_v7 labelled current, replacing that observation with authoritative config_v8 tests the context-selection hypothesis. If a timeout triggers a repeat mutation, replay the lost acknowledgment against the runtime and status contract to test outcome handling. Once the layer is implicated, choose the lowest-cost intervention that addresses it. Context and retrieval, tool contracts, and runtime control are earlier, more reversible candidates than weight changes. Delegation faces its own test on the measured critical path. In the stated 30-minute time-to-mitigate for incident_42, diagnosis takes 20 percent and approval takes 50 percent. Parallel diagnostic workers can compress only the diagnostic portion, with any dispatch, repeated context, merge, and verification overhead charged against the saving. The incident closed without delegation.",
+      "source": "Choosing a Remedy from the Evidence, https://mlsysbook.ai/books/vol3/20_conclusion/20_conclusion.html#L429-L448; The Contract Behind the Incident, https://mlsysbook.ai/books/vol3/20_conclusion/20_conclusion.html#L215-L318"
+    },
+    "Build an empirical safety case": {
+      "proseOnly": "Each claim is paired with a specific mechanism and evidence record. The reader can inspect the gaps directly, and the sample-size example makes the release trade-off explicit without inventing a cohort or result."
+    },
+    "Bound the uncertainty that survives closure": {
+      "figure": "::fig[unchecked-success-by-horizon]",
+      "teaches": "The accepted result for incident_42 is scoped to the adopted service and policy checks. Latency and error rates can recover during the window while worker pools exhaust, downstream records degrade, or a slow leak develops. Production also changes during deliberation. The atomic version gate protects the approved write from landing on a stale baseline, while repeated rejections can consume the entire run budget if churn outpaces diagnosis and approval. A complete trace preserves temporal order and supports causal investigation through controlled replay. Long horizons also amplify residual per-step risk. Under an illustrative independent, constant error probability of ε, the chance of H steps all succeeding is (1 − ε)^H. Use that assumption to expose the scale of the problem, and measure actual trajectory behavior to learn how correlated errors and enforcement affect the workload.",
+      "source": "Open Questions Within the Digital Boundary, https://mlsysbook.ai/books/vol3/20_conclusion/20_conclusion.html#L528-L591; Fallacies and Pitfalls, https://mlsysbook.ai/books/vol3/20_conclusion/20_conclusion.html#L614-L700"
+    },
+    "Keep acceptance authority with the contract owner": {
+      "proseOnly": "The proposed shorter window makes the adoption decision concrete. The reader can follow the existing contract, the proposed revision, and the owner's authority using the two decisions in the example."
+    },
+    "The physics": {
+      "proseOnly": "Compare the quantities and conditions in a lookup table."
+    },
+    "Glossary": {
+      "proseOnly": "Look up a term encountered in the worked sections."
+    },
+    "→ Ben's world": {
+      "proseOnly": "Apply the mechanisms to concrete engineering decisions."
+    },
+    "Open questions": {
+      "proseOnly": "Identify an experiment or evidence the chapter leaves open."
+    }
+  }
+}

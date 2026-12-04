@@ -1,0 +1,61 @@
+---
+title: "Equal paths in a parabolic mirror"
+date: "2026-12-01T00:00:00.000Z"
+description: "Follow five parallel rays as they reflect towards one focus."
+labels: physics,optics,geometry
+draft: true
+release: false
+heroImage: /blog/equal-paths-in-a-parabolic-mirror/hero.webp
+takeaways:
+  - "The focal length sets the depth of the reflecting profile."
+  - "An outer ray reflects earlier and travels farther after reflection."
+  - "Parallel pulses launched together arrive at the focus together."
+---
+
+Send a row of light pulses down onto a dish. The ones near the rim reach the mirror first. They also leave it with farther to travel. On a parabolic profile the two differences cancel down to the last millimetre of geometric path.
+
+## Follow the outside ray
+
+Place the vertex at zero and the focus a distance $f$ above it. A ray at horizontal position $x$ hits the mirror at height $y$. Its incoming distance from a flat wavefront at height $H$ is simply $H-y$.
+
+<Equation id="eqn:parabolic-focus-1" number="1" caption="A mirror opening upwards with its vertex at the origin." latex="y=x^2/(4f)">
+
+$$
+y=x^2/(4f)
+$$
+
+</Equation>
+
+
+Set the focal length to one metre. At $x=1$ metre the mirror stands 0.25 m above the vertex. A ray starting at a height of two metres therefore travels 1.75 m before reflecting. The axial ray travels the full two metres.
+
+![Five parallel rays converge after reflection](./hero.webp)
+
+<SpatialLab slug="parabolic-focus" />
+
+## Account for the last quarter metre
+
+From the off-axis impact point, a straight line to the focus forms the hypotenuse of a right triangle. Substitute the profile equation into the distance formula and the square root simplifies.
+
+<Equation id="eqn:parabolic-focus-2" number="2" caption="Distance from the mirror surface to the focus." latex="d=\sqrt{x^2+(y-f)^2}=y+f">
+
+$$
+d=\sqrt{x^2+(y-f)^2}=y+f
+$$
+
+</Equation>
+
+<Equation id="eqn:parabolic-focus-3" number="3" caption="Every parallel ray starting at height H travels the same total distance." latex="L=(H-y)+(y+f)=H+f">
+
+$$
+L=(H-y)+(y+f)=H+f
+$$
+
+</Equation>
+
+
+The off-axis path after reflection measures 1.25 m. Its total is three metres, exactly the distance of the axial path. Scrub almost to the end. The moving points are approaching from different directions, yet each has the same distance left.
+
+A torch close to the dish sends diverging rays to the rim. The equal-path argument started with an incoming plane wave parallel to the axis, so it cannot predict a perfect point focus for that torch. The reverse path is useful too. A small source at the focus of an ideal reflector sends the reflected rays out parallel.
+
+[Open the Parabolic reflector Lab](/lab/parabolic-focus/) · [Feynman Lectures, reflection and focusing](https://www.feynmanlectures.caltech.edu/I_26.html)

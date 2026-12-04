@@ -1,0 +1,81 @@
+---
+title: "Energy growth in a decaying Kelvin mode"
+date: "2026-12-02T00:00:00.000Z"
+description: "Derive the finite-time gain of a viscous shearing wave and find when an energy measurement can grow during enstrophy decay."
+labels: physics,fluid-dynamics,hydrodynamic-stability
+draft: true
+release: false
+heroImage: /blog/energy-growth-in-a-decaying-kelvin-mode/hero.webp
+takeaways:
+  - "At alignment the worked harmonic retains 78.7% of its initial enstrophy and carries 7.87 times its initial kinetic energy."
+  - "The velocity inversion weights long wavelengths more heavily than short ones."
+  - "Optimising the initial tilt at alignment gives a two-thirds power law for gain at large Reynolds number."
+---
+
+A vorticity probe and a velocity probe watch the same Fourier harmonic in a sheared fluid. At three shear times the first reports a smaller disturbance, while the second infers almost eight times the initial kinetic energy. Both measurements are correct. The inverse Laplacian that converts vorticity to velocity is acting on a wavevector that the mean flow rotates.
+
+Assume familiarity with Fourier modes and incompressible Navier–Stokes. The calculation below is for a single perturbation in an unbounded two-dimensional plane. The norm and the observation time are part of the stability question.
+
+## Follow the wavevector
+
+Take a base flow $U(y)=Sy$ with positive constant shear. The base vorticity gradient vanishes, so the linearised perturbation vorticity obeys an advection–diffusion equation. Insert a plane wave with phase $k_x x+k_y(t)y$. The time derivative of its phase must cancel the $Sy\,\partial_x$ term at every height. Write $\tau=St$ and $a=k_y(0)/k_x$.
+
+<Equation id="eqn:orr-1" number="1" caption="Shear advection fixes the transverse wavenumber." latex="\dot{k}_y=-Sk_x,\qquad k_y(\tau)/k_x=a-\tau">
+
+$$
+\dot{k}_y=-Sk_x,\qquad k_y(\tau)/k_x=a-\tau
+$$
+
+</Equation>
+
+Set the initial tilt to 3. At $\tau=0$ the squared wavenumber is $10k_x^2$. At $\tau=3$ the wavevector points downstream and its squared magnitude has fallen to $k_x^2$. The ridges in the Lab show constant-phase structure. Their height encodes signed vorticity. Follow **Leading wave**, **Wavevector alignment**, and **Trailing wave** to see why the two sides of the swing have equal wavelengths.
+
+![Constant-phase ridges rotate from a leading tilt through vertical alignment and into a trailing tilt on the same spatial scale.](./tilt.svg)
+
+<SpatialLab slug="kelvin-shear" />
+
+## Measure the energy and enstrophy separately
+
+Define the shear Reynolds number $R=S/(\nu k_x^2)$. Along the shearing characteristic, diffusion multiplies the vorticity amplitude by the exponential of the accumulated squared wavenumber. Integrating this polynomial is important. Using only the wavevector at observation time erases the dissipation experienced earlier.
+
+<Equation id="eqn:orr-2" number="2" caption="Dimensionless diffusion accumulated along one Fourier characteristic." latex="I(\tau)=\int_0^\tau[1+(a-s)^2]\,ds=\tau+\frac{a^3-(a-\tau)^3}{3}">
+
+$$
+I(\tau)=\int_0^\tau[1+(a-s)^2]\,ds=\tau+\frac{a^3-(a-\tau)^3}{3}
+$$
+
+</Equation>
+
+Enstrophy $Z$ is proportional to squared vorticity amplitude. Inverting the streamfunction for an incompressible Fourier mode gives kinetic energy $E\propto |\hat{\omega}|^2/|\mathbf{k}|^2$. The same amplitude factor appears in both ratios.
+
+<Equation id="eqn:orr-3" number="3" caption="Finite-time gain in two quadratic observables." latex="\frac{Z}{Z_0}=e^{-2I/R},\qquad G(\tau)=\frac{E}{E_0}=\frac{1+a^2}{1+(a-\tau)^2}\,e^{-2I/R}">
+
+$$
+\frac{Z}{Z_0}=e^{-2I/R},\qquad G(\tau)=\frac{E}{E_0}=\frac{1+a^2}{1+(a-\tau)^2}\,e^{-2I/R}
+$$
+
+</Equation>
+
+![At alignment the inviscid energy gain is 10, the viscous gain is 7.866, and enstrophy is 0.787 of its initial value.](./swing.svg)
+
+At $a=3$, $R=100$ and $\tau=3$, the integrated cost is 12. Multiply the inviscid gain of 10 by $\exp(-24/100)$. The growing disturbance draws energy from the mean shear through the Reynolds stress. By $\tau=6$ the geometric factor has returned to one, and diffusion has reduced the energy to $\exp(-48/100)\simeq0.619$ of its starting value.
+
+## Optimise the initial tilt
+
+Hold the frame at **Wavevector alignment**, then choose **Strong diffusion**. The integrated cost is still 12. With $R=10$, alignment gives $10\exp(-2.4)\simeq0.907$. This measurement concerns a specified time. The instantaneous maximum occurs slightly before alignment because the viscous term is already negative when the geometric gain stops increasing.
+
+![At Reynolds number 10 the viscous energy curve falls below its initial value at alignment while the inviscid prediction is still 10.](./diffusion.svg)
+
+A different optimisation chooses the initial tilt for an observer who samples every harmonic at its own alignment time. Set $\tau=a$ in the gain, differentiate its logarithm with respect to $a$, and solve for a stationary tilt.
+
+<Equation id="eqn:orr-4" number="4" caption="Stationary initial tilt for gain sampled at alignment." latex="Ra=(1+a^2)^2">
+
+$$
+Ra=(1+a^2)^2
+$$
+
+</Equation>
+
+On the large-tilt branch this gives $a\sim R^{1/3}$. Substitution yields $G(a)\sim e^{-2/3}R^{2/3}$ at alignment. This exponent belongs to a restricted family of initial conditions and observation times. Finding the optimal gain in a wall-bounded channel requires the channel propagator, its boundary conditions and the chosen energy inner product. A single tilted wave cannot determine the threshold for transition to turbulence.
+
+[Open the standalone Lab](/lab/kelvin-shear/) · [Chagelishvili et al., vortical transient growth](https://journals.aps.org/prfluids/abstract/10.1103/PhysRevFluids.1.043603) · [Exact shearing-wave solutions](https://doi.org/10.1140/epjp/i2017-11659-5)

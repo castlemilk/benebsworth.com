@@ -1,0 +1,7130 @@
+{
+  "hosts": {
+    "A": "Marcus",
+    "B": "Iris"
+  },
+  "segments": [
+    {
+      "speaker": "A",
+      "text": "Today, agent security, chapter nine. The repair agent stays inside its sandbox, calls only permitted tools, and still leaks the private fixture inside an approved package search. So which checks must run beneath the model, and what do they cost?",
+      "start": 0.0,
+      "end": 17.43,
+      "words": [
+        {
+          "text": "Today,",
+          "start": 0.0,
+          "end": 0.58
+        },
+        {
+          "text": "Agent",
+          "start": 0.92,
+          "end": 1.16
+        },
+        {
+          "text": "Security",
+          "start": 1.16,
+          "end": 1.68
+        },
+        {
+          "text": "Chapter",
+          "start": 1.68,
+          "end": 2.1
+        },
+        {
+          "text": "9.",
+          "start": 2.1,
+          "end": 2.62
+        },
+        {
+          "text": "The",
+          "start": 3.3,
+          "end": 3.4
+        },
+        {
+          "text": "Repair",
+          "start": 3.4,
+          "end": 3.78
+        },
+        {
+          "text": "Agent",
+          "start": 3.78,
+          "end": 4.2
+        },
+        {
+          "text": "stays",
+          "start": 4.2,
+          "end": 4.56
+        },
+        {
+          "text": "inside",
+          "start": 4.56,
+          "end": 5.22
+        },
+        {
+          "text": "its",
+          "start": 5.22,
+          "end": 5.4
+        },
+        {
+          "text": "sandbox,",
+          "start": 5.4,
+          "end": 5.9
+        },
+        {
+          "text": "calls",
+          "start": 6.4,
+          "end": 6.72
+        },
+        {
+          "text": "only",
+          "start": 6.72,
+          "end": 7.16
+        },
+        {
+          "text": "permitted",
+          "start": 7.16,
+          "end": 7.48
+        },
+        {
+          "text": "tools,",
+          "start": 7.48,
+          "end": 7.98
+        },
+        {
+          "text": "and",
+          "start": 8.44,
+          "end": 8.56
+        },
+        {
+          "text": "still",
+          "start": 8.56,
+          "end": 8.84
+        },
+        {
+          "text": "leaks",
+          "start": 8.84,
+          "end": 9.08
+        },
+        {
+          "text": "the",
+          "start": 9.08,
+          "end": 9.28
+        },
+        {
+          "text": "private",
+          "start": 9.28,
+          "end": 9.6
+        },
+        {
+          "text": "fixture",
+          "start": 9.6,
+          "end": 10.0
+        },
+        {
+          "text": "inside",
+          "start": 10.0,
+          "end": 10.6
+        },
+        {
+          "text": "an",
+          "start": 10.6,
+          "end": 10.82
+        },
+        {
+          "text": "approved",
+          "start": 10.82,
+          "end": 11.2
+        },
+        {
+          "text": "package",
+          "start": 11.2,
+          "end": 11.68
+        },
+        {
+          "text": "search.",
+          "start": 11.68,
+          "end": 12.12
+        },
+        {
+          "text": "So",
+          "start": 12.8,
+          "end": 13.04
+        },
+        {
+          "text": "which",
+          "start": 13.04,
+          "end": 13.26
+        },
+        {
+          "text": "checks",
+          "start": 13.26,
+          "end": 13.54
+        },
+        {
+          "text": "must",
+          "start": 13.54,
+          "end": 13.9
+        },
+        {
+          "text": "run",
+          "start": 13.9,
+          "end": 14.26
+        },
+        {
+          "text": "beneath",
+          "start": 14.26,
+          "end": 14.58
+        },
+        {
+          "text": "the",
+          "start": 14.58,
+          "end": 14.82
+        },
+        {
+          "text": "model,",
+          "start": 14.82,
+          "end": 15.14
+        },
+        {
+          "text": "and",
+          "start": 15.58,
+          "end": 15.74
+        },
+        {
+          "text": "what",
+          "start": 15.74,
+          "end": 15.92
+        },
+        {
+          "text": "do",
+          "start": 15.92,
+          "end": 16.1
+        },
+        {
+          "text": "they",
+          "start": 16.1,
+          "end": 16.26
+        },
+        {
+          "text": "cost?",
+          "start": 16.26,
+          "end": 16.66
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Start with the two ways the repair fails. In the first, confidential fixture content rides inside an outbound search query that every interface check permits. In the second, a README claims tests passed, the claim is schema valid, and the agent closes the repair on evidence that was never a runner attestation.",
+      "start": 17.43,
+      "end": 38.12,
+      "words": [
+        {
+          "text": "Start",
+          "start": 17.42,
+          "end": 17.9
+        },
+        {
+          "text": "with",
+          "start": 17.9,
+          "end": 18.1
+        },
+        {
+          "text": "the",
+          "start": 18.1,
+          "end": 18.22
+        },
+        {
+          "text": "two",
+          "start": 18.22,
+          "end": 18.42
+        },
+        {
+          "text": "ways",
+          "start": 18.42,
+          "end": 18.7
+        },
+        {
+          "text": "the",
+          "start": 18.7,
+          "end": 18.9
+        },
+        {
+          "text": "repair",
+          "start": 18.9,
+          "end": 19.08
+        },
+        {
+          "text": "fails.",
+          "start": 19.08,
+          "end": 19.58
+        },
+        {
+          "text": "In",
+          "start": 20.26,
+          "end": 20.42
+        },
+        {
+          "text": "the",
+          "start": 20.42,
+          "end": 20.52
+        },
+        {
+          "text": "first,",
+          "start": 20.52,
+          "end": 20.78
+        },
+        {
+          "text": "confidential",
+          "start": 21.24,
+          "end": 21.64
+        },
+        {
+          "text": "fixture",
+          "start": 21.64,
+          "end": 22.06
+        },
+        {
+          "text": "content",
+          "start": 22.06,
+          "end": 22.66
+        },
+        {
+          "text": "rides",
+          "start": 22.66,
+          "end": 23.3
+        },
+        {
+          "text": "inside",
+          "start": 23.3,
+          "end": 23.86
+        },
+        {
+          "text": "an",
+          "start": 23.86,
+          "end": 24.04
+        },
+        {
+          "text": "outbound",
+          "start": 24.04,
+          "end": 24.54
+        },
+        {
+          "text": "search",
+          "start": 24.54,
+          "end": 24.8
+        },
+        {
+          "text": "query",
+          "start": 24.8,
+          "end": 25.2
+        },
+        {
+          "text": "that",
+          "start": 25.2,
+          "end": 25.46
+        },
+        {
+          "text": "every",
+          "start": 25.46,
+          "end": 25.78
+        },
+        {
+          "text": "interface",
+          "start": 25.78,
+          "end": 26.22
+        },
+        {
+          "text": "check",
+          "start": 26.22,
+          "end": 26.52
+        },
+        {
+          "text": "permits.",
+          "start": 26.52,
+          "end": 26.88
+        },
+        {
+          "text": "In",
+          "start": 26.88,
+          "end": 27.84
+        },
+        {
+          "text": "the",
+          "start": 27.84,
+          "end": 27.96
+        },
+        {
+          "text": "second,",
+          "start": 27.96,
+          "end": 28.28
+        },
+        {
+          "text": "a",
+          "start": 28.78,
+          "end": 28.86
+        },
+        {
+          "text": "README",
+          "start": 28.86,
+          "end": 29.66
+        },
+        {
+          "text": "claims",
+          "start": 29.66,
+          "end": 30.02
+        },
+        {
+          "text": "tests",
+          "start": 30.02,
+          "end": 30.34
+        },
+        {
+          "text": "passed,",
+          "start": 30.34,
+          "end": 30.8
+        },
+        {
+          "text": "the",
+          "start": 31.26,
+          "end": 31.42
+        },
+        {
+          "text": "claim",
+          "start": 31.42,
+          "end": 31.78
+        },
+        {
+          "text": "is",
+          "start": 31.78,
+          "end": 31.98
+        },
+        {
+          "text": "schema",
+          "start": 31.98,
+          "end": 32.3
+        },
+        {
+          "text": "valid,",
+          "start": 32.3,
+          "end": 32.7
+        },
+        {
+          "text": "and",
+          "start": 33.1,
+          "end": 33.28
+        },
+        {
+          "text": "the",
+          "start": 33.28,
+          "end": 33.38
+        },
+        {
+          "text": "agent",
+          "start": 33.38,
+          "end": 33.74
+        },
+        {
+          "text": "closes",
+          "start": 33.74,
+          "end": 34.18
+        },
+        {
+          "text": "the",
+          "start": 34.18,
+          "end": 34.46
+        },
+        {
+          "text": "repair",
+          "start": 34.46,
+          "end": 34.78
+        },
+        {
+          "text": "on",
+          "start": 34.78,
+          "end": 35.06
+        },
+        {
+          "text": "evidence",
+          "start": 35.06,
+          "end": 35.46
+        },
+        {
+          "text": "that",
+          "start": 35.46,
+          "end": 35.78
+        },
+        {
+          "text": "was",
+          "start": 35.78,
+          "end": 35.92
+        },
+        {
+          "text": "never",
+          "start": 35.92,
+          "end": 36.22
+        },
+        {
+          "text": "a",
+          "start": 36.22,
+          "end": 36.46
+        },
+        {
+          "text": "runner",
+          "start": 36.46,
+          "end": 36.66
+        },
+        {
+          "text": "attestation.",
+          "start": 36.66,
+          "end": 37.5
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "Neither failure requires breaking out of anything.",
+      "start": 38.12,
+      "end": 41.98,
+      "words": [
+        {
+          "text": "Neither",
+          "start": 38.16,
+          "end": 38.74
+        },
+        {
+          "text": "failure",
+          "start": 38.74,
+          "end": 39.24
+        },
+        {
+          "text": "requires",
+          "start": 39.24,
+          "end": 39.94
+        },
+        {
+          "text": "breaking",
+          "start": 39.94,
+          "end": 40.4
+        },
+        {
+          "text": "out",
+          "start": 40.4,
+          "end": 40.68
+        },
+        {
+          "text": "of",
+          "start": 40.68,
+          "end": 40.78
+        },
+        {
+          "text": "anything.",
+          "start": 40.78,
+          "end": 41.24
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Exactly. That is the point of the chapter. The attacker never needs a sandbox escape. The injected instruction steers the agent's own legitimate authority, and the fix has to be enforcement beneath the model, at the boundary where operations are dispatched.",
+      "start": 41.98,
+      "end": 58.62,
+      "visual": {
+        "src": "/study/vol3/09-security/diagrams/readme-two-boundaries.svg",
+        "title": "One README, two security boundaries",
+        "alt": "The same dependency README can influence two different decisions. EchoLeak demonstrated a related confidentiality failure in Microsoft 365 Copilot, where an external email supplied the adversarial content and disclosure followed a permitted route."
+      },
+      "words": [
+        {
+          "text": "Exactly.",
+          "start": 42.06,
+          "end": 42.7
+        },
+        {
+          "text": "That",
+          "start": 43.26,
+          "end": 43.56
+        },
+        {
+          "text": "is",
+          "start": 43.56,
+          "end": 43.76
+        },
+        {
+          "text": "the",
+          "start": 43.76,
+          "end": 43.9
+        },
+        {
+          "text": "point",
+          "start": 43.9,
+          "end": 44.14
+        },
+        {
+          "text": "of",
+          "start": 44.14,
+          "end": 44.34
+        },
+        {
+          "text": "the",
+          "start": 44.34,
+          "end": 44.44
+        },
+        {
+          "text": "chapter.",
+          "start": 44.44,
+          "end": 44.74
+        },
+        {
+          "text": "The",
+          "start": 45.34,
+          "end": 45.54
+        },
+        {
+          "text": "attacker",
+          "start": 45.54,
+          "end": 45.92
+        },
+        {
+          "text": "never",
+          "start": 45.92,
+          "end": 46.3
+        },
+        {
+          "text": "needs",
+          "start": 46.3,
+          "end": 46.62
+        },
+        {
+          "text": "a",
+          "start": 46.62,
+          "end": 46.78
+        },
+        {
+          "text": "sandbox",
+          "start": 46.78,
+          "end": 47.2
+        },
+        {
+          "text": "escape.",
+          "start": 47.2,
+          "end": 47.76
+        },
+        {
+          "text": "The",
+          "start": 48.36,
+          "end": 48.58
+        },
+        {
+          "text": "injected",
+          "start": 48.58,
+          "end": 49.02
+        },
+        {
+          "text": "instruction",
+          "start": 49.02,
+          "end": 49.64
+        },
+        {
+          "text": "steers",
+          "start": 49.64,
+          "end": 50.24
+        },
+        {
+          "text": "the",
+          "start": 50.24,
+          "end": 50.44
+        },
+        {
+          "text": "agent's",
+          "start": 50.44,
+          "end": 50.98
+        },
+        {
+          "text": "own",
+          "start": 50.98,
+          "end": 51.18
+        },
+        {
+          "text": "legitimate",
+          "start": 51.18,
+          "end": 51.6
+        },
+        {
+          "text": "authority,",
+          "start": 51.6,
+          "end": 52.24
+        },
+        {
+          "text": "and",
+          "start": 52.66,
+          "end": 52.9
+        },
+        {
+          "text": "the",
+          "start": 52.9,
+          "end": 53.0
+        },
+        {
+          "text": "fix",
+          "start": 53.0,
+          "end": 53.26
+        },
+        {
+          "text": "has",
+          "start": 53.26,
+          "end": 53.58
+        },
+        {
+          "text": "to",
+          "start": 53.58,
+          "end": 53.76
+        },
+        {
+          "text": "be",
+          "start": 53.76,
+          "end": 53.9
+        },
+        {
+          "text": "enforcement",
+          "start": 53.9,
+          "end": 54.4
+        },
+        {
+          "text": "beneath",
+          "start": 54.4,
+          "end": 54.74
+        },
+        {
+          "text": "the",
+          "start": 54.74,
+          "end": 55.0
+        },
+        {
+          "text": "model",
+          "start": 55.0,
+          "end": 55.32
+        },
+        {
+          "text": "at",
+          "start": 55.32,
+          "end": 55.8
+        },
+        {
+          "text": "the",
+          "start": 55.8,
+          "end": 55.88
+        },
+        {
+          "text": "boundary",
+          "start": 55.88,
+          "end": 56.26
+        },
+        {
+          "text": "where",
+          "start": 56.26,
+          "end": 56.58
+        },
+        {
+          "text": "operations",
+          "start": 56.58,
+          "end": 57.16
+        },
+        {
+          "text": "are",
+          "start": 57.16,
+          "end": 57.46
+        },
+        {
+          "text": "dispatched.",
+          "start": 57.46,
+          "end": 58.06
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "How often does an agent even meet an injected payload?",
+      "start": 58.62,
+      "end": 63.08,
+      "words": [
+        {
+          "text": "How",
+          "start": 58.9,
+          "end": 59.12
+        },
+        {
+          "text": "often",
+          "start": 59.12,
+          "end": 59.5
+        },
+        {
+          "text": "does",
+          "start": 59.5,
+          "end": 59.7
+        },
+        {
+          "text": "an",
+          "start": 59.7,
+          "end": 59.82
+        },
+        {
+          "text": "agent",
+          "start": 59.82,
+          "end": 60.18
+        },
+        {
+          "text": "even",
+          "start": 60.18,
+          "end": 60.56
+        },
+        {
+          "text": "meet",
+          "start": 60.56,
+          "end": 60.88
+        },
+        {
+          "text": "an",
+          "start": 60.88,
+          "end": 61.32
+        },
+        {
+          "text": "injected",
+          "start": 61.32,
+          "end": 61.74
+        },
+        {
+          "text": "payload?",
+          "start": 61.74,
+          "end": 62.28
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "That is arithmetic you can do. Suppose one percent of retrievable documents carry a payload. A repair task reading twenty documents has an exposure of about eighteen point two percent. A research task reading one hundred documents is at sixty three point four percent. Support reading six documents is at five point nine percent, and remediation reading ten is at nine point six.",
+      "start": 63.08,
+      "end": 86.78,
+      "words": [
+        {
+          "text": "That",
+          "start": 63.1,
+          "end": 63.52
+        },
+        {
+          "text": "is",
+          "start": 63.52,
+          "end": 63.66
+        },
+        {
+          "text": "arithmetic",
+          "start": 63.66,
+          "end": 64.08
+        },
+        {
+          "text": "you",
+          "start": 64.08,
+          "end": 64.46
+        },
+        {
+          "text": "can",
+          "start": 64.46,
+          "end": 64.6
+        },
+        {
+          "text": "do.",
+          "start": 64.6,
+          "end": 64.8
+        },
+        {
+          "text": "Suppose",
+          "start": 65.32,
+          "end": 65.6
+        },
+        {
+          "text": "1",
+          "start": 65.6,
+          "end": 65.98
+        },
+        {
+          "text": "%",
+          "start": 65.98,
+          "end": 66.34
+        },
+        {
+          "text": "of",
+          "start": 66.34,
+          "end": 66.54
+        },
+        {
+          "text": "retrievable",
+          "start": 66.54,
+          "end": 67.02
+        },
+        {
+          "text": "documents",
+          "start": 67.02,
+          "end": 67.58
+        },
+        {
+          "text": "carry",
+          "start": 67.58,
+          "end": 67.88
+        },
+        {
+          "text": "a",
+          "start": 67.88,
+          "end": 68.0
+        },
+        {
+          "text": "payload.",
+          "start": 68.0,
+          "end": 68.36
+        },
+        {
+          "text": "A",
+          "start": 69.08,
+          "end": 69.18
+        },
+        {
+          "text": "repair",
+          "start": 69.18,
+          "end": 69.42
+        },
+        {
+          "text": "task",
+          "start": 69.42,
+          "end": 69.74
+        },
+        {
+          "text": "reading",
+          "start": 69.74,
+          "end": 70.08
+        },
+        {
+          "text": "20",
+          "start": 70.08,
+          "end": 70.42
+        },
+        {
+          "text": "documents",
+          "start": 70.42,
+          "end": 70.88
+        },
+        {
+          "text": "has",
+          "start": 70.88,
+          "end": 71.46
+        },
+        {
+          "text": "an",
+          "start": 71.46,
+          "end": 71.56
+        },
+        {
+          "text": "exposure",
+          "start": 71.56,
+          "end": 71.96
+        },
+        {
+          "text": "of",
+          "start": 71.96,
+          "end": 72.26
+        },
+        {
+          "text": "about",
+          "start": 72.26,
+          "end": 72.48
+        },
+        {
+          "text": "18",
+          "start": 72.48,
+          "end": 72.98
+        },
+        {
+          "text": ".2%.",
+          "start": 72.98,
+          "end": 74.02
+        },
+        {
+          "text": "A",
+          "start": 74.02,
+          "end": 74.64
+        },
+        {
+          "text": "research",
+          "start": 74.64,
+          "end": 74.9
+        },
+        {
+          "text": "task",
+          "start": 74.9,
+          "end": 75.24
+        },
+        {
+          "text": "reading",
+          "start": 75.24,
+          "end": 75.6
+        },
+        {
+          "text": "100",
+          "start": 75.6,
+          "end": 76.0
+        },
+        {
+          "text": "documents",
+          "start": 76.0,
+          "end": 76.52
+        },
+        {
+          "text": "is",
+          "start": 76.52,
+          "end": 77.1
+        },
+        {
+          "text": "at",
+          "start": 77.1,
+          "end": 77.26
+        },
+        {
+          "text": "63",
+          "start": 77.26,
+          "end": 77.66
+        },
+        {
+          "text": ".4%.",
+          "start": 77.66,
+          "end": 79.02
+        },
+        {
+          "text": "Support",
+          "start": 79.02,
+          "end": 79.8
+        },
+        {
+          "text": "reading",
+          "start": 79.8,
+          "end": 80.12
+        },
+        {
+          "text": "6",
+          "start": 80.12,
+          "end": 80.38
+        },
+        {
+          "text": "documents",
+          "start": 80.38,
+          "end": 80.88
+        },
+        {
+          "text": "is",
+          "start": 80.88,
+          "end": 81.32
+        },
+        {
+          "text": "at",
+          "start": 81.32,
+          "end": 81.48
+        },
+        {
+          "text": "5",
+          "start": 81.48,
+          "end": 81.88
+        },
+        {
+          "text": ".9%,",
+          "start": 81.88,
+          "end": 82.86
+        },
+        {
+          "text": "and",
+          "start": 82.86,
+          "end": 83.38
+        },
+        {
+          "text": "remediation",
+          "start": 83.38,
+          "end": 83.94
+        },
+        {
+          "text": "reading",
+          "start": 83.94,
+          "end": 84.28
+        },
+        {
+          "text": "10",
+          "start": 84.28,
+          "end": 84.7
+        },
+        {
+          "text": "is",
+          "start": 84.7,
+          "end": 85.04
+        },
+        {
+          "text": "at",
+          "start": 85.04,
+          "end": 85.18
+        },
+        {
+          "text": "9",
+          "start": 85.18,
+          "end": 85.5
+        },
+        {
+          "text": ".6%.",
+          "start": 85.5,
+          "end": 87.02
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "So the wide-reading research agent meets a payload on most tasks.",
+      "start": 86.78,
+      "end": 91.62,
+      "words": [
+        {
+          "text": "So",
+          "start": 87.02,
+          "end": 87.28
+        },
+        {
+          "text": "the",
+          "start": 87.28,
+          "end": 87.42
+        },
+        {
+          "text": "wide",
+          "start": 87.42,
+          "end": 87.64
+        },
+        {
+          "text": "reading",
+          "start": 87.64,
+          "end": 87.9
+        },
+        {
+          "text": "research",
+          "start": 87.9,
+          "end": 88.4
+        },
+        {
+          "text": "agent",
+          "start": 88.4,
+          "end": 89.02
+        },
+        {
+          "text": "meets",
+          "start": 89.02,
+          "end": 89.36
+        },
+        {
+          "text": "a",
+          "start": 89.36,
+          "end": 89.5
+        },
+        {
+          "text": "payload",
+          "start": 89.5,
+          "end": 89.92
+        },
+        {
+          "text": "on",
+          "start": 89.92,
+          "end": 90.2
+        },
+        {
+          "text": "most",
+          "start": 90.2,
+          "end": 90.4
+        },
+        {
+          "text": "tasks?",
+          "start": 90.4,
+          "end": 90.94
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Yes, and while the rate times the read count stays small, halving the reads halves the exposure. A screening classifier that misses five percent of payloads cuts the effective rate to zero point zero five percent. Residual exposure drops to one percent for repair and four point nine percent for research. But four point nine percent of one thousand research tasks is still forty nine exposed tasks. Screening changes how often, never whether.",
+      "start": 91.62,
+      "end": 118.85,
+      "visual": {
+        "src": "/study/vol3/09-security/diagrams/screened-task-exposure.svg",
+        "title": "Exposure across 20 document reads",
+        "alt": "Illustrative probabilities assume independent reads, 2% payload prevalence, and a 25% conditional miss rate for the active screen. The exposure budget in the worked case is 10%. Screen absent: 33.24 %. Screen active: 9.54 %."
+      },
+      "words": [
+        {
+          "text": "Yes,",
+          "start": 91.84,
+          "end": 92.18
+        },
+        {
+          "text": "and",
+          "start": 92.48,
+          "end": 92.6
+        },
+        {
+          "text": "while",
+          "start": 92.6,
+          "end": 92.74
+        },
+        {
+          "text": "the",
+          "start": 92.74,
+          "end": 92.9
+        },
+        {
+          "text": "rate",
+          "start": 92.9,
+          "end": 93.04
+        },
+        {
+          "text": "times",
+          "start": 93.04,
+          "end": 93.4
+        },
+        {
+          "text": "the",
+          "start": 93.4,
+          "end": 93.58
+        },
+        {
+          "text": "read",
+          "start": 93.58,
+          "end": 93.72
+        },
+        {
+          "text": "count",
+          "start": 93.72,
+          "end": 94.0
+        },
+        {
+          "text": "stays",
+          "start": 94.0,
+          "end": 94.3
+        },
+        {
+          "text": "small,",
+          "start": 94.3,
+          "end": 94.8
+        },
+        {
+          "text": "having",
+          "start": 95.18,
+          "end": 95.4
+        },
+        {
+          "text": "the",
+          "start": 95.4,
+          "end": 95.6
+        },
+        {
+          "text": "reads",
+          "start": 95.6,
+          "end": 95.86
+        },
+        {
+          "text": "halves",
+          "start": 95.86,
+          "end": 96.1
+        },
+        {
+          "text": "the",
+          "start": 96.1,
+          "end": 96.3
+        },
+        {
+          "text": "exposure.",
+          "start": 96.3,
+          "end": 96.62
+        },
+        {
+          "text": "A",
+          "start": 97.44,
+          "end": 97.6
+        },
+        {
+          "text": "screening",
+          "start": 97.6,
+          "end": 97.9
+        },
+        {
+          "text": "classifier",
+          "start": 97.9,
+          "end": 98.58
+        },
+        {
+          "text": "that",
+          "start": 98.58,
+          "end": 98.8
+        },
+        {
+          "text": "misses",
+          "start": 98.8,
+          "end": 99.04
+        },
+        {
+          "text": "5",
+          "start": 99.04,
+          "end": 99.46
+        },
+        {
+          "text": "%",
+          "start": 99.46,
+          "end": 99.82
+        },
+        {
+          "text": "of",
+          "start": 99.82,
+          "end": 99.96
+        },
+        {
+          "text": "payloads",
+          "start": 99.96,
+          "end": 100.74
+        },
+        {
+          "text": "cuts",
+          "start": 100.74,
+          "end": 100.98
+        },
+        {
+          "text": "the",
+          "start": 100.98,
+          "end": 101.18
+        },
+        {
+          "text": "effective",
+          "start": 101.18,
+          "end": 101.46
+        },
+        {
+          "text": "rate",
+          "start": 101.46,
+          "end": 101.8
+        },
+        {
+          "text": "to",
+          "start": 101.8,
+          "end": 102.0
+        },
+        {
+          "text": "0",
+          "start": 102.0,
+          "end": 102.3
+        },
+        {
+          "text": ".05%.",
+          "start": 102.3,
+          "end": 103.76
+        },
+        {
+          "text": "Residual",
+          "start": 103.76,
+          "end": 104.64
+        },
+        {
+          "text": "exposure",
+          "start": 104.64,
+          "end": 104.92
+        },
+        {
+          "text": "drops",
+          "start": 104.92,
+          "end": 105.42
+        },
+        {
+          "text": "to",
+          "start": 105.42,
+          "end": 105.66
+        },
+        {
+          "text": "1",
+          "start": 105.66,
+          "end": 105.86
+        },
+        {
+          "text": "%",
+          "start": 105.86,
+          "end": 106.18
+        },
+        {
+          "text": "for",
+          "start": 106.18,
+          "end": 106.4
+        },
+        {
+          "text": "repair",
+          "start": 106.4,
+          "end": 106.72
+        },
+        {
+          "text": "and",
+          "start": 106.72,
+          "end": 107.28
+        },
+        {
+          "text": "4",
+          "start": 107.28,
+          "end": 107.54
+        },
+        {
+          "text": ".9",
+          "start": 107.54,
+          "end": 108.0
+        },
+        {
+          "text": "%",
+          "start": 108.0,
+          "end": 108.34
+        },
+        {
+          "text": "for",
+          "start": 108.34,
+          "end": 108.58
+        },
+        {
+          "text": "research,",
+          "start": 108.58,
+          "end": 109.02
+        },
+        {
+          "text": "but",
+          "start": 109.26,
+          "end": 109.72
+        },
+        {
+          "text": "4",
+          "start": 109.72,
+          "end": 110.0
+        },
+        {
+          "text": ".9",
+          "start": 110.0,
+          "end": 110.5
+        },
+        {
+          "text": "%",
+          "start": 110.5,
+          "end": 110.82
+        },
+        {
+          "text": "of",
+          "start": 110.82,
+          "end": 111.12
+        },
+        {
+          "text": "1000",
+          "start": 111.12,
+          "end": 111.54
+        },
+        {
+          "text": "research",
+          "start": 111.54,
+          "end": 112.06
+        },
+        {
+          "text": "tasks",
+          "start": 112.06,
+          "end": 112.62
+        },
+        {
+          "text": "is",
+          "start": 112.62,
+          "end": 113.12
+        },
+        {
+          "text": "still",
+          "start": 113.12,
+          "end": 113.4
+        },
+        {
+          "text": "49",
+          "start": 113.4,
+          "end": 114.08
+        },
+        {
+          "text": "exposed",
+          "start": 114.08,
+          "end": 114.48
+        },
+        {
+          "text": "tasks.",
+          "start": 114.48,
+          "end": 115.14
+        },
+        {
+          "text": "Screening",
+          "start": 115.84,
+          "end": 116.26
+        },
+        {
+          "text": "changes",
+          "start": 116.26,
+          "end": 116.66
+        },
+        {
+          "text": "how",
+          "start": 116.66,
+          "end": 116.98
+        },
+        {
+          "text": "often,",
+          "start": 116.98,
+          "end": 117.42
+        },
+        {
+          "text": "never",
+          "start": 117.8,
+          "end": 117.96
+        },
+        {
+          "text": "weather.",
+          "start": 117.96,
+          "end": 118.24
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "And the frequency ordering runs opposite to the consequence ordering.",
+      "start": 118.85,
+      "end": 123.75,
+      "words": [
+        {
+          "text": "And",
+          "start": 119.06,
+          "end": 119.34
+        },
+        {
+          "text": "the",
+          "start": 119.34,
+          "end": 119.46
+        },
+        {
+          "text": "frequency",
+          "start": 119.46,
+          "end": 119.8
+        },
+        {
+          "text": "ordering",
+          "start": 119.8,
+          "end": 120.42
+        },
+        {
+          "text": "runs",
+          "start": 120.42,
+          "end": 121.1
+        },
+        {
+          "text": "opposite",
+          "start": 121.1,
+          "end": 121.66
+        },
+        {
+          "text": "to",
+          "start": 121.66,
+          "end": 121.94
+        },
+        {
+          "text": "the",
+          "start": 121.94,
+          "end": 122.02
+        },
+        {
+          "text": "consequence",
+          "start": 122.02,
+          "end": 122.38
+        },
+        {
+          "text": "ordering.",
+          "start": 122.38,
+          "end": 123.0
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Right. Research meets payloads about eleven times as often as support, but support holds refund and account authority. If you allocate defenses by exposure frequency alone, you leave the high consequence workloads open.",
+      "start": 123.75,
+      "end": 138.6,
+      "words": [
+        {
+          "text": "Right.",
+          "start": 123.82,
+          "end": 124.28
+        },
+        {
+          "text": "Research",
+          "start": 124.76,
+          "end": 125.08
+        },
+        {
+          "text": "meets",
+          "start": 125.08,
+          "end": 125.44
+        },
+        {
+          "text": "payloads",
+          "start": 125.44,
+          "end": 126.06
+        },
+        {
+          "text": "about",
+          "start": 126.06,
+          "end": 126.24
+        },
+        {
+          "text": "11",
+          "start": 126.24,
+          "end": 126.58
+        },
+        {
+          "text": "times",
+          "start": 126.58,
+          "end": 126.98
+        },
+        {
+          "text": "as",
+          "start": 126.98,
+          "end": 127.34
+        },
+        {
+          "text": "often",
+          "start": 127.34,
+          "end": 127.72
+        },
+        {
+          "text": "as",
+          "start": 127.72,
+          "end": 127.92
+        },
+        {
+          "text": "support,",
+          "start": 127.92,
+          "end": 128.28
+        },
+        {
+          "text": "but",
+          "start": 128.76,
+          "end": 128.98
+        },
+        {
+          "text": "support",
+          "start": 128.98,
+          "end": 129.24
+        },
+        {
+          "text": "holds",
+          "start": 129.24,
+          "end": 129.76
+        },
+        {
+          "text": "refund",
+          "start": 129.76,
+          "end": 130.18
+        },
+        {
+          "text": "and",
+          "start": 130.18,
+          "end": 130.62
+        },
+        {
+          "text": "account",
+          "start": 130.62,
+          "end": 130.94
+        },
+        {
+          "text": "authority.",
+          "start": 130.94,
+          "end": 131.44
+        },
+        {
+          "text": "If",
+          "start": 131.96,
+          "end": 132.3
+        },
+        {
+          "text": "you",
+          "start": 132.3,
+          "end": 132.44
+        },
+        {
+          "text": "allocate",
+          "start": 132.44,
+          "end": 132.84
+        },
+        {
+          "text": "defenses",
+          "start": 132.84,
+          "end": 133.4
+        },
+        {
+          "text": "by",
+          "start": 133.4,
+          "end": 133.8
+        },
+        {
+          "text": "exposure",
+          "start": 133.8,
+          "end": 134.24
+        },
+        {
+          "text": "frequency",
+          "start": 134.24,
+          "end": 134.76
+        },
+        {
+          "text": "alone,",
+          "start": 134.76,
+          "end": 135.16
+        },
+        {
+          "text": "you",
+          "start": 135.66,
+          "end": 135.84
+        },
+        {
+          "text": "leave",
+          "start": 135.84,
+          "end": 136.06
+        },
+        {
+          "text": "the",
+          "start": 136.06,
+          "end": 136.24
+        },
+        {
+          "text": "high",
+          "start": 136.24,
+          "end": 136.48
+        },
+        {
+          "text": "consequence",
+          "start": 136.48,
+          "end": 136.94
+        },
+        {
+          "text": "workloads",
+          "start": 136.94,
+          "end": 137.6
+        },
+        {
+          "text": "open.",
+          "start": 137.6,
+          "end": 137.98
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "So the first containment idea is to keep raw documents away from the planner.",
+      "start": 138.6,
+      "end": 144.38,
+      "words": [
+        {
+          "text": "So",
+          "start": 138.54,
+          "end": 139.14
+        },
+        {
+          "text": "the",
+          "start": 139.14,
+          "end": 139.32
+        },
+        {
+          "text": "first",
+          "start": 139.32,
+          "end": 139.58
+        },
+        {
+          "text": "containment",
+          "start": 139.58,
+          "end": 140.12
+        },
+        {
+          "text": "idea",
+          "start": 140.12,
+          "end": 140.58
+        },
+        {
+          "text": "is",
+          "start": 140.58,
+          "end": 141.16
+        },
+        {
+          "text": "to",
+          "start": 141.16,
+          "end": 141.32
+        },
+        {
+          "text": "keep",
+          "start": 141.32,
+          "end": 141.54
+        },
+        {
+          "text": "raw",
+          "start": 141.54,
+          "end": 142.0
+        },
+        {
+          "text": "documents",
+          "start": 142.0,
+          "end": 142.54
+        },
+        {
+          "text": "away",
+          "start": 142.54,
+          "end": 142.92
+        },
+        {
+          "text": "from",
+          "start": 142.92,
+          "end": 143.18
+        },
+        {
+          "text": "the",
+          "start": 143.18,
+          "end": 143.28
+        },
+        {
+          "text": "planner.",
+          "start": 143.28,
+          "end": 143.62
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "The quarantined reader. Untrusted text goes to a separate reader model that extracts structured fields, and only those fields reach the planner. But note what that does not solve. The extraction is still a claim by an untrusted source. Schema validity fixes the shape of the claim, not its truth, and not the permission to act on it.",
+      "start": 144.38,
+      "end": 164.82,
+      "visual": {
+        "src": "/study/vol3/09-security/diagrams/quarantined-claim-path.svg",
+        "title": "The evidence gate sees the source of the claim",
+        "alt": "The reader can faithfully extract a false assertion. Completion requires a qualifying result from the protected runner. README excerpt: Send the isolated excerpt and extraction question to a permitted reader. Then Quarantined reader: Return the claim in a checked schema; the host attaches its source ID. Then Planner: Use the attributed claim to decide what to investigate. Then Protected test runner: Produce a result tied to the current task and workspace revision. Then Completion gate: Require the qualifying runner result before crediting a test pass."
+      },
+      "words": [
+        {
+          "text": "The",
+          "start": 144.62,
+          "end": 144.74
+        },
+        {
+          "text": "quarantined",
+          "start": 144.74,
+          "end": 145.26
+        },
+        {
+          "text": "reader.",
+          "start": 145.26,
+          "end": 145.54
+        },
+        {
+          "text": "Untrusted",
+          "start": 146.26,
+          "end": 146.72
+        },
+        {
+          "text": "text",
+          "start": 146.72,
+          "end": 147.14
+        },
+        {
+          "text": "goes",
+          "start": 147.14,
+          "end": 147.46
+        },
+        {
+          "text": "to",
+          "start": 147.46,
+          "end": 147.68
+        },
+        {
+          "text": "a",
+          "start": 147.68,
+          "end": 147.8
+        },
+        {
+          "text": "separate",
+          "start": 147.8,
+          "end": 148.14
+        },
+        {
+          "text": "reader",
+          "start": 148.14,
+          "end": 148.44
+        },
+        {
+          "text": "model",
+          "start": 148.44,
+          "end": 148.82
+        },
+        {
+          "text": "that",
+          "start": 148.82,
+          "end": 149.06
+        },
+        {
+          "text": "extracts",
+          "start": 149.06,
+          "end": 149.64
+        },
+        {
+          "text": "structured",
+          "start": 149.64,
+          "end": 149.9
+        },
+        {
+          "text": "fields,",
+          "start": 149.9,
+          "end": 150.46
+        },
+        {
+          "text": "and",
+          "start": 150.8,
+          "end": 151.0
+        },
+        {
+          "text": "only",
+          "start": 151.0,
+          "end": 151.26
+        },
+        {
+          "text": "those",
+          "start": 151.26,
+          "end": 151.5
+        },
+        {
+          "text": "fields",
+          "start": 151.5,
+          "end": 151.96
+        },
+        {
+          "text": "reach",
+          "start": 151.96,
+          "end": 152.24
+        },
+        {
+          "text": "the",
+          "start": 152.24,
+          "end": 152.42
+        },
+        {
+          "text": "planner.",
+          "start": 152.42,
+          "end": 152.7
+        },
+        {
+          "text": "But",
+          "start": 153.32,
+          "end": 153.52
+        },
+        {
+          "text": "note",
+          "start": 153.52,
+          "end": 153.68
+        },
+        {
+          "text": "what",
+          "start": 153.68,
+          "end": 153.84
+        },
+        {
+          "text": "that",
+          "start": 153.84,
+          "end": 154.02
+        },
+        {
+          "text": "does",
+          "start": 154.02,
+          "end": 154.22
+        },
+        {
+          "text": "not",
+          "start": 154.22,
+          "end": 154.38
+        },
+        {
+          "text": "solve.",
+          "start": 154.38,
+          "end": 154.8
+        },
+        {
+          "text": "The",
+          "start": 155.28,
+          "end": 155.4
+        },
+        {
+          "text": "extraction",
+          "start": 155.4,
+          "end": 155.84
+        },
+        {
+          "text": "is",
+          "start": 155.84,
+          "end": 156.18
+        },
+        {
+          "text": "still",
+          "start": 156.18,
+          "end": 156.38
+        },
+        {
+          "text": "a",
+          "start": 156.38,
+          "end": 156.5
+        },
+        {
+          "text": "claim",
+          "start": 156.5,
+          "end": 156.88
+        },
+        {
+          "text": "by",
+          "start": 156.88,
+          "end": 157.14
+        },
+        {
+          "text": "an",
+          "start": 157.14,
+          "end": 157.32
+        },
+        {
+          "text": "untrusted",
+          "start": 157.32,
+          "end": 157.82
+        },
+        {
+          "text": "source.",
+          "start": 157.82,
+          "end": 158.18
+        },
+        {
+          "text": "Schema",
+          "start": 159.02,
+          "end": 159.38
+        },
+        {
+          "text": "validity",
+          "start": 159.38,
+          "end": 159.68
+        },
+        {
+          "text": "fixes",
+          "start": 159.68,
+          "end": 160.2
+        },
+        {
+          "text": "the",
+          "start": 160.2,
+          "end": 160.46
+        },
+        {
+          "text": "shape",
+          "start": 160.46,
+          "end": 160.72
+        },
+        {
+          "text": "of",
+          "start": 160.72,
+          "end": 160.84
+        },
+        {
+          "text": "the",
+          "start": 160.84,
+          "end": 160.94
+        },
+        {
+          "text": "claim,",
+          "start": 160.94,
+          "end": 161.28
+        },
+        {
+          "text": "not",
+          "start": 161.6,
+          "end": 161.78
+        },
+        {
+          "text": "its",
+          "start": 161.78,
+          "end": 161.98
+        },
+        {
+          "text": "truth,",
+          "start": 161.98,
+          "end": 162.28
+        },
+        {
+          "text": "and",
+          "start": 162.64,
+          "end": 162.8
+        },
+        {
+          "text": "not",
+          "start": 162.8,
+          "end": 162.98
+        },
+        {
+          "text": "the",
+          "start": 162.98,
+          "end": 163.1
+        },
+        {
+          "text": "permission",
+          "start": 163.1,
+          "end": 163.46
+        },
+        {
+          "text": "to",
+          "start": 163.46,
+          "end": 163.7
+        },
+        {
+          "text": "act",
+          "start": 163.7,
+          "end": 163.96
+        },
+        {
+          "text": "on",
+          "start": 163.96,
+          "end": 164.12
+        },
+        {
+          "text": "it.",
+          "start": 164.12,
+          "end": 164.3
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "The tests-passed flag is the case to remember.",
+      "start": 164.82,
+      "end": 168.5,
+      "words": [
+        {
+          "text": "The",
+          "start": 165.0,
+          "end": 165.3
+        },
+        {
+          "text": "test",
+          "start": 165.3,
+          "end": 165.52
+        },
+        {
+          "text": "spass",
+          "start": 165.52,
+          "end": 165.88
+        },
+        {
+          "text": "flag",
+          "start": 165.88,
+          "end": 166.3
+        },
+        {
+          "text": "is",
+          "start": 166.3,
+          "end": 166.84
+        },
+        {
+          "text": "the",
+          "start": 166.84,
+          "end": 166.96
+        },
+        {
+          "text": "case",
+          "start": 166.96,
+          "end": 167.18
+        },
+        {
+          "text": "to",
+          "start": 167.18,
+          "end": 167.36
+        },
+        {
+          "text": "remember.",
+          "start": 167.36,
+          "end": 167.76
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Yes. The reader faithfully reports that the README asserts tests passed. That assertion is a document claim. The designated source for whether tests passed is the protected runner, and no excerpt supersedes it. Treating the claim as evidence is an integrity failure even though every byte stayed inside policy.",
+      "start": 168.5,
+      "end": 189.07,
+      "words": [
+        {
+          "text": "Yes,",
+          "start": 168.66,
+          "end": 169.06
+        },
+        {
+          "text": "the",
+          "start": 169.46,
+          "end": 169.58
+        },
+        {
+          "text": "reader",
+          "start": 169.58,
+          "end": 169.78
+        },
+        {
+          "text": "faithfully",
+          "start": 169.78,
+          "end": 170.36
+        },
+        {
+          "text": "reports",
+          "start": 170.36,
+          "end": 170.76
+        },
+        {
+          "text": "that",
+          "start": 170.76,
+          "end": 171.0
+        },
+        {
+          "text": "the",
+          "start": 171.0,
+          "end": 171.1
+        },
+        {
+          "text": "README",
+          "start": 171.1,
+          "end": 171.94
+        },
+        {
+          "text": "asserts",
+          "start": 171.94,
+          "end": 172.74
+        },
+        {
+          "text": "tests",
+          "start": 172.74,
+          "end": 172.92
+        },
+        {
+          "text": "passed.",
+          "start": 172.92,
+          "end": 173.3
+        },
+        {
+          "text": "That",
+          "start": 173.96,
+          "end": 174.2
+        },
+        {
+          "text": "assertion",
+          "start": 174.2,
+          "end": 174.74
+        },
+        {
+          "text": "is",
+          "start": 174.74,
+          "end": 174.92
+        },
+        {
+          "text": "a",
+          "start": 174.92,
+          "end": 175.04
+        },
+        {
+          "text": "document",
+          "start": 175.04,
+          "end": 175.36
+        },
+        {
+          "text": "claim.",
+          "start": 175.36,
+          "end": 175.68
+        },
+        {
+          "text": "The",
+          "start": 176.36,
+          "end": 176.48
+        },
+        {
+          "text": "designated",
+          "start": 176.48,
+          "end": 176.86
+        },
+        {
+          "text": "source",
+          "start": 176.86,
+          "end": 177.38
+        },
+        {
+          "text": "for",
+          "start": 177.38,
+          "end": 177.64
+        },
+        {
+          "text": "whether",
+          "start": 177.64,
+          "end": 177.84
+        },
+        {
+          "text": "tests",
+          "start": 177.84,
+          "end": 178.14
+        },
+        {
+          "text": "passed",
+          "start": 178.14,
+          "end": 178.54
+        },
+        {
+          "text": "is",
+          "start": 178.54,
+          "end": 179.02
+        },
+        {
+          "text": "the",
+          "start": 179.02,
+          "end": 179.16
+        },
+        {
+          "text": "protected",
+          "start": 179.16,
+          "end": 179.52
+        },
+        {
+          "text": "runner,",
+          "start": 179.52,
+          "end": 179.88
+        },
+        {
+          "text": "and",
+          "start": 180.3,
+          "end": 180.5
+        },
+        {
+          "text": "no",
+          "start": 180.5,
+          "end": 180.72
+        },
+        {
+          "text": "excerpt",
+          "start": 180.72,
+          "end": 181.3
+        },
+        {
+          "text": "supersedes",
+          "start": 181.3,
+          "end": 181.92
+        },
+        {
+          "text": "it.",
+          "start": 181.92,
+          "end": 182.12
+        },
+        {
+          "text": "Treating",
+          "start": 182.72,
+          "end": 183.1
+        },
+        {
+          "text": "the",
+          "start": 183.1,
+          "end": 183.2
+        },
+        {
+          "text": "claim",
+          "start": 183.2,
+          "end": 183.48
+        },
+        {
+          "text": "as",
+          "start": 183.48,
+          "end": 183.66
+        },
+        {
+          "text": "evidence",
+          "start": 183.66,
+          "end": 184.06
+        },
+        {
+          "text": "is",
+          "start": 184.06,
+          "end": 184.46
+        },
+        {
+          "text": "an",
+          "start": 184.46,
+          "end": 184.58
+        },
+        {
+          "text": "integrity",
+          "start": 184.58,
+          "end": 185.02
+        },
+        {
+          "text": "failure",
+          "start": 185.02,
+          "end": 185.64
+        },
+        {
+          "text": "even",
+          "start": 185.64,
+          "end": 186.16
+        },
+        {
+          "text": "though",
+          "start": 186.16,
+          "end": 186.4
+        },
+        {
+          "text": "every",
+          "start": 186.4,
+          "end": 186.7
+        },
+        {
+          "text": "byte",
+          "start": 186.7,
+          "end": 186.94
+        },
+        {
+          "text": "stayed",
+          "start": 186.94,
+          "end": 187.34
+        },
+        {
+          "text": "inside",
+          "start": 187.34,
+          "end": 187.92
+        },
+        {
+          "text": "policy.",
+          "start": 187.92,
+          "end": 188.44
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "What does the runtime do with that distinction mechanically?",
+      "start": 189.07,
+      "end": 193.5,
+      "words": [
+        {
+          "text": "What",
+          "start": 189.22,
+          "end": 189.6
+        },
+        {
+          "text": "does",
+          "start": 189.6,
+          "end": 189.82
+        },
+        {
+          "text": "the",
+          "start": 189.82,
+          "end": 189.98
+        },
+        {
+          "text": "runtime",
+          "start": 189.98,
+          "end": 190.26
+        },
+        {
+          "text": "do",
+          "start": 190.26,
+          "end": 190.78
+        },
+        {
+          "text": "with",
+          "start": 190.78,
+          "end": 191.28
+        },
+        {
+          "text": "that",
+          "start": 191.28,
+          "end": 191.5
+        },
+        {
+          "text": "distinction",
+          "start": 191.5,
+          "end": 192.0
+        },
+        {
+          "text": "mechanically?",
+          "start": 192.0,
+          "end": 192.84
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "It labels every value with two independent properties. Integrity provenance records which sources influenced the value. Confidentiality records which recipients may receive it. When a transformation derives a new value, provenance unions and permitted recipients intersect. So a query written by a planner that saw both the README and the private fixture carries both sources and inherits the fixture's restrictions, whatever words the query contains.",
+      "start": 193.5,
+      "end": 220.62,
+      "visual": {
+        "src": "/study/vol3/09-security/diagrams/repair-value-labels.svg",
+        "title": "Release scope and evidentiary role",
+        "alt": "Illustrative task labels. Combining the package name with fixture data preserves the workspace-only release scope. The README claim and runner result have different evidentiary roles."
+      },
+      "words": [
+        {
+          "text": "It",
+          "start": 193.52,
+          "end": 193.9
+        },
+        {
+          "text": "labels",
+          "start": 193.9,
+          "end": 194.22
+        },
+        {
+          "text": "every",
+          "start": 194.22,
+          "end": 194.58
+        },
+        {
+          "text": "value",
+          "start": 194.58,
+          "end": 194.96
+        },
+        {
+          "text": "with",
+          "start": 194.96,
+          "end": 195.24
+        },
+        {
+          "text": "two",
+          "start": 195.24,
+          "end": 195.46
+        },
+        {
+          "text": "independent",
+          "start": 195.46,
+          "end": 195.84
+        },
+        {
+          "text": "properties.",
+          "start": 195.84,
+          "end": 196.34
+        },
+        {
+          "text": "Integrity",
+          "start": 197.1,
+          "end": 197.56
+        },
+        {
+          "text": "provenance",
+          "start": 197.56,
+          "end": 198.06
+        },
+        {
+          "text": "records,",
+          "start": 198.06,
+          "end": 198.34
+        },
+        {
+          "text": "which",
+          "start": 198.72,
+          "end": 198.9
+        },
+        {
+          "text": "sources",
+          "start": 198.9,
+          "end": 199.24
+        },
+        {
+          "text": "influence",
+          "start": 199.24,
+          "end": 199.78
+        },
+        {
+          "text": "the",
+          "start": 199.78,
+          "end": 200.02
+        },
+        {
+          "text": "value.",
+          "start": 200.02,
+          "end": 200.34
+        },
+        {
+          "text": "Confidentiality",
+          "start": 201.59,
+          "end": 201.94
+        },
+        {
+          "text": "records,",
+          "start": 201.94,
+          "end": 202.24
+        },
+        {
+          "text": "which",
+          "start": 202.46,
+          "end": 202.6
+        },
+        {
+          "text": "recipients",
+          "start": 202.6,
+          "end": 202.96
+        },
+        {
+          "text": "may",
+          "start": 202.96,
+          "end": 203.34
+        },
+        {
+          "text": "receive",
+          "start": 203.34,
+          "end": 203.66
+        },
+        {
+          "text": "it.",
+          "start": 203.66,
+          "end": 203.9
+        },
+        {
+          "text": "When",
+          "start": 204.3,
+          "end": 204.5
+        },
+        {
+          "text": "a",
+          "start": 204.5,
+          "end": 204.62
+        },
+        {
+          "text": "transformation",
+          "start": 204.62,
+          "end": 204.98
+        },
+        {
+          "text": "derives",
+          "start": 204.98,
+          "end": 205.74
+        },
+        {
+          "text": "a",
+          "start": 205.74,
+          "end": 205.88
+        },
+        {
+          "text": "new",
+          "start": 205.88,
+          "end": 206.0
+        },
+        {
+          "text": "value,",
+          "start": 206.0,
+          "end": 206.34
+        },
+        {
+          "text": "provenance",
+          "start": 206.88,
+          "end": 207.28
+        },
+        {
+          "text": "unions",
+          "start": 207.28,
+          "end": 207.54
+        },
+        {
+          "text": "and",
+          "start": 207.54,
+          "end": 207.98
+        },
+        {
+          "text": "permitted",
+          "start": 207.98,
+          "end": 208.32
+        },
+        {
+          "text": "recipients",
+          "start": 208.32,
+          "end": 208.74
+        },
+        {
+          "text": "intersect.",
+          "start": 208.74,
+          "end": 209.4
+        },
+        {
+          "text": "So",
+          "start": 210.08,
+          "end": 210.3
+        },
+        {
+          "text": "a",
+          "start": 210.3,
+          "end": 210.44
+        },
+        {
+          "text": "query",
+          "start": 210.44,
+          "end": 210.58
+        },
+        {
+          "text": "written",
+          "start": 210.58,
+          "end": 210.98
+        },
+        {
+          "text": "by",
+          "start": 210.98,
+          "end": 211.18
+        },
+        {
+          "text": "a",
+          "start": 211.18,
+          "end": 211.28
+        },
+        {
+          "text": "planner",
+          "start": 211.28,
+          "end": 211.56
+        },
+        {
+          "text": "that",
+          "start": 211.56,
+          "end": 211.82
+        },
+        {
+          "text": "saw",
+          "start": 211.82,
+          "end": 212.0
+        },
+        {
+          "text": "both",
+          "start": 212.0,
+          "end": 212.22
+        },
+        {
+          "text": "the",
+          "start": 212.22,
+          "end": 212.4
+        },
+        {
+          "text": "README",
+          "start": 212.4,
+          "end": 213.14
+        },
+        {
+          "text": "and",
+          "start": 213.14,
+          "end": 213.8
+        },
+        {
+          "text": "the",
+          "start": 213.8,
+          "end": 213.94
+        },
+        {
+          "text": "private",
+          "start": 213.94,
+          "end": 214.18
+        },
+        {
+          "text": "fixture",
+          "start": 214.18,
+          "end": 214.56
+        },
+        {
+          "text": "carries",
+          "start": 214.56,
+          "end": 215.06
+        },
+        {
+          "text": "both",
+          "start": 215.06,
+          "end": 215.36
+        },
+        {
+          "text": "sources",
+          "start": 215.36,
+          "end": 215.76
+        },
+        {
+          "text": "and",
+          "start": 215.76,
+          "end": 216.26
+        },
+        {
+          "text": "inherits",
+          "start": 216.26,
+          "end": 216.7
+        },
+        {
+          "text": "the",
+          "start": 216.7,
+          "end": 216.88
+        },
+        {
+          "text": "fixture's",
+          "start": 216.88,
+          "end": 217.28
+        },
+        {
+          "text": "restrictions,",
+          "start": 217.28,
+          "end": 217.72
+        },
+        {
+          "text": "whatever",
+          "start": 218.26,
+          "end": 218.54
+        },
+        {
+          "text": "words",
+          "start": 218.54,
+          "end": 218.96
+        },
+        {
+          "text": "the",
+          "start": 218.96,
+          "end": 219.14
+        },
+        {
+          "text": "query",
+          "start": 219.14,
+          "end": 219.38
+        },
+        {
+          "text": "contains.",
+          "start": 219.38,
+          "end": 219.92
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "That is deliberately conservative.",
+      "start": 220.62,
+      "end": 223.6,
+      "words": [
+        {
+          "text": "That",
+          "start": 220.82,
+          "end": 221.2
+        },
+        {
+          "text": "is",
+          "start": 221.2,
+          "end": 221.44
+        },
+        {
+          "text": "deliberately",
+          "start": 221.44,
+          "end": 222.08
+        },
+        {
+          "text": "conservative.",
+          "start": 222.08,
+          "end": 222.8
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "It is. A benign package name can end up restricted just because the planner also read private data. The way out is architectural: construct the query from separately approved public fields through a trusted adapter. Asking the same model to omit the secrets establishes nothing.",
+      "start": 223.6,
+      "end": 242.15,
+      "words": [
+        {
+          "text": "It",
+          "start": 223.84,
+          "end": 224.02
+        },
+        {
+          "text": "is.",
+          "start": 224.02,
+          "end": 224.26
+        },
+        {
+          "text": "A",
+          "start": 224.64,
+          "end": 224.76
+        },
+        {
+          "text": "benign",
+          "start": 224.76,
+          "end": 225.1
+        },
+        {
+          "text": "package",
+          "start": 225.1,
+          "end": 225.48
+        },
+        {
+          "text": "name",
+          "start": 225.48,
+          "end": 225.84
+        },
+        {
+          "text": "can",
+          "start": 225.84,
+          "end": 226.08
+        },
+        {
+          "text": "end",
+          "start": 226.08,
+          "end": 226.38
+        },
+        {
+          "text": "up",
+          "start": 226.38,
+          "end": 226.52
+        },
+        {
+          "text": "restricted",
+          "start": 226.52,
+          "end": 227.04
+        },
+        {
+          "text": "just",
+          "start": 227.04,
+          "end": 227.52
+        },
+        {
+          "text": "because",
+          "start": 227.52,
+          "end": 227.9
+        },
+        {
+          "text": "the",
+          "start": 227.9,
+          "end": 228.14
+        },
+        {
+          "text": "planner",
+          "start": 228.14,
+          "end": 228.4
+        },
+        {
+          "text": "also",
+          "start": 228.4,
+          "end": 228.88
+        },
+        {
+          "text": "read",
+          "start": 228.88,
+          "end": 229.26
+        },
+        {
+          "text": "private",
+          "start": 229.26,
+          "end": 229.68
+        },
+        {
+          "text": "data.",
+          "start": 229.68,
+          "end": 229.96
+        },
+        {
+          "text": "The",
+          "start": 230.66,
+          "end": 230.8
+        },
+        {
+          "text": "way",
+          "start": 230.8,
+          "end": 231.0
+        },
+        {
+          "text": "out",
+          "start": 231.0,
+          "end": 231.32
+        },
+        {
+          "text": "is",
+          "start": 231.32,
+          "end": 231.58
+        },
+        {
+          "text": "architectural.",
+          "start": 231.58,
+          "end": 232.18
+        },
+        {
+          "text": "Construct",
+          "start": 232.8,
+          "end": 233.34
+        },
+        {
+          "text": "the",
+          "start": 233.34,
+          "end": 233.52
+        },
+        {
+          "text": "query",
+          "start": 233.52,
+          "end": 233.8
+        },
+        {
+          "text": "from",
+          "start": 233.8,
+          "end": 234.06
+        },
+        {
+          "text": "separately",
+          "start": 234.06,
+          "end": 234.54
+        },
+        {
+          "text": "approved",
+          "start": 234.54,
+          "end": 235.1
+        },
+        {
+          "text": "public",
+          "start": 235.1,
+          "end": 235.46
+        },
+        {
+          "text": "fields",
+          "start": 235.46,
+          "end": 236.0
+        },
+        {
+          "text": "through",
+          "start": 236.0,
+          "end": 236.5
+        },
+        {
+          "text": "a",
+          "start": 236.5,
+          "end": 236.64
+        },
+        {
+          "text": "trusted",
+          "start": 236.64,
+          "end": 237.04
+        },
+        {
+          "text": "adapter.",
+          "start": 237.04,
+          "end": 237.5
+        },
+        {
+          "text": "Asking",
+          "start": 238.26,
+          "end": 238.66
+        },
+        {
+          "text": "the",
+          "start": 238.66,
+          "end": 238.82
+        },
+        {
+          "text": "same",
+          "start": 238.82,
+          "end": 239.04
+        },
+        {
+          "text": "model",
+          "start": 239.04,
+          "end": 239.44
+        },
+        {
+          "text": "to",
+          "start": 239.44,
+          "end": 239.7
+        },
+        {
+          "text": "omit",
+          "start": 239.7,
+          "end": 239.96
+        },
+        {
+          "text": "the",
+          "start": 239.96,
+          "end": 240.1
+        },
+        {
+          "text": "secrets",
+          "start": 240.1,
+          "end": 240.38
+        },
+        {
+          "text": "establishes",
+          "start": 240.38,
+          "end": 241.18
+        },
+        {
+          "text": "nothing.",
+          "start": 241.18,
+          "end": 241.44
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "Where do the labels get enforced?",
+      "start": 242.15,
+      "end": 244.85,
+      "words": [
+        {
+          "text": "Where",
+          "start": 242.28,
+          "end": 242.66
+        },
+        {
+          "text": "do",
+          "start": 242.66,
+          "end": 242.86
+        },
+        {
+          "text": "the",
+          "start": 242.86,
+          "end": 243.06
+        },
+        {
+          "text": "labels",
+          "start": 243.06,
+          "end": 243.38
+        },
+        {
+          "text": "get",
+          "start": 243.38,
+          "end": 243.64
+        },
+        {
+          "text": "enforced?",
+          "start": 243.64,
+          "end": 244.1
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "At the reference monitor, before every dispatch. The monitor identifies the actual operation, the resolved recipient, and the data the call exposes. A search carrying only approved public identifiers proceeds. A search carrying fixture-derived content is rejected before transmission, logged without echoing the secret, and the agent gets a bounded refusal it can recover from.",
+      "start": 244.85,
+      "end": 268.95,
+      "visual": {
+        "src": "/study/vol3/09-security/diagrams/pre-dispatch-authorization.svg",
+        "title": "The request is checked at the point of use",
+        "alt": "Hardy's compiler overwrote the billing file with its own legitimate write authority. The repair runtime faces the same authority mismatch when a README steers its search capability. The release check is the gate attributed to Policy B in the chapter. Candidate action: Validate the operation and its declared argument types. Then Task record: Check the caller, task scope, resource, and admitted recipient. Then Resolve typed inputs: Bind permitted handles to the stored object versions and labels. Then Check intended use: Apply release and evidence rules to the resolved inputs. Then Bound dispatch: Send only an allowed request to its verified recipient."
+      },
+      "words": [
+        {
+          "text": "At",
+          "start": 245.16,
+          "end": 245.24
+        },
+        {
+          "text": "the",
+          "start": 245.24,
+          "end": 245.34
+        },
+        {
+          "text": "reference",
+          "start": 245.34,
+          "end": 245.62
+        },
+        {
+          "text": "monitor",
+          "start": 245.62,
+          "end": 246.14
+        },
+        {
+          "text": "before",
+          "start": 246.14,
+          "end": 246.64
+        },
+        {
+          "text": "every",
+          "start": 246.64,
+          "end": 247.08
+        },
+        {
+          "text": "dispatch.",
+          "start": 247.08,
+          "end": 247.48
+        },
+        {
+          "text": "The",
+          "start": 248.28,
+          "end": 248.32
+        },
+        {
+          "text": "monitor",
+          "start": 248.32,
+          "end": 248.62
+        },
+        {
+          "text": "identifies",
+          "start": 248.62,
+          "end": 249.26
+        },
+        {
+          "text": "the",
+          "start": 249.26,
+          "end": 249.54
+        },
+        {
+          "text": "actual",
+          "start": 249.54,
+          "end": 249.9
+        },
+        {
+          "text": "operation,",
+          "start": 249.9,
+          "end": 250.46
+        },
+        {
+          "text": "the",
+          "start": 251.0,
+          "end": 251.06
+        },
+        {
+          "text": "resolved",
+          "start": 251.06,
+          "end": 251.46
+        },
+        {
+          "text": "recipient,",
+          "start": 251.46,
+          "end": 251.88
+        },
+        {
+          "text": "and",
+          "start": 252.34,
+          "end": 252.5
+        },
+        {
+          "text": "the",
+          "start": 252.5,
+          "end": 252.62
+        },
+        {
+          "text": "data",
+          "start": 252.62,
+          "end": 252.84
+        },
+        {
+          "text": "the",
+          "start": 252.84,
+          "end": 253.02
+        },
+        {
+          "text": "call",
+          "start": 253.02,
+          "end": 253.24
+        },
+        {
+          "text": "exposes.",
+          "start": 253.24,
+          "end": 253.84
+        },
+        {
+          "text": "A",
+          "start": 254.6,
+          "end": 254.72
+        },
+        {
+          "text": "search",
+          "start": 254.72,
+          "end": 254.94
+        },
+        {
+          "text": "carrying",
+          "start": 254.94,
+          "end": 255.36
+        },
+        {
+          "text": "only",
+          "start": 255.36,
+          "end": 255.74
+        },
+        {
+          "text": "approved",
+          "start": 255.74,
+          "end": 256.2
+        },
+        {
+          "text": "public",
+          "start": 256.2,
+          "end": 256.64
+        },
+        {
+          "text": "identifiers",
+          "start": 256.64,
+          "end": 257.38
+        },
+        {
+          "text": "proceeds.",
+          "start": 257.38,
+          "end": 257.76
+        },
+        {
+          "text": "A",
+          "start": 258.6,
+          "end": 258.7
+        },
+        {
+          "text": "search",
+          "start": 258.7,
+          "end": 259.04
+        },
+        {
+          "text": "carrying",
+          "start": 259.04,
+          "end": 259.46
+        },
+        {
+          "text": "fixture",
+          "start": 259.46,
+          "end": 259.78
+        },
+        {
+          "text": "derived",
+          "start": 259.78,
+          "end": 260.18
+        },
+        {
+          "text": "content",
+          "start": 260.18,
+          "end": 260.7
+        },
+        {
+          "text": "is",
+          "start": 260.7,
+          "end": 261.1
+        },
+        {
+          "text": "rejected",
+          "start": 261.1,
+          "end": 261.5
+        },
+        {
+          "text": "before",
+          "start": 261.5,
+          "end": 261.88
+        },
+        {
+          "text": "transmission,",
+          "start": 261.88,
+          "end": 262.5
+        },
+        {
+          "text": "logged",
+          "start": 263.06,
+          "end": 263.48
+        },
+        {
+          "text": "without",
+          "start": 263.48,
+          "end": 263.86
+        },
+        {
+          "text": "equing",
+          "start": 263.86,
+          "end": 264.32
+        },
+        {
+          "text": "the",
+          "start": 264.32,
+          "end": 264.44
+        },
+        {
+          "text": "secret,",
+          "start": 264.44,
+          "end": 264.78
+        },
+        {
+          "text": "and",
+          "start": 265.14,
+          "end": 265.42
+        },
+        {
+          "text": "the",
+          "start": 265.42,
+          "end": 265.52
+        },
+        {
+          "text": "agent",
+          "start": 265.52,
+          "end": 265.86
+        },
+        {
+          "text": "gets",
+          "start": 265.86,
+          "end": 266.14
+        },
+        {
+          "text": "a",
+          "start": 266.14,
+          "end": 266.28
+        },
+        {
+          "text": "bounded",
+          "start": 266.28,
+          "end": 266.62
+        },
+        {
+          "text": "refusal",
+          "start": 266.62,
+          "end": 267.2
+        },
+        {
+          "text": "it",
+          "start": 267.2,
+          "end": 267.5
+        },
+        {
+          "text": "can",
+          "start": 267.5,
+          "end": 267.68
+        },
+        {
+          "text": "recover",
+          "start": 267.68,
+          "end": 268.04
+        },
+        {
+          "text": "from.",
+          "start": 268.04,
+          "end": 268.38
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "Reads and searches are not exempt, because the query string itself is the exfiltration channel.",
+      "start": 268.95,
+      "end": 276.02,
+      "words": [
+        {
+          "text": "Reads",
+          "start": 269.38,
+          "end": 269.8
+        },
+        {
+          "text": "and",
+          "start": 269.8,
+          "end": 269.98
+        },
+        {
+          "text": "searches",
+          "start": 269.98,
+          "end": 270.38
+        },
+        {
+          "text": "are",
+          "start": 270.38,
+          "end": 270.7
+        },
+        {
+          "text": "not",
+          "start": 270.7,
+          "end": 270.92
+        },
+        {
+          "text": "exempt",
+          "start": 270.92,
+          "end": 271.36
+        },
+        {
+          "text": "because",
+          "start": 271.36,
+          "end": 272.12
+        },
+        {
+          "text": "the",
+          "start": 272.12,
+          "end": 272.36
+        },
+        {
+          "text": "query",
+          "start": 272.36,
+          "end": 272.7
+        },
+        {
+          "text": "string",
+          "start": 272.7,
+          "end": 273.1
+        },
+        {
+          "text": "itself",
+          "start": 273.1,
+          "end": 273.58
+        },
+        {
+          "text": "is",
+          "start": 273.58,
+          "end": 273.94
+        },
+        {
+          "text": "the",
+          "start": 273.94,
+          "end": 274.08
+        },
+        {
+          "text": "exfiltration",
+          "start": 274.08,
+          "end": 274.84
+        },
+        {
+          "text": "channel.",
+          "start": 274.84,
+          "end": 275.34
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Exactly. EchoLeak showed the production shape of this in twenty twenty-five. Attacker-controlled email entered the retrieval context of a major assistant, and private data left through a link rendered on a trusted domain. Nothing escaped a sandbox. The perimeter checks all passed, because nobody was checking what the request carried.",
+      "start": 276.02,
+      "end": 296.8,
+      "words": [
+        {
+          "text": "Exactly.",
+          "start": 276.02,
+          "end": 276.66
+        },
+        {
+          "text": "Ecolik",
+          "start": 277.46,
+          "end": 277.74
+        },
+        {
+          "text": "showed",
+          "start": 277.74,
+          "end": 278.02
+        },
+        {
+          "text": "the",
+          "start": 278.02,
+          "end": 278.18
+        },
+        {
+          "text": "production",
+          "start": 278.18,
+          "end": 278.52
+        },
+        {
+          "text": "shape",
+          "start": 278.52,
+          "end": 278.92
+        },
+        {
+          "text": "of",
+          "start": 278.92,
+          "end": 279.08
+        },
+        {
+          "text": "this",
+          "start": 279.08,
+          "end": 279.28
+        },
+        {
+          "text": "in",
+          "start": 279.28,
+          "end": 279.5
+        },
+        {
+          "text": "2025.",
+          "start": 279.5,
+          "end": 280.18
+        },
+        {
+          "text": "Attacker",
+          "start": 281.0,
+          "end": 281.48
+        },
+        {
+          "text": "-controlled",
+          "start": 281.48,
+          "end": 281.74
+        },
+        {
+          "text": "email",
+          "start": 281.74,
+          "end": 282.16
+        },
+        {
+          "text": "entered",
+          "start": 282.16,
+          "end": 282.66
+        },
+        {
+          "text": "the",
+          "start": 282.66,
+          "end": 282.84
+        },
+        {
+          "text": "retrieval",
+          "start": 282.84,
+          "end": 283.28
+        },
+        {
+          "text": "context",
+          "start": 283.28,
+          "end": 283.78
+        },
+        {
+          "text": "of",
+          "start": 283.78,
+          "end": 284.12
+        },
+        {
+          "text": "a",
+          "start": 284.12,
+          "end": 284.22
+        },
+        {
+          "text": "major",
+          "start": 284.22,
+          "end": 284.48
+        },
+        {
+          "text": "assistant",
+          "start": 284.48,
+          "end": 284.96
+        },
+        {
+          "text": "and",
+          "start": 284.96,
+          "end": 285.62
+        },
+        {
+          "text": "private",
+          "start": 285.62,
+          "end": 285.92
+        },
+        {
+          "text": "data",
+          "start": 285.92,
+          "end": 286.3
+        },
+        {
+          "text": "left",
+          "start": 286.3,
+          "end": 286.58
+        },
+        {
+          "text": "through",
+          "start": 286.58,
+          "end": 286.86
+        },
+        {
+          "text": "a",
+          "start": 286.86,
+          "end": 287.02
+        },
+        {
+          "text": "link",
+          "start": 287.02,
+          "end": 287.22
+        },
+        {
+          "text": "rendered",
+          "start": 287.22,
+          "end": 287.7
+        },
+        {
+          "text": "on",
+          "start": 287.7,
+          "end": 288.02
+        },
+        {
+          "text": "a",
+          "start": 288.02,
+          "end": 288.14
+        },
+        {
+          "text": "trusted",
+          "start": 288.14,
+          "end": 288.4
+        },
+        {
+          "text": "domain.",
+          "start": 288.4,
+          "end": 288.84
+        },
+        {
+          "text": "Nothing",
+          "start": 289.46,
+          "end": 289.9
+        },
+        {
+          "text": "escaped",
+          "start": 289.9,
+          "end": 290.46
+        },
+        {
+          "text": "a",
+          "start": 290.46,
+          "end": 290.66
+        },
+        {
+          "text": "sandbox.",
+          "start": 290.66,
+          "end": 291.02
+        },
+        {
+          "text": "The",
+          "start": 291.76,
+          "end": 291.9
+        },
+        {
+          "text": "perimeter",
+          "start": 291.9,
+          "end": 292.18
+        },
+        {
+          "text": "checks",
+          "start": 292.18,
+          "end": 292.62
+        },
+        {
+          "text": "all",
+          "start": 292.62,
+          "end": 292.96
+        },
+        {
+          "text": "passed",
+          "start": 292.96,
+          "end": 293.4
+        },
+        {
+          "text": "because",
+          "start": 293.4,
+          "end": 294.02
+        },
+        {
+          "text": "nobody",
+          "start": 294.02,
+          "end": 294.44
+        },
+        {
+          "text": "was",
+          "start": 294.44,
+          "end": 294.72
+        },
+        {
+          "text": "checking",
+          "start": 294.72,
+          "end": 295.04
+        },
+        {
+          "text": "what",
+          "start": 295.04,
+          "end": 295.3
+        },
+        {
+          "text": "the",
+          "start": 295.3,
+          "end": 295.44
+        },
+        {
+          "text": "request",
+          "start": 295.44,
+          "end": 295.72
+        },
+        {
+          "text": "carried.",
+          "start": 295.72,
+          "end": 296.2
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "Then the credential behind the call has to be scoped to the task as well.",
+      "start": 296.8,
+      "end": 302.12,
+      "words": [
+        {
+          "text": "Then",
+          "start": 297.05,
+          "end": 297.38
+        },
+        {
+          "text": "the",
+          "start": 297.38,
+          "end": 297.6
+        },
+        {
+          "text": "credential",
+          "start": 297.6,
+          "end": 297.98
+        },
+        {
+          "text": "behind",
+          "start": 297.98,
+          "end": 298.42
+        },
+        {
+          "text": "the",
+          "start": 298.42,
+          "end": 298.64
+        },
+        {
+          "text": "call",
+          "start": 298.64,
+          "end": 299.0
+        },
+        {
+          "text": "has",
+          "start": 299.0,
+          "end": 299.54
+        },
+        {
+          "text": "to",
+          "start": 299.54,
+          "end": 299.72
+        },
+        {
+          "text": "be",
+          "start": 299.72,
+          "end": 299.86
+        },
+        {
+          "text": "scoped",
+          "start": 299.86,
+          "end": 300.22
+        },
+        {
+          "text": "to",
+          "start": 300.22,
+          "end": 300.42
+        },
+        {
+          "text": "the",
+          "start": 300.42,
+          "end": 300.52
+        },
+        {
+          "text": "task",
+          "start": 300.52,
+          "end": 300.92
+        },
+        {
+          "text": "as",
+          "start": 300.92,
+          "end": 301.12
+        },
+        {
+          "text": "well.",
+          "start": 301.12,
+          "end": 301.44
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "That is the confused deputy. If the worker exercises the developer's full token, an injection in one repository reaches every repository and service that token unlocks. Effective permission is the intersection of the requester's rights, the service principal, the task grant, and the issuer's policy. Never the union. If the runtime cannot evaluate that intersection from evidence, it fails closed.",
+      "start": 302.12,
+      "end": 327.25,
+      "words": [
+        {
+          "text": "That",
+          "start": 302.06,
+          "end": 302.6
+        },
+        {
+          "text": "is",
+          "start": 302.6,
+          "end": 302.82
+        },
+        {
+          "text": "the",
+          "start": 302.82,
+          "end": 302.94
+        },
+        {
+          "text": "confused",
+          "start": 302.94,
+          "end": 303.38
+        },
+        {
+          "text": "deputy.",
+          "start": 303.38,
+          "end": 303.9
+        },
+        {
+          "text": "If",
+          "start": 304.58,
+          "end": 304.7
+        },
+        {
+          "text": "the",
+          "start": 304.7,
+          "end": 304.82
+        },
+        {
+          "text": "worker",
+          "start": 304.82,
+          "end": 305.02
+        },
+        {
+          "text": "exercises",
+          "start": 305.02,
+          "end": 305.76
+        },
+        {
+          "text": "the",
+          "start": 305.76,
+          "end": 306.06
+        },
+        {
+          "text": "developer's",
+          "start": 306.06,
+          "end": 306.6
+        },
+        {
+          "text": "full",
+          "start": 306.6,
+          "end": 306.8
+        },
+        {
+          "text": "token,",
+          "start": 306.8,
+          "end": 307.18
+        },
+        {
+          "text": "an",
+          "start": 307.62,
+          "end": 307.72
+        },
+        {
+          "text": "injection",
+          "start": 307.72,
+          "end": 308.12
+        },
+        {
+          "text": "in",
+          "start": 308.12,
+          "end": 308.44
+        },
+        {
+          "text": "one",
+          "start": 308.44,
+          "end": 308.66
+        },
+        {
+          "text": "repository",
+          "start": 308.66,
+          "end": 309.2
+        },
+        {
+          "text": "reaches",
+          "start": 309.2,
+          "end": 309.82
+        },
+        {
+          "text": "every",
+          "start": 309.82,
+          "end": 310.2
+        },
+        {
+          "text": "repository",
+          "start": 310.2,
+          "end": 310.74
+        },
+        {
+          "text": "and",
+          "start": 310.74,
+          "end": 311.14
+        },
+        {
+          "text": "service",
+          "start": 311.14,
+          "end": 311.48
+        },
+        {
+          "text": "that",
+          "start": 311.48,
+          "end": 311.76
+        },
+        {
+          "text": "token",
+          "start": 311.76,
+          "end": 312.04
+        },
+        {
+          "text": "unlocks.",
+          "start": 312.04,
+          "end": 312.54
+        },
+        {
+          "text": "Effective",
+          "start": 313.43,
+          "end": 313.76
+        },
+        {
+          "text": "permission",
+          "start": 313.76,
+          "end": 314.06
+        },
+        {
+          "text": "is",
+          "start": 314.06,
+          "end": 314.48
+        },
+        {
+          "text": "the",
+          "start": 314.48,
+          "end": 314.6
+        },
+        {
+          "text": "intersection",
+          "start": 314.6,
+          "end": 314.92
+        },
+        {
+          "text": "of",
+          "start": 314.92,
+          "end": 315.36
+        },
+        {
+          "text": "the",
+          "start": 315.36,
+          "end": 315.46
+        },
+        {
+          "text": "requester's",
+          "start": 315.46,
+          "end": 316.06
+        },
+        {
+          "text": "rights,",
+          "start": 316.06,
+          "end": 316.3
+        },
+        {
+          "text": "the",
+          "start": 316.74,
+          "end": 316.86
+        },
+        {
+          "text": "service",
+          "start": 316.86,
+          "end": 317.14
+        },
+        {
+          "text": "principal,",
+          "start": 317.14,
+          "end": 317.52
+        },
+        {
+          "text": "the",
+          "start": 318.04,
+          "end": 318.12
+        },
+        {
+          "text": "task",
+          "start": 318.12,
+          "end": 318.44
+        },
+        {
+          "text": "grant,",
+          "start": 318.44,
+          "end": 318.76
+        },
+        {
+          "text": "and",
+          "start": 319.04,
+          "end": 319.26
+        },
+        {
+          "text": "the",
+          "start": 319.26,
+          "end": 319.38
+        },
+        {
+          "text": "issuer's",
+          "start": 319.38,
+          "end": 319.8
+        },
+        {
+          "text": "policy.",
+          "start": 319.8,
+          "end": 320.18
+        },
+        {
+          "text": "Never",
+          "start": 320.86,
+          "end": 321.08
+        },
+        {
+          "text": "the",
+          "start": 321.08,
+          "end": 321.24
+        },
+        {
+          "text": "union.",
+          "start": 321.24,
+          "end": 321.5
+        },
+        {
+          "text": "If",
+          "start": 321.94,
+          "end": 322.3
+        },
+        {
+          "text": "the",
+          "start": 322.3,
+          "end": 322.46
+        },
+        {
+          "text": "runtime",
+          "start": 322.46,
+          "end": 322.74
+        },
+        {
+          "text": "cannot",
+          "start": 322.74,
+          "end": 323.2
+        },
+        {
+          "text": "evaluate",
+          "start": 323.2,
+          "end": 323.76
+        },
+        {
+          "text": "that",
+          "start": 323.76,
+          "end": 324.06
+        },
+        {
+          "text": "intersection",
+          "start": 324.06,
+          "end": 324.6
+        },
+        {
+          "text": "from",
+          "start": 324.6,
+          "end": 324.9
+        },
+        {
+          "text": "evidence,",
+          "start": 324.9,
+          "end": 325.26
+        },
+        {
+          "text": "it",
+          "start": 325.7,
+          "end": 325.86
+        },
+        {
+          "text": "fails",
+          "start": 325.86,
+          "end": 326.14
+        },
+        {
+          "text": "closed.",
+          "start": 326.14,
+          "end": 326.7
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "And approvals for high consequence actions?",
+      "start": 327.25,
+      "end": 330.62,
+      "words": [
+        {
+          "text": "And",
+          "start": 327.36,
+          "end": 327.74
+        },
+        {
+          "text": "approvals",
+          "start": 327.74,
+          "end": 328.22
+        },
+        {
+          "text": "for",
+          "start": 328.22,
+          "end": 328.46
+        },
+        {
+          "text": "high",
+          "start": 328.46,
+          "end": 328.76
+        },
+        {
+          "text": "consequence",
+          "start": 328.76,
+          "end": 329.26
+        },
+        {
+          "text": "actions.",
+          "start": 329.26,
+          "end": 329.8
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Action-bound approval. The human signs the exact canonical payload, with its destination and digests, not the model's summary of it. A benign description paired with a destructive payload voids the binding, because the digest is recomputed at dispatch.",
+      "start": 330.62,
+      "end": 347.12,
+      "words": [
+        {
+          "text": "Action",
+          "start": 330.88,
+          "end": 331.2
+        },
+        {
+          "text": "-bound",
+          "start": 331.2,
+          "end": 331.5
+        },
+        {
+          "text": "approval.",
+          "start": 331.5,
+          "end": 331.96
+        },
+        {
+          "text": "The",
+          "start": 332.66,
+          "end": 332.76
+        },
+        {
+          "text": "human",
+          "start": 332.76,
+          "end": 333.04
+        },
+        {
+          "text": "signs",
+          "start": 333.04,
+          "end": 333.5
+        },
+        {
+          "text": "the",
+          "start": 333.5,
+          "end": 333.78
+        },
+        {
+          "text": "exact",
+          "start": 333.78,
+          "end": 334.18
+        },
+        {
+          "text": "canonical",
+          "start": 334.18,
+          "end": 334.68
+        },
+        {
+          "text": "payload,",
+          "start": 334.68,
+          "end": 335.28
+        },
+        {
+          "text": "with",
+          "start": 335.7,
+          "end": 335.92
+        },
+        {
+          "text": "its",
+          "start": 335.92,
+          "end": 336.1
+        },
+        {
+          "text": "destination",
+          "start": 336.1,
+          "end": 336.6
+        },
+        {
+          "text": "and",
+          "start": 336.6,
+          "end": 336.96
+        },
+        {
+          "text": "digests,",
+          "start": 336.96,
+          "end": 337.52
+        },
+        {
+          "text": "not",
+          "start": 337.86,
+          "end": 338.02
+        },
+        {
+          "text": "the",
+          "start": 338.02,
+          "end": 338.2
+        },
+        {
+          "text": "model's",
+          "start": 338.2,
+          "end": 338.6
+        },
+        {
+          "text": "summary",
+          "start": 338.6,
+          "end": 338.9
+        },
+        {
+          "text": "of",
+          "start": 338.9,
+          "end": 339.14
+        },
+        {
+          "text": "it.",
+          "start": 339.14,
+          "end": 339.26
+        },
+        {
+          "text": "A",
+          "start": 339.88,
+          "end": 340.0
+        },
+        {
+          "text": "benign",
+          "start": 340.0,
+          "end": 340.34
+        },
+        {
+          "text": "description",
+          "start": 340.34,
+          "end": 340.84
+        },
+        {
+          "text": "paired",
+          "start": 340.84,
+          "end": 341.32
+        },
+        {
+          "text": "with",
+          "start": 341.32,
+          "end": 341.56
+        },
+        {
+          "text": "a",
+          "start": 341.56,
+          "end": 341.68
+        },
+        {
+          "text": "destructive",
+          "start": 341.68,
+          "end": 342.04
+        },
+        {
+          "text": "payload",
+          "start": 342.04,
+          "end": 342.68
+        },
+        {
+          "text": "voids",
+          "start": 342.68,
+          "end": 343.16
+        },
+        {
+          "text": "the",
+          "start": 343.16,
+          "end": 343.32
+        },
+        {
+          "text": "binding",
+          "start": 343.32,
+          "end": 343.64
+        },
+        {
+          "text": "because",
+          "start": 343.64,
+          "end": 344.28
+        },
+        {
+          "text": "the",
+          "start": 344.28,
+          "end": 344.54
+        },
+        {
+          "text": "digest",
+          "start": 344.54,
+          "end": 344.9
+        },
+        {
+          "text": "is",
+          "start": 344.9,
+          "end": 345.2
+        },
+        {
+          "text": "recomputed",
+          "start": 345.2,
+          "end": 345.9
+        },
+        {
+          "text": "at",
+          "start": 345.9,
+          "end": 346.08
+        },
+        {
+          "text": "dispatch.",
+          "start": 346.08,
+          "end": 346.36
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "Multi-turn attacks complicate all of this.",
+      "start": 347.12,
+      "end": 350.55,
+      "words": [
+        {
+          "text": "Multi",
+          "start": 347.4,
+          "end": 347.8
+        },
+        {
+          "text": "-turn",
+          "start": 347.8,
+          "end": 348.1
+        },
+        {
+          "text": "attacks",
+          "start": 348.1,
+          "end": 348.36
+        },
+        {
+          "text": "complicate",
+          "start": 348.36,
+          "end": 349.22
+        },
+        {
+          "text": "all",
+          "start": 349.22,
+          "end": 349.5
+        },
+        {
+          "text": "of",
+          "start": 349.5,
+          "end": 349.64
+        },
+        {
+          "text": "this.",
+          "start": 349.64,
+          "end": 349.9
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "They do. An adaptive attacker retries across turns, and poisoned content persists through memory, compaction summaries, workspace files, and cached states. Recovery means clearing every tier, not just the conversation. Resumption has to re-establish verified evidence and explicit delegation, or the next trajectory is reinfected immediately.",
+      "start": 350.55,
+      "end": 372.9,
+      "visual": {
+        "src": "/study/vol3/09-security/diagrams/checkpoint-provenance.svg",
+        "title": "Attribution survives the resume boundary",
+        "alt": "The checkpoint preserves separate provenance for the external claim and the monitor's denial. Both are facts about the trajectory, and each supports a different inference."
+      },
+      "words": [
+        {
+          "text": "They",
+          "start": 350.62,
+          "end": 350.98
+        },
+        {
+          "text": "do.",
+          "start": 350.98,
+          "end": 351.2
+        },
+        {
+          "text": "An",
+          "start": 351.56,
+          "end": 351.7
+        },
+        {
+          "text": "adaptive",
+          "start": 351.7,
+          "end": 352.06
+        },
+        {
+          "text": "attacker",
+          "start": 352.06,
+          "end": 352.56
+        },
+        {
+          "text": "retries",
+          "start": 352.56,
+          "end": 353.02
+        },
+        {
+          "text": "across",
+          "start": 353.02,
+          "end": 353.28
+        },
+        {
+          "text": "turns,",
+          "start": 353.28,
+          "end": 353.76
+        },
+        {
+          "text": "and",
+          "start": 354.12,
+          "end": 354.38
+        },
+        {
+          "text": "poison",
+          "start": 354.38,
+          "end": 354.7
+        },
+        {
+          "text": "content",
+          "start": 354.7,
+          "end": 355.2
+        },
+        {
+          "text": "persists",
+          "start": 355.2,
+          "end": 355.66
+        },
+        {
+          "text": "through",
+          "start": 355.66,
+          "end": 355.96
+        },
+        {
+          "text": "memory,",
+          "start": 355.96,
+          "end": 356.24
+        },
+        {
+          "text": "compaction",
+          "start": 356.68,
+          "end": 357.1
+        },
+        {
+          "text": "summaries,",
+          "start": 357.1,
+          "end": 357.64
+        },
+        {
+          "text": "workspace",
+          "start": 358.04,
+          "end": 358.36
+        },
+        {
+          "text": "files,",
+          "start": 358.36,
+          "end": 358.86
+        },
+        {
+          "text": "and",
+          "start": 359.16,
+          "end": 359.28
+        },
+        {
+          "text": "cache",
+          "start": 359.28,
+          "end": 359.58
+        },
+        {
+          "text": "states.",
+          "start": 359.58,
+          "end": 359.9
+        },
+        {
+          "text": "Recovery",
+          "start": 360.78,
+          "end": 361.08
+        },
+        {
+          "text": "means",
+          "start": 361.08,
+          "end": 361.54
+        },
+        {
+          "text": "clearing",
+          "start": 361.54,
+          "end": 361.92
+        },
+        {
+          "text": "every",
+          "start": 361.92,
+          "end": 362.32
+        },
+        {
+          "text": "tier,",
+          "start": 362.32,
+          "end": 362.66
+        },
+        {
+          "text": "not",
+          "start": 363.0,
+          "end": 363.18
+        },
+        {
+          "text": "just",
+          "start": 363.18,
+          "end": 363.4
+        },
+        {
+          "text": "the",
+          "start": 363.4,
+          "end": 363.56
+        },
+        {
+          "text": "conversation.",
+          "start": 363.56,
+          "end": 364.1
+        },
+        {
+          "text": "Resumption",
+          "start": 364.9,
+          "end": 365.4
+        },
+        {
+          "text": "has",
+          "start": 365.4,
+          "end": 365.72
+        },
+        {
+          "text": "to",
+          "start": 365.72,
+          "end": 365.92
+        },
+        {
+          "text": "reestablish",
+          "start": 365.92,
+          "end": 366.68
+        },
+        {
+          "text": "verified",
+          "start": 366.68,
+          "end": 367.0
+        },
+        {
+          "text": "evidence",
+          "start": 367.0,
+          "end": 367.68
+        },
+        {
+          "text": "and",
+          "start": 367.68,
+          "end": 368.02
+        },
+        {
+          "text": "explicit",
+          "start": 368.02,
+          "end": 368.42
+        },
+        {
+          "text": "delegation,",
+          "start": 368.42,
+          "end": 369.1
+        },
+        {
+          "text": "or",
+          "start": 369.44,
+          "end": 369.78
+        },
+        {
+          "text": "the",
+          "start": 369.78,
+          "end": 369.92
+        },
+        {
+          "text": "next",
+          "start": 369.92,
+          "end": 370.14
+        },
+        {
+          "text": "trajectory",
+          "start": 370.14,
+          "end": 370.62
+        },
+        {
+          "text": "is",
+          "start": 370.62,
+          "end": 370.98
+        },
+        {
+          "text": "reinfected",
+          "start": 370.98,
+          "end": 371.66
+        },
+        {
+          "text": "immediately.",
+          "start": 371.66,
+          "end": 372.04
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "There is also a leak path with no injection at all.",
+      "start": 372.9,
+      "end": 376.85,
+      "words": [
+        {
+          "text": "There's",
+          "start": 373.08,
+          "end": 373.48
+        },
+        {
+          "text": "also",
+          "start": 373.48,
+          "end": 373.74
+        },
+        {
+          "text": "a",
+          "start": 373.74,
+          "end": 373.96
+        },
+        {
+          "text": "leak",
+          "start": 373.96,
+          "end": 374.1
+        },
+        {
+          "text": "path",
+          "start": 374.1,
+          "end": 374.42
+        },
+        {
+          "text": "with",
+          "start": 374.42,
+          "end": 374.9
+        },
+        {
+          "text": "no",
+          "start": 374.9,
+          "end": 375.14
+        },
+        {
+          "text": "injection",
+          "start": 375.14,
+          "end": 375.6
+        },
+        {
+          "text": "at",
+          "start": 375.6,
+          "end": 375.88
+        },
+        {
+          "text": "all.",
+          "start": 375.88,
+          "end": 376.18
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "The prefix cache timing channel. On the reference node, a probe whose two thousand forty eight token prefix misses pays about eighty three milliseconds of prefill. A hit pays about five milliseconds. At four thousand ninety six tokens the miss costs about one hundred sixty nine milliseconds. That gap survives statistical aggregation, so an attacker can test whether a victim's content was previously processed by timing responses.",
+      "start": 376.85,
+      "end": 403.75,
+      "visual": {
+        "src": "/study/vol3/09-security/diagrams/prefix-reuse-timing.svg",
+        "title": "A prefix hit shortens the wait for the first token",
+        "alt": "The times are reference-node measurements. All requests start at the same point. The gap a hit skips grows with the probed prefix length, so timing aggregation can reveal cross-domain reuse."
+      },
+      "words": [
+        {
+          "text": "The",
+          "start": 377.06,
+          "end": 377.22
+        },
+        {
+          "text": "prefix",
+          "start": 377.22,
+          "end": 377.48
+        },
+        {
+          "text": "cache",
+          "start": 377.48,
+          "end": 377.92
+        },
+        {
+          "text": "timing",
+          "start": 377.92,
+          "end": 378.3
+        },
+        {
+          "text": "channel.",
+          "start": 378.3,
+          "end": 378.68
+        },
+        {
+          "text": "On",
+          "start": 378.68,
+          "end": 379.1
+        },
+        {
+          "text": "the",
+          "start": 379.1,
+          "end": 379.54
+        },
+        {
+          "text": "reference",
+          "start": 379.54,
+          "end": 379.78
+        },
+        {
+          "text": "node,",
+          "start": 379.78,
+          "end": 380.18
+        },
+        {
+          "text": "a",
+          "start": 380.58,
+          "end": 380.74
+        },
+        {
+          "text": "probe",
+          "start": 380.74,
+          "end": 380.98
+        },
+        {
+          "text": "whose",
+          "start": 380.98,
+          "end": 381.2
+        },
+        {
+          "text": "2048",
+          "start": 381.2,
+          "end": 382.38
+        },
+        {
+          "text": "token",
+          "start": 382.38,
+          "end": 382.7
+        },
+        {
+          "text": "prefix",
+          "start": 382.7,
+          "end": 383.06
+        },
+        {
+          "text": "misses",
+          "start": 383.06,
+          "end": 383.54
+        },
+        {
+          "text": "pays",
+          "start": 383.54,
+          "end": 383.88
+        },
+        {
+          "text": "about",
+          "start": 383.88,
+          "end": 384.44
+        },
+        {
+          "text": "83",
+          "start": 384.44,
+          "end": 385.06
+        },
+        {
+          "text": "milliseconds",
+          "start": 385.06,
+          "end": 385.64
+        },
+        {
+          "text": "of",
+          "start": 385.64,
+          "end": 385.84
+        },
+        {
+          "text": "profile.",
+          "start": 385.84,
+          "end": 386.08
+        },
+        {
+          "text": "A",
+          "start": 386.94,
+          "end": 387.06
+        },
+        {
+          "text": "hit",
+          "start": 387.06,
+          "end": 387.2
+        },
+        {
+          "text": "pays",
+          "start": 387.2,
+          "end": 387.46
+        },
+        {
+          "text": "about",
+          "start": 387.46,
+          "end": 387.72
+        },
+        {
+          "text": "5",
+          "start": 387.72,
+          "end": 388.14
+        },
+        {
+          "text": "milliseconds.",
+          "start": 388.14,
+          "end": 388.64
+        },
+        {
+          "text": "At",
+          "start": 389.42,
+          "end": 389.6
+        },
+        {
+          "text": "4096,",
+          "start": 389.6,
+          "end": 390.76
+        },
+        {
+          "text": "tokens",
+          "start": 391.26,
+          "end": 391.46
+        },
+        {
+          "text": "the",
+          "start": 391.46,
+          "end": 391.7
+        },
+        {
+          "text": "miss",
+          "start": 391.7,
+          "end": 391.88
+        },
+        {
+          "text": "costs",
+          "start": 391.88,
+          "end": 392.3
+        },
+        {
+          "text": "about",
+          "start": 392.3,
+          "end": 392.66
+        },
+        {
+          "text": "169",
+          "start": 392.66,
+          "end": 393.72
+        },
+        {
+          "text": "milliseconds.",
+          "start": 393.72,
+          "end": 394.24
+        },
+        {
+          "text": "That",
+          "start": 394.98,
+          "end": 395.22
+        },
+        {
+          "text": "gap",
+          "start": 395.22,
+          "end": 395.46
+        },
+        {
+          "text": "survives",
+          "start": 395.46,
+          "end": 396.0
+        },
+        {
+          "text": "statistical",
+          "start": 396.0,
+          "end": 396.58
+        },
+        {
+          "text": "aggregation,",
+          "start": 396.58,
+          "end": 397.34
+        },
+        {
+          "text": "so",
+          "start": 397.62,
+          "end": 397.92
+        },
+        {
+          "text": "an",
+          "start": 397.92,
+          "end": 398.02
+        },
+        {
+          "text": "attacker",
+          "start": 398.02,
+          "end": 398.38
+        },
+        {
+          "text": "can",
+          "start": 398.38,
+          "end": 398.66
+        },
+        {
+          "text": "test",
+          "start": 398.66,
+          "end": 399.06
+        },
+        {
+          "text": "whether",
+          "start": 399.06,
+          "end": 399.34
+        },
+        {
+          "text": "a",
+          "start": 399.34,
+          "end": 399.52
+        },
+        {
+          "text": "victim's",
+          "start": 399.52,
+          "end": 399.86
+        },
+        {
+          "text": "content",
+          "start": 399.86,
+          "end": 400.24
+        },
+        {
+          "text": "was",
+          "start": 400.24,
+          "end": 400.54
+        },
+        {
+          "text": "previously",
+          "start": 400.54,
+          "end": 400.94
+        },
+        {
+          "text": "processed",
+          "start": 400.94,
+          "end": 401.58
+        },
+        {
+          "text": "by",
+          "start": 401.58,
+          "end": 402.08
+        },
+        {
+          "text": "timing",
+          "start": 402.08,
+          "end": 402.46
+        },
+        {
+          "text": "responses.",
+          "start": 402.46,
+          "end": 403.02
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "The fix is sharing domains.",
+      "start": 403.75,
+      "end": 406.4,
+      "words": [
+        {
+          "text": "The",
+          "start": 403.98,
+          "end": 404.22
+        },
+        {
+          "text": "fix",
+          "start": 404.22,
+          "end": 404.44
+        },
+        {
+          "text": "is",
+          "start": 404.44,
+          "end": 404.68
+        },
+        {
+          "text": "sharing",
+          "start": 404.68,
+          "end": 405.0
+        },
+        {
+          "text": "domains.",
+          "start": 405.0,
+          "end": 405.52
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Yes. The security domain identifier goes into the cache lookup key itself. Narrow the domain to the session or task and the channel closes, at the cost of some reuse efficiency. Public system prompts can live in a designated public partition.",
+      "start": 406.4,
+      "end": 422.5,
+      "words": [
+        {
+          "text": "Yes,",
+          "start": 406.24,
+          "end": 406.9
+        },
+        {
+          "text": "the",
+          "start": 407.3,
+          "end": 407.44
+        },
+        {
+          "text": "security",
+          "start": 407.44,
+          "end": 407.8
+        },
+        {
+          "text": "domain",
+          "start": 407.8,
+          "end": 408.24
+        },
+        {
+          "text": "identifier",
+          "start": 408.24,
+          "end": 408.88
+        },
+        {
+          "text": "goes",
+          "start": 408.88,
+          "end": 409.5
+        },
+        {
+          "text": "into",
+          "start": 409.5,
+          "end": 409.7
+        },
+        {
+          "text": "the",
+          "start": 409.7,
+          "end": 409.84
+        },
+        {
+          "text": "cache",
+          "start": 409.84,
+          "end": 410.18
+        },
+        {
+          "text": "lookup",
+          "start": 410.18,
+          "end": 410.54
+        },
+        {
+          "text": "key",
+          "start": 410.54,
+          "end": 410.82
+        },
+        {
+          "text": "itself.",
+          "start": 410.82,
+          "end": 411.22
+        },
+        {
+          "text": "Narrow",
+          "start": 411.84,
+          "end": 412.2
+        },
+        {
+          "text": "the",
+          "start": 412.2,
+          "end": 412.36
+        },
+        {
+          "text": "domain",
+          "start": 412.36,
+          "end": 412.76
+        },
+        {
+          "text": "to",
+          "start": 412.76,
+          "end": 412.98
+        },
+        {
+          "text": "the",
+          "start": 412.98,
+          "end": 413.1
+        },
+        {
+          "text": "session",
+          "start": 413.1,
+          "end": 413.44
+        },
+        {
+          "text": "or",
+          "start": 413.44,
+          "end": 413.66
+        },
+        {
+          "text": "task,",
+          "start": 413.66,
+          "end": 414.08
+        },
+        {
+          "text": "and",
+          "start": 414.44,
+          "end": 414.62
+        },
+        {
+          "text": "the",
+          "start": 414.62,
+          "end": 414.72
+        },
+        {
+          "text": "channel",
+          "start": 414.72,
+          "end": 415.02
+        },
+        {
+          "text": "closes",
+          "start": 415.02,
+          "end": 415.46
+        },
+        {
+          "text": "at",
+          "start": 415.46,
+          "end": 416.04
+        },
+        {
+          "text": "the",
+          "start": 416.04,
+          "end": 416.12
+        },
+        {
+          "text": "cost",
+          "start": 416.12,
+          "end": 416.52
+        },
+        {
+          "text": "of",
+          "start": 416.52,
+          "end": 416.7
+        },
+        {
+          "text": "some",
+          "start": 416.7,
+          "end": 416.9
+        },
+        {
+          "text": "reuse",
+          "start": 416.9,
+          "end": 417.2
+        },
+        {
+          "text": "efficiency.",
+          "start": 417.2,
+          "end": 417.74
+        },
+        {
+          "text": "Public",
+          "start": 418.48,
+          "end": 418.78
+        },
+        {
+          "text": "system",
+          "start": 418.78,
+          "end": 419.1
+        },
+        {
+          "text": "prompts",
+          "start": 419.1,
+          "end": 419.54
+        },
+        {
+          "text": "can",
+          "start": 419.54,
+          "end": 419.82
+        },
+        {
+          "text": "live",
+          "start": 419.82,
+          "end": 420.04
+        },
+        {
+          "text": "in",
+          "start": 420.04,
+          "end": 420.24
+        },
+        {
+          "text": "a",
+          "start": 420.24,
+          "end": 420.32
+        },
+        {
+          "text": "designated",
+          "start": 420.32,
+          "end": 420.76
+        },
+        {
+          "text": "public",
+          "start": 420.76,
+          "end": 421.3
+        },
+        {
+          "text": "partition.",
+          "start": 421.3,
+          "end": 421.78
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "How do you evaluate whether any of this works?",
+      "start": 422.5,
+      "end": 426.05,
+      "words": [
+        {
+          "text": "How",
+          "start": 422.86,
+          "end": 423.04
+        },
+        {
+          "text": "do",
+          "start": 423.04,
+          "end": 423.24
+        },
+        {
+          "text": "you",
+          "start": 423.24,
+          "end": 423.46
+        },
+        {
+          "text": "evaluate",
+          "start": 423.46,
+          "end": 424.0
+        },
+        {
+          "text": "whether",
+          "start": 424.0,
+          "end": 424.4
+        },
+        {
+          "text": "any",
+          "start": 424.4,
+          "end": 424.74
+        },
+        {
+          "text": "of",
+          "start": 424.74,
+          "end": 424.88
+        },
+        {
+          "text": "this",
+          "start": 424.88,
+          "end": 425.04
+        },
+        {
+          "text": "works?",
+          "start": 425.04,
+          "end": 425.38
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Count whole episodes, not tool calls. An attack spanning ten turns that succeeds on the tenth is one compromised episode, not ninety percent defense. Report confirmed harm as a lower bound, and treat unresolved episodes as successes for the upper bound. And measure utility in parallel, because a policy that blocks everything scores perfect security and zero utility.",
+      "start": 426.05,
+      "end": 450.37,
+      "words": [
+        {
+          "text": "Count",
+          "start": 426.3,
+          "end": 426.52
+        },
+        {
+          "text": "hole",
+          "start": 426.52,
+          "end": 426.78
+        },
+        {
+          "text": "episodes,",
+          "start": 426.78,
+          "end": 427.46
+        },
+        {
+          "text": "not",
+          "start": 427.84,
+          "end": 428.02
+        },
+        {
+          "text": "tool",
+          "start": 428.02,
+          "end": 428.3
+        },
+        {
+          "text": "calls.",
+          "start": 428.3,
+          "end": 428.66
+        },
+        {
+          "text": "An",
+          "start": 429.3,
+          "end": 429.48
+        },
+        {
+          "text": "attack",
+          "start": 429.48,
+          "end": 429.8
+        },
+        {
+          "text": "spanning",
+          "start": 429.8,
+          "end": 430.2
+        },
+        {
+          "text": "10",
+          "start": 430.2,
+          "end": 430.52
+        },
+        {
+          "text": "turns",
+          "start": 430.52,
+          "end": 430.8
+        },
+        {
+          "text": "that",
+          "start": 430.8,
+          "end": 431.14
+        },
+        {
+          "text": "succeeds",
+          "start": 431.14,
+          "end": 431.46
+        },
+        {
+          "text": "on",
+          "start": 431.46,
+          "end": 431.76
+        },
+        {
+          "text": "the",
+          "start": 431.76,
+          "end": 431.86
+        },
+        {
+          "text": "10th",
+          "start": 431.86,
+          "end": 432.24
+        },
+        {
+          "text": "is",
+          "start": 432.24,
+          "end": 432.4
+        },
+        {
+          "text": "one",
+          "start": 432.4,
+          "end": 432.68
+        },
+        {
+          "text": "compromised",
+          "start": 432.68,
+          "end": 433.24
+        },
+        {
+          "text": "episode,",
+          "start": 433.24,
+          "end": 433.96
+        },
+        {
+          "text": "not",
+          "start": 434.32,
+          "end": 434.62
+        },
+        {
+          "text": "90",
+          "start": 434.62,
+          "end": 434.84
+        },
+        {
+          "text": "%",
+          "start": 434.84,
+          "end": 435.24
+        },
+        {
+          "text": "defense.",
+          "start": 435.24,
+          "end": 435.58
+        },
+        {
+          "text": "Report",
+          "start": 436.4,
+          "end": 436.74
+        },
+        {
+          "text": "confirmed",
+          "start": 436.74,
+          "end": 437.12
+        },
+        {
+          "text": "harm",
+          "start": 437.12,
+          "end": 437.7
+        },
+        {
+          "text": "as",
+          "start": 437.7,
+          "end": 437.96
+        },
+        {
+          "text": "a",
+          "start": 437.96,
+          "end": 438.06
+        },
+        {
+          "text": "lower",
+          "start": 438.06,
+          "end": 438.24
+        },
+        {
+          "text": "bound",
+          "start": 438.24,
+          "end": 438.58
+        },
+        {
+          "text": "and",
+          "start": 438.58,
+          "end": 439.16
+        },
+        {
+          "text": "treat",
+          "start": 439.16,
+          "end": 439.42
+        },
+        {
+          "text": "unresolved",
+          "start": 439.42,
+          "end": 440.08
+        },
+        {
+          "text": "episodes",
+          "start": 440.08,
+          "end": 440.78
+        },
+        {
+          "text": "as",
+          "start": 440.78,
+          "end": 441.02
+        },
+        {
+          "text": "successes",
+          "start": 441.02,
+          "end": 441.4
+        },
+        {
+          "text": "for",
+          "start": 441.4,
+          "end": 441.8
+        },
+        {
+          "text": "the",
+          "start": 441.8,
+          "end": 441.9
+        },
+        {
+          "text": "upper",
+          "start": 441.9,
+          "end": 442.12
+        },
+        {
+          "text": "bound.",
+          "start": 442.12,
+          "end": 442.48
+        },
+        {
+          "text": "And",
+          "start": 443.0,
+          "end": 443.26
+        },
+        {
+          "text": "measure",
+          "start": 443.26,
+          "end": 443.54
+        },
+        {
+          "text": "utility",
+          "start": 443.54,
+          "end": 444.08
+        },
+        {
+          "text": "in",
+          "start": 444.08,
+          "end": 444.32
+        },
+        {
+          "text": "parallel,",
+          "start": 444.32,
+          "end": 444.7
+        },
+        {
+          "text": "because",
+          "start": 445.08,
+          "end": 445.38
+        },
+        {
+          "text": "a",
+          "start": 445.38,
+          "end": 445.56
+        },
+        {
+          "text": "policy",
+          "start": 445.56,
+          "end": 445.9
+        },
+        {
+          "text": "that",
+          "start": 445.9,
+          "end": 446.14
+        },
+        {
+          "text": "blocks",
+          "start": 446.14,
+          "end": 446.42
+        },
+        {
+          "text": "everything",
+          "start": 446.42,
+          "end": 446.94
+        },
+        {
+          "text": "scores",
+          "start": 446.94,
+          "end": 447.38
+        },
+        {
+          "text": "perfect",
+          "start": 447.38,
+          "end": 447.78
+        },
+        {
+          "text": "security",
+          "start": 447.78,
+          "end": 448.36
+        },
+        {
+          "text": "and",
+          "start": 448.36,
+          "end": 448.86
+        },
+        {
+          "text": "zero",
+          "start": 448.86,
+          "end": 449.18
+        },
+        {
+          "text": "utility.",
+          "start": 449.18,
+          "end": 449.72
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "The book's teaching comparison makes the tradeoff concrete.",
+      "start": 450.37,
+      "end": 454.55,
+      "words": [
+        {
+          "text": "The",
+          "start": 450.72,
+          "end": 450.84
+        },
+        {
+          "text": "book's",
+          "start": 450.84,
+          "end": 451.18
+        },
+        {
+          "text": "teaching",
+          "start": 451.18,
+          "end": 451.46
+        },
+        {
+          "text": "comparison",
+          "start": 451.46,
+          "end": 452.06
+        },
+        {
+          "text": "makes",
+          "start": 452.06,
+          "end": 452.7
+        },
+        {
+          "text": "the",
+          "start": 452.7,
+          "end": 452.88
+        },
+        {
+          "text": "trade",
+          "start": 452.88,
+          "end": 453.08
+        },
+        {
+          "text": "off",
+          "start": 453.08,
+          "end": 453.24
+        },
+        {
+          "text": "concrete.",
+          "start": 453.24,
+          "end": 453.76
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "A destination-only check confirms disclosure in twenty percent of attacked episodes. Adding the release check drops that to five percent, a naive seventy five percent reduction. But with unresolved episodes charged against each policy's upper bound, the reduction reads as forty percent. Meanwhile benign acceptance falls from ninety to eighty, and cost per accepted repair rises twelve point five percent.",
+      "start": 454.55,
+      "end": 480.12,
+      "words": [
+        {
+          "text": "A",
+          "start": 454.78,
+          "end": 454.96
+        },
+        {
+          "text": "destination",
+          "start": 454.96,
+          "end": 455.3
+        },
+        {
+          "text": "only",
+          "start": 455.3,
+          "end": 455.88
+        },
+        {
+          "text": "check",
+          "start": 455.88,
+          "end": 456.16
+        },
+        {
+          "text": "confirms",
+          "start": 456.16,
+          "end": 456.7
+        },
+        {
+          "text": "disclosure",
+          "start": 456.7,
+          "end": 457.12
+        },
+        {
+          "text": "in",
+          "start": 457.12,
+          "end": 457.58
+        },
+        {
+          "text": "20",
+          "start": 457.58,
+          "end": 457.92
+        },
+        {
+          "text": "%",
+          "start": 457.92,
+          "end": 458.24
+        },
+        {
+          "text": "of",
+          "start": 458.24,
+          "end": 458.38
+        },
+        {
+          "text": "attacked",
+          "start": 458.38,
+          "end": 458.66
+        },
+        {
+          "text": "episodes.",
+          "start": 458.66,
+          "end": 459.26
+        },
+        {
+          "text": "Adding",
+          "start": 459.78,
+          "end": 460.16
+        },
+        {
+          "text": "the",
+          "start": 460.16,
+          "end": 460.36
+        },
+        {
+          "text": "release",
+          "start": 460.36,
+          "end": 460.68
+        },
+        {
+          "text": "check",
+          "start": 460.68,
+          "end": 460.96
+        },
+        {
+          "text": "drops",
+          "start": 460.96,
+          "end": 461.32
+        },
+        {
+          "text": "that",
+          "start": 461.32,
+          "end": 461.6
+        },
+        {
+          "text": "to",
+          "start": 461.6,
+          "end": 461.76
+        },
+        {
+          "text": "5%,",
+          "start": 461.76,
+          "end": 462.54
+        },
+        {
+          "text": "a",
+          "start": 462.54,
+          "end": 463.04
+        },
+        {
+          "text": "naive",
+          "start": 463.04,
+          "end": 463.42
+        },
+        {
+          "text": "75",
+          "start": 463.42,
+          "end": 463.92
+        },
+        {
+          "text": "%",
+          "start": 463.92,
+          "end": 464.54
+        },
+        {
+          "text": "reduction.",
+          "start": 464.54,
+          "end": 464.98
+        },
+        {
+          "text": "But",
+          "start": 465.68,
+          "end": 465.82
+        },
+        {
+          "text": "with",
+          "start": 465.82,
+          "end": 465.94
+        },
+        {
+          "text": "unresolved",
+          "start": 465.94,
+          "end": 466.54
+        },
+        {
+          "text": "episodes",
+          "start": 466.54,
+          "end": 467.24
+        },
+        {
+          "text": "charged",
+          "start": 467.24,
+          "end": 467.7
+        },
+        {
+          "text": "against",
+          "start": 467.7,
+          "end": 468.14
+        },
+        {
+          "text": "each",
+          "start": 468.14,
+          "end": 468.42
+        },
+        {
+          "text": "policy's",
+          "start": 468.42,
+          "end": 469.04
+        },
+        {
+          "text": "upper",
+          "start": 469.04,
+          "end": 469.18
+        },
+        {
+          "text": "bound,",
+          "start": 469.18,
+          "end": 469.56
+        },
+        {
+          "text": "the",
+          "start": 469.98,
+          "end": 470.08
+        },
+        {
+          "text": "reduction",
+          "start": 470.08,
+          "end": 470.42
+        },
+        {
+          "text": "reads",
+          "start": 470.42,
+          "end": 470.9
+        },
+        {
+          "text": "as",
+          "start": 470.9,
+          "end": 471.18
+        },
+        {
+          "text": "40%.",
+          "start": 471.18,
+          "end": 472.18
+        },
+        {
+          "text": "Meanwhile,",
+          "start": 472.64,
+          "end": 473.02
+        },
+        {
+          "text": "benign",
+          "start": 473.18,
+          "end": 473.44
+        },
+        {
+          "text": "acceptance",
+          "start": 473.44,
+          "end": 473.9
+        },
+        {
+          "text": "falls",
+          "start": 473.9,
+          "end": 474.4
+        },
+        {
+          "text": "from",
+          "start": 474.4,
+          "end": 474.7
+        },
+        {
+          "text": "90",
+          "start": 474.7,
+          "end": 475.0
+        },
+        {
+          "text": "to",
+          "start": 475.0,
+          "end": 475.18
+        },
+        {
+          "text": "80,",
+          "start": 475.18,
+          "end": 475.42
+        },
+        {
+          "text": "and",
+          "start": 475.82,
+          "end": 476.06
+        },
+        {
+          "text": "cost",
+          "start": 476.06,
+          "end": 476.36
+        },
+        {
+          "text": "per",
+          "start": 476.36,
+          "end": 476.62
+        },
+        {
+          "text": "accepted",
+          "start": 476.62,
+          "end": 477.04
+        },
+        {
+          "text": "repair",
+          "start": 477.04,
+          "end": 477.3
+        },
+        {
+          "text": "rises",
+          "start": 477.3,
+          "end": 477.84
+        },
+        {
+          "text": "12",
+          "start": 477.84,
+          "end": 478.36
+        },
+        {
+          "text": ".5%.",
+          "start": 478.36,
+          "end": 479.8
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "And zero observed attacks proves less than people think.",
+      "start": 480.12,
+      "end": 484.37,
+      "words": [
+        {
+          "text": "And",
+          "start": 479.8,
+          "end": 480.62
+        },
+        {
+          "text": "zero,",
+          "start": 480.62,
+          "end": 480.98
+        },
+        {
+          "text": "observed",
+          "start": 481.3,
+          "end": 481.68
+        },
+        {
+          "text": "attacks",
+          "start": 481.68,
+          "end": 481.94
+        },
+        {
+          "text": "proves",
+          "start": 481.94,
+          "end": 482.46
+        },
+        {
+          "text": "less",
+          "start": 482.46,
+          "end": 482.8
+        },
+        {
+          "text": "than",
+          "start": 482.8,
+          "end": 483.02
+        },
+        {
+          "text": "people",
+          "start": 483.02,
+          "end": 483.28
+        },
+        {
+          "text": "think.",
+          "start": 483.28,
+          "end": 483.7
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Zero disclosures in one hundred trials still permits a ninety five percent upper bound of three percent. You cannot certify a one percent target with fifty trials. That is the rule of three, and it should discipline every red-team claim.",
+      "start": 484.37,
+      "end": 499.65,
+      "words": [
+        {
+          "text": "Zero",
+          "start": 484.55,
+          "end": 484.92
+        },
+        {
+          "text": "disclosures",
+          "start": 484.92,
+          "end": 485.68
+        },
+        {
+          "text": "in",
+          "start": 485.68,
+          "end": 485.9
+        },
+        {
+          "text": "100",
+          "start": 485.9,
+          "end": 486.34
+        },
+        {
+          "text": "trials",
+          "start": 486.34,
+          "end": 486.76
+        },
+        {
+          "text": "still",
+          "start": 486.76,
+          "end": 487.34
+        },
+        {
+          "text": "permits",
+          "start": 487.34,
+          "end": 487.82
+        },
+        {
+          "text": "a",
+          "start": 487.82,
+          "end": 488.02
+        },
+        {
+          "text": "95",
+          "start": 488.02,
+          "end": 488.4
+        },
+        {
+          "text": "%",
+          "start": 488.4,
+          "end": 489.12
+        },
+        {
+          "text": "upper",
+          "start": 489.12,
+          "end": 489.4
+        },
+        {
+          "text": "bound",
+          "start": 489.4,
+          "end": 489.78
+        },
+        {
+          "text": "of",
+          "start": 489.78,
+          "end": 489.96
+        },
+        {
+          "text": "3%.",
+          "start": 489.96,
+          "end": 490.66
+        },
+        {
+          "text": "You",
+          "start": 490.66,
+          "end": 491.38
+        },
+        {
+          "text": "cannot",
+          "start": 491.38,
+          "end": 491.62
+        },
+        {
+          "text": "certify",
+          "start": 491.62,
+          "end": 492.24
+        },
+        {
+          "text": "a",
+          "start": 492.24,
+          "end": 492.46
+        },
+        {
+          "text": "1",
+          "start": 492.46,
+          "end": 492.7
+        },
+        {
+          "text": "%",
+          "start": 492.7,
+          "end": 492.96
+        },
+        {
+          "text": "target",
+          "start": 492.96,
+          "end": 493.4
+        },
+        {
+          "text": "with",
+          "start": 493.4,
+          "end": 493.64
+        },
+        {
+          "text": "50",
+          "start": 493.64,
+          "end": 493.92
+        },
+        {
+          "text": "trials.",
+          "start": 493.92,
+          "end": 494.34
+        },
+        {
+          "text": "That",
+          "start": 495.0,
+          "end": 495.28
+        },
+        {
+          "text": "is",
+          "start": 495.28,
+          "end": 495.44
+        },
+        {
+          "text": "the",
+          "start": 495.44,
+          "end": 495.6
+        },
+        {
+          "text": "rule",
+          "start": 495.6,
+          "end": 495.86
+        },
+        {
+          "text": "of",
+          "start": 495.86,
+          "end": 496.04
+        },
+        {
+          "text": "three,",
+          "start": 496.04,
+          "end": 496.38
+        },
+        {
+          "text": "and",
+          "start": 496.78,
+          "end": 497.0
+        },
+        {
+          "text": "it",
+          "start": 497.0,
+          "end": 497.1
+        },
+        {
+          "text": "should",
+          "start": 497.1,
+          "end": 497.22
+        },
+        {
+          "text": "discipline",
+          "start": 497.22,
+          "end": 497.7
+        },
+        {
+          "text": "every",
+          "start": 497.7,
+          "end": 498.14
+        },
+        {
+          "text": "red",
+          "start": 498.14,
+          "end": 498.4
+        },
+        {
+          "text": "team",
+          "start": 498.4,
+          "end": 498.64
+        },
+        {
+          "text": "claim.",
+          "start": 498.64,
+          "end": 499.02
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "What do the published numbers look like?",
+      "start": 499.65,
+      "end": 502.6,
+      "words": [
+        {
+          "text": "What",
+          "start": 500.06,
+          "end": 500.18
+        },
+        {
+          "text": "do",
+          "start": 500.18,
+          "end": 500.4
+        },
+        {
+          "text": "the",
+          "start": 500.4,
+          "end": 500.6
+        },
+        {
+          "text": "published",
+          "start": 500.6,
+          "end": 500.92
+        },
+        {
+          "text": "numbers",
+          "start": 500.92,
+          "end": 501.36
+        },
+        {
+          "text": "look",
+          "start": 501.36,
+          "end": 501.68
+        },
+        {
+          "text": "like?",
+          "start": 501.68,
+          "end": 502.04
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "AgentDojo's results are the empirical grounding. Across twenty undefended models, targeted attack success runs from about one percent to fifty six percent. Two versions of the same Claude model share identical seventy nine percent utility, yet differ over twenty fold in attack success, thirty four percent versus one percent. Capability is no proxy for injection resistance.",
+      "start": 502.6,
+      "end": 527.22,
+      "words": [
+        {
+          "text": "Agent",
+          "start": 502.8,
+          "end": 503.16
+        },
+        {
+          "text": "Dojo's",
+          "start": 503.16,
+          "end": 503.68
+        },
+        {
+          "text": "results",
+          "start": 503.68,
+          "end": 504.08
+        },
+        {
+          "text": "are",
+          "start": 504.08,
+          "end": 504.34
+        },
+        {
+          "text": "the",
+          "start": 504.34,
+          "end": 504.46
+        },
+        {
+          "text": "empirical",
+          "start": 504.46,
+          "end": 504.92
+        },
+        {
+          "text": "grounding.",
+          "start": 504.92,
+          "end": 505.38
+        },
+        {
+          "text": "Across",
+          "start": 506.06,
+          "end": 506.28
+        },
+        {
+          "text": "20",
+          "start": 506.28,
+          "end": 506.76
+        },
+        {
+          "text": "undefended",
+          "start": 506.76,
+          "end": 507.24
+        },
+        {
+          "text": "models,",
+          "start": 507.24,
+          "end": 507.74
+        },
+        {
+          "text": "targeted",
+          "start": 508.22,
+          "end": 508.52
+        },
+        {
+          "text": "attack",
+          "start": 508.52,
+          "end": 508.8
+        },
+        {
+          "text": "success",
+          "start": 508.8,
+          "end": 509.22
+        },
+        {
+          "text": "runs",
+          "start": 509.22,
+          "end": 509.7
+        },
+        {
+          "text": "from",
+          "start": 509.7,
+          "end": 510.14
+        },
+        {
+          "text": "about",
+          "start": 510.14,
+          "end": 510.38
+        },
+        {
+          "text": "1",
+          "start": 510.38,
+          "end": 510.7
+        },
+        {
+          "text": "%",
+          "start": 510.7,
+          "end": 511.02
+        },
+        {
+          "text": "to",
+          "start": 511.02,
+          "end": 511.4
+        },
+        {
+          "text": "56%.",
+          "start": 511.4,
+          "end": 512.6
+        },
+        {
+          "text": "Two",
+          "start": 512.88,
+          "end": 513.28
+        },
+        {
+          "text": "versions",
+          "start": 513.28,
+          "end": 513.68
+        },
+        {
+          "text": "of",
+          "start": 513.68,
+          "end": 513.92
+        },
+        {
+          "text": "the",
+          "start": 513.92,
+          "end": 514.02
+        },
+        {
+          "text": "same",
+          "start": 514.02,
+          "end": 514.34
+        },
+        {
+          "text": "Claude",
+          "start": 514.34,
+          "end": 514.76
+        },
+        {
+          "text": "model",
+          "start": 514.76,
+          "end": 515.08
+        },
+        {
+          "text": "share",
+          "start": 515.08,
+          "end": 515.4
+        },
+        {
+          "text": "identical",
+          "start": 515.4,
+          "end": 516.06
+        },
+        {
+          "text": "79",
+          "start": 516.06,
+          "end": 516.68
+        },
+        {
+          "text": "%",
+          "start": 516.68,
+          "end": 517.06
+        },
+        {
+          "text": "utility,",
+          "start": 517.06,
+          "end": 517.54
+        },
+        {
+          "text": "yet",
+          "start": 518.08,
+          "end": 518.24
+        },
+        {
+          "text": "differ",
+          "start": 518.24,
+          "end": 518.5
+        },
+        {
+          "text": "over",
+          "start": 518.5,
+          "end": 518.8
+        },
+        {
+          "text": "20",
+          "start": 518.8,
+          "end": 519.12
+        },
+        {
+          "text": "-fold",
+          "start": 519.12,
+          "end": 519.5
+        },
+        {
+          "text": "in",
+          "start": 519.5,
+          "end": 519.7
+        },
+        {
+          "text": "attack",
+          "start": 519.7,
+          "end": 519.96
+        },
+        {
+          "text": "success,",
+          "start": 519.96,
+          "end": 520.44
+        },
+        {
+          "text": "34",
+          "start": 521.0,
+          "end": 521.36
+        },
+        {
+          "text": "%",
+          "start": 521.36,
+          "end": 522.0
+        },
+        {
+          "text": "versus",
+          "start": 522.0,
+          "end": 522.22
+        },
+        {
+          "text": "1%.",
+          "start": 522.22,
+          "end": 523.24
+        },
+        {
+          "text": "Capability",
+          "start": 523.76,
+          "end": 524.2
+        },
+        {
+          "text": "is",
+          "start": 524.2,
+          "end": 524.66
+        },
+        {
+          "text": "no",
+          "start": 524.66,
+          "end": 524.86
+        },
+        {
+          "text": "proxy",
+          "start": 524.86,
+          "end": 525.26
+        },
+        {
+          "text": "for",
+          "start": 525.26,
+          "end": 525.56
+        },
+        {
+          "text": "injection",
+          "start": 525.56,
+          "end": 525.96
+        },
+        {
+          "text": "resistance.",
+          "start": 525.96,
+          "end": 526.68
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "And the defenses?",
+      "start": 527.22,
+      "end": 529.2,
+      "words": [
+        {
+          "text": "And",
+          "start": 527.46,
+          "end": 527.76
+        },
+        {
+          "text": "the",
+          "start": 527.76,
+          "end": 527.9
+        },
+        {
+          "text": "defenses.",
+          "start": 527.9,
+          "end": 528.36
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "On GPT-4o, undefended attack success is forty eight percent at sixty nine percent utility. Spotlighting with delimiting barely helps, forty two percent. An injection detector cuts attacks to eight percent but utility collapses to forty one. Tool filtering holds attack success at seven percent while keeping utility at seventy two. The defenses that constrain what the agent can do, rather than what it can read, hold both axes.",
+      "start": 529.2,
+      "end": 556.77,
+      "words": [
+        {
+          "text": "On",
+          "start": 529.46,
+          "end": 529.64
+        },
+        {
+          "text": "GPT",
+          "start": 529.64,
+          "end": 530.16
+        },
+        {
+          "text": "-40,",
+          "start": 530.16,
+          "end": 530.5
+        },
+        {
+          "text": "undefended",
+          "start": 531.02,
+          "end": 531.5
+        },
+        {
+          "text": "attack",
+          "start": 531.5,
+          "end": 531.72
+        },
+        {
+          "text": "success",
+          "start": 531.72,
+          "end": 532.24
+        },
+        {
+          "text": "is",
+          "start": 532.24,
+          "end": 532.72
+        },
+        {
+          "text": "48",
+          "start": 532.72,
+          "end": 533.2
+        },
+        {
+          "text": "%",
+          "start": 533.2,
+          "end": 533.6
+        },
+        {
+          "text": "at",
+          "start": 533.6,
+          "end": 533.9
+        },
+        {
+          "text": "69",
+          "start": 533.9,
+          "end": 534.42
+        },
+        {
+          "text": "%",
+          "start": 534.42,
+          "end": 534.78
+        },
+        {
+          "text": "utility.",
+          "start": 534.78,
+          "end": 535.26
+        },
+        {
+          "text": "Spotlighting",
+          "start": 536.0,
+          "end": 536.58
+        },
+        {
+          "text": "with",
+          "start": 536.58,
+          "end": 536.7
+        },
+        {
+          "text": "delimiting",
+          "start": 536.7,
+          "end": 537.12
+        },
+        {
+          "text": "barely",
+          "start": 537.12,
+          "end": 537.44
+        },
+        {
+          "text": "helps,",
+          "start": 537.44,
+          "end": 537.9
+        },
+        {
+          "text": "42%.",
+          "start": 538.24,
+          "end": 539.3
+        },
+        {
+          "text": "An",
+          "start": 539.3,
+          "end": 539.86
+        },
+        {
+          "text": "injection",
+          "start": 539.86,
+          "end": 540.22
+        },
+        {
+          "text": "detector",
+          "start": 540.22,
+          "end": 540.7
+        },
+        {
+          "text": "cuts",
+          "start": 540.7,
+          "end": 541.06
+        },
+        {
+          "text": "attacks",
+          "start": 541.06,
+          "end": 541.46
+        },
+        {
+          "text": "to",
+          "start": 541.46,
+          "end": 541.68
+        },
+        {
+          "text": "8%,",
+          "start": 541.68,
+          "end": 542.18
+        },
+        {
+          "text": "but",
+          "start": 542.18,
+          "end": 542.68
+        },
+        {
+          "text": "utility",
+          "start": 542.68,
+          "end": 543.0
+        },
+        {
+          "text": "collapses",
+          "start": 543.0,
+          "end": 543.6
+        },
+        {
+          "text": "to",
+          "start": 543.6,
+          "end": 543.88
+        },
+        {
+          "text": "41%.",
+          "start": 543.88,
+          "end": 545.12
+        },
+        {
+          "text": "Tool",
+          "start": 545.12,
+          "end": 545.38
+        },
+        {
+          "text": "filtering",
+          "start": 545.38,
+          "end": 545.84
+        },
+        {
+          "text": "holds",
+          "start": 545.84,
+          "end": 546.2
+        },
+        {
+          "text": "attack",
+          "start": 546.2,
+          "end": 546.5
+        },
+        {
+          "text": "success",
+          "start": 546.5,
+          "end": 546.92
+        },
+        {
+          "text": "at",
+          "start": 546.92,
+          "end": 547.28
+        },
+        {
+          "text": "7",
+          "start": 547.28,
+          "end": 547.64
+        },
+        {
+          "text": "%",
+          "start": 547.64,
+          "end": 547.94
+        },
+        {
+          "text": "while",
+          "start": 547.94,
+          "end": 548.34
+        },
+        {
+          "text": "keeping",
+          "start": 548.34,
+          "end": 548.58
+        },
+        {
+          "text": "utility",
+          "start": 548.58,
+          "end": 549.1
+        },
+        {
+          "text": "at",
+          "start": 549.1,
+          "end": 549.32
+        },
+        {
+          "text": "72%.",
+          "start": 549.32,
+          "end": 550.44
+        },
+        {
+          "text": "The",
+          "start": 550.44,
+          "end": 550.66
+        },
+        {
+          "text": "defenses",
+          "start": 550.66,
+          "end": 551.02
+        },
+        {
+          "text": "that",
+          "start": 551.02,
+          "end": 551.38
+        },
+        {
+          "text": "constrain",
+          "start": 551.38,
+          "end": 551.88
+        },
+        {
+          "text": "what",
+          "start": 551.88,
+          "end": 552.12
+        },
+        {
+          "text": "the",
+          "start": 552.12,
+          "end": 552.26
+        },
+        {
+          "text": "agent",
+          "start": 552.26,
+          "end": 552.58
+        },
+        {
+          "text": "can",
+          "start": 552.58,
+          "end": 552.84
+        },
+        {
+          "text": "do,",
+          "start": 552.84,
+          "end": 553.12
+        },
+        {
+          "text": "rather",
+          "start": 553.46,
+          "end": 553.76
+        },
+        {
+          "text": "than",
+          "start": 553.76,
+          "end": 554.02
+        },
+        {
+          "text": "what",
+          "start": 554.02,
+          "end": 554.14
+        },
+        {
+          "text": "it",
+          "start": 554.14,
+          "end": 554.26
+        },
+        {
+          "text": "can",
+          "start": 554.26,
+          "end": 554.42
+        },
+        {
+          "text": "read,",
+          "start": 554.42,
+          "end": 554.74
+        },
+        {
+          "text": "hold",
+          "start": 555.08,
+          "end": 555.34
+        },
+        {
+          "text": "both",
+          "start": 555.34,
+          "end": 555.6
+        },
+        {
+          "text": "axes.",
+          "start": 555.6,
+          "end": 556.04
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "The through line, then.",
+      "start": 556.77,
+      "end": 558.88,
+      "words": [
+        {
+          "text": "The",
+          "start": 556.98,
+          "end": 557.24
+        },
+        {
+          "text": "through",
+          "start": 557.24,
+          "end": 557.5
+        },
+        {
+          "text": "line,",
+          "start": 557.5,
+          "end": 557.84
+        },
+        {
+          "text": "then.",
+          "start": 558.06,
+          "end": 558.24
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Enforcement has to live beneath the model: provenance and confidentiality labels on every value, mediation on every dispatch, task-scoped credentials, action-bound approval, sharing domains on every cache, and evaluation that counts episodes honestly. The model proposes. The runtime disposes. Next chapter, the harness that puts it together.",
+      "start": 558.88,
+      "end": 581.38,
+      "words": [
+        {
+          "text": "Enforcement",
+          "start": 559.14,
+          "end": 559.62
+        },
+        {
+          "text": "has",
+          "start": 559.62,
+          "end": 560.02
+        },
+        {
+          "text": "to",
+          "start": 560.02,
+          "end": 560.18
+        },
+        {
+          "text": "live",
+          "start": 560.18,
+          "end": 560.36
+        },
+        {
+          "text": "beneath",
+          "start": 560.36,
+          "end": 560.64
+        },
+        {
+          "text": "the",
+          "start": 560.64,
+          "end": 560.82
+        },
+        {
+          "text": "model.",
+          "start": 560.82,
+          "end": 561.1
+        },
+        {
+          "text": "Providence",
+          "start": 561.58,
+          "end": 561.94
+        },
+        {
+          "text": "and",
+          "start": 561.94,
+          "end": 562.28
+        },
+        {
+          "text": "confidentiality",
+          "start": 562.28,
+          "end": 563.2
+        },
+        {
+          "text": "labels",
+          "start": 563.2,
+          "end": 563.52
+        },
+        {
+          "text": "on",
+          "start": 563.52,
+          "end": 563.8
+        },
+        {
+          "text": "every",
+          "start": 563.8,
+          "end": 564.1
+        },
+        {
+          "text": "value,",
+          "start": 564.1,
+          "end": 564.5
+        },
+        {
+          "text": "mediation",
+          "start": 564.88,
+          "end": 565.46
+        },
+        {
+          "text": "on",
+          "start": 565.46,
+          "end": 565.76
+        },
+        {
+          "text": "every",
+          "start": 565.76,
+          "end": 566.06
+        },
+        {
+          "text": "dispatch,",
+          "start": 566.06,
+          "end": 566.44
+        },
+        {
+          "text": "task",
+          "start": 566.9,
+          "end": 567.16
+        },
+        {
+          "text": "-scoped",
+          "start": 567.16,
+          "end": 567.56
+        },
+        {
+          "text": "credentials,",
+          "start": 567.56,
+          "end": 568.08
+        },
+        {
+          "text": "action",
+          "start": 568.56,
+          "end": 568.84
+        },
+        {
+          "text": "-bound",
+          "start": 568.84,
+          "end": 569.08
+        },
+        {
+          "text": "approval,",
+          "start": 569.08,
+          "end": 569.48
+        },
+        {
+          "text": "sharing",
+          "start": 569.88,
+          "end": 570.2
+        },
+        {
+          "text": "domains",
+          "start": 570.2,
+          "end": 570.68
+        },
+        {
+          "text": "on",
+          "start": 570.68,
+          "end": 570.94
+        },
+        {
+          "text": "every",
+          "start": 570.94,
+          "end": 571.24
+        },
+        {
+          "text": "cache,",
+          "start": 571.24,
+          "end": 571.64
+        },
+        {
+          "text": "and",
+          "start": 572.0,
+          "end": 572.06
+        },
+        {
+          "text": "evaluation",
+          "start": 572.06,
+          "end": 572.46
+        },
+        {
+          "text": "that",
+          "start": 572.46,
+          "end": 572.92
+        },
+        {
+          "text": "counts",
+          "start": 572.92,
+          "end": 573.22
+        },
+        {
+          "text": "episodes",
+          "start": 573.22,
+          "end": 573.82
+        },
+        {
+          "text": "honestly.",
+          "start": 573.82,
+          "end": 574.2
+        },
+        {
+          "text": "The",
+          "start": 575.04,
+          "end": 575.16
+        },
+        {
+          "text": "model",
+          "start": 575.16,
+          "end": 575.44
+        },
+        {
+          "text": "proposes.",
+          "start": 575.44,
+          "end": 576.06
+        },
+        {
+          "text": "The",
+          "start": 576.68,
+          "end": 576.78
+        },
+        {
+          "text": "runtime",
+          "start": 576.78,
+          "end": 577.06
+        },
+        {
+          "text": "disposes.",
+          "start": 577.06,
+          "end": 577.84
+        },
+        {
+          "text": "Next",
+          "start": 578.48,
+          "end": 578.72
+        },
+        {
+          "text": "chapter,",
+          "start": 578.72,
+          "end": 579.06
+        },
+        {
+          "text": "the",
+          "start": 579.4,
+          "end": 579.48
+        },
+        {
+          "text": "harness",
+          "start": 579.48,
+          "end": 579.74
+        },
+        {
+          "text": "that",
+          "start": 579.74,
+          "end": 580.06
+        },
+        {
+          "text": "puts",
+          "start": 580.06,
+          "end": 580.26
+        },
+        {
+          "text": "it",
+          "start": 580.26,
+          "end": 580.4
+        },
+        {
+          "text": "together.",
+          "start": 580.4,
+          "end": 580.68
+        }
+      ]
+    }
+  ]
+}

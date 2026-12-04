@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 521" role="img" aria-labelledby="study-svg-quarantined-claim-path-title" aria-describedby="study-svg-quarantined-claim-path-desc" class="study-fig-fit" font-family="system-ui, sans-serif">
+  <title id="study-svg-quarantined-claim-path-title">The evidence gate sees the source of the claim</title>
+  <desc id="study-svg-quarantined-claim-path-desc">The reader can faithfully extract a false assertion. Completion requires a qualifying result from the protected runner. README excerpt: Send the isolated excerpt and extraction question to a permitted reader. Then Quarantined reader: Return the claim in a checked schema; the host attaches its source ID. Then Planner: Use the attributed claim to decide what to investigate. Then Protected test runner: Produce a result tied to the current task and workspace revision. Then Completion gate: Require the qualifying runner result before crediting a test pass.</desc>
+  <g font-family="ui-monospace, monospace">
+  <rect x="3" y="3" width="338" height="94" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="27" font-size="15" font-weight="700" fill="var(--fg, #31251d)">README excerpt</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="47">Send the isolated excerpt and</tspan>
+    <tspan x="19" y="64">extraction question to a permitted</tspan>
+    <tspan x="19" y="81">reader.</tspan></text>
+  <path d="M172 101v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="121" width="338" height="94" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="145" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Quarantined reader</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="165">Return the claim in a checked</tspan>
+    <tspan x="19" y="182">schema; the host attaches its source</tspan>
+    <tspan x="19" y="199">ID.</tspan></text>
+  <path d="M172 219v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="239" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="263" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Planner</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="283">Use the attributed claim to decide</tspan>
+    <tspan x="19" y="300">what to investigate.</tspan></text>
+  <path d="M172 320v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="340" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="364" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Protected test runner</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="384">Produce a result tied to the current</tspan>
+    <tspan x="19" y="401">task and workspace revision.</tspan></text>
+  <path d="M172 421v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="441" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="465" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Completion gate</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="485">Require the qualifying runner result</tspan>
+    <tspan x="19" y="502">before crediting a test pass.</tspan></text>
+  </g>
+</svg>

@@ -1,0 +1,61 @@
+---
+title: "Where a latitude lands on paper"
+date: "2026-12-01T00:00:00.000Z"
+description: "Project a latitude circle onto a flat map and measure its radius."
+labels: maths,geometry,cartography
+draft: true
+release: false
+heroImage: /blog/where-a-latitude-lands-on-paper/hero.webp
+takeaways:
+  - "A straight line from the pole locates each point on the map."
+  - "Projected size depends on which latitude you choose."
+  - "The north pole has no finite image in this construction."
+---
+
+A parallel at thirty degrees north has the same circumference on a globe as its partner at thirty degrees south. Project the two onto a sheet through the equator and the northern circle has three times the radius of the southern one. The globe has kept its symmetry. The viewpoint has picked a side.
+
+## Put the eye at the north pole
+
+Take a unit sphere and put the map in its equatorial plane. Draw a line from the north pole through a point on the chosen latitude. Continue the line, in either direction as needed, until it meets the paper. As the point travels east, rotational symmetry makes its image trace a circle.
+
+<Equation id="eqn:sphere-to-plane-1" number="1" caption="Radius and height of a latitude circle on the unit sphere." latex="r=\cos\phi,\qquad y=\sin\phi">
+
+$$
+r=\cos\phi,\qquad y=\sin\phi
+$$
+
+</Equation>
+
+<Equation id="eqn:sphere-to-plane-2" number="2" caption="Line parameter at which a ray from the north pole reaches the equatorial plane." latex="s=1/(1-\sin\phi)">
+
+$$
+s=1/(1-\sin\phi)
+$$
+
+</Equation>
+
+
+The parameter $s$ is zero at the pole and one at the point on the sphere. A northern point lies above the paper, so the ray has to keep going after passing through it. For a southern point the ray reaches the paper first.
+
+![A line through the pole connects a latitude to its projected circle](./hero.webp)
+
+<SpatialLab slug="sphere-to-plane" />
+
+## Measure a pair of circles
+
+Multiply the latitude circle’s radius by the line parameter. At the equator the factor is one. The equator already lies in the map plane, so the two circles coincide.
+
+<Equation id="eqn:sphere-to-plane-3" number="3" caption="Radius of the projected latitude in units of sphere radius." latex="R=\cos\phi/(1-\sin\phi)">
+
+$$
+R=\cos\phi/(1-\sin\phi)
+$$
+
+</Equation>
+
+
+Both thirty-degree circles have radius about 0.866 on the sphere. The northern image has radius about 1.732 and the southern image about 0.577. Switch between the two presets while keeping the camera still. The sphere stays the same size throughout.
+
+Some drawings put the paper tangent to the south pole. That moves the paper twice as far from the eye and doubles every projected length. Ratios between the two circles survive the change. Comparing numerical coordinates between two diagrams requires knowing which plane each author used.
+
+[Open the Stereographic projection Lab](/lab/sphere-to-plane/) · [Stereographic projection](https://mathworld.wolfram.com/StereographicProjection.html)

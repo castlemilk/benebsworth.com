@@ -1,0 +1,20 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Follow the wavevector": {
+      "figure": "./tilt.svg",
+      "teaches": "Read the swing from the rotation of a plane Kelvin harmonic.",
+      "source": "https://journals.aps.org/prfluids/abstract/10.1103/PhysRevFluids.1.043603"
+    },
+    "Measure the energy and enstrophy separately": {
+      "figure": "./swing.svg",
+      "teaches": "Separate the viscous amplitude loss from growth due to velocity inversion.",
+      "source": "https://doi.org/10.1140/epjp/i2017-11659-5"
+    },
+    "Optimise the initial tilt": {
+      "figure": "./diffusion.svg",
+      "teaches": "Distinguish gain at alignment from a maximum over time or initial data.",
+      "source": "Differentiate the one-mode gain in Equation 3 with τ=a."
+    }
+  }
+}

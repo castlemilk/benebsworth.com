@@ -1,6 +1,5 @@
 @layer ui-sdk;
 @import "tailwindcss";
-@import "@ui-sdk/core/web.css" layer(components);
 @import "tw-animate-css";
 @import "../components/gamma/controls.css";
 @import "../components/gamma/action-menu.css";

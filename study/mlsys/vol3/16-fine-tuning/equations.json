@@ -1,0 +1,160 @@
+[
+ {
+  "id": "invocation-expansion",
+  "number": 1,
+  "title": "Per-invocation storage expansion",
+  "latex": "E = \\frac{\\sum_{i=1}^{H} L_i}{L_H} = \\frac{H+1}{2}",
+  "caption": "When each of H invocations must be serialized as its own example and delivered prefixes grow by a constant increment, the stored volume of separate examples exceeds a single transcript by (H+1)/2. Over 30 turns the expansion is 15.5 times.",
+  "symbols": [
+   {
+    "symbol": "E",
+    "name": "expansion factor",
+    "meaning": "ratio of total stored tokens across separate invocation examples to the tokens in one final transcript"
+   },
+   {
+    "symbol": "H",
+    "name": "horizon",
+    "meaning": "number of invocations in the episode"
+   },
+   {
+    "symbol": "L_i",
+    "name": "prefix length",
+    "meaning": "delivered token count of the i-th invocation's prefix"
+   }
+  ]
+ },
+ {
+  "id": "target-dilution",
+  "number": 2,
+  "title": "All-token dilution of selected targets",
+  "latex": "D = \\frac{N - 1}{T_{\\mathrm{sel}}}",
+  "caption": "An unmasked causal mean divides by every prediction term, so each selected target's coefficient is diluted by the ratio of prediction positions to selected targets. In the 16,384-token inventory with 800 selected targets the dilution is 20.5 times.",
+  "symbols": [
+   {
+    "symbol": "D",
+    "name": "dilution factor",
+    "meaning": "how many times smaller each selected target's coefficient is under an all-token mean than under a selected-target mean"
+   },
+   {
+    "symbol": "N",
+    "name": "sequence length",
+    "meaning": "total tokens in the serialized example; the first position has no preceding prediction, giving N\u22121 terms"
+   },
+   {
+    "symbol": "T_{\\mathrm{sel}}",
+    "name": "selected targets",
+    "meaning": "policy-generated token positions admitted to the training loss"
+   }
+  ]
+ },
+ {
+  "id": "token-average-weight",
+  "number": 3,
+  "title": "Example weight under token averaging",
+  "latex": "w_i = \\frac{T_i}{\\sum_j T_j}",
+  "caption": "Token averaging weights each example mean by its share of selected targets. With 8,192 targets in one example and 256 in another, the first carries 96.97 percent of the weight; example averaging would give each 50 percent.",
+  "symbols": [
+   {
+    "symbol": "w_i",
+    "name": "example weight",
+    "meaning": "influence of example i's mean on the batch objective"
+   },
+   {
+    "symbol": "T_i",
+    "name": "target count",
+    "meaning": "selected target tokens in example i"
+   }
+  ]
+ },
+ {
+  "id": "packing-occupancy",
+  "number": 4,
+  "title": "Buffer occupancy",
+  "latex": "\\eta = \\frac{\\text{stored positions}}{\\text{allocated positions}}",
+  "caption": "Occupancy quantifies the padding saved by a buffer layout. Per-example 32,768-position buffers reach 19.1 percent on the eight-example batch; two packed buffers reach 76.6 percent, using four times fewer allocated positions.",
+  "symbols": [
+   {
+    "symbol": "\\eta",
+    "name": "occupancy",
+    "meaning": "fraction of allocated buffer positions that hold real tokens rather than padding"
+   }
+  ]
+ },
+ {
+  "id": "imitation-bounds",
+  "number": 5,
+  "title": "Finite-horizon imitation bounds",
+  "latex": "\\text{ref: } \\min(H,\\, H^2\\varepsilon) \\qquad \\text{learner: } \\min(H,\\, uH\\varepsilon)",
+  "caption": "Disagreement measured on reference prefixes gives the quadratic bound; disagreement on learner-visited states with bounded recovery cost gives the linear one. At H = 30, \u03b5 = 0.02 and u = 1 the guarantees are 18 versus 0.6 cost units, a 30-fold gap.",
+  "symbols": [
+   {
+    "symbol": "H",
+    "name": "horizon",
+    "meaning": "number of decisions in the episode, each costing between zero and one"
+   },
+   {
+    "symbol": "\\varepsilon",
+    "name": "disagreement rate",
+    "meaning": "per-step probability of diverging from the reference action on the applicable state distribution"
+   },
+   {
+    "symbol": "u",
+    "name": "deviation disadvantage",
+    "meaning": "bound on the additional cost of one deviation followed by reference recovery"
+   }
+  ]
+ },
+ {
+  "id": "dpo-pair-loss",
+  "number": 6,
+  "title": "Preference pair loss",
+  "latex": "\\mathcal{L} = -\\ln \\sigma(z), \\quad z = \\beta\\,(s_w - s_l), \\quad s = \\ln \\pi - \\ln \\pi_{\\mathrm{ref}}",
+  "caption": "DPO contrasts reference-relative log-probability scores over selected spans. At \u03b2 = 0.2 with scores +2 and \u22121 the margin is 0.6, the logistic score 0.646, and the gradient coefficient \u03b2\u03c3(\u2212z) is 0.0709, down from 0.1 at zero margin.",
+  "symbols": [
+   {
+    "symbol": "z",
+    "name": "margin",
+    "meaning": "scaled difference between the preferred and dispreferred reference-relative scores"
+   },
+   {
+    "symbol": "\\beta",
+    "name": "temperature",
+    "meaning": "hyperparameter scaling how sharply the pair loss responds to the score gap"
+   },
+   {
+    "symbol": "s_w, s_l",
+    "name": "reference-relative scores",
+    "meaning": "selected policy log-probability sums minus frozen reference sums for the preferred and dispreferred continuations"
+   },
+   {
+    "symbol": "\\sigma",
+    "name": "logistic function",
+    "meaning": "maps the margin to the pairwise discrimination score"
+   }
+  ]
+ },
+ {
+  "id": "adapter-state",
+  "number": 7,
+  "title": "Resident parameter state",
+  "latex": "B = 16\\,P_{\\mathrm{train}} + 2\\,P_{\\mathrm{frozen}}",
+  "caption": "Under the mixed-precision convention each trained parameter carries 16 bytes (weight, gradient, master, two moments) while frozen parameters carry only their 2-byte weight. The rank-16 adapter's 8.4 million parameters cost 134.22 MB against the frozen base's 16 GB: 16.13 GB total versus 128 GB for the full update.",
+  "symbols": [
+   {
+    "symbol": "B",
+    "name": "resident bytes",
+    "meaning": "parameter-associated memory, excluding activations and other run overhead"
+   },
+   {
+    "symbol": "P_{\\mathrm{train}}",
+    "name": "trained parameters",
+    "meaning": "entries receiving gradients and optimizer state"
+   },
+   {
+    "symbol": "P_{\\mathrm{frozen}}",
+    "name": "frozen parameters",
+    "meaning": "base entries that stay fixed and retain only their inference weight"
+   }
+  ]
+ }
+]

@@ -1,0 +1,13 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Look at the right edge": {
+      "figure": "./hero.webp",
+      "teaches": "Equal in-phase voltages draw a diagonal in XY mode.",
+      "source": "https://mathworld.wolfram.com/LissajousCurve.html"
+    },
+    "Trace one full cycle": {
+      "proseOnly": "The right edge gives a numerical phase check. The worked example uses the equations beside the text."
+    }
+  }
+}

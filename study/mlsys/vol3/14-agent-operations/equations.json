@@ -1,0 +1,82 @@
+[
+ {
+  "id": "critical-path-sum",
+  "number": 1,
+  "title": "Elapsed time on the critical path",
+  "latex": "T_{\\mathrm{wall}} = T_{\\mathrm{crit}} + T_{\\mathrm{gap}} \\neq \\textstyle\\sum_{i} d_i",
+  "caption": "Elapsed time is the longest chain of dependent work plus anything the spans do not explain. Summing leaf durations double-counts overlapping branches: the illustrative trial sums to 13.2 s against an 11.7 s wall, of which the critical path explains 11.2 s.",
+  "symbols": [
+   {"symbol": "T_{\\mathrm{wall}}", "name": "elapsed time", "meaning": "first start to last finish, measured on one clock"},
+   {"symbol": "T_{\\mathrm{crit}}", "name": "critical path", "meaning": "duration of the longest chain of dependent operations"},
+   {"symbol": "T_{\\mathrm{gap}}", "name": "unattributed time", "meaning": "elapsed time no recorded span explains"},
+   {"symbol": "\\textstyle\\sum_{i} d_i", "name": "leaf-duration sum", "meaning": "sum of recorded span durations, which counts overlapping branches twice"}
+  ]
+ },
+ {
+  "id": "head-miss-probability",
+  "number": 2,
+  "title": "Head-sampling miss probability",
+  "latex": "P_{\\mathrm{miss}} = (1 - \\theta)^{k}",
+  "caption": "Head sampling decides before outcomes are known, so each occurrence of a failure mode survives independently with probability theta. A mode occurring 5 times at a 10 percent sample leaves no detailed trace 59 percent of the time; at 50 occurrences the miss falls to half a percent.",
+  "symbols": [
+   {"symbol": "P_{\\mathrm{miss}}", "name": "miss probability", "meaning": "chance that zero detailed traces of the mode survive"},
+   {"symbol": "\\theta", "name": "sampling probability", "meaning": "independent inclusion probability per trial, decided at admission"},
+   {"symbol": "k", "name": "occurrences", "meaning": "number of times the failure mode occurs in the run population"}
+  ]
+ },
+ {
+  "id": "wilson-zero-upper",
+  "number": 3,
+  "title": "Wilson upper bound after zero failures",
+  "latex": "u = \\frac{z^{2}}{n + z^{2}}",
+  "caption": "With zero failures in n continuations, the nominal two-sided 95 percent Wilson upper endpoint simplifies to z squared over n plus z squared: about 16 percent at 20 clean runs. Pushing it below 5 percent takes 73 consecutive clean runs, and the bound still describes only the continuation setup.",
+  "symbols": [
+   {"symbol": "u", "name": "upper endpoint", "meaning": "upper confidence limit on the failure probability"},
+   {"symbol": "z", "name": "normal quantile", "meaning": "1.96 for a nominal two-sided 95 percent interval"},
+   {"symbol": "n", "name": "clean runs", "meaning": "consecutive continuations with zero observed failures"}
+  ]
+ },
+ {
+  "id": "js-divergence",
+  "number": 4,
+  "title": "Jensen–Shannon divergence",
+  "latex": "\\mathrm{JS} = \\tfrac{1}{2} D_{\\mathrm{KL}}(P \\Vert M) + \\tfrac{1}{2} D_{\\mathrm{KL}}(Q \\Vert M)",
+  "caption": "Each distribution is compared with their midpoint M = (P + Q)/2, so the ratio inside the logarithm never exceeds 2 and the divergence is symmetric and bounded by ln 2. A plainly visible shift from 70/30 to 50/50 test-versus-other calls measures only 0.021 nats, 3 percent of the maximum.",
+  "symbols": [
+   {"symbol": "\\mathrm{JS}", "name": "drift measure", "meaning": "symmetric divergence between two tool-call distributions, in nats"},
+   {"symbol": "P,\\ Q", "name": "call distributions", "meaning": "baseline and candidate shares over the same tool categories"},
+   {"symbol": "M", "name": "midpoint", "meaning": "the equally weighted mixture (P + Q)/2"},
+   {"symbol": "D_{\\mathrm{KL}}", "name": "KL divergence", "meaning": "expected log-ratio between two distributions; zero only when they match"}
+  ]
+ },
+ {
+  "id": "sprt-score",
+  "number": 5,
+  "title": "Sequential probability ratio score",
+  "latex": "\\begin{aligned} \\Lambda_n &= k_n \\ln\\tfrac{p_1}{p_0} + (n - k_n) \\ln\\tfrac{1 - p_1}{1 - p_0} \\\\ u &= \\ln\\tfrac{1 - \\beta}{\\alpha}, \\quad \\ell = \\ln\\tfrac{\\beta}{1 - \\alpha} \\end{aligned}",
+  "caption": "Each labeled task moves one score: a success adds minus 0.1823 and a failure plus 0.9163 at the reference hypotheses. Crossing the upper boundary selects the degradation and holds the release; crossing the lower one rejects that particular degradation; between them, keep sampling.",
+  "symbols": [
+   {"symbol": "\\Lambda_n", "name": "log-likelihood ratio", "meaning": "accumulated evidence favoring the degraded hypothesis after n labels"},
+   {"symbol": "k_n", "name": "accepted count", "meaning": "accepted tasks among the first n labeled candidate tasks"},
+   {"symbol": "p_0,\\ p_1", "name": "hypotheses", "meaning": "healthy acceptance probability 0.90 against a specified degradation 0.75; both are design inputs"},
+   {"symbol": "u,\\ \\ell", "name": "decision boundaries", "meaning": "Wald's approximate log boundaries, +4.5539 and -2.9857 at alpha 0.01 and beta 0.05"},
+   {"symbol": "\\alpha,\\ \\beta", "name": "error targets", "meaning": "false-hold and missed-degradation probabilities chosen before data"}
+  ]
+ },
+ {
+  "id": "release-gate",
+  "number": 6,
+  "title": "The conjunctive release gate",
+  "latex": "\\begin{aligned} S = &\\,\\mathbb{1}[L_{\\Delta} > -\\delta_{\\mathrm{tol}}] \\wedge \\mathbb{1}[G_c \\ge (1-\\tau) G_b] \\\\ &\\wedge\\, \\mathbb{1}[T_c \\le D] \\wedge \\mathbb{1}[V_c = 0] \\end{aligned}",
+  "caption": "Promotion requires every declared predicate at once: the paired lower bound clears the tolerance, goodput holds within tolerance, tail completion meets the deadline, and violations are zero. A regression in any property the conjunction does not measure passes straight through it, which is how the 2025 sycophancy regression shipped.",
+  "symbols": [
+   {"symbol": "S", "name": "ship decision", "meaning": "1 only when every predicate holds; a single failure returns 0"},
+   {"symbol": "L_{\\Delta}", "name": "paired lower bound", "meaning": "lower endpoint of the candidate-minus-baseline acceptance interval"},
+   {"symbol": "\\delta_{\\mathrm{tol}}", "name": "tolerance", "meaning": "declared acceptable loss in acceptance, fixed before data"},
+   {"symbol": "G_c,\\ G_b", "name": "goodput", "meaning": "candidate and baseline accepted tasks per unit time at comparable load"},
+   {"symbol": "\\tau", "name": "goodput tolerance", "meaning": "permitted relative goodput loss"},
+   {"symbol": "T_c", "name": "tail completion", "meaning": "empirical tail completion time of the candidate cohort"},
+   {"symbol": "V_c", "name": "violation count", "meaning": "verified safety or contract violations; must be zero, and zero observed is not zero risk"}
+  ]
+ }
+]

@@ -1,3 +1,7 @@
+---
+openingQuestion: "A voice-assistant model is 95% accurate in the lab. In the field its answer crosses a phone, a network and a datacenter, and arrives after the user has stopped waiting. Was the model wrong?"
+---
+
 # Study packet: Vol I, Ch 1: Introduction
 
 Book: *Machine Learning Systems*, Vijay Janapa Reddi (mlsysbook.ai, CC-BY-NC-SA 4.0)

@@ -57,13 +57,110 @@ $$
 
 **Platform returns are linear in model count**
 
-| Production models | Benefit minus platform cost |
-|---|---|
-| 20 models | 0 |
-| 50 models | 3 |
-| 100 models | 8 |
+| Production models | recovered value | platform cost |
+|---|---|---|
+| 1 | 0.1 | 2 |
+| 2 | 0.2 | 2 |
+| 3 | 0.3 | 2 |
+| 4 | 0.4 | 2 |
+| 5 | 0.5 | 2 |
+| 6 | 0.6 | 2 |
+| 7 | 0.7 | 2 |
+| 8 | 0.8 | 2 |
+| 9 | 0.9 | 2 |
+| 10 | 1 | 2 |
+| 11 | 1.1 | 2 |
+| 12 | 1.2 | 2 |
+| 13 | 1.3 | 2 |
+| 14 | 1.4 | 2 |
+| 15 | 1.5 | 2 |
+| 16 | 1.6 | 2 |
+| 17 | 1.7 | 2 |
+| 18 | 1.8 | 2 |
+| 19 | 1.9 | 2 |
+| 20 | 2 | 2 |
+| 21 | 2.1 | 2 |
+| 22 | 2.2 | 2 |
+| 23 | 2.3 | 2 |
+| 24 | 2.4 | 2 |
+| 25 | 2.5 | 2 |
+| 26 | 2.6 | 2 |
+| 27 | 2.7 | 2 |
+| 28 | 2.8 | 2 |
+| 29 | 2.9 | 2 |
+| 30 | 3 | 2 |
+| 31 | 3.1 | 2 |
+| 32 | 3.2 | 2 |
+| 33 | 3.3 | 2 |
+| 34 | 3.4 | 2 |
+| 35 | 3.5 | 2 |
+| 36 | 3.6 | 2 |
+| 37 | 3.7 | 2 |
+| 38 | 3.8 | 2 |
+| 39 | 3.9 | 2 |
+| 40 | 4 | 2 |
+| 41 | 4.1 | 2 |
+| 42 | 4.2 | 2 |
+| 43 | 4.3 | 2 |
+| 44 | 4.4 | 2 |
+| 45 | 4.5 | 2 |
+| 46 | 4.6 | 2 |
+| 47 | 4.7 | 2 |
+| 48 | 4.8 | 2 |
+| 49 | 4.9 | 2 |
+| 50 | 5 | 2 |
+| 51 | 5.1 | 2 |
+| 52 | 5.2 | 2 |
+| 53 | 5.3 | 2 |
+| 54 | 5.4 | 2 |
+| 55 | 5.5 | 2 |
+| 56 | 5.6 | 2 |
+| 57 | 5.7 | 2 |
+| 58 | 5.8 | 2 |
+| 59 | 5.9 | 2 |
+| 60 | 6 | 2 |
+| 61 | 6.1 | 2 |
+| 62 | 6.2 | 2 |
+| 63 | 6.3 | 2 |
+| 64 | 6.4 | 2 |
+| 65 | 6.5 | 2 |
+| 66 | 6.6 | 2 |
+| 67 | 6.7 | 2 |
+| 68 | 6.8 | 2 |
+| 69 | 6.9 | 2 |
+| 70 | 7 | 2 |
+| 71 | 7.1 | 2 |
+| 72 | 7.2 | 2 |
+| 73 | 7.3 | 2 |
+| 74 | 7.4 | 2 |
+| 75 | 7.5 | 2 |
+| 76 | 7.6 | 2 |
+| 77 | 7.7 | 2 |
+| 78 | 7.8 | 2 |
+| 79 | 7.9 | 2 |
+| 80 | 8 | 2 |
+| 81 | 8.1 | 2 |
+| 82 | 8.2 | 2 |
+| 83 | 8.3 | 2 |
+| 84 | 8.4 | 2 |
+| 85 | 8.5 | 2 |
+| 86 | 8.6 | 2 |
+| 87 | 8.7 | 2 |
+| 88 | 8.8 | 2 |
+| 89 | 8.9 | 2 |
+| 90 | 9 | 2 |
+| 91 | 9.1 | 2 |
+| 92 | 9.2 | 2 |
+| 93 | 9.3 | 2 |
+| 94 | 9.4 | 2 |
+| 95 | 9.5 | 2 |
+| 96 | 9.6 | 2 |
+| 97 | 9.7 | 2 |
+| 98 | 9.8 | 2 |
+| 99 | 9.9 | 2 |
+| 100 | 10 | 2 |
 
-*Net annual benefit above a 2 million dollar platform cost, assuming 100 thousand dollars of recovered value per model per year. Break-even sits at 20 models; at 100 models the benefit-cost ratio is 5, a 400 percent net return. Recovered engineering time is capacity value, not automatic cash.*
+*Recovered value grows linearly at \$100k per model-year against a flat \$2M platform cost. The lines cross at 20 models; at 100 models the benefit-cost ratio is 5, a 400 percent net return. Recovered engineering time is capacity value, not automatic cash.*
 
 ### The Registry Is the Dependency Graph
 
@@ -111,6 +208,55 @@ n=\frac{(z_{\alpha}+z_{\beta})^{2}\,2p(1-p)}{\delta^{2}}
 $$
 
 - The chapter's worked cases: detecting a 10 percent relative lift on a 5 percent CTR needs about 30,000 samples per variant, under 2 hours at 1 million requests per day. Detecting 5 percent relative on a 1 percent CTR needs about 621,000 per variant, about 30 hours. **Small effects on rare events are calendar problems** *(why it matters: The experiment design, not the deploy, sets the release schedule.)*.
+
+
+**Small effects on rare events are calendar problems**
+
+| Relative lift to detect (%) | baseline 5% CTR | baseline 1% CTR |
+|---|---|---|
+| 2.000 | 744800 | 3880800 |
+| 2.144 | 648227 | 3377605 |
+| 2.298 | 564176 | 2939656 |
+| 2.463 | 491024 | 2558492 |
+| 2.640 | 427356 | 2226752 |
+| 2.830 | 371944 | 1938025 |
+| 3.034 | 323717 | 1686736 |
+| 3.252 | 281743 | 1468029 |
+| 3.486 | 245211 | 1277681 |
+| 3.736 | 213417 | 1112013 |
+| 4.005 | 185744 | 967827 |
+| 4.293 | 161660 | 842336 |
+| 4.602 | 140699 | 733116 |
+| 4.932 | 122456 | 638058 |
+| 5.287 | 106578 | 555326 |
+| 5.667 | 92759 | 483321 |
+| 6.075 | 80731 | 420652 |
+| 6.512 | 70263 | 366109 |
+| 6.980 | 61153 | 318639 |
+| 7.482 | 53224 | 277323 |
+| 8.020 | 46323 | 241365 |
+| 8.596 | 40316 | 210069 |
+| 9.214 | 35089 | 182831 |
+| 9.877 | 30539 | 159124 |
+| 10.587 | 26579 | 138492 |
+| 11.348 | 23133 | 120535 |
+| 12.164 | 20133 | 104906 |
+| 13.039 | 17523 | 91303 |
+| 13.977 | 15251 | 79465 |
+| 14.982 | 13273 | 69161 |
+| 16.059 | 11552 | 60194 |
+| 17.214 | 10054 | 52389 |
+| 18.451 | 8751 | 45596 |
+| 19.778 | 7616 | 39684 |
+| 21.200 | 6629 | 34538 |
+| 22.725 | 5769 | 30060 |
+| 24.359 | 5021 | 26162 |
+| 26.110 | 4370 | 22770 |
+| 27.988 | 3803 | 19818 |
+| 30.000 | 3310 | 17248 |
+
+*Samples per variant from the chapter's two-proportion formula with detectable relative lift r on the x axis: the inverse-square cost is exact — halving the lift quadruples the sample — and the rarer baseline multiplies it further. The markers are the chapter's worked cases: ~30K per variant for a 10% relative lift on 5% CTR, ~621K for 5% relative on 1% CTR.*
+
 - SUTVA, the assumption that one unit's outcome is unaffected by others' assignments, breaks in social products. In the book's worked example, treatment users' engagement bleeds into control users through shared content; the naive read shows +1.4 minutes while the true effect is +2.9, halved by spillover. Detection looks for treated-neighbor fractions; mitigations include graph cluster randomization, ego-exclusion, switchbacks and geo experiments.
 
 ![One evaluation contract, five evidence planes](https://benebsworth.com/study/vol2/12-ops-scale/diagrams/evaluation-contract.svg)

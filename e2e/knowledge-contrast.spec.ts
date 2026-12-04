@@ -7,7 +7,7 @@ for (const theme of ['light', 'dark'] as const) {
     try {
       await page.goto('/knowledge/')
       await expect(page.locator('html')).toHaveClass(new RegExp(`\\b${theme}\\b`))
-      const captions = page.locator('.kg-console [data-kit="label"]').filter({ hasText: /^(find|layout|zoom)$/i })
+      const captions = page.locator('.kg-console [data-kit="label"]').filter({ hasText: /^\s*(search graph|layout|zoom)\s*$/i })
       await expect(captions).toHaveCount(3)
       const printedControls = captions.or(page.locator('.kg-console [data-kit="slider"] [data-kit="value"]'))
       await expect(printedControls).toHaveCount(4)

@@ -39,7 +39,7 @@ B: Oversubscription prices the cut exactly: a four-to-one spine quarters bisecti
 ::eq[oversubscription]
 
 A: Alternatives trade differently: a sixteen-cubed torus holds the same four thousand ninety-six endpoints with five hundred twelve links crossing the cut versus the fat-tree's two thousand forty-eight, at a twenty-four-hop diameter. Rail-optimized fabrics collapse same-rail traffic from three hops to one.
-::fig[fattree-cut]
+::fig[torus-bisection]
 
 B: Level four, behavior. Lossless Ethernet needs PFC, and a pause frame stops a whole priority class, storms propagate upstream, buffer dependencies deadlock. DCQCN and HPCC mark rates before queues build, and adaptive routing avoids hash collisions. Then incast, the opening case.
 ::fig[incast-cascade]

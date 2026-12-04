@@ -1,3 +1,7 @@
+---
+openingQuestion: "On day 153 of the project, someone writes down for the first time that the target device has 500 MB of memory. The model already needs 620. Everything until that day was green. What did the sentence cost?"
+---
+
 # ML Lifecycle: Study Packet
 
 *Working through Machine Learning Systems (Reddi, Harvard CS249r, mlsysbook.ai, CC-BY-NC-SA 4.0).

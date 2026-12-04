@@ -1,0 +1,65 @@
+---
+title: "Moving one handle on a cubic Bézier"
+date: "2026-12-01T00:00:00.000Z"
+description: "Build a cubic curve from three rounds of interpolation."
+labels: maths,graphics,curves,algorithms
+draft: true
+release: false
+heroImage: /blog/moving-one-handle-on-a-cubic-bezier/hero.webp
+takeaways:
+  - "Four control points determine the cubic."
+  - "Three rounds of linear interpolation locate a point on it."
+  - "At t = 0.5 the first handle has weight 3/8."
+---
+
+A drawing tool gives you two anchors and two handles for a cubic segment. Lift the first handle by a unit and the middle of the curve rises by three eighths of a unit. You can calculate that fraction with a ruler and three rounds of midpoints.
+
+## Build the point under the cursor
+
+Start with the four corners of the control polygon. Choose a fraction $t$ and mark it along each of the three edges, measuring from the first endpoint towards the second. Join the three marks in order. Repeat on the two new segments, then once more on the remaining segment.
+
+<Equation id="eqn:bezier-handles-1" number="1" caption="One interpolation step between two points." latex="L(A,B,t)=(1-t)A+tB">
+
+$$
+L(A,B,t)=(1-t)A+tB
+$$
+
+</Equation>
+
+
+The last mark belongs to the cubic. Sweep $t$ across the interval and it draws the curve you see in the editor. The handles can sit well away from that curve. Their job is to place the intermediate segments.
+
+![Three interpolation levels locate a point on the cubic curve](./hero.webp)
+
+<SpatialLab slug="bezier-handles" />
+
+## Lift the handle and keep the anchors fixed
+
+Set the timeline halfway. Each interpolation is now a midpoint, so each final weight is a count of how many routes the original point took through the averaging steps. The inside points arrive along three routes each.
+
+![At the midpoint the four control points contribute 12.5%, 37.5%, 37.5% and 12.5%. The curve height is 0.225 units.](./measurement.svg)
+
+Choose **Midpoint**, then switch from **High handle** to **Level handle**. The four weights stay fixed while the reported height falls.
+
+<Equation id="eqn:bezier-handles-2" number="2" caption="Three rounds of midpoint averaging give these four weights." latex="B(1/2)=(P_0+3P_1+3P_2+P_3)/8">
+
+$$
+B(1/2)=(P_0+3P_1+3P_2+P_3)/8
+$$
+
+</Equation>
+
+<Equation id="eqn:bezier-handles-3" number="3" caption="Vertical displacement at the halfway parameter when only the first handle moves." latex="\Delta B_y(1/2)=3\Delta P_{1y}/8">
+
+$$
+\Delta B_y(1/2)=3\Delta P_{1y}/8
+$$
+
+</Equation>
+
+
+With both anchors at height zero, a second handle at −1 and the first handle at 1.6, the middle height is 0.225. Move the first handle to zero. The height falls to −0.375, a change of 0.6 for a handle movement of 1.6.
+
+Both anchors stay put throughout the edit. The tangent at the first anchor changes because its direction follows the first edge of the control polygon. Scrubbing at constant speed in the Lab advances $t$ uniformly. A pen plotter that needs a constant drawing speed would also have to account for distance along the curve.
+
+[Open the Bézier handles Lab](/lab/bezier-handles/) · [De Casteljau’s algorithm](https://pages.mtu.edu/~shene/COURSES/cs3621/NOTES/spline/Bezier/de-casteljau.html)

@@ -40,13 +40,55 @@ At 10,000 devices the fleet expects at least one silent error in more than half 
 
 **One device is rare; a fleet is routine**
 
-| independent devices | P(>= 1) per hour at p = 10^-4 |
+| Independent devices | P(≥1) per hour |
 |---|---|
-| 100 devices | 0.01 |
-| 1,000 devices | 0.095 |
-| 10,000 devices | 0.632 |
+| 100 | 0.01 |
+| 111 | 0.011 |
+| 123.3 | 0.0123 |
+| 136.9 | 0.0136 |
+| 152 | 0.0151 |
+| 168.8 | 0.0167 |
+| 187.4 | 0.0186 |
+| 208.1 | 0.0206 |
+| 231 | 0.0228 |
+| 256.5 | 0.0253 |
+| 284.8 | 0.0281 |
+| 316.2 | 0.0311 |
+| 351.1 | 0.0345 |
+| 389.9 | 0.0382 |
+| 432.9 | 0.0424 |
+| 480.6 | 0.0469 |
+| 533.7 | 0.052 |
+| 592.6 | 0.0575 |
+| 657.9 | 0.0637 |
+| 730.5 | 0.0705 |
+| 811.1 | 0.0779 |
+| 900.6 | 0.0861 |
+| 1000 | 0.0952 |
+| 1110 | 0.1051 |
+| 1233 | 0.116 |
+| 1369 | 0.1279 |
+| 1520 | 0.141 |
+| 1688 | 0.1553 |
+| 1874 | 0.1709 |
+| 2081 | 0.1878 |
+| 2310 | 0.2063 |
+| 2565 | 0.2263 |
+| 2848 | 0.2478 |
+| 3162 | 0.2711 |
+| 3511 | 0.2961 |
+| 3899 | 0.3229 |
+| 4329 | 0.3514 |
+| 4806 | 0.3816 |
+| 5337 | 0.4136 |
+| 5926 | 0.4471 |
+| 6579 | 0.4821 |
+| 7305 | 0.5184 |
+| 8111 | 0.5557 |
+| 9006 | 0.5937 |
+| 1e+04 | 0.6321 |
 
-*Probability of at least one silent-corruption event per hour, computed from the fleet formula at residual rate p = 10^-4 per device-hour. At 10,000 devices the fleet expects an event in more than half of all hours: per-device reliability becomes a coordination cost.*
+*Probability of at least one silent-corruption event per hour, computed from the fleet formula at residual rate p = 10⁻⁴ per device-hour. Even odds arrive near 7,000 devices; at 10,000 the fleet expects an event in more than half of all hours: per-device reliability becomes a coordination cost.*
 
 The same multiplication governs training. A large run reads its full weight footprint every step, so a corrupted resident value participates in every subsequent update until something detects it. Quantization, pruning, and distillation complicate the picture further: **a smaller model is not automatically a more reliable one.** Compression can shrink the robustness margin, the slack the network has to absorb perturbations before behavior changes, even when clean accuracy holds.
 

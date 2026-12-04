@@ -4,7 +4,10 @@ source: "Machine Learning Systems, Vijay Janapa Reddi (Harvard CS249r), CC-BY-NC
 book_url: "https://mlsysbook.ai/vol1/09_data_selection/09_data_selection.html"
 canonical_url: "https://benebsworth.com/study/vol1/09-data-selection/"
 ---
+
 # Data Selection: Study Packet
+
+Faster silicon, better kernels, tighter efficiency — every optimization so far shrank the denominator. Data selection is the only lever that shrinks the numerator: delete data, keep the accuracy. What is the catch?
 
 *Working through Machine Learning Systems (Reddi, Harvard CS249r, mlsysbook.ai, CC-BY-NC-SA 4.0).
 Chapter 9 of Volume I: the data wall, the information-compute ratio, the selection inequality, deduplication and coresets, curriculum and active learning, the unlabeled-data levers, and the engineering tax selection charges the data path.*
@@ -66,10 +69,46 @@ Every optimization so far in this book moved the denominator -- faster silicon, 
 
 | dataset size relative to first corpus | marginal ICR (normalized) |
 |---|---|
-| 1x | 1 |
-| 2x | 0.5 |
-| 4x | 0.25 |
-| 8x | 0.125 |
+| 1.00 | 1 |
+| 1.00 | 1 |
+| 1.00 | 1 |
+| 1.00 | 1 |
+| 1.00 | 1 |
+| 1.00 | 1 |
+| 1.00 | 1 |
+| 1.00 | 1 |
+| 2.00 | 0.5 |
+| 2.00 | 0.5 |
+| 2.00 | 0.5 |
+| 2.00 | 0.5 |
+| 2.00 | 0.5 |
+| 2.00 | 0.5 |
+| 2.00 | 0.5 |
+| 2.00 | 0.5 |
+| 2.00 | 0.5 |
+| 2.00 | 0.5 |
+| 3.00 | 0.3333 |
+| 3.00 | 0.3333 |
+| 3.00 | 0.3333 |
+| 3.00 | 0.3333 |
+| 3.00 | 0.3333 |
+| 3.00 | 0.3333 |
+| 4.00 | 0.25 |
+| 4.00 | 0.25 |
+| 4.00 | 0.25 |
+| 4.00 | 0.25 |
+| 4.00 | 0.25 |
+| 5.00 | 0.2 |
+| 5.00 | 0.2 |
+| 5.00 | 0.2 |
+| 6.00 | 0.1667 |
+| 6.00 | 0.1667 |
+| 6.00 | 0.1667 |
+| 6.00 | 0.1667 |
+| 7.00 | 0.1429 |
+| 7.00 | 0.1429 |
+| 8.00 | 0.125 |
+| 8.00 | 0.125 |
 
 *The chapter's illustrative model: marginal ICR ~ 1/(O_sample x D). Each doubling of consumed data halves what the next FLOP learns -- the frontier bends down, which is why pruning repeats beats buying more corpus at the margin.*
 
@@ -223,14 +262,60 @@ $$
 
 **Dedup savings accumulating against a fixed setup cost**
 
-| campaign runs reusing the pipeline | gross savings ($k) |
-|---|---|
-| 1 run | 6 |
-| 5 runs | 30 |
-| 10 runs | 60 |
-| 50 runs | 300 |
+| Campaign runs reusing the pipeline | gross savings | setup cost |
+|---|---|---|
+| 1 | 6 | 30 |
+| 2 | 12 | 30 |
+| 3 | 18 | 30 |
+| 4 | 24 | 30 |
+| 5 | 30 | 30 |
+| 6 | 36 | 30 |
+| 7 | 42 | 30 |
+| 8 | 48 | 30 |
+| 9 | 54 | 30 |
+| 10 | 60 | 30 |
+| 11 | 66 | 30 |
+| 12 | 72 | 30 |
+| 13 | 78 | 30 |
+| 14 | 84 | 30 |
+| 15 | 90 | 30 |
+| 16 | 96 | 30 |
+| 17 | 102 | 30 |
+| 18 | 108 | 30 |
+| 19 | 114 | 30 |
+| 20 | 120 | 30 |
+| 21 | 126 | 30 |
+| 22 | 132 | 30 |
+| 23 | 138 | 30 |
+| 24 | 144 | 30 |
+| 25 | 150 | 30 |
+| 26 | 156 | 30 |
+| 27 | 162 | 30 |
+| 28 | 168 | 30 |
+| 29 | 174 | 30 |
+| 30 | 180 | 30 |
+| 31 | 186 | 30 |
+| 32 | 192 | 30 |
+| 33 | 198 | 30 |
+| 34 | 204 | 30 |
+| 35 | 210 | 30 |
+| 36 | 216 | 30 |
+| 37 | 222 | 30 |
+| 38 | 228 | 30 |
+| 39 | 234 | 30 |
+| 40 | 240 | 30 |
+| 41 | 246 | 30 |
+| 42 | 252 | 30 |
+| 43 | 258 | 30 |
+| 44 | 264 | 30 |
+| 45 | 270 | 30 |
+| 46 | 276 | 30 |
+| 47 | 282 | 30 |
+| 48 | 288 | 30 |
+| 49 | 294 | 30 |
+| 50 | 300 | 30 |
 
-*The book's worked dedup pipeline: gross saving is \$6k per run against a fixed \$30k setup. The bar reaches the cost at five runs; net ROI is therefore negative at one run, break-even at five, and positive after that (+100% at ten runs in the worked accounting).*
+*The book's worked dedup pipeline: gross saving is \$6k per run against a fixed \$30k setup. The lines cross at five runs; net ROI is therefore negative at one run, break-even at five, and positive after that (+100% at ten runs in the worked accounting).*
 
 ### Fallacies and pitfalls
 

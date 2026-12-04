@@ -1,0 +1,16 @@
+<svg id="cascade-funnel" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" class="study-fig-fit" role="img" aria-label="Funnel of one hundred thousand tasks through three cascade tiers accepting ninety nine thousand four hundred for nine hundred ninety two dollars" aria-labelledby="cascade-funnel-t"><style>.dark #cascade-funnel [fill="#202d3a"] { fill:#d7e2ef }
+.dark #cascade-funnel [stroke="#202d3a"] { stroke:#d7e2ef }
+.dark #cascade-funnel [fill="#236358"] { fill:#74cdb0 }
+.dark #cascade-funnel [stroke="#236358"] { stroke:#74cdb0 }
+.dark #cascade-funnel [fill="#49637a"] { fill:#9db4c8 }
+.dark #cascade-funnel [stroke="#49637a"] { stroke:#9db4c8 }
+.dark #cascade-funnel [fill="#65538d"] { fill:#b5a6e8 }
+.dark #cascade-funnel [stroke="#65538d"] { stroke:#b5a6e8 }
+.dark #cascade-funnel [fill="#8699aa"] { fill:#8ba0b3 }
+.dark #cascade-funnel [stroke="#8699aa"] { stroke:#8ba0b3 }
+.dark #cascade-funnel [fill="#984720"] { fill:#d98b5f }
+.dark #cascade-funnel [stroke="#984720"] { stroke:#d98b5f }
+.dark #cascade-funnel [fill="#a33d33"] { fill:#df8278 }
+.dark #cascade-funnel [stroke="#a33d33"] { stroke:#df8278 }
+.dark #cascade-funnel [fill="#f4f7fa"] { fill:#161e26 }
+.dark #cascade-funnel [stroke="#f4f7fa"] { stroke:#161e26 }</style><title id="cascade-funnel-t">Three-tier cascade funnel</title><rect x="0" y="0" width="340" height="190" rx="10" fill="#f4f7fa"/><text x="170" y="15" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#202d3a" font-weight="600">the cascade: cheaper money, costlier time</text><rect x="20" y="34" width="150.0" height="20" rx="2" fill="#49637a"/><text x="176.0" y="44" text-anchor="start" font-family="sans-serif" font-size="7" fill="#202d3a">100,000 tasks enter tier 1 ($0.0004)</text><text x="176.0" y="53" text-anchor="start" font-family="sans-serif" font-size="7" fill="#49637a">60,000 accepted</text><rect x="20" y="64" width="60.0" height="20" rx="2" fill="#236358"/><text x="86.0" y="74" text-anchor="start" font-family="sans-serif" font-size="7" fill="#202d3a">40,000 reach tier 2 ($0.002)</text><text x="86.0" y="83" text-anchor="start" font-family="sans-serif" font-size="7" fill="#236358">28,000 accepted</text><rect x="20" y="94" width="18.0" height="20" rx="2" fill="#65538d"/><text x="44.0" y="104" text-anchor="start" font-family="sans-serif" font-size="7" fill="#202d3a">12,000 reach tier 3 ($0.06)</text><text x="44.0" y="113" text-anchor="start" font-family="sans-serif" font-size="7" fill="#65538d">11,400 accepted</text><text x="20" y="132" text-anchor="start" font-family="sans-serif" font-size="7" fill="#a33d33">600 unresolved fall out</text><rect x="20" y="138" width="152" height="44" rx="4" fill="none" stroke="#202d3a" stroke-width="1"/><text x="28" y="152" text-anchor="start" font-family="sans-serif" font-size="8" fill="#236358">99,400 accepted for $992</text><text x="28" y="164" text-anchor="start" font-family="sans-serif" font-size="7.5" fill="#202d3a">$0.00998 per accepted, 6.3x cheaper than direct</text><text x="28" y="176" text-anchor="start" font-family="sans-serif" font-size="7.5" fill="#984720">but all-tiers tail: 6.75 s vs 4.9 s direct</text><text x="240" y="158" text-anchor="start" font-family="sans-serif" font-size="7.5" fill="#8699aa">direct: 97,000 for $6,100</text></svg>

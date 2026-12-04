@@ -1,3 +1,7 @@
+---
+openingQuestion: "Faster silicon, better kernels, tighter efficiency — every optimization so far shrank the denominator. Data selection is the only lever that shrinks the numerator: delete data, keep the accuracy. What is the catch?"
+---
+
 # Data Selection: Study Packet
 
 *Working through Machine Learning Systems (Reddi, Harvard CS249r, mlsysbook.ai, CC-BY-NC-SA 4.0).

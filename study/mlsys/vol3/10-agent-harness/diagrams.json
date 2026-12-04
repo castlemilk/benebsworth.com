@@ -1,0 +1,50 @@
+[
+ {
+  "id": "turn-dispatch-boundaries",
+  "title": "Dispatch boundaries inside one turn",
+  "caption": "The harness assembles context, admits the model call, validates the completed proposal, admits the tool invocation, and collects the result. Continuation is rechecked immediately before the model dispatch and again before each external tool invocation, so control is exercised at the boundaries rather than between them.",
+  "file": "turn-dispatch-boundaries.svg"
+ },
+ {
+  "id": "cancellation-timing",
+  "title": "Passive wait versus streaming cancellation",
+  "caption": "At the single-request decode floor of 21.075 milliseconds per token, waiting out a 4,096-token reply postpones the boundary by about 86.3 seconds before queueing. Streaming cancellation acts in flight and removes the dependence on generation length entirely.",
+  "file": "cancellation-timing.svg"
+ },
+ {
+  "id": "late-evidence-timeline",
+  "title": "Settlement and observation are different events",
+  "caption": "A deadline closes the turn with the outcome recorded as unknown; the original callback arriving late settles the operation without rewriting that turn's observation. The versioned record prevents the stale writer from overwriting the retry's state.",
+  "file": "late-evidence-timeline.svg"
+ },
+ {
+  "id": "approval-escrow-binding",
+  "title": "Escrow binds the decision to one immutable proposal",
+  "caption": "The frozen proposal binds task, version, contents, intended action, and expiry. Withdrawn or expired deliveries cannot authorize anything, and dispatch rechecks follow approval. While decisions pend, twelve held repair trajectories retain 6 GiB of workspace memory.",
+  "file": "approval-escrow-binding.svg"
+ },
+ {
+  "id": "drr-credit-rounds",
+  "title": "Carried credit lets unequal requests share one scheduler",
+  "caption": "Maintenance is credited 8,000 charge tokens per round against a 42,000-token call charge, so credit first covers a full call in round six \u2014 a mean interval of 5.25 rounds per admission. Interactive credit covers 9.6 calls every round. The interactive class holds 75 percent of token-charge capacity yet admits roughly 50 times as many calls.",
+  "file": "drr-credit-rounds.svg"
+ },
+ {
+  "id": "bounded-liability-ledger",
+  "title": "True headroom refuses the affordable-looking call",
+  "caption": "Against the $3.50 allowance, settled spend of $2.58, the $0.50 reservation, and the $0.30 finalization reserve leave $0.12 of true headroom. The proposed call's bounded liability is $0.21, so bounded-liability admission refuses what the naive $0.92 spend check would admit \u2014 the final checks would land $0.09 short.",
+  "file": "bounded-liability-ledger.svg"
+ },
+ {
+  "id": "allowance-meter",
+  "title": "Which allowance leads depends on prefix reuse",
+  "caption": "After 30 of 40 turns: turns lead at 75 percent, then wall time 51.1, tokens 44.9, dollars 14.2 with cached-input billing. At the uncached rate the same tokens cost 5.5 times more and dollars lead at 79.1 percent.",
+  "file": "allowance-meter.svg"
+ },
+ {
+  "id": "call-ceiling-distributions",
+  "title": "The right tail is mostly spend on failures",
+  "caption": "Across five published configurations on 500 repair tasks, failed runs take more calls than accepted ones. A ceiling at the accepted runs' 90th percentile halts at most 10 percent of eventual successes but 15 to 31 percent of eventual failures \u2014 and the percentile itself ranges from 46 to 101 calls, so no ceiling transfers between configurations.",
+  "file": "call-ceiling-distributions.svg"
+ }
+]

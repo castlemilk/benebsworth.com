@@ -1,0 +1,5363 @@
+{
+  "hosts": {
+    "A": "Marcus",
+    "B": "Iris"
+  },
+  "segments": [
+    {
+      "speaker": "A",
+      "text": "Today, KV cache management, chapter five of the agentic systems volume. The repair agent's request pauses for a forty-five-second integration test, and ten point seven gigabytes of attention state sits pinned in accelerator memory, generating nothing. What should the serving engine do with it?",
+      "start": 0.0,
+      "end": 20.85,
+      "words": [
+        {
+          "text": "Today,",
+          "start": 0.0,
+          "end": 0.62
+        },
+        {
+          "text": "KV",
+          "start": 1.0,
+          "end": 1.38
+        },
+        {
+          "text": "Cash",
+          "start": 1.38,
+          "end": 1.8
+        },
+        {
+          "text": "Management,",
+          "start": 1.8,
+          "end": 2.34
+        },
+        {
+          "text": "Chapter",
+          "start": 2.78,
+          "end": 3.08
+        },
+        {
+          "text": "5",
+          "start": 3.08,
+          "end": 3.6
+        },
+        {
+          "text": "of",
+          "start": 3.6,
+          "end": 3.82
+        },
+        {
+          "text": "the",
+          "start": 3.82,
+          "end": 3.94
+        },
+        {
+          "text": "Agentech",
+          "start": 3.94,
+          "end": 4.46
+        },
+        {
+          "text": "Systems",
+          "start": 4.46,
+          "end": 4.7
+        },
+        {
+          "text": "Volume.",
+          "start": 4.7,
+          "end": 5.26
+        },
+        {
+          "text": "The",
+          "start": 6.06,
+          "end": 6.16
+        },
+        {
+          "text": "Repair",
+          "start": 6.16,
+          "end": 6.58
+        },
+        {
+          "text": "Agents",
+          "start": 6.58,
+          "end": 7.06
+        },
+        {
+          "text": "request",
+          "start": 7.06,
+          "end": 7.38
+        },
+        {
+          "text": "pauses",
+          "start": 7.38,
+          "end": 8.06
+        },
+        {
+          "text": "for",
+          "start": 8.06,
+          "end": 8.34
+        },
+        {
+          "text": "a",
+          "start": 8.34,
+          "end": 8.46
+        },
+        {
+          "text": "45",
+          "start": 8.46,
+          "end": 8.88
+        },
+        {
+          "text": "-second",
+          "start": 8.88,
+          "end": 9.42
+        },
+        {
+          "text": "integration",
+          "start": 9.42,
+          "end": 9.82
+        },
+        {
+          "text": "test,",
+          "start": 9.82,
+          "end": 10.5
+        },
+        {
+          "text": "and",
+          "start": 10.78,
+          "end": 11.08
+        },
+        {
+          "text": "10",
+          "start": 11.08,
+          "end": 11.42
+        },
+        {
+          "text": ".7",
+          "start": 11.42,
+          "end": 12.24
+        },
+        {
+          "text": "gigabytes",
+          "start": 12.24,
+          "end": 12.6
+        },
+        {
+          "text": "of",
+          "start": 12.6,
+          "end": 13.02
+        },
+        {
+          "text": "attention",
+          "start": 13.02,
+          "end": 13.42
+        },
+        {
+          "text": "state",
+          "start": 13.42,
+          "end": 13.9
+        },
+        {
+          "text": "sits",
+          "start": 13.9,
+          "end": 14.24
+        },
+        {
+          "text": "pinned",
+          "start": 14.24,
+          "end": 14.68
+        },
+        {
+          "text": "in",
+          "start": 14.68,
+          "end": 14.92
+        },
+        {
+          "text": "accelerator",
+          "start": 14.92,
+          "end": 15.36
+        },
+        {
+          "text": "memory,",
+          "start": 15.36,
+          "end": 16.02
+        },
+        {
+          "text": "generating",
+          "start": 16.48,
+          "end": 16.88
+        },
+        {
+          "text": "nothing.",
+          "start": 16.88,
+          "end": 17.44
+        },
+        {
+          "text": "What",
+          "start": 18.1,
+          "end": 18.4
+        },
+        {
+          "text": "should",
+          "start": 18.4,
+          "end": 18.56
+        },
+        {
+          "text": "the",
+          "start": 18.56,
+          "end": 18.72
+        },
+        {
+          "text": "serving",
+          "start": 18.72,
+          "end": 19.08
+        },
+        {
+          "text": "engine",
+          "start": 19.08,
+          "end": 19.48
+        },
+        {
+          "text": "do",
+          "start": 19.48,
+          "end": 19.84
+        },
+        {
+          "text": "with",
+          "start": 19.84,
+          "end": 20.1
+        },
+        {
+          "text": "it?",
+          "start": 20.1,
+          "end": 20.22
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "That question only makes sense once you realize attention state is a physical resource claim. Every token of context costs real memory, real bandwidth, real capacity decisions. The chapter prices all of it.",
+      "start": 20.85,
+      "end": 34.7,
+      "words": [
+        {
+          "text": "That",
+          "start": 20.78,
+          "end": 21.32
+        },
+        {
+          "text": "question",
+          "start": 21.32,
+          "end": 21.72
+        },
+        {
+          "text": "only",
+          "start": 21.72,
+          "end": 22.12
+        },
+        {
+          "text": "makes",
+          "start": 22.12,
+          "end": 22.4
+        },
+        {
+          "text": "sense",
+          "start": 22.4,
+          "end": 22.74
+        },
+        {
+          "text": "once",
+          "start": 22.74,
+          "end": 22.96
+        },
+        {
+          "text": "you",
+          "start": 22.96,
+          "end": 23.14
+        },
+        {
+          "text": "realize",
+          "start": 23.14,
+          "end": 23.52
+        },
+        {
+          "text": "attention",
+          "start": 23.52,
+          "end": 23.88
+        },
+        {
+          "text": "state",
+          "start": 23.88,
+          "end": 24.3
+        },
+        {
+          "text": "is",
+          "start": 24.3,
+          "end": 24.68
+        },
+        {
+          "text": "a",
+          "start": 24.68,
+          "end": 24.8
+        },
+        {
+          "text": "physical",
+          "start": 24.8,
+          "end": 25.14
+        },
+        {
+          "text": "resource",
+          "start": 25.14,
+          "end": 25.58
+        },
+        {
+          "text": "claim.",
+          "start": 25.58,
+          "end": 25.94
+        },
+        {
+          "text": "Every",
+          "start": 25.94,
+          "end": 26.86
+        },
+        {
+          "text": "token",
+          "start": 26.86,
+          "end": 27.2
+        },
+        {
+          "text": "of",
+          "start": 27.2,
+          "end": 27.34
+        },
+        {
+          "text": "context",
+          "start": 27.34,
+          "end": 27.74
+        },
+        {
+          "text": "costs",
+          "start": 27.74,
+          "end": 28.26
+        },
+        {
+          "text": "real",
+          "start": 28.26,
+          "end": 28.84
+        },
+        {
+          "text": "memory,",
+          "start": 28.84,
+          "end": 29.2
+        },
+        {
+          "text": "real",
+          "start": 29.6,
+          "end": 29.9
+        },
+        {
+          "text": "bandwidth,",
+          "start": 29.9,
+          "end": 30.28
+        },
+        {
+          "text": "real",
+          "start": 30.66,
+          "end": 30.94
+        },
+        {
+          "text": "capacity",
+          "start": 30.94,
+          "end": 31.44
+        },
+        {
+          "text": "decisions.",
+          "start": 31.44,
+          "end": 31.98
+        },
+        {
+          "text": "The",
+          "start": 32.72,
+          "end": 32.84
+        },
+        {
+          "text": "chapter",
+          "start": 32.84,
+          "end": 33.14
+        },
+        {
+          "text": "prices",
+          "start": 33.14,
+          "end": 33.62
+        },
+        {
+          "text": "all",
+          "start": 33.62,
+          "end": 33.94
+        },
+        {
+          "text": "of",
+          "start": 33.94,
+          "end": 34.04
+        },
+        {
+          "text": "it.",
+          "start": 34.04,
+          "end": 34.22
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "Start with the footprint. Why ten point seven gigabytes for one request?",
+      "start": 34.7,
+      "end": 39.9,
+      "words": [
+        {
+          "text": "Start",
+          "start": 34.9,
+          "end": 35.22
+        },
+        {
+          "text": "with",
+          "start": 35.22,
+          "end": 35.44
+        },
+        {
+          "text": "the",
+          "start": 35.44,
+          "end": 35.58
+        },
+        {
+          "text": "footprint.",
+          "start": 35.58,
+          "end": 35.9
+        },
+        {
+          "text": "Why",
+          "start": 36.4,
+          "end": 36.64
+        },
+        {
+          "text": "10",
+          "start": 36.64,
+          "end": 36.98
+        },
+        {
+          "text": ".7",
+          "start": 36.98,
+          "end": 37.66
+        },
+        {
+          "text": "gigabytes",
+          "start": 37.66,
+          "end": 37.98
+        },
+        {
+          "text": "for",
+          "start": 37.98,
+          "end": 38.4
+        },
+        {
+          "text": "one",
+          "start": 38.4,
+          "end": 38.66
+        },
+        {
+          "text": "request?",
+          "start": 38.66,
+          "end": 39.1
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Keys and values, stored at every layer, for every KV head, in serving precision. For Llama 3 70B in fp16 that is two times eighty layers times eight KV heads times one twenty-eight dimensions times two bytes: three hundred twenty-seven thousand, six hundred eighty bytes per token.",
+      "start": 39.9,
+      "end": 59.45,
+      "eq": {
+        "id": "kv-footprint",
+        "title": "KV footprint per token",
+        "latex": "B_{\\mathrm{kv}} = 2 \\times L \\times H_{\\mathrm{kv}} \\times d \\times b = 2 \\times 80 \\times 8 \\times 128 \\times 2 = 327{,}680\\ \\mathrm{B}"
+      },
+      "words": [
+        {
+          "text": "Keys",
+          "start": 39.94,
+          "end": 40.42
+        },
+        {
+          "text": "and",
+          "start": 40.42,
+          "end": 40.68
+        },
+        {
+          "text": "values",
+          "start": 40.68,
+          "end": 41.04
+        },
+        {
+          "text": "stored",
+          "start": 41.04,
+          "end": 41.74
+        },
+        {
+          "text": "at",
+          "start": 41.74,
+          "end": 41.94
+        },
+        {
+          "text": "every",
+          "start": 41.94,
+          "end": 42.2
+        },
+        {
+          "text": "layer",
+          "start": 42.2,
+          "end": 42.56
+        },
+        {
+          "text": "for",
+          "start": 42.56,
+          "end": 43.02
+        },
+        {
+          "text": "every",
+          "start": 43.02,
+          "end": 43.32
+        },
+        {
+          "text": "KV",
+          "start": 43.32,
+          "end": 43.7
+        },
+        {
+          "text": "head",
+          "start": 43.7,
+          "end": 44.04
+        },
+        {
+          "text": "in",
+          "start": 44.04,
+          "end": 44.46
+        },
+        {
+          "text": "serving",
+          "start": 44.46,
+          "end": 44.74
+        },
+        {
+          "text": "precision.",
+          "start": 44.74,
+          "end": 45.18
+        },
+        {
+          "text": "For",
+          "start": 45.94,
+          "end": 46.12
+        },
+        {
+          "text": "Lama",
+          "start": 46.12,
+          "end": 46.42
+        },
+        {
+          "text": "370B",
+          "start": 46.42,
+          "end": 47.34
+        },
+        {
+          "text": "in",
+          "start": 47.34,
+          "end": 47.6
+        },
+        {
+          "text": "FP16,",
+          "start": 47.6,
+          "end": 48.42
+        },
+        {
+          "text": "that",
+          "start": 48.84,
+          "end": 49.08
+        },
+        {
+          "text": "is",
+          "start": 49.08,
+          "end": 49.24
+        },
+        {
+          "text": "2",
+          "start": 49.24,
+          "end": 49.5
+        },
+        {
+          "text": "times",
+          "start": 49.5,
+          "end": 49.76
+        },
+        {
+          "text": "80",
+          "start": 49.76,
+          "end": 50.16
+        },
+        {
+          "text": "layers",
+          "start": 50.16,
+          "end": 50.52
+        },
+        {
+          "text": "times",
+          "start": 50.52,
+          "end": 50.84
+        },
+        {
+          "text": "8",
+          "start": 50.84,
+          "end": 51.2
+        },
+        {
+          "text": "KV",
+          "start": 51.2,
+          "end": 51.6
+        },
+        {
+          "text": "heads",
+          "start": 51.6,
+          "end": 51.94
+        },
+        {
+          "text": "times",
+          "start": 51.94,
+          "end": 52.28
+        },
+        {
+          "text": "128",
+          "start": 52.28,
+          "end": 52.9
+        },
+        {
+          "text": "dimensions",
+          "start": 52.9,
+          "end": 53.5
+        },
+        {
+          "text": "times",
+          "start": 53.5,
+          "end": 54.0
+        },
+        {
+          "text": "2",
+          "start": 54.0,
+          "end": 54.32
+        },
+        {
+          "text": "bytes.",
+          "start": 54.32,
+          "end": 54.6
+        },
+        {
+          "text": "327",
+          "start": 56.22,
+          "end": 57.1
+        },
+        {
+          "text": ",680",
+          "start": 57.1,
+          "end": 57.98
+        },
+        {
+          "text": "bytes",
+          "start": 57.98,
+          "end": 58.24
+        },
+        {
+          "text": "per",
+          "start": 58.24,
+          "end": 58.48
+        },
+        {
+          "text": "token.",
+          "start": 58.48,
+          "end": 58.78
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "A third of a megabyte per token. So a thirty-two thousand token request pins ten point seven gigabytes before generating anything.",
+      "start": 59.45,
+      "end": 69.28,
+      "words": [
+        {
+          "text": "A",
+          "start": 59.34,
+          "end": 59.92
+        },
+        {
+          "text": "third",
+          "start": 59.92,
+          "end": 60.2
+        },
+        {
+          "text": "of",
+          "start": 60.2,
+          "end": 60.36
+        },
+        {
+          "text": "a",
+          "start": 60.36,
+          "end": 60.46
+        },
+        {
+          "text": "megabyte",
+          "start": 60.46,
+          "end": 60.9
+        },
+        {
+          "text": "per",
+          "start": 60.9,
+          "end": 61.1
+        },
+        {
+          "text": "token.",
+          "start": 61.1,
+          "end": 61.46
+        },
+        {
+          "text": "So",
+          "start": 62.06,
+          "end": 62.26
+        },
+        {
+          "text": "a",
+          "start": 62.26,
+          "end": 62.46
+        },
+        {
+          "text": "32",
+          "start": 62.46,
+          "end": 62.84
+        },
+        {
+          "text": ",000",
+          "start": 62.84,
+          "end": 63.52
+        },
+        {
+          "text": "token",
+          "start": 63.52,
+          "end": 63.98
+        },
+        {
+          "text": "request",
+          "start": 63.98,
+          "end": 64.34
+        },
+        {
+          "text": "pins",
+          "start": 64.34,
+          "end": 64.86
+        },
+        {
+          "text": "10",
+          "start": 64.86,
+          "end": 65.32
+        },
+        {
+          "text": ".7",
+          "start": 65.32,
+          "end": 66.16
+        },
+        {
+          "text": "gigabytes",
+          "start": 66.16,
+          "end": 66.64
+        },
+        {
+          "text": "before",
+          "start": 66.64,
+          "end": 67.3
+        },
+        {
+          "text": "generating",
+          "start": 67.3,
+          "end": 67.96
+        },
+        {
+          "text": "anything.",
+          "start": 67.96,
+          "end": 68.5
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "And the attention design decides the constant. Grouped-query attention shares KV heads across query heads. Multi-latent attention compresses further: the same session costs sixty-seven times more under multi-head attention than under MLA.",
+      "start": 69.28,
+      "end": 85.28,
+      "words": [
+        {
+          "text": "And",
+          "start": 69.46,
+          "end": 69.68
+        },
+        {
+          "text": "the",
+          "start": 69.68,
+          "end": 69.78
+        },
+        {
+          "text": "attention",
+          "start": 69.78,
+          "end": 70.1
+        },
+        {
+          "text": "design",
+          "start": 70.1,
+          "end": 70.62
+        },
+        {
+          "text": "decides",
+          "start": 70.62,
+          "end": 71.0
+        },
+        {
+          "text": "the",
+          "start": 71.0,
+          "end": 71.4
+        },
+        {
+          "text": "constant.",
+          "start": 71.4,
+          "end": 71.8
+        },
+        {
+          "text": "Group",
+          "start": 72.46,
+          "end": 72.7
+        },
+        {
+          "text": "query",
+          "start": 72.7,
+          "end": 73.02
+        },
+        {
+          "text": "attention",
+          "start": 73.02,
+          "end": 73.42
+        },
+        {
+          "text": "shares",
+          "start": 73.42,
+          "end": 74.0
+        },
+        {
+          "text": "KV",
+          "start": 74.0,
+          "end": 74.48
+        },
+        {
+          "text": "heads",
+          "start": 74.48,
+          "end": 74.84
+        },
+        {
+          "text": "across",
+          "start": 74.84,
+          "end": 75.12
+        },
+        {
+          "text": "query",
+          "start": 75.12,
+          "end": 75.56
+        },
+        {
+          "text": "heads.",
+          "start": 75.56,
+          "end": 76.0
+        },
+        {
+          "text": "Multilatent",
+          "start": 76.54,
+          "end": 77.24
+        },
+        {
+          "text": "attention",
+          "start": 77.24,
+          "end": 77.62
+        },
+        {
+          "text": "compresses",
+          "start": 77.62,
+          "end": 78.34
+        },
+        {
+          "text": "further.",
+          "start": 78.34,
+          "end": 78.62
+        },
+        {
+          "text": "The",
+          "start": 78.62,
+          "end": 79.36
+        },
+        {
+          "text": "same",
+          "start": 79.36,
+          "end": 79.66
+        },
+        {
+          "text": "session",
+          "start": 79.66,
+          "end": 80.0
+        },
+        {
+          "text": "costs",
+          "start": 80.0,
+          "end": 80.54
+        },
+        {
+          "text": "67",
+          "start": 80.54,
+          "end": 81.22
+        },
+        {
+          "text": "times",
+          "start": 81.22,
+          "end": 81.6
+        },
+        {
+          "text": "more",
+          "start": 81.6,
+          "end": 81.98
+        },
+        {
+          "text": "under",
+          "start": 81.98,
+          "end": 82.3
+        },
+        {
+          "text": "multi",
+          "start": 82.3,
+          "end": 82.64
+        },
+        {
+          "text": "-head",
+          "start": 82.64,
+          "end": 82.84
+        },
+        {
+          "text": "attention",
+          "start": 82.84,
+          "end": 83.24
+        },
+        {
+          "text": "than",
+          "start": 83.24,
+          "end": 83.8
+        },
+        {
+          "text": "under",
+          "start": 83.8,
+          "end": 84.14
+        },
+        {
+          "text": "MLA.",
+          "start": 84.14,
+          "end": 84.64
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "Now put that on a real node. Eight eighty-gigabyte accelerators, six hundred forty gigabytes of HBM.",
+      "start": 85.28,
+      "end": 93.53,
+      "words": [
+        {
+          "text": "Now",
+          "start": 85.2,
+          "end": 85.86
+        },
+        {
+          "text": "put",
+          "start": 85.86,
+          "end": 86.1
+        },
+        {
+          "text": "that",
+          "start": 86.1,
+          "end": 86.32
+        },
+        {
+          "text": "on",
+          "start": 86.32,
+          "end": 86.54
+        },
+        {
+          "text": "a",
+          "start": 86.54,
+          "end": 86.7
+        },
+        {
+          "text": "real",
+          "start": 86.7,
+          "end": 86.9
+        },
+        {
+          "text": "node.",
+          "start": 86.9,
+          "end": 87.32
+        },
+        {
+          "text": "880",
+          "start": 87.98,
+          "end": 88.48
+        },
+        {
+          "text": "gigabyte",
+          "start": 88.48,
+          "end": 88.96
+        },
+        {
+          "text": "accelerators,",
+          "start": 88.96,
+          "end": 89.74
+        },
+        {
+          "text": "640",
+          "start": 90.26,
+          "end": 91.18
+        },
+        {
+          "text": "gigabytes",
+          "start": 91.18,
+          "end": 91.66
+        },
+        {
+          "text": "of",
+          "start": 91.66,
+          "end": 91.98
+        },
+        {
+          "text": "HBM.",
+          "start": 91.98,
+          "end": 92.78
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Subtract a hundred forty-one gigabytes of weights and a twenty-gigabyte runtime reserve: five hundred twenty-six gigabytes is the actual KV pool. That budget admits a hundred ninety-five concurrent eight-thousand-token contexts, forty-eight at thirty-two thousand, or twelve at a hundred thirty-one thousand.",
+      "start": 93.53,
+      "end": 112.9,
+      "eq": {
+        "id": "kv-pool",
+        "title": "The KV memory pool",
+        "latex": "M_{\\mathrm{pool}} = M_{\\mathrm{HBM}} - M_{\\mathrm{weights}} - M_{\\mathrm{reserve}} = 640 - 141 - 20 \\approx 526\\ \\mathrm{GB}"
+      },
+      "words": [
+        {
+          "text": "Subtract",
+          "start": 93.78,
+          "end": 94.2
+        },
+        {
+          "text": "141",
+          "start": 94.2,
+          "end": 95.32
+        },
+        {
+          "text": "gigabytes",
+          "start": 95.32,
+          "end": 95.62
+        },
+        {
+          "text": "of",
+          "start": 95.62,
+          "end": 95.96
+        },
+        {
+          "text": "weights",
+          "start": 95.96,
+          "end": 96.24
+        },
+        {
+          "text": "and",
+          "start": 96.24,
+          "end": 96.72
+        },
+        {
+          "text": "a",
+          "start": 96.72,
+          "end": 96.84
+        },
+        {
+          "text": "20",
+          "start": 96.84,
+          "end": 97.08
+        },
+        {
+          "text": "gigabyte",
+          "start": 97.08,
+          "end": 97.56
+        },
+        {
+          "text": "runtime",
+          "start": 97.56,
+          "end": 97.86
+        },
+        {
+          "text": "reserve.",
+          "start": 97.86,
+          "end": 98.4
+        },
+        {
+          "text": "526",
+          "start": 99.14,
+          "end": 99.96
+        },
+        {
+          "text": "gigabytes",
+          "start": 99.96,
+          "end": 100.62
+        },
+        {
+          "text": "is",
+          "start": 100.62,
+          "end": 101.0
+        },
+        {
+          "text": "the",
+          "start": 101.0,
+          "end": 101.14
+        },
+        {
+          "text": "actual",
+          "start": 101.14,
+          "end": 101.52
+        },
+        {
+          "text": "KV",
+          "start": 101.52,
+          "end": 101.92
+        },
+        {
+          "text": "pool.",
+          "start": 101.92,
+          "end": 102.22
+        },
+        {
+          "text": "That",
+          "start": 102.78,
+          "end": 103.1
+        },
+        {
+          "text": "budget",
+          "start": 103.1,
+          "end": 103.38
+        },
+        {
+          "text": "admits",
+          "start": 103.38,
+          "end": 103.74
+        },
+        {
+          "text": "195",
+          "start": 103.74,
+          "end": 104.92
+        },
+        {
+          "text": "concurrent",
+          "start": 104.92,
+          "end": 105.52
+        },
+        {
+          "text": "8",
+          "start": 105.52,
+          "end": 105.94
+        },
+        {
+          "text": ",000",
+          "start": 105.94,
+          "end": 106.3
+        },
+        {
+          "text": "token",
+          "start": 106.3,
+          "end": 106.58
+        },
+        {
+          "text": "contexts,",
+          "start": 106.58,
+          "end": 107.28
+        },
+        {
+          "text": "48",
+          "start": 107.28,
+          "end": 108.2
+        },
+        {
+          "text": "at",
+          "start": 108.2,
+          "end": 108.52
+        },
+        {
+          "text": "32",
+          "start": 108.52,
+          "end": 108.9
+        },
+        {
+          "text": ",000",
+          "start": 108.9,
+          "end": 109.46
+        },
+        {
+          "text": "or",
+          "start": 109.46,
+          "end": 109.98
+        },
+        {
+          "text": "12",
+          "start": 109.98,
+          "end": 110.36
+        },
+        {
+          "text": "at",
+          "start": 110.36,
+          "end": 110.88
+        },
+        {
+          "text": "131",
+          "start": 110.88,
+          "end": 111.8
+        },
+        {
+          "text": ",000.",
+          "start": 111.8,
+          "end": 112.4
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "The context-length decision is a concurrency decision. Marketing says the model supports a million tokens; the node says twelve agents at a time.",
+      "start": 112.9,
+      "end": 123.7,
+      "words": [
+        {
+          "text": "The",
+          "start": 113.34,
+          "end": 113.36
+        },
+        {
+          "text": "context",
+          "start": 113.36,
+          "end": 113.82
+        },
+        {
+          "text": "length",
+          "start": 113.82,
+          "end": 114.16
+        },
+        {
+          "text": "decision",
+          "start": 114.16,
+          "end": 114.7
+        },
+        {
+          "text": "is",
+          "start": 114.7,
+          "end": 115.22
+        },
+        {
+          "text": "a",
+          "start": 115.22,
+          "end": 115.34
+        },
+        {
+          "text": "concurrency",
+          "start": 115.34,
+          "end": 115.98
+        },
+        {
+          "text": "decision.",
+          "start": 115.98,
+          "end": 116.54
+        },
+        {
+          "text": "Marketing",
+          "start": 117.08,
+          "end": 117.54
+        },
+        {
+          "text": "says",
+          "start": 117.54,
+          "end": 117.94
+        },
+        {
+          "text": "the",
+          "start": 117.94,
+          "end": 118.14
+        },
+        {
+          "text": "model",
+          "start": 118.14,
+          "end": 118.48
+        },
+        {
+          "text": "supports",
+          "start": 118.48,
+          "end": 119.0
+        },
+        {
+          "text": "a",
+          "start": 119.0,
+          "end": 119.18
+        },
+        {
+          "text": "million",
+          "start": 119.18,
+          "end": 119.5
+        },
+        {
+          "text": "tokens.",
+          "start": 119.5,
+          "end": 119.98
+        },
+        {
+          "text": "The",
+          "start": 120.64,
+          "end": 120.8
+        },
+        {
+          "text": "node",
+          "start": 120.8,
+          "end": 121.08
+        },
+        {
+          "text": "says",
+          "start": 121.08,
+          "end": 121.44
+        },
+        {
+          "text": "12",
+          "start": 121.44,
+          "end": 121.8
+        },
+        {
+          "text": "agents",
+          "start": 121.8,
+          "end": 122.34
+        },
+        {
+          "text": "at",
+          "start": 122.34,
+          "end": 122.54
+        },
+        {
+          "text": "a",
+          "start": 122.54,
+          "end": 122.64
+        },
+        {
+          "text": "time.",
+          "start": 122.64,
+          "end": 123.02
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Exactly. And that is before allocation waste. Naively you reserve each request's full cap contiguously. At a thirty-two thousand cap with a two thousand mean final length, ninety-four percent of every reservation is stranded.",
+      "start": 123.7,
+      "end": 138.85,
+      "words": [
+        {
+          "text": "Exactly.",
+          "start": 123.9,
+          "end": 124.32
+        },
+        {
+          "text": "And",
+          "start": 124.92,
+          "end": 125.12
+        },
+        {
+          "text": "that",
+          "start": 125.12,
+          "end": 125.3
+        },
+        {
+          "text": "is",
+          "start": 125.3,
+          "end": 125.48
+        },
+        {
+          "text": "before",
+          "start": 125.48,
+          "end": 125.74
+        },
+        {
+          "text": "allocation",
+          "start": 125.74,
+          "end": 126.36
+        },
+        {
+          "text": "waste.",
+          "start": 126.36,
+          "end": 126.74
+        },
+        {
+          "text": "Naively,",
+          "start": 127.48,
+          "end": 127.96
+        },
+        {
+          "text": "you",
+          "start": 128.26,
+          "end": 128.32
+        },
+        {
+          "text": "reserve",
+          "start": 128.32,
+          "end": 128.72
+        },
+        {
+          "text": "each",
+          "start": 128.72,
+          "end": 129.02
+        },
+        {
+          "text": "request's",
+          "start": 129.02,
+          "end": 129.74
+        },
+        {
+          "text": "full",
+          "start": 129.74,
+          "end": 129.88
+        },
+        {
+          "text": "cap",
+          "start": 129.88,
+          "end": 130.16
+        },
+        {
+          "text": "contiguously.",
+          "start": 130.16,
+          "end": 130.9
+        },
+        {
+          "text": "At",
+          "start": 130.9,
+          "end": 131.64
+        },
+        {
+          "text": "a",
+          "start": 131.64,
+          "end": 131.78
+        },
+        {
+          "text": "32",
+          "start": 131.78,
+          "end": 132.1
+        },
+        {
+          "text": ",000",
+          "start": 132.1,
+          "end": 132.66
+        },
+        {
+          "text": "cap",
+          "start": 132.66,
+          "end": 132.96
+        },
+        {
+          "text": "with",
+          "start": 132.96,
+          "end": 133.24
+        },
+        {
+          "text": "a",
+          "start": 133.24,
+          "end": 133.38
+        },
+        {
+          "text": "2",
+          "start": 133.38,
+          "end": 133.62
+        },
+        {
+          "text": ",000",
+          "start": 133.62,
+          "end": 134.1
+        },
+        {
+          "text": "mean",
+          "start": 134.1,
+          "end": 134.28
+        },
+        {
+          "text": "final",
+          "start": 134.28,
+          "end": 134.66
+        },
+        {
+          "text": "length,",
+          "start": 134.66,
+          "end": 135.08
+        },
+        {
+          "text": "94",
+          "start": 135.46,
+          "end": 135.88
+        },
+        {
+          "text": "%",
+          "start": 135.88,
+          "end": 136.36
+        },
+        {
+          "text": "of",
+          "start": 136.36,
+          "end": 136.66
+        },
+        {
+          "text": "every",
+          "start": 136.66,
+          "end": 136.94
+        },
+        {
+          "text": "reservation",
+          "start": 136.94,
+          "end": 137.46
+        },
+        {
+          "text": "is",
+          "start": 137.46,
+          "end": 137.82
+        },
+        {
+          "text": "stranded.",
+          "start": 137.82,
+          "end": 138.2
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "Which is where paging comes in, borrowed straight from virtual memory.",
+      "start": 138.85,
+      "end": 143.65,
+      "words": [
+        {
+          "text": "Which",
+          "start": 138.9,
+          "end": 139.34
+        },
+        {
+          "text": "is",
+          "start": 139.34,
+          "end": 139.52
+        },
+        {
+          "text": "where",
+          "start": 139.52,
+          "end": 139.7
+        },
+        {
+          "text": "paging",
+          "start": 139.7,
+          "end": 140.04
+        },
+        {
+          "text": "comes",
+          "start": 140.04,
+          "end": 140.36
+        },
+        {
+          "text": "in,",
+          "start": 140.36,
+          "end": 140.66
+        },
+        {
+          "text": "borrowed",
+          "start": 141.04,
+          "end": 141.42
+        },
+        {
+          "text": "straight",
+          "start": 141.42,
+          "end": 141.84
+        },
+        {
+          "text": "from",
+          "start": 141.84,
+          "end": 142.12
+        },
+        {
+          "text": "virtual",
+          "start": 142.12,
+          "end": 142.52
+        },
+        {
+          "text": "memory.",
+          "start": 142.52,
+          "end": 142.94
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Fixed-size blocks, a per-sequence block table, memory claimed as tokens actually arrive. The capacity multiplier is roughly the cap over the mean final length: sixteen times in the reference population, seven hundred eighty resident snapshots where reservation fit forty-eight.",
+      "start": 143.65,
+      "end": 161.55,
+      "eq": {
+        "id": "paged-gain",
+        "title": "The paging capacity multiplier",
+        "latex": "\\frac{N_{\\mathrm{paged}}}{N_{\\mathrm{reserved}}} \\approx \\frac{L_{\\mathrm{cap}}}{\\bar{L}_{\\mathrm{final}}} = \\frac{32{,}768}{2{,}048} = 16"
+      },
+      "words": [
+        {
+          "text": "Fixed",
+          "start": 143.8,
+          "end": 144.26
+        },
+        {
+          "text": "size",
+          "start": 144.26,
+          "end": 144.38
+        },
+        {
+          "text": "blocks,",
+          "start": 144.38,
+          "end": 144.76
+        },
+        {
+          "text": "a",
+          "start": 145.26,
+          "end": 145.38
+        },
+        {
+          "text": "Persequence",
+          "start": 145.38,
+          "end": 145.88
+        },
+        {
+          "text": "Block",
+          "start": 145.88,
+          "end": 146.16
+        },
+        {
+          "text": "Table,",
+          "start": 146.16,
+          "end": 146.58
+        },
+        {
+          "text": "memory",
+          "start": 146.96,
+          "end": 147.2
+        },
+        {
+          "text": "claimed",
+          "start": 147.2,
+          "end": 147.72
+        },
+        {
+          "text": "as",
+          "start": 147.72,
+          "end": 147.94
+        },
+        {
+          "text": "tokens",
+          "start": 147.94,
+          "end": 148.24
+        },
+        {
+          "text": "actually",
+          "start": 148.24,
+          "end": 148.84
+        },
+        {
+          "text": "arrive.",
+          "start": 148.84,
+          "end": 149.28
+        },
+        {
+          "text": "The",
+          "start": 149.98,
+          "end": 150.1
+        },
+        {
+          "text": "capacity",
+          "start": 150.1,
+          "end": 150.52
+        },
+        {
+          "text": "multiplier",
+          "start": 150.52,
+          "end": 151.08
+        },
+        {
+          "text": "is",
+          "start": 151.08,
+          "end": 151.5
+        },
+        {
+          "text": "roughly",
+          "start": 151.5,
+          "end": 151.84
+        },
+        {
+          "text": "the",
+          "start": 151.84,
+          "end": 152.06
+        },
+        {
+          "text": "cap",
+          "start": 152.06,
+          "end": 152.34
+        },
+        {
+          "text": "over",
+          "start": 152.34,
+          "end": 152.6
+        },
+        {
+          "text": "the",
+          "start": 152.6,
+          "end": 152.74
+        },
+        {
+          "text": "mean",
+          "start": 152.74,
+          "end": 152.98
+        },
+        {
+          "text": "final",
+          "start": 152.98,
+          "end": 153.32
+        },
+        {
+          "text": "length.",
+          "start": 153.32,
+          "end": 153.74
+        },
+        {
+          "text": "16",
+          "start": 154.3,
+          "end": 154.7
+        },
+        {
+          "text": "times",
+          "start": 154.7,
+          "end": 155.1
+        },
+        {
+          "text": "in",
+          "start": 155.1,
+          "end": 155.44
+        },
+        {
+          "text": "the",
+          "start": 155.44,
+          "end": 155.54
+        },
+        {
+          "text": "reference",
+          "start": 155.54,
+          "end": 155.8
+        },
+        {
+          "text": "population,",
+          "start": 155.8,
+          "end": 156.52
+        },
+        {
+          "text": "780",
+          "start": 157.16,
+          "end": 158.0
+        },
+        {
+          "text": "resident",
+          "start": 158.0,
+          "end": 158.54
+        },
+        {
+          "text": "snapshots,",
+          "start": 158.54,
+          "end": 159.22
+        },
+        {
+          "text": "where",
+          "start": 159.22,
+          "end": 159.56
+        },
+        {
+          "text": "reservation",
+          "start": 159.56,
+          "end": 160.02
+        },
+        {
+          "text": "fit",
+          "start": 160.02,
+          "end": 160.48
+        },
+        {
+          "text": "48.",
+          "start": 160.48,
+          "end": 160.94
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "And block size is its own trade: sixteen-token blocks waste zero point four percent on tail slots, sixty-four-token blocks waste one point six percent but amortize bookkeeping.",
+      "start": 161.55,
+      "end": 174.7,
+      "words": [
+        {
+          "text": "And",
+          "start": 161.98,
+          "end": 162.1
+        },
+        {
+          "text": "block",
+          "start": 162.1,
+          "end": 162.36
+        },
+        {
+          "text": "size",
+          "start": 162.36,
+          "end": 162.74
+        },
+        {
+          "text": "is",
+          "start": 162.74,
+          "end": 163.0
+        },
+        {
+          "text": "its",
+          "start": 163.0,
+          "end": 163.14
+        },
+        {
+          "text": "own",
+          "start": 163.14,
+          "end": 163.46
+        },
+        {
+          "text": "trade.",
+          "start": 163.46,
+          "end": 163.88
+        },
+        {
+          "text": "16",
+          "start": 164.56,
+          "end": 164.94
+        },
+        {
+          "text": "token",
+          "start": 164.94,
+          "end": 165.26
+        },
+        {
+          "text": "blocks",
+          "start": 165.26,
+          "end": 165.7
+        },
+        {
+          "text": "waste",
+          "start": 165.7,
+          "end": 166.08
+        },
+        {
+          "text": "0",
+          "start": 166.08,
+          "end": 166.54
+        },
+        {
+          "text": ".4",
+          "start": 166.54,
+          "end": 167.22
+        },
+        {
+          "text": "%",
+          "start": 167.22,
+          "end": 167.62
+        },
+        {
+          "text": "on",
+          "start": 167.62,
+          "end": 167.86
+        },
+        {
+          "text": "tail",
+          "start": 167.86,
+          "end": 168.16
+        },
+        {
+          "text": "slots.",
+          "start": 168.16,
+          "end": 168.72
+        },
+        {
+          "text": "64",
+          "start": 169.32,
+          "end": 169.62
+        },
+        {
+          "text": "token",
+          "start": 169.62,
+          "end": 170.1
+        },
+        {
+          "text": "blocks",
+          "start": 170.1,
+          "end": 170.56
+        },
+        {
+          "text": "waste",
+          "start": 170.56,
+          "end": 170.98
+        },
+        {
+          "text": "1",
+          "start": 170.98,
+          "end": 171.32
+        },
+        {
+          "text": ".6",
+          "start": 171.32,
+          "end": 172.0
+        },
+        {
+          "text": "%",
+          "start": 172.0,
+          "end": 172.5
+        },
+        {
+          "text": "but",
+          "start": 172.5,
+          "end": 172.76
+        },
+        {
+          "text": "amortize",
+          "start": 172.76,
+          "end": 173.4
+        },
+        {
+          "text": "bookkeeping.",
+          "start": 173.4,
+          "end": 173.98
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Paging also enables the next win. Forked candidates, say four parallel patch hypotheses, share their prefix blocks by reference count. Copy-on-write only when a branch writes into a shared partial block.",
+      "start": 174.7,
+      "end": 188.35,
+      "words": [
+        {
+          "text": "Paging",
+          "start": 174.72,
+          "end": 175.26
+        },
+        {
+          "text": "also",
+          "start": 175.26,
+          "end": 175.68
+        },
+        {
+          "text": "enables",
+          "start": 175.68,
+          "end": 176.26
+        },
+        {
+          "text": "the",
+          "start": 176.26,
+          "end": 176.5
+        },
+        {
+          "text": "next",
+          "start": 176.5,
+          "end": 176.72
+        },
+        {
+          "text": "win.",
+          "start": 176.72,
+          "end": 177.0
+        },
+        {
+          "text": "Forked",
+          "start": 177.68,
+          "end": 177.96
+        },
+        {
+          "text": "candidates",
+          "start": 177.96,
+          "end": 178.38
+        },
+        {
+          "text": "say",
+          "start": 178.38,
+          "end": 179.08
+        },
+        {
+          "text": "four",
+          "start": 179.08,
+          "end": 179.42
+        },
+        {
+          "text": "parallel",
+          "start": 179.42,
+          "end": 179.92
+        },
+        {
+          "text": "patch",
+          "start": 179.92,
+          "end": 180.2
+        },
+        {
+          "text": "hypotheses",
+          "start": 180.2,
+          "end": 180.88
+        },
+        {
+          "text": "share",
+          "start": 180.88,
+          "end": 181.6
+        },
+        {
+          "text": "their",
+          "start": 181.6,
+          "end": 181.8
+        },
+        {
+          "text": "prefix",
+          "start": 181.8,
+          "end": 182.1
+        },
+        {
+          "text": "blocks",
+          "start": 182.1,
+          "end": 182.54
+        },
+        {
+          "text": "by",
+          "start": 182.54,
+          "end": 182.84
+        },
+        {
+          "text": "reference",
+          "start": 182.84,
+          "end": 183.22
+        },
+        {
+          "text": "count.",
+          "start": 183.22,
+          "end": 183.62
+        },
+        {
+          "text": "Copy",
+          "start": 184.14,
+          "end": 184.52
+        },
+        {
+          "text": "on",
+          "start": 184.52,
+          "end": 184.76
+        },
+        {
+          "text": "write",
+          "start": 184.76,
+          "end": 184.96
+        },
+        {
+          "text": "only",
+          "start": 184.96,
+          "end": 185.36
+        },
+        {
+          "text": "when",
+          "start": 185.36,
+          "end": 185.56
+        },
+        {
+          "text": "a",
+          "start": 185.56,
+          "end": 185.66
+        },
+        {
+          "text": "branch",
+          "start": 185.66,
+          "end": 185.92
+        },
+        {
+          "text": "writes",
+          "start": 185.92,
+          "end": 186.24
+        },
+        {
+          "text": "into",
+          "start": 186.24,
+          "end": 186.52
+        },
+        {
+          "text": "a",
+          "start": 186.52,
+          "end": 186.68
+        },
+        {
+          "text": "shared",
+          "start": 186.68,
+          "end": 187.02
+        },
+        {
+          "text": "partial",
+          "start": 187.02,
+          "end": 187.4
+        },
+        {
+          "text": "block.",
+          "start": 187.4,
+          "end": 187.76
+        },
+        {
+          "text": "The",
+          "start": 187.76,
+          "end": 188.82
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "The sharing payoff depends entirely on the workload though. This is the comparison I found most useful.",
+      "start": 188.35,
+      "end": 196.15,
+      "words": [
+        {
+          "text": "sharing",
+          "start": 188.82,
+          "end": 189.16
+        },
+        {
+          "text": "payoff",
+          "start": 189.16,
+          "end": 189.72
+        },
+        {
+          "text": "depends",
+          "start": 189.72,
+          "end": 190.34
+        },
+        {
+          "text": "entirely",
+          "start": 190.34,
+          "end": 191.04
+        },
+        {
+          "text": "on",
+          "start": 191.04,
+          "end": 191.44
+        },
+        {
+          "text": "the",
+          "start": 191.44,
+          "end": 191.52
+        },
+        {
+          "text": "workload",
+          "start": 191.52,
+          "end": 191.96
+        },
+        {
+          "text": "though.",
+          "start": 191.96,
+          "end": 192.3
+        },
+        {
+          "text": "This",
+          "start": 192.84,
+          "end": 193.16
+        },
+        {
+          "text": "is",
+          "start": 193.16,
+          "end": 193.34
+        },
+        {
+          "text": "the",
+          "start": 193.34,
+          "end": 193.48
+        },
+        {
+          "text": "comparison",
+          "start": 193.48,
+          "end": 194.08
+        },
+        {
+          "text": "I",
+          "start": 194.08,
+          "end": 194.34
+        },
+        {
+          "text": "found",
+          "start": 194.34,
+          "end": 194.7
+        },
+        {
+          "text": "most",
+          "start": 194.7,
+          "end": 194.98
+        },
+        {
+          "text": "useful.",
+          "start": 194.98,
+          "end": 195.44
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "The support agent shares seventy-five percent of its context, system prompt and tool catalog: four times the capacity, seven hundred eighty residents versus a hundred ninety-five. The repair agent shares under nineteen percent: one point two five times. But give repair full block-level sharing across forks and it reaches seventy percent shared, three point three seven times the capacity.",
+      "start": 196.15,
+      "end": 220.95,
+      "visual": {
+        "src": "/study/vol3/05-kv-cache/diagrams/support-and-repair-sharing.svg",
+        "title": "Shared and private context in three capacity comparisons",
+        "alt": "Each strip uses a 0\u2013100% logical-context scale. The support case reports 75% shared and 4\u00d7 modeled capacity. The first repair case reports 18.75% and about 1.25\u00d7. The separate repair block-sharing comparison reports 70.6% shared and fits 138 residents versus 41, a 3.37\u00d7 gain."
+      },
+      "words": [
+        {
+          "text": "The",
+          "start": 196.08,
+          "end": 196.54
+        },
+        {
+          "text": "support",
+          "start": 196.54,
+          "end": 196.8
+        },
+        {
+          "text": "agent",
+          "start": 196.8,
+          "end": 197.18
+        },
+        {
+          "text": "shares",
+          "start": 197.18,
+          "end": 197.56
+        },
+        {
+          "text": "75",
+          "start": 197.56,
+          "end": 198.06
+        },
+        {
+          "text": "%",
+          "start": 198.06,
+          "end": 198.64
+        },
+        {
+          "text": "of",
+          "start": 198.64,
+          "end": 198.8
+        },
+        {
+          "text": "its",
+          "start": 198.8,
+          "end": 198.9
+        },
+        {
+          "text": "context,",
+          "start": 198.9,
+          "end": 199.42
+        },
+        {
+          "text": "system",
+          "start": 199.9,
+          "end": 200.2
+        },
+        {
+          "text": "prompt",
+          "start": 200.2,
+          "end": 200.54
+        },
+        {
+          "text": "and",
+          "start": 200.54,
+          "end": 200.84
+        },
+        {
+          "text": "tool",
+          "start": 200.84,
+          "end": 201.06
+        },
+        {
+          "text": "catalog.",
+          "start": 201.06,
+          "end": 201.54
+        },
+        {
+          "text": "Four",
+          "start": 202.1,
+          "end": 202.38
+        },
+        {
+          "text": "times",
+          "start": 202.38,
+          "end": 202.74
+        },
+        {
+          "text": "the",
+          "start": 202.74,
+          "end": 202.88
+        },
+        {
+          "text": "capacity,",
+          "start": 202.88,
+          "end": 203.34
+        },
+        {
+          "text": "780",
+          "start": 203.94,
+          "end": 204.68
+        },
+        {
+          "text": "residents",
+          "start": 204.68,
+          "end": 205.18
+        },
+        {
+          "text": "versus",
+          "start": 205.18,
+          "end": 205.54
+        },
+        {
+          "text": "195.",
+          "start": 205.54,
+          "end": 206.5
+        },
+        {
+          "text": "The",
+          "start": 207.52,
+          "end": 207.72
+        },
+        {
+          "text": "repair",
+          "start": 207.72,
+          "end": 207.96
+        },
+        {
+          "text": "agent",
+          "start": 207.96,
+          "end": 208.38
+        },
+        {
+          "text": "shares",
+          "start": 208.38,
+          "end": 208.72
+        },
+        {
+          "text": "under",
+          "start": 208.72,
+          "end": 209.04
+        },
+        {
+          "text": "19%,",
+          "start": 209.04,
+          "end": 210.0
+        },
+        {
+          "text": "1",
+          "start": 210.0,
+          "end": 210.62
+        },
+        {
+          "text": ".25",
+          "start": 210.62,
+          "end": 211.2
+        },
+        {
+          "text": "times.",
+          "start": 211.2,
+          "end": 211.96
+        },
+        {
+          "text": "But",
+          "start": 211.96,
+          "end": 212.72
+        },
+        {
+          "text": "give",
+          "start": 212.72,
+          "end": 212.9
+        },
+        {
+          "text": "repair",
+          "start": 212.9,
+          "end": 213.28
+        },
+        {
+          "text": "full",
+          "start": 213.28,
+          "end": 213.66
+        },
+        {
+          "text": "block",
+          "start": 213.66,
+          "end": 213.98
+        },
+        {
+          "text": "level",
+          "start": 213.98,
+          "end": 214.28
+        },
+        {
+          "text": "sharing",
+          "start": 214.28,
+          "end": 214.64
+        },
+        {
+          "text": "across",
+          "start": 214.64,
+          "end": 214.96
+        },
+        {
+          "text": "forks",
+          "start": 214.96,
+          "end": 215.58
+        },
+        {
+          "text": "and",
+          "start": 215.58,
+          "end": 216.0
+        },
+        {
+          "text": "it",
+          "start": 216.0,
+          "end": 216.1
+        },
+        {
+          "text": "reaches",
+          "start": 216.1,
+          "end": 216.4
+        },
+        {
+          "text": "70",
+          "start": 216.4,
+          "end": 216.88
+        },
+        {
+          "text": "%",
+          "start": 216.88,
+          "end": 217.24
+        },
+        {
+          "text": "shared,",
+          "start": 217.24,
+          "end": 217.64
+        },
+        {
+          "text": "3",
+          "start": 218.1,
+          "end": 218.28
+        },
+        {
+          "text": ".37",
+          "start": 218.28,
+          "end": 218.9
+        },
+        {
+          "text": "times",
+          "start": 218.9,
+          "end": 219.62
+        },
+        {
+          "text": "the",
+          "start": 219.62,
+          "end": 219.78
+        },
+        {
+          "text": "capacity.",
+          "start": 219.78,
+          "end": 220.22
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "Sharing economics are workload economics. Then across requests, the radix prefix cache: a content-keyed tree finding the longest common prefix.",
+      "start": 220.95,
+      "end": 232.03,
+      "words": [
+        {
+          "text": "Sharing",
+          "start": 221.16,
+          "end": 221.6
+        },
+        {
+          "text": "economics",
+          "start": 221.6,
+          "end": 222.24
+        },
+        {
+          "text": "are",
+          "start": 222.24,
+          "end": 222.54
+        },
+        {
+          "text": "workload",
+          "start": 222.54,
+          "end": 222.94
+        },
+        {
+          "text": "economics.",
+          "start": 222.94,
+          "end": 223.64
+        },
+        {
+          "text": "Then",
+          "start": 224.22,
+          "end": 224.44
+        },
+        {
+          "text": "across",
+          "start": 224.44,
+          "end": 224.64
+        },
+        {
+          "text": "requests,",
+          "start": 224.64,
+          "end": 225.26
+        },
+        {
+          "text": "the",
+          "start": 225.8,
+          "end": 225.88
+        },
+        {
+          "text": "Radix",
+          "start": 225.88,
+          "end": 226.26
+        },
+        {
+          "text": "prefix",
+          "start": 226.26,
+          "end": 226.54
+        },
+        {
+          "text": "cache,",
+          "start": 226.54,
+          "end": 227.1
+        },
+        {
+          "text": "a",
+          "start": 227.78,
+          "end": 227.92
+        },
+        {
+          "text": "content",
+          "start": 227.92,
+          "end": 228.34
+        },
+        {
+          "text": "keyed",
+          "start": 228.34,
+          "end": 228.86
+        },
+        {
+          "text": "tree",
+          "start": 228.86,
+          "end": 229.14
+        },
+        {
+          "text": "finding",
+          "start": 229.14,
+          "end": 229.62
+        },
+        {
+          "text": "the",
+          "start": 229.62,
+          "end": 229.88
+        },
+        {
+          "text": "longest",
+          "start": 229.88,
+          "end": 230.28
+        },
+        {
+          "text": "common",
+          "start": 230.28,
+          "end": 230.74
+        },
+        {
+          "text": "prefix.",
+          "start": 230.74,
+          "end": 231.2
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "With the critical caveat: reusable is not applicable. A cached prefix must be compatible, same model, same configuration; available, not evicted; and permitted, the tenant or policy must allow sharing it. A hit on all three is money. A hit on two is a bug or a leak.",
+      "start": 232.03,
+      "end": 250.68,
+      "words": [
+        {
+          "text": "With",
+          "start": 231.86,
+          "end": 232.4
+        },
+        {
+          "text": "the",
+          "start": 232.4,
+          "end": 232.52
+        },
+        {
+          "text": "critical",
+          "start": 232.52,
+          "end": 232.84
+        },
+        {
+          "text": "caveat,",
+          "start": 232.84,
+          "end": 233.34
+        },
+        {
+          "text": "reusable",
+          "start": 233.78,
+          "end": 234.14
+        },
+        {
+          "text": "is",
+          "start": 234.14,
+          "end": 234.54
+        },
+        {
+          "text": "not",
+          "start": 234.54,
+          "end": 234.74
+        },
+        {
+          "text": "applicable.",
+          "start": 234.74,
+          "end": 235.18
+        },
+        {
+          "text": "A",
+          "start": 235.18,
+          "end": 236.0
+        },
+        {
+          "text": "cached",
+          "start": 236.0,
+          "end": 236.4
+        },
+        {
+          "text": "prefix",
+          "start": 236.4,
+          "end": 236.74
+        },
+        {
+          "text": "must",
+          "start": 236.74,
+          "end": 237.08
+        },
+        {
+          "text": "be",
+          "start": 237.08,
+          "end": 237.26
+        },
+        {
+          "text": "compatible,",
+          "start": 237.26,
+          "end": 237.74
+        },
+        {
+          "text": "same",
+          "start": 238.14,
+          "end": 238.42
+        },
+        {
+          "text": "model,",
+          "start": 238.42,
+          "end": 238.84
+        },
+        {
+          "text": "same",
+          "start": 239.16,
+          "end": 239.36
+        },
+        {
+          "text": "configuration,",
+          "start": 239.36,
+          "end": 240.04
+        },
+        {
+          "text": "available,",
+          "start": 240.58,
+          "end": 241.0
+        },
+        {
+          "text": "not",
+          "start": 241.4,
+          "end": 241.5
+        },
+        {
+          "text": "evicted,",
+          "start": 241.5,
+          "end": 241.88
+        },
+        {
+          "text": "and",
+          "start": 242.28,
+          "end": 242.46
+        },
+        {
+          "text": "permitted",
+          "start": 242.46,
+          "end": 242.78
+        },
+        {
+          "text": "the",
+          "start": 242.78,
+          "end": 243.2
+        },
+        {
+          "text": "tenant",
+          "start": 243.2,
+          "end": 243.48
+        },
+        {
+          "text": "or",
+          "start": 243.48,
+          "end": 243.74
+        },
+        {
+          "text": "policy",
+          "start": 243.74,
+          "end": 244.24
+        },
+        {
+          "text": "must",
+          "start": 244.24,
+          "end": 244.56
+        },
+        {
+          "text": "allow",
+          "start": 244.56,
+          "end": 244.86
+        },
+        {
+          "text": "sharing",
+          "start": 244.86,
+          "end": 245.28
+        },
+        {
+          "text": "it.",
+          "start": 245.28,
+          "end": 245.56
+        },
+        {
+          "text": "A",
+          "start": 246.02,
+          "end": 246.22
+        },
+        {
+          "text": "hit",
+          "start": 246.22,
+          "end": 246.34
+        },
+        {
+          "text": "on",
+          "start": 246.34,
+          "end": 246.48
+        },
+        {
+          "text": "all",
+          "start": 246.48,
+          "end": 246.68
+        },
+        {
+          "text": "three",
+          "start": 246.68,
+          "end": 246.92
+        },
+        {
+          "text": "is",
+          "start": 246.92,
+          "end": 247.16
+        },
+        {
+          "text": "money.",
+          "start": 247.16,
+          "end": 247.38
+        },
+        {
+          "text": "A",
+          "start": 248.02,
+          "end": 248.2
+        },
+        {
+          "text": "hit",
+          "start": 248.2,
+          "end": 248.34
+        },
+        {
+          "text": "on",
+          "start": 248.34,
+          "end": 248.48
+        },
+        {
+          "text": "two",
+          "start": 248.48,
+          "end": 248.76
+        },
+        {
+          "text": "is",
+          "start": 248.76,
+          "end": 249.1
+        },
+        {
+          "text": "a",
+          "start": 249.1,
+          "end": 249.2
+        },
+        {
+          "text": "bug",
+          "start": 249.2,
+          "end": 249.48
+        },
+        {
+          "text": "or",
+          "start": 249.48,
+          "end": 249.8
+        },
+        {
+          "text": "a",
+          "start": 249.8,
+          "end": 249.94
+        },
+        {
+          "text": "leak.",
+          "start": 249.94,
+          "end": 250.12
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "Whatever the cache misses must be prefilled, and prefill is a scheduling problem. A four-thousand-token monolithic prefill blocks thirty-two decode streams for a hundred sixty-seven milliseconds.",
+      "start": 250.68,
+      "end": 264.8,
+      "words": [
+        {
+          "text": "Whatever",
+          "start": 250.94,
+          "end": 251.3
+        },
+        {
+          "text": "the",
+          "start": 251.3,
+          "end": 251.54
+        },
+        {
+          "text": "cache",
+          "start": 251.54,
+          "end": 251.88
+        },
+        {
+          "text": "misses",
+          "start": 251.88,
+          "end": 252.28
+        },
+        {
+          "text": "must",
+          "start": 252.28,
+          "end": 252.54
+        },
+        {
+          "text": "be",
+          "start": 252.54,
+          "end": 252.76
+        },
+        {
+          "text": "prefilled",
+          "start": 252.76,
+          "end": 253.3
+        },
+        {
+          "text": "and",
+          "start": 253.3,
+          "end": 253.88
+        },
+        {
+          "text": "prefill",
+          "start": 253.88,
+          "end": 254.38
+        },
+        {
+          "text": "is",
+          "start": 254.38,
+          "end": 254.76
+        },
+        {
+          "text": "a",
+          "start": 254.76,
+          "end": 254.88
+        },
+        {
+          "text": "scheduling",
+          "start": 254.88,
+          "end": 255.34
+        },
+        {
+          "text": "problem.",
+          "start": 255.34,
+          "end": 255.92
+        },
+        {
+          "text": "A",
+          "start": 256.58,
+          "end": 256.82
+        },
+        {
+          "text": "4",
+          "start": 256.82,
+          "end": 257.1
+        },
+        {
+          "text": ",000",
+          "start": 257.1,
+          "end": 257.62
+        },
+        {
+          "text": "token",
+          "start": 257.62,
+          "end": 257.98
+        },
+        {
+          "text": "monolithic",
+          "start": 257.98,
+          "end": 258.7
+        },
+        {
+          "text": "prefill",
+          "start": 258.7,
+          "end": 259.44
+        },
+        {
+          "text": "blocks",
+          "start": 259.44,
+          "end": 259.88
+        },
+        {
+          "text": "32",
+          "start": 259.88,
+          "end": 260.58
+        },
+        {
+          "text": "decode",
+          "start": 260.58,
+          "end": 261.24
+        },
+        {
+          "text": "streams",
+          "start": 261.24,
+          "end": 261.62
+        },
+        {
+          "text": "for",
+          "start": 261.62,
+          "end": 262.06
+        },
+        {
+          "text": "167",
+          "start": 262.06,
+          "end": 263.34
+        },
+        {
+          "text": "milliseconds.",
+          "start": 263.34,
+          "end": 263.92
+        },
+        {
+          "text": "Chunked",
+          "start": 263.92,
+          "end": 265.46
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Chunked at five hundred twelve tokens per iteration, each mixed iteration is twenty-one milliseconds and decodes interleave. The prefill itself finishes slightly later but the decode gap improves seven point eight times. You sacrifice a little prefill latency to protect everyone's token-to-token latency.",
+      "start": 264.8,
+      "end": 284.93,
+      "visual": {
+        "src": "/study/vol3/05-kv-cache/diagrams/prefill-decode-opportunities.svg",
+        "title": "Decode can run between stretches of prefill work",
+        "alt": "The horizontal order is schematic. The reference monolithic 4,096-token prefill blocks decode for 167.7 ms. In the 512-token configuration, decode steps are timed at 5.3 ms and the reported gap ratio falls by 7.8\u00d7. The markers represent opportunities to run decode, rather than measurements of individual gaps."
+      },
+      "words": [
+        {
+          "text": "at",
+          "start": 265.46,
+          "end": 265.58
+        },
+        {
+          "text": "512",
+          "start": 265.58,
+          "end": 266.28
+        },
+        {
+          "text": "tokens",
+          "start": 266.28,
+          "end": 266.88
+        },
+        {
+          "text": "per",
+          "start": 266.88,
+          "end": 267.2
+        },
+        {
+          "text": "iteration,",
+          "start": 267.2,
+          "end": 267.64
+        },
+        {
+          "text": "each",
+          "start": 268.24,
+          "end": 268.52
+        },
+        {
+          "text": "mixed",
+          "start": 268.52,
+          "end": 268.82
+        },
+        {
+          "text": "iteration",
+          "start": 268.82,
+          "end": 269.22
+        },
+        {
+          "text": "is",
+          "start": 269.22,
+          "end": 269.7
+        },
+        {
+          "text": "21",
+          "start": 269.7,
+          "end": 270.2
+        },
+        {
+          "text": "milliseconds",
+          "start": 270.2,
+          "end": 270.72
+        },
+        {
+          "text": "and",
+          "start": 270.72,
+          "end": 271.48
+        },
+        {
+          "text": "decodes",
+          "start": 271.48,
+          "end": 271.94
+        },
+        {
+          "text": "interleave.",
+          "start": 271.94,
+          "end": 272.58
+        },
+        {
+          "text": "The",
+          "start": 273.18,
+          "end": 273.34
+        },
+        {
+          "text": "prefill",
+          "start": 273.34,
+          "end": 273.72
+        },
+        {
+          "text": "itself",
+          "start": 273.72,
+          "end": 274.04
+        },
+        {
+          "text": "finishes",
+          "start": 274.04,
+          "end": 274.62
+        },
+        {
+          "text": "slightly",
+          "start": 274.62,
+          "end": 275.18
+        },
+        {
+          "text": "later,",
+          "start": 275.18,
+          "end": 275.58
+        },
+        {
+          "text": "but",
+          "start": 275.88,
+          "end": 276.12
+        },
+        {
+          "text": "the",
+          "start": 276.12,
+          "end": 276.24
+        },
+        {
+          "text": "decode",
+          "start": 276.24,
+          "end": 276.6
+        },
+        {
+          "text": "gap",
+          "start": 276.6,
+          "end": 276.86
+        },
+        {
+          "text": "improves",
+          "start": 276.86,
+          "end": 277.4
+        },
+        {
+          "text": "7",
+          "start": 277.4,
+          "end": 277.82
+        },
+        {
+          "text": ".8",
+          "start": 277.82,
+          "end": 278.34
+        },
+        {
+          "text": "times.",
+          "start": 278.34,
+          "end": 278.7
+        },
+        {
+          "text": "You",
+          "start": 279.48,
+          "end": 279.64
+        },
+        {
+          "text": "sacrifice",
+          "start": 279.64,
+          "end": 280.1
+        },
+        {
+          "text": "a",
+          "start": 280.1,
+          "end": 280.44
+        },
+        {
+          "text": "little",
+          "start": 280.44,
+          "end": 280.6
+        },
+        {
+          "text": "prefill",
+          "start": 280.6,
+          "end": 281.02
+        },
+        {
+          "text": "latency",
+          "start": 281.02,
+          "end": 281.44
+        },
+        {
+          "text": "to",
+          "start": 281.44,
+          "end": 281.98
+        },
+        {
+          "text": "protect",
+          "start": 281.98,
+          "end": 282.32
+        },
+        {
+          "text": "everyone's",
+          "start": 282.32,
+          "end": 283.08
+        },
+        {
+          "text": "token",
+          "start": 283.08,
+          "end": 283.32
+        },
+        {
+          "text": "-to",
+          "start": 283.32,
+          "end": 283.5
+        },
+        {
+          "text": "-token",
+          "start": 283.5,
+          "end": 283.72
+        },
+        {
+          "text": "latency.",
+          "start": 283.72,
+          "end": 284.24
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "Now the pause itself. Forty-five seconds of integration test. Three options.",
+      "start": 284.93,
+      "end": 291.15,
+      "words": [
+        {
+          "text": "Now",
+          "start": 285.3,
+          "end": 285.48
+        },
+        {
+          "text": "the",
+          "start": 285.48,
+          "end": 285.66
+        },
+        {
+          "text": "pause",
+          "start": 285.66,
+          "end": 285.98
+        },
+        {
+          "text": "itself,",
+          "start": 285.98,
+          "end": 286.44
+        },
+        {
+          "text": "45",
+          "start": 286.98,
+          "end": 287.48
+        },
+        {
+          "text": "seconds",
+          "start": 287.48,
+          "end": 288.04
+        },
+        {
+          "text": "of",
+          "start": 288.04,
+          "end": 288.22
+        },
+        {
+          "text": "integration",
+          "start": 288.22,
+          "end": 288.68
+        },
+        {
+          "text": "test,",
+          "start": 288.68,
+          "end": 289.16
+        },
+        {
+          "text": "three",
+          "start": 289.56,
+          "end": 289.86
+        },
+        {
+          "text": "options.",
+          "start": 289.86,
+          "end": 290.28
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Retain: pin the ten point seven gigabytes idle. That is four hundred eighty-three gigabyte-seconds of residency tax. Drop: recompute the prefix on return, one point three seconds of accelerator time. Offload: copy to host memory, twenty-one milliseconds each way over the link.",
+      "start": 291.15,
+      "end": 310.23,
+      "words": [
+        {
+          "text": "Retain,",
+          "start": 291.14,
+          "end": 291.9
+        },
+        {
+          "text": "pin",
+          "start": 292.18,
+          "end": 292.38
+        },
+        {
+          "text": "the",
+          "start": 292.38,
+          "end": 292.52
+        },
+        {
+          "text": "10",
+          "start": 292.52,
+          "end": 292.8
+        },
+        {
+          "text": ".7",
+          "start": 292.8,
+          "end": 293.5
+        },
+        {
+          "text": "gigabytes",
+          "start": 293.5,
+          "end": 293.88
+        },
+        {
+          "text": "idle.",
+          "start": 293.88,
+          "end": 294.32
+        },
+        {
+          "text": "That",
+          "start": 294.92,
+          "end": 295.12
+        },
+        {
+          "text": "is",
+          "start": 295.12,
+          "end": 295.28
+        },
+        {
+          "text": "483",
+          "start": 295.28,
+          "end": 296.48
+        },
+        {
+          "text": "gigabytes",
+          "start": 296.48,
+          "end": 296.68
+        },
+        {
+          "text": "seconds",
+          "start": 296.68,
+          "end": 297.22
+        },
+        {
+          "text": "of",
+          "start": 297.22,
+          "end": 297.4
+        },
+        {
+          "text": "residency",
+          "start": 297.4,
+          "end": 297.82
+        },
+        {
+          "text": "tax.",
+          "start": 297.82,
+          "end": 298.2
+        },
+        {
+          "text": "Drop,",
+          "start": 298.94,
+          "end": 299.28
+        },
+        {
+          "text": "recompute",
+          "start": 299.74,
+          "end": 300.28
+        },
+        {
+          "text": "the",
+          "start": 300.28,
+          "end": 300.4
+        },
+        {
+          "text": "prefix",
+          "start": 300.4,
+          "end": 300.72
+        },
+        {
+          "text": "on",
+          "start": 300.72,
+          "end": 301.02
+        },
+        {
+          "text": "return",
+          "start": 301.02,
+          "end": 301.4
+        },
+        {
+          "text": "1",
+          "start": 301.4,
+          "end": 302.0
+        },
+        {
+          "text": ".3",
+          "start": 302.0,
+          "end": 302.6
+        },
+        {
+          "text": "seconds",
+          "start": 302.6,
+          "end": 302.96
+        },
+        {
+          "text": "of",
+          "start": 302.96,
+          "end": 303.12
+        },
+        {
+          "text": "accelerator",
+          "start": 303.12,
+          "end": 303.52
+        },
+        {
+          "text": "time.",
+          "start": 303.52,
+          "end": 304.08
+        },
+        {
+          "text": "Offload,",
+          "start": 304.82,
+          "end": 305.22
+        },
+        {
+          "text": "copy",
+          "start": 305.72,
+          "end": 306.02
+        },
+        {
+          "text": "to",
+          "start": 306.02,
+          "end": 306.2
+        },
+        {
+          "text": "host",
+          "start": 306.2,
+          "end": 306.46
+        },
+        {
+          "text": "memory,",
+          "start": 306.46,
+          "end": 306.84
+        },
+        {
+          "text": "21",
+          "start": 307.28,
+          "end": 307.68
+        },
+        {
+          "text": "milliseconds",
+          "start": 307.68,
+          "end": 308.2
+        },
+        {
+          "text": "each",
+          "start": 308.2,
+          "end": 308.68
+        },
+        {
+          "text": "way",
+          "start": 308.68,
+          "end": 309.04
+        },
+        {
+          "text": "over",
+          "start": 309.04,
+          "end": 309.32
+        },
+        {
+          "text": "the",
+          "start": 309.32,
+          "end": 309.46
+        },
+        {
+          "text": "link.",
+          "start": 309.46,
+          "end": 309.7
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "Sixty-two to one against recompute. The offload wins almost always.",
+      "start": 310.23,
+      "end": 315.98,
+      "words": [
+        {
+          "text": "62",
+          "start": 310.64,
+          "end": 311.08
+        },
+        {
+          "text": "to",
+          "start": 311.08,
+          "end": 311.36
+        },
+        {
+          "text": "1",
+          "start": 311.36,
+          "end": 311.64
+        },
+        {
+          "text": "against",
+          "start": 311.64,
+          "end": 311.96
+        },
+        {
+          "text": "recompute.",
+          "start": 311.96,
+          "end": 312.74
+        },
+        {
+          "text": "The",
+          "start": 313.18,
+          "end": 313.36
+        },
+        {
+          "text": "offload",
+          "start": 313.36,
+          "end": 313.86
+        },
+        {
+          "text": "wins",
+          "start": 313.86,
+          "end": 314.22
+        },
+        {
+          "text": "almost",
+          "start": 314.22,
+          "end": 314.66
+        },
+        {
+          "text": "always.",
+          "start": 314.66,
+          "end": 315.1
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Almost. The ratios compare restoration service only. Recompute still wins in one corner: when the link is congested or host memory is unavailable. And retain wins when the wait is short and the pool has slack. But the default answer for a long wait is offload, and it is not close.",
+      "start": 315.98,
+      "end": 334.8,
+      "eq": {
+        "id": "recompute-over-reload",
+        "title": "Recompute versus reload",
+        "latex": "\\frac{t_{\\mathrm{recompute}}}{t_{\\mathrm{reload}}} = \\frac{1{,}300\\ \\mathrm{ms}}{21\\ \\mathrm{ms}} \\approx 62"
+      },
+      "words": [
+        {
+          "text": "Almost.",
+          "start": 315.88,
+          "end": 316.48
+        },
+        {
+          "text": "The",
+          "start": 317.1,
+          "end": 317.24
+        },
+        {
+          "text": "ratios",
+          "start": 317.24,
+          "end": 317.64
+        },
+        {
+          "text": "compare",
+          "start": 317.64,
+          "end": 318.06
+        },
+        {
+          "text": "restoration",
+          "start": 318.06,
+          "end": 318.66
+        },
+        {
+          "text": "service",
+          "start": 318.66,
+          "end": 319.12
+        },
+        {
+          "text": "only.",
+          "start": 319.12,
+          "end": 319.54
+        },
+        {
+          "text": "Recompute",
+          "start": 320.16,
+          "end": 320.76
+        },
+        {
+          "text": "still",
+          "start": 320.76,
+          "end": 321.06
+        },
+        {
+          "text": "wins",
+          "start": 321.06,
+          "end": 321.32
+        },
+        {
+          "text": "in",
+          "start": 321.32,
+          "end": 321.58
+        },
+        {
+          "text": "one",
+          "start": 321.58,
+          "end": 321.8
+        },
+        {
+          "text": "corner",
+          "start": 321.8,
+          "end": 322.18
+        },
+        {
+          "text": "when",
+          "start": 322.18,
+          "end": 322.74
+        },
+        {
+          "text": "the",
+          "start": 322.74,
+          "end": 322.88
+        },
+        {
+          "text": "link",
+          "start": 322.88,
+          "end": 323.04
+        },
+        {
+          "text": "is",
+          "start": 323.04,
+          "end": 323.24
+        },
+        {
+          "text": "congested",
+          "start": 323.24,
+          "end": 323.94
+        },
+        {
+          "text": "or",
+          "start": 323.94,
+          "end": 324.1
+        },
+        {
+          "text": "host",
+          "start": 324.1,
+          "end": 324.48
+        },
+        {
+          "text": "memory",
+          "start": 324.48,
+          "end": 324.9
+        },
+        {
+          "text": "is",
+          "start": 324.9,
+          "end": 325.26
+        },
+        {
+          "text": "unavailable.",
+          "start": 325.26,
+          "end": 325.84
+        },
+        {
+          "text": "And",
+          "start": 326.42,
+          "end": 326.58
+        },
+        {
+          "text": "retain",
+          "start": 326.58,
+          "end": 326.94
+        },
+        {
+          "text": "wins",
+          "start": 326.94,
+          "end": 327.32
+        },
+        {
+          "text": "when",
+          "start": 327.32,
+          "end": 327.52
+        },
+        {
+          "text": "the",
+          "start": 327.52,
+          "end": 327.64
+        },
+        {
+          "text": "weight",
+          "start": 327.64,
+          "end": 327.84
+        },
+        {
+          "text": "is",
+          "start": 327.84,
+          "end": 328.08
+        },
+        {
+          "text": "short",
+          "start": 328.08,
+          "end": 328.4
+        },
+        {
+          "text": "and",
+          "start": 328.4,
+          "end": 328.68
+        },
+        {
+          "text": "the",
+          "start": 328.68,
+          "end": 328.78
+        },
+        {
+          "text": "pool",
+          "start": 328.78,
+          "end": 329.04
+        },
+        {
+          "text": "has",
+          "start": 329.04,
+          "end": 329.3
+        },
+        {
+          "text": "slack.",
+          "start": 329.3,
+          "end": 329.6
+        },
+        {
+          "text": "But",
+          "start": 330.18,
+          "end": 330.38
+        },
+        {
+          "text": "the",
+          "start": 330.38,
+          "end": 330.48
+        },
+        {
+          "text": "default",
+          "start": 330.48,
+          "end": 330.84
+        },
+        {
+          "text": "answer",
+          "start": 330.84,
+          "end": 331.28
+        },
+        {
+          "text": "for",
+          "start": 331.28,
+          "end": 331.56
+        },
+        {
+          "text": "a",
+          "start": 331.56,
+          "end": 331.68
+        },
+        {
+          "text": "long",
+          "start": 331.68,
+          "end": 331.94
+        },
+        {
+          "text": "wait",
+          "start": 331.94,
+          "end": 332.18
+        },
+        {
+          "text": "is",
+          "start": 332.18,
+          "end": 332.42
+        },
+        {
+          "text": "offload",
+          "start": 332.42,
+          "end": 332.92
+        },
+        {
+          "text": "and",
+          "start": 332.92,
+          "end": 333.42
+        },
+        {
+          "text": "it",
+          "start": 333.42,
+          "end": 333.52
+        },
+        {
+          "text": "is",
+          "start": 333.52,
+          "end": 333.64
+        },
+        {
+          "text": "not",
+          "start": 333.64,
+          "end": 333.84
+        },
+        {
+          "text": "close.",
+          "start": 333.84,
+          "end": 334.14
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "The burst problem though: thirty-two requests return at once.",
+      "start": 334.8,
+      "end": 339.33,
+      "words": [
+        {
+          "text": "The",
+          "start": 335.18,
+          "end": 335.26
+        },
+        {
+          "text": "burst",
+          "start": 335.26,
+          "end": 335.52
+        },
+        {
+          "text": "problem",
+          "start": 335.52,
+          "end": 336.0
+        },
+        {
+          "text": "though,",
+          "start": 336.0,
+          "end": 336.26
+        },
+        {
+          "text": "32",
+          "start": 336.7,
+          "end": 337.06
+        },
+        {
+          "text": "requests",
+          "start": 337.06,
+          "end": 337.6
+        },
+        {
+          "text": "return",
+          "start": 337.6,
+          "end": 338.18
+        },
+        {
+          "text": "at",
+          "start": 338.18,
+          "end": 338.36
+        },
+        {
+          "text": "once.",
+          "start": 338.36,
+          "end": 338.74
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Three hundred forty-three gigabytes to copy back. Even over the full link that is two-thirds of a second, thirty-two times the single-request reload. The pause policy must be a burst policy: stagger resume deadlines, prefetch during the wait, cap concurrent pauses.",
+      "start": 339.33,
+      "end": 356.55,
+      "visual": {
+        "src": "/study/vol3/05-kv-cache/diagrams/r18-reload-burst.svg",
+        "title": "A shared link stretches burst completion",
+        "alt": "Modeled at a shared 512 GB/s peak, a single r18 reload takes about 21 ms. A burst of 32 copies roughly 343 GB and takes about 670 ms to complete, about 32\u00d7 the isolated time. The burst bar describes completion of all reloads. One r18 reload: 21 milliseconds. All 32 reloads: 670 milliseconds."
+      },
+      "words": [
+        {
+          "text": "343",
+          "start": 340.12,
+          "end": 340.8
+        },
+        {
+          "text": "gigabytes",
+          "start": 340.8,
+          "end": 341.06
+        },
+        {
+          "text": "to",
+          "start": 341.06,
+          "end": 341.46
+        },
+        {
+          "text": "copy",
+          "start": 341.46,
+          "end": 341.74
+        },
+        {
+          "text": "back.",
+          "start": 341.74,
+          "end": 342.08
+        },
+        {
+          "text": "Even",
+          "start": 342.56,
+          "end": 342.9
+        },
+        {
+          "text": "over",
+          "start": 342.9,
+          "end": 343.14
+        },
+        {
+          "text": "the",
+          "start": 343.14,
+          "end": 343.28
+        },
+        {
+          "text": "full",
+          "start": 343.28,
+          "end": 343.5
+        },
+        {
+          "text": "link",
+          "start": 343.5,
+          "end": 343.78
+        },
+        {
+          "text": "that",
+          "start": 343.78,
+          "end": 343.98
+        },
+        {
+          "text": "is",
+          "start": 343.98,
+          "end": 344.12
+        },
+        {
+          "text": "two",
+          "start": 344.12,
+          "end": 344.34
+        },
+        {
+          "text": "-thirds",
+          "start": 344.34,
+          "end": 344.6
+        },
+        {
+          "text": "of",
+          "start": 344.6,
+          "end": 344.84
+        },
+        {
+          "text": "a",
+          "start": 344.84,
+          "end": 344.94
+        },
+        {
+          "text": "second,",
+          "start": 344.94,
+          "end": 345.28
+        },
+        {
+          "text": "32",
+          "start": 345.64,
+          "end": 345.94
+        },
+        {
+          "text": "times",
+          "start": 345.94,
+          "end": 346.44
+        },
+        {
+          "text": "the",
+          "start": 346.44,
+          "end": 346.74
+        },
+        {
+          "text": "single",
+          "start": 346.74,
+          "end": 346.98
+        },
+        {
+          "text": "request",
+          "start": 346.98,
+          "end": 347.34
+        },
+        {
+          "text": "reload.",
+          "start": 347.34,
+          "end": 347.74
+        },
+        {
+          "text": "The",
+          "start": 348.52,
+          "end": 348.64
+        },
+        {
+          "text": "pause",
+          "start": 348.64,
+          "end": 348.88
+        },
+        {
+          "text": "policy",
+          "start": 348.88,
+          "end": 349.4
+        },
+        {
+          "text": "must",
+          "start": 349.4,
+          "end": 349.68
+        },
+        {
+          "text": "be",
+          "start": 349.68,
+          "end": 349.92
+        },
+        {
+          "text": "a",
+          "start": 349.92,
+          "end": 350.02
+        },
+        {
+          "text": "burst",
+          "start": 350.02,
+          "end": 350.28
+        },
+        {
+          "text": "policy.",
+          "start": 350.28,
+          "end": 350.84
+        },
+        {
+          "text": "Stagger",
+          "start": 351.44,
+          "end": 351.84
+        },
+        {
+          "text": "resume",
+          "start": 351.84,
+          "end": 352.26
+        },
+        {
+          "text": "deadlines,",
+          "start": 352.26,
+          "end": 352.82
+        },
+        {
+          "text": "prefetch",
+          "start": 353.24,
+          "end": 353.64
+        },
+        {
+          "text": "during",
+          "start": 353.64,
+          "end": 353.94
+        },
+        {
+          "text": "the",
+          "start": 353.94,
+          "end": 354.12
+        },
+        {
+          "text": "wait,",
+          "start": 354.12,
+          "end": 354.38
+        },
+        {
+          "text": "cap",
+          "start": 354.76,
+          "end": 354.94
+        },
+        {
+          "text": "concurrent",
+          "start": 354.94,
+          "end": 355.36
+        },
+        {
+          "text": "pauses.",
+          "start": 355.36,
+          "end": 355.92
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "Last piece: capacity planning. Little's law.",
+      "start": 356.55,
+      "end": 360.25,
+      "words": [
+        {
+          "text": "Last",
+          "start": 356.76,
+          "end": 357.18
+        },
+        {
+          "text": "piece,",
+          "start": 357.18,
+          "end": 357.54
+        },
+        {
+          "text": "capacity",
+          "start": 357.78,
+          "end": 357.96
+        },
+        {
+          "text": "planning,",
+          "start": 357.96,
+          "end": 358.62
+        },
+        {
+          "text": "little's",
+          "start": 358.96,
+          "end": 359.32
+        },
+        {
+          "text": "law.",
+          "start": 359.32,
+          "end": 359.6
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Sustainable turn rate equals resident count over residence time. Residence includes the waits, not just the compute. The reference agent workloads run a residency factor of ten or eleven: fifty seconds resident for five seconds of generation. A node fitting sixty resident repair trajectories sustains one point two turns per second, not the twelve that generation time alone suggests.",
+      "start": 360.25,
+      "end": 385.5,
+      "eq": {
+        "id": "littles-law-residency",
+        "title": "Little's law for residency",
+        "latex": "\\lambda = \\frac{N_{\\mathrm{resident}}}{t_{\\mathrm{residence}}}"
+      },
+      "words": [
+        {
+          "text": "Sustainable",
+          "start": 360.5,
+          "end": 361.04
+        },
+        {
+          "text": "turn",
+          "start": 361.04,
+          "end": 361.3
+        },
+        {
+          "text": "rate",
+          "start": 361.3,
+          "end": 361.52
+        },
+        {
+          "text": "equals",
+          "start": 361.52,
+          "end": 362.0
+        },
+        {
+          "text": "resident",
+          "start": 362.0,
+          "end": 362.46
+        },
+        {
+          "text": "count",
+          "start": 362.46,
+          "end": 362.82
+        },
+        {
+          "text": "over",
+          "start": 362.82,
+          "end": 363.16
+        },
+        {
+          "text": "residence",
+          "start": 363.16,
+          "end": 363.5
+        },
+        {
+          "text": "time.",
+          "start": 363.5,
+          "end": 363.9
+        },
+        {
+          "text": "Residence",
+          "start": 364.54,
+          "end": 365.0
+        },
+        {
+          "text": "includes",
+          "start": 365.0,
+          "end": 365.46
+        },
+        {
+          "text": "the",
+          "start": 365.46,
+          "end": 365.74
+        },
+        {
+          "text": "waits,",
+          "start": 365.74,
+          "end": 366.06
+        },
+        {
+          "text": "not",
+          "start": 366.42,
+          "end": 366.7
+        },
+        {
+          "text": "just",
+          "start": 366.7,
+          "end": 366.9
+        },
+        {
+          "text": "the",
+          "start": 366.9,
+          "end": 367.06
+        },
+        {
+          "text": "compute.",
+          "start": 367.06,
+          "end": 367.38
+        },
+        {
+          "text": "The",
+          "start": 367.38,
+          "end": 368.16
+        },
+        {
+          "text": "reference",
+          "start": 368.16,
+          "end": 368.48
+        },
+        {
+          "text": "agent",
+          "start": 368.48,
+          "end": 368.96
+        },
+        {
+          "text": "workloads",
+          "start": 368.96,
+          "end": 369.38
+        },
+        {
+          "text": "run",
+          "start": 369.38,
+          "end": 369.74
+        },
+        {
+          "text": "a",
+          "start": 369.74,
+          "end": 369.9
+        },
+        {
+          "text": "residency",
+          "start": 369.9,
+          "end": 370.22
+        },
+        {
+          "text": "factor",
+          "start": 370.22,
+          "end": 370.7
+        },
+        {
+          "text": "of",
+          "start": 370.7,
+          "end": 370.96
+        },
+        {
+          "text": "10",
+          "start": 370.96,
+          "end": 371.32
+        },
+        {
+          "text": "or",
+          "start": 371.32,
+          "end": 371.54
+        },
+        {
+          "text": "11,",
+          "start": 371.54,
+          "end": 371.9
+        },
+        {
+          "text": "50",
+          "start": 372.38,
+          "end": 372.74
+        },
+        {
+          "text": "seconds",
+          "start": 372.74,
+          "end": 373.14
+        },
+        {
+          "text": "resident",
+          "start": 373.14,
+          "end": 373.56
+        },
+        {
+          "text": "for",
+          "start": 373.56,
+          "end": 373.94
+        },
+        {
+          "text": "5",
+          "start": 373.94,
+          "end": 374.32
+        },
+        {
+          "text": "seconds",
+          "start": 374.32,
+          "end": 374.64
+        },
+        {
+          "text": "of",
+          "start": 374.64,
+          "end": 374.82
+        },
+        {
+          "text": "generation.",
+          "start": 374.82,
+          "end": 375.34
+        },
+        {
+          "text": "A",
+          "start": 376.14,
+          "end": 376.28
+        },
+        {
+          "text": "node",
+          "start": 376.28,
+          "end": 376.5
+        },
+        {
+          "text": "fitting",
+          "start": 376.5,
+          "end": 376.78
+        },
+        {
+          "text": "60",
+          "start": 376.78,
+          "end": 377.28
+        },
+        {
+          "text": "resident",
+          "start": 377.28,
+          "end": 377.82
+        },
+        {
+          "text": "repair",
+          "start": 377.82,
+          "end": 378.08
+        },
+        {
+          "text": "trajectories",
+          "start": 378.08,
+          "end": 378.86
+        },
+        {
+          "text": "sustains",
+          "start": 378.86,
+          "end": 379.7
+        },
+        {
+          "text": "1",
+          "start": 379.7,
+          "end": 380.02
+        },
+        {
+          "text": ".2",
+          "start": 380.02,
+          "end": 380.64
+        },
+        {
+          "text": "turns",
+          "start": 380.64,
+          "end": 380.88
+        },
+        {
+          "text": "per",
+          "start": 380.88,
+          "end": 381.14
+        },
+        {
+          "text": "second,",
+          "start": 381.14,
+          "end": 381.54
+        },
+        {
+          "text": "not",
+          "start": 381.92,
+          "end": 382.12
+        },
+        {
+          "text": "the",
+          "start": 382.12,
+          "end": 382.28
+        },
+        {
+          "text": "12",
+          "start": 382.28,
+          "end": 382.56
+        },
+        {
+          "text": "that",
+          "start": 382.56,
+          "end": 382.8
+        },
+        {
+          "text": "generation",
+          "start": 382.8,
+          "end": 383.22
+        },
+        {
+          "text": "time",
+          "start": 383.22,
+          "end": 383.74
+        },
+        {
+          "text": "alone",
+          "start": 383.74,
+          "end": 384.2
+        },
+        {
+          "text": "suggests.",
+          "start": 384.2,
+          "end": 384.72
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "Which is why the residency tax is priced in gigabyte-seconds, not gigabytes.",
+      "start": 385.5,
+      "end": 391.35,
+      "words": [
+        {
+          "text": "Which",
+          "start": 385.7,
+          "end": 386.02
+        },
+        {
+          "text": "is",
+          "start": 386.02,
+          "end": 386.22
+        },
+        {
+          "text": "why",
+          "start": 386.22,
+          "end": 386.5
+        },
+        {
+          "text": "the",
+          "start": 386.5,
+          "end": 386.66
+        },
+        {
+          "text": "residency",
+          "start": 386.66,
+          "end": 387.12
+        },
+        {
+          "text": "tax",
+          "start": 387.12,
+          "end": 387.58
+        },
+        {
+          "text": "is",
+          "start": 387.58,
+          "end": 387.84
+        },
+        {
+          "text": "priced",
+          "start": 387.84,
+          "end": 388.2
+        },
+        {
+          "text": "in",
+          "start": 388.2,
+          "end": 388.5
+        },
+        {
+          "text": "gigabyte",
+          "start": 388.5,
+          "end": 388.92
+        },
+        {
+          "text": "seconds,",
+          "start": 388.92,
+          "end": 389.4
+        },
+        {
+          "text": "not",
+          "start": 389.78,
+          "end": 390.06
+        },
+        {
+          "text": "gigabytes.",
+          "start": 390.06,
+          "end": 390.46
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Right. Memory held is memory times time. Offloading r18 removes most of that idle cost and shifts it onto the link, which is exactly the resource that is cheap during the wait.",
+      "start": 391.35,
+      "end": 403.53,
+      "words": [
+        {
+          "text": "Right,",
+          "start": 391.24,
+          "end": 391.82
+        },
+        {
+          "text": "memory",
+          "start": 392.2,
+          "end": 392.44
+        },
+        {
+          "text": "held",
+          "start": 392.44,
+          "end": 392.78
+        },
+        {
+          "text": "is",
+          "start": 392.78,
+          "end": 393.02
+        },
+        {
+          "text": "memory",
+          "start": 393.02,
+          "end": 393.36
+        },
+        {
+          "text": "times",
+          "start": 393.36,
+          "end": 393.7
+        },
+        {
+          "text": "time.",
+          "start": 393.7,
+          "end": 394.08
+        },
+        {
+          "text": "Offloading",
+          "start": 394.84,
+          "end": 395.42
+        },
+        {
+          "text": "R18",
+          "start": 395.42,
+          "end": 396.0
+        },
+        {
+          "text": "removes",
+          "start": 396.0,
+          "end": 396.58
+        },
+        {
+          "text": "most",
+          "start": 396.58,
+          "end": 396.92
+        },
+        {
+          "text": "of",
+          "start": 396.92,
+          "end": 397.12
+        },
+        {
+          "text": "that",
+          "start": 397.12,
+          "end": 397.26
+        },
+        {
+          "text": "idle",
+          "start": 397.26,
+          "end": 397.62
+        },
+        {
+          "text": "cost",
+          "start": 397.62,
+          "end": 398.04
+        },
+        {
+          "text": "and",
+          "start": 398.04,
+          "end": 398.54
+        },
+        {
+          "text": "shifts",
+          "start": 398.54,
+          "end": 398.86
+        },
+        {
+          "text": "it",
+          "start": 398.86,
+          "end": 399.08
+        },
+        {
+          "text": "onto",
+          "start": 399.08,
+          "end": 399.3
+        },
+        {
+          "text": "the",
+          "start": 399.3,
+          "end": 399.46
+        },
+        {
+          "text": "link,",
+          "start": 399.46,
+          "end": 399.68
+        },
+        {
+          "text": "which",
+          "start": 400.02,
+          "end": 400.3
+        },
+        {
+          "text": "is",
+          "start": 400.3,
+          "end": 400.44
+        },
+        {
+          "text": "exactly",
+          "start": 400.44,
+          "end": 400.94
+        },
+        {
+          "text": "the",
+          "start": 400.94,
+          "end": 401.16
+        },
+        {
+          "text": "resource",
+          "start": 401.16,
+          "end": 401.5
+        },
+        {
+          "text": "that",
+          "start": 401.5,
+          "end": 401.86
+        },
+        {
+          "text": "is",
+          "start": 401.86,
+          "end": 402.0
+        },
+        {
+          "text": "cheap",
+          "start": 402.0,
+          "end": 402.26
+        },
+        {
+          "text": "during",
+          "start": 402.26,
+          "end": 402.56
+        },
+        {
+          "text": "the",
+          "start": 402.56,
+          "end": 402.7
+        },
+        {
+          "text": "wait.",
+          "start": 402.7,
+          "end": 402.98
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "Pull the chapter together. What does the serving engine own?",
+      "start": 403.53,
+      "end": 407.9,
+      "words": [
+        {
+          "text": "Pull",
+          "start": 403.88,
+          "end": 404.08
+        },
+        {
+          "text": "the",
+          "start": 404.08,
+          "end": 404.26
+        },
+        {
+          "text": "chapter",
+          "start": 404.26,
+          "end": 404.62
+        },
+        {
+          "text": "together.",
+          "start": 404.62,
+          "end": 405.06
+        },
+        {
+          "text": "What",
+          "start": 405.6,
+          "end": 405.7
+        },
+        {
+          "text": "does",
+          "start": 405.7,
+          "end": 405.88
+        },
+        {
+          "text": "the",
+          "start": 405.88,
+          "end": 406.04
+        },
+        {
+          "text": "serving",
+          "start": 406.04,
+          "end": 406.4
+        },
+        {
+          "text": "engine",
+          "start": 406.4,
+          "end": 406.78
+        },
+        {
+          "text": "own?",
+          "start": 406.78,
+          "end": 407.2
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Four decisions. How to size state from model geometry, the footprint. How to allocate it, paging and sharing. How to reuse it, the radix cache with its three tests. And what to do when generation pauses, the offload decision priced against recompute and retention. Capacity planning converts all of it into the turn rate the service can actually sustain.",
+      "start": 407.9,
+      "end": 430.15,
+      "words": [
+        {
+          "text": "Four",
+          "start": 408.08,
+          "end": 408.36
+        },
+        {
+          "text": "decisions.",
+          "start": 408.36,
+          "end": 408.72
+        },
+        {
+          "text": "How",
+          "start": 409.42,
+          "end": 409.56
+        },
+        {
+          "text": "to",
+          "start": 409.56,
+          "end": 409.66
+        },
+        {
+          "text": "size",
+          "start": 409.66,
+          "end": 409.94
+        },
+        {
+          "text": "state",
+          "start": 409.94,
+          "end": 410.22
+        },
+        {
+          "text": "from",
+          "start": 410.22,
+          "end": 410.46
+        },
+        {
+          "text": "model",
+          "start": 410.46,
+          "end": 410.78
+        },
+        {
+          "text": "geometry,",
+          "start": 410.78,
+          "end": 411.38
+        },
+        {
+          "text": "the",
+          "start": 411.7,
+          "end": 411.76
+        },
+        {
+          "text": "footprint,",
+          "start": 411.76,
+          "end": 412.0
+        },
+        {
+          "text": "how",
+          "start": 412.62,
+          "end": 412.82
+        },
+        {
+          "text": "to",
+          "start": 412.82,
+          "end": 412.92
+        },
+        {
+          "text": "allocate",
+          "start": 412.92,
+          "end": 413.28
+        },
+        {
+          "text": "it,",
+          "start": 413.28,
+          "end": 413.58
+        },
+        {
+          "text": "paging",
+          "start": 413.78,
+          "end": 414.1
+        },
+        {
+          "text": "and",
+          "start": 414.1,
+          "end": 414.32
+        },
+        {
+          "text": "sharing,",
+          "start": 414.32,
+          "end": 414.6
+        },
+        {
+          "text": "how",
+          "start": 415.14,
+          "end": 415.42
+        },
+        {
+          "text": "to",
+          "start": 415.42,
+          "end": 415.56
+        },
+        {
+          "text": "reuse",
+          "start": 415.56,
+          "end": 415.82
+        },
+        {
+          "text": "it,",
+          "start": 415.82,
+          "end": 416.1
+        },
+        {
+          "text": "the",
+          "start": 416.36,
+          "end": 416.44
+        },
+        {
+          "text": "radix",
+          "start": 416.44,
+          "end": 416.8
+        },
+        {
+          "text": "cache",
+          "start": 416.8,
+          "end": 417.12
+        },
+        {
+          "text": "with",
+          "start": 417.12,
+          "end": 417.34
+        },
+        {
+          "text": "its",
+          "start": 417.34,
+          "end": 417.48
+        },
+        {
+          "text": "three",
+          "start": 417.48,
+          "end": 417.7
+        },
+        {
+          "text": "tests.",
+          "start": 417.7,
+          "end": 418.1
+        },
+        {
+          "text": "And",
+          "start": 418.1,
+          "end": 418.84
+        },
+        {
+          "text": "what",
+          "start": 418.84,
+          "end": 418.98
+        },
+        {
+          "text": "to",
+          "start": 418.98,
+          "end": 419.14
+        },
+        {
+          "text": "do",
+          "start": 419.14,
+          "end": 419.32
+        },
+        {
+          "text": "when",
+          "start": 419.32,
+          "end": 419.5
+        },
+        {
+          "text": "generation",
+          "start": 419.5,
+          "end": 419.86
+        },
+        {
+          "text": "pauses,",
+          "start": 419.86,
+          "end": 420.44
+        },
+        {
+          "text": "the",
+          "start": 420.88,
+          "end": 421.0
+        },
+        {
+          "text": "offload",
+          "start": 421.0,
+          "end": 421.46
+        },
+        {
+          "text": "decision",
+          "start": 421.46,
+          "end": 421.88
+        },
+        {
+          "text": "priced",
+          "start": 421.88,
+          "end": 422.3
+        },
+        {
+          "text": "against",
+          "start": 422.3,
+          "end": 422.72
+        },
+        {
+          "text": "recompute",
+          "start": 422.72,
+          "end": 423.42
+        },
+        {
+          "text": "and",
+          "start": 423.42,
+          "end": 423.58
+        },
+        {
+          "text": "retention.",
+          "start": 423.58,
+          "end": 423.98
+        },
+        {
+          "text": "Capacity",
+          "start": 424.78,
+          "end": 425.32
+        },
+        {
+          "text": "planning",
+          "start": 425.32,
+          "end": 425.68
+        },
+        {
+          "text": "converts",
+          "start": 425.68,
+          "end": 426.26
+        },
+        {
+          "text": "all",
+          "start": 426.26,
+          "end": 426.62
+        },
+        {
+          "text": "of",
+          "start": 426.62,
+          "end": 426.72
+        },
+        {
+          "text": "it",
+          "start": 426.72,
+          "end": 426.84
+        },
+        {
+          "text": "into",
+          "start": 426.84,
+          "end": 427.04
+        },
+        {
+          "text": "the",
+          "start": 427.04,
+          "end": 427.16
+        },
+        {
+          "text": "turn",
+          "start": 427.16,
+          "end": 427.46
+        },
+        {
+          "text": "rate",
+          "start": 427.46,
+          "end": 427.84
+        },
+        {
+          "text": "the",
+          "start": 427.84,
+          "end": 428.02
+        },
+        {
+          "text": "service",
+          "start": 428.02,
+          "end": 428.36
+        },
+        {
+          "text": "can",
+          "start": 428.36,
+          "end": 428.6
+        },
+        {
+          "text": "actually",
+          "start": 428.6,
+          "end": 429.04
+        },
+        {
+          "text": "sustain.",
+          "start": 429.04,
+          "end": 429.54
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "And the unifying mistake?",
+      "start": 430.15,
+      "end": 432.6,
+      "words": [
+        {
+          "text": "And",
+          "start": 430.48,
+          "end": 430.64
+        },
+        {
+          "text": "the",
+          "start": 430.64,
+          "end": 430.78
+        },
+        {
+          "text": "unifying",
+          "start": 430.78,
+          "end": 431.3
+        },
+        {
+          "text": "mistake.",
+          "start": 431.3,
+          "end": 431.86
+        }
+      ]
+    },
+    {
+      "speaker": "B",
+      "text": "Treating attention state as free because it is invisible. It is the largest memory consumer in agentic serving, it decides concurrency, it decides what pauses cost, and its bytes are as real as the weights.",
+      "start": 432.6,
+      "end": 446.18,
+      "visual": {
+        "src": "/study/vol3/05-kv-cache/diagrams/context-length-resident-fit.svg",
+        "title": "The same KV pool fits fewer long contexts",
+        "alt": "Modeled unshared residents on the reference node with a 526 GB KV pool and 327,680 bytes per token. An r18 context sits between these two lengths at 32,768 tokens and about 10.7 GB. 8,192 tokens: 195 resident contexts. 131,072 tokens: 12 resident contexts."
+      },
+      "words": [
+        {
+          "text": "Treating",
+          "start": 432.84,
+          "end": 433.22
+        },
+        {
+          "text": "attention",
+          "start": 433.22,
+          "end": 433.56
+        },
+        {
+          "text": "state",
+          "start": 433.56,
+          "end": 434.04
+        },
+        {
+          "text": "as",
+          "start": 434.04,
+          "end": 434.36
+        },
+        {
+          "text": "free",
+          "start": 434.36,
+          "end": 434.66
+        },
+        {
+          "text": "because",
+          "start": 434.66,
+          "end": 434.98
+        },
+        {
+          "text": "it",
+          "start": 434.98,
+          "end": 435.18
+        },
+        {
+          "text": "is",
+          "start": 435.18,
+          "end": 435.3
+        },
+        {
+          "text": "invisible.",
+          "start": 435.3,
+          "end": 435.7
+        },
+        {
+          "text": "It",
+          "start": 436.48,
+          "end": 436.6
+        },
+        {
+          "text": "is",
+          "start": 436.6,
+          "end": 436.72
+        },
+        {
+          "text": "the",
+          "start": 436.72,
+          "end": 436.86
+        },
+        {
+          "text": "largest",
+          "start": 436.86,
+          "end": 437.2
+        },
+        {
+          "text": "memory",
+          "start": 437.2,
+          "end": 437.6
+        },
+        {
+          "text": "consumer",
+          "start": 437.6,
+          "end": 438.26
+        },
+        {
+          "text": "in",
+          "start": 438.26,
+          "end": 438.52
+        },
+        {
+          "text": "agentic",
+          "start": 438.52,
+          "end": 439.04
+        },
+        {
+          "text": "serving.",
+          "start": 439.04,
+          "end": 439.3
+        },
+        {
+          "text": "It",
+          "start": 439.82,
+          "end": 439.94
+        },
+        {
+          "text": "decides",
+          "start": 439.94,
+          "end": 440.36
+        },
+        {
+          "text": "concurrency.",
+          "start": 440.36,
+          "end": 441.08
+        },
+        {
+          "text": "It",
+          "start": 441.56,
+          "end": 441.72
+        },
+        {
+          "text": "decides",
+          "start": 441.72,
+          "end": 442.08
+        },
+        {
+          "text": "what",
+          "start": 442.08,
+          "end": 442.4
+        },
+        {
+          "text": "pauses",
+          "start": 442.4,
+          "end": 442.8
+        },
+        {
+          "text": "cost",
+          "start": 442.8,
+          "end": 443.16
+        },
+        {
+          "text": "and",
+          "start": 443.16,
+          "end": 443.78
+        },
+        {
+          "text": "its",
+          "start": 443.78,
+          "end": 443.92
+        },
+        {
+          "text": "bytes",
+          "start": 443.92,
+          "end": 444.18
+        },
+        {
+          "text": "are",
+          "start": 444.18,
+          "end": 444.52
+        },
+        {
+          "text": "as",
+          "start": 444.52,
+          "end": 444.66
+        },
+        {
+          "text": "real",
+          "start": 444.66,
+          "end": 444.96
+        },
+        {
+          "text": "as",
+          "start": 444.96,
+          "end": 445.2
+        },
+        {
+          "text": "the",
+          "start": 445.2,
+          "end": 445.32
+        },
+        {
+          "text": "waits.",
+          "start": 445.32,
+          "end": 445.56
+        },
+        {
+          "text": "Next",
+          "start": 445.56,
+          "end": 446.74
+        }
+      ]
+    },
+    {
+      "speaker": "A",
+      "text": "Next chapter: long-term memory, what happens when state must survive not just a tool wait but the whole session boundary. Thanks for listening.",
+      "start": 446.18,
+      "end": 456.28,
+      "words": [
+        {
+          "text": "chapter.",
+          "start": 446.74,
+          "end": 447.26
+        },
+        {
+          "text": "Long",
+          "start": 447.84,
+          "end": 448.02
+        },
+        {
+          "text": "term",
+          "start": 448.02,
+          "end": 448.26
+        },
+        {
+          "text": "memory.",
+          "start": 448.26,
+          "end": 448.64
+        },
+        {
+          "text": "What",
+          "start": 449.12,
+          "end": 449.3
+        },
+        {
+          "text": "happens",
+          "start": 449.3,
+          "end": 449.72
+        },
+        {
+          "text": "when",
+          "start": 449.72,
+          "end": 449.96
+        },
+        {
+          "text": "state",
+          "start": 449.96,
+          "end": 450.32
+        },
+        {
+          "text": "must",
+          "start": 450.32,
+          "end": 450.62
+        },
+        {
+          "text": "survive",
+          "start": 450.62,
+          "end": 451.1
+        },
+        {
+          "text": "not",
+          "start": 451.1,
+          "end": 451.42
+        },
+        {
+          "text": "just",
+          "start": 451.42,
+          "end": 451.68
+        },
+        {
+          "text": "a",
+          "start": 451.68,
+          "end": 451.86
+        },
+        {
+          "text": "tool",
+          "start": 451.86,
+          "end": 452.16
+        },
+        {
+          "text": "wait",
+          "start": 452.16,
+          "end": 452.54
+        },
+        {
+          "text": "but",
+          "start": 452.54,
+          "end": 452.76
+        },
+        {
+          "text": "the",
+          "start": 452.76,
+          "end": 452.92
+        },
+        {
+          "text": "whole",
+          "start": 452.92,
+          "end": 453.14
+        },
+        {
+          "text": "session",
+          "start": 453.14,
+          "end": 453.48
+        },
+        {
+          "text": "boundary.",
+          "start": 453.48,
+          "end": 454.0
+        },
+        {
+          "text": "Thanks",
+          "start": 454.52,
+          "end": 454.94
+        },
+        {
+          "text": "for",
+          "start": 454.94,
+          "end": 455.18
+        },
+        {
+          "text": "listening.",
+          "start": 455.18,
+          "end": 455.54
+        }
+      ]
+    }
+  ]
+}

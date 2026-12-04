@@ -1,0 +1,66 @@
+[
+ {
+  "id": "interface-latency-deadline",
+  "kind": "BAR_STACKED",
+  "title": "The rewrite misses the deadline before any test runs",
+  "caption": "Estimated service work for one repair call at the chapter's reference floors (0.071 ms prefill per prompt token, 21.1 ms decode per output token, scenario values not measured latency). The whole-file rewrite emits 1,850 output tokens: 39.6 seconds against a 15-second deadline, 98.5 percent of it decode. The localized diff emits 80: 2.3 seconds, a 6.6-times margin. Generating unchanged code, not reading the prompt, spends the budget.",
+  "xLabel": "interface representation",
+  "yLabel": "service work (seconds)",
+  "xPoints": [
+   "whole-file rewrite",
+   "localized diff"
+  ],
+  "series": [
+   {
+    "key": "prefill",
+    "label": "prefill (prompt read)",
+    "color": "var(--chart-2)",
+    "values": [
+     0.6,
+     0.58
+    ]
+   },
+   {
+    "key": "decode",
+    "label": "decode (output generation)",
+    "color": "var(--chart-1)",
+    "values": [
+     39.0,
+     1.69
+    ]
+   }
+  ]
+ },
+ {
+  "id": "checker-residual-passes",
+  "kind": "BAR_STACKED",
+  "title": "What still hides inside a passing verdict",
+  "caption": "Composition of the passing pool per 1,000 patches under the book's assumed checker rates (18 percent defective prevalence; passing candidates only). The base check passes 65 percent of defective and 85 percent of valid patches: 117 defective hides among 814 passes, a 14.4 percent residual. Halving the false-accept rate to 32.5 percent shrinks the defective share to 7.7 percent but also shrinks the passing pool. Explicitly assumed rates for teaching the Bayes calculation, not measurements.",
+  "xLabel": "checker",
+  "yLabel": "passing patches per 1,000",
+  "xPoints": [
+   "base check",
+   "false-accept halved"
+  ],
+  "series": [
+   {
+    "key": "defective",
+    "label": "defective passes",
+    "color": "var(--chart-1)",
+    "values": [
+     117.0,
+     58.5
+    ]
+   },
+   {
+    "key": "clean",
+    "label": "clean passes",
+    "color": "var(--chart-2)",
+    "values": [
+     697.0,
+     697.0
+    ]
+   }
+  ]
+ }
+]

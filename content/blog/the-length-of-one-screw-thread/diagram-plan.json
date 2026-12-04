@@ -1,0 +1,15 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Cut the cylinder along its length": {
+      "figure": "./hero.webp",
+      "teaches": "One revolution advances a single-start thread by its pitch.",
+      "source": "https://mathworld.wolfram.com/Helix.html"
+    },
+    "Read the angle at the seam": {
+      "figure": "./measurement.svg",
+      "teaches": "With the circumference fixed, changing the rise changes the length of the diagonal.",
+      "source": "https://mathworld.wolfram.com/Helix.html"
+    }
+  }
+}

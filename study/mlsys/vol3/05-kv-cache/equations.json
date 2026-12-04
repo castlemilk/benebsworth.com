@@ -1,0 +1,107 @@
+[
+ {
+  "id": "kv-footprint",
+  "number": 1,
+  "title": "KV footprint per token",
+  "latex": "\\begin{aligned} B_{\\mathrm{kv}} &= 2 \\times L \\times H_{\\mathrm{kv}} \\times d \\times b \\\\ &= 2 \\times 80 \\times 8 \\times 128 \\times 2 = 327{,}680\\ \\mathrm{B} \\end{aligned}",
+  "caption": "Retained attention state per token: keys and values, across every layer, for every KV head at its head dimension, in the serving precision. Llama-3-70B in fp16 costs 327,680 bytes per token \u2014 a third of a megabyte for every token of context, before any output is generated. A 32,768-token request pins 10.7 gigabytes; attention design decides the constant: multi-head attention costs 67 times what multi-latent attention costs for the same session.",
+  "symbols": [
+   {
+    "symbol": "L",
+    "name": "layers",
+    "meaning": "Transformer layers, 80 for Llama-3-70B"
+   },
+   {
+    "symbol": "H_{\\mathrm{kv}}",
+    "name": "KV heads",
+    "meaning": "Key-value heads after grouping \u2014 8 for Llama-3-70B's grouped-query attention, versus 64 query heads"
+   },
+   {
+    "symbol": "d",
+    "name": "head dimension",
+    "meaning": "Per-head width, 128"
+   },
+   {
+    "symbol": "b",
+    "name": "bytes per element",
+    "meaning": "Serving precision width, 2 bytes in fp16"
+   }
+  ]
+ },
+ {
+  "id": "kv-pool",
+  "number": 2,
+  "title": "The KV memory pool",
+  "latex": "\\begin{aligned} M_{\\mathrm{pool}} &= M_{\\mathrm{HBM}} - M_{\\mathrm{weights}} - M_{\\mathrm{reserve}} \\\\ &= 640 - 141 - 20 \\approx 526\\ \\mathrm{GB} \\end{aligned}",
+  "caption": "The memory actually available for attention state on the reference 8-accelerator node: 640GB of HBM minus 141GB of Llama-3-70B weights in fp16 and a 20GB runtime reserve leaves roughly 526GB. That budget admits 195 concurrent 8,192-token contexts, 48 at 32,768 tokens, or 12 at 131,072 tokens \u2014 the context-length decision is a concurrency decision.",
+  "symbols": [
+   {
+    "symbol": "M_{\\mathrm{pool}}",
+    "name": "KV pool",
+    "meaning": "HBM available for attention state after weights and reserve"
+   },
+   {
+    "symbol": "M_{\\mathrm{HBM}}",
+    "name": "node memory",
+    "meaning": "Aggregate accelerator memory, 640GB on the 8x80GB node"
+   }
+  ]
+ },
+ {
+  "id": "paged-gain",
+  "number": 3,
+  "title": "The paging capacity multiplier",
+  "latex": "\\frac{N_{\\mathrm{paged}}}{N_{\\mathrm{reserved}}} \\approx \\frac{L_{\\mathrm{cap}}}{\\bar{L}_{\\mathrm{final}}} = \\frac{32{,}768}{2{,}048} = 16",
+  "caption": "The capacity multiplier from paged allocation, to first order: the ratio of the reserved cap to the mean final length. Full-capacity reservation at a 32,768-token cap against a 2,048-token mean final length strands 94 percent of every reservation; paging to the final-length distribution fits 780 request snapshots where reservation fit 48 \u2014 a 16.25x gain. A request that actually grows to the cap gains no final-length capacity; what paging buys it is growth without relocation and memory claimed only as tokens arrive.",
+  "symbols": [
+   {
+    "symbol": "L_{\\mathrm{cap}}",
+    "name": "length cap",
+    "meaning": "Maximum admitted sequence length, 32,768 tokens in the scenario"
+   },
+   {
+    "symbol": "\\bar{L}_{\\mathrm{final}}",
+    "name": "mean final length",
+    "meaning": "Average completed sequence length, 2,048 tokens"
+   }
+  ]
+ },
+ {
+  "id": "recompute-over-reload",
+  "number": 4,
+  "title": "Recompute versus reload",
+  "latex": "\\frac{t_{\\mathrm{recompute}}}{t_{\\mathrm{reload}}} = \\frac{1{,}300\\ \\mathrm{ms}}{21\\ \\mathrm{ms}} \\approx 62",
+  "caption": "The eviction hierarchy for the paused 32,768-token request. Dropping state and recomputing the prefix costs 1.3 seconds of accelerator time; copying it to host memory and back costs 21 milliseconds each way over a 512GB/s link at quarter utilization \u2014 recompute is 62 times the reload cost, and still 15.5 times after derating. Reload is almost always right when the wait is long; retain is right when the wait is short and the pool has slack; recompute is almost never right. A burst of 32 simultaneous returns copies 343GB in 0.67 seconds, a 32x slowdown \u2014 the pause policy must also be a burst policy.",
+  "symbols": [
+   {
+    "symbol": "t_{\\mathrm{recompute}}",
+    "name": "recompute time",
+    "meaning": "Accelerator time to rebuild the prefix from tokens, 1.3s for 32k tokens"
+   },
+   {
+    "symbol": "t_{\\mathrm{reload}}",
+    "name": "reload time",
+    "meaning": "Host-to-device copy time for the retained state, 21ms for 10.7GB"
+   }
+  ]
+ },
+ {
+  "id": "littles-law-residency",
+  "number": 5,
+  "title": "Little's law for residency",
+  "latex": "\\lambda = \\frac{N_{\\mathrm{resident}}}{t_{\\mathrm{residence}}}",
+  "caption": "Little's law applied to attention state: the sustainable turn rate is the resident count divided by the residence time, where residence includes the waits, not just the compute. Agent trajectories hold state through generation and tool waits alike \u2014 the residency factor (wait plus generation over generation alone) runs 10 to 11 for the reference workloads. A node that fits 60 resident repair trajectories with 50-second turn cycles sustains 1.2 turns per second, not the 12 per second that generation time alone suggests.",
+  "symbols": [
+   {
+    "symbol": "\\lambda",
+    "name": "turn rate",
+    "meaning": "Sustainable completed turns per second across the node"
+   },
+   {
+    "symbol": "t_{\\mathrm{residence}}",
+    "name": "residence time",
+    "meaning": "How long one trajectory holds memory including tool waits, 50s for the reference repair cycle"
+   }
+  ]
+ }
+]

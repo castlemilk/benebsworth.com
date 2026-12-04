@@ -1,0 +1,171 @@
+{
+ "chapterId": "vol3/18_multi_agent",
+ "title": "Multi-Agent Coordination self-test",
+ "questions": [
+  {
+   "id": "screen-the-split-check",
+   "kind": "MCQ",
+   "source": "ORIGINAL",
+   "prompt": "A migration trial can use either six or eight workers. Measurements show that the added workers reduce parallel execution by 3 seconds but add 7 seconds to preparation and integration on the critical path. Quality and all other conditions are equal. What should the engineer do for the next matched trial?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Use eight workers and retain the added coordination."
+    },
+    {
+     "id": "b",
+     "label": "Use six workers and investigate the added coordination."
+    },
+    {
+     "id": "c",
+     "label": "Use eight workers and count only parallel execution time."
+    },
+    {
+     "id": "d",
+     "label": "Use six workers and omit integration from the comparison."
+    }
+   ],
+   "correctOptionId": "b",
+   "explanation": "The eight-worker configuration adds a net 4 seconds on the critical path. Keeping eight workers because their parallel phase is faster ignores the larger preparation and integration cost."
+  },
+  {
+   "id": "separate-the-three-graphs-check",
+   "kind": "FEYNMAN",
+   "source": "ORIGINAL",
+   "prompt": "An interface worker and a caller worker both inspect repository revision A. The caller sends its completed patch to the supervisor first; the interface worker later publishes revision B with a changed parameter. The supervisor owns both workers and receives both messages reliably. Explain what must happen before the caller patch can be accepted, and which graph controls that decision.",
+   "modelAnswer": "The caller patch must be checked, and updated if necessary, against interface revision B before acceptance. The dependency graph controls readiness because the final compatibility check requires the accepted interface artifact. Reliable delivery and common supervision establish message receipt and lifecycle ownership, but neither establishes compatibility."
+  },
+  {
+   "id": "contract-the-handoff-check",
+   "kind": "NUMERIC",
+   "source": "ORIGINAL",
+   "prompt": "A coordinator assigns eight workers identical slices of 30,000 input tokens each. A reference envelope costs 500 input tokens per worker, and all input tokens cost \\$4 per million. Each worker retrieves 20,000 tokens total, including retries. How much input cost does the reference approach save for the round, and should it be chosen if the retrieved material covers the work?",
+   "modelAnswer": "Pasting costs 8 \u00d7 30,000 \u00d7 \\$4 / 1,000,000 = \\$0.96. References cost 8 \u00d7 (500 + 20,000) \u00d7 \\$4 / 1,000,000 = \\$0.656. The saving is \\$0.304 for the round. Choose references under the stated coverage assumption; the retrieval is also below the 29,500-token break-even per worker."
+  },
+  {
+   "id": "validate-before-publication-check",
+   "kind": "MCQ",
+   "source": "ORIGINAL",
+   "prompt": "A caller patch and an interface patch edit separate files. The interface patch is already on the branch. The caller\u2019s dependency record is incomplete, and its private-branch tests passed before the interface patch landed. What should the integration service do next?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Publish the clean merge using the caller's private-branch test results, since the two patches edit entirely separate files."
+    },
+    {
+     "id": "b",
+     "label": "Publish the caller patch first and then inspect the interface dependency afterward in production, rolling the patch back if a caller failure is reported."
+    },
+    {
+     "id": "c",
+     "label": "Establish the missing dependency evidence, refresh the caller if needed, and test the exact combined candidate before guarded publication."
+    },
+    {
+     "id": "d",
+     "label": "Retry the textual merge against the current head repeatedly until it applies cleanly, then publish the result directly."
+    }
+   ],
+   "correctOptionId": "c",
+   "explanation": "The private-branch tests are the strongest competing evidence, but they cover an earlier tree rather than the combined candidate. Separate file edits do not establish interface compatibility, and incomplete dependency observations leave coverage unknown."
+  },
+  {
+   "id": "price-correlated-review-check",
+   "kind": "FEYNMAN",
+   "source": "ORIGINAL",
+   "prompt": "A team uses five reviewers on defective API patches. Each reviewer has a 10% marginal false-approval rate, but all receive the same incorrect interface summary. They unanimously approve a patch without inspecting the interface. Explain what the agreement establishes and what evidence should be gathered before publication.",
+   "modelAnswer": "Unanimity establishes that all five approved, not that their errors were independent or that the interface exists. The shared incorrect summary can cause the same false approval across reviewers, so the independent-vote calculation is unjustified. Inspect the actual interface and run a protected caller-and-interface contract test, then apply the publication gate to the tested candidate."
+  },
+  {
+   "id": "cancel-and-settle-check",
+   "kind": "MCQ",
+   "source": "ORIGINAL",
+   "prompt": "A supervisor cancels a task after a payment service has accepted a mutation. The local worker exits, but the service has not reported whether the mutation completed or what it charged. Which action should the runtime take?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Block new descendant actions and release the reservation, because the local worker exit ends the task's obligations to the payment service."
+    },
+    {
+     "id": "b",
+     "label": "Allow descendant actions to continue using the existing reservation until the payment service reports a terminal status for the mutation."
+    },
+    {
+     "id": "c",
+     "label": "Retry the mutation under a fresh operation identity and release the original reservation once the replacement attempt is accepted."
+    },
+    {
+     "id": "d",
+     "label": "Block new descendant actions and retain the operation's owner and reservation until the service resolves the mutation and charges."
+    }
+   ],
+   "correctOptionId": "d",
+   "explanation": "The strongest competing choice correctly blocks new actions, but local exit does not establish the remote mutation's outcome or final charges. The accepted operation remains owned until authoritative settlement."
+  },
+  {
+   "id": "bound-the-review-queue-check",
+   "kind": "FEYNMAN",
+   "source": "ORIGINAL",
+   "prompt": "A pipeline has three credits, all held by admitted diffs. One review times out and will be retried; meanwhile, a completion message for a different diff is delivered twice. Explain how the runtime should handle the credits and why.",
+   "modelAnswer": "Keep the timed-out diff\u2019s credit attached through its retry. Record the other diff\u2019s completion durably and return its credit atomically at most once, ignoring the duplicate. The window then has one free credit and two outstanding credits; admitting more than one new diff would violate the three-credit bound."
+  },
+  {
+   "id": "attenuate-each-grant-check",
+   "kind": "MCQ",
+   "source": "ORIGINAL",
+   "prompt": "A release service approved a tested patch for protected branch main at head H1. Before dispatch, main advances to H2, so the approval\u2019s base precondition no longer holds; the worker\u2019s lineage remains current. What should the publication guard do?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Deny dispatch and require an approval whose binding matches the current preconditions."
+    },
+    {
+     "id": "b",
+     "label": "Dispatch the approved patch because its validation result is still recorded against the same content hash."
+    },
+    {
+     "id": "c",
+     "label": "Dispatch the approved patch because the worker's lineage and grant remain current at the gateway."
+    },
+    {
+     "id": "d",
+     "label": "Treat the approval as proof that the protected branch precondition was already satisfied at review time."
+    }
+   ],
+   "correctOptionId": "a",
+   "explanation": "Current lineage is necessary but does not repair an approval whose base precondition has changed. Validation establishes a test result, and approval records permission for a bound operation; neither is a dispatch receipt."
+  },
+  {
+   "id": "nominate-counts-and-price-gains-check",
+   "kind": "FEYNMAN",
+   "source": "ORIGINAL",
+   "prompt": "A team fits two worker-count trials to the same scaling curve. In a new trace, supervisor receipt-processing time and queue residency rise sharply with worker count, while measured peer reconciliation remains nearly flat. Explain what the fit and trace each establish, and what change the team should investigate first.",
+   "modelAnswer": "The fit describes how capacity changes with worker count, but it does not identify the mechanism behind the overhead. The trace points to serialized receipt handling at the supervisor as a plausible bottleneck in these trials. The team should investigate reducing or parallelizing that processing, then rerun the fixed-work comparison and inspect the traces; the observations do not establish that peer reconciliation is the dominant cost."
+  },
+  {
+   "id": "decide-with-a-matched-trial-check",
+   "kind": "MCQ",
+   "source": "ORIGINAL",
+   "prompt": "Two policies each process 100 matched tasks and each accepts 80. Policy A delivers 72 acceptances by the deadline and spends \\$14; policy B delivers 76 by the deadline and spends \\$17. The only valued difference is on-time acceptance, worth \\$1 per additional result. Which decision follows?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Choose policy A because its lower total spend per cohort always outweighs equal gross acceptance on matched tasks."
+    },
+    {
+     "id": "b",
+     "label": "Choose policy B because its four additional on-time results are worth \\$4 against \\$3 of additional spend."
+    },
+    {
+     "id": "c",
+     "label": "Choose policy A because its \\$3 saving per cohort exceeds the deadline value of the four additional on-time results."
+    },
+    {
+     "id": "d",
+     "label": "Choose policy B because its equal gross acceptance proves that its latency is lower for every task in the cohort."
+    }
+   ],
+   "correctOptionId": "b",
+   "explanation": "Policy A's lower spend is the strongest competing consideration, but the stated objective values B's four additional on-time results at \\$4, exceeding the \\$3 premium. Equal gross acceptance does not establish the latency of every task."
+  }
+ ]
+}

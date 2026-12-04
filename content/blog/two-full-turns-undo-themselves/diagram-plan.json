@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "A belt is a path of rotations": {
+      "figure": "./belt-halfway.webp",
+      "teaches": "Read a belt with held ends as a closed loop of frames, and find that loop in the rotation-vector ball.",
+      "source": "Lab scene from lib/lab/spatial/lessons/belt-trick.ts at s = 0.50, two turns."
+    },
+    "Two turns slide off the sphere": {
+      "figure": "./two-turns.svg",
+      "teaches": "Count the two boundary crossings of the 720° loop and see its lifted circle shrink toward +1.",
+      "source": "Equation 3 of the essay. Staley (2010), arXiv:1001.1778, for the quaternion picture."
+    },
+    "One turn is stuck at the antipode": {
+      "figure": "./one-turn.svg",
+      "teaches": "See the single crossing of the 360° path and the open end that measures how far the buckle turned.",
+      "source": "Equation 5 of the essay, evaluated at s = 0.25."
+    },
+    "What the neutron saw": {
+      "proseOnly": "One formula and one cited measurement carry the section. The interferometer is not modelled in the Lab."
+    },
+    "What the model leaves out": {
+      "proseOnly": "A list of model boundaries reads best as prose."
+    },
+    "Reading further": {
+      "proseOnly": "Links to the Lab and the primary sources."
+    }
+  }
+}

@@ -1,18 +1,124 @@
 [
  {
   "id": "mtbf-collapse",
-  "kind": "BAR_STACKED",
+  "kind": "XY",
   "title": "GPU-only MTBF vs fleet size",
   "xLabel": "accelerators in the job",
   "yLabel": "hours between GPU failures",
-  "caption": "The 50,000 h per-GPU MTTF divided by fleet size: a job's expected GPU-failure cadence halves with every doubling. The full-system cascade (PCIe, NIC, power shares) lands lower still — about 3.9 h at 10,000 — and measured production cadences sit near 3.1 h on 16,384 GPUs.",
-  "xPoints": ["1,000", "2,000", "4,000", "8,000", "10,000"],
+  "caption": "The 50,000 h per-GPU MTTF divided by fleet size: a job's expected GPU-failure cadence halves with every doubling. The full-system cascade (PCIe, NIC, power shares) lands lower still \u2014 about 3.9 h at 10,000 \u2014 and measured production cadences sit near 3.1 h on 16,384 GPUs.",
+  "xPoints": [
+   "1000",
+   "1061",
+   "1126",
+   "1195",
+   "1269",
+   "1346",
+   "1429",
+   "1517",
+   "1610",
+   "1708",
+   "1813",
+   "1924",
+   "2042",
+   "2167",
+   "2300",
+   "2441",
+   "2591",
+   "2750",
+   "2918",
+   "3097",
+   "3287",
+   "3488",
+   "3702",
+   "3929",
+   "4170",
+   "4426",
+   "4697",
+   "4985",
+   "5290",
+   "5615",
+   "5959",
+   "6324",
+   "6712",
+   "7123",
+   "7560",
+   "8023",
+   "8515",
+   "9037",
+   "9591",
+   "10179",
+   "10803",
+   "11465",
+   "12168",
+   "12914",
+   "13706",
+   "14546",
+   "15438",
+   "16384"
+  ],
   "series": [
    {
     "key": "mtbf",
-    "label": "hours between GPU failures (50,000 h MTTF / N)",
+    "label": "GPU-only MTBF",
     "color": "var(--chart-1)",
-    "values": [50, 25, 12.5, 6.25, 5]
+    "values": [
+     50.0,
+     47.13,
+     44.4,
+     41.84,
+     39.4,
+     37.15,
+     34.99,
+     32.96,
+     31.06,
+     29.27,
+     27.58,
+     25.99,
+     24.49,
+     23.07,
+     21.74,
+     20.48,
+     19.3,
+     18.18,
+     17.14,
+     16.14,
+     15.21,
+     14.33,
+     13.51,
+     12.73,
+     11.99,
+     11.3,
+     10.65,
+     10.03,
+     9.45,
+     8.9,
+     8.39,
+     7.91,
+     7.45,
+     7.02,
+     6.61,
+     6.23,
+     5.87,
+     5.53,
+     5.21,
+     4.91,
+     4.63,
+     4.36,
+     4.11,
+     3.87,
+     3.65,
+     3.44,
+     3.24,
+     3.05
+    ]
+   }
+  ],
+  "xScale": "log",
+  "yScale": "log",
+  "markers": [
+   {
+    "x": 10000,
+    "label": "5h GPU-only \u00b7 3.9h full-system"
    }
   ]
  },
@@ -23,19 +129,37 @@
   "xLabel": "cause group (54-day snapshot, 16,384 H100s)",
   "yLabel": "interruptions",
   "caption": "Meta's Llama 3 405B pretraining log, grouped from Table 5 of the run report. GPU components dominate (~64%); software bugs and failed dependencies, network, and host work share most of the rest. Silent data corruption appears only where detected (6).",
-  "xPoints": ["GPU components", "Software", "Network", "Host/infra", "Unattributed"],
+  "xPoints": [
+   "GPU components",
+   "Software",
+   "Network",
+   "Host/infra",
+   "Unattributed"
+  ],
   "series": [
    {
     "key": "lead",
     "label": "largest single cause in group",
     "color": "var(--chart-1)",
-    "values": [148, 54, 35, 32, 7]
+    "values": [
+     148,
+     54,
+     35,
+     32,
+     7
+    ]
    },
    {
     "key": "rest",
     "label": "remaining causes in group",
     "color": "var(--chart-2)",
-    "values": [120, 24, 0, 30, 0]
+    "values": [
+     120,
+     24,
+     0,
+     30,
+     0
+    ]
    }
   ]
  }

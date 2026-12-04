@@ -1,0 +1,23 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Find where the tangent plane is level": {
+      "figure": "./flooded-torus.webp",
+      "teaches": "Locate the four critical points of the height function on the tilted torus and see the flooded part between the saddles as a cylinder with two shoreline loops.",
+      "source": "Milnor, Morse Theory (1963), the opening torus example; critical heights from Equation 2."
+    },
+    "Count handles as the water rises": {
+      "figure": "./reeb-tilted.svg",
+      "teaches": "Read the Reeb graph to scale: two tails of length 2r, one loop between the saddles, and the water level crossing it once per shoreline loop.",
+      "source": "https://doi.org/10.1007/s00454-004-1122-6"
+    },
+    "Lay it flat and the count degenerates": {
+      "figure": "./reeb-flat.svg",
+      "teaches": "Contrast the degenerate flat case, two critical circles and no tails, with the generic graph.",
+      "source": "https://doi.org/10.2307/1969631"
+    },
+    "What the flood does not tell you": {
+      "proseOnly": "A statement of the model boundary and two labelled asides; no new measurement is introduced, and the Lab draws no gradient flow to picture."
+    }
+  }
+}

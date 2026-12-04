@@ -1,3 +1,7 @@
+---
+openingQuestion: "The model is bit-identical and the serving code unchanged, but Monday's retrain is four points worse and git bisect finds nothing. What changed?"
+---
+
 # Data Engineering: Study Packet
 
 *Working through Machine Learning Systems (Reddi, Harvard CS249r, mlsysbook.ai, CC-BY-NC-SA 4.0).
@@ -343,7 +347,7 @@ $$
 
 - **Ch 1 (D·A·M, iron law, bitter lesson, silent degradation):** data sits in
   both Data-Algorithm and Data-Machine overlaps; the iron law's
-  $\DataVolume/\Bandwidth$ data-movement term is this chapter's throughput
+  $D/B$ data-movement term is this chapter's throughput
   half; the degradation equation is why drift statistics exist.
 - **Ch 2 (data gravity, bottleneck principle, memory wall):** gravity decides
   where compute runs; the feeding problem is the bottleneck principle applied

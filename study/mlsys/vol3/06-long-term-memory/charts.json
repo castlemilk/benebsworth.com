@@ -1,0 +1,72 @@
+[
+ {
+  "id": "neighborhood-tokens-by-depth",
+  "kind": "XY",
+  "title": "One more hop blows the evidence budget",
+  "caption": "Cumulative serialized tokens for the book's exact depth-k tree (branching factor 3, 180 tokens per node plus envelope) against the 6,144-token retrieval allowance of the same call. Depth 2 fits with room to spare at 2,440 tokens; depth 3 requires 7,300 and overflows. Depth, not node size, is the controlling retrieval decision, which is why graph traversal ships with explicit depth and visited-node bounds.",
+  "xLabel": "traversal depth (hops)",
+  "yLabel": "cumulative serialized tokens",
+  "xPoints": [
+   "0",
+   "1",
+   "2",
+   "3"
+  ],
+  "series": [
+   {
+    "key": "tokens",
+    "label": "neighborhood tokens",
+    "values": [
+     280,
+     820,
+     2440,
+     7300
+    ],
+    "color": "var(--chart-1)"
+   },
+   {
+    "key": "allowance",
+    "label": "retrieval allowance",
+    "values": [
+     6144,
+     6144,
+     6144,
+     6144
+    ],
+    "color": "var(--chart-2)"
+   }
+  ]
+ },
+ {
+  "id": "memory-store-costs",
+  "kind": "BAR_GROUPED",
+  "title": "Two memory stores, an order of magnitude apart",
+  "caption": "The book's comparison over the same 50,000-file repository: a lexical-plus-graph store against a lexical-plus-dense store. Auxiliary storage is 14.4 MB against 340.8 MB (amplification 0.36x versus 8.52x of the 40 MB raw source), and re-indexing a fifteen-file edit takes 34 ms against 612 ms. Dense retrieval buys semantic matching with both storage and freshness costs; the architecture choice is a cost curve, not a feature list.",
+  "xLabel": "store architecture",
+  "yLabel": "cost",
+  "xPoints": [
+   "lexical + graph",
+   "lexical + dense"
+  ],
+  "series": [
+   {
+    "key": "aux",
+    "label": "auxiliary storage (MB)",
+    "values": [
+     14.4,
+     340.8
+    ],
+    "color": "var(--chart-1)"
+   },
+   {
+    "key": "reindex",
+    "label": "re-index time (ms)",
+    "values": [
+     34,
+     612
+    ],
+    "color": "var(--chart-2)"
+   }
+  ]
+ }
+]

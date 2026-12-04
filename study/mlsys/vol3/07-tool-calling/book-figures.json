@@ -1,0 +1,32 @@
+[
+ {
+  "id": "tool-call-loop",
+  "file": "tool_call_loop.svg",
+  "title": "The Tool Call Loop",
+  "caption": "The book's core loop: schema-bounded request, execution boundary, observation return. Our treatment prices each edge of the loop, from descriptor tokens to truncated observations."
+ },
+ {
+  "id": "idempotency-flow",
+  "file": "idempotency_nonce_execution_flow.svg",
+  "title": "Idempotency-Nonce Execution Flow",
+  "caption": "The book's answer to the blind-retry duplicate: a caller-generated nonce lets the executor deduplicate retries exactly once. The 1.92 percent duplicate probability is what the nonce erases."
+ },
+ {
+  "id": "grammar-fsm",
+  "file": "grammar_constrained_decoding_fsm.svg",
+  "title": "Grammar-Constrained Decoding",
+  "caption": "The book's finite-state constraint machine for structured tool calls: the decoder cannot emit tokens that violate the schema. Structural validity by construction, before any execution semantics."
+ },
+ {
+  "id": "deep-shallow-interface",
+  "file": "deep_vs_shallow_tool_interface.svg",
+  "title": "Deep versus Shallow Tool Interfaces",
+  "caption": "The book's interface-shape comparison: a shallow interface over a deep implementation, the Unix lesson applied to agent tools. The shell-versus-structured-tools exercise quantifies why."
+ },
+ {
+  "id": "catalog-budget",
+  "file": "tool_calling_margin_catalog_budget.svg",
+  "title": "The Catalog Budget",
+  "caption": "The book's margin treatment of descriptor capacity: what the static catalog costs against what selection releases. Our chart reprices the same trade at 15,000 versus 2,200 tokens."
+ }
+]

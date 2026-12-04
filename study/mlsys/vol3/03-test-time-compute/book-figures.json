@@ -1,0 +1,32 @@
+[
+ {
+  "id": "diagnostic-tree",
+  "file": "diagnostic_tree.svg",
+  "title": "Committing to a Hypothesis vs. Checking It",
+  "caption": "The book's two-lane comparison: committing to the timeout guess reaches the first edit with no evidence and masks the symptom; the check-first lane runs one targeted test that contradicts the timeout hypothesis before any edit. Our treatment follows the same fork and prices the test against the speculative explanation."
+ },
+ {
+  "id": "allocation-axes",
+  "file": "three_compute_allocation_axes.svg",
+  "title": "Three Axes of Test-Time Compute",
+  "caption": "The book's rendering of depth, breadth, and feedback spending one output ceiling. Only feedback adds information the prompt and weights lack; breadth buys critical path at an input premium; depth re-evaluates what is already present."
+ },
+ {
+  "id": "goodhart-divergence",
+  "file": "goodhart_divergence.svg",
+  "title": "Selection Pressure Divergence",
+  "caption": "The book's sketch of argmax over noisy scores: as pool size grows, the selected candidate's score inflates away from its true utility. Our sigma-root-2-ln-N equation prices the same divergence."
+ },
+ {
+  "id": "search-topologies",
+  "file": "search_topologies_comparison.svg",
+  "title": "Search Topologies Compared",
+  "caption": "The book's comparison of flat best-of-N against beam search expansion. Beam saves output tokens but re-reads prefixes, so the input premium decides the bill \u2014 the breakeven sits near a 17 percent input share in the reference scenario."
+ },
+ {
+  "id": "stopping-boundaries",
+  "file": "search_stopping_boundaries.svg",
+  "title": "Stopping Precedence",
+  "caption": "The book's ordering of stopping rules: hard ceilings first, then satisficing, then marginal stopping. An exhausted budget returns unresolved or escalates rather than lowering the acceptance threshold."
+ }
+]

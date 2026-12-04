@@ -1,0 +1,21 @@
+<svg id="pool-coverage-and-vote" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 188" class="study-fig-fit" role="img" aria-label="Seven timeout workarounds win the vote and one wake-up repair passes the sealed check" aria-labelledby="study-svg-pool-coverage-and-vote-title" aria-describedby="study-svg-pool-coverage-and-vote-desc"><style>.dark #pool-coverage-and-vote [fill="#006b68"] { fill:#63b3a8 }
+.dark #pool-coverage-and-vote [stroke="#006b68"] { stroke:#63b3a8 }
+@media (prefers-color-scheme: dark) { svg:root#pool-coverage-and-vote [fill="#006b68"] { fill:#63b3a8 } svg:root#pool-coverage-and-vote [stroke="#006b68"] { stroke:#63b3a8 } }
+.dark #pool-coverage-and-vote [fill="#172d3c"] { fill:#d8e2ec }
+.dark #pool-coverage-and-vote [stroke="#172d3c"] { stroke:#d8e2ec }
+@media (prefers-color-scheme: dark) { svg:root#pool-coverage-and-vote [fill="#172d3c"] { fill:#d8e2ec } svg:root#pool-coverage-and-vote [stroke="#172d3c"] { stroke:#d8e2ec } }
+.dark #pool-coverage-and-vote [fill="#647d8d"] { fill:#8a9ab0 }
+.dark #pool-coverage-and-vote [stroke="#647d8d"] { stroke:#8a9ab0 }
+@media (prefers-color-scheme: dark) { svg:root#pool-coverage-and-vote [fill="#647d8d"] { fill:#8a9ab0 } svg:root#pool-coverage-and-vote [stroke="#647d8d"] { stroke:#8a9ab0 } }
+.dark #pool-coverage-and-vote [fill="#813514"] { fill:#e07a4a }
+.dark #pool-coverage-and-vote [stroke="#813514"] { stroke:#e07a4a }
+@media (prefers-color-scheme: dark) { svg:root#pool-coverage-and-vote [fill="#813514"] { fill:#e07a4a } svg:root#pool-coverage-and-vote [stroke="#813514"] { stroke:#e07a4a } }
+.dark #pool-coverage-and-vote [fill="#934619"] { fill:#f0956a }
+.dark #pool-coverage-and-vote [stroke="#934619"] { stroke:#f0956a }
+@media (prefers-color-scheme: dark) { svg:root#pool-coverage-and-vote [fill="#934619"] { fill:#f0956a } svg:root#pool-coverage-and-vote [stroke="#934619"] { stroke:#f0956a } }
+.dark #pool-coverage-and-vote [fill="#c6d3dc"] { fill:#3a4552 }
+.dark #pool-coverage-and-vote [stroke="#c6d3dc"] { stroke:#3a4552 }
+@media (prefers-color-scheme: dark) { svg:root#pool-coverage-and-vote [fill="#c6d3dc"] { fill:#3a4552 } svg:root#pool-coverage-and-vote [stroke="#c6d3dc"] { stroke:#3a4552 } }
+.dark #pool-coverage-and-vote [fill="#f7fafc"] { fill:#252c33 }
+.dark #pool-coverage-and-vote [stroke="#f7fafc"] { stroke:#252c33 }
+@media (prefers-color-scheme: dark) { svg:root#pool-coverage-and-vote [fill="#f7fafc"] { fill:#252c33 } svg:root#pool-coverage-and-vote [stroke="#f7fafc"] { stroke:#252c33 } }</style><desc id="study-svg-pool-coverage-and-vote-desc">The eight-patch pool is illustrative. The two benchmark notes identify the outcome measured in each reported population. The schematic assigns no measured benchmark values to the dots.</desc><title id="study-svg-pool-coverage-and-vote-title">A covered pool can lose the vote</title><rect width="340" height="188" fill="#f7fafc"/><g font-family="system-ui,sans-serif" fill="#172d3c"><text x="16" y="22" font-size="13" font-weight="700">Illustrative pool of eight patches</text><g fill="#934619"><circle cx="24" cy="49" r="6"/><circle cx="44" cy="49" r="6"/><circle cx="64" cy="49" r="6"/><circle cx="84" cy="49" r="6"/><circle cx="104" cy="49" r="6"/><circle cx="124" cy="49" r="6"/><circle cx="144" cy="49" r="6"/></g><rect x="241" y="43" width="12" height="12" rx="2" fill="#006b68"/><path d="M24 60v5h120v-5M247 60v5" fill="none" stroke="#647d8d"/><text x="16" y="84" font-size="12">7 timeout workarounds</text><text x="183" y="84" font-size="12">1 wake-up repair</text><text x="16" y="103" font-size="12" font-weight="700" fill="#813514">Wins the vote</text><text x="183" y="103" font-size="12" font-weight="700" fill="#006b68">Passes the sealed check</text><path d="M16 118H324" stroke="#c6d3dc"/><text x="16" y="140" font-size="12"><tspan font-weight="700">MATH</tspan><tspan> · Coverage can rise past the vote plateau</tspan></text><text x="16" y="162" font-size="12"><tspan font-weight="700">SWE-bench Lite</tspan><tspan> · Coverage by patch tests</tspan></text></g></svg>

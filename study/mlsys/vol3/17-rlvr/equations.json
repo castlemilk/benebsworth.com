@@ -1,0 +1,121 @@
+[
+ {
+  "id": "false-accept-share",
+  "number": 1,
+  "title": "False-accept share of the reward",
+  "latex": "\\Pr(F \\mid V^{+}) = \\frac{(1-p)\\,f}{p\\,t + (1-p)\\,f}",
+  "caption": "The fraction of rewarded rollouts that actually fail the task criterion. With a 10% pass rate, a verifier accepting every true pass (t = 1) and only 2.5% of failures still produces a reward stream in which 18.4% of positive judgments are false accepts: 184.32 false against 819.2 true in a batch of 8,192 rollouts. The share is set as much by the policy's pass rate as by the verifier's error rate, and it approaches one as passes become rare.",
+  "symbols": [
+   {"symbol": "p", "name": "pass rate", "meaning": "probability that a rollout genuinely satisfies the task criterion under the reference assessment"},
+   {"symbol": "t", "name": "true-acceptance rate", "meaning": "probability the verifier accepts a rollout that genuinely passes"},
+   {"symbol": "f", "name": "false-acceptance rate", "meaning": "probability the verifier accepts a rollout that actually fails the criterion"},
+   {"symbol": "V^{+}", "name": "positive verdict", "meaning": "the event that the verifier accepts the rollout"},
+   {"symbol": "F", "name": "failure event", "meaning": "the event that the rollout fails the task criterion under the reference assessment"}
+  ]
+ },
+ {
+  "id": "grpo-advantage",
+  "number": 2,
+  "title": "Group-relative advantage coefficient",
+  "latex": "\\hat{A}_i = \\frac{R_i - \\bar{R}}{\\sigma_R + \\varepsilon}, \\qquad \\bar{R} = \\frac{1}{G}\\sum_{j=1}^{G} R_j",
+  "caption": "GRPO replaces a learned critic with the group itself: each rollout's terminal reward minus the group mean, divided by the group's population dispersion. For repair verdicts [0, 1, 0] the mean is 0.333333 and the dispersion 0.471405, giving coefficients [−0.707107, +1.414214, −0.707107] that sum to zero. Every sampled token in a rollout receives that rollout's scalar.",
+  "symbols": [
+   {"symbol": "\\hat{A}_i", "name": "advantage coefficient", "meaning": "scalar weight attached to every sampled policy token of rollout i; an empirical standardized score, not a state-action advantage"},
+   {"symbol": "R_i", "name": "terminal reward", "meaning": "outcome reward assigned to rollout i by the verifier"},
+   {"symbol": "\\bar{R}", "name": "group mean reward", "meaning": "mean terminal reward across the G rollouts of the task group; absorbs task difficulty as a per-task baseline"},
+   {"symbol": "\\sigma_R", "name": "group reward dispersion", "meaning": "population standard deviation of the group rewards, divisor G rather than G−1"},
+   {"symbol": "G", "name": "group size", "meaning": "number of rollouts sampled per task under the same behavior policy"},
+   {"symbol": "\\varepsilon", "name": "stabilizer", "meaning": "small positive constant keeping the coefficient defined when all rewards tie"}
+  ]
+ },
+ {
+  "id": "lone-pass-amplification",
+  "number": 3,
+  "title": "Lone-pass amplification",
+  "latex": "\\hat{A}_{\\text{lone}} = \\frac{1 - 1/G}{\\sqrt{G-1}/G + \\varepsilon} \\longrightarrow \\sqrt{G-1} \\quad (\\varepsilon \\to 0)",
+  "caption": "When exactly one rollout in a group of G passes, its coefficient approaches the square root of G−1: 1.41 in a group of 3, 3.87 in a group of 16. The rarer the success, the harder the update pushes, which is why a false or flaky pass on a hard task — often the group's only pass — collects the largest coefficient in training.",
+  "symbols": [
+   {"symbol": "\\hat{A}_{\\text{lone}}", "name": "lone-pass coefficient", "meaning": "advantage coefficient of the single passing rollout in an otherwise failing group"},
+   {"symbol": "G", "name": "group size", "meaning": "number of rollouts sampled per task"},
+   {"symbol": "\\varepsilon", "name": "stabilizer", "meaning": "positive denominator constant; the coefficient stays slightly below the limit when it is nonzero"}
+  ]
+ },
+ {
+  "id": "length-coefficient",
+  "number": 4,
+  "title": "Per-token length coefficient",
+  "latex": "w_{i,t} = \\frac{\\hat{A}_i}{N_i}",
+  "caption": "Under per-rollout averaging, each token carries the rollout's coefficient divided by its token count. A concise 128-token failure absorbs a per-token penalty 32 times heavier than a 4,096-token failure carrying the same coefficient, so the objective systematically rewards verbose failure and concise success. A constant group-wide divisor removes the distortion.",
+  "symbols": [
+   {"symbol": "w_{i,t}", "name": "per-token weight", "meaning": "effective scalar weight on the gradient of token t of rollout i at the start of an update"},
+   {"symbol": "\\hat{A}_i", "name": "advantage coefficient", "meaning": "group-relative coefficient of rollout i"},
+   {"symbol": "N_i", "name": "sampled token count", "meaning": "number of scored policy tokens in rollout i, excluding conditioning context"}
+  ]
+ },
+ {
+  "id": "contrast-cost",
+  "number": 5,
+  "title": "Cost per informative group",
+  "latex": "\\begin{aligned} P_{\\text{contrast}} &= 1 - p^{G} - (1-p)^{G} \\\\ C_{\\text{info}} &= \\frac{G}{P_{\\text{contrast}}} \\end{aligned}",
+  "caption": "A group carries reward gradient only when it contains both outcomes. Groups of 8 on a 5%-pass task are silent 66% of the time, costing 23.8 rollouts per informative group. Doubling the group to 16 raises contrast but costs more at 28.6; targeting difficulty near a 50% pass rate costs just 8.1 — a saving of about 2.9 times, at the price of changing the task mixture.",
+  "symbols": [
+   {"symbol": "P_{\\text{contrast}}", "name": "contrast probability", "meaning": "probability a group of G independent attempts contains at least one pass and at least one failure"},
+   {"symbol": "p", "name": "pass rate", "meaning": "per-attempt success probability on the task mixture"},
+   {"symbol": "G", "name": "group size", "meaning": "number of rollouts sampled per task"},
+   {"symbol": "C_{\\text{info}}", "name": "cost per informative group", "meaning": "amortized rollouts spent per group that yields any reward contrast"}
+  ]
+ },
+ {
+  "id": "environment-cycle",
+  "number": 6,
+  "title": "Environment slot cycle time",
+  "latex": "T_{\\text{cycle}} = H\\,(t_{m} + t_{t}) + t_{a} + t_{r}",
+  "caption": "A serial slot's cycle is the horizon times per-turn inference plus tool time, plus assessment, plus reset. With 20 turns at 0.12 s inference and 0.08 s tools plus 0.5 s assessment, useful work is 4.5 s per cycle. A 3.5 s cold reset gives an 8.0 s cycle at 56.25% useful work; a 15 ms snapshot restore gives 4.515 s at 99.67% — accelerating reset 233-fold improves capacity only 1.77-fold, Amdahl's law at the slot.",
+  "symbols": [
+   {"symbol": "T_{\\text{cycle}}", "name": "slot cycle time", "meaning": "total wall-clock time of one episode on one environment slot, reset included"},
+   {"symbol": "H", "name": "horizon", "meaning": "number of interaction turns in the episode"},
+   {"symbol": "t_m", "name": "model time per turn", "meaning": "model inference time per decision"},
+   {"symbol": "t_t", "name": "tool time per turn", "meaning": "tool execution time per decision"},
+   {"symbol": "t_a", "name": "assessment time", "meaning": "final verification duration for the episode"},
+   {"symbol": "t_r", "name": "reset time", "meaning": "time to restore the fixture to its declared initial state"}
+  ]
+ },
+ {
+  "id": "staleness",
+  "number": 7,
+  "title": "Policy staleness bound",
+  "latex": "\\Delta\\mathrm{ver} = \\mathrm{ver}_t - \\mathrm{ver}_{\\text{behaviour}} \\approx \\left\\lfloor \\frac{T_{\\text{admit}}}{T_{\\text{step}}} \\right\\rfloor",
+  "caption": "The version lag between the policy that sampled a rollout and the policy being trained, approximated by admission age over step time. Long agent rollouts are precisely the trajectories most prone to severe staleness, so a strict discard bound systematically filters hard problems out of training. Engineers can shrink the numerator — generation, tool-wait, verification, buffer, and ingestion delays — rather than loosening the bound.",
+  "symbols": [
+   {"symbol": "\\Delta\\mathrm{ver}", "name": "version lag", "meaning": "number of optimizer steps between the behavior checkpoint and the trainer's active version at admission"},
+   {"symbol": "T_{\\text{admit}}", "name": "admission age", "meaning": "wall-clock time from sampling the first prompt token to admission into the training batch"},
+   {"symbol": "T_{\\text{step}}", "name": "step time", "meaning": "training step latency of the optimizer loop"}
+  ]
+ },
+ {
+  "id": "verifier-capacity",
+  "number": 8,
+  "title": "Verifier pool utilization",
+  "latex": "\\rho = \\frac{\\lambda\\, M\\, \\tau}{W}",
+  "caption": "Little's law applied to the assessment pool: arrival rate times per-trajectory worker-second demand over provisioned workers. At 32 trajectories per second with three 8-second trials each, demand is 768 worker-equivalents; provisioning 960 slots lands the pool at an 80% utilization target with headroom for bursts. Stop-on-first-rejection substitutes the expected executed trial count, weighted by the candidate-quality mixture.",
+  "symbols": [
+   {"symbol": "\\rho", "name": "offered utilization", "meaning": "mean fraction of verifier worker slots busy at steady state"},
+   {"symbol": "\\lambda", "name": "arrival rate", "meaning": "completed trajectories arriving for verification per second"},
+   {"symbol": "M", "name": "trials per trajectory", "meaning": "total verification trials executed per trajectory, including the first"},
+   {"symbol": "\\tau", "name": "trial time", "meaning": "mean duration of one verification trial, provisioning through cleanup"},
+   {"symbol": "W", "name": "worker slots", "meaning": "number of independent verification workers provisioned"}
+  ]
+ },
+ {
+  "id": "all-pass-rule",
+  "number": 9,
+  "title": "All-pass repeated verification",
+  "latex": "\\Pr(\\text{accept}) = q^{M}, \\qquad \\Pr(\\text{false reject}) = 1 - p^{M}",
+  "caption": "Requiring M unanimous independent trials multiplies an incorrect patch's acceptance by its per-trial pass probability each time: a flaky incorrect patch passing at 0.2 per trial is accepted at 0.008 under three trials, while a correct patch passing at 0.98 is falsely rejected 5.88% of the time. The rule pays when the incorrect pass probability is far below the correct one.",
+  "symbols": [
+   {"symbol": "q", "name": "incorrect-patch trial pass probability", "meaning": "probability a fixed incorrect patch passes one verification trial"},
+   {"symbol": "p", "name": "correct-patch trial pass probability", "meaning": "probability a fixed correct patch passes one verification trial"},
+   {"symbol": "M", "name": "trial count", "meaning": "total trials required to pass, including the first — an initial pass plus M reruns would be q to the power M+1"}
+  ]
+ }
+]

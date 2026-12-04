@@ -1,0 +1,36 @@
+<svg id="six-phases-of-repair" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 588" role="img" aria-labelledby="study-svg-six-phases-of-repair-title" aria-describedby="study-svg-six-phases-of-repair-desc" class="study-fig-fit" font-family="system-ui, sans-serif"><style>.dark #six-phases-of-repair { --surface:#2b302c; --fg:#ece7d8; --border:#4b5450; --blog:#ffab7c }
+@media (prefers-color-scheme: dark) { svg:root#six-phases-of-repair { --surface:#2b302c; --fg:#ece7d8; --border:#4b5450; --blog:#ffab7c } }</style>
+  <title id="study-svg-six-phases-of-repair-title">Six phases of a repair turn</title>
+  <desc id="study-svg-six-phases-of-repair-desc">Only model invocation produces the proposal. The runtime checks where the connection-pool edit can land and uses recorded evidence to decide what follows. Assemble context: Load the contract, current revision, diagnostics, and remaining budget. Then Invoke model: Ask for a next action, such as changing mutex acquisition. Then Check proposal: Validate the action and its resolved destination against the contract. Then Execute allowed action: Apply the edit or run the authorized build or test. Then Record observation: Link the revision and result to the action that produced them. Then Decide what follows: Continue, stop at a limit, or accept on the required evidence.</desc>
+  <g font-family="ui-monospace, monospace">
+  <rect x="3" y="3" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="27" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Assemble context</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="47">Load the contract, current revision,</tspan>
+    <tspan x="19" y="64">diagnostics, and remaining budget.</tspan></text>
+  <path d="M172 84v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="104" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="128" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Invoke model</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="148">Ask for a next action, such as</tspan>
+    <tspan x="19" y="165">changing mutex acquisition.</tspan></text>
+  <path d="M172 185v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="205" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="229" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Check proposal</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="249">Validate the action and its resolved</tspan>
+    <tspan x="19" y="266">destination against the contract.</tspan></text>
+  <path d="M172 286v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="306" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="330" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Execute allowed action</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="350">Apply the edit or run the authorized</tspan>
+    <tspan x="19" y="367">build or test.</tspan></text>
+  <path d="M172 387v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="407" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="431" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Record observation</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="451">Link the revision and result to the</tspan>
+    <tspan x="19" y="468">action that produced them.</tspan></text>
+  <path d="M172 488v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="508" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="532" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Decide what follows</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="552">Continue, stop at a limit, or accept</tspan>
+    <tspan x="19" y="569">on the required evidence.</tspan></text>
+  </g>
+</svg>

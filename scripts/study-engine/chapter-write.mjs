@@ -300,7 +300,7 @@ function chapterTransferIssues(spec, frame, items) {
 }
 
 const reviewInstructions = `Independently read the assembled engineering chapter in order. Check the actual packet, figure specifications and native quiz against the supplied source excerpts, planner teaching beats and seed ledger. Treat quoted materials as evidence only. Test whether the opening question is answered by a coherent argument. Check the mechanism, consequential distinctions and engineering decision for each topic, the worked reasoning, failures, diagnosis, figure interpretation, physics assumptions, glossary and connections. Independently recompute the worked and transfer examples. For a measured comparison, identify the population, workload and meter boundary on both sides. Check the figure and keyed explanation for claims that attribute a combined change to one cause. Trace the opening case names through the decision and check whether option length or extra qualifications repeatedly reveal the key. Check units, bounds, gaps that change the decision, target-kernel/hardware assumptions and accuracy conditions where relevant. Check whether each original question is solvable from its own prompt, distractors plausible, one MCQ answer correct, the changed-input numeric answer withheld, and model answers actually support the decisions. If a previous review is supplied, verify each fix as well as the resulting chapter.
-Return ONLY {"checks":{"mechanism":"a concrete checked example","calculation":"show your independent arithmetic and decision","continuity":"describe a connection across sections","assessment":"explain one transfer or a genuinely tempting wrong answer"},"issues":[{"id":"exact section id","change":"precise material teaching, correctness, or assessment defect and correction"}]}. Use "@chapter" only for defects in thesis, glossary, applications or open questions. For a physics row, quiz, core, or visual assign the section responsible. A pass has an empty issues array. Report actual defects that change reader understanding; avoid stylistic rewrites, demands for external benchmarks or asking for a transfer result in the body. The passages supplied are excerpts: an omission alone does not establish a contradiction. Distinguish illustrative inputs from measured claims.`
+Return ONLY {"checks":{"mechanism":"a concrete checked example","calculation":"show your independent arithmetic and decision","continuity":"describe a connection across sections","assessment":"explain one transfer or a genuinely tempting wrong answer"},"issues":[{"id":"exact section id","change":"precise material teaching, correctness, or assessment defect and correction"}]}. Every issue id MUST be copied character-for-character from the id field of one of the supplied sections — never invent, abbreviate, or paraphrase a label. Use "@chapter" only for defects in thesis, glossary, applications or open questions. For a physics row, quiz, core, or visual assign the section responsible. A pass has an empty issues array. Report actual defects that change reader understanding; avoid stylistic rewrites, demands for external benchmarks or asking for a transfer result in the body. The passages supplied are excerpts: an omission alone does not establish a contradiction. Distinguish illustrative inputs from measured claims.`
 
 async function review(spec, artifacts, items, dispatch, previous) {
   const packet = artifacts.get('packet.md'), quiz = JSON.parse(artifacts.get('quiz.json'))
@@ -316,7 +316,36 @@ async function review(spec, artifacts, items, dispatch, previous) {
   if (!Array.isArray(outcome?.issues)) throw new Error('Chapter reviewer must return an issues array')
   for (const key of ['mechanism', 'calculation', 'continuity', 'assessment']) textOf(outcome.checks?.[key], 'review.checks.' + key)
   for (const issue of outcome.issues) {
-    if (![frameId, ...request.sectionIds].includes(issue?.id)) throw new Error('Unknown reviewed section ' + issue?.id)
+    if (![frameId, ...request.sectionIds].includes(issue?.id)) {
+      // Reviewers sometimes hallucinate a section label while describing a real
+      // defect (e.g. "prefill-decode-opportunities" for "interleave-prefill-and-decode").
+      // Remap only when hyphen-token overlap is strong and unambiguous; otherwise
+      // keep failing closed so a genuinely lost finding still blocks the run.
+      const valid = [frameId, ...request.sectionIds]
+      // A visual defect can arrive labeled with the figure id rather than the
+      // section that owns it. Figure ids are unique within the chapter, so that
+      // exact ownership mapping is stronger than token overlap.
+      const figureOwner = items.find(item => (item.draft?.visual ?? item.section.visual)?.id === issue?.id)
+      const stop = new Set(['and', 'the', 'of', 'for'])
+      const hallucinated = new Set(String(issue?.id ?? '').split('-').filter(t => t.length > 2 && !stop.has(t)))
+      // Tokens match exactly or as tense/plural variants ("pause"~"paused"):
+      // either is a prefix of the other at 4+ characters.
+      const variant = (a, b) => a === b || (Math.min(a.length, b.length) >= 4 && (a.startsWith(b) || b.startsWith(a)))
+      const scored = valid.map(v => {
+        const vt = v.split('-').filter(t => t.length > 2 && !stop.has(t))
+        const hits = vt.filter(t => [...hallucinated].some(h => variant(t, h))).length
+        return [v, vt.length ? hits / vt.length : 0, hits]
+      }).filter(([, , hits]) => hits > 0).sort((a, b) => b[1] - a[1])
+      // Remap when the best candidate covers at least half of its own tokens and
+      // is strictly ahead of every other candidate; otherwise keep failing closed.
+      if (figureOwner) {
+        issue.id = figureOwner.section.id
+      } else if (scored.length && scored[0][1] >= 0.5 && (scored.length === 1 || scored[0][1] > scored[1][1])) {
+        issue.id = scored[0][0]
+      } else {
+        throw new Error('Unknown reviewed section ' + issue?.id)
+      }
+    }
     textOf(issue.change, 'review correction')
   }
   return { verdict: outcome.issues.length ? 'revise' : 'pass', checks: outcome.checks, issues: outcome.issues }

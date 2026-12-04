@@ -1,0 +1,22 @@
+<svg id="csv-failure-domains" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 219" class="study-fig-fit" role="img" aria-labelledby="study-svg-csv-failure-domains-node-csv-title" aria-describedby="study-svg-csv-failure-domains-desc"><style>.dark #csv-failure-domains [fill="#15243a"] { fill:#d7e2ef }
+.dark #csv-failure-domains [stroke="#15243a"] { stroke:#d7e2ef }
+.dark #csv-failure-domains [fill="#387963"] { fill:#78c9aa }
+.dark #csv-failure-domains [stroke="#387963"] { stroke:#78c9aa }
+.dark #csv-failure-domains [fill="#52647e"] { fill:#a8bdd1 }
+.dark #csv-failure-domains [stroke="#52647e"] { stroke:#a8bdd1 }
+.dark #csv-failure-domains [fill="#52709a"] { fill:#b3c8e0 }
+.dark #csv-failure-domains [stroke="#52709a"] { stroke:#b3c8e0 }
+.dark #csv-failure-domains [fill="#8b3326"] { fill:#e28b7d }
+.dark #csv-failure-domains [stroke="#8b3326"] { stroke:#e28b7d }
+.dark #csv-failure-domains [fill="#a9564a"] { fill:#d99284 }
+.dark #csv-failure-domains [stroke="#a9564a"] { stroke:#d99284 }
+.dark #csv-failure-domains [fill="#d9f2ea"] { fill:#173d29 }
+.dark #csv-failure-domains [stroke="#d9f2ea"] { stroke:#173d29 }
+.dark #csv-failure-domains [fill="#e1ebfa"] { fill:#22303f }
+.dark #csv-failure-domains [stroke="#e1ebfa"] { stroke:#22303f }
+.dark #csv-failure-domains [fill="#f5f7fb"] { fill:#171d24 }
+.dark #csv-failure-domains [stroke="#f5f7fb"] { stroke:#171d24 }
+.dark #csv-failure-domains [fill="#f9e4e0"] { fill:#452420 }
+.dark #csv-failure-domains [stroke="#f9e4e0"] { stroke:#452420 }
+.dark #csv-failure-domains [fill="#fff7f5"] { fill:#3b2320 }
+.dark #csv-failure-domains [stroke="#fff7f5"] { stroke:#3b2320 }</style><desc id="study-svg-csv-failure-domains-desc">The lower arrangement pairs a separate address space with an explicit input and result boundary. Identity, descriptors, and access policy still require configuration.</desc><title id="study-svg-csv-failure-domains-node-csv-title">In-process CSV analysis shares supervisor memory, while a restricted worker receives only a CSV and returns a result</title><rect x="1" y="1" width="318" height="217" rx="10" fill="#f5f7fb"/><g font-family="sans-serif" font-size="14" fill="#15243a"><rect x="12" y="14" width="296" height="76" rx="7" fill="#f9e4e0" stroke="#a9564a"/><text x="23" y="34" font-weight="bold">One address space and identity</text><rect x="23" y="46" width="106" height="29" rx="4" fill="#fff7f5"/><rect x="156" y="46" width="140" height="29" rx="4" fill="#fff7f5"/><text x="36" y="65">CSV script</text><text x="170" y="65">Supervisor state</text><path d="M129 60h24m-5-5 5 5-5 5" fill="none" stroke="#8b3326" stroke-width="2"/><text x="12" y="119" font-weight="bold">Separate worker and explicit channels</text><rect x="12" y="131" width="103" height="59" rx="7" fill="#e1ebfa" stroke="#52709a"/><rect x="204" y="131" width="104" height="59" rx="7" fill="#d9f2ea" stroke="#387963"/><text x="22" y="164">Supervisor</text><text x="217" y="154">Restricted</text><text x="217" y="173">CSV worker</text><text x="145" y="145" font-size="12">CSV</text><text x="143" y="187" font-size="12">Result</text><path d="M116 153h87m-5-5 5 5-5 5M203 170h-87m5-5-5 5 5 5" fill="none" stroke="#52647e" stroke-width="2"/><text x="12" y="207" font-size="12">No shared address space</text></g></svg>

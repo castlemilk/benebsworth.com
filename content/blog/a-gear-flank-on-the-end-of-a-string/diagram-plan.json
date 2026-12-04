@@ -1,0 +1,13 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Measure what came off the spool": {
+      "figure": "./hero.webp",
+      "teaches": "A taut string leaves a round spool along a tangent.",
+      "source": "https://mathworld.wolfram.com/CircleInvolute.html"
+    },
+    "Find the pencil without tracing the curve": {
+      "proseOnly": "The tip traces the involute used for a gear flank. The worked example uses the equations beside the text."
+    }
+  }
+}

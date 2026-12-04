@@ -1,8 +1,10 @@
 'use client'
 
 import * as React from 'react'
-import { Network, Columns3, Orbit, Cloud } from 'lucide-react'
+import { Network, Columns3, Orbit, Cloud, Search, ChevronRight, Undo2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
+import { buildKnowledgeSearchIndex, searchKnowledge, type KnowledgeSearchIndex } from 'loom-core/knowledge'
+import { KnowledgePreview } from './knowledge-preview'
 import './knowledge-console.css'
 import {
   forceCollide,
@@ -117,7 +119,35 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
   const screenRef = React.useRef<HTMLDivElement>(null)
   const paletteRef = React.useRef<Palette | null>(null)
   const [enabled, setEnabled] = React.useState<Set<NodeKind>>(new Set(KINDS.map((k) => k.kind)))
-  const [selected, setSelected] = React.useState<string | null>(null)
+  const [selected, showSelected] = React.useState<string | null>(null)
+  const [canGoBack, setCanGoBack] = React.useState(false)
+  const setSelected = React.useCallback((id: string | null) => {
+    const url = new URL(window.location.href)
+    const hash = id ? '#' + new URLSearchParams({ node: id }).toString() : ''
+    if (url.hash !== hash) {
+      url.hash = hash
+      window.history.pushState({ graphStep: true }, '', url)
+      setCanGoBack(true)
+    }
+    showSelected(id)
+  }, [])
+  React.useEffect(() => {
+    const restore = () => {
+      const id = new URLSearchParams(location.hash.slice(1)).get('node')
+      const node = graph.nodes.find(item => item.id === id)
+      if (node) setEnabled(previous => previous.has(node.kind) ? previous : new Set([...previous, node.kind]))
+      showSelected(node?.id ?? null)
+      setCanGoBack(Boolean(window.history.state?.graphStep))
+      setQuery('')
+    }
+    restore()
+    window.addEventListener('popstate', restore)
+    window.addEventListener('hashchange', restore)
+    return () => {
+      window.removeEventListener('popstate', restore)
+      window.removeEventListener('hashchange', restore)
+    }
+  }, [graph])
   const [mode, setMode] = React.useState<LayoutMode>('drift')
   const [zoom, setZoom] = React.useState(1)
   const [query, setQuery] = React.useState('')
@@ -170,8 +200,21 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
     return { nodes, edges }
   }, [graph, enabled])
   const selectedNode = visibleGraph.nodes.find((n) => n.id === selected)
-  const neighborIds = new Set(visibleGraph.edges.flatMap((e) =>
-    e.source === selected ? [e.target] : e.target === selected ? [e.source] : []))
+  const connections = React.useMemo(() => {
+    const reasons = new Map<string, Set<string>>()
+    for (const edge of visibleGraph.edges) {
+      const other = edge.source === selected ? edge.target : edge.target === selected ? edge.source : null
+      if (!other) continue
+      const labels = reasons.get(other) ?? new Set<string>()
+      labels.add(edge.kind === 'companion' ? 'Companion Lab and essay'
+        : edge.evidence === 'model-extracted' ? 'Model-extracted concept'
+        : edge.evidence === 'normalized-tag-match' ? 'Automatic tag-name match'
+        : edge.evidence === 'authored-glossary' ? 'Chapter glossary'
+        : edge.kind === 'category' ? 'Registry category' : 'Shared tag')
+      reasons.set(other, labels)
+    }
+    return reasons
+  }, [visibleGraph, selected])
 
   const degreeMap = React.useMemo(() => {
     const m = new Map<string, number>()
@@ -182,21 +225,37 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
     return m
   }, [graph])
 
-  const hits = React.useMemo(() => {
-    const q = query.trim().toLowerCase()
-    if (!q) return []
-    // Match quality first (exact > prefix > substring), then connectivity —
-    // 'physics' should find the physics hub, not geophysics by graph order.
-    return visibleGraph.nodes
-      .filter((n) => n.label.toLowerCase().includes(q))
-      .map((n) => {
-        const l = n.label.toLowerCase()
-        return { n, rank: l === q ? 0 : l.startsWith(q) ? 1 : 2 }
+  const [searchRequested, setSearchRequested] = React.useState(false)
+  const [fullIndex, setFullIndex] = React.useState<KnowledgeSearchIndex | 'unavailable' | null>(null)
+  const searchUrl = graph.searchUrl
+  const searchActive = searchRequested || Boolean(query)
+  React.useEffect(() => {
+    if (!searchUrl || !searchActive) return
+    const controller = new AbortController()
+    fetch(searchUrl, { signal: controller.signal })
+      .then(async response => {
+        if (!response.ok) throw new Error('Knowledge search unavailable')
+        const index = await response.json() as KnowledgeSearchIndex
+        if (index.version !== 1 || !Array.isArray(index.documents) || !Array.isArray(index.terms)) {
+          throw new Error('Invalid knowledge search index')
+        }
+        if (!controller.signal.aborted) setFullIndex(index)
       })
-      .sort((a, b) => a.rank - b.rank || (degreeMap.get(b.n.id) ?? 0) - (degreeMap.get(a.n.id) ?? 0))
-      .slice(0, 7)
-      .map((h) => h.n)
-  }, [visibleGraph, query, degreeMap])
+      .catch(() => { if (!controller.signal.aborted) setFullIndex('unavailable') })
+    return () => controller.abort()
+  }, [searchUrl, searchActive])
+
+  const fallbackIndex = React.useMemo(() => searchActive && buildKnowledgeSearchIndex(graph.nodes.map(node => ({
+    id: node.id, kind: node.kind, title: node.label, summary: node.blurb,
+    priority: degreeMap.get(node.id),
+  }))), [graph, searchActive, degreeMap])
+  const nodesById = React.useMemo(() => new Map(visibleGraph.nodes.map(node => [node.id, node])), [visibleGraph])
+  const hits = React.useMemo(() => {
+    const index = fullIndex && fullIndex !== 'unavailable' ? fullIndex : fallbackIndex
+    if (!index) return []
+    return searchKnowledge(index, query, { kinds: [...enabled], limit: 7 })
+      .map(id => nodesById.get(id)).filter((node): node is KGNode => Boolean(node))
+  }, [query, fallbackIndex, fullIndex, enabled, nodesById])
 
   // The most-connected hubs, for the idle panel; the fastest way in.
   const topHubs = React.useMemo(() => {
@@ -297,9 +356,12 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
     } else sim.restart()
   }, [])
 
+  const previousMode = React.useRef(mode)
   React.useEffect(() => {
-    applyForces()
-  }, [mode, selected, enabled, applyForces])
+    awakeRef.current = performance.now() + 900
+    if (previousMode.current !== mode || mode === 'orbit') applyForces()
+    previousMode.current = mode
+  }, [mode, selected, applyForces])
 
   // ── Simulation + canvas ──────────────────────────────────────────────
   React.useEffect(() => {
@@ -1316,7 +1378,7 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
       media.removeEventListener('change', onMotionChange)
       canvas.removeEventListener('wheel', wheelZoom)
     }
-  }, [enabled, graph, applyForces])
+  }, [enabled, graph, applyForces, setSelected])
 
   const toggleKind = (kind: NodeKind, on: boolean) => {
     if (!on && selectedNode?.kind === kind) setSelected(null)
@@ -1329,6 +1391,7 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
   }
 
   const panBy = (dx: number, dy: number) => {
+    awakeRef.current = performance.now() + 900
     fly.current = null
     fly3.current = null
     if (modeRef.current === 'cloud') {
@@ -1367,9 +1430,9 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
     setZoom(z)
   }
 
-  const focusNode = (n: SimNode | KGNode) => {
-    setSelected(n.id)
-    setQuery('')
+  React.useEffect(() => {
+    const n = selectedNode
+    if (!n || mode === 'orbit') return
     if (modeRef.current === 'cloud') {
       // Rotate the volume until the node faces the camera: yaw brings its
       // depth to minimum, pitch centres its height.
@@ -1382,12 +1445,20 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
       }
       return
     }
-    const world = 'x' in n && typeof n.x === 'number' ? n : simRef.current?.nodes.find((s) => s.id === n.id)
+    const world = simRef.current?.nodes.find((s) => s.id === n.id)
     if (world?.x != null && world.y != null) {
       const z = Math.max(view.current.zoom, 1.5)
       fly.current = { x: -world.x * z, y: -world.y * z, z }
       zoomGoal.current = z
       setZoom(z)
+    }
+  }, [selectedNode, mode])
+
+  const focusNode = (n: KGNode) => {
+    setSelected(n.id)
+    setQuery('')
+    if (window.matchMedia('(max-width: 860px)').matches) {
+      document.getElementById('kg-details')?.focus()
     }
   }
 
@@ -1405,7 +1476,7 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
     e.preventDefault()
   }
 
-  const neighbors = visibleGraph.nodes.filter((n) => neighborIds.has(n.id))
+  const neighbors = visibleGraph.nodes.filter((n) => connections.has(n.id))
   const visibleCount = KINDS.reduce((s, k) => s + (enabled.has(k.kind) ? counts[k.kind] : 0), 0)
   const visibleEdges = visibleGraph.edges.length
 
@@ -1413,8 +1484,12 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
     <div className="kg-console" aria-label="knowledge console">
       <header className="kg-plate">
         <span className="kg-power" aria-hidden />
-        <strong>kg-01</strong>
-        <span>knowledge console</span>
+        <strong>Map controls</strong>
+        <nav className="kg-section-nav" aria-label="Graph sections">
+          {[['kg-map','Map'],['kg-details','Details'],['kg-layers','Layers']].map(([id, label]) => (
+            <button type="button" key={id} onClick={() => document.getElementById(id)?.focus()}>{label}</button>
+          ))}
+        </nav>
         <Button aria-pressed={paused} onClick={() => {
           pausedRef.current = !paused
           setPaused(!paused)
@@ -1425,25 +1500,27 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
         }}>{paused ? 'Resume layout' : 'Pause layout'}</Button>
       </header>
       <div className="kg-top">
-          <Lcd tag="sys" size="sm" className="kg-status">
+          <Lcd tag="View" size="sm" className="kg-status">
             <span className="kg-status-line">
               <b>{mode}</b>
               <span aria-hidden>·</span>
               <LcdDigits value={String(visibleCount)} ghost="888" /> nodes
               <span aria-hidden>·</span>
-              {visibleEdges} wires
-              {mode === 'orbit' && !selectedNode && <span className="kg-hint"> · select a node to orbit</span>}
-              {mode === 'drift' && !selectedNode && <span className="kg-hint"> · drag · scroll · press a node</span>}
-              {mode === 'cloud' && <span className="kg-hint"> · drag to tumble · scroll zooms · press a node</span>}
+              {visibleEdges} links
+              {mode === 'orbit' && !selectedNode && <span className="kg-hint"> · Choose a centre</span>}
+              {mode === 'drift' && !selectedNode && <span className="kg-hint"> · Drag to pan</span>}
+              {mode === 'cloud' && <span className="kg-hint"> · Drag to rotate</span>}
             </span>
           </Lcd>
           <div className="kg-find">
             <Field data-kit="field">
-              <FieldLabel data-kit="label">find</FieldLabel>
+              <FieldLabel data-kit="label"><Search size={13} aria-hidden /> Search graph</FieldLabel>
               <Input
                 data-kit="input"
                 value={query}
-                placeholder="search nodes…"
+                placeholder="Title, topic or phrase"
+                onFocus={() => setSearchRequested(true)}
+                maxLength={256}
                 spellCheck={false}
                 autoComplete="off"
                 onChange={(e) => setQuery(e.target.value)}
@@ -1458,17 +1535,25 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
                 {hits.map((n) => (
                   <li key={n.id}>
                     <button type="button" onClick={() => focusNode(n)}>
-                      <span data-kind={n.kind}>{n.kind}</span> {n.label}
+                      <NodeMark node={n} /><span className="kg-hit-label">{n.label}<small>{n.kind}</small></span><ChevronRight size={15} aria-hidden />
                     </button>
                   </li>
                 ))}
               </ul>
             )}
+            {query.trim() && !hits.length && (
+              <p className="kg-search-status" role="status">
+                {searchUrl && fullIndex === null ? 'Loading document search…' : 'No matching nodes'}
+              </p>
+            )}
+            {query.trim() && fullIndex === 'unavailable' && (
+              <p className="sr-only" role="status">Document search unavailable. Searching titles and summaries.</p>
+            )}
           </div>
         </div>
 
         <div className="kg-body">
-          <div className="kg-rail" role="group" aria-label="Layer switches">
+          <div className="kg-rail" id="kg-layers" tabIndex={-1} role="group" aria-label="Layer switches">
             <BarGraph
               label="nodes per layer"
               values={KINDS.map((k) => (enabled.has(k.kind) ? counts[k.kind] / Math.max(1, Math.max(...KINDS.map((x) => counts[x.kind]))) : 0))}
@@ -1488,7 +1573,7 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
             ))}
           </div>
 
-          <div className="kg-display">
+          <div className="kg-display" id="kg-map" tabIndex={-1} aria-label="Map">
             <Display label={`map · ${visibleCount} nodes`} aspect="auto">
               <div ref={screenRef} className="kg-screen">
               <canvas
@@ -1502,7 +1587,8 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
             </Display>
           </div>
 
-          <aside className="kg-panel">
+          <aside className="kg-panel" id="kg-details" tabIndex={-1} aria-label="Node details">
+            <span data-kit="label" className="kg-layout-label">Layout</span>
             <SegmentedPicker
               label="layout"
               value={mode}
@@ -1518,19 +1604,21 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
                 }
               }}
               options={[
-                { value: 'drift' as const, label: <><Network aria-hidden /> drift</> },
-                { value: 'lanes' as const, label: <><Columns3 aria-hidden /> lanes</> },
-                { value: 'orbit' as const, label: <><Orbit aria-hidden /> orbit</> },
-                { value: 'cloud' as const, label: <><Cloud aria-hidden /> cloud</> },
+                { value: 'drift' as const, label: <><span data-kit="segment-icon" aria-hidden><Network /></span> drift</> },
+                { value: 'lanes' as const, label: <><span data-kit="segment-icon" aria-hidden><Columns3 /></span> lanes</> },
+                { value: 'orbit' as const, label: <><span data-kit="segment-icon" aria-hidden><Orbit /></span> orbit</> },
+                { value: 'cloud' as const, label: <><span data-kit="segment-icon" aria-hidden><Cloud /></span> cloud</> },
               ]}
             />
-            <Lcd tag={selectedNode ? selectedNode.kind : 'idle'} size="md" className="kg-readout">
-              {selectedNode ? (
+            <div className="kg-panel-head"><h2>{selectedNode ? 'Selected item' : 'Browse topics'}</h2>
+              {canGoBack && <button type="button" onClick={() => window.history.back()}><Undo2 size={14} aria-hidden /> Back</button>}
+            </div>
+            {selectedNode && <Lcd size="md" className="kg-readout">
                 <div className="kg-selection" key={selectedNode.id}>
                   <div className="kg-sel-head">
-                    {selectedNode.art && (
+                    {(selectedNode.thumbnail || selectedNode.art) && (
                       <img
-                        src={selectedNode.art}
+                        src={selectedNode.thumbnail || selectedNode.art}
                         alt=""
                         width={56}
                         height={56}
@@ -1542,36 +1630,38 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
                       {selectedNode.kind}
                     </Badge>
                     {selectedNode.meta && <span className="kg-meta">{selectedNode.meta}</span>}
-                    <span className="kg-meta">{neighborIds.size} link{neighborIds.size === 1 ? '' : 's'}</span>
+                    <span className="kg-meta">{connections.size} link{connections.size === 1 ? '' : 's'}</span>
                   </div>
                   <div className="kg-sel-title">{selectedNode.label}</div>
                   {selectedNode.blurb && <p className="kg-sel-blurb">{selectedNode.blurb}</p>}
                   {selectedNode.href && (
-                    <Button tone="primary" onClick={() => router.push(selectedNode.href!)}>
-                      open →
-                    </Button>
+                    <div className="kg-sel-actions">
+                      {selectedNode.preview && <KnowledgePreview node={selectedNode} />}
+                      <Button tone={selectedNode.preview ? 'secondary' : 'primary'} onClick={() => router.push(selectedNode.href!)}>
+                        Open page
+                      </Button>
+                    </div>
                   )}
                 </div>
-              ) : (
-                <div className="kg-idle">nothing selected. the map is live; wires light up where things connect</div>
-              )}
-            </Lcd>
+            </Lcd>}
             <div className="kg-neighbors">
-              {selectedNode && neighbors.length > 0 ? (
+              {selectedNode && neighbors.length === 0 ? (
+                <p className="kg-empty">This item has no connections in the visible layers.</p>
+              ) : selectedNode ? (
                 <ItemList
-                  label="linked"
+                  label="Connections"
                   rows={neighbors}
                   rowKey={(n) => n.id}
                   value={selected ?? ''}
-                  onValueChange={(id) => setSelected(id)}
+                  onValueChange={setSelected}
                   columns={[
                     { key: 'mark', label: '', width: '2.1rem', render: (n: KGNode) => <NodeMark node={n} /> },
-                    { key: 'label', label: 'name', render: (n: KGNode) => <span title={n.label}>{n.label}<small className="block kg-row-sub">{n.kind} · {[...new Set(visibleGraph.edges.filter((e) => (e.source === selected && e.target === n.id) || (e.target === selected && e.source === n.id)).map((e) => e.evidence === 'normalized-tag-match' ? 'Automatic tag-name match' : e.evidence === 'authored-glossary' ? 'Chapter glossary' : e.kind === 'category' ? 'Registry category' : 'Shared tag'))].join(', ')}</small></span> },
+                    { key: 'label', label: 'Connected items', render: (n: KGNode) => <span title={n.label}>{n.label}<small className="block kg-row-sub">{n.kind} · {[...(connections.get(n.id) ?? [])].join(', ')}</small></span> },
                   ]}
                 />
               ) : (
                 <ItemList
-                  label="biggest hubs"
+                  label="Topics by link count"
                   rows={topHubs}
                   rowKey={(t) => t.n.id}
                   value={selected ?? ''}
@@ -1581,7 +1671,7 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
                   }}
                   columns={[
                     { key: 'mark', label: '', width: '2.1rem', render: (t: { n: KGNode; links: number }) => <NodeMark node={t.n} /> },
-                    { key: 'label', label: 'hub', render: (t: { n: KGNode; links: number }) => <span title={t.n.label}>{t.n.label}<small className="block kg-row-sub">{t.n.kind}</small></span> },
+                    { key: 'label', label: 'Topic', render: (t: { n: KGNode; links: number }) => <span title={t.n.label}>{t.n.label}<small className="block kg-row-sub">{t.n.kind}</small></span> },
                     { key: 'links', label: 'links', width: '2.2rem', align: 'end', render: (t: { n: KGNode; links: number }) => <span className="kg-links">{t.links}</span> },
                   ]}
                 />
@@ -1594,7 +1684,7 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
           <DPad label="Pan map" onUp={() => panBy(0, 60)} onDown={() => panBy(0, -60)} onLeft={() => panBy(60, 0)} onRight={() => panBy(-60, 0)} />
           <Slider label="zoom" value={zoom} min={ZOOM_MIN} max={ZOOM_MAX} step={0.05} onValueChange={setViewZoom} />
           <SpringButton variant="quiet" onClick={fit}>
-            fit
+            Fit map
           </SpringButton>
           <SpringButton
             variant="quiet"
@@ -1607,7 +1697,7 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
               setSelected(null)
             }}
           >
-            reset
+            Reset view
           </SpringButton>
         </div>
     </div>

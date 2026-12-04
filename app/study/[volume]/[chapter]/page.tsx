@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 import { SiteNav } from '@/components/site/site-nav'
 import { SiteFooter } from '@/components/site/site-footer'
@@ -15,16 +14,17 @@ import { TocNav } from '@/components/study/toc-nav'
 import { MicroScroller } from '@/components/study/micro-scroller'
 import { AudioOverview } from '@/components/mdx/audio-overview'
 import { QuizRunner, type PreparedQuiz } from '@/components/study/quiz-runner'
+import { StudyChartFigureLazy } from '@/components/study/study-chart-lazy'
+import { JsonLd, SITE_URL, breadcrumbLd, studyChapterLd } from '@/components/seo/json-ld'
 import { EquationList } from '@/components/study/equation-list'
 import { ChapterActions } from '@/components/study/chapter-actions'
 import { QuestionKind, QuestionSource, type EquationSymbol, type StudyChart } from '@/lib/gen/study'
 import 'katex/dist/katex.min.css'
+import { OpeningQuestion } from '@/components/study/opening-question'
 
 // bklit + d3 + motion is a heavy client bundle; split it out so chapter
 // pages without charts (most of the course) never pay for it.
-const StudyChartFigure = dynamic(() =>
-  import('@/components/study/study-chart').then((m) => m.StudyChartFigure),
-)
+
 
 const ROMAN_NUMERAL = ['0', 'I', 'II', 'III', 'IV', 'V'] as const
 
@@ -46,6 +46,11 @@ export async function generateMetadata({ params }: { params: Promise<{ volume: s
       canonical: `/study/${volume}/${chapter}/`,
       ...(loaded.packetBody ? { types: { 'text/markdown': `/study/${volume}/${chapter}/index.md` } } : {}),
     },
+    // Chapters without a packet are thin shells — curriculum scaffolding plus
+    // whatever figures exist, linked from nowhere and excluded from the
+    // sitemap. Keep them reachable by direct URL (author preview) but out of
+    // the index: orphaned thin content is exactly what drags a corpus down.
+    ...(loaded.chapter.hasPacket ? {} : { robots: { index: false } }),
   }
 }
 
@@ -54,7 +59,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ volume
   const loaded = getChapter(volume, chapter)
   if (!loaded) notFound()
 
-  const { chapter: ch, volume: vol, packetBody, quiz, figures, bookFigures, audioUrl, transcript, progress, prev, next } = loaded
+  const { chapter: ch, volume: vol, packetBody, packetDescription, quiz, figures, bookFigures, audioUrl, transcript, progress, prev, next } = loaded
 
   // Strip the packet's own H1; the page header carries the title.
   const bodySource = packetBody?.replace(/^\s*#[^\n]*\n+/, '') ?? null
@@ -137,6 +142,34 @@ export default async function ChapterPage({ params }: { params: Promise<{ volume
 
   return (
     <>
+      <JsonLd
+        data={[
+          // Packet-less chapters are noindex thin shells; claiming TechArticle
+          // schema for them would be markup that contradicts the noindex.
+          ...(ch.hasPacket
+            ? [
+                studyChapterLd({
+                  slug: ch.slug,
+                  volumeId: vol.id,
+                  volumeNumber: vol.number,
+                  volumeTitle: vol.title,
+                  title: ch.title,
+                  description: packetDescription ?? `Study packet: ${ch.title}`,
+                  sectionTitles: ch.sections.map((s) => s.title),
+                  audioPath: audioUrl,
+                  audioSeconds: transcript.segments.at(-1)?.end ?? null,
+                }),
+              ]
+            : []),
+          breadcrumbLd([
+            { name: 'Home', url: `${SITE_URL}/` },
+            { name: 'Learning', url: `${SITE_URL}/learning/` },
+            { name: 'Machine Learning Systems', url: `${SITE_URL}/learning/ml-systems/` },
+            { name: `Volume ${vol.number}`, url: `${SITE_URL}/learning/ml-systems/` },
+            { name: ch.title, url: `${SITE_URL}/study/${vol.id}/${ch.slug}/` },
+          ]),
+        ]}
+      />
       <SiteNav />
       <main id="main-content" className="study-chapter mx-auto w-full max-w-4xl px-6 pb-20 sm:px-8">
         <Breadcrumb
@@ -162,9 +195,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ volume
             )}
           </div>
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{ch.title}</h1>
-          {loaded.openingQuestion && (
-            <p className="mt-3 max-w-[56ch] text-lg leading-snug text-foreground">{loaded.openingQuestion}</p>
-          )}
+          {loaded.openingQuestion && <OpeningQuestion question={loaded.openingQuestion} />}
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-muted-foreground">
             {packetHtml && <span>~{minutes} min packet</span>}
             {quiz && <span>{quiz.questions.length} self-test questions</span>}
@@ -188,8 +219,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ volume
             <AudioOverview
               key={ch.id}
               src={audioUrl}
-              segments={transcript.segments}
-              hosts={transcript.hosts}
+              transcriptSrc={audioUrl.replace(/\.m4a$/, '.transcript.json')}
               title={`audio overview · ${ch.title.toLowerCase()}`}
               eqAnchorPrefix="eq-"
             />
@@ -228,7 +258,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ volume
                   <figure key={c.id} id={`fig-${c.id}`} className="my-8 scroll-mt-20">
                     <h3 className="mb-3 text-base font-semibold">{c.title}</h3>
                     <div className="rounded-xl border border-border/60 p-4 sm:p-5">
-                      <StudyChartFigure chart={c} />
+                      <StudyChartFigureLazy chart={c} />
                     </div>
                     {chartInfo.get(c.id)?.captionHtml ? (
                       <figcaption

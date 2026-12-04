@@ -27,6 +27,24 @@ What crosses is **collectives** *(why it matters: AllReduce sums a gradient acro
 ![Nine times narrower at the node boundary](https://benebsworth.com/study/vol2/03-network-fabrics/diagrams/bandwidth-cliff.svg)
 
 *The per-direction budget on each side of the node edge: 8 GPUs at 450 GB/s each inside the NVLink domain, a 50 GB/s NDR port at the first hop off the node. The ~9x cliff has persisted since NVLink's first product year in 2016; placement, deciding what may cross, is the design response.*
+
+**The intra-node budget never stops outrunning the port**
+
+| Product year | NVLink | PCIe x16 | Ethernet | InfiniBand |
+|---|---|---|---|---|
+| 2016 | 80 | 15.75 | 12.5 | 12.5 |
+| 2017 | 150 | 31.5 | 12.5 | 12.5 |
+| 2018 | 150 | 31.5 | 50 | 25 |
+| 2019 | 150 | 31.5 | 50 | 25 |
+| 2020 | 300 | 31.5 | 50 | 25 |
+| 2021 | 300 | 63 | 50 | 50 |
+| 2022 | 450 | 63 | 50 | 50 |
+| 2023 | 450 | 63 | 50 | 50 |
+| 2024 | 900 | 63 | 100 | 50 |
+| 2025 | 900 | 128 | 100 | 100 |
+
+*Per-direction bandwidth by reported product year, carried forward between product generations. NVLink sums a GPU's links; Ethernet and InfiniBand are per port; PCIe is per x16 link. The spread between NVLink and the external ports only widens from 2016 on: the port has never caught the aggregate intra-node budget, and the ratio is the cliff the whole fabric is engineered around.*
+
 ## The Workload Inversion
 
 The five-level model organizes the chapter: wire and link, transport, switch and topology, fabric behavior, and cluster design. Each level hides a case where **generic data-center intuition fails** *(why it matters: Web fleets assume many small independent requests, statistical multiplexing, drop-tolerant TCP, and north-south traffic. ML inverts each: flows are elephant-sized, lockstep-synchronized, loss-intolerant at the transport, and mostly east-west between accelerators. ECMP hashing that spreads web flows evenly maps training's few fat flows onto colliding paths and produces persistent hot spots.)*. The inversion is why the rest of the chapter's machinery (RDMA, lossless transport, PFC, rail-optimized topology) exists at all.
@@ -57,7 +75,7 @@ With the chapter's modeled anchors (α = 1.5 μs on NDR, 5 μs on RoCEv2; β = 5
 
 ![Two regimes, one line](https://benebsworth.com/study/vol2/03-network-fabrics/diagrams/alpha-beta-map.svg)
 
-*Message time T(n) = alpha + n/beta on log axes: the alpha floor rules below the crossover (75 KB on NDR), the beta slope rules above. The 4 KB control message lives on the flat part at 1.58 us; the 350 MB shard lives on the slope at 7.0 ms. Doubling beta halves the slope and leaves the floor untouched.*
+*Calculated with decimal bytes and the chapter’s NDR parameters. At 75 KB, startup and transfer each cost 1.5 µs. A 4 KB control message takes 1.58 µs and a 350 MB shard takes about 7.0 ms. The dashed 17 µs line is the separate measured NCCL collective floor.*
 ## Level 3: Switch and Topology
 
 The top-of-rack switch is **the failure domain boundary** *(why it matters: A ToR failure isolates its rack's GPUs; the design question is how much of a job lives inside one domain. A 64-port leaf at 1:1 puts 32 ports down and 32 up, matching the 32-GPU rack.)*, and the fat-tree math falls out of the port count: with radix k, two tiers reach k²/2 hosts and three reach k³/4.
@@ -79,8 +97,15 @@ $$
 ![Oversubscription prices the cut](https://benebsworth.com/study/vol2/03-network-fabrics/diagrams/fattree-cut.svg)
 
 *A two-tier fat-tree at radix 64 reaching 2,048 hosts at 1:1 (bisection 25.6 TB/s) versus the same leaves oversubscribed 4:1 (6.4 TB/s). Worst-case ring AllReduce crossing the cut: 0.20 s vs 0.80 s. The 2:1 middle still costs 23.1% of throughput and, on the book's \$300M cluster, the 4:1 choice burns ~\$142.1M.*
+### Counting the torus cut
+
 Alternatives buy different trade-offs: a 16-ary 3D torus holds the same 4,096 endpoints with a diameter of 24 hops and **512 links crossing the bisection cut vs the fat-tree's 2,048** *(why it matters: Bisection ordering on the scenario: torus < rail < dragonfly < fat-tree. Tori and dragonflies trade worst-case cut bandwidth for fewer long links and shorter cables; fat-trees buy uniform worst-case bandwidth at the price of the deepest spine.)*. Optical circuit switches add reconfigurability: the topology itself can be rewired at millisecond scale.
 
+Hold y and z fixed and trace one ring along x. Splitting the ring in half cuts a link in the middle and the wraparound link that closes it. There is one such ring for each position on the end face. At 16 nodes per side that gives 16 × 16 × 2 = 512 crossing links, counting each physical link once.
+
+![Counting both boundaries of a torus](https://benebsworth.com/study/vol2/03-network-fabrics/diagrams/torus-bisection.svg)
+
+*The four-node ring isolates the two x-links crossing the partition. Every dot on the end face represents one such ring. The 16 × 16 end face in the chapter has 256 rings and 512 crossing links.*
 ## Level 4: Congestion, PFC, and Incast
 
 Lossless transport needs back-pressure, and PFC is the blunt version: **a pause frame stops all traffic on a priority class** *(why it matters: PFC cannot distinguish victims from causes; pause storms propagate upstream, cyclic buffer dependency deadlocks the fabric, and recovery needs a watchdog that drops the lossless guarantee briefly. The cure is end-to-end congestion control (DCQCN, HPCC) marking rates before queues build, plus adaptive routing so flows do not pile onto hash-collided paths.)*.
@@ -238,35 +263,62 @@ $$
 
 ## Charts
 
-**The intra-node budget never stops outrunning the port**
-
-| Reported product year | NVLink (per GPU, summed) | InfiniBand (per port) | Ethernet (per port) | PCIe x16 (per direction) |
-|---|---|---|---|---|
-| 2010-01-01 |  |  | 5 |  |
-| 2012-01-01 |  |  | 5 | 15.75 |
-| 2014-01-01 |  | 7 | 12.5 | 15.75 |
-| 2016-01-01 | 80 | 12.5 | 12.5 | 15.75 |
-| 2017-01-01 | 150 | 12.5 | 12.5 | 31.5 |
-| 2018-01-01 | 150 | 25 | 50 | 31.5 |
-| 2020-01-01 | 300 | 25 | 50 | 31.5 |
-| 2021-01-01 | 300 | 50 | 50 | 63 |
-| 2022-01-01 | 450 | 50 | 50 | 63 |
-| 2023-01-01 | 450 | 50 | 50 | 63 |
-| 2024-01-01 | 900 | 50 | 100 | 63 |
-| 2025-01-01 | 900 | 100 | 100 | 128 |
-
-*Per-direction bandwidth by reported product year (log scale). NVLink sums a GPU's links; Ethernet and InfiniBand are per port; PCIe is per x16 link. The shaded spread between NVLink and InfiniBand from 2016 on is the cliff: the external port has never caught the aggregate intra-node budget.*
-
 **Who pays for the message — startup vs transfer on NDR**
 
-| Message size | alpha (startup) share | n/beta (transfer) share |
+| Message size (bytes) | transfer n/β | startup α |
 |---|---|---|
-| 4 KB control | 94.9 | 5.1 |
-| 64 KB | 53.4 | 46.6 |
-| 1 MB | 6.7 | 93.3 |
-| 350 MB shard | 0.02 | 99.98 |
+| 1000 | 0.02 | 1.5 |
+| 1326 | 0.0265 | 1.5 |
+| 1758 | 0.0352 | 1.5 |
+| 2330 | 0.0466 | 1.5 |
+| 3089 | 0.0618 | 1.5 |
+| 4095 | 0.0819 | 1.5 |
+| 5429 | 0.1086 | 1.5 |
+| 7197 | 0.1439 | 1.5 |
+| 9541 | 0.1908 | 1.5 |
+| 1.265e+04 | 0.253 | 1.5 |
+| 1.677e+04 | 0.3354 | 1.5 |
+| 2.223e+04 | 0.4446 | 1.5 |
+| 2.947e+04 | 0.5894 | 1.5 |
+| 3.907e+04 | 0.7814 | 1.5 |
+| 5.179e+04 | 1.0359 | 1.5 |
+| 6.866e+04 | 1.3733 | 1.5 |
+| 9.103e+04 | 1.8206 | 1.5 |
+| 1.207e+05 | 2.4136 | 1.5 |
+| 1.6e+05 | 3.1997 | 1.5 |
+| 2.121e+05 | 4.2419 | 1.5 |
+| 2.812e+05 | 5.6235 | 1.5 |
+| 3.728e+05 | 7.4552 | 1.5 |
+| 4.942e+05 | 9.8834 | 1.5 |
+| 6.551e+05 | 13.1026 | 1.5 |
+| 8.685e+05 | 17.3702 | 1.5 |
+| 1.151e+06 | 23.0279 | 1.5 |
+| 1.526e+06 | 30.5284 | 1.5 |
+| 2.024e+06 | 40.4718 | 1.5 |
+| 2.683e+06 | 53.6539 | 1.5 |
+| 3.556e+06 | 71.1296 | 1.5 |
+| 4.715e+06 | 94.2973 | 1.5 |
+| 6.251e+06 | 125.011 | 1.5 |
+| 8.286e+06 | 165.7286 | 1.5 |
+| 1.099e+07 | 219.7082 | 1.5 |
+| 1.456e+07 | 291.2697 | 1.5 |
+| 1.931e+07 | 386.1395 | 1.5 |
+| 2.56e+07 | 511.9096 | 1.5 |
+| 3.393e+07 | 678.6444 | 1.5 |
+| 4.498e+07 | 899.6865 | 1.5 |
+| 5.964e+07 | 1192.7247 | 1.5 |
+| 7.906e+07 | 1581.2086 | 1.5 |
+| 1.048e+08 | 2096.2263 | 1.5 |
+| 1.389e+08 | 2778.991 | 1.5 |
+| 1.842e+08 | 3684.1399 | 1.5 |
+| 2.442e+08 | 4884.1062 | 1.5 |
+| 3.237e+08 | 6474.9151 | 1.5 |
+| 4.292e+08 | 8583.8685 | 1.5 |
+| 5.69e+08 | 11379.7321 | 1.5 |
+| 7.543e+08 | 15086.2401 | 1.5 |
+| 1e+09 | 20000 | 1.5 |
 
-*Share of modeled message time spent in startup alpha (1.5 us) versus transfer n/beta at 50 GB/s. At 4 KB the message is 95% startup; at 64 KB the two terms are near parity (~75 KB crossover); at 350 MB startup is a rounding error. Buying bandwidth fixes the right bar and the wrong end of the left ones.*
+*Modeled message time T(n) = α + n/β on NDR: a flat startup α = 1.5 µs against transfer n/β at 50 GB/s climbing linearly in size. Below the ~75 KB parity point the message is almost all startup — 95% at 4 KB — and buying bandwidth fixes the wrong end; above it transfer dominates, and at a 350 MB shard startup is a rounding error.*
 
 
 ## From the book

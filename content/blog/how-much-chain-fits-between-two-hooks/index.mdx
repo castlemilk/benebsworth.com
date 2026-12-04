@@ -1,0 +1,61 @@
+---
+title: "How much chain fits between two hooks?"
+date: "2026-12-01T00:00:00.000Z"
+description: "Vary the tension in a suspended chain and measure its sag and length."
+labels: physics,mechanics,structures
+draft: true
+release: false
+heroImage: /blog/how-much-chain-fits-between-two-hooks/hero.webp
+takeaways:
+  - "The catenary parameter is horizontal tension divided by weight per unit length."
+  - "Lower horizontal tension gives a deeper sag at the same span."
+  - "Equal lengths of chain occupy different horizontal distances."
+---
+
+Two hooks sit four metres apart. Hang four metres of chain between them and there is no length left for a dip. Add a little chain and the middle drops a surprising distance. Measuring the span alone tells you very little about the lowest point.
+
+## Weigh the chain along its own length
+
+Each metre of chain carries its own weight. Near a steep end, a short horizontal interval contains more chain than the same interval near the bottom. The load per horizontal metre therefore changes along the span. For a perfectly flexible uniform chain in equilibrium, the resulting curve is a catenary.
+
+<Equation id="eqn:hanging-chain-1" number="1" caption="Rise above the bottom of a uniform chain." latex="y(x)-y(0)=a[\cosh(x/a)-1]">
+
+$$
+y(x)-y(0)=a[\cosh(x/a)-1]
+$$
+
+</Equation>
+
+
+Here $a$ is the horizontal component of tension divided by the chain’s weight per metre. It has units of length. The experiment fixes the hooks at $x=-2$ and $x=2$ metres. Decrease $a$ and the chain hangs lower.
+
+![A chain dips below the horizontal line between its supports](./hero.webp)
+
+<SpatialLab slug="hanging-chain" />
+
+## Fit the sag and the spare length
+
+Write $b$ for half the span. The height difference between a hook and the middle comes straight from the curve. Integrating distance along the curve gives a different expression for the chain length.
+
+<Equation id="eqn:hanging-chain-2" number="2" caption="Sag below equal-height supports separated by 2b." latex="D=a[\cosh(b/a)-1]">
+
+$$
+D=a[\cosh(b/a)-1]
+$$
+
+</Equation>
+
+<Equation id="eqn:hanging-chain-3" number="3" caption="Total chain length between the supports." latex="L=2a\sinh(b/a)">
+
+$$
+L=2a\sinh(b/a)
+$$
+
+</Equation>
+
+
+Take $a=2.5$ metres. The sag is about 0.84 m, while the chain measures about 4.44 m. Just 44 cm of spare length can put its centre more than 80 cm below the hooks. Choose **Deep sag** and the same four-metre opening now takes roughly 7.25 m of chain.
+
+The moving dot advances equal distances along the chain per unit time. It covers less horizontal ground near either hook. That small observation is also the reason a parabola, which works for a cable under a uniform load per horizontal metre, is a different model.
+
+[Open the Hanging chain Lab](/lab/hanging-chain/) · [Catenary](https://mathworld.wolfram.com/Catenary.html)

@@ -1,0 +1,46 @@
+{
+  "slug": "radiation-belt",
+  "defaultReadouts": [
+    "23.13° / 23.15° to 23.17°",
+    "16.33° · ±1.1%",
+    "17.1 ms / 1.04 s / 2.44 min"
+  ],
+  "defaultPlateTitle": "At L = 2, a 45° equatorial pitch angle mirrors at 23.13° magnetic latitude, where B is 2.00 times its equatorial value",
+  "steps": [
+    {
+      "kind": "preset",
+      "button": "Outer-belt electron",
+      "expectReadouts": [
+        "33.15°",
+        "5.34°",
+        "217 µs / 361 ms / 19.4 min"
+      ]
+    },
+    {
+      "kind": "preset",
+      "button": "Inside the loss cone",
+      "expectReadouts": [
+        "49.87° (below the surface) / none",
+        "16.33°",
+        "17.1 ms / no bounce / no drift"
+      ]
+    },
+    {
+      "kind": "preset",
+      "button": "Inner-belt proton",
+      "expectReadouts": [
+        "23.13° / 23.15° to 23.17°",
+        "17.1 ms / 1.04 s / 2.44 min"
+      ]
+    },
+    {
+      "kind": "stop",
+      "button": "Four bounces",
+      "expectReadouts": [
+        "1.1° S · 55.1° west",
+        "23.13° / 23.15° to 23.17°"
+      ],
+      "expectPlateTitle": "The guiding centre is now at 1.1° S"
+    }
+  ]
+}

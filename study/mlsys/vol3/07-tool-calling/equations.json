@@ -1,0 +1,78 @@
+[
+ {
+  "id": "duplicate-probability",
+  "number": 1,
+  "title": "The blind-retry duplicate probability",
+  "latex": "\\begin{aligned} P_{\\mathrm{dup}} &= (1 - p_{\\mathrm{req}}) \\cdot p_{\\mathrm{rep}} \\cdot (1 - p_{\\mathrm{req}}) \\\\ &= 0.98 \\times 0.02 \\times 0.98 \\approx 1.92\\% \\end{aligned}",
+  "caption": "A duplicate execution requires the original request delivered, its reply lost, and the blind retry also delivered. At two percent loss in each direction that is 1.92 percent of mutating calls, rare per call. Across the book's fleet of 200,000 mutating calls a day it is 3,842 duplicates every day, routine at scale. Timeout probability, any loss in either direction, is 3.96 percent. The asymmetry is why retries need idempotency rather than care.",
+  "symbols": [
+   {
+    "symbol": "p_{\\mathrm{req}}",
+    "name": "request loss",
+    "meaning": "Probability the request never arrives, 2 percent in the scenario"
+   },
+   {
+    "symbol": "p_{\\mathrm{rep}}",
+    "name": "reply loss",
+    "meaning": "Probability the reply is lost after execution, 2 percent"
+   }
+  ]
+ },
+ {
+  "id": "carried-observation-cost",
+  "number": 2,
+  "title": "The carried observation cost",
+  "latex": "\\begin{aligned} C &= T_{\\mathrm{carried}} \\cdot r \\cdot n \\\\ &= 120{,}000 \\cdot r \\cdot n = \\$0.36\\ \\mathrm{vs}\\ \\$0.036 \\end{aligned}",
+  "caption": "A 24 MB raw tool log is 8 million tokens, 62.5 full context windows, so it can never enter the call raw. The shaped observation carried forward is 120,000 tokens, and every later turn repays it: uncached that is 36 cents per turn against 3.6 cents at the cached-input price, a tenfold difference decided entirely by whether the prefix stays stable. Truncation is not a convenience; it is what makes the observation affordable at all.",
+  "symbols": [
+   {
+    "symbol": "T_{\\mathrm{carried}}",
+    "name": "carried tokens",
+    "meaning": "Shaped observation tokens carried into later calls, 120,000"
+   },
+   {
+    "symbol": "r",
+    "name": "input price",
+    "meaning": "Per-token input price, uncached or cached"
+   },
+   {
+    "symbol": "n",
+    "name": "remaining turns",
+    "meaning": "Calls that carry the observation forward"
+   }
+  ]
+ },
+ {
+  "id": "polling-cost",
+  "number": 3,
+  "title": "The polling tax",
+  "latex": "\\begin{aligned} T_{\\mathrm{poll}} &= 59 \\times \\bar{T}_{\\mathrm{status}} \\\\ &\\approx 1{,}933{,}312\\ \\mathrm{tokens} \\Rightarrow \\$0.876 \\end{aligned}",
+  "caption": "A five-second polling loop over a five-minute job issues 59 status checks before completion, and each carries the growing conversation forward. The book's accounting: 1.93 million input tokens against 2,360 output tokens, 88 cents of incremental cost for the model to learn nothing except not yet. Async dispatch with completion signaling exists because polling spends input tokens, the expensive kind, on negative evidence.",
+  "symbols": [
+   {
+    "symbol": "\\bar{T}_{\\mathrm{status}}",
+    "name": "mean status input",
+    "meaning": "Average input tokens per poll, growing as the conversation accumulates"
+   }
+  ]
+ },
+ {
+  "id": "toolkit-capacity",
+  "number": 4,
+  "title": "The toolkit capacity trade",
+  "latex": "\\begin{aligned} T_{\\mathrm{static}} &= 50 \\times 300 = 15{,}000 \\\\ T_{\\mathrm{selected}} &= 6 \\times 300 + 400 = 2{,}200 \\end{aligned}",
+  "caption": "Every tool descriptor spends context on every call whether or not the tool is used. The book's fifty-tool catalog costs 15,000 tokens statically; selecting the six tools the task needs costs 2,200 including the selection overhead, releasing 12,800 tokens of capacity back to evidence. Selection breaks even after fewer than two unused descriptors are removed, which is why the active toolkit is a runtime decision rather than a deployment manifest.",
+  "symbols": [
+   {
+    "symbol": "T_{\\mathrm{static}}",
+    "name": "static catalog cost",
+    "meaning": "Tokens spent carrying every registered tool descriptor, 15,000"
+   },
+   {
+    "symbol": "T_{\\mathrm{selected}}",
+    "name": "selected cost",
+    "meaning": "Tokens for the active subset plus selection overhead, 2,200"
+   }
+  ]
+ }
+]

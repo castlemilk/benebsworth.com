@@ -1,0 +1,18 @@
+<svg id="unchecked-success-by-horizon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 167" role="img" aria-labelledby="study-svg-unchecked-success-by-horizon-title" aria-describedby="study-svg-unchecked-success-by-horizon-desc" class="study-fig-fit" font-family="system-ui, sans-serif"><style>.dark #unchecked-success-by-horizon [fill='#31251d']{fill:#cedae2}.dark #unchecked-success-by-horizon [stroke='#31251d']{stroke:#cedae2}.dark #unchecked-success-by-horizon [stop-color='#31251d']{stop-color:#cedae2}.dark #unchecked-success-by-horizon [fill='#4b3a2d']{fill:#b4c5d2}.dark #unchecked-success-by-horizon [stroke='#4b3a2d']{stroke:#b4c5d2}.dark #unchecked-success-by-horizon [stop-color='#4b3a2d']{stop-color:#b4c5d2}.dark #unchecked-success-by-horizon [fill='#984720']{fill:#67b8df}.dark #unchecked-success-by-horizon [stroke='#984720']{stroke:#67b8df}.dark #unchecked-success-by-horizon [stop-color='#984720']{stop-color:#67b8df}.dark #unchecked-success-by-horizon [fill='#e7dbcb']{fill:#182434}.dark #unchecked-success-by-horizon [stroke='#e7dbcb']{stroke:#182434}.dark #unchecked-success-by-horizon [stop-color='#e7dbcb']{stop-color:#182434}.dark #unchecked-success-by-horizon [fill='#fbf7f0']{fill:#04080f}.dark #unchecked-success-by-horizon [stroke='#fbf7f0']{stroke:#04080f}.dark #unchecked-success-by-horizon [stop-color='#fbf7f0']{stop-color:#04080f}</style>
+  <title id="study-svg-unchecked-success-by-horizon-title">Unchecked success drops as the horizon grows</title>
+  <desc id="study-svg-unchecked-success-by-horizon-desc">Illustrative inputs assume independent steps with 99 percent success each. Each bar is the chance that every step succeeds. These probabilities are derived from the assumed per-step rate. 10 steps: 90.4 percent. 100 steps: 36.6 percent.</desc>
+  <rect x="0" y="0" width="344" height="167" rx="8" fill="var(--surface, #fbf7f0)"/>
+  <g fill="var(--fg, #31251d)" font-family="ui-monospace, monospace">
+  <text x="328" y="22" font-size="13.5" text-anchor="end">percent</text>
+  <text x="16" y="43" font-size="15">10 steps</text>
+  <text x="328" y="81" font-size="14" text-anchor="end">90.4</text>
+  <rect x="16" y="51" width="312" height="12" rx="3" fill="var(--surface-2, #e7dbcb)"/>
+  <rect x="16" y="51" width="312" height="12" rx="3" fill="var(--blog, #984720)"/>
+  <line x1="16" x2="16" y1="50" y2="64" stroke="var(--fg, #4b3a2d)"/>
+  <text x="16" y="109" font-size="15">100 steps</text>
+  <text x="328" y="147" font-size="14" text-anchor="end">36.6</text>
+  <rect x="16" y="117" width="312" height="12" rx="3" fill="var(--surface-2, #e7dbcb)"/>
+  <rect x="16" y="117" width="126" height="12" rx="3" fill="var(--blog, #984720)"/>
+  <line x1="16" x2="16" y1="116" y2="130" stroke="var(--fg, #4b3a2d)"/>
+  </g>
+</svg>

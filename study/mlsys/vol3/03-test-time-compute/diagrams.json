@@ -1,0 +1,50 @@
+[
+  {
+    "id": "probe-explanation-time",
+    "title": "Prepared probe and speculative explanation",
+    "caption": "Illustrative elapsed times. A logarithmic time axis keeps 40 ms and 21.6 s readable together. The 540-fold ratio covers execution of an already prepared probe.",
+    "file": "probe-explanation-time.svg"
+  },
+  {
+    "id": "equal-output-critical-paths",
+    "title": "Three ways to spend 4,096 output tokens",
+    "caption": "Assumed inputs and rates. Horizontal length shows decode time on a common scale. Breadth streams overlap. The two feedback probes gate later calls and add 80 ms in total, too little to show to scale. Dollar amounts cover model calls.",
+    "file": "equal-output-critical-paths.svg"
+  },
+  {
+    "id": "pool-coverage-and-vote",
+    "title": "A covered pool can lose the vote",
+    "caption": "The eight-patch pool is illustrative. The two benchmark notes identify the outcome measured in each reported population. The schematic assigns no measured benchmark values to the dots.",
+    "file": "pool-coverage-and-vote.svg"
+  },
+  {
+    "id": "composition-of-positive-verdicts",
+    "title": "Who is in the passing pool?",
+    "caption": "Illustrative audit of 10,000 patches with 5% valid, 10% false rejection, and 2% false acceptance. The bar divides the 640 PASS verdicts by actual validity.",
+    "file": "composition-of-positive-verdicts.svg"
+  },
+  {
+    "id": "noise-scale-by-pool-size",
+    "title": "The leading noise scale grows with the pool",
+    "caption": "Illustrative Gaussian model with σ = 0.10 score units and equal true candidate quality. The curve is a leading-order scale, and a systematic bonus from a blind spot can affect the winner separately.",
+    "file": "noise-scale-by-pool-size.svg"
+  },
+  {
+    "id": "timeout-plan-invalidation",
+    "title": "One refuted premise invalidates its dependent work",
+    "caption": "Arrows run from prerequisites to dependents. The wake-up trace refutes the timeout diagnosis on the left. The independent API review on the right remains available to the revised plan.",
+    "file": "timeout-plan-invalidation.svg"
+  },
+  {
+    "id": "branching-at-critical-rejection",
+    "title": "With five proposals per node, 68% rejection still grows the frontier",
+    "caption": "Illustrative constant-rejection model. At rejection 0.68 the frontier grows by a factor of 1.6 per level in expectation. At critical rejection 0.80 the expected factor is 1.",
+    "file": "branching-at-critical-rejection.svg"
+  },
+  {
+    "id": "deadline-policy-operating-points",
+    "title": "Operating points inside the 75-second deadline",
+    "caption": "Stipulated sealed-suite outcomes. Each point counts all initiated tasks. Feedback raises acceptance from 40% to 61% with a $0.006 increase in cost per pass. Breadth reaches 98.3% at $0.172 per pass.",
+    "file": "deadline-policy-operating-points.svg"
+  }
+]

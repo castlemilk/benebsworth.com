@@ -1,0 +1,38 @@
+[
+  {
+    "id": "repair-critical-path",
+    "title": "The bottleneck moves from tests to lint",
+    "caption": "The illustrative timelines use a common seconds scale. The baseline wall time is 11.7 s, including a 0.5 s unattributed gap. With tests shortened to 1 s, lint controls the join and wall time falls to 7.7 s.",
+    "file": "repair-critical-path.svg"
+  },
+  {
+    "id": "retention-cost-and-misses",
+    "title": "Tail retention buys coverage of failed and pending trials",
+    "caption": "The cost panel uses the illustrative fleet and decimal GB. Tail selection includes failed and pending trials plus sampled accepted controls. The miss panel assumes independent 10 percent head sampling. Dapper’s first production system sampled one in 1,024 requests, a historical capture rate with no verdict condition.",
+    "file": "retention-cost-and-misses.svg"
+  },
+  {
+    "id": "saved-prefix-outcomes",
+    "title": "A warning removes forbidden proposals, while pagination completes repairs",
+    "caption": "Hypothetical results from one saved connection-pool prefix, with 20 continuations per interface. Both interventions eliminate forbidden proposals in this fixture. The warning leaves 12 budget stops, while pagination yields 20 accepted repairs and a 95 percent upper failure bound of about 16 percent.",
+    "file": "saved-prefix-outcomes.svg"
+  },
+  {
+    "id": "shadow-routing-and-tool-mix",
+    "title": "Shadow changes where a copy runs and who can write",
+    "caption": "The baseline owns the live task. Only an authorized copy goes to the isolated candidate. The lower panel shows an illustrative tool mix shift whose Jensen–Shannon divergence is 0.021 nats.",
+    "file": "shadow-routing-and-tool-mix.svg"
+  },
+  {
+    "id": "canary-time-to-decision",
+    "title": "Allocation changes the admission time for the same evidence",
+    "caption": "Under the illustrative degraded hypothesis and a steady 60 eligible tasks per hour, each allocation needs 45.24 labels in expectation. The final half-hour is a fixed label lag. The modeled monitored regression costs about 7 excess failures at 5 percent allocation and 11 at full allocation through the stop.",
+    "file": "canary-time-to-decision.svg"
+  },
+  {
+    "id": "paired-bound-release-decision",
+    "title": "The lower bound crosses the allowed loss",
+    "caption": "The interval describes 150 matched tasks comparing candidate_v2 as submitted with baseline_v1. The lower bound fails the strict −2-point criterion, so baseline_v1 stays in production. The 2025 GPT-4o sycophancy regression shipped despite favorable evaluations, illustrating why each gate claim depends on the behavior its criteria cover.",
+    "file": "paired-bound-release-decision.svg"
+  }
+]

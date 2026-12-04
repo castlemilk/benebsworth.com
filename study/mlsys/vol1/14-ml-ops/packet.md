@@ -23,6 +23,8 @@ Every prior chapter optimized a model inside a controlled loop; this chapter run
 
 ::fig[green-but-dying]
 
+::chart[silent-slide]
+
 ### Technical Debt: Where the Coupling Hides
 
 - Sculley's audit of Google's production systems found a mature system can end up at most ==5% machine-learning code and 95% glue=={Integration wrappers shuttling tensors and records between frameworks, feature pipelines and serving engines. The maintenance surface is integration code, not the model.}.

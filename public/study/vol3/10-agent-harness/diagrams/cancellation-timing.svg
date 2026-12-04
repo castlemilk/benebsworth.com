@@ -1,0 +1,12 @@
+<svg id="cancellation-timing" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 170" class="study-fig-fit" role="img" aria-label="Waiting for a 4,096 token reply at the decode floor takes about 86.3 seconds; streaming cancellation acts in flight" aria-labelledby="ct-t"><style>.dark #cancellation-timing [fill="#202d3a"] { fill:#d7e2ef }
+.dark #cancellation-timing [stroke="#202d3a"] { stroke:#d7e2ef }
+.dark #cancellation-timing [fill="#236358"] { fill:#74cdb0 }
+.dark #cancellation-timing [stroke="#236358"] { stroke:#74cdb0 }
+.dark #cancellation-timing [fill="#49637a"] { fill:#9db4c8 }
+.dark #cancellation-timing [stroke="#49637a"] { stroke:#9db4c8 }
+.dark #cancellation-timing [fill="#8699aa"] { fill:#8ba0b3 }
+.dark #cancellation-timing [stroke="#8699aa"] { stroke:#8ba0b3 }
+.dark #cancellation-timing [fill="#984720"] { fill:#d98b5f }
+.dark #cancellation-timing [stroke="#984720"] { stroke:#d98b5f }
+.dark #cancellation-timing [fill="#f4f7fa"] { fill:#161e26 }
+.dark #cancellation-timing [stroke="#f4f7fa"] { stroke:#161e26 }</style><title id="ct-t">Passive wait versus streaming cancellation</title><rect width="340" height="170" rx="10" fill="#f4f7fa"/><g font-family="sans-serif" font-size="12" fill="#202d3a"><text x="12" y="40">Wait for reply</text><text x="12" y="84">Stream cancel</text></g><path d="M120 18v100h200" fill="none" stroke="#8699aa"/><rect x="120" y="28" width="200" height="13" fill="#984720" opacity="0.8"/><rect x="120" y="72" width="10" height="13" fill="#236358"/><g font-family="sans-serif" font-size="12"><text x="326" y="39" fill="#984720" text-anchor="end">86.3 s</text><text x="136" y="83" fill="#236358">in flight</text></g><g font-family="sans-serif" font-size="11" fill="#49637a"><text x="170" y="140" text-anchor="middle">4,096 tokens × 21.075 ms at the single-request decode floor,</text><text x="170" y="156" text-anchor="middle">before queueing — cancellation removes the length dependence</text></g></svg>

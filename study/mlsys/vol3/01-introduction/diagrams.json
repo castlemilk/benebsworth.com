@@ -1,0 +1,38 @@
+[
+ {
+  "id": "hsa-exposure-space",
+  "file": "hsa-exposure-space.svg",
+  "title": "One task, one coordinate",
+  "caption": "The exposure space flattened to horizon against authority, with filled pips counting carried state. The four lighthouse workloads occupy different cells: support near the origin with escalating authority, remediation high in the irreversible band, repair at a hundred turns inside a workspace sandbox, research far out at read-only. Distance from the origin is the closure the runtime must build."
+ },
+ {
+  "id": "repair-computer-map",
+  "title": "The runtime mediates each action",
+  "caption": "During the connection-pool repair, proposals, state, and tool results pass through the runtime. Recorded outcomes feed evaluation across repairs.",
+  "file": "repair-computer-map.svg"
+ },
+ {
+  "id": "six-phases-of-repair",
+  "title": "Six phases of a repair turn",
+  "caption": "Only model invocation produces the proposal. The runtime checks where the connection-pool edit can land and uses recorded evidence to decide what follows.",
+  "file": "six-phases-of-repair.svg"
+ },
+ {
+  "id": "unchecked-repair-curve",
+  "title": "All-correct probability across unchecked turns",
+  "caption": "Illustrative connection-pool repair model with independent 99-percent-correct turns and no recovery. At 100 turns, about 36.6 percent of trajectories are all correct.",
+  "file": "unchecked-repair-curve.svg"
+ },
+ {
+  "id": "append-only-resend",
+  "title": "Older input reappears in each prompt",
+  "caption": "Illustrative four-call transcript with a 2,000-token initial prompt and 500 tokens appended after each call. The initial prompt is submitted four times; the three added blocks are submitted three, two, and one times respectively. Together the calls submit 11,000 tokens.",
+  "file": "append-only-resend.svg"
+ },
+ {
+  "id": "repair-cost-options",
+  "title": "Cost per accepted repair under two levers",
+  "caption": "Illustrative repair harness costing $1.30 in tokens and $0.80 in sandbox, tests, and review per attempt. Raising acceptance to 60 percent beats halving the token price only narrowly, because tokens are 62 percent of attempt cost, just under the two-thirds break-even share.",
+  "file": "repair-cost-options.svg"
+ }
+]

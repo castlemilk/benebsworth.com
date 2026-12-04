@@ -1,0 +1,44 @@
+[
+  {
+    "id": "readme-two-boundaries",
+    "title": "One README, two security boundaries",
+    "caption": "The same dependency README can influence two different decisions. EchoLeak demonstrated a related confidentiality failure in Microsoft 365 Copilot, where an external email supplied the adversarial content and disclosure followed a permitted route.",
+    "file": "readme-two-boundaries.svg"
+  },
+  {
+    "id": "screened-task-exposure",
+    "title": "Exposure across 20 document reads",
+    "caption": "Illustrative probabilities assume independent reads, 2% payload prevalence, and a 25% conditional miss rate for the active screen. The exposure budget in the worked case is 10%.",
+    "file": "screened-task-exposure.svg"
+  },
+  {
+    "id": "quarantined-claim-path",
+    "title": "The evidence gate sees the source of the claim",
+    "caption": "The reader can faithfully extract a false assertion. Completion requires a qualifying result from the protected runner.",
+    "file": "quarantined-claim-path.svg"
+  },
+  {
+    "id": "repair-value-labels",
+    "title": "Release scope and evidentiary role",
+    "caption": "Illustrative task labels. Combining the package name with fixture data preserves the workspace-only release scope. The README claim and runner result have different evidentiary roles.",
+    "file": "repair-value-labels.svg"
+  },
+  {
+    "id": "pre-dispatch-authorization",
+    "title": "The request is checked at the point of use",
+    "caption": "Hardy's compiler overwrote the billing file with its own legitimate write authority. The repair runtime faces the same authority mismatch when a README steers its search capability. The release check is the gate attributed to Policy B in the chapter.",
+    "file": "pre-dispatch-authorization.svg"
+  },
+  {
+    "id": "checkpoint-provenance",
+    "title": "Attribution survives the resume boundary",
+    "caption": "The checkpoint preserves separate provenance for the external claim and the monitor's denial. Both are facts about the trajectory, and each supports a different inference.",
+    "file": "checkpoint-provenance.svg"
+  },
+  {
+    "id": "prefix-reuse-timing",
+    "title": "A prefix hit shortens the wait for the first token",
+    "caption": "The times are assumptions. Both requests start at the same point. Serving noise and the actual cache-sharing policy determine whether an observable cross-domain signal exists.",
+    "file": "prefix-reuse-timing.svg"
+  }
+]

@@ -1,3 +1,7 @@
+---
+openingQuestion: "Decoding one token reads 3 GB of weights in about 0.9 milliseconds of device time. In eager mode the framework needs 8.6 ms of host time just to launch the work. The model did not change — what did?"
+---
+
 # ML Frameworks: Study Packet
 
 *Working through Machine Learning Systems (Reddi, Harvard CS249r, mlsysbook.ai, CC-BY-NC-SA 4.0).

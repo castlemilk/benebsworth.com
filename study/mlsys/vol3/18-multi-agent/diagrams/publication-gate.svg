@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 420" role="img" aria-labelledby="study-svg-publication-gate-title" aria-describedby="study-svg-publication-gate-desc" class="study-fig-fit" font-family="system-ui, sans-serif"><style>.dark #publication-gate [fill='#31251d']{fill:#cedae2}.dark #publication-gate [stroke='#31251d']{stroke:#cedae2}.dark #publication-gate [stop-color='#31251d']{stop-color:#cedae2}.dark #publication-gate [fill='#984720']{fill:#67b8df}.dark #publication-gate [stroke='#984720']{stroke:#67b8df}.dark #publication-gate [stop-color='#984720']{stop-color:#67b8df}.dark #publication-gate [fill='#c9bbae']{fill:#364451}.dark #publication-gate [stroke='#c9bbae']{stroke:#364451}.dark #publication-gate [stop-color='#c9bbae']{stop-color:#364451}.dark #publication-gate [fill='#fbf7f0']{fill:#04080f}.dark #publication-gate [stroke='#fbf7f0']{stroke:#04080f}.dark #publication-gate [stop-color='#fbf7f0']{stop-color:#04080f}</style>
+  <title id="study-svg-publication-gate-title">The integration gate follows the captured head</title>
+  <desc id="study-svg-publication-gate-desc">For migration_task_01, a clean merge can carry a stale interface assumption. The gate ties dependency validation, acceptance, and publication to the same head and candidate. Revalidate dependencies: Compare base with captured head. Gaps leave dependency coverage unknown. Then Build exact candidate: Fast-forward or stage the merge against the captured head. Then Run protected checks: Run acceptance on the staged content and bind the result to its hash. Then Publish under guard: Compare and swap the head. Revalidate on mismatch. Query the log if uncertain.</desc>
+  <g font-family="ui-monospace, monospace">
+  <rect x="3" y="3" width="338" height="94" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="27" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Revalidate dependencies</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="47">Compare base with captured head.</tspan>
+    <tspan x="19" y="64">Gaps leave dependency coverage</tspan>
+    <tspan x="19" y="81">unknown.</tspan></text>
+  <path d="M172 101v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="121" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="145" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Build exact candidate</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="165">Fast-forward or stage the merge</tspan>
+    <tspan x="19" y="182">against the captured head.</tspan></text>
+  <path d="M172 202v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="222" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="246" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Run protected checks</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="266">Run acceptance on the staged content</tspan>
+    <tspan x="19" y="283">and bind the result to its hash.</tspan></text>
+  <path d="M172 303v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="323" width="338" height="94" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="347" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Publish under guard</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="367">Compare and swap the head.</tspan>
+    <tspan x="19" y="384">Revalidate on mismatch. Query the</tspan>
+    <tspan x="19" y="401">log if uncertain.</tspan></text>
+  </g>
+</svg>

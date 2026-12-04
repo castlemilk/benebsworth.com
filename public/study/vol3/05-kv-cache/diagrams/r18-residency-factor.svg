@@ -1,0 +1,20 @@
+<svg id="r18-residency-factor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 167" role="img" aria-labelledby="study-svg-r18-residency-factor-title" aria-describedby="study-svg-r18-residency-factor-desc" class="study-fig-fit" font-family="system-ui, sans-serif">
+<style>.dark #r18-residency-factor { --surface:#2b302c; --fg:#ece7d8; --border:#4b5450; --blog:#ffab7c; --surface-2:#3d4340 }
+</style>
+  <title id="study-svg-r18-residency-factor-title">The tool wait dominates retained residence</title>
+  <desc id="study-svg-r18-residency-factor-desc">Illustrative r18-like turns with a 45-second test and an assumed five seconds of active residence. Removing the idle interval gives a 10× first-pass residency reduction, consistent with the chapter&apos;s 10–11× reference range. The shorter bar excludes copy residency. Retain through test: 50 seconds resident. Active interval only: 5 seconds resident.</desc>
+  <rect x="0" y="0" width="344" height="167" rx="8" fill="var(--surface, #fbf7f0)"/>
+  <g fill="var(--fg, #31251d)" font-family="ui-monospace, monospace">
+  <text x="328" y="22" font-size="13.5" text-anchor="end">seconds resident</text>
+  <text x="16" y="43" font-size="15">Retain through test</text>
+  <text x="328" y="81" font-size="14" text-anchor="end">50</text>
+  <rect x="16" y="51" width="312" height="12" rx="3" fill="var(--surface-2, #e7dbcb)"/>
+  <rect x="16" y="51" width="312" height="12" rx="3" fill="var(--blog, #984720)"/>
+  <line x1="16" x2="16" y1="50" y2="64" stroke="var(--fg, #4b3a2d)"/>
+  <text x="16" y="109" font-size="15">Active interval only</text>
+  <text x="328" y="147" font-size="14" text-anchor="end">5</text>
+  <rect x="16" y="117" width="312" height="12" rx="3" fill="var(--surface-2, #e7dbcb)"/>
+  <rect x="16" y="117" width="31" height="12" rx="3" fill="var(--blog, #984720)"/>
+  <line x1="16" x2="16" y1="116" y2="130" stroke="var(--fg, #4b3a2d)"/>
+  </g>
+</svg>

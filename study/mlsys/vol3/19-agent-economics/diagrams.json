@@ -1,0 +1,44 @@
+[
+  {
+    "id": "token-price-fallacy",
+    "file": "token-price-fallacy.svg",
+    "title": "The token price fallacy",
+    "caption": "Per-attempt cost barely moves (\\$0.41 vs \\$0.33) when token prices fall tenfold, because environment and verification charges do not scale with tokens. Cost per accepted task reverses the ranking: \\$0.55 frontier against \\$1.32 cheap, since the cheap configuration is accepted on only 25 of 100 tickets."
+  },
+  {
+    "id": "compaction-payback",
+    "file": "compaction-payback.svg",
+    "title": "Compaction payback arithmetic",
+    "caption": "Cumulative per-turn savings cross the upfront compaction charge at turn 12, inside the 15 remaining turns. At half the cached-input discount the crossing moves to turn 23, past the horizon, and the same compaction never pays for itself."
+  },
+  {
+    "id": "retry-coverage",
+    "file": "retry-coverage.svg",
+    "title": "Coverage under early stopping",
+    "caption": "Five sequential cheap attempts cover 83.2 percent of tasks at \\$0.333 per accepted task against the strong call's 70 percent at \\$0.571. The idealized curve assumes independent identical attempts; mixed workloads bend it toward log-linear growth as easy tasks filter out early."
+  },
+  {
+    "id": "episode-amdahl",
+    "file": "episode-amdahl.svg",
+    "title": "Amdahl on the repair episode",
+    "caption": "Model calls are 9.4 percent of the 312.4-second episode. A 4x inference acceleration saves 21.94 seconds (1.08x overall, ceiling 1.10x); halving the test suite saves 122.8 seconds and cuts the sandbox lease as well."
+  },
+  {
+    "id": "cascade-funnel",
+    "file": "cascade-funnel.svg",
+    "title": "The three-tier cascade funnel",
+    "caption": "100,000 tasks cascade through tiers at \\$0.0004, \\$0.002, and \\$0.06, accepting 60,000 + 28,000 + 11,400 = 99,400 for \\$992, 6.3x cheaper per accepted task than direct routing with higher coverage. The tradeoff is time: the all-tiers tail takes 6.75 seconds against 4.9 direct."
+  },
+  {
+    "id": "queue-price",
+    "file": "queue-price.svg",
+    "title": "The price of queueing",
+    "caption": "Kingman's approximation with arrival variation 2 and service variation 4: mean wait rises from 7 seconds at 70 percent load to 27 seconds at 90 percent, a 3.9x increase bought by a 28.6 percent throughput gain. Every waiting second leases sandboxes at \\$0.002."
+  },
+  {
+    "id": "budget-ledger",
+    "file": "budget-ledger.svg",
+    "title": "Budget conservation across the delegation tree",
+    "caption": "The root's \\$5 splits into child allocations without creating new money. The stopped fuzz child keeps its \\$1 reservation against the late invoice: apparent free \\$1.65, true free \\$0.65. The final ledger settles \\$1.972 exactly once per charge with \\$3.028 free and nothing reserved."
+  }
+]

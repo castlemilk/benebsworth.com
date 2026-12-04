@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import dynamic from 'next/dynamic'
+import { FigureExplorer } from './figure-explorers'
+import { StudyChartFigureLazy } from './study-chart-lazy'
 import { GammaButton } from '@/components/gamma/GammaButton'
 import type { StudyChart } from '@/lib/gen/study'
 import {
@@ -27,7 +28,7 @@ type Editing = { id: string; rect: Rect; note: string }
 const CONTEXT = 48
 // `svg` is skipped too: diagram/chart text nodes aren't annotatable — a <mark>
 // inside SVG isn't a valid child and would render as a broken phantom mark.
-const SKIP_SELECTOR = 'pre, code, .katex, script, style, mark, svg'
+const SKIP_SELECTOR = 'pre, code, .katex, script, style, mark, svg, [data-study-explorer]'
 
 function corpusOf(root: HTMLElement): { node: Text; start: number; end: number }[] {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
@@ -127,12 +128,7 @@ function rectOf(r: Range | Element): Rect {
 
 export type ChartSlot = StudyChart
 
-// Same dynamic split as the chapter page's gallery — the bklit bundle only
-// loads when a packet actually embeds a chart.
-const StudyChartFigure = dynamic(() =>
-  import('@/components/study/study-chart').then((m) => m.StudyChartFigure),
-  { ssr: false },
-)
+
 
 export function PacketAnnotator({
   chapterId,
@@ -362,12 +358,13 @@ export function PacketAnnotator({
     <div className="study-annotator">
       <div ref={bodyRef} onClick={onClick} className="min-w-0">
         {children}
+        <FigureExplorer key={chapterId} chapterId={chapterId} body={bodyRef} />
         {chartMounts.map(({ id, node }) => {
           const chart = chartSlots?.[id]
           if (!chart) return null
           return createPortal(
             <div className="rounded-xl border border-border/60 p-4 sm:p-5">
-              <StudyChartFigure chart={chart} />
+              <StudyChartFigureLazy chart={chart} />
             </div>,
             node,
             id,

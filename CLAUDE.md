@@ -29,7 +29,7 @@ Requires [Task](https://taskfile.dev) (`brew install go-task`).
 |---|---|
 | `task dev` | Next dev server on :3000 (no pre/post phases — see below) |
 | `task build` | Full static export into `out/`, fingerprinted |
-| `task build:clean` | From-scratch build (clears `.next` and `out/`) |
+| `task build:clean` | Fresh-output build (clears `out/` only — `.next` stays for the Turbopack cache; see the task summary) |
 | `task verify` | eslint → typecheck → prose → unit tests (~60s) |
 | `task ci` | verify + clean build + e2e (~3-6 min) |
 | `task test:unit` / `task test:e2e` | Vitest / Playwright-against-the-built-site |

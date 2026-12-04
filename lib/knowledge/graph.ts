@@ -1,13 +1,11 @@
-import { existsSync } from 'node:fs'
-import path from 'node:path'
 import { getPublishedPosts } from '@/lib/content'
-import { labPosterFor } from '@/lib/lab/posters'
 import { CATEGORIES, LAB_EFFECTS } from '@/lib/lab/registry'
 import { getCourse, getGlossaryIndex } from '@/lib/study/load'
+import { SPATIAL_CATALOG } from '@/lib/lab/spatial/catalog'
 import { CATEGORY_ART, TOPIC_ART } from './topic-art'
 
 export type NodeKind = 'blog' | 'lab' | 'study' | 'tag' | 'concept' | 'category'
-export type EdgeKind = 'tag' | 'concept' | 'category'
+export type EdgeKind = 'tag' | 'concept' | 'category' | 'companion'
 
 export type KGNode = {
   id: string
@@ -16,15 +14,17 @@ export type KGNode = {
   href?: string
   blurb?: string
   meta?: string
-  /** Category artwork under /topics/artwork for hubs; hero/poster/cover for content nodes. */
+  /** Artwork used by the graph renderer for category and topic hubs. */
   art?: string
+  thumbnail?: string
+  preview?: string
 }
 
-export type KGEdge = { source: string; target: string; kind: EdgeKind; evidence?: 'authored-glossary' | 'shared-tag' | 'normalized-tag-match' | 'registry-category' }
-export type KnowledgeGraph = { nodes: KGNode[]; edges: KGEdge[] }
+export type KGEdge = { source: string; target: string; kind: EdgeKind; evidence?: 'authored-glossary' | 'shared-tag' | 'normalized-tag-match' | 'registry-category' | 'model-extracted' | 'companion-article' }
+export type KnowledgeGraph = { nodes: KGNode[]; edges: KGEdge[]; searchUrl?: string }
 
 /** Shared normalizer so a glossary term and a content tag collapse onto one hub. */
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+export const normalizeKnowledgeHub = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 /**
  * Bipartite content graph: blog posts, lab effects and study packets are
@@ -36,8 +36,8 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 export function buildKnowledgeGraph(): KnowledgeGraph {
   const nodes = new Map<string, KGNode>()
   const edges: KGEdge[] = []
-  const conceptHubs = new Map<string, KGNode>() // norm(term) → hub
-  const tagHubs = new Map<string, KGNode>() // norm(tag) → hub
+  const conceptHubs = new Map<string, KGNode>() // normalizeKnowledgeHub(term) → hub
+  const tagHubs = new Map<string, KGNode>() // normalizeKnowledgeHub(tag) → hub
 
   const hub = (map: Map<string, KGNode>, key: string, n: Omit<KGNode, 'id'>): KGNode => {
     let h = map.get(key)
@@ -51,22 +51,14 @@ export function buildKnowledgeGraph(): KnowledgeGraph {
 
   // Study glossary terms first — concept hubs must exist before tags merge in.
   for (const e of getGlossaryIndex()) {
-    hub(conceptHubs, norm(e.term), {
+    hub(conceptHubs, normalizeKnowledgeHub(e.term), {
       kind: 'concept',
       label: e.term,
       href: '/study/concepts/',
       blurb: 'Normalized glossary term index. Open source chapters for each definition; matching tags are lexical matches, not verified conceptual equivalence.',
-      art: TOPIC_ART[norm(e.term)],
+      art: TOPIC_ART[normalizeKnowledgeHub(e.term)],
     })
   }
-
-  // Study covers live at study/mlsys/<vol>/<ch>/cover.webp and are mirrored to
-  // public/study/<vol>/<ch>/cover.webp — the node only points at a cover once
-  // the public copy exists.
-  const studyCover = (vol: string, slug: string) =>
-    existsSync(path.join(process.cwd(), 'public', 'study', vol, slug, 'cover.webp'))
-      ? `/study/${vol}/${slug}/cover.webp`
-      : undefined
 
   const course = getCourse()
   for (const vol of course.volumes) {
@@ -82,7 +74,7 @@ export function buildKnowledgeGraph(): KnowledgeGraph {
     }
   }
   for (const e of getGlossaryIndex()) {
-    const c = conceptHubs.get(norm(e.term))
+    const c = conceptHubs.get(normalizeKnowledgeHub(e.term))
     if (c) edges.push({ source: `study:${e.volume}/${e.slug}`, target: c.id, kind: 'concept', evidence: 'authored-glossary' })
   }
 
@@ -96,7 +88,7 @@ export function buildKnowledgeGraph(): KnowledgeGraph {
       meta: p.date?.slice(0, 7),
     })
     for (const raw of p.tags ?? []) {
-      const key = norm(raw)
+      const key = normalizeKnowledgeHub(raw)
       if (!key) continue
       const concept = conceptHubs.get(key)
       const t = concept ?? hub(tagHubs, key, { kind: 'tag', label: raw, art: TOPIC_ART[key] })
@@ -124,12 +116,17 @@ export function buildKnowledgeGraph(): KnowledgeGraph {
     })
     edges.push({ source: `lab:${fx.slug}`, target: `category:cat-${fx.category}`, kind: 'category', evidence: 'registry-category' })
     for (const raw of fx.tags ?? []) {
-      const key = norm(raw)
+      const key = normalizeKnowledgeHub(raw)
       if (!key) continue
       const concept = conceptHubs.get(key)
       const t = concept ?? hub(tagHubs, key, { kind: 'tag', label: raw, art: TOPIC_ART[key] })
       edges.push({ source: `lab:${fx.slug}`, target: t.id, kind: concept ? 'concept' : 'tag', evidence: concept ? 'normalized-tag-match' : 'shared-tag' })
     }
+  }
+
+  for (const experiment of SPATIAL_CATALOG) {
+    const article = `blog:${experiment.blogSlug}`
+    if (nodes.has(article)) edges.push({ source: `lab:${experiment.slug}`, target: article, kind: 'companion', evidence: 'companion-article' })
   }
 
   return { nodes: [...nodes.values()], edges }

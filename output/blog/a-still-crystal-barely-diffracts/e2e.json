@@ -1,0 +1,11 @@
+{
+  "slug": "ewald-sphere",
+  "defaultReadouts": ["2 · 111 and 11−1 · 2θ 43.32° · d 2.087 Å", "27 of 112 by 71.87°", "68 of 112 excited · lit 12.5% of the turn"],
+  "defaultPlateTitle": "At rotation 71.87°, 2 reflections lie on the Ewald sphere (111 and 11−1, lowest at 2θ 43.32°) and 27 of 112 have been recorded this turn.",
+  "steps": [
+    { "kind": "preset", "button": "Iron, Cu Kα", "expectReadouts": ["0 · nearest 121 misses by 0.0079 Å⁻¹", "22 of 86 by 71.87°", "52 of 86 excited · lit 8.4% of the turn"] },
+    { "kind": "stop", "button": "Full turn", "expectReadouts": ["52 of 86 by 360.00°"], "expectPlateTitle": "52 of 86 have been recorded this turn" },
+    { "kind": "preset", "button": "Copper, 200 kV electrons", "expectReadouts": ["2.51 × 10⁷ reflections, d ≥ 0.0125 Å", "1,356 of 1,362 within 3 Å⁻¹ excited · lit 100.0% of the turn"] },
+    { "kind": "stop", "button": "Beam along [100]", "expectReadouts": ["20 · lowest 020 · 2θ 0.80° · d 1.807 Å", "20 of 1,362 within 3 Å⁻¹ by 0.00°"], "expectPlateTitle": "At rotation 0.00°, 20 reflections lie on the Ewald sphere" }
+  ]
+}

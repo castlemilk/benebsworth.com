@@ -1,0 +1,32 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "One circle over every point": {
+      "proseOnly": "Two equations define the map and its fibre, and the reader checks the cancellation of the phase by substitution."
+    },
+    "Flattened, the circles stay round": {
+      "figure": "./fibres-on-a-torus.webp",
+      "teaches": "See that the fibres over one latitude are round circles lying on one torus, and read its radii 1.414 and 1.000.",
+      "source": "Equations 3 and 4, rendered from the Lab model at its entry frame. Villarceau's theorem, Nouvelles annales de mathématiques 7 (1848)."
+    },
+    "Count the crossings": {
+      "figure": "./two-fibres-linked.webp",
+      "teaches": "Count how many times fibre B passes through the flat disc spanned by fibre A: once, 0.586 from the centre.",
+      "source": "Equation 4 for the two equatorial fibres at longitudes 0° and 180°, rendered from the Lab model."
+    },
+    "Then check it with Gauss's integral": {
+      "figure": "./linking-integral.svg",
+      "teaches": "Compare the Gauss sum against the integer as the quadrature refines for a close pair: 0.595 at 8 points, +1 at 128.",
+      "source": "Equation 5 by the midpoint rule in the fibre phase, for equatorial fibres 30° apart. https://doi.org/10.1142/S0218216511009261"
+    },
+    "Why no product can do this": {
+      "proseOnly": "The argument compares two sections algebraically. The dome it describes is the spanning disc already drawn in the previous two figures."
+    },
+    "What the picture leaves out": {
+      "proseOnly": "A statement of scope and of the results cited without proof."
+    },
+    "Reading further": {
+      "proseOnly": "A list of sources."
+    }
+  }
+}

@@ -184,6 +184,10 @@ function validateChart(c: StudyChart, file: string) {
     const bad = c.xPoints.filter((x) => !/^\d{4}-\d{2}-\d{2}/.test(x) || Number.isNaN(Date.parse(x)))
     if (bad.length) throw new Error(`${file}: chart ${c.id} LINE xPoints must be ISO dates, got ${bad.join(', ')}`)
   }
+  if (c.kind === ChartKind.XY) {
+    const bad = c.xPoints.filter((x) => Number.isNaN(Number(String(x).replace(/,/g, ''))))
+    if (bad.length) throw new Error(`${file}: chart ${c.id} XY xPoints must be numeric, got ${bad.join(', ')}`)
+  }
   for (const s of c.series) {
     // Missing key binds every Bar to dataKey=undefined — rects render at
     // height 0 and nothing throws (ch8 shipped three empty charts this way).
@@ -242,6 +246,7 @@ export type LoadedChapter = {
   volume: StudyVolume
   packetBody: string | null
   openingQuestion?: string
+  packetDescription?: string
   quiz: StudyQuiz | null
   figures: LoadedFigure[]
   bookFigures: LoadedFigure[]
@@ -290,6 +295,7 @@ export const getChapter = cache(function getChapter(volumeParam: string, chapter
     volume,
     packetBody: packet?.content ?? null,
     openingQuestion: typeof packet?.data.openingQuestion === 'string' ? packet.data.openingQuestion.trim() : undefined,
+    packetDescription: typeof packet?.data.description === 'string' ? packet.data.description.trim() : undefined,
     quiz,
     figures,
     bookFigures,

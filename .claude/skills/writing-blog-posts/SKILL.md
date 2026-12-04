@@ -948,5 +948,7 @@ task deploy:prod                     # production (prompts)
 
 ## Adjacent content
 
+For a paired essay and experiment, follow the [blog/Lab visual workflow](../../../.agents/skills/blog/references/lab-visuals.md) for motion, model-driven stills and reader checks.
+
 - **Projects** — `content/projects/<slug>.mdx` (flat files). Frontmatter: `slug`, `title` (req), `description`, `image`, `link {url,outbound}`, `technologies [{text,color}]`, `order`. Project MDX has **no** image base-path rewrite — reference images by absolute `public/` path (e.g. `/projects/x.png`).
 - **Lab explainers** — `content/lab/<slug>.mdx`, one per registered effect in `lib/lab/registry.ts`; rendered below the experiment.

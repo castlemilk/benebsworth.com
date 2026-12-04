@@ -137,6 +137,7 @@ export function GET() {
   lines.push('## Feeds')
   lines.push('')
   lines.push('- [RSS feed](https://benebsworth.com/feed.xml)')
+  lines.push('- [llms-full.txt](https://benebsworth.com/llms-full.txt): complete text of every post and study packet in one file')
   lines.push('- [Sitemap](https://benebsworth.com/sitemap.xml)')
   lines.push('')
   lines.push('## Contact')

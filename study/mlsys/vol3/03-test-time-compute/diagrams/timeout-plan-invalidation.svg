@@ -1,0 +1,27 @@
+<svg id="timeout-plan-invalidation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 232" class="study-fig-fit" role="img" aria-label="The refuted timeout diagnosis invalidates its patch and patch-bound pass, while the independent API review remains usable" aria-labelledby="study-svg-timeout-plan-invalidation-title" aria-describedby="study-svg-timeout-plan-invalidation-desc"><style>.dark #timeout-plan-invalidation [fill="#006b68"] { fill:#63b3a8 }
+.dark #timeout-plan-invalidation [stroke="#006b68"] { stroke:#63b3a8 }
+@media (prefers-color-scheme: dark) { svg:root#timeout-plan-invalidation [fill="#006b68"] { fill:#63b3a8 } svg:root#timeout-plan-invalidation [stroke="#006b68"] { stroke:#63b3a8 } }
+.dark #timeout-plan-invalidation [fill="#172d3c"] { fill:#d8e2ec }
+.dark #timeout-plan-invalidation [stroke="#172d3c"] { stroke:#d8e2ec }
+@media (prefers-color-scheme: dark) { svg:root#timeout-plan-invalidation [fill="#172d3c"] { fill:#d8e2ec } svg:root#timeout-plan-invalidation [stroke="#172d3c"] { stroke:#d8e2ec } }
+.dark #timeout-plan-invalidation [fill="#536c7c"] { fill:#8a9ab0 }
+.dark #timeout-plan-invalidation [stroke="#536c7c"] { stroke:#8a9ab0 }
+@media (prefers-color-scheme: dark) { svg:root#timeout-plan-invalidation [fill="#536c7c"] { fill:#8a9ab0 } svg:root#timeout-plan-invalidation [stroke="#536c7c"] { stroke:#8a9ab0 } }
+.dark #timeout-plan-invalidation [fill="#934619"] { fill:#f0956a }
+.dark #timeout-plan-invalidation [stroke="#934619"] { stroke:#f0956a }
+@media (prefers-color-scheme: dark) { svg:root#timeout-plan-invalidation [fill="#934619"] { fill:#f0956a } svg:root#timeout-plan-invalidation [stroke="#934619"] { stroke:#f0956a } }
+.dark #timeout-plan-invalidation [fill="#98abb9"] { fill:#9fb2bd }
+.dark #timeout-plan-invalidation [stroke="#98abb9"] { stroke:#9fb2bd }
+@media (prefers-color-scheme: dark) { svg:root#timeout-plan-invalidation [fill="#98abb9"] { fill:#9fb2bd } svg:root#timeout-plan-invalidation [stroke="#98abb9"] { stroke:#9fb2bd } }
+.dark #timeout-plan-invalidation [fill="#dcefeb"] { fill:#2f4440 }
+.dark #timeout-plan-invalidation [stroke="#dcefeb"] { stroke:#2f4440 }
+@media (prefers-color-scheme: dark) { svg:root#timeout-plan-invalidation [fill="#dcefeb"] { fill:#2f4440 } svg:root#timeout-plan-invalidation [stroke="#dcefeb"] { stroke:#2f4440 } }
+.dark #timeout-plan-invalidation [fill="#e8eef3"] { fill:#333e4a }
+.dark #timeout-plan-invalidation [stroke="#e8eef3"] { stroke:#333e4a }
+@media (prefers-color-scheme: dark) { svg:root#timeout-plan-invalidation [fill="#e8eef3"] { fill:#333e4a } svg:root#timeout-plan-invalidation [stroke="#e8eef3"] { stroke:#333e4a } }
+.dark #timeout-plan-invalidation [fill="#f7fafc"] { fill:#252c33 }
+.dark #timeout-plan-invalidation [stroke="#f7fafc"] { stroke:#252c33 }
+@media (prefers-color-scheme: dark) { svg:root#timeout-plan-invalidation [fill="#f7fafc"] { fill:#252c33 } svg:root#timeout-plan-invalidation [stroke="#f7fafc"] { stroke:#252c33 } }
+.dark #timeout-plan-invalidation [fill="#fae5d9"] { fill:#4a3830 }
+.dark #timeout-plan-invalidation [stroke="#fae5d9"] { stroke:#4a3830 }
+@media (prefers-color-scheme: dark) { svg:root#timeout-plan-invalidation [fill="#fae5d9"] { fill:#4a3830 } svg:root#timeout-plan-invalidation [stroke="#fae5d9"] { stroke:#4a3830 } }</style><desc id="study-svg-timeout-plan-invalidation-desc">Arrows run from prerequisites to dependents. The wake-up trace refutes the timeout diagnosis on the left. The independent API review on the right remains available to the revised plan.</desc><title id="study-svg-timeout-plan-invalidation-title">One refuted premise invalidates its dependent work</title><defs><marker id="study-svg-timeout-plan-invalidation-node-rev-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#536c7c"/></marker></defs><rect width="340" height="232" fill="#f7fafc"/><g font-family="system-ui,sans-serif" text-anchor="middle" fill="#172d3c"><g font-size="12" font-weight="700"><text x="86" y="22">Repair hypothesis</text><text x="254" y="22">Independent constraint</text></g><g stroke="#536c7c" stroke-width="1.5" marker-end="url(#study-svg-timeout-plan-invalidation-node-rev-arrow)"><path d="M86 66v13"/><path d="M86 110v13"/><path d="M86 154v13"/><path d="M254 66v13"/></g><g stroke-width="1"><rect x="13" y="36" width="146" height="30" rx="4" fill="#e8eef3" stroke="#98abb9"/><rect x="13" y="80" width="146" height="30" rx="4" fill="#fae5d9" stroke="#934619"/><rect x="13" y="124" width="146" height="30" rx="4" fill="#fae5d9" stroke="#934619"/><rect x="13" y="168" width="146" height="30" rx="4" fill="#fae5d9" stroke="#934619"/><rect x="181" y="36" width="146" height="30" rx="4" fill="#e8eef3" stroke="#98abb9"/><rect x="181" y="80" width="146" height="30" rx="4" fill="#dcefeb" stroke="#006b68"/></g><g font-size="11.5"><text x="86" y="55">Source and failure log</text><text x="86" y="99">Timeout diagnosis · refuted</text><text x="86" y="143">Timeout edit · invalid</text><text x="86" y="187">Patch-bound pass · stale</text><text x="254" y="55">API declaration</text><text x="254" y="99">API review · keep</text><text x="170" y="219">Each arrow connects a prerequisite to its dependent.</text></g></g></svg>

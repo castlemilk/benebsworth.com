@@ -4,7 +4,10 @@ source: "Machine Learning Systems, Vijay Janapa Reddi (Harvard CS249r), CC-BY-NC
 book_url: "https://mlsysbook.ai/vol1/02_system_paradigms/02_system_paradigms.html"
 canonical_url: "https://benebsworth.com/study/vol1/02-system-paradigms/"
 ---
+
 # System Paradigms: Study Packet
+
+A drone needs a collision decision in 100 milliseconds. The frame is 24 megabytes, the uplink 20 megabits a second, the datacenter 2,000 km away. What do you move — the data or the model?
 
 *Working through Machine Learning Systems (Reddi, Harvard CS249r, mlsysbook.ai, CC-BY-NC-SA 4.0).
 Chapter 2 of Volume I: the four deployment tiers, the physical walls that set them, and the screens for choosing one.*

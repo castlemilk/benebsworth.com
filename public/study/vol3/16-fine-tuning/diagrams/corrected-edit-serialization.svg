@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 454" role="img" aria-labelledby="study-svg-corrected-edit-serialization-title" aria-describedby="study-svg-corrected-edit-serialization-desc" class="study-fig-fit" font-family="system-ui, sans-serif">
+  <title id="study-svg-corrected-edit-serialization-title">Reconstructing the input to e4</title>
+  <desc id="study-svg-corrected-edit-serialization-desc">Build each selected invocation from its own delivery manifest. The later e5 check belongs in the prefix for e6 when the manifest shows it was delivered there. Read the e4 manifest: Recover the delivered e2 proposal, refusal, e3 inspection, and returned schema. Then Replay delivery: Use recorded redactions, truncation, and compaction. Keep reply arrival order. Then Render for serving: Use the checkpoint&apos;s template and tokenizer. Append the recorded e4 response. Then Verify target offsets: Check e4&apos;s span in the final token array. Discard the example if alignment fails.</desc>
+  <g font-family="ui-monospace, monospace">
+  <rect x="3" y="3" width="338" height="94" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="27" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Read the e4 manifest</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="47">Recover the delivered e2 proposal,</tspan>
+    <tspan x="19" y="64">refusal, e3 inspection, and returned</tspan>
+    <tspan x="19" y="81">schema.</tspan></text>
+  <path d="M172 101v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="121" width="338" height="94" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="145" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Replay delivery</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="165">Use recorded redactions, truncation,</tspan>
+    <tspan x="19" y="182">and compaction. Keep reply arrival</tspan>
+    <tspan x="19" y="199">order.</tspan></text>
+  <path d="M172 219v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="239" width="338" height="94" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="263" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Render for serving</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="283">Use the checkpoint&apos;s template and</tspan>
+    <tspan x="19" y="300">tokenizer. Append the recorded e4</tspan>
+    <tspan x="19" y="317">response.</tspan></text>
+  <path d="M172 337v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="357" width="338" height="94" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="381" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Verify target offsets</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="401">Check e4&apos;s span in the final token</tspan>
+    <tspan x="19" y="418">array. Discard the example if</tspan>
+    <tspan x="19" y="435">alignment fails.</tspan></text>
+  </g>
+</svg>

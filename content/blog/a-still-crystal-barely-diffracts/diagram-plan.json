@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "One sphere, one condition": {
+      "figure": "./ewald-construction.webp",
+      "teaches": "Read a reflection as a lattice point lying on a sphere of radius 1/λ through the origin, and find the two points that satisfy it at 71.87°.",
+      "source": "Equation 1 of the essay; Ewald 1921, https://doi.org/10.1524/zkri.1921.56.1.129. Rendered by lessons/ewald-sphere.ts."
+    },
+    "How rare is a reflection?": {
+      "proseOnly": "The result is one probability, τd, and one sum, 0.244. A worked calculation carries it better than a picture."
+    },
+    "Turning the crystal": {
+      "figure": "./rotation-record.svg",
+      "teaches": "Count which of copper's 112 reflections a full turn records, family by family, and see how little of the turn is spent diffracting.",
+      "source": "Equations 5 and 6 of the essay; Bernal 1926, https://doi.org/10.1098/rspa.1926.0143. Rendered by diagrams/ewald-sphere.tsx."
+    },
+    "Electrons flatten the sphere": {
+      "figure": "./electron-zone-axis.webp",
+      "teaches": "Compare a sphere 144 lattice spacings in radius with the X-ray one: a whole plane of points lies within tolerance at once.",
+      "source": "Relativistic wavelength at 200 kV from CODATA constants; s ≈ λG²/2. Rendered by lessons/ewald-sphere.ts."
+    },
+    "What the model leaves out": {
+      "proseOnly": "A list of omitted physics: intensities, corrections and dynamical scattering have no geometry to draw in this model."
+    },
+    "Reading further": {
+      "proseOnly": "Links to the Lab, related essays and primary sources."
+    }
+  }
+}

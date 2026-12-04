@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="logical-to-physical-kv-blocks" class="study-fig-fit" viewBox="0 0 360 322" role="img" aria-labelledby="logical-to-physical-kv-blocks-title" aria-describedby="logical-to-physical-kv-blocks-desc">
+  <title id="logical-to-physical-kv-blocks-title">The thirteenth token opens a fourth block</title>
+  <desc id="logical-to-physical-kv-blocks-desc">Four-token pages use physical IDs 6, 2 and 9. At position 9 block 9 holds tokens 8 and 9. Appends 10 and 11 fill it. Token 12 takes slot zero in a new illustrative physical block 4.</desc>
+  <style>
+    #logical-to-physical-kv-blocks { --paper:#f7f4eb; --ink:#282e2d; --muted:#535f61; --rule:#b9bfba; --accent:#964121; --teal:#146673; --wash:#e2eeeb; --tint:#f6e5d9 }
+    .dark #logical-to-physical-kv-blocks { --paper:#202928; --ink:#f3f1e6; --muted:#bdc8c6; --rule:#677572; --accent:#ffb289; --teal:#89d6d9; --wash:#2a4140; --tint:#4b352e }
+    @media (prefers-color-scheme: dark) { svg:root#logical-to-physical-kv-blocks { --paper:#202928; --ink:#f3f1e6; --muted:#bdc8c6; --rule:#677572; --accent:#ffb289; --teal:#89d6d9; --wash:#2a4140; --tint:#4b352e } }
+  </style>
+  <rect width="360" height="322" rx="8" fill="var(--paper)"/>
+  <g font-family="system-ui, sans-serif" fill="var(--ink)">
+    <text x="16" y="27" font-size="19" text-anchor="start" fill="var(--ink)" font-weight="650">When does the page table grow?</text>
+    <text x="16" y="49" font-size="13" text-anchor="start" fill="var(--muted)" font-weight="450">Four token slots per physical block</text>
+    <text x="16" y="78" font-size="12" text-anchor="start" fill="var(--muted)" font-weight="450">Logical index</text>
+    <text x="16" y="109" font-size="12" text-anchor="start" fill="var(--muted)" font-weight="450">Physical ID</text>
+    <text x="145" y="78" font-size="14" text-anchor="middle" fill="var(--muted)" font-weight="550" font-family="ui-monospace, monospace">0</text>
+    <line x1="145" y1="84" x2="145" y2="91" stroke="var(--rule)" stroke-width="1" stroke-dasharray="none"/>
+    <text x="145" y="111" font-size="16" text-anchor="middle" fill="var(--teal)" font-weight="650" font-family="ui-monospace, monospace">#6</text>
+    <text x="208" y="78" font-size="14" text-anchor="middle" fill="var(--muted)" font-weight="550" font-family="ui-monospace, monospace">1</text>
+    <line x1="208" y1="84" x2="208" y2="91" stroke="var(--rule)" stroke-width="1" stroke-dasharray="none"/>
+    <text x="208" y="111" font-size="16" text-anchor="middle" fill="var(--teal)" font-weight="650" font-family="ui-monospace, monospace">#2</text>
+    <text x="271" y="78" font-size="14" text-anchor="middle" fill="var(--muted)" font-weight="550" font-family="ui-monospace, monospace">2</text>
+    <line x1="271" y1="84" x2="271" y2="91" stroke="var(--rule)" stroke-width="1" stroke-dasharray="none"/>
+    <text x="271" y="111" font-size="16" text-anchor="middle" fill="var(--teal)" font-weight="650" font-family="ui-monospace, monospace">#9</text>
+    <line x1="16" y1="125" x2="344" y2="125" stroke="var(--rule)" stroke-width="1" stroke-dasharray="none"/>
+    <text x="16" y="148" font-size="12" text-anchor="start" fill="var(--muted)" font-weight="450">Last write</text>
+    <text x="126" y="148" font-size="12" text-anchor="start" fill="var(--muted)" font-weight="450">Physical block and slot contents</text>
+    <text x="16" y="179" font-size="14" text-anchor="start" fill="var(--ink)" font-weight="550">Token 9</text>
+    <text x="103" y="179" font-size="14" text-anchor="start" fill="var(--teal)" font-weight="600" font-family="ui-monospace, monospace">#9</text>
+    <rect x="152" y="159" width="39" height="28" rx="4" fill="var(--wash)" stroke="var(--rule)"/>
+    <text x="171.5" y="178" font-size="14" text-anchor="middle" fill="var(--ink)" font-weight="600" font-family="ui-monospace, monospace">8</text>
+    <rect x="199" y="159" width="39" height="28" rx="4" fill="var(--tint)" stroke="var(--accent)"/>
+    <text x="218.5" y="178" font-size="14" text-anchor="middle" fill="var(--accent)" font-weight="600" font-family="ui-monospace, monospace">9</text>
+    <rect x="246" y="159" width="39" height="28" rx="4" fill="var(--paper)" stroke="var(--rule)" stroke-dasharray="3 2"/>
+    <text x="265.5" y="178" font-size="14" text-anchor="middle" fill="var(--ink)" font-weight="600" font-family="ui-monospace, monospace">·</text>
+    <rect x="293" y="159" width="39" height="28" rx="4" fill="var(--paper)" stroke="var(--rule)" stroke-dasharray="3 2"/>
+    <text x="312.5" y="178" font-size="14" text-anchor="middle" fill="var(--ink)" font-weight="600" font-family="ui-monospace, monospace">·</text>
+    <text x="16" y="218" font-size="14" text-anchor="start" fill="var(--ink)" font-weight="550">Token 11</text>
+    <text x="103" y="218" font-size="14" text-anchor="start" fill="var(--teal)" font-weight="600" font-family="ui-monospace, monospace">#9</text>
+    <rect x="152" y="198" width="39" height="28" rx="4" fill="var(--wash)" stroke="var(--rule)"/>
+    <text x="171.5" y="217" font-size="14" text-anchor="middle" fill="var(--ink)" font-weight="600" font-family="ui-monospace, monospace">8</text>
+    <rect x="199" y="198" width="39" height="28" rx="4" fill="var(--wash)" stroke="var(--rule)"/>
+    <text x="218.5" y="217" font-size="14" text-anchor="middle" fill="var(--ink)" font-weight="600" font-family="ui-monospace, monospace">9</text>
+    <rect x="246" y="198" width="39" height="28" rx="4" fill="var(--wash)" stroke="var(--rule)"/>
+    <text x="265.5" y="217" font-size="14" text-anchor="middle" fill="var(--ink)" font-weight="600" font-family="ui-monospace, monospace">10</text>
+    <rect x="293" y="198" width="39" height="28" rx="4" fill="var(--tint)" stroke="var(--accent)"/>
+    <text x="312.5" y="217" font-size="14" text-anchor="middle" fill="var(--accent)" font-weight="600" font-family="ui-monospace, monospace">11</text>
+    <text x="16" y="257" font-size="14" text-anchor="start" fill="var(--ink)" font-weight="550">Token 12</text>
+    <text x="103" y="257" font-size="14" text-anchor="start" fill="var(--teal)" font-weight="600" font-family="ui-monospace, monospace">#4</text>
+    <rect x="152" y="237" width="39" height="28" rx="4" fill="var(--tint)" stroke="var(--accent)"/>
+    <text x="171.5" y="256" font-size="14" text-anchor="middle" fill="var(--accent)" font-weight="600" font-family="ui-monospace, monospace">12</text>
+    <rect x="199" y="237" width="39" height="28" rx="4" fill="var(--paper)" stroke="var(--rule)" stroke-dasharray="3 2"/>
+    <text x="218.5" y="256" font-size="14" text-anchor="middle" fill="var(--ink)" font-weight="600" font-family="ui-monospace, monospace">·</text>
+    <rect x="246" y="237" width="39" height="28" rx="4" fill="var(--paper)" stroke="var(--rule)" stroke-dasharray="3 2"/>
+    <text x="265.5" y="256" font-size="14" text-anchor="middle" fill="var(--ink)" font-weight="600" font-family="ui-monospace, monospace">·</text>
+    <rect x="293" y="237" width="39" height="28" rx="4" fill="var(--paper)" stroke="var(--rule)" stroke-dasharray="3 2"/>
+    <text x="312.5" y="256" font-size="14" text-anchor="middle" fill="var(--ink)" font-weight="600" font-family="ui-monospace, monospace">·</text>
+    <line x1="16" y1="278" x2="344" y2="278" stroke="var(--rule)" stroke-width="1" stroke-dasharray="none"/>
+    <text x="16" y="298" font-size="13" text-anchor="start" fill="var(--ink)" font-weight="650">Position 12 starts logical block 3.</text>
+    <text x="16" y="316" font-size="12" text-anchor="start" fill="var(--muted)" font-weight="450">Its new table entry points to free block #4.</text>
+  </g>
+</svg>

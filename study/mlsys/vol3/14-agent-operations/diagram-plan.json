@@ -1,0 +1,56 @@
+{
+ "source": "packet.md",
+ "sections": {
+  "Thesis": {
+   "proseOnly": "Introduce the decision that connects the worked sections."
+  },
+  "Keep recovery, diagnosis, and counting intact": {
+   "proseOnly": "The single dropped-span example lets the reader follow the same trial through state reconstruction, diagnosis, and counting. Each consequence follows directly from its record\u2019s guarantee."
+  },
+  "Find which work controls elapsed time": {
+   "figure": "::fig[repair-critical-path]",
+   "teaches": "Overlapping spans cannot be summed into elapsed time; only the dependency chain decides wall time, and shortening one branch helps only until the next-longest branch takes over.",
+   "source": "Distributed Trajectory Tracing, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/14_agent_operations/14_agent_operations.qmd"
+  },
+  "Budget diagnostic storage around the verdict window": {
+   "figure": "::fig[retention-cost-and-misses]",
+   "teaches": "Head sampling misses rare failures at rate (1-theta)^k while verdict-aware tail selection costs more storage than a head sample yet guarantees failure visibility; the floor is inelastic and the control sample is the dial.",
+   "source": "Trace Retention and Privacy, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/14_agent_operations/14_agent_operations.qmd"
+  },
+  "Test the truncation hypothesis from a saved prefix": {
+   "figure": "::fig[saved-prefix-outcomes]",
+   "teaches": "The three interface branches separate suppressing a forbidden proposal from completing the repair: warning-only removes all 19 forbidden proposals but strands 12 of 20 runs at the budget, while pagination completes 20 of 20.",
+   "source": "Incident Postmortems, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/14_agent_operations/14_agent_operations.qmd#L425-L544"
+  },
+  "Match the rollout stage to the authority it needs": {
+   "figure": "::fig[shadow-routing-and-tool-mix]",
+   "teaches": "Shadow execution copies inputs without granting production writes, and a plainly visible tool-mix shift measures only 0.021 nats, so alert thresholds calibrate against baseline-versus-baseline variation.",
+   "source": "Staged Releases, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/14_agent_operations/14_agent_operations.qmd#L566-L588"
+  },
+  "Calculate how long the canary needs to decide": {
+   "figure": "::fig[canary-time-to-decision]",
+   "teaches": "The sequential monitor needs the same expected 45 labeled tasks at any allocation; the canary fraction trades calendar time against exposure to harms the monitor does not measure.",
+   "source": "Staged Releases, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/14_agent_operations/14_agent_operations.qmd"
+  },
+  "Stop admissions promptly and settle work already sent": {
+   "proseOnly": "The example states which three tasks have already dispatched. The reader can infer the effect of stopping admission and follow each task to settlement without reconstructing concurrent timing."
+  },
+  "Record which release predicate fails": {
+   "figure": "::fig[paired-bound-release-decision]",
+   "teaches": "The paired interval from -3.2 to +11.1 points crosses the -2 tolerance, so the first gate predicate fails and the baseline stays in production regardless of narrower favorable evidence.",
+   "source": "The Release Decision, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/14_agent_operations/14_agent_operations.qmd"
+  },
+  "The physics": {
+   "proseOnly": "Compare the quantities and conditions in a lookup table."
+  },
+  "Glossary": {
+   "proseOnly": "Look up a term encountered in the worked sections."
+  },
+  "\u2192 Ben's world": {
+   "proseOnly": "Apply the mechanisms to concrete engineering decisions."
+  },
+  "Open questions": {
+   "proseOnly": "Identify an experiment or evidence the chapter leaves open."
+  }
+ }
+}

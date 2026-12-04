@@ -29,6 +29,43 @@ Every prior chapter optimized a model inside a controlled loop; this chapter run
 ![Every check green while quality decays](https://benebsworth.com/study/vol1/14-ml-ops/diagrams/green-but-dying.svg)
 
 *HTTP 200, p99 inside budget, 99.99% uptime — and accuracy sliding 94% toward 88%. Infrastructure health and model health are different instruments.*
+
+**Four weeks of silent accuracy decay**
+
+| Days of silent operation | accuracy |
+|---|---|
+| 0 | 94 |
+| 1 | 93.77 |
+| 2 | 93.55 |
+| 3 | 93.32 |
+| 4 | 93.1 |
+| 5 | 92.88 |
+| 6 | 92.65 |
+| 7 | 92.43 |
+| 8 | 92.21 |
+| 9 | 91.99 |
+| 10 | 91.77 |
+| 11 | 91.55 |
+| 12 | 91.33 |
+| 13 | 91.11 |
+| 14 | 90.89 |
+| 15 | 90.67 |
+| 16 | 90.45 |
+| 17 | 90.24 |
+| 18 | 90.02 |
+| 19 | 89.8 |
+| 20 | 89.59 |
+| 21 | 89.37 |
+| 22 | 89.16 |
+| 23 | 88.95 |
+| 24 | 88.73 |
+| 25 | 88.52 |
+| 26 | 88.31 |
+| 27 | 88.1 |
+| 28 | 87.88 |
+
+*The ranking service's click accuracy, modeled at 0.24%/day decay: 94% → ~88% over four weeks while uptime, latency and error rate stay green. The signature is gradual — visible to a trend monitor, invisible to every health check.*
+
 ### Technical Debt: Where the Coupling Hides
 
 - Sculley's audit of Google's production systems found a mature system can end up at most **5% machine-learning code and 95% glue** *(why it matters: Integration wrappers shuttling tensors and records between frameworks, feature pipelines and serving engines. The maintenance surface is integration code, not the model.)*.
@@ -94,13 +131,68 @@ $$
 
 **Daily cost vs retraining interval**
 
-| Interval T (days) | C_r/T + staleness |
-|---|---|
-| 1 | 5564 |
-| 3 | 3359 |
-| 7 | 4662 |
-| 14 | 8253 |
-| 30 | 17087 |
+| Interval T (days) | amortized run | staleness | total |
+|---|---|---|---|
+| 1.0 | 5000 | 564 | 5564 |
+| 1.5 | 3352.3 | 841.2 | 4193.5 |
+| 2.0 | 2521.4 | 1118.4 | 3639.8 |
+| 2.5 | 2020.5 | 1395.7 | 3416.2 |
+| 3.0 | 1685.7 | 1672.9 | 3358.6 |
+| 3.5 | 1446.1 | 1950.1 | 3396.2 |
+| 3.9 | 1266.1 | 2227.3 | 3493.4 |
+| 4.4 | 1126 | 2504.5 | 3630.5 |
+| 4.9 | 1013.7 | 2781.8 | 3795.5 |
+| 5.4 | 921.9 | 3059 | 3980.9 |
+| 5.9 | 845.3 | 3336.2 | 4181.5 |
+| 6.4 | 780.4 | 3613.4 | 4393.8 |
+| 6.9 | 724.8 | 3890.6 | 4615.5 |
+| 7.4 | 676.6 | 4167.9 | 4844.5 |
+| 7.9 | 634.4 | 4445.1 | 5079.5 |
+| 8.4 | 597.2 | 4722.3 | 5319.5 |
+| 8.9 | 564.1 | 4999.5 | 5563.6 |
+| 9.4 | 534.4 | 5276.7 | 5811.2 |
+| 9.8 | 507.7 | 5554 | 6061.7 |
+| 10.3 | 483.6 | 5831.2 | 6314.8 |
+| 10.8 | 461.7 | 6108.4 | 6570.1 |
+| 11.3 | 441.6 | 6385.6 | 6827.2 |
+| 11.8 | 423.2 | 6662.8 | 7086.1 |
+| 12.3 | 406.3 | 6940.1 | 7346.4 |
+| 12.8 | 390.7 | 7217.3 | 7608 |
+| 13.3 | 376.3 | 7494.5 | 7870.8 |
+| 13.8 | 362.9 | 7771.7 | 8134.6 |
+| 14.3 | 350.4 | 8048.9 | 8399.3 |
+| 14.8 | 338.7 | 8326.2 | 8664.9 |
+| 15.3 | 327.8 | 8603.4 | 8931.2 |
+| 15.7 | 317.5 | 8880.6 | 9198.2 |
+| 16.2 | 307.9 | 9157.8 | 9465.8 |
+| 16.7 | 298.9 | 9435.1 | 9733.9 |
+| 17.2 | 290.4 | 9712.3 | 10002.6 |
+| 17.7 | 282.3 | 9989.5 | 10271.8 |
+| 18.2 | 274.7 | 10266.7 | 10541.4 |
+| 18.7 | 267.5 | 10543.9 | 10811.4 |
+| 19.2 | 260.6 | 10821.2 | 11081.8 |
+| 19.7 | 254.1 | 11098.4 | 11352.5 |
+| 20.2 | 247.9 | 11375.6 | 11623.5 |
+| 20.7 | 242 | 11652.8 | 11894.8 |
+| 21.2 | 236.4 | 11930 | 12166.4 |
+| 21.6 | 231 | 12207.3 | 12438.3 |
+| 22.1 | 225.9 | 12484.5 | 12710.4 |
+| 22.6 | 221 | 12761.7 | 12982.7 |
+| 23.1 | 216.3 | 13038.9 | 13255.2 |
+| 23.6 | 211.8 | 13316.1 | 13527.9 |
+| 24.1 | 207.5 | 13593.4 | 13800.8 |
+| 24.6 | 203.3 | 13870.6 | 14073.9 |
+| 25.1 | 199.3 | 14147.8 | 14347.1 |
+| 25.6 | 195.5 | 14425 | 14620.5 |
+| 26.1 | 191.8 | 14702.2 | 14894 |
+| 26.6 | 188.3 | 14979.5 | 15167.7 |
+| 27.1 | 184.8 | 15256.7 | 15441.5 |
+| 27.5 | 181.5 | 15533.9 | 15715.4 |
+| 28.0 | 178.4 | 15811.1 | 15989.5 |
+| 28.5 | 175.3 | 16088.3 | 16263.6 |
+| 29.0 | 172.3 | 16365.6 | 16537.9 |
+| 29.5 | 169.4 | 16642.8 | 16812.2 |
+| 30.0 | 166.7 | 16920 | 17086.7 |
 
 *Amortized run cost + accrued staleness per day for the ranking service (C_r = \$5,000, Q = 1M/day, v = \$0.50, A₀ = 0.94, δ = 0.24%/day). The sum bottoms out near T* ≈ 3 days; shorter intervals overspend on runs, longer ones bleed staleness.*
 
@@ -233,21 +325,6 @@ $$
 $$
 
 *Monitoring pays when prevented incidents outweigh its cost: 5 prevented incidents at \$50K against \$50K of spend is a 5× benefit/cost — and it sizes which metrics deserve fine-grained observation.*
-
-## Charts
-
-**Four weeks of silent accuracy decay**
-
-| Week | Accuracy |
-|---|---|
-| Week 0 | 94 |
-| Week 1 | 92.4 |
-| Week 2 | 90.9 |
-| Week 3 | 89.4 |
-| Week 4 | 88 |
-
-*The ranking service's click accuracy, modeled at 0.24%/day decay: 94% → ~88% over four weeks while uptime, latency and error rate stay green. The signature is gradual — visible to a trend monitor, invisible to every health check.*
-
 
 ## From the book
 

@@ -4,7 +4,7 @@
 //   protoc               unknown
 // source: study.proto
 
- 
+/* eslint-disable */
 
 export const protobufPackage = "study";
 
@@ -65,6 +65,17 @@ export enum ChartKind {
    * a compute-rate slider and derives sequential/overlapped scenarios.
    */
   IRON_LAW_EXPLORER = "IRON_LAW_EXPLORER",
+  /**
+   * XY - Continuous numeric x/y relationship: crossover curves, scaling laws,
+   * growth-collapse relationships. x_points are numeric strings, densely
+   * sampled; log scales available on both axes; markers annotate crossings.
+   */
+  XY = "XY",
+  /**
+   * BAR_GROUPED - Vertical grouped columns for independent quantities across categories —
+   * rates or measurements that are NOT additive and must never stack.
+   */
+  BAR_GROUPED = "BAR_GROUPED",
   UNRECOGNIZED = "UNRECOGNIZED",
 }
 
@@ -144,6 +155,17 @@ export interface ChartSeries {
   values: number[];
 }
 
+/**
+ * A vertical reference annotation on an XY chart: a crossover, threshold or
+ * operating point, drawn as a dashed line at x with a small label.
+ */
+export interface ChartMarker {
+  /** x position in data units */
+  x: number;
+  /** short annotation, e.g. "S = 6d crossover" */
+  label: string;
+}
+
 export interface StudyChart {
   id: string;
   kind: ChartKind;
@@ -152,10 +174,19 @@ export interface StudyChart {
   caption: string;
   xLabel: string;
   yLabel: string;
-  /** ISO dates (LINE) or category names (BAR_STACKED); */
+  /** ISO dates (LINE), category names (BAR_STACKED), */
   xPoints: string[];
-  /** single baseline label for IRON_LAW_EXPLORER */
+  /**
+   * numeric strings densely sampled (XY);
+   * single baseline label for IRON_LAW_EXPLORER
+   */
   series: ChartSeries[];
+  /** "linear" (default) or "log" — XY only */
+  xScale: string;
+  /** "linear" (default) or "log" — XY only */
+  yScale: string;
+  /** crossover/reference annotations — XY only */
+  markers: ChartMarker[];
 }
 
 export interface StudySection {

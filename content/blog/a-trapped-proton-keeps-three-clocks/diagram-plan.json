@@ -1,0 +1,23 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "The field does no work, so the pitch angle has to give": {
+      "figure": "./bottle.svg",
+      "teaches": "Read the mirror latitude as the point where the level 1/sin²α meets the field-strength curve of the line: 23.13° for a 45° pitch angle.",
+      "source": "https://doi.org/10.1016/0003-4916%2861%2990167-1"
+    },
+    "The loss cone is the bottle's missing floor": {
+      "figure": "./loss-cone.svg",
+      "teaches": "See a 12° particle's mirror level meet the curve at 49.87°, beyond the 45° where the L = 2 line enters the Earth.",
+      "source": "Equation 3 of the essay, derived from the dipole field strength at cos²λ = 1/L."
+    },
+    "Three clocks, each slower by a factor of 1/η": {
+      "figure": "./bounce.webp",
+      "teaches": "Separate gyration, bounce and westward drift in one integrated orbit at the mirror-point stop.",
+      "source": "https://doi.org/10.1029/JZ066i001p00001"
+    },
+    "Where the first invariant gives out": {
+      "proseOnly": "The breakdown is a table of numbers the reader reproduces with the Lab's η slider; a static figure would repeat the scene still."
+    }
+  }
+}

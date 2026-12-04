@@ -1,0 +1,12 @@
+<svg id="execution-interface-paths" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" class="study-fig-fit" role="img" aria-labelledby="study-svg-execution-interface-paths-node-env-title" aria-describedby="study-svg-execution-interface-paths-desc"><style>.dark #execution-interface-paths [fill="#15243a"] { fill:#d7e2ef }
+.dark #execution-interface-paths [stroke="#15243a"] { stroke:#d7e2ef }
+.dark #execution-interface-paths [fill="#d9f2ea"] { fill:#173d29 }
+.dark #execution-interface-paths [stroke="#d9f2ea"] { stroke:#173d29 }
+.dark #execution-interface-paths [fill="#e1ebfa"] { fill:#22303f }
+.dark #execution-interface-paths [stroke="#e1ebfa"] { stroke:#22303f }
+.dark #execution-interface-paths [fill="#eee3fa"] { fill:#2d2640 }
+.dark #execution-interface-paths [stroke="#eee3fa"] { stroke:#2d2640 }
+.dark #execution-interface-paths [fill="#f5f7fb"] { fill:#171d24 }
+.dark #execution-interface-paths [stroke="#f5f7fb"] { stroke:#171d24 }
+.dark #execution-interface-paths [fill="#f9e4e0"] { fill:#452420 }
+.dark #execution-interface-paths [stroke="#f9e4e0"] { stroke:#452420 }</style><desc id="study-svg-execution-interface-paths-desc">Each row makes the first mediation point visible. An accelerator adds a device path that also needs explicit enforcement and a reuse policy.</desc><title id="study-svg-execution-interface-paths-node-env-title">Container, interposed kernel, microVM, and bytecode runtime compared by the path to the host</title><rect x="1" y="1" width="318" height="298" rx="10" fill="#f5f7fb"/><g font-family="sans-serif" fill="#15243a" font-size="14"><rect x="12" y="13" width="296" height="58" rx="6" fill="#f9e4e0"/><text x="22" y="35" font-weight="bold">Container</text><text x="22" y="57">Process → host kernel</text><rect x="12" y="78" width="296" height="58" rx="6" fill="#e1ebfa"/><text x="22" y="100" font-weight="bold">Interposed kernel</text><text x="22" y="122">Process → user-space kernel → host</text><rect x="12" y="143" width="296" height="68" rx="6" fill="#d9f2ea"/><text x="22" y="165" font-weight="bold">MicroVM</text><text x="22" y="185">Binary → guest kernel → monitor</text><text x="22" y="202" font-size="12">Candidate for native repair or uploads</text><rect x="12" y="218" width="296" height="68" rx="6" fill="#eee3fa"/><text x="22" y="240" font-weight="bold">Bytecode runtime</text><text x="22" y="260">Module → allowed imports → host</text><text x="22" y="277" font-size="12">Fits a parser with narrow inputs and outputs</text></g></svg>

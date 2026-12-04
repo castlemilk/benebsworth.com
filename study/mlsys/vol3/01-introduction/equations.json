@@ -1,0 +1,189 @@
+[
+ {
+  "id": "trajectory-notation",
+  "number": 1,
+  "title": "The trajectory",
+  "latex": "\\tau=(s_0,a_0,o_1,\\dots,s_H)",
+  "caption": "The ordered record of states, proposed actions, runtime decisions, and observations from initial context to acceptance, termination, or escalation. One step from $s_t$ to $s_{t+1}$ is one turn: a model call plus the runtime's mediation of its proposal. The full span, rejected branches included, is the accounting boundary for cost, latency, and permissions.",
+  "symbols": [
+   {
+    "symbol": "\\tau",
+    "name": "trajectory",
+    "meaning": "the complete recorded sequence of one delegated task"
+   },
+   {
+    "symbol": "s_t",
+    "name": "state at turn t",
+    "meaning": "the runtime's recorded view of workspace, context, and evidence at decision step t"
+   },
+   {
+    "symbol": "a_t",
+    "name": "proposed action",
+    "meaning": "the action the model proposes at turn t, before runtime mediation"
+   },
+   {
+    "symbol": "o_{t+1}",
+    "name": "observation",
+    "meaning": "what the environment or runtime returns after the action, including a rejection record"
+   },
+   {
+    "symbol": "H",
+    "name": "horizon",
+    "meaning": "the number of sequential turns the task spans"
+   }
+  ]
+ },
+ {
+  "id": "horizon-compounding",
+  "number": 2,
+  "title": "Horizon compounding",
+  "latex": "\\Pr(\\mathrm{success})=(1-\\varepsilon)^{H}",
+  "caption": "Under independent unchecked steps with no recovery, a task succeeds only when every turn is correct. At 99 percent correct steps, success falls from 0.904 at 10 turns to 0.366 at 100 turns. Series reliability applied to the turn sequence; correlation and occasional recovery reshape but do not remove the decline.",
+  "symbols": [
+   {
+    "symbol": "\\varepsilon",
+    "name": "per-step error rate",
+    "meaning": "probability one unchecked turn is incorrect, conditional on reaching it"
+   },
+   {
+    "symbol": "H",
+    "name": "horizon",
+    "meaning": "number of sequential unchecked turns"
+   },
+   {
+    "symbol": "\\Pr(\\mathrm{success})",
+    "name": "task success probability",
+    "meaning": "probability every turn in the trajectory is correct"
+   }
+  ]
+ },
+ {
+  "id": "error-horizon-product",
+  "number": 3,
+  "title": "The error-horizon product",
+  "latex": "(1-\\varepsilon)^{H}\\approx e^{-\\varepsilon H}",
+  "caption": "For small per-step error, reliability depends on the product of error rate and horizon, not on either alone. Holding 90 percent success at 100 turns requires $\\varepsilon H \\approx 0.105$, a per-step error near 0.105 percent, about ten times tighter than 1 percent. Halving the unchecked segment with a check and restoration buys the same reliability as halving the error rate.",
+  "symbols": [
+   {
+    "symbol": "\\varepsilon H",
+    "name": "error-horizon product",
+    "meaning": "the compound exposure that sets task reliability in the small-error limit"
+   },
+   {
+    "symbol": "e",
+    "name": "exponential base",
+    "meaning": "the small-error limit of the compounding product"
+   }
+  ]
+ },
+ {
+  "id": "append-only-input",
+  "number": 4,
+  "title": "Append-only input growth",
+  "latex": "\\begin{gathered}\\sum_{t=1}^{T}\\bigl(B+(t-1)d\\bigr)\\\\=TB+\\frac{d\\,T(T-1)}{2}\\end{gathered}",
+  "caption": "An append-only transcript resubmits the whole history on every call. The final prompt grows linearly, but cumulative submitted input carries a quadratic term: the 30-turn repair harness sends 892,500 input tokens against a 51,500-token final context, 17.3 times as much. Measured on django__django-12050: 397,000 cumulative characters against 29,594 distinct, 13.4 times retransmission.",
+  "symbols": [
+   {
+    "symbol": "B",
+    "name": "initial prompt tokens",
+    "meaning": "tokens in the first call's prompt, 8,000 in the repair harness"
+   },
+   {
+    "symbol": "d",
+    "name": "tokens appended per turn",
+    "meaning": "net new output plus observation tokens after each turn, 1,500 in the harness"
+   },
+   {
+    "symbol": "T",
+    "name": "calls",
+    "meaning": "number of model calls in the trajectory"
+   }
+  ]
+ },
+ {
+  "id": "cost-per-accepted",
+  "number": 5,
+  "title": "Cost per accepted task",
+  "latex": "C_{\\mathrm{eff}}=\\frac{\\mathbb{E}[C]}{p}",
+  "caption": "Retries until acceptance follow a geometric distribution with mean $1/p$ attempts, and a failed attempt consumes tokens, sandbox, tests, and review as completely as a successful one. The repair harness at \\$2.10 per attempt and 40 percent acceptance costs \\$5.25 per accepted repair; accounting only the winning trajectory understates true cost 2.5 times.",
+  "symbols": [
+   {
+    "symbol": "\\mathbb{E}[C]",
+    "name": "expected attempt cost",
+    "meaning": "mean spend per attempt across model tokens, tools, sandboxed tests, and review"
+   },
+   {
+    "symbol": "p",
+    "name": "acceptance probability",
+    "meaning": "probability one attempt satisfies the contract's evidence standard"
+   },
+   {
+    "symbol": "C_{\\mathrm{eff}}",
+    "name": "cost per accepted task",
+    "meaning": "long-run spend divided by accepted tasks under a fixed contract"
+   }
+  ]
+ },
+ {
+  "id": "breakeven-acceptance",
+  "number": 6,
+  "title": "Break-even acceptance for a price cut",
+  "latex": "p^{*}=\\frac{p}{1-c\\,s}",
+  "caption": "A token-price cut removing fraction $c$ of the token price, where tokens are share $s$ of attempt cost, is worth the same as raising acceptance to $p^{*}$. Halving the token price with tokens at 62 percent of the \\$2.10 attempt matches an acceptance of 58 percent, so the measured gain to 60 percent wins narrowly. A price cut can never remove more than the cheaper component's share; acceptance divides the whole attempt cost.",
+  "symbols": [
+   {
+    "symbol": "c",
+    "name": "price fraction removed",
+    "meaning": "fraction of the token price eliminated by the cheaper tariff, 0.5 for a halving"
+   },
+   {
+    "symbol": "s",
+    "name": "token share",
+    "meaning": "tokens' share of total attempt cost, 0.62 in the repair harness"
+   },
+   {
+    "symbol": "p^{*}",
+    "name": "break-even acceptance",
+    "meaning": "acceptance probability matching the price cut's effect on cost per accepted task"
+   }
+  ]
+ },
+ {
+  "id": "mechanism-test",
+  "number": 7,
+  "title": "The mechanism test",
+  "latex": "\\frac{C'}{p'}<\\frac{C}{p}",
+  "caption": "Any runtime mechanism \u2014 a check, a sandbox boundary, a prompt cache, a context improvement \u2014 pays for its overhead only when it lowers cost per accepted task. It must cut expected attempt cost by a larger fraction than it reduces acceptance, or raise acceptance by enough to outweigh its added per-attempt cost. This is the economic bar every chapter of the volume is tested against.",
+  "symbols": [
+   {
+    "symbol": "C'",
+    "name": "attempt cost with mechanism",
+    "meaning": "expected per-attempt spend once the mechanism's overhead is included"
+   },
+   {
+    "symbol": "p'",
+    "name": "acceptance with mechanism",
+    "meaning": "acceptance probability under the mechanism, measured against the same contract"
+   }
+  ]
+ },
+ {
+  "id": "retry-success",
+  "number": 8,
+  "title": "Independent retry success",
+  "latex": "\\Pr(\\mathrm{accept})=1-(1-p)^{r}",
+  "caption": "A budget of $r$ independent retries succeeds with probability $1-(1-p)^r$: five fresh attempts at 40 percent acceptance reach 92 percent. The independence is the catch. Retries that append earlier failure traces tend to repeat the same mistake, and five correlated attempts can cost five times the budget while succeeding no more often than the first.",
+  "symbols": [
+   {
+    "symbol": "r",
+    "name": "retry budget",
+    "meaning": "number of independent attempts the runtime may spend on one task"
+   },
+   {
+    "symbol": "p",
+    "name": "per-attempt acceptance",
+    "meaning": "acceptance probability of a single independent attempt"
+   }
+  ]
+ }
+]

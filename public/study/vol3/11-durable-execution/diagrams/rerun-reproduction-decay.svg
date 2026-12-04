@@ -1,0 +1,18 @@
+<svg id="rerun-reproduction-decay" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" class="study-fig-fit" role="img" aria-label="A decaying curve of full-trajectory reproduction probability against horizon; marked points 74 percent at 30 steps, 37 percent at 100, 13 percent at 200" aria-labelledby="reru-t"><style>.dark #rerun-reproduction-decay [fill="#202d3a"] { fill:#d7e2ef }
+.dark #rerun-reproduction-decay [stroke="#202d3a"] { stroke:#d7e2ef }
+.dark #rerun-reproduction-decay [fill="#236358"] { fill:#74cdb0 }
+.dark #rerun-reproduction-decay [stroke="#236358"] { stroke:#74cdb0 }
+.dark #rerun-reproduction-decay [fill="#49637a"] { fill:#9db4c8 }
+.dark #rerun-reproduction-decay [stroke="#49637a"] { stroke:#9db4c8 }
+.dark #rerun-reproduction-decay [fill="#8699aa"] { fill:#8ba0b3 }
+.dark #rerun-reproduction-decay [stroke="#8699aa"] { stroke:#8ba0b3 }
+.dark #rerun-reproduction-decay [fill="#984720"] { fill:#d98b5f }
+.dark #rerun-reproduction-decay [stroke="#984720"] { stroke:#d98b5f }
+.dark #rerun-reproduction-decay [fill="#f4f7fa"] { fill:#161e26 }
+.dark #rerun-reproduction-decay [stroke="#f4f7fa"] { stroke:#161e26 }</style><title id="reru-t">Even greedy reruns rarely reproduce long trajectories</title><rect width="340" height="190" rx="10" fill="#f4f7fa"/>
+<path d="M40 24v126h280" fill="none" stroke="#8699aa"/>
+<path d="M40,30 L43,32 L45,35 L48,37 L50,39 L53,41 L56,44 L58,46 L61,48 L63,50 L66,52 L69,54 L71,56 L74,58 L76,59 L79,61 L82,63 L84,65 L87,66 L89,68 L92,70 L95,71 L97,73 L100,74 L102,76 L105,77 L108,79 L110,80 L113,82 L115,83 L118,84 L121,86 L123,87 L126,88 L128,89 L131,91 L134,92 L136,93 L139,94 L141,95 L144,96 L147,97 L149,98 L152,99 L154,100 L157,101 L160,102 L162,103 L165,104 L167,105 L170,106 L173,107 L175,108 L178,109 L180,109 L183,110 L186,111 L188,112 L191,113 L193,113 L196,114 L199,115 L201,115 L204,116 L206,117 L209,118 L212,118 L214,119 L217,119 L219,120 L222,121 L225,121 L227,122 L230,122 L232,123 L235,123 L238,124 L240,124 L243,125 L245,125 L248,126 L251,126 L253,127 L256,127 L258,128 L261,128 L264,129 L266,129 L269,130 L271,130 L274,130 L277,131 L279,131 L282,131 L284,132 L287,132 L290,133 L292,133 L295,133 L297,134 L300,134" fill="none" stroke="#236358" stroke-width="2.5"/>
+<circle cx="79" cy="61" r="3.5" fill="#984720"/><text x="85" y="57" font-family="sans-serif" font-size="9" fill="#984720">74%</text><circle cx="170" cy="106" r="3.5" fill="#984720"/><text x="176" y="102" font-family="sans-serif" font-size="9" fill="#984720">37%</text><circle cx="300" cy="134" r="3.5" fill="#984720"/><text x="306" y="130" font-family="sans-serif" font-size="9" fill="#984720">13%</text>
+<text x="46" y="162" font-family="sans-serif" font-size="8" fill="#49637a">steps in the trajectory →</text>
+<text x="24" y="20" font-family="sans-serif" font-size="10" fill="#202d3a">99 percent per step still decays fast</text>
+<text x="140" y="176" font-family="sans-serif" font-size="9" fill="#49637a">reproduction of the full recorded reply chain</text></svg>

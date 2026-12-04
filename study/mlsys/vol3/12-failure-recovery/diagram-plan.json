@@ -1,0 +1,64 @@
+{
+ "source": "packet.md",
+ "sections": {
+  "Thesis": {
+   "proseOnly": "Recovery is decision-making on incomplete evidence, beginning where recording ends."
+  },
+  "Why recording is not recovering": {
+   "figure": "::fig[evidence-states]",
+   "teaches": "A timeout moves nothing: every outcome sits in one of three evidence states until correlated proof moves it, and unknown keeps its reservation, its owner, and its block on presupposing actions.",
+   "source": "Recovering After Partial Effects, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/12_failure_recovery/12_failure_recovery.qmd#sec-vol3-failure-recovery-introduction"
+  },
+  "Why no shared transaction spans the runtime and its tools": {
+   "proseOnly": "The ACID boundary and two-phase commit's blocking problem motivate compensation; the admission check governs recovery operations identically."
+  },
+  "How obligations get registered before the effect": {
+   "figure": "::fig[obligation-registration-timeline]",
+   "teaches": "The cleanup template is registered durably before forward dispatch and binds the endpoint-generated identifier only when evidence arrives; waiting for the reply opens the crash window.",
+   "source": "Obligation Registration, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/12_failure_recovery/12_failure_recovery.qmd#sec-vol3-failure-recovery-obligation-registration"
+  },
+  "What cleanup itself owes": {
+   "proseOnly": "Cleanup follows the same admission and settlement rules; the cleanup graph orders compensations by dependency and scopes them to branches."
+  },
+  "When another attempt beats unwinding": {
+   "figure": "::fig[repair-vs-rebuild-breakeven]",
+   "teaches": "Repair-first pays whenever success probability exceeds attempt cost over fallback cost; at even odds it halves expected time to readiness.",
+   "source": "Repair vs. Rebuild, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/12_failure_recovery/12_failure_recovery.qmd#sec-vol3-failure-recovery-repair-vs-rebuild"
+  },
+  "What cannot be undone": {
+   "figure": "::fig[commitment-region-reorder]",
+   "teaches": "Every check that can precede the pivot is hoisted before it; reordering cuts expected irreversible loss from 480 to 134 dollars.",
+   "source": "The Commitment Region, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/12_failure_recovery/12_failure_recovery.qmd#sec-vol3-failure-recovery-commitment-region"
+  },
+  "How work halts without an error": {
+   "figure": "::fig[watchdog-loop-cost]",
+   "teaches": "The loop bill grows faster than the turn count because each turn resends the growing context; a watchdog stop at turn 4 costs 89 times less than the ceiling.",
+   "source": "Semantic Watchdogs, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/12_failure_recovery/12_failure_recovery.qmd#sec-vol3-sagas-watchdogs"
+  },
+  "How retries multiply against a failing dependency": {
+   "figure": "::fig[retry-amplification-stack]",
+   "teaches": "Three layers retrying three times each multiply to 27 wire attempts against 3 coordinated; jitter spreads the cohort 1000 times thinner; the bulkhead protects 236 of 300 workers.",
+   "source": "Retry Coordination and Jitter, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/12_failure_recovery/12_failure_recovery.qmd#sec-vol3-failure-recovery-retry-coordination"
+  },
+  "What incident containment owes": {
+   "figure": "::fig[knight-capital-timeline]",
+   "teaches": "Knight Capital lost 460 million dollars in 45 minutes because halts and conservation checks did not live outside the component, and the improvised rollback bypassed admission.",
+   "source": "Holds on Model-Directed Work, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/12_failure_recovery/12_failure_recovery.qmd#sec-vol3-failure-recovery-model-work-holds"
+  },
+  "How the mechanisms compose": {
+   "proseOnly": "The recovery worksheet assembles evidence states, obligations, repair arithmetic, pivots, watchdogs, containment in order; evaluation counts accepted tasks, residual obligations, and unresolved outcomes."
+  },
+  "The physics": {
+   "proseOnly": "The reference table carries the quantitative anchors in one place."
+  },
+  "Glossary": {
+   "proseOnly": "Definitions for the chapter vocabulary."
+  },
+  "\u2192 Ben's world": {
+   "proseOnly": "Applied consequences for the droplet, the benchmark harness, and deploy discipline."
+  },
+  "Open questions": {
+   "proseOnly": "Unresolved measurement and policy questions."
+  }
+ }
+}

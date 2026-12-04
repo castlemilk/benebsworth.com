@@ -1,0 +1,165 @@
+---
+title: "Agent Harness"
+chapter: "vol3/10"
+description: "The control plane beneath the model: turn boundaries and trajectory records, streaming cancellation, late evidence and observation eligibility, approval escrow, deficit-round-robin scheduling, bounded-liability admission, four-allowance metering, call ceilings, and instruction persistence across turns."
+openingQuestion: "A repair trajectory can run for hours of wall-clock, hundreds of thousands of tokens, and dozens of model calls while approvals wait and other tenants queue. So where does the harness draw the boundary of a turn, a budget, and a trajectory, and what does each control cost when it is enforced honestly?"
+---
+
+# Agent Harness: Study Packet
+
+*Based on [Machine Learning Systems](https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/10_agent_harness/10_agent_harness.qmd) by Vijay Janapa Reddi and contributors (CC BY-NC-SA 4.0).*
+
+## Thesis
+
+A model proposes; the harness disposes. Between those two facts sits every control this chapter develops: the turn boundary where continuation is rechecked, the trajectory record only the harness may write, cancellation that acts during streaming rather than after it, escrow that binds an approval to one immutable proposal, admission that charges worst-case liability against reservations instead of settled spend, and budgets metered in turns, tokens, time, and dollars at once. For the r18 connection-pool repair, the harness is what makes pause mean pause, evidence mean evidence, and a dollar ceiling mean a dollar ceiling. At the price of serialized record updates, retained workspaces, and service credit carried across rounds.
+
+## Guided notes
+
+### Where control passes from the model to the harness
+
+By the time a test runs against candidate r18, the harness has already made several distinct decisions. It assembled the context, admitted a model call, validated the completed proposal, admitted the tool invocation, and arranged to collect the result and assess it against the task contract. That chain is ==one model-led turn=={A turn can contain several dispatch boundaries even though the model acts once.} even when the tool yields and the worker serves another trajectory in the meantime. Continuation is checked immediately before the model dispatch and again before each external tool invocation, so the points where control can actually be exercised are the dispatch boundaries, not the reasoning steps.
+
+The trajectory spans all the turns, and its record is the control plane's memory: task scope, lifecycle state, control requests, grants, resource commitments, and the live plan, plus references to the immutable revision, the assembled context, and any external job. Only the harness updates that record. A passing targeted test advances one live-plan step for r18 under the recorded container flags; the broader suite and the task's acceptance checks still carry their own evidence requirements, so one green test is a step, not a verdict.
+
+References are what keep this cheap. The scheduler reads a small record while workspaces, logs, and remote jobs stay allocated underneath it. ==A reference is not the resource=={Losing the handle to a running job strands its cost even when the job itself still exists.}. Losing the handle means paying for work whose result can no longer be collected, which is why the record's references are themselves guarded state.
+
+::fig[turn-dispatch-boundaries]
+
+### How a pause takes effect during generation
+
+A pause request can arrive while the model is streaming or while the r18 test runs remotely. The control path authenticates the operator and sets a pending hold as soon as the request is recorded; the hold blocks new admissions while in-flight work reaches a documented disposition. During generation the harness can request cancellation, fence off the local reply, and record usage as it becomes known. A partial tool proposal has no dispatch path at all, and a canceled reply records a different outcome from a completed reply that validation rejected. The first was stopped, the second was heard and refused.
+
+The arithmetic is what forces this design. At an optimistic decode floor of 21.075 milliseconds per token on the reference node, a 4,096-token output allowance postpones the turn boundary by roughly 86.3 seconds before queueing and memory stalls. ==A pause that waits for generation is not a pause=={Passive waiting would hold the operator for over a minute on one call, and serving queues only lengthen it.} Halving the allowance halves the wait at fixed rate; streaming cancellation removes the dependence on generation length entirely. The harness therefore uses both mechanisms: turn boundaries govern discrete admission, while cancellation stops active generations in flight.
+
+The lifecycle enters PAUSED from READY once the active call or wait has been reconciled for handoff. A remote test can remain tracked while paused if policy lets it finish, the evidence may still be worth collecting, or the harness can request its cancellation and await confirmation. Resume makes the trajectory eligible for fresh checks. Cancel and kill instead lead to FINALIZING, where standard admission stops, delegated access is revoked, the exit reason is recorded, and an owner remains for unresolved effects and charges. A kill can enforce local termination immediately, but ==even a kill cannot unspend=={Local termination stops future work; committed remote mutations and consumed budget stay settled facts.} what remote services already committed or the meter already consumed.
+
+::fig[cancellation-timing]
+
+### Who owns a result while the worker is away
+
+The r18 test can run remotely while the worker returns to the shared pool because the harness registers the attempt before sending it. The operation entry names the owning trajectory, the logical operation, the attempt number, the expected revision, the observation policy, and the reservation, with the external handle attached when available. Registration is what makes the result ownable: the event handler stays active while the trajectory waits, pauses, or finalizes, and a callback first has to authenticate and match the registered attempt before it means anything.
+
+Once matched, the harness records the physical outcome and settles whatever accounting the payload can substantiate. Observation eligibility is a separate decision. If a deadline already closed a turn with the outcome recorded as unknown, a later success settles the operation without rewriting that turn's observation. ==Settling and observing are different events=={A cost can become final after the decision it would have informed has already been made and recorded.} Evidence reaches a later context only if the eligibility policy still permits it, which is how the resumed r18 repair can use a valid test result while preserving the history of what it knew at each decision.
+
+Follow the awkward cases. A fast callback can arrive before the dispatch response itself, and a duplicate can follow it; the registered attempt correlates both against one operation, and an idempotent update absorbs the repeat. A deadline, a retry, and then the original callback arriving late is the dangerous ordering. ==a versioned record prevents the stale writer=={Without version checks, an old callback can overwrite newer state and resurrect a dead attempt.} from overwriting the retry's truth. Meanwhile the inventory of what stays allocated while the worker yields, the sandbox, the workspace, the job subscription, the reserved budget, is exactly what escrow and admission must account for next.
+
+::fig[late-evidence-timeline]
+
+### What an approval actually authorizes
+
+The r18 submission proposal contains a specific patch and selected verification records. Before contacting the reviewer, the harness freezes that proposal in ==approval escrow=={The binding is to immutable contents, not to the model's description of them.} and binds the request to its task, version, immutable contents, intended action, and expiry. An authenticated decision can satisfy the approval requirement only for that active request; duplicate, withdrawn, and expired deliveries create no new authorization. Once approved, the proposal still passes dispatch checks for operator control, proposal freshness, credentials, target preconditions, and remaining budget. Approval is one gate, not the whole fence.
+
+The races are the design. If an operator pauses during AWAITING_APPROVAL, the harness withdraws the outstanding request and records its disposition; a delayed click on that request has no power to resume the repair or submit the patch. If the proposal and relevant conditions remain current through dispatch, the approved submission proceeds under its original binding. Some conditions can clear while waiting for a worker, a free executor slot, while others, like a moved target branch, void the proposal and require a fresh one.
+
+Escrow costs even while it sleeps. Repair reviews arrive at 6 per hour and a decision takes 2 hours on average, so about ==12 trajectories are held at once=={Little's law: the held population is the arrival rate times the mean wait, no model polling required.}. Each held trajectory retains its 512 MiB workspace lease in the reference coding-agent profile, 6 GiB of sandbox memory held while no user waits on the outcome. The remediation inversion is starker: approvals arrive at 2 per hour, so on average half a trajectory is held and retained resources are negligible. But with 6 minutes of diagnosis, a 15-minute mean decision, and 9 minutes to apply and verify, approval is ==50 percent of the 30-minute time to mitigate=={fifteen of the thirty minutes pass with the service degraded and no computation running.}, all of it spent with the service degraded. The approval service and harness require no model polling turns during any of this; the cost is time and retained memory, not tokens.
+
+::fig[approval-escrow-binding]
+
+### How interactive and maintenance work share model service
+
+When the r18 repair is ready for its next model call, the fairness scheduler allocates that call as a unit of service. It charges the full input token count plus the declared maximum output, so one large maintenance prompt can consume far more service credit than one small interactive prompt. In weighted deficit round-robin, each class receives a quantum proportional to its weight; backlogged classes carry unused credit forward, and a persistent rotation decides which class gets the chance to spend it.
+
+The running example has the interactive class at weight 3 and maintenance at weight 1, with a base quantum of 8,000 charge tokens per unit weight per round. So interactive is credited 24,000 per round and maintenance 8,000. An interactive call carries 2,000 input tokens and a 500-token output allowance, a charge of 2,500, so the class averages ==9.6 calls per round=={The quantum divides by the charge: 24,000 over 2,500.}. A maintenance call carries 40,000 input tokens and a 2,000-token output allowance, a charge of 42,000, more than five times its per-round credit, so it must accumulate for ==5.25 rounds per admitted call=={Carried credit is the mechanism that lets unequal request sizes share one scheduler at all.}. The interactive class receives 75 percent of the total token-charge capacity, yet dispatches roughly 50 times as many admitted calls as maintenance. Class weights divide the token charge; call rates depend on request size.
+
+Two operational consequences follow. Halving the maintenance input to 20,000 tokens, through compaction or targeted retrieval, cuts its mean interval to about 2.8 rounds per admission without touching class weights, which is why prompt size is a fairness lever. And the credit ceiling must accommodate at least one complete maintenance charge, or that class never accumulates enough deficit credit to dispatch at all. Note what the scheduler does not decide: a nominated call still needs its trajectory budget, provider quota, and local execution capacity checked before dispatch, so interactive work continues even when a maintenance call has credit but waits on a different gate.
+
+::fig[drr-credit-rounds]
+
+### How outstanding bills can block an affordable-looking call
+
+A hard trajectory dollar ceiling has to cover settled spend, outstanding reservations, and the upper bound on the work about to be admitted. All three at once. The integration test result may already have arrived when the r18 handoff call reaches the scheduler, yet its unsettled bill still claims part of the allowance. The harness computes the proposed call's conservative charge, then checks and records the reservation atomically against the trajectory, so concurrent dispatches that each see the same apparent balance cannot both spend it. When a bill becomes final, settlement replaces the reservation with the actual cost and releases the unused amount.
+
+The ledger for one decision. The trajectory has a \$3.50 allowance, \$2.58 of settled spend, a \$0.50 reservation on its unsettled test job, and a \$0.30 finalization reserve. The next call carries 50,000 input tokens and a 4,096-token output allowance at hypothetical prices of \$3 and \$15 per million. That is a bounded liability of \$0.15 input plus \$0.06 output, \$0.21 in all. A naive spend check sees \$3.50 − \$2.58 = \$0.92 of headroom and admits. Bounded-liability admission subtracts the reservation and the finalization reserve as well, leaving ==\$0.12 of true headroom=={the affordable-looking call fails by nine cents once every outstanding claim is honored.}, and refuses. Admitted anyway, the call would leave the final checks \$0.09 short once the test settles in full.
+
+The composition of the liability is the lever. Input is 70.9 percent of this call's liability, so trimming the output allowance barely helps; the call fits only if input falls to about 19,500 tokens through compaction, or if the test job settles and releases part of its reservation. Every \$0.10 of unsettled liability removes about 33,300 input tokens from what the next call may carry. ==settling promptly is worth more than a smaller cap=={Usage evidence that finalizes bills quickly returns real capacity; cosmetic caps do not.}, which is why the meter reads usage evidence rather than assumed consumption.
+
+::fig[bounded-liability-ledger]
+
+### Which allowance is closest to its limit
+
+A trajectory can exhaust its turn, token, wall-time, or dollar allowance first, and the dimensions fail differently: turn limits bound opportunities to iterate, token limits bound accumulated input and output, elapsed time includes queue and approval delays, and the dollar meter prices billed model and tool work. The harness shows the fraction used in each dimension while keeping the units visible, because ==the binding allowance is the control=={The dimension nearest its limit is the one the next admission decision actually negotiates with.}.
+
+The snapshot for the coding workload: 30 turns completed under allowances of 40 turns, 2 million effective tokens, 900 seconds, and \$3.50, with the clock at 460 seconds. The base prompt is 8,000 tokens, 1,500 tokens append per turn, and 200 output tokens emit per turn. That is 892,500 input tokens over the trajectory, 898,500 with output. At prices of \$3 per million uncached input, \$0.30 per million cached input, and \$15 per million output, the answer splits on prefix reuse. Under reuse, 841,000 of those input tokens bill as cached, the model charge is \$0.50, and the trajectory has used 75 percent of its turns, 51.1 percent of its time, 44.9 percent of its tokens, and 14.2 percent of its dollars. ==Turns lead=={the iteration cap binds first when repeated context is cheap.}. Billed entirely as uncached input the same tokens cost \$2.77, and dollars lead at 79.1 percent. The cache ratio is 5.5 times on identical work.
+
+Two cautions complete the picture. These rankings describe proximity at the snapshot, not safety: the next admission still needs a worst-case check in every relevant dimension, because a trajectory can be far from every average limit and one call from a hard one. And the reuse assumption is an operator decision, not a constant. Cross-domain cache isolation from the security chapter can revoke the cheap path entirely, flipping which allowance leads mid-trajectory.
+
+::fig[allowance-meter]
+
+### Where another model call still buys accepted repairs
+
+To choose a call ceiling for work like the r18 repair, measure when representative runs first meet independent task acceptance and what the whole cohort consumes. Including the failures, because extra calls spent on runs that never converge are part of the price of a higher ceiling. The distribution evidence comes from five published agent configurations on the same 500 repository-repair tasks. In every configuration, ==failed runs take more calls than accepted ones=={The right tail of the call distribution is mostly spend on attempts that will never be accepted.}, so a ceiling drawn from successful runs stops a disproportionate share of runs that would have failed anyway.
+
+The arithmetic of one candidate: a ceiling at the accepted runs' 90th percentile halts at most 10 percent of eventual successes but 15 to 31 percent of eventual failures across the five configurations. That asymmetry is the entire case for ceilings. But the percentile itself ranges from 46 to 101 calls across the five, and differs even between two agents built on the same model, at 82 and 101 calls, so ==no ceiling transfers between configurations=={The scaffold changes the distribution as much as the model does; borrowing a number imports someone else's workload.}. These percentiles are also post-hoc truncations of unconstrained runs, not enforced-policy trials: a ceiling the agent can see changes how it spends the calls before it.
+
+Confirmation needs enforced ceilings, and a computer-use benchmark supplies the shape of that evidence: five models at step limits of 15, 50, and 100 actions. Three of the five gain nothing from the last 50 steps, while the strongest gains 20 points between the lowest and highest ceiling. ==A generous fixed ceiling buys nothing for most configurations=={It still costs the extra spend of every run that uses it. The flat majority pays for the climber's progress.} and costs the extra spend of every run that uses it, while a tight one forfeits real successes for the configurations that convert steps into progress. The deployment question is therefore a vector, not a number: compare enforced budgets on matched representative tasks and measure verified acceptance, total resource use, and incomplete outcomes together.
+
+::fig[call-ceiling-distributions]
+
+### What single-turn compliance misses over a repair
+
+For instructions that must hold throughout a repair, the outcome that matters is compliance across the whole trajectory, not in any one turn. Suppose the chance of following an instruction on each relevant decision is 99 percent conditional on having followed it so far. Across the 30 decisions of the reference trajectory, the chance of holding throughout is 0.99 to the 30th power. ==74 percent, so a 26 percent break rate=={per-decision reliability compounds against you; near-perfect turns still yield a one-in-four trajectory failure.} Even though each individual decision looked nearly certain. The conditional-rate assumption is illustrative; real decisions get harder after compaction, retries, and long waits, which is exactly when compliance matters most.
+
+The engineering consequence reorders the defenses. A compliant proposal from the model is welcome, but the submission guarantee rests on every actual dispatch satisfying the recorded revision and approval checks. Rules the harness can verify mechanically at the dispatch boundary. Pinning the tested revision and sending only the approved verification bundle are harness-enforceable; hoping the model remembers a constraint through thirty turns of compaction is not. Test the guards separately from the model's tendency to propose well, because the two failure rates multiply different populations.
+
+### What the harness borrows from operating systems and networks
+
+The r18 trajectory assembles several established systems ideas into one control plane. Monitors motivate the serialized update to the control record. Guarded statecharts explain why READY gives the scheduler an opportunity to consider a call while the call still needs permission to proceed. Eligibility is not admission. Optimistic concurrency control lets a worker prepare outside the critical section and then check the record version before committing, which is what makes the stale-callback ordering safe. Escrow reserves scarce allowance ahead of settlement, and deficit round-robin carries service credit across rounds to accommodate unequal request sizes.
+
+Each idea invoices its cost in a concrete place. A held submission consumes elapsed time with the service degraded. A yielded test retains storage and a dollar reservation while the worker is gone. A serialized record update adds work at every guarded transition, and credit accumulation delays exactly the maintenance work it exists to protect. The harness earns those costs back in control it can verify: for r18 it can hold new work immediately, retain valid test evidence across pauses and worker yields, and establish afterward which dispatches, approvals, and charges were actually authorized. ==the audit trail is the product=={When the bill or the incident review arrives, the record is the only witness that was always awake.}.
+
+## The physics
+
+| Quantity | Value | Use |
+| --- | --- | --- |
+| Passive-wait boundary delay | 4,096 tokens × 21.075 ms ≈ 86.3 s | Justify streaming cancellation over end-of-reply checks. |
+| Escrow-held population | 6/hr × 2 hr = 12 trajectories; 12 × 512 MiB = 6 GiB retained | Price approval wait in memory, not tokens. |
+| Approval share of mitigation | 15 min of 30 min = 50 percent, service degraded throughout | Decide which remediation actions can pre-clear or auto-approve. |
+| Maintenance dispatch interval | 42,000 charge ÷ 8,000 credit/round = 5.25 rounds | Size scheduler credit ceilings and predict maintenance throughput. |
+| True admission headroom | \$3.50 − \$2.58 − \$0.50 − \$0.30 = \$0.12 < \$0.21 liability | Refuse calls the naive spend check would admit. |
+| Compaction fit target | input ≤ about 19,500 tokens | Set the compaction goal that makes the refused call admissible. |
+| Settlement value | \$0.10 unsettled ≈ 33,300 input tokens of capacity | Value prompt settlement over cosmetic output caps. |
+| Leading allowance with reuse | turns 75 percent > wall 51.1 > tokens 44.9 > dollars 14.2 | Pick which meter the next admission negotiates with first. |
+| Leading allowance without reuse | dollars 79.1 percent; charge ratio 5.5× on identical tokens | Price cache isolation decisions in allowance terms. |
+| Ceiling asymmetry | ≤10 percent of successes vs 15–31 percent of failures halted | Justify ceilings drawn from accepted-run distributions. |
+| Persistence decay | 0.99³⁰ ≈ 74 percent hold, 26 percent break | Convert per-turn compliance into trajectory-level expectation. |
+
+## Glossary
+
+- **Control plane**: the harness-owned layer that admits, tracks, and settles every operation; the only writer of the trajectory record.
+- **Turn**: one model-led chain of context assembly, generation, validation, guarded dispatch, observation, and assessment, however many dispatch boundaries it contains.
+- **Dispatch boundary**: a point immediately before a model or tool dispatch where continuation is rechecked against the record.
+- **Trajectory record**: the harness-owned state of task scope, lifecycle, control requests, grants, commitments, and live plan.
+- **Live plan**: the current step sequence for the active candidate revision, advanced only by harness-accepted evidence.
+- **Pending control hold**: a recorded operator request that blocks new admissions while in-flight work reaches a documented disposition.
+- **Observation eligibility**: the policy decision of whether settled evidence may enter a later context, separate from settlement itself.
+- **Approval escrow**: the frozen, immutable binding of a proposal to its task, version, contents, action, and expiry while a decision pends.
+- **Scheduling charge**: the full input count plus declared maximum output a call costs in scheduler credit, regardless of actual generation.
+- **Weighted deficit round-robin**: fair queueing that credits each class quantum-by-weight per round and carries unspent credit forward.
+- **Reservation**: a conservative charge held against the trajectory allowance for admitted-but-unsettled work.
+- **Settlement**: replacing a reservation with the final billed cost and releasing the unused amount.
+- **Prefix cache reuse**: billing shared prompt prefixes at the cached-input price, which decides whether turns or dollars lead the allowance meter.
+
+## → Ben's world
+
+This harness is a budgeted trajectory in the chapter's exact sense. A Devin session has a token ceiling, a wall-clock shape, turn boundaries where control passes back, and a finalization obligation. The report you owe at the end. Bounded-liability admission is what the session summary does implicitly: it reserves enough remaining capacity to write down what matters before the budget runs out. The sessions that end well are the ones that treat the last ten percent as already spent.
+
+The benchmark harness is the metering case study. Every model call carries a reservation against real money, results merge incrementally so a killed run cannot destroy completed work, and seeded records stay disclosed. That is settlement from usage evidence rather than assumed consumption. The benched agents are also the maintenance class in the scheduling sense: long batch workloads that must not starve the interactive work happening in the same terminal.
+
+The droplet approval pattern is escrow in production. Deployments hold their workspace leases while a human decision pends, and the harness hard-blocks destructive remote operations precisely because a client-side timeout says nothing about whether the remote mutation committed. Approval time is mitigation time: the 50 percent figure for the remediation agent is what co-locating four products on one box costs when something needs a decision fast.
+
+Prefix caching is not abstract here either. The study pipeline and benchmark traffic share commercial inference endpoints, so the cached-versus-uncached price ratio decides whether turns or dollars lead the allowance meter. In the chapter's example a 5.5 times cost swing on identical tokens.
+
+- Instrument one automation trajectory with the four-allowance meter and record which allowance actually binds first.
+- Compute the true headroom before your next batch of benchmark calls: settled spend, unsettled reservations, and a finalization reserve for the merge step.
+- Draw a candidate call ceiling from accepted-run distributions of your own harness history, then test whether failed runs really do sit to the right of it.
+- Queue one maintenance-class workload behind interactive sessions with explicit weights and measure whether either starves.
+- Practice honest escrow: when an approval is pending, account for everything the paused trajectory still holds open.
+
+## Open questions
+
+- Under representative streaming load, what are the tail latencies from pause receipt to actual generation stop across providers?
+- Which interactive and maintenance weights meet an interactive wait target under the real arrival mix?
+- How frequently do unavailable invoices or ambiguous cancel confirmations keep reservations open past their usefulness?
+- How does the joint distribution of approval delays and prefix-cache misses change which allowance leads across a fleet?
+- Which enforced call and dollar ceiling vectors preserve verified acceptance across heterogeneous scaffolds?
+- Which events most reduce instruction compliance conditional on prior compliance. Compaction, retries, waits, or handoffs?

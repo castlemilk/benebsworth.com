@@ -1,0 +1,32 @@
+[
+ {
+  "id": "working-set-dynamics",
+  "file": "context_working_set_dynamics.svg",
+  "title": "Working-Set Dynamics",
+  "caption": "The book's rendering of the working set as a bounded per-decision construction rather than a passive transcript. Our treatment prices the same partition: fixed roles against the observation share that grows."
+ },
+ {
+  "id": "staging-layout",
+  "file": "context_staging_layout.svg",
+  "title": "Root, Trunk, and Leaf",
+  "caption": "The book's staging layout ordered by change rate: stable root, evolving trunk, volatile leaf. The prefix-cache bill follows from where volatility lives \u2014 the 3.24x cost ratio is a layout decision."
+ },
+ {
+  "id": "compaction-sawtooth",
+  "file": "ch04_compaction_sawtooth.svg",
+  "title": "Compaction Sawtooth",
+  "caption": "The book's watermark schedule: length grows until the trigger, compaction resets to the target, and the cadence is the gap between them. A shallow target compacts four times as often for little extra headroom."
+ },
+ {
+  "id": "constraint-survival",
+  "file": "ch04_constraint_survival.svg",
+  "title": "Constraint Survival Across Compaction",
+  "caption": "The book's survival curve: per-round loss compounds over the horizon, and the protected-field check is what holds the floor. Our equation prices the same decay."
+ },
+ {
+  "id": "invalidation-graph",
+  "file": "ch04-invalidation-graph.svg",
+  "title": "Invalidation Propagation",
+  "caption": "The book's dependency view of a verified write: bound observations lose current-state authority and dependent conclusions are flagged for reassessment, without erasing historical truth."
+ }
+]

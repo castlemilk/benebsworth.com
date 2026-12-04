@@ -1,0 +1,7 @@
+## Build the point under the cursor
+
+A drawing tool gives you two anchors and two handles for a cubic segment. Lift the first handle by a unit and the middle of the curve rises by three eighths of a unit. You can calculate that fraction with a ruler and three rounds of midpoints.
+
+Three rounds of linear interpolation locate a point on it. At t = 0.5 the first handle has weight 3/8.
+
+[De Casteljau’s algorithm](https://pages.mtu.edu/~shene/COURSES/cs3621/NOTES/spline/Bezier/de-casteljau.html)

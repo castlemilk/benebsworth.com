@@ -1,0 +1,44 @@
+[
+ {
+  "id": "scaffold-spread-strip",
+  "title": "One model, many scaffolds",
+  "caption": "The same terminal-task benchmark scores Claude Opus 4.6 from 58.0 to 79.8 percent across 11 scaffolds, a 21.8 point spread against a median reported standard error near 2.7 points. The median spread across 16 frequently evaluated models is 13.6 points. A score therefore names a configuration, not a model.",
+  "file": "scaffold-spread-strip.svg"
+ },
+ {
+  "id": "four-verdict-record",
+  "title": "A targeted pass is not acceptance",
+  "caption": "Under the acceptance contract, every mandatory criterion carries its own verdict: pass, fail, pending, or unknown. A passed defect reproducer cannot substitute for regression or final accounting evidence. With no failures but two pending rows, the trial remains pending and stays in the denominator as a non-acceptance until evidence arrives.",
+  "file": "four-verdict-record.svg"
+ },
+ {
+  "id": "grading-boundary",
+  "title": "The artifact crosses; authority does not",
+  "caption": "The live agent works inside a single-use fixture while held-out tests, criteria, and the score store stay with a trusted controller outside its reach. The captured artifact crosses with a digest binding. Candidate code still executes in a limited runner during grading, so its output remains an untrusted observation rather than a verdict.",
+  "file": "grading-boundary.svg"
+ },
+ {
+  "id": "agreement-not-accuracy",
+  "title": "Agreement is not accuracy",
+  "caption": "Two judges that each pass 90 percent of reports independently agree on 82 percent by chance alone, with Cohen kappa exactly zero. Calibration needs independently assessed failures, including cases the grader rejected, because an audit of accepted outputs estimates failure among accepted rather than the false-acceptance rate.",
+  "file": "agreement-not-accuracy.svg"
+ },
+ {
+  "id": "paired-discordance",
+  "title": "Discordant pairs decide the comparison",
+  "caption": "In the worked 150-task comparison, the candidate wins 18 pairs and the baseline wins 12, a gain of 4.0 points. The method-10 interval runs from minus 3.2 to plus 11.1 points, so the candidate is neither superior nor noninferior at the declared 2 point tolerance. The release gate holds.",
+  "file": "paired-discordance.svg"
+ },
+ {
+  "id": "pass-quantifiers",
+  "title": "Availability and consistency diverge",
+  "caption": "At 90 percent acceptance per run, pass at 8 is effectively certain because at least one pool member passes, while pass to the 8 falls to 43 percent because every recurrence must pass. The deployment policy, not the benchmark habit, chooses the quantifier.",
+  "file": "pass-quantifiers.svg"
+ },
+ {
+  "id": "selection-costs",
+  "title": "Selection cost per accepted task",
+  "caption": "With a 40 percent single-candidate pass rate, cap 3, generation at 3 cents and checking at 1 cent, both policies reach 78.4 percent availability. Full batch generation costs 15.3 cents per accepted task; sequential stopping costs 10 cents because it starts only 1.96 candidates on average. Raising generator yield, not the cap, lowers the sequential cost.",
+  "file": "selection-costs.svg"
+ }
+]

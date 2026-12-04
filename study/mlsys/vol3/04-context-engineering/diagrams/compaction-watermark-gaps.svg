@@ -1,0 +1,12 @@
+<svg id="compaction-watermark-gaps" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328 232" class="study-fig-fit" role="img" aria-label="At a 92k trigger, a 47k target leaves 45k tokens of headroom and an 81k target leaves 11k" aria-labelledby="study-svg-compaction-watermark-gaps-title" aria-describedby="study-svg-compaction-watermark-gaps-desc">
+<style>.dark #compaction-watermark-gaps [fill="#182638"] { fill:#d8e2ec }
+.dark #compaction-watermark-gaps [stroke="#657486"] { stroke:#9fb0c4 }
+.dark #compaction-watermark-gaps [fill="#344f70"] { fill:#a8bedd }
+.dark #compaction-watermark-gaps [fill="#41638e"] { fill:#a8c0e0 }
+.dark #compaction-watermark-gaps [stroke="#41638e"] { stroke:#a8c0e0 }
+.dark #compaction-watermark-gaps [fill="#12594f"] { fill:#4fae9d }
+.dark #compaction-watermark-gaps [fill="#176b62"] { fill:#63b3a8 }
+.dark #compaction-watermark-gaps [stroke="#176b62"] { stroke:#63b3a8 }
+.dark #compaction-watermark-gaps [fill="#883d1d"] { fill:#f0956a }
+.dark #compaction-watermark-gaps [stroke="#883d1d"] { stroke:#f0956a }
+</style><desc id="study-svg-compaction-watermark-gaps-desc">Both reference cases use the same 92k trigger. The arrows show the number of input tokens that can accumulate after compaction before the request reaches that trigger. The shallow case compacts four times as often in the reference comparison.</desc><title id="study-svg-compaction-watermark-gaps-title">A deeper target gives the leaf more room to grow</title><g font-family="system-ui,sans-serif" fill="#182638" font-size="13"><text x="14" y="19" font-weight="700">Serialized input · thousands of tokens</text><path d="M14 45H314" stroke="#883d1d" stroke-width="1.5" stroke-dasharray="5 3"/><text x="14" y="39" fill="#883d1d">120k ceiling after output reserve</text><path d="M14 91H314" stroke="#657486"/><text x="14" y="84">92k trigger</text><path d="M73 164V95" stroke="#176b62" stroke-width="3"/><path d="M68 103l5-9 5 9" fill="#176b62"/><path d="M34 165H131" stroke="#176b62" stroke-width="2"/><text x="84" y="138" fill="#12594f">45k gap</text><text x="35" y="182">47k target</text><path d="M238 108V95" stroke="#41638e" stroke-width="3"/><path d="M233 103l5-9 5 9" fill="#41638e"/><path d="M188 109H287" stroke="#41638e" stroke-width="2"/><text x="248" y="101" fill="#344f70">11k gap</text><text x="190" y="128">81k target</text><text x="35" y="212" font-weight="700">12-turn cycle</text><text x="190" y="212" font-weight="700">4× as frequent</text></g></svg>

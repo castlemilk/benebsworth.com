@@ -24,6 +24,7 @@ export default async function ConceptsPage() {
   const terms = await Promise.all(
     [...grouped.values()].map(async (group) => ({
       term: group[0].term,
+      termHtml: await renderMarkdown(group[0].term),
       defHtml: await renderMarkdown(group[0].def),
       sources: group,
     })),
@@ -79,7 +80,7 @@ export default async function ConceptsPage() {
                         href={`${chapterHref({ volumeId: t.sources[0].volume, slug: t.sources[0].slug })}#glossary`}
                         className="underline-offset-4 hover:underline"
                       >
-                        {t.term}
+                        <span dangerouslySetInnerHTML={{ __html: t.termHtml }} />
                       </a>
                     </dt>
                     <dd className="text-sm leading-relaxed text-muted-foreground">

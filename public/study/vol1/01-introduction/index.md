@@ -4,7 +4,10 @@ source: "Machine Learning Systems, Vijay Janapa Reddi (Harvard CS249r), CC-BY-NC
 book_url: "https://mlsysbook.ai/vol1/01_introduction/01_introduction.html"
 canonical_url: "https://benebsworth.com/study/vol1/01-introduction/"
 ---
+
 # Study packet: Vol I, Ch 1: Introduction
+
+A voice-assistant model is 95% accurate in the lab. In the field its answer crosses a phone, a network and a datacenter, and arrives after the user has stopped waiting. Was the model wrong?
 
 Book: *Machine Learning Systems*, Vijay Janapa Reddi (mlsysbook.ai, CC-BY-NC-SA 4.0)
 Source: `study/cs249r_book/books/vol1/01_introduction/01_introduction.qmd`

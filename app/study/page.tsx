@@ -6,7 +6,7 @@ import { Breadcrumb } from '@/components/site/breadcrumb'
 import { getCourse, getProgressRows } from '@/lib/study/load'
 import type { ProgressRow } from '@/lib/study/load'
 import { CourseIndex } from '@/components/study/course-index'
-import { JsonLd, SITE_URL, breadcrumbLd } from '@/components/seo/json-ld'
+import { JsonLd, SITE_URL, breadcrumbLd, collectionPageLd } from '@/components/seo/json-ld'
 
 export const metadata: Metadata = {
   title: 'Study — Machine Learning Systems',
@@ -22,11 +22,21 @@ export default function StudyPage() {
   return (
     <>
       <JsonLd
-        data={breadcrumbLd([
-          { name: 'Home', url: `${SITE_URL}/` },
-          { name: 'Learning', url: `${SITE_URL}/learning/` },
-          { name: 'Machine Learning Systems', url: `${SITE_URL}/learning/ml-systems/` },
-        ])}
+        data={[
+          breadcrumbLd([
+            { name: 'Home', url: `${SITE_URL}/` },
+            { name: 'Learning', url: `${SITE_URL}/learning/` },
+            { name: 'Machine Learning Systems', url: `${SITE_URL}/learning/ml-systems/` },
+          ]),
+          collectionPageLd({
+            name: `${course.title} — study packets`,
+            description: 'Chapter notes, original diagrams, self-tests and generated audio overviews for Machine Learning Systems.',
+            url: `${SITE_URL}/learning/ml-systems/`,
+            items: course.volumes.flatMap((v) =>
+              v.chapters.filter((c) => c.hasPacket).map((c) => ({ name: c.title, url: `${SITE_URL}/study/${v.id}/${c.slug}/` })),
+            ),
+          }),
+        ]}
       />
       <SiteNav />
       <main id="main-content" className="mx-auto w-full max-w-6xl px-6 pb-20 sm:px-8">

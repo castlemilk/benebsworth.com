@@ -58,10 +58,10 @@ Live state is kept in `progress.md`; this file is the map, not the tracker.
 
 ## Volume III: Agentic ML Systems, in preparation (20 ch)
 
-- [ ] `vol3/01_introduction`: Introduction
-- [ ] `vol3/02_foundation_model`: The Foundation Model
-- [ ] `vol3/03_test_time_compute`: Test-Time Compute
-- [ ] `vol3/04_context_engineering`: Context Engineering
+- [P] `vol3/01_introduction`: Introduction · *The Evolution of Machine Learning Systems; From a Useful Proposal to an Accepted Task; The Stochastic Computer; The H·S·A Exposure Space; Invariant Closure; Reliability and Cost over a Horizon; Anatomy of a Repair Trajectory; Book Organization; Fallacies and Pitfalls*
+- [P] `vol3/02_foundation_model`: The Foundation Model · *One Turn of the Repair Loop; The Model Call Boundary; Tokenizing the Request; Autoregressive Generation; The Invocation Contract; Checking Candidate Outputs; Grammar-Guided Decoding; The Cost of a Model Call; Comparing Output Interfaces; Fallacies and Pitfalls*
+- [P] `vol3/03_test_time_compute`: Test-Time Compute · *Limits of a Single Response; Three Axes of Test-Time Compute; Selecting from a Candidate Pool; Verifying Candidates; Revising Candidate Plans; Bounded Search; Evaluating Deliberation Policies*
+- [P] `vol3/04_context_engineering`: Context Engineering · *Carrying a Repair Across Turns; The Working-Set Decision; Usable Working Context; Staging the Next Invocation; Context Compaction; Structured Progress Records; Context Invalidation; Evaluating Context Policies*
 - [ ] `vol3/05_kv_cache`: KV Cache Management
 - [ ] `vol3/06_long_term_memory`: Long-Term Memory
 - [ ] `vol3/07_tool_calling`: Tool Calling
@@ -70,14 +70,14 @@ Live state is kept in `progress.md`; this file is the map, not the tracker.
 - [ ] `vol3/10_agent_harness`: The Agent Harness
 - [ ] `vol3/11_durable_execution`: Durable Execution
 - [ ] `vol3/12_failure_recovery`: Failure Recovery
-- [ ] `vol3/13_evaluation`: Agent Evaluation
-- [ ] `vol3/14_agent_operations`: Operating Agents
-- [ ] `vol3/15_trajectory_curation`: Trajectory Curation
-- [ ] `vol3/16_fine_tuning`: Trajectory Fine-Tuning
-- [ ] `vol3/17_rlvr`: RL from Verifiable Rewards
-- [ ] `vol3/18_multi_agent`: Multi-Agent Coordination
-- [ ] `vol3/19_agent_economics`: Agent Economics
-- [ ] `vol3/20_conclusion`: Conclusion
+- [P] `vol3/13_evaluation`: Agent Evaluation · *The Evaluation Problem; The Task Acceptance Contract; Hermetic Evaluation Gyms; Grading Trajectories; Statistical Evaluation Rigor*
+- [P] `vol3/14_agent_operations`: Operating Agents · *From Offline Verdict to Live Operation; Distributed Trajectory Tracing; Trace Retention and Privacy; Incident Postmortems; Staged Releases; The Release Decision; Fallacies and Pitfalls*
+- [P] `vol3/15_trajectory_curation`: Trajectory Curation · *From Trajectory Records to a Training Corpus; Capability Gap Diagnosis; Task Fixture Design; Split Design; Staged Verifier Cascades; Recovery Demonstration Curation; The Self-Improvement Loop; Collection Pipeline Architecture; Trajectory Provenance Tracking; Case Study: Curating the Repair Record*
+- [P] `vol3/16_fine_tuning`: Trajectory Fine-Tuning · *Recovery Records as Training Data; Scope of Supervised Fine-Tuning; Serializing Trajectories; Observation Loss Masking; Batching Variable-Length Trajectories; Exposure Bias; Schema Robustness; Trajectory Preference Optimization; Policy Distillation; Parameter-Efficient Fine-Tuning; Evaluating a Fine-Tuned Agent; Case Study: Training the Repair Policy*
+- [P] `vol3/17_rlvr`: RL from Verifiable Rewards · *Learning from a Check; Foundations of Verifiable Rewards; Verifiable Rewards; Credit Across Turns; Group Relative Policy Optimization; Multi-Turn Agentic RL; Verifier Isolation; Training Pathologies; Environments and Rollouts; Case Study: Reinforcing the Repair Policy*
+- [P] `vol3/18_multi_agent`: Multi-Agent Coordination · *Splitting the Repair Agent's Work; The Delegation Trade-Off; Coordination Topologies; Typed Task Envelopes; Optimistic Concurrency Control; Correlated Ensemble Failures; Bounding In-Flight Work; Capability Delegation; Benchmarking Against a Single Agent*
+- [P] `vol3/19_agent_economics`: Agent Economics · *Cost per Accepted Task; Context Reuse and Retry Budgets; Critical-Path Latency; Model Cascades and Routing; Capacity for Trajectories; Spending Governance; Pricing the Choice of Architecture*
+- [P] `vol3/20_conclusion`: Conclusion · *Answers to the Three Questions; The Principles of the Book; One Incident Through the System; The Contract Behind the Incident; State and Evidence Across Boundaries; Execution, Settlement, and Recovery; Choosing a Remedy from the Evidence; Safety Cases Built on Evidence; Open Questions Within the Digital Boundary; Essential Complexity and the Specification Boundary; Fallacies and Pitfalls*
 
 ## Volume IV: Physical AI, in preparation (18 ch)
 

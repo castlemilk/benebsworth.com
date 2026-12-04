@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 521" role="img" aria-labelledby="study-svg-clean-worker-lifecycle-title" aria-describedby="study-svg-clean-worker-lifecycle-desc" class="study-fig-fit" font-family="system-ui, sans-serif">
+  <title id="study-svg-clean-worker-lifecycle-title">Warm admission without carrying a prior tenant forward</title>
+  <desc id="study-svg-clean-worker-lifecycle-desc">A clean restore supplies each new lease. A failed reset check removes the affected worker from circulation. Evaluation and training use the same boundary to preserve grader integrity. Restore clean baseline: Start from a pinned snapshot prepared before tenant code or secrets enter. Then Bind one task lease: Attach task identity, scoped grants, private writes, and bounded scratch. Then Run candidate and tests: Keep the grader outside candidate writes and export only reviewed artifacts. Then Retire the lease: Stop descendants, revoke grants, and discard mutable state. Then Verify reset: Check surviving resources and keep failures out of standby.</desc>
+  <g font-family="ui-monospace, monospace">
+  <rect x="3" y="3" width="338" height="94" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="27" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Restore clean baseline</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="47">Start from a pinned snapshot</tspan>
+    <tspan x="19" y="64">prepared before tenant code or</tspan>
+    <tspan x="19" y="81">secrets enter.</tspan></text>
+  <path d="M172 101v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="121" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="145" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Bind one task lease</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="165">Attach task identity, scoped grants,</tspan>
+    <tspan x="19" y="182">private writes, and bounded scratch.</tspan></text>
+  <path d="M172 202v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="222" width="338" height="94" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="246" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Run candidate and tests</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="266">Keep the grader outside candidate</tspan>
+    <tspan x="19" y="283">writes and export only reviewed</tspan>
+    <tspan x="19" y="300">artifacts.</tspan></text>
+  <path d="M172 320v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="340" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="364" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Retire the lease</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="384">Stop descendants, revoke grants, and</tspan>
+    <tspan x="19" y="401">discard mutable state.</tspan></text>
+  <path d="M172 421v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="441" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="465" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Verify reset</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="485">Check surviving resources and keep</tspan>
+    <tspan x="19" y="502">failures out of standby.</tspan></text>
+  </g>
+</svg>

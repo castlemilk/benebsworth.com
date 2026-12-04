@@ -1,0 +1,23 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Every repeated pair is a screw": {
+      "figure": "./alpha-helix.webp",
+      "teaches": "See that identical residues stack as one screw: count 3.62 residues inside the amber turn and read its 5.64 Å height.",
+      "source": "Model lib/lab/spatial/models/backbone-helix.ts with Engh & Huber (1991) geometry, https://doi.org/10.1107/S0108767391001071"
+    },
+    "Residues per turn in closed form": {
+      "figure": "./torsion-map.svg",
+      "teaches": "Read lines of equal residues per turn as diagonals of constant φ + ψ and locate the α-helix among them.",
+      "source": "Equation 3, after Miyazawa (1961), https://doi.org/10.1002/pol.1961.1205516121"
+    },
+    "Why 3.6 and not 3 or 4": {
+      "figure": "./alpha-wheel.webp",
+      "teaches": "Compare a wheel that never closes (99.4° steps) with the triangle of the 3₁₀ preset.",
+      "source": "Pauling, Corey & Branson (1951), https://doi.org/10.1073/pnas.37.4.205"
+    },
+    "What the model leaves out": {
+      "proseOnly": "A list of omitted physics; the steric map belongs to Ramachandran et al. (1963) and is not computed here."
+    }
+  }
+}

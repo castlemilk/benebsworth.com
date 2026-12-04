@@ -1,0 +1,56 @@
+[
+  {
+    "id": "accepted-set-and-tampering-runs",
+    "title": "Who enters the accepted set",
+    "caption": "The illustrative bar divides 1,003.52 expected positive judgments into true and false accepts. The METR lines count runs with observed scoring-script tampering among runs with an editable scoring script, within each stated evaluation or condition.",
+    "file": "accepted-set-and-tampering-runs.svg"
+  },
+  {
+    "id": "debugger-continuation-values",
+    "title": "Passes before and after the debugger turn",
+    "caption": "The illustrative fork sets use the same continuation policy with independent draws. The observed 0.55 gain clears the approximate 0.32 resolution threshold for these sample sizes.",
+    "file": "debugger-continuation-values.svg"
+  },
+  {
+    "id": "repair-group-signed-coefficients",
+    "title": "One repair pass, three signed coefficients",
+    "caption": "The completed repair group has mean 0.333333 and population dispersion 0.471405. The signed distances from zero show the scalar assigned to every sampled token in each trial.",
+    "file": "repair-group-signed-coefficients.svg"
+  },
+  {
+    "id": "rollouts-per-informative-group",
+    "title": "Cost per group with reward contrast",
+    "caption": "These are expectations under illustrative independent rollouts. The two 5% rows change group size. The 50% row changes the task mixture while keeping eight attempts per task.",
+    "file": "rollouts-per-informative-group.svg"
+  },
+  {
+    "id": "saved-prefixes-around-compaction",
+    "title": "Compaction changes a later input",
+    "caption": "The schematic shows the recorded inputs and outputs of two calls in rl_trial_01. The turn 4 summary cannot recover the input IDs that conditioned the turn 2 patch.",
+    "file": "saved-prefixes-around-compaction.svg"
+  },
+  {
+    "id": "source-diff-to-protected-verdict",
+    "title": "The source diff crosses the assessment boundary",
+    "caption": "The controller applies the admitted diff to a fresh fixture and writes the authoritative repair_accept_v1 verdict. Candidate execution cannot access the protected tests or the verdict store.",
+    "file": "source-diff-to-protected-verdict.svg"
+  },
+  {
+    "id": "positive-clip-versus-probability-ceiling",
+    "title": "Where a positive token meets the upper clip",
+    "caption": "Illustrative ε=0.2. The clip threshold is 1.2 times behavior probability. The dashed segment lies beyond the feasible probability ceiling.",
+    "file": "positive-clip-versus-probability-ceiling.svg"
+  },
+  {
+    "id": "slot-barrier-and-policy-lag",
+    "title": "Slot reservations and policy freshness run on different clocks",
+    "caption": "The upper panel shows how the illustrative synchronous cohort strands about 65% of its reserved slot time. The lower panel shows the illustrative admission decisions at policy lags 1, 2, and 4.",
+    "file": "slot-barrier-and-policy-lag.svg"
+  },
+  {
+    "id": "repair-update-to-release-gate",
+    "title": "Evidence gates from repair attempts to production",
+    "caption": "The passing coefficient is relative evidence within an eligible group, not a guarantee of production readiness.",
+    "file": "repair-update-to-release-gate.svg"
+  }
+]

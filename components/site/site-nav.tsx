@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, X } from 'lucide-react'
+import { Menu, Waypoints, X } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme/theme-toggle'
 import { SiteSearch } from '@/components/search/site-search'
 import { cn } from '@/lib/utils'
@@ -106,6 +106,7 @@ export function SiteNav() {
                   aria-current={isActive ? (pathname === href || pathname === prefix ? 'page' : 'location') : undefined}
                   className={cn(styles.navLink, isActive && styles.active)}
                 >
+                  {prefix === '/knowledge' && <Waypoints size={14} aria-hidden />}
                   {label}
                 </Link>
               )
@@ -134,7 +135,7 @@ export function SiteNav() {
           aria-label="Primary"
           className={styles.mobileNav}
         >
-          <ul className="flex flex-col">
+          <ul className={styles.mobileLinks}>
             {navLinks.map(({ href, label, prefix }) => {
               const isActive = pathname === prefix || pathname.startsWith(`${prefix}/`) || (prefix === '/learning' && (pathname === '/study' || pathname.startsWith('/study/')))
               return (
@@ -145,7 +146,8 @@ export function SiteNav() {
                     onClick={closeMenu}
                     className={cn(styles.mobileLink, isActive && styles.active)}
                   >
-                    {label}
+                    {prefix === '/knowledge' && <Waypoints size={14} aria-hidden />}
+                  {label}
                   </Link>
                 </li>
               )

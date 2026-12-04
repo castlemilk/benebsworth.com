@@ -4,7 +4,10 @@ source: "Machine Learning Systems, Vijay Janapa Reddi (Harvard CS249r), CC-BY-NC
 book_url: "https://mlsysbook.ai/vol1/06_nn_architectures/06_nn_architectures.html"
 canonical_url: "https://benebsworth.com/study/vol1/06-nn-architectures/"
 ---
+
 # Neural Network Architectures: Study Packet
+
+A camera frame, a prompt and a click reach the same accelerator in the same millisecond. One saturates the arithmetic, one starves it, one never reaches arithmetic at all. The silicon is identical — what differs?
 
 *Working through Machine Learning Systems (Reddi, Harvard CS249r, mlsysbook.ai, CC-BY-NC-SA 4.0).
 Chapter 6 of Volume I: inductive bias as a contract with physics, every family lowering onto GEMM, the two regimes of a transformer, and the embedding capacity wall.*
@@ -150,12 +153,56 @@ $$
 
 **Dense GEMM vs attention MACs per block, by context length**
 
-| Context length (tokens) | Dense GEMMs (projections + FFN) | Attention products (QK^T and score·V) |
+| Context length (tokens) | dense GEMMs | attention |
 |---|---|---|
-| 1K | 31.5 | 3.4 |
-| 4K | 125.8 | 53.7 |
-| 8K | 251.7 | 214.7 |
-| 16K | 503.3 | 858.9 |
+| 512 | 15.73 | 0.84 |
+| 568 | 17.45 | 1.03 |
+| 629 | 19.32 | 1.27 |
+| 698 | 21.44 | 1.56 |
+| 774 | 23.78 | 1.92 |
+| 858 | 26.36 | 2.36 |
+| 951 | 29.21 | 2.89 |
+| 1055 | 32.41 | 3.56 |
+| 1169 | 35.91 | 4.37 |
+| 1297 | 39.84 | 5.38 |
+| 1438 | 44.18 | 6.62 |
+| 1594 | 48.97 | 8.13 |
+| 1767 | 54.28 | 9.99 |
+| 1959 | 60.18 | 12.28 |
+| 2172 | 66.72 | 15.1 |
+| 2409 | 74 | 18.57 |
+| 2671 | 82.05 | 22.83 |
+| 2961 | 90.96 | 28.06 |
+| 3283 | 100.85 | 34.49 |
+| 3640 | 111.82 | 42.4 |
+| 4036 | 123.99 | 52.13 |
+| 4475 | 137.47 | 64.08 |
+| 4962 | 152.43 | 78.79 |
+| 5501 | 168.99 | 96.84 |
+| 6099 | 187.36 | 119.03 |
+| 6763 | 207.76 | 146.36 |
+| 7498 | 230.34 | 179.9 |
+| 8314 | 255.41 | 221.19 |
+| 9218 | 283.18 | 271.91 |
+| 10220 | 313.96 | 334.23 |
+| 11332 | 348.12 | 410.93 |
+| 12564 | 385.97 | 505.13 |
+| 13930 | 427.93 | 620.94 |
+| 15445 | 474.47 | 763.35 |
+| 17125 | 526.08 | 938.45 |
+| 18988 | 583.31 | 1153.74 |
+| 21052 | 646.72 | 1418.2 |
+| 23342 | 717.07 | 1743.52 |
+| 25880 | 795.03 | 2143.28 |
+| 28695 | 881.51 | 2634.89 |
+| 31816 | 977.39 | 3239.23 |
+| 35276 | 1083.68 | 3982.07 |
+| 39112 | 1201.52 | 4895.2 |
+| 43365 | 1332.17 | 6017.67 |
+| 48081 | 1477.05 | 7397.7 |
+| 53310 | 1637.68 | 9094.26 |
+| 59108 | 1815.8 | 11180.02 |
+| 65536 | 2013.27 | 13743.9 |
 
 *Packet-owned computation from the block MAC account for a GPT-2 XL-shaped model (width 1,600, FFN 4x): projections+FFN cost 12·S·d^2 MACs and the two attention products cost 2·S^2·d. Attention is a minority below a few thousand tokens, reaches parity at S = 6d ≈ 9,600, and dominates at 16K - the crossover equation plotted. This counts arithmetic only; materialized score storage is the separate quadratic term tiled kernels avoid.*
 
@@ -196,13 +243,56 @@ $$
 
 **KV cache per request vs context (GPT-2 XL, FP16)**
 
-| Context length (tokens) | KV cache (GB) |
-|---|---|
-| 1K | 0.31 |
-| 4K | 1.23 |
-| 10K | 3.07 |
-| 32K | 9.83 |
-| 128K | 39.3 |
+| Context length (tokens) | weights · flat | KV cache |
+|---|---|---|
+| 512 | 3 | 0.1573 |
+| 576 | 3 | 0.1769 |
+| 648 | 3 | 0.1991 |
+| 729 | 3 | 0.2239 |
+| 821 | 3 | 0.2522 |
+| 924 | 3 | 0.2839 |
+| 1039 | 3 | 0.3192 |
+| 1169 | 3 | 0.3591 |
+| 1316 | 3 | 0.4043 |
+| 1481 | 3 | 0.455 |
+| 1666 | 3 | 0.5118 |
+| 1875 | 3 | 0.576 |
+| 2109 | 3 | 0.6479 |
+| 2373 | 3 | 0.729 |
+| 2671 | 3 | 0.8205 |
+| 3005 | 3 | 0.9231 |
+| 3381 | 3 | 1.0386 |
+| 3805 | 3 | 1.1689 |
+| 4281 | 3 | 1.3151 |
+| 4817 | 3 | 1.4798 |
+| 5421 | 3 | 1.6653 |
+| 6099 | 3 | 1.8736 |
+| 6863 | 3 | 2.1083 |
+| 7723 | 3 | 2.3725 |
+| 8690 | 3 | 2.6696 |
+| 9778 | 3 | 3.0038 |
+| 11002 | 3 | 3.3798 |
+| 12380 | 3 | 3.8031 |
+| 13930 | 3 | 4.2793 |
+| 15675 | 3 | 4.8154 |
+| 17638 | 3 | 5.4184 |
+| 19846 | 3 | 6.0967 |
+| 22332 | 3 | 6.8604 |
+| 25128 | 3 | 7.7193 |
+| 28275 | 3 | 8.6861 |
+| 31816 | 3 | 9.7739 |
+| 35800 | 3 | 10.9978 |
+| 40283 | 3 | 12.3749 |
+| 45327 | 3 | 13.9245 |
+| 51003 | 3 | 15.6681 |
+| 57390 | 3 | 17.6302 |
+| 64577 | 3 | 19.8381 |
+| 72663 | 3 | 22.3221 |
+| 81762 | 3 | 25.1173 |
+| 92001 | 3 | 28.2627 |
+| 103522 | 3 | 31.802 |
+| 116485 | 3 | 35.7842 |
+| 131072 | 3 | 40.2653 |
 
 *Packet-owned computation from the KV-cache formula: 48 layers x 2 tensors x 1,600 wide x 2 bytes = ~307 KB per token per request. The cache is negligible at prompt scale, crosses the ~3 GB FP16 weight footprint near ten thousand tokens, and keeps climbing linearly - multiply again by concurrent requests. Weights stay flat; the cache is the moving term in decode memory.*
 

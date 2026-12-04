@@ -4,7 +4,10 @@ source: "Machine Learning Systems, Vijay Janapa Reddi (Harvard CS249r), CC-BY-NC
 book_url: "https://mlsysbook.ai/vol1/07_frameworks/07_frameworks.html"
 canonical_url: "https://benebsworth.com/study/vol1/07-frameworks/"
 ---
+
 # ML Frameworks: Study Packet
+
+Decoding one token reads 3 GB of weights in about 0.9 milliseconds of device time. In eager mode the framework needs 8.6 ms of host time just to launch the work. The model did not change — what did?
 
 *Working through Machine Learning Systems (Reddi, Harvard CS249r, mlsysbook.ai, CC-BY-NC-SA 4.0).
 Chapter 7 of Volume I: the three problems every framework must solve, the dispatch overhead law, reverse mode as a recorded program, and why the operator surface decides what can be deployed.*

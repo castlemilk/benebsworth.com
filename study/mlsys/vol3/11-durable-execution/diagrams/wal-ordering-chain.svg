@@ -1,0 +1,18 @@
+<svg id="wal-ordering-chain" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" class="study-fig-fit" role="img" aria-label="A five stage chain validate, admit, intent ack, dispatch, evidence; a crash before the ack means never dispatched, after the ack but before evidence means in doubt" aria-labelledby="wal--t"><style>.dark #wal-ordering-chain [fill="#202d3a"] { fill:#d7e2ef }
+.dark #wal-ordering-chain [stroke="#202d3a"] { stroke:#d7e2ef }
+.dark #wal-ordering-chain [fill="#236358"] { fill:#74cdb0 }
+.dark #wal-ordering-chain [stroke="#236358"] { stroke:#74cdb0 }
+.dark #wal-ordering-chain [fill="#49637a"] { fill:#9db4c8 }
+.dark #wal-ordering-chain [stroke="#49637a"] { stroke:#9db4c8 }
+.dark #wal-ordering-chain [fill="#8699aa"] { fill:#8ba0b3 }
+.dark #wal-ordering-chain [stroke="#8699aa"] { stroke:#8ba0b3 }
+.dark #wal-ordering-chain [fill="#984720"] { fill:#d98b5f }
+.dark #wal-ordering-chain [stroke="#984720"] { stroke:#d98b5f }
+.dark #wal-ordering-chain [fill="#f4f7fa"] { fill:#161e26 }
+.dark #wal-ordering-chain [stroke="#f4f7fa"] { stroke:#161e26 }</style><title id="wal--t">Crash position determines what recovery may conclude</title><rect width="340" height="190" rx="10" fill="#f4f7fa"/>
+<rect x="24" y="52" width="52" height="22" rx="4" fill="none" stroke="#49637a" stroke-width="1.5"/><text x="50" y="66" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#49637a">validate</text><path d="M76 h12" stroke="#8699aa" stroke-width="1.5"/><rect x="88" y="52" width="52" height="22" rx="4" fill="none" stroke="#49637a" stroke-width="1.5"/><text x="114" y="66" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#49637a">admit</text><path d="M140 h12" stroke="#8699aa" stroke-width="1.5"/><rect x="152" y="52" width="52" height="22" rx="4" fill="none" stroke="#236358" stroke-width="1.5"/><text x="178" y="66" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#236358">intent ack</text><path d="M204 h12" stroke="#8699aa" stroke-width="1.5"/><rect x="216" y="52" width="52" height="22" rx="4" fill="none" stroke="#984720" stroke-width="1.5"/><text x="242" y="66" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#984720">dispatch</text><path d="M268 h12" stroke="#8699aa" stroke-width="1.5"/><rect x="280" y="52" width="52" height="22" rx="4" fill="none" stroke="#49637a" stroke-width="1.5"/><text x="306" y="66" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#49637a">evidence</text>
+<path d="M178 82v16" stroke="#984720" stroke-width="1.5" stroke-dasharray="3 2"/><text x="182" y="94" font-family="sans-serif" font-size="8" fill="#984720">crash before ack: never dispatched</text>
+<path d="M240 82v26" stroke="#984720" stroke-width="1.5" stroke-dasharray="3 2"/><text x="330" y="112" text-anchor="end" font-family="sans-serif" font-size="8" fill="#984720">after ack, before evidence: in doubt</text>
+<text x="24" y="30" font-family="sans-serif" font-size="10" fill="#202d3a">write-ahead ordering constrains what a crash can mean</text>
+<text x="24" y="146" font-family="sans-serif" font-size="10" fill="#49637a">durable intent = permission, not obligation:</text>
+<text x="24" y="162" font-family="sans-serif" font-size="10" fill="#49637a">the dispatch-time recheck can still withhold</text></svg>

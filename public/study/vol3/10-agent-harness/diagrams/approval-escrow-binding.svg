@@ -1,0 +1,16 @@
+<svg id="approval-escrow-binding" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" class="study-fig-fit" role="img" aria-label="The frozen proposal binds task, version, contents, action and expiry; withdrawal and expiry cannot authorize, and dispatch rechecks follow approval" aria-labelledby="ae-t"><style>.dark #approval-escrow-binding [fill="#202d3a"] { fill:#d7e2ef }
+.dark #approval-escrow-binding [stroke="#202d3a"] { stroke:#d7e2ef }
+.dark #approval-escrow-binding [fill="#236358"] { fill:#74cdb0 }
+.dark #approval-escrow-binding [stroke="#236358"] { stroke:#74cdb0 }
+.dark #approval-escrow-binding [fill="#394d8b"] { fill:#93a8dd }
+.dark #approval-escrow-binding [stroke="#394d8b"] { stroke:#93a8dd }
+.dark #approval-escrow-binding [fill="#49637a"] { fill:#9db4c8 }
+.dark #approval-escrow-binding [stroke="#49637a"] { stroke:#9db4c8 }
+.dark #approval-escrow-binding [fill="#984720"] { fill:#d98b5f }
+.dark #approval-escrow-binding [stroke="#984720"] { stroke:#d98b5f }
+.dark #approval-escrow-binding [fill="#dfebe7"] { fill:#223129 }
+.dark #approval-escrow-binding [stroke="#dfebe7"] { stroke:#223129 }
+.dark #approval-escrow-binding [fill="#e4edf4"] { fill:#232e3a }
+.dark #approval-escrow-binding [stroke="#e4edf4"] { stroke:#232e3a }
+.dark #approval-escrow-binding [fill="#f4f7fa"] { fill:#161e26 }
+.dark #approval-escrow-binding [stroke="#f4f7fa"] { stroke:#161e26 }</style><title id="ae-t">Escrow binds the decision to one immutable proposal</title><rect width="340" height="190" rx="10" fill="#f4f7fa"/><rect x="20" y="24" width="130" height="54" rx="8" fill="#e4edf4" stroke="#394d8b"/><text x="85" y="46" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#202d3a">frozen proposal</text><text x="85" y="63" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#49637a">patch digest · revision r18 · expiry</text><rect x="200" y="24" width="120" height="54" rx="8" fill="#e4edf4" stroke="#394d8b"/><text x="260" y="46" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#202d3a">reviewer decision</text><text x="260" y="63" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#49637a">authenticated · version-checked</text><path d="M150 51h50" stroke="#394d8b" stroke-width="2.5" marker-end="url()"/><path d="M150 48h46" stroke="#394d8b" stroke-width="2.5"/><path d="M196 44l8 4-8 4" fill="none" stroke="#394d8b" stroke-width="2.5"/><rect x="100" y="108" width="140" height="40" rx="8" fill="#dfebe7" stroke="#236358"/><text x="170" y="124" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#202d3a">dispatch rechecks</text><text x="170" y="139" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#49637a">freshness · credentials · preconditions · budget</text><path d="M260 78v22l-82 8" fill="none" stroke="#236358" stroke-width="2.5"/><path d="M179 104l-9 7 11 3" fill="none" stroke="#236358" stroke-width="2.5"/><g font-family="sans-serif" font-size="11" fill="#984720"><text x="24" y="92">withdrawn or expired:</text><text x="24" y="105">no power to resume or submit</text></g><text x="170" y="176" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#49637a">12 held repair trajectories × 512 MiB = 6 GiB of escrowed memory</text></svg>

@@ -91,6 +91,13 @@ enum ChartKind {
   // (movement/compute/overhead) with a single baseline value each; the UI adds
   // a compute-rate slider and derives sequential/overlapped scenarios.
   IRON_LAW_EXPLORER = 3;
+  // Continuous numeric x/y relationship: crossover curves, scaling laws,
+  // growth-collapse relationships. x_points are numeric strings, densely
+  // sampled; log scales available on both axes; markers annotate crossings.
+  XY = 4;
+  // Vertical grouped columns for independent quantities across categories —
+  // rates or measurements that are NOT additive and must never stack.
+  BAR_GROUPED = 5;
 }
 
 message ChartSeries {
@@ -100,6 +107,13 @@ message ChartSeries {
   repeated double values = 4; // parallel to StudyChart.x_points
 }
 
+// A vertical reference annotation on an XY chart: a crossover, threshold or
+// operating point, drawn as a dashed line at x with a small label.
+message ChartMarker {
+  double x = 1;      // x position in data units
+  string label = 2;  // short annotation, e.g. "S = 6d crossover"
+}
+
 message StudyChart {
   string id = 1;
   ChartKind kind = 2;
@@ -107,9 +121,13 @@ message StudyChart {
   string caption = 4;  // markdown
   string x_label = 5;
   string y_label = 6;
-  repeated string x_points = 7;  // ISO dates (LINE) or category names (BAR_STACKED);
+  repeated string x_points = 7;  // ISO dates (LINE), category names (BAR_STACKED),
+                                 // numeric strings densely sampled (XY);
                                  // single baseline label for IRON_LAW_EXPLORER
   repeated ChartSeries series = 8;
+  string x_scale = 9;            // "linear" (default) or "log" — XY only
+  string y_scale = 10;           // "linear" (default) or "log" — XY only
+  repeated ChartMarker markers = 11; // crossover/reference annotations — XY only
 }
 
 message StudySection {

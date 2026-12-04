@@ -38,6 +38,17 @@ $$
 
 The false positive rates diverge further, 55 percent for group A against 20 percent for group B, because approval composition differs across the groups. Three families of criteria are now in tension. Demographic parity wants equal selection rates. Equalized odds and equality of opportunity want equal error rates conditional on outcomes. Calibration wants the score to mean the same thing within each group.
 
+
+**Worked example: three rates by group**
+
+| rate | Group A | Group B |
+|---|---|---|
+| approval | 70 | 40 |
+| TPR | 89 | 60 |
+| FPR | 55 | 20 |
+
+*Approval rate, true positive rate, and false positive rate for the two hundred-applicant scenario. The three criteria diverge because approval composition differs.*
+
 **Eq 3 · Score-balance impossibility**
 $$
 \mathrm{calib}_{a}=\mathrm{calib}_{b}\;\wedge\;\mathbb{E}[s\mid Y{=}1,a]=\mathbb{E}[s\mid Y{=}1,b]\;\wedge\;\mathbb{E}[s\mid Y{=}0,a]=\mathbb{E}[s\mid Y{=}0,b]\;\Rightarrow\;\text{impossible}
@@ -241,16 +252,6 @@ $$
 *When outputs shape the data the next generation trains on, bias is a feedback state with positive gain. Unconstrained retraining amplifies; breaking the loop requires intervening on data collection, not just the model.*
 
 ## Charts
-
-**Worked example: three rates by group**
-
-| rate | Group A | Group B |
-|---|---|---|
-| approval | 70 | 40 |
-| TPR | 89 | 60 |
-| FPR | 55 | 20 |
-
-*Approval rate, true positive rate, and false positive rate for the two hundred-applicant scenario. The three criteria diverge because approval composition differs.*
 
 **Inline explanation cost**
 

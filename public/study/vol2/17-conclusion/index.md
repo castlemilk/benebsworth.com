@@ -94,14 +94,110 @@ $$
 
 **Fan-out tail exposure by leaf count**
 
-| leaves in fan-out | tail-hit probability |
+| Leaves in fan-out | tail-hit prob. |
 |---|---|
-| 1 leaf | 1 |
-| 10 leaves | 9.6 |
-| 50 leaves | 39.5 |
-| 100 leaves | 63.4 |
+| 1 | 0.01 |
+| 2 | 0.0199 |
+| 3 | 0.0297 |
+| 4 | 0.0394 |
+| 5 | 0.049 |
+| 6 | 0.0585 |
+| 7 | 0.0679 |
+| 8 | 0.0773 |
+| 9 | 0.0865 |
+| 10 | 0.0956 |
+| 11 | 0.1047 |
+| 12 | 0.1136 |
+| 13 | 0.1225 |
+| 14 | 0.1313 |
+| 15 | 0.1399 |
+| 16 | 0.1485 |
+| 17 | 0.1571 |
+| 18 | 0.1655 |
+| 19 | 0.1738 |
+| 20 | 0.1821 |
+| 21 | 0.1903 |
+| 22 | 0.1984 |
+| 23 | 0.2064 |
+| 24 | 0.2143 |
+| 25 | 0.2222 |
+| 26 | 0.23 |
+| 27 | 0.2377 |
+| 28 | 0.2453 |
+| 29 | 0.2528 |
+| 30 | 0.2603 |
+| 31 | 0.2677 |
+| 32 | 0.275 |
+| 33 | 0.2823 |
+| 34 | 0.2894 |
+| 35 | 0.2966 |
+| 36 | 0.3036 |
+| 37 | 0.3106 |
+| 38 | 0.3174 |
+| 39 | 0.3243 |
+| 40 | 0.331 |
+| 41 | 0.3377 |
+| 42 | 0.3443 |
+| 43 | 0.3509 |
+| 44 | 0.3574 |
+| 45 | 0.3638 |
+| 46 | 0.3702 |
+| 47 | 0.3765 |
+| 48 | 0.3827 |
+| 49 | 0.3889 |
+| 50 | 0.395 |
+| 51 | 0.401 |
+| 52 | 0.407 |
+| 53 | 0.413 |
+| 54 | 0.4188 |
+| 55 | 0.4246 |
+| 56 | 0.4304 |
+| 57 | 0.4361 |
+| 58 | 0.4417 |
+| 59 | 0.4473 |
+| 60 | 0.4528 |
+| 61 | 0.4583 |
+| 62 | 0.4637 |
+| 63 | 0.4691 |
+| 64 | 0.4744 |
+| 65 | 0.4797 |
+| 66 | 0.4849 |
+| 67 | 0.49 |
+| 68 | 0.4951 |
+| 69 | 0.5002 |
+| 70 | 0.5052 |
+| 71 | 0.5101 |
+| 72 | 0.515 |
+| 73 | 0.5199 |
+| 74 | 0.5247 |
+| 75 | 0.5294 |
+| 76 | 0.5341 |
+| 77 | 0.5388 |
+| 78 | 0.5434 |
+| 79 | 0.548 |
+| 80 | 0.5525 |
+| 81 | 0.557 |
+| 82 | 0.5614 |
+| 83 | 0.5658 |
+| 84 | 0.5701 |
+| 85 | 0.5744 |
+| 86 | 0.5787 |
+| 87 | 0.5829 |
+| 88 | 0.5871 |
+| 89 | 0.5912 |
+| 90 | 0.5953 |
+| 91 | 0.5993 |
+| 92 | 0.6033 |
+| 93 | 0.6073 |
+| 94 | 0.6112 |
+| 95 | 0.6151 |
+| 96 | 0.619 |
+| 97 | 0.6228 |
+| 98 | 0.6265 |
+| 99 | 0.6303 |
+| 100 | 0.634 |
 
-*Probability of hitting at least one slow leaf when every leaf is fast at its own ninety-ninth percentile. Exposure is structural and grows with the fan-out.*
+*Probability of hitting at least one slow leaf when every leaf is fast at its own ninety-ninth percentile: ~10% at 10 leaves, ~39% at 50, ~63% at 100. Exposure is structural and grows with the fan-out.*
 
 A request fanning out to a hundred leaf servers, each fast at its ninety-ninth percentile, still hits a slow leaf roughly sixty-three percent of the time. Neither fact is a defect anyone introduced. They are what the structure costs, and they are why headroom, hedging, and the straggler-tolerant schedule are line items rather than luxuries.
 

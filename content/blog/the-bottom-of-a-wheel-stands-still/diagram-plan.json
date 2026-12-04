@@ -1,0 +1,13 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Give the paint two motions": {
+      "figure": "./hero.webp",
+      "teaches": "A rolling axle travels one circumference per turn.",
+      "source": "https://mathworld.wolfram.com/Cycloid.html"
+    },
+    "A pin that briefly reverses": {
+      "proseOnly": "A point beyond the rim briefly travels backwards. The worked example uses the equations beside the text."
+    }
+  }
+}

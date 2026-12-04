@@ -1,7 +1,7 @@
 [
  {
   "id": "fairness-worked-example",
-  "kind": "BAR_STACKED",
+  "kind": "BAR_GROUPED",
   "title": "Worked example: three rates by group",
   "caption": "Approval rate, true positive rate, and false positive rate for the two hundred-applicant scenario. The three criteria diverge because approval composition differs.",
   "xLabel": "rate",

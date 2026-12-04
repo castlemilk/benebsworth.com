@@ -1,0 +1,61 @@
+---
+title: "Two counts tie a trefoil"
+date: "2026-12-01T00:00:00.000Z"
+description: "Follow a single strand around a torus and count its turns in two directions."
+labels: maths,topology,curves
+draft: true
+release: false
+heroImage: /blog/two-counts-tie-a-trefoil/hero.webp
+takeaways:
+  - "A torus admits two independent directions of travel."
+  - "The trefoil in this model makes two large laps and three tube turns."
+  - "Coprime counts keep the trace from closing early."
+---
+
+Follow a stripe along a doughnut. One count tells you how often you pass the counter in front of the shop. Another tells you how often the stripe disappears underneath the doughnut and climbs back on top. Keep both counts and you can describe a trefoil with two integers.
+
+## Walk both directions at once
+
+The model uses one angle around the hole and another around the tube. As the timeline advances from zero to one full turn, the first angle takes two full turns. Set the other count to three.
+
+<Equation id="eqn:torus-winding-1" number="1" caption="Two independent angles locate the strand on the torus." latex="\alpha=2t,\qquad \beta=qt">
+
+$$
+\alpha=2t,\qquad \beta=qt
+$$
+
+</Equation>
+
+<Equation id="eqn:torus-winding-2" number="2" caption="A tube of radius r surrounds a central ring of radius R." latex="\rho=R+r\cos\beta,\qquad y=r\sin\beta">
+
+$$
+\rho=R+r\cos\beta,\qquad y=r\sin\beta
+$$
+
+</Equation>
+
+
+The violet hoops mark fixed sections of the tube. The strand moves around them as it travels from one hoop to the next. Turn the camera until two cyan sections appear to cross, then turn a little farther to see the gap.
+
+![A trefoil winds through the ring of violet tube sections](./hero.webp)
+
+<SpatialLab slug="torus-winding" />
+
+## Test the first possible return
+
+After half the timeline the strand has gone once around the central hole. On a trefoil it has also wound one and a half times around the tube. It reaches the right hoop on the *opposite* side. Only the second lap brings it back to the starting point.
+
+<Equation id="eqn:torus-winding-3" number="3" caption="The angle around the central hole places each tube section in space." latex="(x,z)=(\rho\cos\alpha,\rho\sin\alpha)">
+
+$$
+(x,z)=(\rho\cos\alpha,\rho\sin\alpha)
+$$
+
+</Equation>
+
+
+Choose **Five turns**. The halfway point is again on the opposite side of the starting hoop, this time after two and a half tube turns. Any odd tube count has that property when the large count is two. If the counts were two and four, this particular parametrisation would retrace its path during the second half. Drawing the other component of the corresponding torus link would require a second starting point.
+
+The changing silhouettes are projections of the same strand. A crossing in the image says nothing by itself about which part passes over the other. That is worth checking before trying to recognise the knot from a single frame.
+
+[Open the Torus winding Lab](/lab/torus-winding/) · [Torus knot](https://mathworld.wolfram.com/TorusKnot.html)

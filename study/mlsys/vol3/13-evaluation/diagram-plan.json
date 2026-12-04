@@ -1,0 +1,66 @@
+{
+ "source": "packet.md",
+ "sections": {
+  "Thesis": {
+   "proseOnly": "Evaluation turns a completed run into evidence only when contract, isolation, calibration, statistics, and cost agree."
+  },
+  "Why a finished run is not evidence": {
+   "figure": "::fig[scaffold-spread-strip]",
+   "teaches": "The scaffold around one model moves terminal-task accuracy by more than twenty points, far beyond sampling error, so a benchmark score describes the whole configuration.",
+   "source": "The Evaluation Problem, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/13_evaluation/13_evaluation.qmd#sec-vol3-evaluation-problem"
+  },
+  "What makes a task accepted": {
+   "figure": "::fig[four-verdict-record]",
+   "teaches": "Acceptance requires every mandatory outcome, process, resource, and residual-duty criterion to pass; pending and unknown verdicts remain in the denominator.",
+   "source": "The Task Acceptance Contract, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/13_evaluation/13_evaluation.qmd#sec-vol3-evaluation-contract"
+  },
+  "Why the gym must be hermetic": {
+   "proseOnly": "Fixtures, controlled interactions, reset, and leakage rules are experimental controls whose enumeration is clearer in prose than in another architecture sketch."
+  },
+  "Why the grader is part of the attack surface": {
+   "figure": "::fig[grading-boundary]",
+   "teaches": "Grader isolation has two boundaries: the live agent cannot reach hidden tests, and submitted code cannot treat the grading interpreter or test output as trusted authority.",
+   "source": "Grader isolation, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/13_evaluation/13_evaluation.qmd#sec-vol3-evaluation-gyms-grader-isolation"
+  },
+  "When agreement is not accuracy": {
+   "figure": "::fig[agreement-not-accuracy]",
+   "teaches": "Independent judges passing ninety percent agree eighty two percent by chance with kappa zero; calibration requires reference-assessed failures.",
+   "source": "Calibration of qualitative judgment, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/13_evaluation/13_evaluation.qmd#sec-vol3-evaluation-grading-calibration"
+  },
+  "Why tasks beat repeats": {
+   "figure": "::chart[task-halfwidth]",
+   "teaches": "Repeated runs shrink only within-task variance while new tasks shrink both terms; precision improves with the square root of independent task count.",
+   "source": "Statistical Evaluation Rigor, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/13_evaluation/13_evaluation.qmd#sec-vol3-evaluation-rigor"
+  },
+  "Why ranks are weaker than pairs": {
+   "figure": "::fig[paired-discordance]",
+   "teaches": "All twenty four neighboring top leaderboard pairs are tied, while the worked paired design isolates eighteen against twelve discordant outcomes and still cannot clear its gate.",
+   "source": "Paired outcome comparison, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/13_evaluation/13_evaluation.qmd#sec-vol3-evaluation-paired"
+  },
+  "Which quantifier matches the deployment": {
+   "figure": "::fig[pass-quantifiers]",
+   "teaches": "At ninety percent per run, availability over eight tries is effectively certain while consistency over eight recurrences falls to forty three percent.",
+   "source": "Potential and repeated-run consistency, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/13_evaluation/13_evaluation.qmd#sec-vol3-evaluation-pass-k"
+  },
+  "What acceptance costs under a matched budget": {
+   "figure": "::fig[selection-costs]",
+   "teaches": "At the same cap and availability, batch generation costs fifteen point three cents per accepted task against ten cents for sequential stopping; generator yield is the cost lever.",
+   "source": "Matched-budget comparison, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/13_evaluation/13_evaluation.qmd#sec-vol3-evaluation-matched-budgets"
+  },
+  "How the evidence composes": {
+   "proseOnly": "The chapter closes by holding the inconclusive candidate and naming the fallacies that break the link between evidence and claim."
+  },
+  "The physics": {
+   "proseOnly": "The reference table carries the quantitative anchors in one place."
+  },
+  "Glossary": {
+   "proseOnly": "Definitions for the chapter vocabulary."
+  },
+  "\u2192 Ben's world": {
+   "proseOnly": "Applied consequences for the benchmark harness, deploy gates, and local model evaluation."
+  },
+  "Open questions": {
+   "proseOnly": "Unresolved measurement and protocol questions."
+  }
+ }
+}

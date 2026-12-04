@@ -50,6 +50,7 @@ typings/
 
 # Output of 'npm pack'
 *.tgz
+!vendor/loom-core-*.tgz
 
 # dotenv environment variables file
 .env
@@ -57,6 +58,8 @@ typings/
 # next.js
 .next/
 out/
+/public/knowledge-data/
+/.knowledge-index.lock
 next-env.d.ts
 *.tsbuildinfo
 

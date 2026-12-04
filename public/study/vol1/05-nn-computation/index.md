@@ -4,7 +4,10 @@ source: "Machine Learning Systems, Vijay Janapa Reddi (Harvard CS249r), CC-BY-NC
 book_url: "https://mlsysbook.ai/vol1/05_nn_computation/05_nn_computation.html"
 canonical_url: "https://benebsworth.com/study/vol1/05-nn-computation/"
 ---
+
 # Neural Computation: Study Packet
+
+A design review projects the layer shapes onto a screen: 784 inputs, then 128, 64, 10 outputs. The room spends an hour debating accuracy. What had the shapes already decided?
 
 *Working through Machine Learning Systems (Reddi, Harvard CS249r, mlsysbook.ai, CC-BY-NC-SA 4.0).
 Chapter 5 of Volume I: the network as arithmetic, cost from shapes, backprop's double pass, the four kinds of training state, and the threshold that turns scores into decisions.*
@@ -158,14 +161,66 @@ $$
 
 **Arithmetic intensity vs batch size (main-memory traffic model)**
 
-| Batch size | Arithmetic intensity (FLOP/byte) |
+| Batch size | intensity |
 |---|---|
-| batch 1 | 0.49 |
-| batch 8 | 3.7 |
-| batch 32 | 12.4 |
-| batch 128 | 29.6 |
+| 1 | 0.495 |
+| 1.106 | 0.547 |
+| 1.223 | 0.604 |
+| 1.353 | 0.667 |
+| 1.497 | 0.737 |
+| 1.656 | 0.814 |
+| 1.831 | 0.899 |
+| 2.025 | 0.993 |
+| 2.24 | 1.096 |
+| 2.478 | 1.21 |
+| 2.741 | 1.335 |
+| 3.031 | 1.473 |
+| 3.353 | 1.624 |
+| 3.709 | 1.791 |
+| 4.102 | 1.974 |
+| 4.537 | 2.175 |
+| 5.019 | 2.396 |
+| 5.551 | 2.638 |
+| 6.14 | 2.904 |
+| 6.791 | 3.194 |
+| 7.511 | 3.511 |
+| 8.308 | 3.858 |
+| 9.19 | 4.235 |
+| 10.16 | 4.647 |
+| 11.24 | 5.095 |
+| 12.44 | 5.581 |
+| 13.75 | 6.107 |
+| 15.21 | 6.677 |
+| 16.83 | 7.292 |
+| 18.61 | 7.954 |
+| 20.59 | 8.666 |
+| 22.77 | 9.429 |
+| 25.19 | 10.244 |
+| 27.86 | 11.113 |
+| 30.81 | 12.035 |
+| 34.08 | 13.012 |
+| 37.7 | 14.042 |
+| 41.7 | 15.125 |
+| 46.12 | 16.258 |
+| 51.01 | 17.439 |
+| 56.42 | 18.666 |
+| 62.41 | 19.933 |
+| 69.03 | 21.236 |
+| 76.35 | 22.571 |
+| 84.45 | 23.93 |
+| 93.41 | 25.308 |
+| 103.3 | 26.698 |
+| 114.3 | 28.094 |
+| 126.4 | 29.487 |
+| 139.8 | 30.871 |
+| 154.6 | 32.238 |
+| 171 | 33.584 |
+| 189.2 | 34.901 |
+| 209.3 | 36.184 |
+| 231.4 | 37.427 |
+| 256 | 38.628 |
 
-*Packet-owned computation from the chapter's running network: FLOPs over bytes moved under a stream-everything model, I = 2B·109,184 / (4B·986 + 4·109,386). Batching reuses each weight read across examples, climbing the bandwidth slope from ~0.5 to ~12 at batch 32 — and past the ~20 ridge by batch 128, where the model overstates real traffic because runtimes keep weights resident between steps. Book confirms ~0.5 (B=1) and ~12 (B=32).*
+*Packet-owned computation from the chapter's running network: FLOPs over bytes moved under a stream-everything model, I = 2B·109,184 / (4B·986 + 4·109,386). Batching reuses each weight read across examples, climbing the bandwidth slope from ~0.5 at batch 1 to ~12 at batch 32 and crossing the accelerator's ~20 FLOP/byte ridge near batch 63 — but the knee flattens toward the 55 FLOP/byte asymptote, so batching past the ridge buys less each doubling. Book confirms ~0.5 (B=1) and ~12 (B=32).*
 
 - Once the network is fast, the boundary stages dominate: preprocessing and
   postprocessing run on the host CPU, and Amdahl's law caps end-to-end

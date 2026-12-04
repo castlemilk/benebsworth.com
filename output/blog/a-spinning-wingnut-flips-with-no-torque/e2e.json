@@ -1,0 +1,15 @@
+{
+  "slug": "intermediate-axis",
+  "defaultReadouts": [
+    "3.00 : 8.00 : 11.00",
+    "unstable: tilt grows ×69.1 per turn (λ/Ω = 0.674)",
+    "one every 2.53 turns, from K(k) = 5.359",
+    "90.0° after 1.27 turns"
+  ],
+  "defaultPlateTitle": "After 1.27 turns the spun axis is 90.0° from L. About the intermediate axis the handle flips every 2.53 turns",
+  "steps": [
+    { "kind": "preset", "button": "Same spin on the long axis", "expectReadouts": ["stable: one wobble every 1.48 turns", "none: axis stays 0.93° to 1.00° from L"] },
+    { "kind": "preset", "button": "Released 100× straighter", "expectReadouts": ["one every 4.70 turns, from K(k) = 9.964", "90.0° after 2.35 turns"] },
+    { "kind": "stop", "button": "Inverted", "expectReadouts": ["180.0° after 4.70 turns"], "expectPlateTitle": "After 4.70 turns the spun axis is 180.0° from L." }
+  ]
+}

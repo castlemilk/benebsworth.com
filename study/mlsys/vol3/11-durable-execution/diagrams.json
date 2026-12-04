@@ -1,0 +1,50 @@
+[
+ {
+  "id": "crash-worksheet-timeline",
+  "title": "The crash strands a dispatched test in ambiguity",
+  "caption": "The worker admits and dispatches test_r18 against ws_r18, then crashes mid-flight. The test keeps executing on the remote cluster through the ambiguity window: it may never have been sent, may still be running, or may have finished. The replacement worker folding the log must hold all three open rather than guess.",
+  "file": "crash-worksheet-timeline.svg"
+ },
+ {
+  "id": "event-sourcing-fold",
+  "title": "Folding the log rebuilds control state without the model",
+  "caption": "The live record in worker memory is a volatile projection, lost on a crash. The durable append-only log survives, and folding its events in order through a deterministic reducer rebuilds the record: reservation held, admission intact, and the test marked unresolved because the suffix ends at intent with no result.",
+  "file": "event-sourcing-fold.svg"
+ },
+ {
+  "id": "wal-ordering-chain",
+  "title": "Crash position determines what recovery may conclude",
+  "caption": "Write-ahead ordering inserts the durable intent acknowledgment between admission and dispatch. A crash before the acknowledgment means the attempt was never dispatched; a crash after it but before outcome evidence leaves the operation in doubt. Durable intent is permission to dispatch, not an obligation, so the dispatch-time recheck can still withhold.",
+  "file": "wal-ordering-chain.svg"
+ },
+ {
+  "id": "group-commit-batch",
+  "title": "Sharing a barrier divides its work, never its wait",
+  "caption": "Sixteen intents join one batch behind a 2 ms aggregation timer and a 4 ms quorum flush. Amortized storage work falls to 0.25 ms per intent, but the first arrival still waits 6 ms and the last waits the full 4 ms round trip. Batching buys throughput, never latency.",
+  "file": "group-commit-batch.svg"
+ },
+ {
+  "id": "snapshot-write-volume",
+  "title": "Full snapshots scale quadratically, deltas linearly",
+  "caption": "Over a 500-turn trajectory with 128 KB of growth per turn and a checkpoint every 5 turns, full snapshots write 3.232 GB because every copy rewrites every byte ever grown, while deltas write each byte once for 64 MB total, a 50.5 times ratio.",
+  "file": "snapshot-write-volume.svg"
+ },
+ {
+  "id": "young-flat-optimum",
+  "title": "The checkpoint optimum is flat near, steep far",
+  "caption": "Overhead falls steeply to a flat minimum at the 49-second Young interval and rises slowly after. Missing the optimum by a factor of 2 in either direction costs only 1.25 times the minimum overhead, while a factor-of-10 miss costs 5.05 times. At the optimum the waste of 8.2 percent splits evenly between pauses and rework.",
+  "file": "young-flat-optimum.svg"
+ },
+ {
+  "id": "resume-stage-latency",
+  "title": "Cold prefill dominates the resume latency budget",
+  "caption": "Ownership acquisition and log read, the suffix fold, workspace restore, and reconciliation are small serial stages that can overlap. When no KV prefix survives, prefilling the recovered 32,768-token context costs a 2.34-second arithmetic floor that dwarfs the rest of the resume budget combined.",
+  "file": "resume-stage-latency.svg"
+ },
+ {
+  "id": "rerun-reproduction-decay",
+  "title": "Even greedy reruns rarely reproduce long trajectories",
+  "caption": "A temperature-zero rerun matching each recorded reply with 99 percent independent probability reproduces the full trajectory only 74 percent of the time at 30 steps, 37 percent at 100, and 13 percent at 200. Counterfactual rerun evidence decays exponentially with horizon.",
+  "file": "rerun-reproduction-decay.svg"
+ }
+]

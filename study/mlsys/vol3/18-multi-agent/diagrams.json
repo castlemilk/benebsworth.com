@@ -1,0 +1,56 @@
+[
+  {
+    "id": "fixed-work-minima",
+    "title": "The best worker count moves when handoffs get cheaper",
+    "caption": "Illustrative fixed-work model with an 80% parallel fraction and a zoomed time axis. At 0.02 overhead per extra worker, four workers take 0.46 of serial time, six take 0.433, and eight take 0.44. At 0.01, nine take 0.369. The serial reference is 1.0.",
+    "file": "fixed-work-minima.svg"
+  },
+  {
+    "id": "migration-path-and-slack",
+    "title": "The critical path sets the finish time",
+    "caption": "Schematic paths from the illustrative seven-node schedule. The fourth-module branch reaches the join 26.5 s before it is needed. The 174.5 s critical path already determines the finish with a peak of three occupied slots.",
+    "file": "migration-path-and-slack.svg"
+  },
+  {
+    "id": "handoff-input-costs",
+    "title": "Selective reads save money when the slice stays small",
+    "caption": "Illustrative input-only costs for one six-child round at $3 per million tokens. Pasting ingests 288,000 tokens, selective reading ingests 23,700, and full reading through references ingests 290,100. The average break-even is 47,650 read tokens per child.",
+    "file": "handoff-input-costs.svg"
+  },
+  {
+    "id": "publication-gate",
+    "title": "The integration gate follows the captured head",
+    "caption": "For migration_task_01, a clean merge can carry a stale interface assumption. The gate ties dependency validation, acceptance, and publication to the same head and candidate.",
+    "file": "publication-gate.svg"
+  },
+  {
+    "id": "review-error-panels",
+    "title": "Correlated errors persist as the panel grows",
+    "caption": "Model predictions for defective candidates at 20% marginal false approval per reviewer. The mixture uses correlation 0.4 and approaches a 14.95% majority error floor. Each panel uses its own labeled percentage scale.",
+    "file": "review-error-panels.svg"
+  },
+  {
+    "id": "cancellation-evidence-timeline",
+    "title": "An admitted test can outlive cancellation",
+    "caption": "Illustrative event order for the migration. Ancestor revocation blocks the caller patch immediately at its next publication check. The accepted interface test remains owned and accountable through remote stop and settlement.",
+    "file": "cancellation-evidence-timeline.svg"
+  },
+  {
+    "id": "review-backlog-growth",
+    "title": "The producer outruns review within minutes",
+    "caption": "Illustrative constant-rate model from an empty queue. The unbounded review backlog grows at 4.92 items/s and reaches 2,952 at 600 s. A two-credit example permits at most two admitted items in the stage, including active review.",
+    "file": "review-backlog-growth.svg"
+  },
+  {
+    "id": "repair-and-research-capacity",
+    "title": "The repair partition peaks earlier than research fan-out",
+    "caption": "Illustrative scalability-law curves on shared axes. The repair partition peaks at six workers and about 2.3× capacity, matches one worker at 40, then falls below. Research fan-out peaks at 21 workers and about 5.5× capacity.",
+    "file": "repair-and-research-capacity.svg"
+  },
+  {
+    "id": "matched-migration-cohort",
+    "title": "The fleet buys eight more on-time acceptances",
+    "caption": "Worked comparison using 100 matched migration attempts per configuration. Both accept 80. The fleet moves eight acceptances inside the deadline at $6 more total spend, or $0.75 per additional on-time acceptance.",
+    "file": "matched-migration-cohort.svg"
+  }
+]

@@ -1,3 +1,7 @@
+---
+openingQuestion: "A 10,000-GPU cluster burns $480,000 a day whether or not it produces anything. Jobs queue for days while hundreds of its GPUs sit idle. How is that possible?"
+---
+
 # Fleet Orchestration: Study Packet
 
 ## Thesis
@@ -24,6 +28,8 @@ W = \frac{\rho}{1-\rho}\cdot\frac{1+C_s^{2}}{2}\cdot\bar{S}
 $$
 
 At the same offered load, a uniform workload waits with ratio about 4 while ==a mixed ML workload with coefficient of variation 3 waits with ratio about 20=={The variability term (1 + Cs²)/2 multiplies the load factor. Uniform service times contribute almost nothing; a mix of one-hour debugging jobs and week-long training runs at Cs² ≈ 9 contributes a factor of five. Same rho, five times the queue.}, five times the wait for the same fleet load. High wait at high load is arithmetic, not mismanagement; idle devices beside a full queue is the different problem, and finding it means tracing feasibility, not tweaking priorities.
+
+::chart[queue-variability]
 
 ## Feasibility Before Fairness
 

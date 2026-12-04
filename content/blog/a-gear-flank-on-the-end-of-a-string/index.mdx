@@ -1,0 +1,61 @@
+---
+title: "A gear flank on the end of a string"
+date: "2026-12-01T00:00:00.000Z"
+description: "Unwind a string from a circular spool to draw an involute."
+labels: maths,geometry,gears
+draft: true
+release: false
+heroImage: /blog/a-gear-flank-on-the-end-of-a-string/hero.webp
+takeaways:
+  - "A taut string leaves a round spool along a tangent."
+  - "The free length equals the unwrapped arc."
+  - "The tip traces the involute used for a gear flank."
+---
+
+Wrap a thread around a round tin, tie a pencil to its end and unwind it under tension. The pencil draws the curve used for the working flank of an involute gear tooth. A compass can draw the circle underneath it. The thread supplies the changing radius that the compass lacks.
+
+## Measure what came off the spool
+
+Mark the spot where the thread starts to lift. As that contact point advances around the tin, the missing arc becomes a straight piece of thread. With the angle in radians the accounting is particularly short.
+
+<Equation id="eqn:unwinding-string-1" number="1" caption="The length unwrapped from a circle of radius r." latex="s=r\theta">
+
+$$
+s=r\theta
+$$
+
+</Equation>
+
+
+A quarter turn on a spool of radius one releases about 1.57 units. That length starts at the new contact point, along its tangent. Adding it straight out from the centre would put the pencil in an entirely different place.
+
+![A straight tangent joins the spool to a point on the involute](./hero.webp)
+
+<SpatialLab slug="unwinding-string" />
+
+## Find the pencil without tracing the curve
+
+Draw a line from the centre to the contact point. The free string forms the second leg of a right triangle, and the pencil sits at its far corner.
+
+<Equation id="eqn:unwinding-string-2" number="2" caption="The radius to the contact point meets the free string at a right angle." latex="d^2=r^2+s^2">
+
+$$
+d^2=r^2+s^2
+$$
+
+</Equation>
+
+<Equation id="eqn:unwinding-string-3" number="3" caption="Distance from the centre of the spool to the string tip." latex="d=r\sqrt{1+\theta^2}">
+
+$$
+d=r\sqrt{1+\theta^2}
+$$
+
+</Equation>
+
+
+At a quarter turn the pencil is about 1.86 radii from the centre. At half a turn the free length doubles, but the centre-to-pencil distance reaches about 3.30 radii. The fixed radius in the triangle accounts for the difference.
+
+Pause halfway through the **Half turn** preset. The live drawing has reached a quarter turn. The readout gives the values at the *end* of the selected sweep, so scrub to its end to compare the number with the drawing. The construction supplies a flank profile. Tooth spacing and clearance still have to come from the rest of the gear design.
+
+[Open the String involute Lab](/lab/unwinding-string/) · [Circle involute](https://mathworld.wolfram.com/CircleInvolute.html)

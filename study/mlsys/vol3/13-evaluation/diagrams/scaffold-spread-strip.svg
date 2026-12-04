@@ -1,0 +1,47 @@
+<svg id="scaffold-spread-strip" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" class="study-fig-fit" role="img" aria-label="Dot strips for three models show twenty point spreads across scaffolds on the same terminal-task benchmark" aria-labelledby="scaffold-spread-strip-t"><style>.dark #scaffold-spread-strip [fill="#202d3a"] { fill:#d7e2ef }
+.dark #scaffold-spread-strip [stroke="#202d3a"] { stroke:#d7e2ef }
+.dark #scaffold-spread-strip [fill="#236358"] { fill:#74cdb0 }
+.dark #scaffold-spread-strip [stroke="#236358"] { stroke:#74cdb0 }
+.dark #scaffold-spread-strip [fill="#49637a"] { fill:#9db4c8 }
+.dark #scaffold-spread-strip [stroke="#49637a"] { stroke:#9db4c8 }
+.dark #scaffold-spread-strip [fill="#8699aa"] { fill:#8ba0b3 }
+.dark #scaffold-spread-strip [stroke="#8699aa"] { stroke:#8ba0b3 }
+.dark #scaffold-spread-strip [fill="#984720"] { fill:#d98b5f }
+.dark #scaffold-spread-strip [stroke="#984720"] { stroke:#d98b5f }
+.dark #scaffold-spread-strip [fill="#a33d33"] { fill:#df8278 }
+.dark #scaffold-spread-strip [stroke="#a33d33"] { stroke:#df8278 }
+.dark #scaffold-spread-strip [fill="#65538d"] { fill:#b5a6e8 }
+.dark #scaffold-spread-strip [stroke="#65538d"] { stroke:#b5a6e8 }
+.dark #scaffold-spread-strip [fill="#f4f7fa"] { fill:#161e26 }
+.dark #scaffold-spread-strip [stroke="#f4f7fa"] { stroke:#161e26 }</style><title id="scaffold-spread-strip-t">One model, many scaffolds</title><rect width="340" height="190" rx="10" fill="#f4f7fa"/>
+<text x="170" y="15" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#202d3a" font-weight="600">one model, many scaffolds</text>
+<text x="170" y="29" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#8699aa">Terminal-task accuracy</text>
+<line x1="98.9090909090909" y1="38" x2="98.9090909090909" y2="158" stroke="#8699aa" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="98.9090909090909" y="171" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#8699aa">40%</text>
+<line x1="192.72727272727272" y1="38" x2="192.72727272727272" y2="158" stroke="#8699aa" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="192.72727272727272" y="171" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#8699aa">60%</text>
+<line x1="286.5454545454545" y1="38" x2="286.5454545454545" y2="158" stroke="#8699aa" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="286.5454545454545" y="171" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#8699aa">80%</text>
+<text x="18" y="61" text-anchor="start" font-family="sans-serif" font-size="8" fill="#202d3a">Claude Opus 4.6</text>
+<line x1="183.34545454545454" y1="58" x2="285.6072727272727" y2="58" stroke="#49637a" stroke-width="5"/>
+<circle cx="183.34545454545454" cy="58" r="3.2" fill="#984720"/>
+<circle cx="206.33090909090907" cy="58" r="3.2" fill="#236358"/>
+<circle cx="225.09454545454545" cy="58" r="3.2" fill="#236358"/>
+<circle cx="249.48727272727268" cy="58" r="3.2" fill="#236358"/>
+<circle cx="285.6072727272727" cy="58" r="3.2" fill="#984720"/>
+<text x="314" y="61" text-anchor="end" font-family="sans-serif" font-size="8" fill="#984720">21.8 pts</text>
+<text x="18" y="99" text-anchor="start" font-family="sans-serif" font-size="8" fill="#202d3a">Gemini 3.1 Pro</text>
+<line x1="189.91272727272727" y1="96" x2="287.4836363636364" y2="96" stroke="#49637a" stroke-width="5"/>
+<circle cx="189.91272727272727" cy="96" r="3.2" fill="#984720"/>
+<circle cx="262.15272727272725" cy="96" r="3.2" fill="#236358"/>
+<circle cx="279.03999999999996" cy="96" r="3.2" fill="#236358"/>
+<circle cx="287.4836363636364" cy="96" r="3.2" fill="#984720"/>
+<text x="314" y="99" text-anchor="end" font-family="sans-serif" font-size="8" fill="#984720">20.9 pts</text>
+<text x="18" y="137" text-anchor="start" font-family="sans-serif" font-size="8" fill="#202d3a">GPT-5.1-Codex</text>
+<line x1="84.36727272727272" y1="134" x2="182.4072727272727" y2="134" stroke="#49637a" stroke-width="5"/>
+<circle cx="84.36727272727272" cy="134" r="3.2" fill="#984720"/>
+<circle cx="162.23636363636362" cy="134" r="3.2" fill="#236358"/>
+<circle cx="182.4072727272727" cy="134" r="3.2" fill="#984720"/>
+<text x="314" y="137" text-anchor="end" font-family="sans-serif" font-size="8" fill="#984720">20.9 pts</text>
+<text x="24" y="183" text-anchor="start" font-family="sans-serif" font-size="9" fill="#202d3a">the score belongs to the configuration</text>
+</svg>

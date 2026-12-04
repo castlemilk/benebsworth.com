@@ -1,0 +1,85 @@
+{
+  "slug": "backbone-helix",
+  "defaultReadouts": [
+    "3.62, right-handed",
+    "1.56 Å · 5.64 Å",
+    "2.28 Å · 99.4°",
+    "3.09 Å, O(i)···H–N(i+4), bonded"
+  ],
+  "defaultPlateTitle": "At φ = −57°, ψ = −47° the chain winds a right-handed helix with 3.62 residues per turn, rising 1.56 Å per residue (pitch 5.64 Å).",
+  "steps": [
+    {
+      "kind": "stop",
+      "button": "Extended strand",
+      "expectReadouts": [
+        "2.00, flat twofold ribbon",
+        "3.64 Å · 7.29 Å",
+        "0.54 Å · 180.0°",
+        "5.16 Å, O(i)···H–N(i+2), too far to bond"
+      ],
+      "expectPlateTitle": "At φ = −180°, ψ = 180° the chain is a flat twofold ribbon: 2.00 residues per turn, rising 3.64 Å per residue."
+    },
+    {
+      "kind": "stop",
+      "button": "Halfway",
+      "expectReadouts": [
+        "2.55, right-handed",
+        "2.88 Å · 7.36 Å",
+        "1.32 Å · 141.0°",
+        "3.86 Å, O(i)···H–N(i+2), too far to bond"
+      ],
+      "expectPlateTitle": "At φ = −119°, ψ = 67° the chain winds a right-handed helix with 2.55 residues per turn, rising 2.88 Å per residue (pitch 7.36 Å)."
+    },
+    {
+      "kind": "stop",
+      "button": "Target fold",
+      "expectReadouts": [
+        "3.62, right-handed",
+        "1.56 Å · 5.64 Å",
+        "2.28 Å · 99.4°",
+        "3.09 Å, O(i)···H–N(i+4), bonded"
+      ],
+      "expectPlateTitle": "At φ = −57°, ψ = −47° the chain winds a right-handed helix with 3.62 residues per turn, rising 1.56 Å per residue (pitch 5.64 Å)."
+    },
+    {
+      "kind": "preset",
+      "button": "3₁₀ helix",
+      "expectReadouts": [
+        "2.99, right-handed",
+        "1.99 Å · 5.95 Å",
+        "1.87 Å · 120.5°",
+        "2.83 Å, O(i)···H–N(i+3), bonded"
+      ]
+    },
+    {
+      "kind": "preset",
+      "button": "π-helix, τ opened to 114.9°",
+      "expectReadouts": [
+        "4.41, right-handed",
+        "1.14 Å · 5.00 Å",
+        "2.78 Å · 81.7°",
+        "2.74 Å, O(i)···H–N(i+5), bonded"
+      ]
+    },
+    {
+      "kind": "preset",
+      "button": "β-strand",
+      "expectReadouts": [
+        "2.01, right-handed",
+        "3.47 Å · 6.98 Å",
+        "0.78 Å · 178.8°",
+        "4.67 Å, O(i)···H–N(i+2), too far to bond"
+      ]
+    },
+    {
+      "kind": "preset",
+      "button": "Polyproline II",
+      "expectReadouts": [
+        "2.99, left-handed",
+        "3.08 Å · 9.23 Å",
+        "1.29 Å · 120.2°",
+        "3.77 Å, O(i)···H–N(i+2), too far to bond"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "One integer, two real numbers": {
+      "proseOnly": "Definitions of linking number, twist and writhe with their two integrals; the ribbon itself is shown live in the Lab one section later."
+    },
+    "What it costs to twist and what it costs to bend": {
+      "proseOnly": "One energy functional and a worked value for the flat ring (73 units, 201.8 kT); the plot of that energy belongs to the sections that minimise it."
+    },
+    "When the circle gives way": {
+      "figure": "./below-threshold.svg",
+      "teaches": "Below √3·A/C the flat ring is the energy minimum, and writhing only adds bending energy while Wr + ΔTw stays at ΔLk.",
+      "source": "Model plate at ΔLk = −1, C/A = 1.5, over-writhed stop; threshold from Michell (1889) and Zajac (1962), https://doi.org/10.1007/s10659-006-9055-3"
+    },
+    "The plectoneme wins by a wide margin": {
+      "figure": "./energy-minimum.svg",
+      "teaches": "Read the energy minimum at 5.12 nodes and the split of ΔLk = −6 into writhe −4.526 and twist −1.474.",
+      "source": "Model plate at the defaults; comparison with https://doi.org/10.1016/S0022-2836(05)80272-4"
+    },
+    "What the model leaves out": {
+      "proseOnly": "A list of omitted physics with one worked conversion (pBR322); no geometry to compare."
+    },
+    "Reading further": {
+      "proseOnly": "Links to the Lab and primary sources."
+    }
+  }
+}

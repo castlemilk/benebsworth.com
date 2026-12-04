@@ -1,0 +1,35 @@
+{
+  "slug": "hopf-fibration",
+  "defaultReadouts": [
+    "+1.0000 (128 points each)",
+    "once, 0.586 from its centre",
+    "1.414 and 1.000"
+  ],
+  "defaultPlateTitle": "are 180.0° apart on the base sphere. The Gauss linking integral is +1.0000 at 128 points per fibre, linking number +1.",
+  "steps": [
+    {
+      "kind": "preset",
+      "button": "Near the pole",
+      "expectReadouts": [
+        "1.035 and 0.268",
+        "once, 0.146 from its centre"
+      ]
+    },
+    {
+      "kind": "stop",
+      "button": "B is the axis",
+      "expectReadouts": [
+        "unbounded (a line)",
+        "+1.0000 (128 points each)"
+      ],
+      "expectPlateTitle": "fibre B over latitude −90°"
+    },
+    {
+      "kind": "preset",
+      "button": "Two nested tori",
+      "expectReadouts": [
+        "1.103 and 0.466"
+      ]
+    }
+  ]
+}

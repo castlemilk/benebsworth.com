@@ -1,0 +1,28 @@
+<svg id="repair-evidence-chain" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 403" role="img" aria-labelledby="study-svg-repair-evidence-chain-title" aria-describedby="study-svg-repair-evidence-chain-desc" class="study-fig-fit" font-family="system-ui, sans-serif">
+<style>.dark #repair-evidence-chain { --surface:#2b302c; --fg:#ece7d8; --border:#4b5450; --blog:#ffab7c; --surface-2:#3d4340 }
+</style>
+  <title id="study-svg-repair-evidence-chain-title">The evidence chain the record must preserve</title>
+  <desc id="study-svg-repair-evidence-chain-desc">The audit checks each event against the host log and keeps the compatibility obligation open after the scoped pass. r17 reproducer fails: A returned connection leaves a waiter blocked under the recorded schedule. Then Patch writes r18: Record the write event and mark the r17 source excerpt historical. Then r18 reproducer passes: Attach the new run ID, revision, and configuration to the passing result. Then API checks remain open: Stage the audited record and gather evidence for broader compatibility.</desc>
+  <g font-family="ui-monospace, monospace">
+  <rect x="3" y="3" width="338" height="94" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="27" font-size="15" font-weight="700" fill="var(--fg, #31251d)">r17 reproducer fails</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="47">A returned connection leaves a</tspan>
+    <tspan x="19" y="64">waiter blocked under the recorded</tspan>
+    <tspan x="19" y="81">schedule.</tspan></text>
+  <path d="M172 101v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="121" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="145" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Patch writes r18</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="165">Record the write event and mark the</tspan>
+    <tspan x="19" y="182">r17 source excerpt historical.</tspan></text>
+  <path d="M172 202v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="222" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="246" font-size="15" font-weight="700" fill="var(--fg, #31251d)">r18 reproducer passes</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="266">Attach the new run ID, revision, and</tspan>
+    <tspan x="19" y="283">configuration to the passing result.</tspan></text>
+  <path d="M172 303v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="323" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="347" font-size="15" font-weight="700" fill="var(--fg, #31251d)">API checks remain open</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="367">Stage the audited record and gather</tspan>
+    <tspan x="19" y="384">evidence for broader compatibility.</tspan></text>
+  </g>
+</svg>

@@ -1,3 +1,7 @@
+---
+openingQuestion: "A camera frame, a prompt and a click reach the same accelerator in the same millisecond. One saturates the arithmetic, one starves it, one never reaches arithmetic at all. The silicon is identical — what differs?"
+---
+
 # Neural Network Architectures: Study Packet
 
 *Working through Machine Learning Systems (Reddi, Harvard CS249r, mlsysbook.ai, CC-BY-NC-SA 4.0).

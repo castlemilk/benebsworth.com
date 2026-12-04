@@ -1,0 +1,66 @@
+{
+ "source": "packet.md",
+ "sections": {
+  "Thesis": {
+   "proseOnly": "Introduce the crash worksheet and the ordering discipline the chapter develops."
+  },
+  "What does one crash erase mid-trajectory": {
+   "figure": "::fig[crash-worksheet-timeline]",
+   "teaches": "The worker dies while the remote test keeps running; the surviving record must hold never-sent, still-running, and finished open at once.",
+   "source": "Worker Failure Mid-Trajectory, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/11_durable_execution/11_durable_execution.qmd#sec-vol3-persistence-need"
+  },
+  "What outlives the worker": {
+   "figure": "::fig[event-sourcing-fold]",
+   "teaches": "The deterministic fold rebuilds control state with no model call and marks the unresolved test rather than inventing its outcome.",
+   "source": "The Trajectory Log, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/11_durable_execution/11_durable_execution.qmd#sec-vol3-persistence-event-sourcing"
+  },
+  "What must an event remember": {
+   "proseOnly": "The schema table carries the content; control and owner epochs, operation identities, and immutable delivered-input manifests."
+  },
+  "Why write down intent before dispatch": {
+   "figure": "::fig[wal-ordering-chain]",
+   "teaches": "Crash position in the validate-admit-ack-dispatch-evidence chain determines what recovery may conclude.",
+   "source": "Durable Intent Before Dispatch, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/11_durable_execution/11_durable_execution.qmd#sec-vol3-persistence-wal"
+  },
+  "What does the acknowledgment cost the fleet": {
+   "figure": "::fig[group-commit-batch]",
+   "teaches": "Group commit divides storage work per record (0.25 ms) but never the elapsed wait (6 ms first, 4 ms last).",
+   "source": "Group Commit, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/11_durable_execution/11_durable_execution.qmd#sec-vol3-durable-execution-group-commit"
+  },
+  "How checkpoints bind record to workspace": {
+   "figure": "::fig[snapshot-write-volume]",
+   "teaches": "Full snapshots write 3.232 GB against 64 MB of deltas over 500 turns, a 50.5 times ratio, quadratic against linear.",
+   "source": "Full and incremental snapshots, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/11_durable_execution/11_durable_execution.qmd#sec-vol3-durable-execution-snapshot-representation"
+  },
+  "How often should the trajectory pause": {
+   "figure": "::fig[young-flat-optimum]",
+   "teaches": "Young interval 49 s at 8.2 percent waste; the minimum is flat (2x miss costs 1.25x) and the log lengthens the best stride 14-fold.",
+   "source": "Checkpoint cadence, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/11_durable_execution/11_durable_execution.qmd#sec-vol3-durable-execution-checkpoint-cadence"
+  },
+  "How a replacement worker earns the right to continue": {
+   "figure": "::fig[resume-stage-latency]",
+   "teaches": "Five resume stages end in serving state: the cold prefill floor of 2.34 s dwarfs log folding, and fencing excludes the zombie predecessor.",
+   "source": "Resuming a Trajectory, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/11_durable_execution/11_durable_execution.qmd#sec-vol3-persistence-migration"
+  },
+  "What can replay actually prove": {
+   "figure": "::fig[rerun-reproduction-decay]",
+   "teaches": "99 percent per-step match still decays to 37 percent reproduction by horizon 100; divergence localization walks boundaries, not outcomes.",
+   "source": "Recorded Trajectory Replay, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/11_durable_execution/11_durable_execution.qmd#sec-vol3-persistence-replay"
+  },
+  "Which bytes the promises require": {
+   "proseOnly": "Retention lifetimes, content-addressed payloads, and the cent-and-a-half yearly bill."
+  },
+  "The physics": {
+   "proseOnly": "Quantity table."
+  },
+  "Glossary": {
+   "proseOnly": "Terminology."
+  },
+  "\u2192 Ben's world": {
+   "proseOnly": "Application to the owner's systems."
+  },
+  "Open questions": {
+   "proseOnly": "Unanswered design questions."
+  }
+ }
+}

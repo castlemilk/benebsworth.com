@@ -1,0 +1,32 @@
+[
+ {
+  "id": "isolation-spectrum",
+  "file": "isolation_spectrum_v2.svg",
+  "title": "The Isolation Spectrum",
+  "caption": "The book's spectrum from in-process restriction through containers to microVMs, with the syscall-tax ordering that prices each boundary. Our treatment connects the spectrum to the threat model's capability jump."
+ },
+ {
+  "id": "defense-rings",
+  "file": "defense_in_depth_rings.svg",
+  "title": "Defense in Depth Rings",
+  "caption": "The book's layered control plane: no single boundary is trusted to hold. Egress control, capability attenuation, and workspace scoping as independent rings."
+ },
+ {
+  "id": "egress-defense",
+  "file": "network_egress_defense_in_depth.svg",
+  "title": "Network Egress Defense",
+  "caption": "The book's egress architecture: the network path out of the sandbox is its own layered control problem, because exfiltration is the payoff for most prompt-injection attacks."
+ },
+ {
+  "id": "pool-lifecycle",
+  "file": "sandbox_pool_lifecycle.svg",
+  "title": "Sandbox Pool Lifecycle",
+  "caption": "The book's pool states from warm reserve through occupation to reset. Our treatment prices the reserve with Little's law and the Poisson stockout probabilities."
+ },
+ {
+  "id": "workspace-overlay",
+  "file": "workspace_overlay_visibility.svg",
+  "title": "Workspace Overlay Visibility",
+  "caption": "The book's copy-on-write overlay semantics: what the agent sees, what the host sees, and what reset discards. The 10,000-to-one copy ratio is why this design exists at all."
+ }
+]

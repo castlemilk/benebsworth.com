@@ -69,6 +69,34 @@ export default function Home() {
         </p>
         <LabMatrix count={6} />
       </section>
+
+      {/* ── Elsewhere ─────────────────────────────────────────────
+          The GridNav artwork links the primary sections; these are the
+          content areas it does not reach, in the same editorial hierarchy,
+          so both readers and crawlers can find the full site from here. */}
+      <section className="latest-writing relative z-10 mx-auto w-full max-w-5xl px-6 pb-24 pt-4 sm:px-8" aria-labelledby="elsewhere-heading">
+        <header className="latest-writing__header">
+          <h2 id="elsewhere-heading" className="latest-writing__title">Elsewhere</h2>
+        </header>
+        <ul className="elsewhere-list">
+          <li>
+            <Link href="/learning/">Learning</Link>
+            <span>Chapter packets, original diagrams and self-tests for Machine Learning Systems — a full read-through of the book.</span>
+          </li>
+          <li>
+            <Link href="/hiking/">Hiking</Link>
+            <span>Long-distance routes with bespoke journey maps and trail guides.</span>
+          </li>
+          <li>
+            <Link href="/knowledge/">Knowledge</Link>
+            <span>A console over the writing corpus — concepts, claims and how they connect.</span>
+          </li>
+          <li>
+            <Link href="/vectors/">Vectors</Link>
+            <span>Semantic structure of the posts, embedded and mapped.</span>
+          </li>
+        </ul>
+      </section>
       </main>
     </>
   )

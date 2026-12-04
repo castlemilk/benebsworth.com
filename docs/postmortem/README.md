@@ -75,3 +75,5 @@ The mechanism. Why the code was wrong in a way that reading it did not reveal.
 | [0008](0008-browser-callback-loader.md) | Working racers failed every telemetry check | The CLI transform captured a helper absent from the browser |
 | [0009](0009-theme-context-stuck-skeleton.md) | Blog posts stayed on the loading skeleton when JavaScript lagged the HTML | A root context changed while Suspense boundaries were still hydrating |
 | [0010](0010-redesign-never-reached-production.md) | The folio redesign looked "wiped" from production | Two publishing paths, and production could move sideways off master |
+| [0011](0011-ci-build-dropped-public-config.md) | Hike photos vanished when production moved to a CI build | Public client config silently defaulted to unconfigured in a clean build |
+| [0012](0012-reviewer-section-labels.md) | Reviewer findings were lost to invented section labels | Exact-string validation discarded resolvable ownership evidence |

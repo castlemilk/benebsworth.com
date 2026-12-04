@@ -199,6 +199,39 @@ test('fails closed on missing reviewer findings or a finding assigned to a nonex
   }
 })
 
+test('remaps a reviewer finding whose section label is a strong unambiguous token overlap', async () => {
+  let reviews = 0
+  const result = await writeChapter(spec, qmd, plan, request => {
+    if (request.role === 'chapter-reviewer') {
+      reviews += 1
+      const sectionIds = request.sectionIds
+      const hallucinated = sectionIds.length > 1 ? sectionIds[1] + '-opportunities' : null
+      if (!hallucinated || reviews > 1) return reply({ checks, issues: [] })
+      return reply({ checks, issues: [{ id: hallucinated, change: 'Tighten the worked example.' }] })
+    }
+    return respond(request)
+  })
+  assert.ok(result.get('packet.md').length > 0)
+  assert.ok(reviews >= 2)
+})
+
+test('remaps a reviewer finding labeled with a figure id to the section owning that figure', async () => {
+  const repairs = []
+  let reviews = 0
+  const result = await writeChapter(spec, qmd, plan, request => {
+    if (request.role === 'chapter-reviewer') {
+      reviews += 1
+      if (reviews > 1) return reply({ checks, issues: [] })
+      return reply({ checks, issues: [{ id: 'validation-figure', change: 'Show the checked host interface in the figure.' }] })
+    }
+    if (request.role === 'chapter-repair') repairs.push(request.sectionIds)
+    return respond(request)
+  })
+  assert.deepEqual(repairs, [['validation']])
+  assert.ok(result.get('packet.md').length > 0)
+  assert.equal(reviews, 2)
+})
+
 test('repairs a leaked footprint and margin in open questions before independent review', async () => {
   const openQuestions = ['For the 88 KiB narrow tile, how much of the 8 KiB margin survives alignment?']
   const tileSpec = { ...spec, sections: [{ ...spec.sections[0], facts: { input: 48, weight: 16, acc: 12,

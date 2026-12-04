@@ -1,0 +1,50 @@
+[
+ {
+  "id": "workspace-copy-costs",
+  "kind": "BAR_GROUPED",
+  "title": "Copy the write, not the workspace",
+  "caption": "The book's workspace comparison, in megabytes: full provisioning of 32 copies of the 2.4 GB base moves 76.8 GB; file-granularity copy-up of the shared fixture moves 38.4 GB; 64 KiB block copy-up moves only 2.048 MB. The first two bars answer different parts of the storage bill, but both show why granular copy-on-write makes per-trajectory workspaces affordable.",
+  "xLabel": "duplication strategy",
+  "yLabel": "bytes copied (MB)",
+  "xPoints": [
+   "full copy",
+   "file copy",
+   "copy-on-write blocks"
+  ],
+  "series": [
+   {
+    "key": "bytes",
+    "label": "bytes copied (MB)",
+    "color": "var(--chart-1)",
+    "values": [
+     76800,
+     38400,
+     2.048
+    ]
+   }
+  ]
+ },
+ {
+  "id": "envelope-cost-per-policy",
+  "kind": "BAR_GROUPED",
+  "title": "Envelope cost depends on when you pay it",
+  "caption": "The book's parser-envelope scenario: 100 calls of 3 ms each perform 300 ms of useful work. Charging 15 ms of setup to every call totals 1,800 ms; charging it once per trajectory totals 315 ms. The pool-and-reset architecture exists to move setup off the critical path without crossing tenant boundaries.",
+  "xLabel": "setup policy",
+  "yLabel": "cost per trajectory",
+  "xPoints": [
+   "setup per call",
+   "setup once per trajectory"
+  ],
+  "series": [
+   {
+    "key": "cost",
+    "label": "total cost",
+    "color": "var(--chart-1)",
+    "values": [
+     1800,
+     315
+    ]
+   }
+  ]
+ }
+]

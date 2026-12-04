@@ -1,0 +1,37 @@
+<svg id="paired-discordance" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" class="study-fig-fit" role="img" aria-label="A two by two paired outcome table with candidate-only wins eighteen, baseline-only wins twelve, and an inconclusive interval" aria-labelledby="paired-discordance-t"><style>.dark #paired-discordance [fill="#202d3a"] { fill:#d7e2ef }
+.dark #paired-discordance [stroke="#202d3a"] { stroke:#d7e2ef }
+.dark #paired-discordance [fill="#236358"] { fill:#74cdb0 }
+.dark #paired-discordance [stroke="#236358"] { stroke:#74cdb0 }
+.dark #paired-discordance [fill="#49637a"] { fill:#9db4c8 }
+.dark #paired-discordance [stroke="#49637a"] { stroke:#9db4c8 }
+.dark #paired-discordance [fill="#8699aa"] { fill:#8ba0b3 }
+.dark #paired-discordance [stroke="#8699aa"] { stroke:#8ba0b3 }
+.dark #paired-discordance [fill="#984720"] { fill:#d98b5f }
+.dark #paired-discordance [stroke="#984720"] { stroke:#d98b5f }
+.dark #paired-discordance [fill="#a33d33"] { fill:#df8278 }
+.dark #paired-discordance [stroke="#a33d33"] { stroke:#df8278 }
+.dark #paired-discordance [fill="#65538d"] { fill:#b5a6e8 }
+.dark #paired-discordance [stroke="#65538d"] { stroke:#b5a6e8 }
+.dark #paired-discordance [fill="#f4f7fa"] { fill:#161e26 }
+.dark #paired-discordance [stroke="#f4f7fa"] { stroke:#161e26 }</style><title id="paired-discordance-t">Discordant pairs decide the comparison</title><rect width="340" height="190" rx="10" fill="#f4f7fa"/>
+<text x="170" y="15" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#202d3a" font-weight="600">only discordant pairs move the difference</text>
+<text x="122" y="24" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#202d3a">candidate pass</text>
+<text x="196" y="24" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#202d3a">candidate fail</text>
+<text x="66" y="63.0" text-anchor="end" font-family="sans-serif" font-size="8" fill="#202d3a">baseline pass</text>
+<text x="66" y="97.0" text-anchor="end" font-family="sans-serif" font-size="8" fill="#202d3a">baseline fail</text>
+<rect x="48" y="42" width="74" height="34" rx="2" fill="none" stroke="#8699aa" stroke-width="1.2"/>
+<text x="85.0" y="63" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#8699aa" font-weight="600">70</text>
+<rect x="122" y="42" width="74" height="34" rx="2" fill="none" stroke="#984720" stroke-width="1.2"/>
+<text x="159.0" y="63" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#984720" font-weight="600">12</text>
+<rect x="48" y="76" width="74" height="34" rx="2" fill="none" stroke="#236358" stroke-width="1.2"/>
+<text x="85.0" y="97" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#236358" font-weight="600">18</text>
+<rect x="122" y="76" width="74" height="34" rx="2" fill="none" stroke="#8699aa" stroke-width="1.2"/>
+<text x="159.0" y="97" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#8699aa" font-weight="600">50</text>
+<text x="238" y="64" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#236358" font-weight="600">18 − 12</text>
+<text x="238" y="80" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#236358" font-weight="600">+4.0 points</text>
+<line x1="196" y1="76" x2="222" y2="76" stroke="#236358" stroke-width="1.5"/>
+<text x="238" y="104" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#8699aa">interval</text>
+<text x="238" y="119" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#984720" font-weight="600">−3.2 to +11.1</text>
+<text x="238" y="137" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#a33d33" font-weight="600">gate: hold</text>
+<text x="170" y="174" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#202d3a">150 pairs, tolerance 2 points</text>
+</svg>

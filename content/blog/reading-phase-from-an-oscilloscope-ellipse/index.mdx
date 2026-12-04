@@ -1,0 +1,61 @@
+---
+title: "Reading phase from an oscilloscope ellipse"
+date: "2026-12-01T00:00:00.000Z"
+description: "Plot one voltage against another and shift the phase between them."
+labels: engineering,electronics,signals
+draft: true
+release: false
+heroImage: /blog/reading-phase-from-an-oscilloscope-ellipse/hero.webp
+takeaways:
+  - "Equal in-phase voltages draw a diagonal in XY mode."
+  - "At a quarter-cycle offset the trace is a circle for equal axis scales."
+  - "The right edge gives a numerical phase check."
+---
+
+Feed the same sine wave into both channels of an oscilloscope and switch to XY mode. A diagonal line appears. The beam visits a continuum of voltages, but each horizontal voltage has exactly one matching vertical voltage. A delay in one channel opens the line into an ellipse.
+
+## Look at the right edge
+
+Give both channels a peak amplitude of one volt and identical display scales. The beam reaches its rightmost point when the horizontal channel peaks. Measure the height of that point and you can check the phase without estimating the tilt of an ellipse.
+
+<Equation id="eqn:scope-figures-1" number="1" caption="Two one-volt channels drive horizontal and vertical deflection." latex="x=\cos t,\qquad y=\cos(t+\delta)">
+
+$$
+x=\cos t,\qquad y=\cos(t+\delta)
+$$
+
+</Equation>
+
+<Equation id="eqn:scope-figures-2" number="2" caption="The rightmost point reads out the vertical voltage when the first channel peaks." latex="y\big|_{x=1}=\cos\delta">
+
+$$
+y\big|_{x=1}=\cos\delta
+$$
+
+</Equation>
+
+
+At 45 degrees the right edge sits about 0.707 V above zero. At 90 degrees the same point sits on the horizontal axis. The **Quarter cycle** preset draws a circle in the front view. An oblique camera makes the circle look elliptical, a reminder to take measurements in the instrument plane.
+
+![A pair of voltage samples locates a point on the XY trace](./hero.webp)
+
+<SpatialLab slug="scope-figures" />
+
+## Trace one full cycle
+
+At zero delay the beam runs up the diagonal and back down the same line. Advance the phase and the return trip follows a different route. The signed area changes sign if the beam runs around the figure in the opposite direction. Its magnitude has a particularly simple expression.
+
+<Equation id="eqn:scope-figures-3" number="3" caption="Area enclosed by the unit-amplitude trace in square volts." latex="A=\pi|\sin\delta|">
+
+$$
+A=\pi|\sin\delta|
+$$
+
+</Equation>
+
+
+The eighth-cycle case encloses about 2.22 square volts. The quarter-cycle case reaches about 3.14. Neither number is energy or power: it is area in a plot with a voltage on each axis.
+
+Try pausing the animation and guessing the direction of travel from the outline. The outline alone loses that information. Following the moving sample restores it. Different channel frequencies produce more elaborate Lissajous figures, but this experiment holds frequency fixed so that the one changing quantity is phase.
+
+[Open the XY oscilloscope Lab](/lab/scope-figures/) · [Lissajous curves](https://mathworld.wolfram.com/LissajousCurve.html)

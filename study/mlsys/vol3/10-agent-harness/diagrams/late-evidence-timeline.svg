@@ -1,0 +1,14 @@
+<svg id="late-evidence-timeline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 180" class="study-fig-fit" role="img" aria-label="A deadline closes the turn with outcome unknown; the late success settles the operation without rewriting the turn's observation" aria-labelledby="le-t"><style>.dark #late-evidence-timeline [fill="#202d3a"] { fill:#d7e2ef }
+.dark #late-evidence-timeline [stroke="#202d3a"] { stroke:#d7e2ef }
+.dark #late-evidence-timeline [fill="#236358"] { fill:#74cdb0 }
+.dark #late-evidence-timeline [stroke="#236358"] { stroke:#74cdb0 }
+.dark #late-evidence-timeline [fill="#394d8b"] { fill:#93a8dd }
+.dark #late-evidence-timeline [stroke="#394d8b"] { stroke:#93a8dd }
+.dark #late-evidence-timeline [fill="#49637a"] { fill:#9db4c8 }
+.dark #late-evidence-timeline [stroke="#49637a"] { stroke:#9db4c8 }
+.dark #late-evidence-timeline [fill="#8699aa"] { fill:#8ba0b3 }
+.dark #late-evidence-timeline [stroke="#8699aa"] { stroke:#8ba0b3 }
+.dark #late-evidence-timeline [fill="#984720"] { fill:#d98b5f }
+.dark #late-evidence-timeline [stroke="#984720"] { stroke:#d98b5f }
+.dark #late-evidence-timeline [fill="#f4f7fa"] { fill:#161e26 }
+.dark #late-evidence-timeline [stroke="#f4f7fa"] { stroke:#161e26 }</style><title id="le-t">Settlement and observation are different events</title><rect width="340" height="180" rx="10" fill="#f4f7fa"/><path d="M30 20v120h290" fill="none" stroke="#8699aa"/><g stroke-width="4" stroke-linecap="round"><path d="M60 45h60" stroke="#394d8b"/><path d="M120 75h70" stroke="#984720"/><path d="M190 105h80" stroke="#236358"/></g><g font-family="sans-serif" font-size="11" fill="#202d3a"><text x="60" y="36">attempt registered, dispatched</text><text x="120" y="66">deadline: turn closes, outcome unknown</text><text x="60" y="98" fill="#984720">retry dispatched as new attempt</text><text x="80" y="132" fill="#236358">original callback arrives late</text></g><g fill="#202d3a"><circle cx="60" cy="45" r="3.5"/><circle cx="120" cy="75" r="3.5" fill="#984720"/><circle cx="190" cy="105" r="3.5" fill="#984720"/><circle cx="270" cy="105" r="3.5" fill="#236358"/></g><text x="170" y="163" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#49637a">versioned record: the stale write cannot overwrite the retry's truth</text></svg>

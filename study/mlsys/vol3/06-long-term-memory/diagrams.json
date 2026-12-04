@@ -1,0 +1,32 @@
+[
+  {
+    "id": "repair-handoff-evidence",
+    "title": "What survives into the next repair session",
+    "caption": "The same test documents the original failure at r17 and a targeted pass at r18. The repository supplies the r18 candidate code, and the handoff points to the pending integration checks.",
+    "file": "repair-handoff-evidence.svg"
+  },
+  {
+    "id": "eligible-vector-payload",
+    "title": "Exact scan payload by eligible scope",
+    "caption": "Illustrative assumptions use 256 components per vector and four bytes per component. Values are decimal megabytes of raw vector data per scan. Query latency requires measurement.",
+    "file": "eligible-vector-payload.svg"
+  },
+  {
+    "id": "repair-evidence-paths",
+    "title": "Follow each run through its own revision",
+    "caption": "Follow the run metadata to the applicable test definition, then inspect the call path in src/pool.py. The r18 pass covers the named test. Integration checks remain pending.",
+    "file": "repair-evidence-paths.svg"
+  },
+  {
+    "id": "preference-admission-decisions",
+    "title": "Similar wording can change different parts of a rule",
+    "caption": "The New York team calendar is the illustrative baseline. A same-scope update replaces its cutoff, a Friday exception narrows applicability, and the London travel calendar requires a rule of its own.",
+    "file": "preference-admission-decisions.svg"
+  },
+  {
+    "id": "source-index-refresh-window",
+    "title": "A current read can arrive before the current index",
+    "caption": "This schematic shows event order. Publishing r18 advances the admission watermark immediately. A read in the shaded interval can use r18 source directly for a known file while the r18 index entry is being built.",
+    "file": "source-index-refresh-window.svg"
+  }
+]

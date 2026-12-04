@@ -1,0 +1,65 @@
+---
+title: "A pulse at the air–glass boundary"
+date: "2026-12-01T00:00:00.000Z"
+description: "Trace a light pulse across a flat interface and measure the angle inside glass."
+labels: physics,optics,refraction
+draft: true
+release: false
+heroImage: /blog/a-pulse-at-the-air-glass-boundary/hero.webp
+takeaways:
+  - "Angles in Snell’s law use the surface normal."
+  - "A 30-degree incident ray reaches about 19.47 degrees in this glass."
+  - "Equal path lengths take longer in the higher-index material."
+---
+
+Hold a ruler at thirty degrees to a window and there are two angles you might mean. For refraction, the reference line points straight through the glass. Measure from the pane itself and you can feed a perfectly good angle into the wrong part of the calculation.
+
+## Draw the normal before the ray
+
+The horizontal line in the Lab is the interface. The vertical line is its normal. Light enters from air of index 1 and crosses into ideal glass of index 1.5. The ray bends towards the normal because the sine of the transmitted angle has to decrease.
+
+<Equation id="eqn:refracted-ray-1" number="1" caption="Angles measured from the surface normal." latex="n_1\sin\theta_1=n_2\sin\theta_2">
+
+$$
+n_1\sin\theta_1=n_2\sin\theta_2
+$$
+
+</Equation>
+
+<Equation id="eqn:refracted-ray-2" number="2" caption="A 30-degree ray entering glass from air." latex="\sin\theta_2=\sin(30^\circ)/1.5=1/3">
+
+$$
+\sin\theta_2=\sin(30^\circ)/1.5=1/3
+$$
+
+</Equation>
+
+
+The transmitted angle is about 19.47 degrees. Try sixty degrees on the air side. The answer is about 35.26 degrees on the glass side. Doubling the incoming angle does not double the outgoing one because the relationship is between their sines.
+
+![A ray changes angle at the horizontal interface](./hero.webp)
+
+<SpatialLab slug="refracted-ray" />
+
+## Time two equal pieces of the path
+
+The drawing includes two units of path before the crossing and two after it. One pulse travels both segments. Use the timeline to find the instant it reaches the surface. The dot gets there two fifths of the way through the run.
+
+![Distance versus time changes slope at time 2 and distance 2. The next two distance units take three time units in glass.](./measurement.svg)
+
+Choose **At the interface**. The dot on the graph sits at the bend. Switch to **Normal incidence** and watch which of the two views changes.
+
+<Equation id="eqn:refracted-ray-3" number="3" caption="Travel time over length L in the ideal medium." latex="t=nL/c">
+
+$$
+t=nL/c
+$$
+
+</Equation>
+
+
+The air segment takes two units of time if the air speed is one distance unit per time unit. The glass segment takes three. At normal incidence the two segments line up, and that change in speed is still visible. Refraction in direction disappears at this angle even though the refractive indices differ.
+
+This calculation follows the transmitted ray in a uniform, non-dispersive medium. A real window also reflects some light. Measuring brightness through the pane would need information about polarisation and reflection at both surfaces.
+
+[Open the Refraction at glass Lab](/lab/refracted-ray/) · [Feynman Lectures, Optics](https://www.feynmanlectures.caltech.edu/I_26.html)

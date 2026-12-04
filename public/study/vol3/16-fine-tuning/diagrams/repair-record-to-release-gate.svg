@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 555" role="img" aria-labelledby="study-svg-repair-record-to-release-gate-title" aria-describedby="study-svg-repair-record-to-release-gate-desc" class="study-fig-fit" font-family="system-ui, sans-serif">
+  <title id="study-svg-repair-record-to-release-gate-title">From the admitted recovery record to a release decision</title>
+  <desc id="study-svg-repair-record-to-release-gate-desc">The case study produces trained_policy_v1 through imitation of the selected recovery turns. The artifact manifest ties closed-loop evidence to that exact candidate, and the version-conflict trial tests a gap in the admitted record. Admitted corpus: repair_demonstrations_v1 includes trace_r19_01_redacted_v1 and its lineage. Then Delivered inputs: serialization_v1 renders each selected invocation with its delivered prefix. Then Selected recovery turns: target_mask_v1 selects e3, e4, and e6. e2 and e5 supply context only. Then Full-parameter candidate: Imitation produces trained_policy_v1. The manifest binds data and update settings. Then Closed-loop release gate: Pair against incumbent. Check acceptance, validity, transfer, retention, and cost.</desc>
+  <g font-family="ui-monospace, monospace">
+  <rect x="3" y="3" width="338" height="94" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="27" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Admitted corpus</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="47">repair_demonstrations_v1 includes</tspan>
+    <tspan x="19" y="64">trace_r19_01_redacted_v1 and its</tspan>
+    <tspan x="19" y="81">lineage.</tspan></text>
+  <path d="M172 101v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="121" width="338" height="94" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="145" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Delivered inputs</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="165">serialization_v1 renders each</tspan>
+    <tspan x="19" y="182">selected invocation with its</tspan>
+    <tspan x="19" y="199">delivered prefix.</tspan></text>
+  <path d="M172 219v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="239" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="263" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Selected recovery turns</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="283">target_mask_v1 selects e3, e4, and</tspan>
+    <tspan x="19" y="300">e6. e2 and e5 supply context only.</tspan></text>
+  <path d="M172 320v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="340" width="338" height="94" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="364" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Full-parameter candidate</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="384">Imitation produces</tspan>
+    <tspan x="19" y="401">trained_policy_v1. The manifest</tspan>
+    <tspan x="19" y="418">binds data and update settings.</tspan></text>
+  <path d="M172 438v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="458" width="338" height="94" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="482" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Closed-loop release gate</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="502">Pair against incumbent. Check</tspan>
+    <tspan x="19" y="519">acceptance, validity, transfer,</tspan>
+    <tspan x="19" y="536">retention, and cost.</tspan></text>
+  </g>
+</svg>

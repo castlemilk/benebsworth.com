@@ -1,0 +1,26 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Eight states, three duties, one cube": {
+      "figure": "./duty-cube.webp",
+      "teaches": "The duty path is a curve inside a cube standing on its 000 corner, and the mid-plane hexagon where sine PWM stays is only one slice of it.",
+      "source": "Scene still rendered from lib/lab/spatial/lessons/space-vector.ts at M = 1.1, min-max, 30°."
+    },
+    "Sliding along the diagonal": {
+      "figure": "./saddle.svg",
+      "teaches": "The min-max offset pulls the crest of each leg duty back inside the rails, from the dashed sine at 1.05 to a saddle at 0.9125, without changing the vector in the hexagon.",
+      "source": "Plate still rendered from components/lab/spatial/diagrams/space-vector.tsx at M = 1.1, min-max, 0°."
+    },
+    "Dwell times are the gaps between the duties": {
+      "figure": "./limit.svg",
+      "teaches": "At M = 2/√3 and mid-sector the zero time is gone: the duties are 1, 0.5 and 0 and the reference circle touches the outer hexagon.",
+      "source": "Plate still rendered from components/lab/spatial/diagrams/space-vector.tsx at M = 1.1547, min-max, 30°."
+    },
+    "What the cube leaves out": {
+      "proseOnly": "A list of the model's boundaries and the problems beyond it. No figure from a cycle-averaged model could show what the model omits."
+    },
+    "Reading further": {
+      "proseOnly": "A list of links."
+    }
+  }
+}

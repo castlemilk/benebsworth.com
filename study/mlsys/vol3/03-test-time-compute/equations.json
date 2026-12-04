@@ -1,0 +1,150 @@
+[
+ {
+  "id": "pass-at-k",
+  "latex": "\\mathrm{pass}@k = 1-(1-p)^k",
+  "caption": "Coverage of a pool of $k$ independent samples when each passes with probability $p$ \u2014 the ceiling for any selector that returns an unchanged pool member. At $p=0.3$: 30 percent at one sample, 51 at two, 76 at four, 94.2 at eight \u2014 and the last four samples buy only 2.5 further points. Coverage is a property of the pool, not of what the runtime returns; majority voting plateaus near half while coverage approaches 98 percent in the measured Large Language Monkeys data. Compute it per task and average after \u2014 a workload mixing pass-0.6 and pass-0 tasks averages 0.3 but never reaches the plug-in prediction.",
+  "symbols": [
+   {
+    "symbol": "p",
+    "name": "single-sample pass rate",
+    "meaning": "Probability that one independent candidate passes the check, 0.3 in the reference scenario"
+   },
+   {
+    "symbol": "k",
+    "name": "pool size",
+    "meaning": "Number of independent samples drawn for one task"
+   }
+  ],
+  "title": "Pool coverage at k samples",
+  "number": 3
+ },
+ {
+  "id": "feedback-input-growth",
+  "latex": "H\\,B + \\bigl(O + R\\bigr)\\,\\frac{H(H-1)}{2}",
+  "caption": "Input tokens a feedback loop transmits over $H$ rounds when every round re-reads the base prompt plus all prior candidates and observation reports. The quadratic term is the resend cost of append-only history from the previous chapter, now inside one decision. At the reference point \u2014 $B$ 4,096, three rounds of 1,024-token candidates with 340-token reports \u2014 input reaches 16,380 tokens, nearly four times the base prompt, before any cache discount.",
+  "symbols": [
+   {
+    "symbol": "H",
+    "name": "rounds",
+    "meaning": "Number of generate-check-revise turns, 3 in the reference scenario"
+   },
+   {
+    "symbol": "B",
+    "name": "base prompt tokens",
+    "meaning": "Serialized prompt resent every round, 4,096 tokens"
+   },
+   {
+    "symbol": "O",
+    "name": "candidate tokens per round",
+    "meaning": "Output each round appends to the next request, 1,024 tokens"
+   },
+   {
+    "symbol": "R",
+    "name": "report tokens per round",
+    "meaning": "Observation the runtime appends after each check, 340 tokens"
+   }
+  ],
+  "title": "Feedback input growth",
+  "number": 2
+ },
+ {
+  "id": "verifier-precision",
+  "latex": "P(\\mathrm{valid} \\mid \\mathrm{pass}) = \\frac{v(1-f)}{v(1-f) + (1-v)\\,a}",
+  "caption": "Precision of a passing verdict with valid base rate $v$, false-rejection rate $f$, and false-acceptance rate $a$. In the reference pool \u2014 5 percent valid, 2 percent false accept, 10 percent false reject \u2014 a pass is only 70.3 percent precise, and a first-passing selector returns a broken repair on 29.3 percent of attempts. Halving the false-acceptance rate lifts precision to 82.6 percent; doubling the valid base rate lifts it to 83.3 percent. On hard tasks the generator's base rate matters as much as the check's error rates, and the expected incident loss is 149 times the generation bill.",
+  "symbols": [
+   {
+    "symbol": "v",
+    "name": "valid base rate",
+    "meaning": "Share of generated candidates that are genuinely valid, 0.05 in the sparse pool"
+   },
+   {
+    "symbol": "f",
+    "name": "false-rejection rate",
+    "meaning": "Share of valid candidates the check wrongly rejects, 0.10"
+   },
+   {
+    "symbol": "a",
+    "name": "false-acceptance rate",
+    "meaning": "Share of defective candidates the check wrongly passes, 0.02"
+   }
+  ],
+  "title": "Precision of a passing verdict",
+  "number": 4
+ },
+ {
+  "id": "argmax-noise",
+  "latex": "E\\!\\left[\\max_{i \\le N} \\epsilon_i\\right] \\approx \\sigma\\sqrt{2 \\ln N}",
+  "caption": "Selection pressure: the expected maximum of $N$ independent Gaussian scoring errors grows like $\\sigma\\sqrt{2\\ln N}$, so argmax concentrates positive noise into the winner. At 4 candidates the expected inflation is about 1.0 sigma; at 64, about 2.3 sigma. A checker loophole present in only half a percent of single candidates appears in 27 percent of 64-candidate pools. The highest-scoring candidate is the best failure of a defective pool \u2014 score is a ranking, not a proof.",
+  "symbols": [
+   {
+    "symbol": "\\sigma",
+    "name": "scoring noise scale",
+    "meaning": "Standard deviation of the scorer's error on one candidate"
+   },
+   {
+    "symbol": "N",
+    "name": "pool size",
+    "meaning": "Number of candidates the argmax selects over"
+   },
+   {
+    "symbol": "\\epsilon_i",
+    "name": "scoring error",
+    "meaning": "Noise term on candidate i's score, independent across candidates"
+   }
+  ],
+  "title": "Selection pressure scale",
+  "number": 5
+ },
+ {
+  "id": "effective-branching",
+  "latex": "b_{\\mathrm{eff}} = b\\,(1-r)",
+  "caption": "Effective branching factor when a step check rejects a fraction $r$ of children before they expand. A tree stays finite on its own only when $b(1-r) < 1$ \u2014 rejection rate above $1 - 1/b$. In the reference tree, branching 5 with rejection 0.68 gives effective branching 1.6, saving 83 percent of nodes but still growing; a width-4 depth-10 tree unpruned holds over a million leaves. Below the critical rejection rate only hard caps bound the search.",
+  "symbols": [
+   {
+    "symbol": "b",
+    "name": "branching factor",
+    "meaning": "Children expanded per node before checking, 5 in the reference tree"
+   },
+   {
+    "symbol": "r",
+    "name": "step-check rejection rate",
+    "meaning": "Fraction of children the check prunes, 0.68 in the reference tree"
+   }
+  ],
+  "title": "Effective branching factor",
+  "number": 6
+ },
+ {
+  "id": "cost-per-acceptance",
+  "latex": "C_{\\mathrm{eff}} = \\frac{\\text{cost of all initiated attempts}}{\\text{accepted tasks}}",
+  "caption": "The deliberation operating metric: every pruned branch, repeated prefill, test run, scorer call, and canceled-but-still-billing request divided only by accepted tasks. In the deadline comparison the single attempt costs 5.3 cents per pass at 40 percent acceptance, breadth-of-eight 17.2 cents at 98.3 percent, and the feedback loop 5.9 cents at 61 percent. Pricing only the final returned answer hides most of the spend.",
+  "symbols": [
+   {
+    "symbol": "C_{\\mathrm{eff}}",
+    "name": "cost per accepted task",
+    "meaning": "Total deliberation spend per accepted outcome \u2014 the quantity a routing policy must compare"
+   }
+  ],
+  "title": "Cost per accepted task",
+  "number": 7
+ },
+ {
+  "id": "probe-generation-asymmetry",
+  "latex": "\\frac{t_{\\mathrm{explain}}}{t_{\\mathrm{probe}}} = \\frac{1024 \\times 21.1\\,\\mathrm{ms}}{40\\,\\mathrm{ms}} \\approx 540",
+  "caption": "A prepared test that directly separates two failure hypotheses runs in 40 milliseconds; generating a speculative 1,024-token explanation of the same behavior takes 21.6 seconds at the decode floor \u2014 about 540 times longer \u2014 and produces no observation. When the open question is dynamic program behavior, extra tokens re-evaluate what the prompt already contains; only execution creates new empirical facts. Spend on whichever operation most cheaply removes the main uncertainty.",
+  "symbols": [
+   {
+    "symbol": "t_{\\mathrm{probe}}",
+    "name": "probe time",
+    "meaning": "Execution time of the prepared diagnostic test, 40 ms"
+   },
+   {
+    "symbol": "t_{\\mathrm{explain}}",
+    "name": "explanation generation time",
+    "meaning": "1,024 output tokens at the 21.1 ms decode floor, 21.6 s"
+   }
+  ],
+  "title": "Probe versus explanation time",
+  "number": 1
+ }
+]

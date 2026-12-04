@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="torus-bisection" class="study-fig-fit" viewBox="0 0 360 337" role="img" aria-labelledby="torus-bisection-title" aria-describedby="torus-bisection-desc">
+  <title id="torus-bisection-title">A torus ring crosses the cut twice</title>
+  <desc id="torus-bisection-desc">An x-ring has a centre link and a periodic end link across the same partition. The 4 by 4 end face has 16 x-rings, contributing 32 cut links. The chapter’s 16 by 16 face contributes 512.</desc>
+  <style>
+    #torus-bisection { --paper:#f7f4eb; --ink:#282e2d; --muted:#535f61; --rule:#b9bfba; --accent:#964121; --teal:#146673; --wash:#e2eeeb; --tint:#f6e5d9 }
+    .dark #torus-bisection { --paper:#202928; --ink:#f3f1e6; --muted:#bdc8c6; --rule:#677572; --accent:#ffb289; --teal:#89d6d9; --wash:#2a4140; --tint:#4b352e }
+    @media (prefers-color-scheme: dark) { svg:root#torus-bisection { --paper:#202928; --ink:#f3f1e6; --muted:#bdc8c6; --rule:#677572; --accent:#ffb289; --teal:#89d6d9; --wash:#2a4140; --tint:#4b352e } }
+  </style>
+  <rect width="360" height="337" rx="8" fill="var(--paper)"/>
+  <g font-family="system-ui, sans-serif" fill="var(--ink)">
+    <text x="16" y="27" font-size="20" text-anchor="start" fill="var(--ink)" font-weight="650">One ring, two crossings</text>
+    <text x="16" y="48" font-size="13" text-anchor="start" fill="var(--muted)" font-weight="450">Four nodes along x · cut between 1 and 2</text>
+    <line x1="180" y1="57" x2="180" y2="151" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+    <path d="M41 117 C41 53 319 53 319 117" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="181" y="66" font-size="12" text-anchor="middle" fill="var(--accent)" font-weight="650">wrap 3 ↔ 0</text>
+    <line x1="41" y1="119" x2="319" y2="119" stroke="var(--muted)" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="133" y1="119" x2="227" y2="119" stroke="var(--teal)" stroke-width="4" stroke-dasharray="none"/>
+    <circle cx="41" cy="119" r="6" fill="var(--ink)"/>
+    <text x="41" y="142" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="450" font-family="ui-monospace, monospace">0</text>
+    <circle cx="133" cy="119" r="6" fill="var(--ink)"/>
+    <text x="133" y="142" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="450" font-family="ui-monospace, monospace">1</text>
+    <circle cx="227" cy="119" r="6" fill="var(--ink)"/>
+    <text x="227" y="142" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="450" font-family="ui-monospace, monospace">2</text>
+    <circle cx="319" cy="119" r="6" fill="var(--ink)"/>
+    <text x="319" y="142" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="450" font-family="ui-monospace, monospace">3</text>
+    <text x="180" y="165" font-size="12" text-anchor="middle" fill="var(--teal)" font-weight="650">centre 1 ↔ 2</text>
+    <line x1="16" y1="178" x2="344" y2="178" stroke="var(--rule)" stroke-width="1" stroke-dasharray="none"/>
+    <circle cx="35" cy="207" r="4.1" fill="var(--teal)"/>
+    <circle cx="53" cy="207" r="4.1" fill="var(--teal)"/>
+    <circle cx="71" cy="207" r="4.1" fill="var(--teal)"/>
+    <circle cx="89" cy="207" r="4.1" fill="var(--teal)"/>
+    <circle cx="35" cy="225" r="4.1" fill="var(--teal)"/>
+    <circle cx="53" cy="225" r="4.1" fill="var(--teal)"/>
+    <circle cx="71" cy="225" r="4.1" fill="var(--teal)"/>
+    <circle cx="89" cy="225" r="4.1" fill="var(--teal)"/>
+    <circle cx="35" cy="243" r="4.1" fill="var(--teal)"/>
+    <circle cx="53" cy="243" r="4.1" fill="var(--teal)"/>
+    <circle cx="71" cy="243" r="4.1" fill="var(--teal)"/>
+    <circle cx="89" cy="243" r="4.1" fill="var(--teal)"/>
+    <circle cx="35" cy="261" r="4.1" fill="var(--teal)"/>
+    <circle cx="53" cy="261" r="4.1" fill="var(--teal)"/>
+    <circle cx="71" cy="261" r="4.1" fill="var(--teal)"/>
+    <circle cx="89" cy="261" r="4.1" fill="var(--teal)"/>
+    <text x="121" y="216" font-size="15" text-anchor="start" fill="var(--ink)" font-weight="650">Look along the x-axis</text>
+    <text x="121" y="239" font-size="12" text-anchor="start" fill="var(--muted)" font-weight="450">Each dot is one ring seen end-on.</text>
+    <text x="121" y="261" font-size="14" text-anchor="start" fill="var(--teal)" font-weight="650">4 × 4 rings × 2 = 32 links</text>
+    <line x1="16" y1="280" x2="344" y2="280" stroke="var(--rule)" stroke-width="1" stroke-dasharray="none"/>
+    <text x="16" y="304" font-size="13" text-anchor="start" fill="var(--muted)" font-weight="450">At chapter scale</text>
+    <text x="16" y="326" font-size="17" text-anchor="start" fill="var(--ink)" font-weight="650">16 × 16 rings × 2 = 512 cut links</text>
+  </g>
+</svg>

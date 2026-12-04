@@ -1,0 +1,199 @@
+[
+ {
+  "id": "coordination-speedup",
+  "number": 1,
+  "title": "Speedup with coordination overhead",
+  "latex": "\\begin{aligned}\n\\mathrm{Speedup}(N) &= \\frac{1}{(1-p) + p/N + c(N)}\\\\\n\\text{net gain requires}\\quad c(N) &< p\\left(1 - \\frac{1}{N}\\right)\n\\end{aligned}",
+  "caption": "Amdahl's fixed-work model extended with normalized coordination overhead c(N). With parallel fraction p = 0.8 and linear overhead 0.02 per extra worker, the optimum is 6 workers at a 2.3x speedup, eight workers already regress, and no count beats the serial-fraction cap 1/(1-p) = 5x. A net gain requires c(N) < p(1 - 1/N), and the best count sits near sqrt(p/gamma) for linear overhead - halving the overhead adds workers but little speedup, so shrinking serial planning and integration is the larger lever.",
+  "symbols": [
+   {
+    "symbol": "N",
+    "name": "worker count",
+    "meaning": "equally fast workers sharing the divisible fraction"
+   },
+   {
+    "symbol": "p",
+    "name": "parallel fraction",
+    "meaning": "share of the fixed workload that divides perfectly across workers"
+   },
+   {
+    "symbol": "c(N)",
+    "name": "coordination overhead",
+    "meaning": "elapsed handoff work normalized by the serial reference time - envelopes, scheduling, receipts, integration"
+   }
+  ]
+ },
+ {
+  "id": "dag-makespan-bound",
+  "number": 2,
+  "title": "Dual lower bound on makespan",
+  "latex": "T \\ge \\max\\!\\left(\\frac{W}{N},\\; T_{\\mathrm{crit}}\\right)",
+  "caption": "Any schedule is bounded below by both the capacity term (aggregate slot-work W divided across N worker slots) and the critical path T_crit, the longest dependency chain, which no parallelism shortens. The migration plan totals 275 s of slot-work against a 174.5 s critical path, so the bound is 174.5 s; the earliest schedule peaks at 3 slots and attains it for a 1.58x speedup. Once a schedule attains the path bound, slots beyond peak concurrency buy nothing.",
+  "symbols": [
+   {
+    "symbol": "W",
+    "name": "aggregate slot-work",
+    "meaning": "sum of every vertex duration in the dependency graph"
+   },
+   {
+    "symbol": "T_{\\mathrm{crit}}",
+    "name": "critical-path duration",
+    "meaning": "longest dependency chain - the latency floor even with infinite slots"
+   },
+   {
+    "symbol": "N",
+    "name": "worker slots",
+    "meaning": "interchangeable parallel execution capacity"
+   }
+  ]
+ },
+ {
+  "id": "write-collision",
+  "number": 3,
+  "title": "Shared-write collision probability",
+  "latex": "\\Pr(\\text{shared write}) = 1 - \\exp\\!\\left(-\\frac{N(N-1)\\,w^2}{2F}\\right)",
+  "caption": "The birthday-paradox arithmetic of concurrent writers: with F files and w writes per worker, collisions rise quadratically in worker count. In a 1,000-file repository with 10 writes per worker, a shared write becomes more likely than not at just 5 workers - small fleets collide, so write isolation or guarded publication cannot wait for large fleets.",
+  "symbols": [
+   {
+    "symbol": "N",
+    "name": "worker count",
+    "meaning": "workers writing concurrently to the shared file population"
+   },
+   {
+    "symbol": "w",
+    "name": "writes per worker",
+    "meaning": "files each worker touches"
+   },
+   {
+    "symbol": "F",
+    "name": "file population",
+    "meaning": "files available to be written"
+   }
+  ]
+ },
+ {
+  "id": "correlated-errors",
+  "number": 4,
+  "title": "Correlation from shared difficulty",
+  "latex": "\\begin{aligned}\n\\rho &= \\frac{\\mathrm{Var}(Q)}{p\\,(1-p)}\\\\\n\\Pr(\\text{majority}) &\\xrightarrow[N \\to \\infty]{} \\Pr\\!\\left(Q > \\tfrac{1}{2}\\right)\n\\end{aligned}",
+  "caption": "In the latent-propensity model each candidate draws a difficulty Q, and conditional on Q reviewers err independently - yet across the candidate population their errors covary through Var(Q). At marginal false-approval rate 0.2 and correlation 0.4, five reviewers falsely approve by majority 16.7% of the time where independence predicts 5.8%, unanimous false approval jumps 122-fold, and majority error floors at Pr(Q > 1/2) = 14.95% no matter how large the panel grows. Correlation must be measured on known-invalid candidates before trusting any vote.",
+  "symbols": [
+   {
+    "symbol": "Q",
+    "name": "false-approval propensity",
+    "meaning": "a candidate's intrinsic difficulty - the probability a randomly chosen reviewer errs on it"
+   },
+   {
+    "symbol": "p",
+    "name": "marginal error rate",
+    "meaning": "E[Q], the false-approval probability of one reviewer across the population"
+   },
+   {
+    "symbol": "\\rho",
+    "name": "pairwise correlation",
+    "meaning": "correlation between two reviewers' errors through their shared candidate"
+   }
+  ]
+ },
+ {
+  "id": "barrier-probability",
+  "number": 5,
+  "title": "All-results barrier deadline probability",
+  "latex": "\\begin{aligned}\n\\Pr\\!\\bigl(\\max_i T_i \\le t\\bigr) &= F(t)^N\\\\\n\\Pr\\!\\bigl(T_{(k)} \\le t\\bigr) &= \\sum_{j=k}^{N} \\binom{N}{j} F(t)^j\\,[1-F(t)]^{N-j}\n\\end{aligned}",
+  "caption": "Requiring every worker multiplies the per-worker on-time probability geometrically: eight workers each finishing within 10 s with probability 0.9 meet the deadline together only 43% of the time, and the barrier drops below even odds at 7 workers. Where results are interchangeable, a k-of-N completion contract sums the binomial tail - 6-of-8 recovers the deadline probability to 96.2%. The migration cannot use it: no majority of caller patches stands in for a missing interface patch.",
+  "symbols": [
+   {
+    "symbol": "F(t)",
+    "name": "per-worker completion probability",
+    "meaning": "probability one worker produces an admissible result by the deadline t"
+   },
+   {
+    "symbol": "N",
+    "name": "fan-out",
+    "meaning": "parallel workers whose results the barrier awaits"
+   },
+   {
+    "symbol": "T_i",
+    "name": "completion time",
+    "meaning": "worker i's finishing time, idealized as independent across workers"
+   }
+  ]
+ },
+ {
+  "id": "credit-window",
+  "number": 6,
+  "title": "Credit window invariant",
+  "latex": "\\begin{aligned}\nF + O &= W\\\\\n\\bar{R} &= \\frac{W}{\\mu}\n\\end{aligned}",
+  "caption": "The structural invariant bounding in-flight work: free credits plus outstanding items always equal the fixed window W. Under saturation Little's law prices mean residence at W/mu, so the window directly controls how long admitted work waits - and how stale it grows. Without one, a producer emitting 5 candidate diffs per second against a reviewer draining 0.08 per second accumulates a 2,952-item backlog after 600 s and a 36,900 s queue wait: the candidates rot in queue long before memory runs out.",
+  "symbols": [
+   {
+    "symbol": "F",
+    "name": "free credits",
+    "meaning": "unallocated capacity the producer holds"
+   },
+   {
+    "symbol": "O",
+    "name": "outstanding items",
+    "meaning": "admitted items still circulating in the pipeline"
+   },
+   {
+    "symbol": "W",
+    "name": "window capacity",
+    "meaning": "fixed total credits for the channel"
+   },
+   {
+    "symbol": "\\mu",
+    "name": "service rate",
+    "meaning": "items the downstream stage drains per unit time"
+   }
+  ]
+ },
+ {
+  "id": "usl-capacity",
+  "number": 7,
+  "title": "Universal scalability law",
+  "latex": "\\begin{aligned}\n\\mathrm{Speedup}(N) &= \\frac{N}{1 + \\sigma(N-1) + \\kappa N(N-1)}\\\\\nN^* &= \\sqrt{\\frac{1-\\sigma}{\\kappa}}\n\\end{aligned}",
+  "caption": "Gunther's law separates what serializes (contention sigma) from pairwise reconciliation (coherency kappa). A positive kappa makes added workers harmful past the peak, not merely useless: the repair partition (sigma 0.2, kappa 0.02) peaks at 6 workers with 2.31x capacity and every count from 41 up is slower than one worker, while the loosely coupled research fan-out (sigma 0.1, kappa 0.002) peaks at 21 workers and 5.47x. The same quadratic term arises from true peer reconciliation or a supervisor processing receipts sequentially - the fitted coefficient cannot tell them apart, only traces can.",
+  "symbols": [
+   {
+    "symbol": "\\sigma",
+    "name": "contention coefficient",
+    "meaning": "share of work that serializes - undivided planning, final assessment, queueing at single resources"
+   },
+   {
+    "symbol": "\\kappa",
+    "name": "coherency coefficient",
+    "meaning": "cost of pairwise reconciliation across the N(N-1) ordered worker pairs"
+   },
+   {
+    "symbol": "N^*",
+    "name": "peak worker count",
+    "meaning": "where capacity is maximized before the retrograde region"
+   }
+  ]
+ },
+ {
+  "id": "delegation-breakeven",
+  "number": 8,
+  "title": "Token break-even for delegation",
+  "latex": "\\frac{\\mathrm{cost}_{\\mathrm{multi}}}{\\mathrm{cost}_{\\mathrm{single}}} = M\\,\\frac{\\pi_{\\mathrm{single}}}{\\pi_{\\mathrm{multi}}}",
+  "caption": "With cost proportional to tokens, the delegated design's cost per accepted task divided by the single controller's is the token multiple M times the ratio of acceptance rates - break-even needs acceptance to improve by the full token multiple. A production research system reports 15x chat tokens for the multi-agent design against 4x for a single agent, M = 3.75, so break-even is mathematically impossible whenever the baseline passes more than 26.7% of tasks. The reported 90.2% acceptance improvement still leaves cost per accepted task at 1.97x - delegation buys latency and breadth, not economy.",
+  "symbols": [
+   {
+    "symbol": "M",
+    "name": "token multiple",
+    "meaning": "delegated tokens per attempt divided by single-agent tokens per attempt"
+   },
+   {
+    "symbol": "\\pi_{\\mathrm{single}}",
+    "name": "baseline acceptance",
+    "meaning": "the capable single controller's task acceptance probability"
+   },
+   {
+    "symbol": "\\pi_{\\mathrm{multi}}",
+    "name": "delegated acceptance",
+    "meaning": "the multi-agent design's task acceptance probability, bounded above by 1"
+   }
+  ]
+ }
+]

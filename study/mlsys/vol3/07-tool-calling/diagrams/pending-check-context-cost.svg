@@ -1,0 +1,25 @@
+<svg id="pending-check-context-cost" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 233" role="img" aria-labelledby="study-svg-pending-check-context-cost-title" aria-describedby="study-svg-pending-check-context-cost-desc" class="study-fig-fit" font-family="system-ui, sans-serif">
+<style>.dark #pending-check-context-cost { --surface:#2b302c; --fg:#ece7d8; --border:#4b5450; --blog:#ffab7c; --surface-2:#3d4340 }
+</style>
+  <title id="study-svg-pending-check-context-cost-title">Inference input spent before a five-minute job finishes</title>
+  <desc id="study-svg-pending-check-context-cost-desc">This hypothetical compares pending-state detection only. Each of 59 model checks reads 32,768 input tokens. Runtime polling and completion events use zero model input tokens until resumption, while the control plane still handles status or event traffic. Model polls: 1933312 model input tokens. Runtime polls: 0 model input tokens. Completion events: 0 model input tokens.</desc>
+  <rect x="0" y="0" width="344" height="233" rx="8" fill="var(--surface, #fbf7f0)"/>
+  <g fill="var(--fg, #31251d)" font-family="ui-monospace, monospace">
+  <text x="328" y="22" font-size="13.5" text-anchor="end">model input tokens</text>
+  <text x="16" y="43" font-size="15">Model polls</text>
+  <text x="328" y="81" font-size="14" text-anchor="end">1933312</text>
+  <rect x="16" y="51" width="312" height="12" rx="3" fill="var(--surface-2, #e7dbcb)"/>
+  <rect x="16" y="51" width="312" height="12" rx="3" fill="var(--blog, #984720)"/>
+  <line x1="16" x2="16" y1="50" y2="64" stroke="var(--fg, #4b3a2d)"/>
+  <text x="16" y="109" font-size="15">Runtime polls</text>
+  <text x="328" y="147" font-size="14" text-anchor="end">0</text>
+  <rect x="16" y="117" width="312" height="12" rx="3" fill="var(--surface-2, #e7dbcb)"/>
+  <rect x="16" y="117" width="0" height="12" rx="3" fill="var(--blog, #984720)"/>
+  <line x1="16" x2="16" y1="116" y2="130" stroke="var(--fg, #4b3a2d)"/>
+  <text x="16" y="175" font-size="15">Completion events</text>
+  <text x="328" y="213" font-size="14" text-anchor="end">0</text>
+  <rect x="16" y="183" width="312" height="12" rx="3" fill="var(--surface-2, #e7dbcb)"/>
+  <rect x="16" y="183" width="0" height="12" rx="3" fill="var(--blog, #984720)"/>
+  <line x1="16" x2="16" y1="182" y2="196" stroke="var(--fg, #4b3a2d)"/>
+  </g>
+</svg>

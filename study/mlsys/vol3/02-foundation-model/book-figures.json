@@ -1,0 +1,32 @@
+[
+ {
+  "id": "model-call-surface",
+  "file": "model_call_surface.svg",
+  "title": "The Model Call Surface",
+  "caption": "Book rendering of the three-component boundary: foundation model, inference service, and agent runtime, with the proposal path and the observation path drawn as separate lanes. Our sketch follows one read_file proposal through the same lanes and marks exactly where authority begins."
+ },
+ {
+  "id": "token-ast-mismatch",
+  "file": "token_ast_mismatch.svg",
+  "title": "One Keyword, Two Token Sequences",
+  "caption": "Book rendering of the cl100k tokenization of a Python line, unindented (5 tokens) against four-space indented (6 tokens), with the compiler lexer's tokens above for contrast. We use the same fact in prose; the book's character-grid drawing is the reference worth opening."
+ },
+ {
+  "id": "streaming-cancellation",
+  "file": "streaming_token_cancellation.svg",
+  "title": "Reject, Then Cancel",
+  "caption": "Book rendering of a streamed reply interrupted mid-generation: the runtime rejects after observing the opening tokens, then requests cancellation, while the remote server may already have decoded further. Our treatment prices the same gap with the cancellation scenario numbers."
+ },
+ {
+  "id": "grammar-constrained-fsm",
+  "file": "grammar_constrained_decoding_fsm.svg",
+  "title": "Grammar-Constrained Decoding",
+  "caption": "Book rendering of the parser automaton that masks impermissible tokens at each generation step: states for object keys, string values, and structural punctuation, with only continuations that can still reach an accepting state left unmasked."
+ },
+ {
+  "id": "first-token-accounting",
+  "file": "first_token_accounting.svg",
+  "title": "First-Token Accounting",
+  "caption": "Book rendering of the boundary between server prefill and client time-to-first-token: prefill supplies the first token's logits, the remaining output tokens need the sequential decode passes, and buffered chunk arrivals do not identify individual service steps."
+ }
+]

@@ -64,6 +64,63 @@ opposite changes in scale. They merit separate explanations where they arise.
 The [two-workflow comparison](../../../study/engine-drafts/astra/comparison.md)
 pairs examples from the finished chapters with their costs.
 
+When a section needs a bespoke diagram, custom chart or interactive model,
+use [MLSys study visuals](../mlsys-study-visuals/SKILL.md) during the outline.
+Give the figure the same deciding cases and units as the worked example.
+For a live explorer, carry its resting figure and learning goal through the
+packet, Markdown export and relevant reel cue.
+
+### Engine orchestration gotchas (burned across vol3/01–04)
+
+- **Raise the call timeout for larger chapters.** The dispatcher hard-kills
+  model calls at 5 minutes; dense chapters (1,400+ qmd lines) legitimately
+  exceed that in planning and the run dies with `SIGKILL` after losing the
+  work. Export `STUDY_ENGINE_CALL_TIMEOUT_MS=900000` for both the outline
+  and chapter commands.
+- **Extract quantitative anchors BEFORE planning.** Book numbers live in
+  dynamic `{python}` expressions over `mlsysim` scenario registries the
+  planner cannot see — unanchored, it invents round numbers that then
+  propagate through generation. Extract every `Scenarios.*` class the qmd
+  references with `uv run --with mlsysim` (plain python cannot import it;
+  the qmd often wraps registry classes in local computing classes with
+  different names — replicate the wrappers). Save the values to a scratch
+  file, then pin the exact numbers into the outline's `example` fields
+  before generating. Verify the pinned values survive into the draft.
+- **Spec arithmetic must be precise.** The Luna review loop checks the
+  opening question's quantitative claims and will stall a run over sloppy
+  arithmetic — a spec saying a cost drop "halves" when $9.98 → $3.99 is a
+  60% cut exhausted its review cycles unfixed. Write exact claims.
+- **Editing the spec invalidates the outline binding.** The saved outline
+  envelope carries `specHash` = sha256 of node's `JSON.stringify(spec)`
+  serialization — python's `json.dumps` inserts whitespace and produces a
+  DIFFERENT digest. After editing spec or outline, re-sync the hash with
+  node, or regenerate the outline.
+- **Re-runs are cheap: fix at the source and re-run.** Model calls are
+  prompt-keyed in `.cache/study-engine/cache` and shared across runs, so a
+  corrected re-run only pays for prompts whose inputs actually changed.
+  Do not patch a broken draft by hand when the flaw is in the spec.
+- **The reviewer can hallucinate section labels.** A finding meant for
+  `interleave-prefill-and-decode` can come back labeled
+  `prefill-decode-opportunities` or `r18-residency-factor`, and because the
+  defective review outcome is cached under the same prompt, every re-run
+  replays the poison until the run blocks. The engine now defends twice
+  (chapter-write.mjs): the review instructions demand character-exact ids
+  copied from the supplied sections — which also busts poisoned cache
+  entries by changing the prompt — and unmappable labels fuzzy-remap when
+  stem-aware token overlap covers at least half of one valid section's
+  tokens unambiguously (`pause` matches `paused`). Genuinely lost findings
+  still fail closed. If a run blocks on `Unknown reviewed section`, do not
+  keep retrying the same spec — the poison is cached; fix the defense or
+  the instruction, then re-run.
+- **Two other transient failure modes cost nothing but time.** `Codex reply
+  must be a JSON object` and dispatcher SIGKILLs are both safe to retry in a
+  fresh `--out` dir; the cache carries the good work forward.
+- **The engine cannot read data files.** CSVs referenced by the qmd are
+  invisible to it — the draft will literally say "numerical points
+  unavailable in the supplied evidence". Grep the draft for `unavailable`
+  after generation and inject the real measured values during adaptation.
+
+
 For a new chapter, a revision or a model rerun, use the [author’s self-critique
 checklist](references/author-self-critique.md). Give section writers the opening
 case names, their claims and the source rows behind the deciding comparison.
@@ -106,8 +163,22 @@ study/
       charts.json         # [{id,kind,title,caption,xLabel,yLabel,xPoints,
                           #   series:[{key,label,color,values}]}] — bklit charts;
                           #   series values[] is parallel to xPoints[]; kind is a
-                          #   ChartKind enum (BAR_STACKED, LINE). LINE xPoints
-                          #   must be ISO dates ("2012-01-01", not "2012");
+                          #   ChartKind enum (BAR_STACKED, LINE, XY). LINE xPoints
+                          #   must be ISO dates ("2012-01-01", not "2012") —
+                          #   numeric x axes (turn counts, token lengths) use
+                          #   kind XY, which rejects non-numeric xPoints at build
+                          #   time; categorical comparisons across named cases
+                          #   (workload A versus B) use BAR_GROUPED or BAR_STACKED.
+                          #   A LINE chart with bad xPoints throws client-side
+                          #   and the whole page 500s;
+                          # Display equations with long substitution chains
+                          # (symbolic form = numbers = result on one line)
+                          # overflow the 390px mobile viewport — KaTeX does not
+                          # shrink-wrap. Write them stacked instead:
+                          # \begin{aligned} X &= symbols \\ &= numbers = result
+                          # \end{aligned}, and mirror the same latex in
+                          # equations.json. Verify at 390px: zero .katex-display
+                          # wider than viewport minus 20px.
                           #   series color must be var(--chart-N) tokens, not
                           #   named colors. Build-time validation rejects wrong
                           #   field names (`type`, `data`) — no guessing.
@@ -136,6 +207,11 @@ and each has an authoring contract:
 
 ```bash
 uv run --with 'mlx-audio,misaki[en]' scripts/study-podcast.py <vol> <slug>
+                          #   If Kokoro reports misaki missing anyway, retry with
+                          #   --with mlx-audio --with 'misaki[en]' as separate flags —
+                          #   the combined spec occasionally resolves without it, and the
+                          #   failure is silent: zero segments written, join crashes on the
+                          #   missing first wav. Grep the log for 'Import error' early.
 # → public/study-audio/<vol>/<slug>.m4a  (~5 min, Kokoro-82M on the local GPU)
 ```
 
@@ -192,7 +268,25 @@ uv run --with 'mlx-audio,misaki[en]' scripts/study-podcast.py <vol> <slug>
   each mechanism with its worked number, one counter-intuitive beat, takeaway.
 - Gotchas already burned once: `misaki[en]` is a hard dependency (Kokoro
   crashes without it); `afconvert -f m4af -d aac` — do NOT pass `-b` bitrate,
-  it's rejected for the 24 kHz mono WAV.
+  it's rejected for the 24 kHz mono WAV. Run with
+  `REQUESTS_CA_BUNDLE=/etc/ssl/cert.pem` if the spacy model download fails
+  on certifi inside the uv venv. It is NOT an npm script — invoke `uv run`
+  directly.
+- **Speaker labels must be `A:`/`B:`** — not HOST:/GUEST: or real names.
+  Mismatched labels parse to ZERO segments with no error, and the script
+  fails much later with a cryptic `wave.Error: # channels not specified`
+  when joining the empty chunk list. If generation produces no `[i/n]`
+  progress lines at all, check the turn format first.
+- **Zero em-dash budget applies to podcast dialogue too.** Em dashes read
+  naturally for TTS pacing, but the prose lint counts them as hard errors —
+  restructure with colons and commas before generating, or the fix lands
+  after synthesis and the audio must be regenerated.
+- `equations.json` entries need `title` and `number` fields or `::eq` cue
+  resolution throws `KeyError` mid-generation.
+- Verify alignment landed: transcript `words[]` arrays must be non-empty
+  (whisper alignment runs post-join; a killed process leaves zero aligned
+  words and the karaoke falls back to interpolation), and the chapter-dir
+  and `public/study-audio/` transcript copies must be byte-identical.
 - Regenerate after any packet revision that changes the argument. The page
   shows a player only when the .m4a exists, so a missing file fails silent —
   check the file, not the page.
@@ -373,6 +467,13 @@ includes two briefs, the review command and the measured cost of combining revie
      - All three manifests share ONE `fig-<id>` anchor namespace per
        chapter — a chart id colliding with a diagram id produces a
        duplicate DOM id. Keep ids globally unique within a chapter.
+     - Insert `::eq`/`$$` blocks only at blank-line paragraph boundaries,
+       never mid-sentence. An insertion that splits a sentence glues the
+       continuation prose onto the closing `$$` line, corrupting remark-math
+       pairing — the diagram-lint parser then SILENTLY swallows sections
+       (12 of 15 vanished in one chapter) with no error. If the section
+       count in lint output drops below the packet's `###` count, hunt for
+       glued `$$` lines first.
      - Placement: end of the section/bullet that introduces the concept —
        the visual accompanies its explanation, never decorates cold.
      - Embedded ids are auto-filtered from the Sketches / From-the-book /
@@ -404,7 +505,14 @@ includes two briefs, the review command and the measured cost of combining revie
    `.dark [fill="#374151"]{fill:#e5e7eb}` / `.dark [stroke="#2563eb"]{stroke:#60a5fa}`
    (attribute selectors beat presentation attributes; generate one rule per
    hex used). Scope stylesheet selectors and IDs to the diagram because SVG
-   is inlined into a shared document. For a compact illustration, use the
+   is inlined into a shared document. Engine-generated SVGs ship WITHOUT the
+   `id` attribute the selectors scope to — add `id="<figure-name>"` to the
+   `<svg>` tag or every `.dark #id` rule silently fails to match. Verify one
+   figure per chapter with computed styles in a real dark-mode browser, not
+   just by reading the rules. When auditing label clipping statically,
+   remember `text-anchor` inherits through parent groups — naive per-element
+   audits produce false positives; the e2e real-glyph-width gate is
+   authoritative. For a compact illustration, use the
    `study-fig-fit` class on its root SVG and design the text for a phone.
    Dense legacy drawings can still scroll. Check that a phone reader can see
    both sides of a comparison together, or read their values in the caption.

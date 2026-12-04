@@ -1,0 +1,65 @@
+---
+title: "The length of one screw thread"
+date: "2026-12-01T00:00:00.000Z"
+description: "Measure the distance along a thread as it climbs a cylinder."
+labels: maths,geometry,mechanics
+draft: true
+release: false
+heroImage: /blog/the-length-of-one-screw-thread/hero.webp
+takeaways:
+  - "One revolution advances a single-start thread by its pitch."
+  - "Unrolling the cylinder turns the helix into a straight diagonal."
+  - "The axial rise and thread length have different units of interpretation, even when both are measured in metres."
+---
+
+Wrap a strip of paper around a cylinder, draw one turn of a screw thread and take the paper off. The spiral becomes a straight line. That change of view makes it particularly easy to order the wrong length of wire for a coil: the amount you wind on exceeds both the circumference and the axial rise.
+
+## Cut the cylinder along its length
+
+Unroll one turn. The width of the paper is one circumference. The thread ends at the far edge, a distance $p$ above its starting point. A right triangle now has the thread as its hypotenuse.
+
+<Equation id="eqn:helical-pitch-1" number="1" caption="Horizontal travel when the cylindrical surface is laid flat." latex="C=2\pi r">
+
+$$
+C=2\pi r
+$$
+
+</Equation>
+
+<Equation id="eqn:helical-pitch-2" number="2" caption="Length of one turn with axial rise p." latex="L=\sqrt{(2\pi r)^2+p^2}">
+
+$$
+L=\sqrt{(2\pi r)^2+p^2}
+$$
+
+</Equation>
+
+
+The Lab uses a radius of one metre to keep the arithmetic visible. A one-metre rise needs about 6.36 m of thread per revolution. Adding the circumference and rise would give about 7.28 m, the distance of walking along two sides of the rectangle.
+
+![One turn of thread rises above a circular base](./hero.webp)
+
+<SpatialLab slug="helical-pitch" />
+
+## Read the angle at the seam
+
+At the seam, the thread leans at the same angle it had everywhere else on the unrolled sheet. The adjacent side is the circumference. The opposite side is the rise.
+
+![The unrolled thread spans 6.28 m horizontally and rises 2.40 m. The diagonal is 6.73 m long.](./measurement.svg)
+
+Choose **Full turn**, then compare **One metre rise** and **Steep thread**. The amber point stays at the seam while the triangle changes shape.
+
+<Equation id="eqn:helical-pitch-3" number="3" caption="Lead angle relative to the plane perpendicular to the shaft." latex="\tan\alpha=p/(2\pi r)">
+
+$$
+\tan\alpha=p/(2\pi r)
+$$
+
+</Equation>
+
+
+For a one-metre rise the angle is about 9.04 degrees. Choose **Steep thread**, with a rise of 2.4 m. The angle reaches about 20.9 degrees while the path grows to about 6.73 m. Raising the end substantially has changed the length by less than half a metre.
+
+The example follows one strand. On a multi-start screw there are several interleaved helices. The advance in a full revolution is the *lead*. For a single-start thread it equals the axial spacing called pitch. Use the lead for $p$ when applying this triangle to a particular strand of a multi-start screw.
+
+[Open the Helical pitch Lab](/lab/helical-pitch/) · [Circular helix](https://mathworld.wolfram.com/Helix.html)

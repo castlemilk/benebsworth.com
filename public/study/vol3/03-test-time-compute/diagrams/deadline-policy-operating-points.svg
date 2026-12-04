@@ -1,0 +1,24 @@
+<svg id="deadline-policy-operating-points" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 198" class="study-fig-fit" role="img" aria-label="Single is at 40 percent and 0.053 dollars per pass, feedback at 61 percent and 0.059 dollars per pass, and breadth of eight at 98.3 percent and 0.172 dollars per pass" aria-labelledby="study-svg-deadline-policy-operating-points-title" aria-describedby="study-svg-deadline-policy-operating-points-desc"><style>.dark #deadline-policy-operating-points [fill="#006b68"] { fill:#63b3a8 }
+.dark #deadline-policy-operating-points [stroke="#006b68"] { stroke:#63b3a8 }
+@media (prefers-color-scheme: dark) { svg:root#deadline-policy-operating-points [fill="#006b68"] { fill:#63b3a8 } svg:root#deadline-policy-operating-points [stroke="#006b68"] { stroke:#63b3a8 } }
+.dark #deadline-policy-operating-points [fill="#172d3c"] { fill:#d8e2ec }
+.dark #deadline-policy-operating-points [stroke="#172d3c"] { stroke:#d8e2ec }
+@media (prefers-color-scheme: dark) { svg:root#deadline-policy-operating-points [fill="#172d3c"] { fill:#d8e2ec } svg:root#deadline-policy-operating-points [stroke="#172d3c"] { stroke:#d8e2ec } }
+.dark #deadline-policy-operating-points [fill="#375f98"] { fill:#7fa3d8 }
+.dark #deadline-policy-operating-points [stroke="#375f98"] { stroke:#7fa3d8 }
+@media (prefers-color-scheme: dark) { svg:root#deadline-policy-operating-points [fill="#375f98"] { fill:#7fa3d8 } svg:root#deadline-policy-operating-points [stroke="#375f98"] { stroke:#7fa3d8 } }
+.dark #deadline-policy-operating-points [fill="#475f70"] { fill:#8a9ab0 }
+.dark #deadline-policy-operating-points [stroke="#475f70"] { stroke:#8a9ab0 }
+@media (prefers-color-scheme: dark) { svg:root#deadline-policy-operating-points [fill="#475f70"] { fill:#8a9ab0 } svg:root#deadline-policy-operating-points [stroke="#475f70"] { stroke:#8a9ab0 } }
+.dark #deadline-policy-operating-points [fill="#8fa1ad"] { fill:#9fb2bd }
+.dark #deadline-policy-operating-points [stroke="#8fa1ad"] { stroke:#9fb2bd }
+@media (prefers-color-scheme: dark) { svg:root#deadline-policy-operating-points [fill="#8fa1ad"] { fill:#9fb2bd } svg:root#deadline-policy-operating-points [stroke="#8fa1ad"] { stroke:#9fb2bd } }
+.dark #deadline-policy-operating-points [fill="#934619"] { fill:#f0956a }
+.dark #deadline-policy-operating-points [stroke="#934619"] { stroke:#f0956a }
+@media (prefers-color-scheme: dark) { svg:root#deadline-policy-operating-points [fill="#934619"] { fill:#f0956a } svg:root#deadline-policy-operating-points [stroke="#934619"] { stroke:#f0956a } }
+.dark #deadline-policy-operating-points [fill="#d3dde4"] { fill:#3a4552 }
+.dark #deadline-policy-operating-points [stroke="#d3dde4"] { stroke:#3a4552 }
+@media (prefers-color-scheme: dark) { svg:root#deadline-policy-operating-points [fill="#d3dde4"] { fill:#3a4552 } svg:root#deadline-policy-operating-points [stroke="#d3dde4"] { stroke:#3a4552 } }
+.dark #deadline-policy-operating-points [fill="#f7fafc"] { fill:#252c33 }
+.dark #deadline-policy-operating-points [stroke="#f7fafc"] { stroke:#252c33 }
+@media (prefers-color-scheme: dark) { svg:root#deadline-policy-operating-points [fill="#f7fafc"] { fill:#252c33 } svg:root#deadline-policy-operating-points [stroke="#f7fafc"] { stroke:#252c33 } }</style><desc id="study-svg-deadline-policy-operating-points-desc">Stipulated sealed-suite outcomes. Each point counts all initiated tasks. Feedback raises acceptance from 40% to 61% with a $0.006 increase in cost per pass. Breadth reaches 98.3% at $0.172 per pass.</desc><title id="study-svg-deadline-policy-operating-points-title">Operating points inside the 75-second deadline</title><rect width="340" height="198" fill="#f7fafc"/><g font-family="system-ui,sans-serif" fill="#172d3c"><text x="13" y="19" font-size="12" font-weight="700">Cost per on-time pass (USD)</text><path d="M43 152H308M43 152V36" fill="none" stroke="#475f70"/><path d="M43 144H308M43 104H308M43 64H308" stroke="#d3dde4" stroke-dasharray="3 3"/><g font-size="10.5" text-anchor="end"><text x="36" y="148">0.05</text><text x="36" y="108">0.10</text><text x="36" y="68">0.15</text></g><path d="M63 141.6V152M149 136.8V152M301 46.4V152" stroke="#8fa1ad" stroke-dasharray="3 3"/><circle cx="63" cy="141.6" r="5" fill="#375f98"/><rect x="144" y="131.8" width="10" height="10" rx="2" fill="#006b68"/><path d="M301 40.4l6 6-6 6-6-6Z" fill="#934619"/><g font-size="12" font-weight="700"><text x="57" y="109">Single</text><text x="137" y="99">Feedback</text><text x="287" y="42" text-anchor="end">Breadth of eight</text></g><g font-size="11"><text x="57" y="125">$0.053</text><text x="137" y="115">$0.059</text><text x="287" y="57" text-anchor="end">$0.172</text></g><g font-size="11" text-anchor="middle"><text x="63" y="169">40%</text><text x="149" y="169">61%</text><text x="301" y="169">98.3%</text><text x="175" y="189">Tasks accepted by deadline (%)</text></g></g></svg>

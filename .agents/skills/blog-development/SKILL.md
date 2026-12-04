@@ -21,6 +21,8 @@ Maintain Ready, In progress, Awaiting feedback, Blocked and Done states. Keep at
 
 Use a complete journey as the review boundary, even when the fix is small: discovery → filter/search → article or experiment → return. Do not treat a passing isolated component as a successful journey.
 
+For an animation or science diagram, use the [blog/Lab visual workflow](../blog/references/lab-visuals.md) to test the particular prediction in the essay against the running experiment.
+
 ## Preserve this blog's identity
 
 - Editorial hierarchy, readable technical prose, red handwritten annotations and curved sketch connectors.

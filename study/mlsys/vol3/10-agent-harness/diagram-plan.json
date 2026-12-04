@@ -1,0 +1,66 @@
+{
+ "source": "packet.md",
+ "sections": {
+  "Thesis": {
+   "proseOnly": "Introduce the decision that connects the worked sections."
+  },
+  "Where control passes from the model to the harness": {
+   "figure": "::fig[turn-dispatch-boundaries]",
+   "teaches": "One model-led turn contains several dispatch boundaries; continuation is rechecked at each.",
+   "source": "The Loop and the Harness, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/10_agent_harness/10_agent_harness.qmd#sec-vol3-controlplane-need; The Trajectory Record, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/10_agent_harness/10_agent_harness.qmd#sec-vol3-controlplane-acb"
+  },
+  "How a pause takes effect during generation": {
+   "figure": "::fig[cancellation-timing]",
+   "teaches": "Passive waiting postpones the boundary by ~86.3 s; streaming cancellation removes length dependence.",
+   "source": "Control Actions, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/10_agent_harness/10_agent_harness.qmd#sec-vol3-controlplane-signals"
+  },
+  "Who owns a result while the worker is away": {
+   "figure": "::fig[late-evidence-timeline]",
+   "teaches": "Settlement and observation eligibility are separate events; versioned records reject stale writes.",
+   "source": "Supervised Waiting, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/10_agent_harness/10_agent_harness.qmd#sec-vol3-controlplane-yielding"
+  },
+  "What an approval actually authorizes": {
+   "figure": "::fig[approval-escrow-binding]",
+   "teaches": "Escrow binds one immutable proposal; held trajectories cost memory and mitigation time.",
+   "source": "Approval Gates, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/10_agent_harness/10_agent_harness.qmd#sec-vol3-controlplane-hitl"
+  },
+  "How interactive and maintenance work share model service": {
+   "figure": "::fig[drr-credit-rounds]",
+   "teaches": "Weighted deficit round-robin divides token charge by weight; call rates depend on request size.",
+   "source": "Scheduling Concurrent Trajectories, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/10_agent_harness/10_agent_harness.qmd#sec-vol3-controlplane-scheduling"
+  },
+  "How outstanding bills can block an affordable-looking call": {
+   "figure": "::fig[bounded-liability-ledger]",
+   "teaches": "Bounded-liability admission subtracts reservations and finalization, refusing what naive checks admit.",
+   "source": "Budgets and Ceilings, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/10_agent_harness/10_agent_harness.qmd#sec-vol3-controlplane-accounting"
+  },
+  "Which allowance is closest to its limit": {
+   "figure": "::fig[allowance-meter]",
+   "teaches": "Prefix reuse decides whether turns or dollars lead the meter.",
+   "source": "Budgets and Ceilings, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/10_agent_harness/10_agent_harness.qmd#sec-vol3-controlplane-accounting"
+  },
+  "Where another model call still buys accepted repairs": {
+   "figure": "::fig[call-ceiling-distributions]",
+   "teaches": "Ceilings drawn from accepted-run distributions halt failures disproportionately, but do not transfer across configurations.",
+   "source": "Budgets and Ceilings, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/10_agent_harness/10_agent_harness.qmd#sec-vol3-controlplane-accounting"
+  },
+  "What single-turn compliance misses over a repair": {
+   "proseOnly": "Compounding arithmetic and the reordering of defenses are textual."
+  },
+  "What the harness borrows from operating systems and networks": {
+   "proseOnly": "Synthesis section; the mechanisms each have their own figures upstream."
+  },
+  "The physics": {
+   "proseOnly": "Compare the quantities and conditions in a lookup table."
+  },
+  "Glossary": {
+   "proseOnly": "Look up a term encountered in the worked sections."
+  },
+  "\u2192 Ben's world": {
+   "proseOnly": "Apply the mechanisms to concrete engineering decisions."
+  },
+  "Open questions": {
+   "proseOnly": "Identify an experiment or evidence the chapter leaves open."
+  }
+ }
+}

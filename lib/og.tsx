@@ -25,7 +25,7 @@ export function publicDataUri(relPath: string, mime: string): string | undefined
     should NOT ship in the public bundle, e.g. per-hike OG source art). */
 export function repoFileDataUri(relPath: string, mime: string): string | undefined {
   try {
-    const buf = fs.readFileSync(path.join(process.cwd(), relPath))
+    const buf = fs.readFileSync(path.join(/* turbopackIgnore: true — build-time-only read in a static export; tracing the whole repo for it is pure cost */ process.cwd(), relPath))
     return `data:${mime};base64,${buf.toString('base64')}`
   } catch {
     return undefined

@@ -1,0 +1,209 @@
+[
+ {
+  "id": "admission-inequality",
+  "number": 1,
+  "title": "Admission with output headroom",
+  "latex": "S \\le C - K",
+  "caption": "A request is admitted only when its fully serialized input $S$, counted with the target model's own tokenizer over the exact wire format, leaves room for the reserved output allowance $K$ inside the shared context window $C$. In the reference scenario: 8,192 window less 1,024 reserve gives a 7,168 input ceiling; a 6,000-token request leaves 1,168 of headroom, and a 2,048-token image charge pushes total demand 880 past the window.",
+  "symbols": [
+   {
+    "symbol": "S",
+    "name": "serialized input length",
+    "meaning": "Total tokens of the complete wire payload: roles, schemas, instructions, history, content"
+   },
+   {
+    "symbol": "C",
+    "name": "context window",
+    "meaning": "Maximum combined input+output sequence capacity of one invocation"
+   },
+   {
+    "symbol": "K",
+    "name": "output reserve",
+    "meaning": "Generation allowance reserved before admission; hidden reasoning tokens debit it too"
+   }
+  ]
+ },
+ {
+  "id": "autoregressive-factorization",
+  "number": 2,
+  "title": "Autoregressive factorization",
+  "latex": "P(x_1,\\dots,x_K)=\\prod_{t=1}^{K} P\\bigl(x_t \\mid x_{<t}\\bigr)",
+  "caption": "The probability of a reply factors into a product of next-token conditionals. Each emitted token joins the conditioning context of every later step, so one early divergence in a file path reshapes the distribution of the whole remainder; sampling settings reshape which candidates appear and never which candidate is correct.",
+  "symbols": [
+   {
+    "symbol": "x_t",
+    "name": "token at step t",
+    "meaning": "The token emitted at generation step t"
+   },
+   {
+    "symbol": "x_{<t}",
+    "name": "prior context",
+    "meaning": "The input prompt plus every output token emitted before step t"
+   },
+   {
+    "symbol": "K",
+    "name": "output length",
+    "meaning": "Number of generated tokens in the completion"
+   },
+   {
+    "symbol": "P(x_t \\mid x_{<t})",
+    "name": "next-token conditional",
+    "meaning": "Model's probability distribution over the vocabulary given all preceding tokens"
+   }
+  ]
+ },
+ {
+  "id": "call-latency",
+  "number": 3,
+  "title": "Call latency decomposition",
+  "latex": "T_{\\mathrm{call}} = T_{\\mathrm{prep}} + T_{\\mathrm{queue}} + T_{\\mathrm{pre}} + T_{\\mathrm{dec}} + T_{\\mathrm{post}}",
+  "caption": "Five non-overlapping phases, measured with timestamps rather than inferred from token counts. The first generated token must not be double-counted: prefill produces its logits, so decode covers only the remaining output tokens. At the reference floors the support turn binds in queueing plus prefill (TTFT), while the repair call binds in decode.",
+  "symbols": [
+   {
+    "symbol": "T_{\\mathrm{prep}}",
+    "name": "preparation",
+    "meaning": "Context assembly, serialization, and network send"
+   },
+   {
+    "symbol": "T_{\\mathrm{queue}}",
+    "name": "queueing",
+    "meaning": "Wait in the service admission queue; dominates TTFT under load"
+   },
+   {
+    "symbol": "T_{\\mathrm{pre}}",
+    "name": "prefill",
+    "meaning": "Parallel prompt read; floor about 0.071 ms per token at the reference scenario"
+   },
+   {
+    "symbol": "T_{\\mathrm{dec}}",
+    "name": "decode",
+    "meaning": "Sequential output generation; floor about 21.1 ms per token, batch 1"
+   },
+   {
+    "symbol": "T_{\\mathrm{post}}",
+    "name": "postprocessing",
+    "meaning": "Response transfer, deserialization, and schema normalization"
+   }
+  ]
+ },
+ {
+  "id": "output-input-time-ratio",
+  "number": 4,
+  "title": "Output-input time ratio",
+  "latex": "t_{\\mathrm{dec}} \\approx 295\\; t_{\\mathrm{pre}}",
+  "caption": "At the book's registry floors for a 70-billion-parameter model in 8-bit weights on an H100 at batch 1, one output token costs about as much time as 295 prompt tokens: decode is weight-bandwidth bound and serial, prefill parallel and arithmetic bound. On the first-turn repair call the 2.4 percent of tokens that are output consume 88 percent of the time. Batching, weight size, and attention work move the ratio; queueing belongs to neither floor.",
+  "symbols": [
+   {
+    "symbol": "t_{\\mathrm{dec}}",
+    "name": "decode time per token",
+    "meaning": "21.1 ms at the reference floor; weight bytes divided by memory bandwidth"
+   },
+   {
+    "symbol": "t_{\\mathrm{pre}}",
+    "name": "prefill time per token",
+    "meaning": "0.071 ms at the reference floor; per-token FLOPs divided by peak arithmetic throughput"
+   }
+  ]
+ },
+ {
+  "id": "resend-quadratic",
+  "number": 5,
+  "title": "Append-only resend",
+  "latex": "\\begin{gathered}\\sum_{t=1}^{H}\\bigl(S_0+(t-1)\\Delta\\bigr)\\\\=H\\,S_0+\\frac{\\Delta\\,H(H-1)}{2}\\end{gathered}",
+  "caption": "An append-only transcript resubmits its history on every call, so cumulative submitted input carries a quadratic term in the turn count. The canonical harness (8,000 base, 1,500 appended per turn, 30 turns) submits 892,500 input tokens; doubling the horizon multiplies that by 3.5.",
+  "symbols": [
+   {
+    "symbol": "S_0",
+    "name": "first prompt",
+    "meaning": "Serialized tokens of the initial request"
+   },
+   {
+    "symbol": "\\Delta",
+    "name": "tokens appended per turn",
+    "meaning": "Model output plus tool observation added to history after each turn"
+   },
+   {
+    "symbol": "H",
+    "name": "horizon",
+    "meaning": "Number of model calls in the trajectory"
+   }
+  ]
+ },
+ {
+  "id": "prefix-reuse-fresh",
+  "number": 6,
+  "title": "Fresh prefill with prefix reuse",
+  "latex": "S_{\\mathrm{fresh}} = S_0 + (H-1)\\,\\Delta",
+  "caption": "When the cached prefix must match token for token and stays resident, only the newly appended suffix needs fresh prefill: linear in the turn count instead of quadratic. The same 30-turn harness computes fresh prefill of 51,500 tokens against 892,500 submitted, a 17.3-fold reduction; doubling the horizon now multiplies fresh prefill by only 1.87. Transmitted bytes, computed prefill, and billed dollars remain separate accounts.",
+  "symbols": [
+   {
+    "symbol": "S_{\\mathrm{fresh}}",
+    "name": "freshly computed prefill",
+    "meaning": "Prompt positions the service must actually run through the forward pass"
+   },
+   {
+    "symbol": "S_0",
+    "name": "first prompt",
+    "meaning": "Serialized tokens of the initial request, cached after first use"
+   },
+   {
+    "symbol": "\\Delta",
+    "name": "tokens appended per turn",
+    "meaning": "Only the new suffix is computed when the prefix is resident"
+   },
+   {
+    "symbol": "H",
+    "name": "horizon",
+    "meaning": "Number of model calls in the trajectory"
+   }
+  ]
+ },
+ {
+  "id": "checker-posterior",
+  "number": 7,
+  "title": "Residual defects after a fallible check",
+  "latex": "P(\\mathrm{defect} \\mid \\mathrm{pass}) = \\frac{p(1-s)}{p(1-s) + (1-p)\\,c}",
+  "caption": "Bayes' rule for the defective share hiding inside passing verdicts, with prevalence $p$, catch rate $s$, and clean-pass rate $c$. In the scenario 18 percent of candidates are defective, the check passes 65 percent of defective patches and 85 percent of valid ones: 117 defective passes hide among 814 per thousand candidates, a 14.4 percent residual. Halving the false-accept rate cuts the residual to 7.7 percent. The miss rate divides by all defective candidates; the residual risk divides by all passing ones, and both move when prevalence changes.",
+  "symbols": [
+   {
+    "symbol": "p",
+    "name": "defect prevalence",
+    "meaning": "Share of candidates reaching the check that truly have the defect, 0.18 in the scenario"
+   },
+   {
+    "symbol": "s",
+    "name": "catch rate",
+    "meaning": "Share of defective candidates the check catches, so 1-s pass anyway: 0.35 catch, 0.65 escape"
+   },
+   {
+    "symbol": "c",
+    "name": "clean-pass rate",
+    "meaning": "Share of valid candidates the check passes, 0.85 in the scenario"
+   }
+  ]
+ },
+ {
+  "id": "acceptance-chain",
+  "number": 8,
+  "title": "Staged acceptance yield",
+  "latex": "p_{\\mathrm{accept}} = p_{\\mathrm{apply}} \\times p_{\\mathrm{tests} \\mid \\mathrm{apply}}",
+  "caption": "The fraction of initiated trials yielding an accepted repair is a product of conditional stage rates, no independence assumption needed. In the interface scenario: 95 percent of valid diffs resolve to an applicable edit and 60 percent of those pass the required tests, so 57 percent of initiated trials are accepted. Trials that miss the deadline or fail syntax never enter the chain at all.",
+  "symbols": [
+   {
+    "symbol": "p_{\\mathrm{apply}}",
+    "name": "applicability rate",
+    "meaning": "Share of structurally valid edits that resolve onto the fixed snapshot"
+   },
+   {
+    "symbol": "p_{\\mathrm{tests} \\mid \\mathrm{apply}}",
+    "name": "conditional test-pass rate",
+    "meaning": "Share of applicable edits that pass the required behavioral tests"
+   },
+   {
+    "symbol": "p_{\\mathrm{accept}}",
+    "name": "accepted yield",
+    "meaning": "Share of all initiated trials ending in an accepted repair"
+   }
+  ]
+ }
+]

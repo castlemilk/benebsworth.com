@@ -1,0 +1,79 @@
+---
+title: "What one cut does to a non-Hermitian spectrum"
+date: "2026-12-02T00:00:00.000Z"
+description: "Solve the clean Hatano–Nelson chain in two boundary conditions and compare right-eigenvector accumulation with the biorthogonal density."
+labels: physics,condensed-matter,spectral-theory
+draft: true
+release: false
+heroImage: /blog/what-one-cut-does-to-a-non-hermitian-spectrum/hero.webp
+takeaways:
+  - "The periodic dispersion winds around zero for unequal left and right hopping."
+  - "Cutting the ring makes the finite open-chain spectrum real at every hopping bias in this model."
+  - "Reversing the hopping bias reflects the right density while the biorthogonal site density stays fixed."
+---
+
+Take a ring of 32 sites. Increase clockwise hopping and decrease anticlockwise hopping by reciprocal factors, so their product stays fixed. A Fourier transform predicts complex eigenvalues on an ellipse. Cut one bond and all 32 eigenvalues become real. Reversing the hopping bias after the cut leaves every one of those eigenvalues fixed while moving the right eigenmodes to the opposite edge.
+
+The calculation assumes familiarity with tight-binding Hamiltonians, similarity transformations and left and right eigenvectors. The Lab solves the clean finite chain exactly. Its animation scans stationary modes.
+
+## Close the ring
+
+Write the right eigenvector equation as $E\psi_n=t_R\psi_{n-1}+t_L\psi_{n+1}$, with $t_R=Je^g$, $t_L=Je^{-g}$ and real positive $J$. On the periodic ring, translation fixes $\psi_n\propto e^{ikn}$. The sign of the imaginary term depends on this phase convention.
+
+<Equation id="eqn:skin-1" number="1" caption="Periodic dispersion in units of the geometric-mean hopping." latex="E(k)/J=2\cosh(g)\cos k-2i\sinh(g)\sin k">
+
+$$
+E(k)/J=2\cosh(g)\cos k-2i\sinh(g)\sin k
+$$
+
+</Equation>
+
+At $g=0.35$ the Bloch curve crosses the imaginary axis at about $\pm0.714iJ$. It encircles the reference energy zero clockwise as $k$ increases, giving winding $-1$. The point gap is the exclusion of that reference energy from the continuous curve. At $g=0$ the curve collapses onto the real axis and crosses zero, so the point-gap winding there is undefined.
+
+![The periodic ring has 32 eigenvalues around an ellipse. Mode 9 lies at minus 0.714 i in units of J, and its density is uniform.](./ring.svg)
+
+Choose **Periodic ring** and **Mode 9**. The ring uses $k=2\pi(m-1)/32$. The selected state has $k=\pi/2$ and uniform right density $1/32$. Adjacent complex amplitudes turn through a quarter revolution along the chain. The dashed line interpolates the infinite periodic dispersion. Only the dots are eigenvalues of this finite ring.
+
+<SpatialLab slug="hatano-nelson" />
+
+## Cut the end bond
+
+Choose **Open chain** while holding $g$ fixed. Define $D_{nn}=e^{gn}$. On every surviving bond, the factors in $D^{-1}HD$ cancel the hopping asymmetry and give a symmetric chain with hopping $J$. Closing the same transformation around the ring would leave an end-bond factor of $e^{\pm gN}$. This is the algebraic location of the boundary sensitivity.
+
+<Equation id="eqn:skin-2" number="2" caption="Open-chain quantisation and real spectrum for N physical sites." latex="q_m=\frac{\pi m}{N+1},\qquad E_m/J=2\cos q_m,\qquad m=1,\ldots,N">
+
+$$
+q_m=\frac{\pi m}{N+1},\qquad E_m/J=2\cos q_m,\qquad m=1,\ldots,N
+$$
+
+</Equation>
+
+At $m=9$ the open chain uses $q=9\pi/33$ and gives $E/J=1.310$. The two mode labels enumerate the eigenstates of their respective problems. Following a particular eigenvalue as the end hopping is continuously weakened would require solving a third, interpolating problem.
+
+![Open-chain energies lie on the real axis. At positive bias the selected right mode crowds the right edge, while its biorthogonal density oscillates across the chain.](./cut.svg)
+
+In a bulk ansatz $\psi_n\propto\beta^n$, the two roots of $t_L\beta^2-E\beta+t_R=0$ have product $e^{2g}$. The open standing wave combines roots $e^{g+iq}$ and $e^{g-iq}$ of equal modulus. Thus the appropriate contour for open-chain bulk modes has radius $e^g$ in the complex $\beta$ plane. Substituting the unit circle would recover the periodic ellipse.
+
+## Measure the skin profile
+
+Transform both eigenvectors back to the physical site basis. The right mode is proportional to $e^{gn}\sin(q_m n)$, whereas the left mode carries $e^{-gn}$. Normalise the ordinary right density to unit sum, and normalise the left and right pair to unit overlap. The resulting site profiles answer different measurement questions.
+
+<Equation id="eqn:skin-3" number="3" caption="Right intensity and the biorthogonal site weight in the clean open chain." latex="p_n^R=\frac{e^{2gn}\sin^2(q_m n)}{\sum_j e^{2gj}\sin^2(q_m j)},\qquad p_n^{LR}=\frac{2}{N+1}\sin^2(q_m n)">
+
+$$
+p_n^R=\frac{e^{2gn}\sin^2(q_m n)}{\sum_j e^{2gj}\sin^2(q_m j)},\qquad p_n^{LR}=\frac{2}{N+1}\sin^2(q_m n)
+$$
+
+</Equation>
+
+| Mode 9, open chain | Right-density centre (site) | Eigenvalue in units of J |
+| --- | ---: | ---: |
+| $g=+0.35$ | 31.14 | 1.310 |
+| $g=0$ | 16.50 | 1.310 |
+| $g=-0.35$ | 1.86 | 1.310 |
+
+Switch from **Right skin** to **Left skin**. The right-density centres add to 33 under reflection. The copper dots stay in place because the two exponential factors cancel in each product of left and right components. The amplitude localisation length is $1/|g|$ sites. The intensity envelope has half that e-folding length.
+
+This equivalence is spectral. The transformation is non-unitary, and its condition number is $\exp(|g|(N-1))$, about fifty-two thousand for this example. Eigenvalues alone therefore give incomplete information about sensitivity. A disordered chain, a driven response or an experiment measuring a particular observable needs its own model and normalisation.
+
+[Open the standalone Lab](/lab/hatano-nelson/) · [Okuma and Sato, nonnormal spectra](https://arxiv.org/abs/2005.01704) · [Lv et al., Hatano–Nelson eigenfunctions](https://doi.org/10.1038/s41467-022-29774-8)

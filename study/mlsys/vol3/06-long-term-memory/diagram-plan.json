@@ -1,0 +1,60 @@
+{
+  "source": "packet.md",
+  "sections": {
+    "Thesis": {
+      "proseOnly": "Introduce the decision that connects the worked sections."
+    },
+    "Reconstruct the repair at the start of a session": {
+      "figure": "::fig[repair-handoff-evidence]",
+      "teaches": "A new repair session starts by recovering the state needed for its next decision. The repository establishes what src/pool.py contains at r18. The r17 failure records the original defect under the conditions of that run. The r18 pass records what happened when test_waiter_notified_on_return ran against the candidate revision. The progress note points to the integration checks still to run. Each claim gets its authority from a different place. Source records establish code or user state within their scope. Observations establish what a particular execution recorded. Notes and summaries organize work and inherit the authority of their supporting evidence. Search indexes are derived views of those records. A model's context window provides working input for a call, and a compatible prefix cache can accelerate that call. The agent resumes by finding durable records and checking their claims against the designated sources.",
+      "source": "Memory Beyond One Session, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/06_long_term_memory/06_long_term_memory.qmd#L67-L79; Persistent Records, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/06_long_term_memory/06_long_term_memory.qmd#L83-L133"
+    },
+    "Specify and audit a bounded read": {
+      "proseOnly": "The token calculation is a straight subtraction followed by division. Comparing two explicit search outcomes gives the reader the evidence needed to interpret an empty response."
+    },
+    "Choose when to retrieve and what to search": {
+      "proseOnly": "The worked example names the ranked positions and the exact cutoff. The reader can follow the filter in either order and see which matches the query can return."
+    },
+    "Size exact search before choosing approximation": {
+      "figure": "::fig[eligible-vector-payload]",
+      "teaches": "Dense retrieval can connect a symptom written in user language with a source passage expressed in implementation terms. A bi-encoder embeds records ahead of time, embeds the query at read time, and ranks vectors by a similarity or distance metric. An exact scan scores every eligible vector under that metric. Its raw vector payload is the eligible record count multiplied by the embedding dimension and bytes per component, and its component-level scoring work grows with record count times dimension. An approximate index explores a subset or uses a compressed representation to trade resources against agreement with exact neighbors. The eligible population after access and file restrictions determines the useful comparison. Benchmark the options on the same authorized snapshots and representative queries. Measure tail latency, agreement with the exact eligible top-k, and judgments of task relevance, along with the memory and maintenance costs of the index.",
+      "source": "Dense and Hybrid Retrieval, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/06_long_term_memory/06_long_term_memory.qmd#L476-L582"
+    },
+    "Combine retrieval rankings without losing evidence identity": {
+      "proseOnly": "The two candidate scores fit in one calculation, and spelling out each contributing rank shows exactly how agreement changes the ordering."
+    },
+    "Link a run to the code it exercised": {
+      "figure": "::fig[repair-evidence-paths]",
+      "teaches": "The connection-pool diagnosis requires evidence from a run, its test definition, and the implementation. An explicit path starts at the r17 failure of test_waiter_notified_on_return, identifies the test and runtime recorded for that run, and follows the test into the corresponding r17 source. The candidate investigation follows its own r18 path from the passing observation to its supporting test and code. Record what each link establishes. A static call or dependence edge identifies a possible relationship, while execution evidence can establish which path a specific run took. An agent can get these links through successive bounded reads. A maintained code property graph supports repeated traversals through abstract syntax, control flow, and program dependence. For broad architecture questions, GraphRAG community summaries can orient the search across subsystems. Their supporting entities, edges, and source revisions carry the authority for concrete claims.",
+      "source": "Multi-Hop Retrieval, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/06_long_term_memory/06_long_term_memory.qmd#L801-L929"
+    },
+    "Record evidence promptly and admit durable claims carefully": {
+      "figure": "::fig[preference-admission-decisions]",
+      "teaches": "The runtime records a tool's raw observation as soon as it is available, with the source and execution metadata needed to use it later. Reflection, summaries, and embeddings can follow asynchronously, so they can fail or be retried while the observation remains available. Proposed durable claims go through admission before semantic deduplication. The runtime checks who asserted the claim, what evidence supports it, and where and when it applies. A user moving a meeting cutoff from 10:00 to 11:00 changes the rule within the same scope. A Friday-only cutoff can coexist as a narrower exception. A rule stated for a New York team calendar needs its calendar and time zone to travel with it. Later reads revalidate applicable support, expire tentative records according to policy, and follow deletion through derived representations. Consolidated lessons link to underlying evidence so that several summaries of one diagnostic guess still count as one unsupported inference.",
+      "source": "The Memory Write Path, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/06_long_term_memory/06_long_term_memory.qmd#L943-L1051; Fallacies and Pitfalls, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/06_long_term_memory/06_long_term_memory.qmd#L1404-L1437"
+    },
+    "Keep current reads sound during index refresh": {
+      "figure": "::fig[source-index-refresh-window]",
+      "teaches": "When the workspace commits r18, a background index can still contain r17. Event delivery alone leaves a race in which a query reaches the search gateway before the invalidation arrives. In a runtime that coordinates source writes, the source coordinator publishes the new generation and active watermark atomically. Index entries carry the source generation or dependency versions from which they were derived, and the read gateway checks those identities against the snapshot required by the request before admitting evidence. This gives current reads a boundary that survives queue lag, clock skew, and ambiguous filesystem timestamps. Dependency tracking identifies the affected chunks, postings, embeddings, graph edges, and summaries. During refresh, the gateway can read from pinned r18 source for a direct lookup, use a current-source fallback for a supported search, or report reduced coverage and allow a retry. An explicitly historical request can still retrieve the r17 failure with its original scope.",
+      "source": "Storage Invalidation, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/06_long_term_memory/06_long_term_memory.qmd#L1090-L1130"
+    },
+    "Evaluate memory from write through final decision": {
+      "proseOnly": "The protocol names the controlled inputs, what to observe, and where each measurement starts and ends. Those checkpoints tell the reader which result would justify choosing a policy."
+    },
+    "Connect associative search with maintained state": {
+      "proseOnly": "The two diagnostic cases hold the repair question fixed and change the observed failure. The reader can identify the responsible subsystem directly from the rank and revision information."
+    },
+    "The physics": {
+      "proseOnly": "Compare the quantities and conditions in a lookup table."
+    },
+    "Glossary": {
+      "proseOnly": "Look up a term encountered in the worked sections."
+    },
+    "→ Ben's world": {
+      "proseOnly": "Apply the mechanisms to concrete engineering decisions."
+    },
+    "Open questions": {
+      "proseOnly": "Identify an experiment or evidence the chapter leaves open."
+    }
+  }
+}

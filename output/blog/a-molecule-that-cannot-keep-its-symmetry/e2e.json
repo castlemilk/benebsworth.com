@@ -1,0 +1,45 @@
+{
+  "slug": "jahn-teller",
+  "defaultReadouts": [
+    "π · state turned 180.0° · 1 cone inside",
+    "0.000 at θ = 180.0° · energy −1.000 E_JT",
+    "trough −1.000 E_JT at 1.000 ρ₀, all the way round"
+  ],
+  "defaultPlateTitle": "At loop angle 180°, the lower-sheet energy is −1.000 E_JT and the eigenvector overlap with its start is 0.000. The closed loop encloses 1 intersection and its geometric phase is π.",
+  "steps": [
+    {
+      "kind": "stop",
+      "button": "Back at the start",
+      "expectReadouts": [
+        "π · state turned 180.0° · 1 cone inside",
+        "−1.000 at θ = 360.0° · energy −1.000 E_JT"
+      ],
+      "expectPlateTitle": "At loop angle 360°, the lower-sheet energy is −1.000 E_JT and the eigenvector overlap with its start is −1.000. The closed loop encloses 1 intersection and its geometric phase is π."
+    },
+    {
+      "kind": "preset",
+      "button": "Warped trough, three wells",
+      "expectReadouts": [
+        "wells −1.250 E_JT at 1.250 ρ₀ · saddles −0.833 E_JT at 0.833 ρ₀",
+        "0.417 E_JT · cones at 10.00 ρ₀",
+        "−1.000 at θ = 360.0° · energy −1.200 E_JT"
+      ]
+    },
+    {
+      "kind": "preset",
+      "button": "Wide loop around four cones",
+      "expectReadouts": [
+        "0 · state turned −360.0° · 4 cones inside",
+        "1.875 E_JT · cones at 3.33 ρ₀"
+      ]
+    },
+    {
+      "kind": "stop",
+      "button": "Half way",
+      "expectReadouts": [
+        "−1.000 at θ = 180.0° · energy 12.876 E_JT"
+      ],
+      "expectPlateTitle": "At loop angle 180°, the lower-sheet energy is 12.876 E_JT and the eigenvector overlap with its start is −1.000. The closed loop encloses 4 intersections and its geometric phase is 0."
+    }
+  ]
+}

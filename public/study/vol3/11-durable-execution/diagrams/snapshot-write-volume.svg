@@ -1,0 +1,23 @@
+<svg id="snapshot-write-volume" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" class="study-fig-fit" role="img" aria-label="Two bars compare bytes written over a 500 turn trajectory: full snapshots 3.232 GB against delta snapshots 64 MB, a 50.5 times ratio" aria-labelledby="snap-t"><style>.dark #snapshot-write-volume [fill="#202d3a"] { fill:#d7e2ef }
+.dark #snapshot-write-volume [stroke="#202d3a"] { stroke:#d7e2ef }
+.dark #snapshot-write-volume [fill="#236358"] { fill:#74cdb0 }
+.dark #snapshot-write-volume [stroke="#236358"] { stroke:#74cdb0 }
+.dark #snapshot-write-volume [fill="#49637a"] { fill:#9db4c8 }
+.dark #snapshot-write-volume [stroke="#49637a"] { stroke:#9db4c8 }
+.dark #snapshot-write-volume [fill="#8699aa"] { fill:#8ba0b3 }
+.dark #snapshot-write-volume [stroke="#8699aa"] { stroke:#8ba0b3 }
+.dark #snapshot-write-volume [fill="#984720"] { fill:#d98b5f }
+.dark #snapshot-write-volume [stroke="#984720"] { stroke:#d98b5f }
+.dark #snapshot-write-volume [fill="#f4f7fa"] { fill:#161e26 }
+.dark #snapshot-write-volume [stroke="#f4f7fa"] { stroke:#161e26 }</style><title id="snap-t">Full snapshots scale quadratically, deltas linearly</title><rect width="340" height="190" rx="10" fill="#f4f7fa"/>
+<path d="M40 24v126h280" fill="none" stroke="#8699aa"/>
+<rect x="80" y="32" width="70" height="118" rx="3" fill="#984720" opacity="0.8"/>
+<text x="115" y="95" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#f4f7fa">3.232 GB</text>
+<text x="115" y="164" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#984720">full copies</text>
+<rect x="210" y="148" width="70" height="2" rx="1" fill="#236358"/>
+<text x="245" y="140" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#236358">64 MB</text>
+<text x="245" y="164" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#236358">deltas</text>
+<text x="24" y="20" font-family="sans-serif" font-size="10" fill="#202d3a">bytes written over 500 turns, checkpoint every 5</text>
+<text x="170" y="60" font-family="sans-serif" font-size="11" fill="#202d3a">50.5×</text>
+<path d="M152 52h54" stroke="#202d3a" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="24" y="184" font-family="sans-serif" font-size="9" fill="#49637a">full snapshots re-write every byte grown; deltas write each byte once</text></svg>

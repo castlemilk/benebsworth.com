@@ -2,6 +2,14 @@
 import dynamic from 'next/dynamic'
 
 const loading = () => null
+import { ScrollReveal } from '@/components/ui/scroll-reveal'
+import type { ComponentType } from 'react'
+
+function revealify<T extends object>(Comp: ComponentType<T>) {
+  return function Revealed(props: T) {
+    return <ScrollReveal><Comp {...props} /></ScrollReveal>
+  }
+}
 
 export const IngressFlowBasic = dynamic(() => import('./istio-flows').then(m => ({ default: m.IngressFlowBasic })), { ssr: false, loading })
 export const EgressFlowBasic = dynamic(() => import('./istio-flows').then(m => ({ default: m.EgressFlowBasic })), { ssr: false, loading })
@@ -26,7 +34,24 @@ export const TokenSampler = dynamic(() => import('./token-sampler').then(m => ({
 export const MoEBlock = dynamic(() => import('./moe-block').then(m => ({ default: m.MoEBlock })), { ssr: false, loading })
 export const HashTableDemo = dynamic(() => import('./hash-table-demo').then(m => ({ default: m.HashTableDemo })), { ssr: false, loading })
 export const ConstraintCascadeDemo = dynamic(() => import('./constraint-cascade-demo').then(m => ({ default: m.ConstraintCascadeDemo })), { ssr: false, loading })
-export const DriftMonitorDemo = dynamic(() => import('./drift-monitor-demo').then(m => ({ default: m.DriftMonitorDemo })), { ssr: false, loading })
+export const DataBuildDemo = revealify(dynamic(() => import('./data-build-demo').then(m => ({ default: m.DataBuildDemo })), { ssr: false, loading }))
+export const ArchitectureLedgerDemo = revealify(dynamic(() => import('./architecture-ledger-demo').then(m => ({ default: m.ArchitectureLedgerDemo })), { ssr: false, loading }))
+export const DispatchTimelineDemo = revealify(dynamic(() => import('./dispatch-timeline-demo').then(m => ({ default: m.DispatchTimelineDemo })), { ssr: false, loading }))
+export const TrainingMemoryDemo = revealify(dynamic(() => import('./training-memory-demo').then(m => ({ default: m.TrainingMemoryDemo })), { ssr: false, loading }))
+export const SelectionInequalityDemo = revealify(dynamic(() => import('./selection-inequality-demo').then(m => ({ default: m.SelectionInequalityDemo })), { ssr: false, loading }))
+export const QuantizationTradeoffDemo = revealify(dynamic(() => import('./quantization-tradeoff-demo').then(m => ({ default: m.QuantizationTradeoffDemo })), { ssr: false, loading }))
+export const RooflineExplorerDemo = revealify(dynamic(() => import('./roofline-explorer-demo').then(m => ({ default: m.RooflineExplorerDemo })), { ssr: false, loading }))
+export const PipelineDilutionDemo = revealify(dynamic(() => import('./pipeline-dilution-demo').then(m => ({ default: m.PipelineDilutionDemo })), { ssr: false, loading }))
+export const HeadroomKneeDemo = revealify(dynamic(() => import('./headroom-knee-demo').then(m => ({ default: m.HeadroomKneeDemo })), { ssr: false, loading }))
+export const StalenessEconDemo = revealify(dynamic(() => import('./staleness-econ-demo').then(m => ({ default: m.StalenessEconDemo })), { ssr: false, loading }))
+export const FairnessCriteriaDemo = revealify(dynamic(() => import('./fairness-criteria-demo').then(m => ({ default: m.FairnessCriteriaDemo })), { ssr: false, loading }))
+export const CohortBlindnessDemo = revealify(dynamic(() => import('./cohort-blindness-demo').then(m => ({ default: m.CohortBlindnessDemo })), { ssr: false, loading }))
+export const FloorIsBandwidthDemo = revealify(dynamic(() => import('./floor-is-bandwidth-demo').then(m => ({ default: m.FloorIsBandwidthDemo })), { ssr: false, loading }))
+export const CheckpointIntervalDemo = revealify(dynamic(() => import('./checkpoint-interval-demo').then(m => ({ default: m.CheckpointIntervalDemo })), { ssr: false, loading }))
+export const AlphaBetaDemo = revealify(dynamic(() => import('./alpha-beta-demo').then(m => ({ default: m.AlphaBetaDemo })), { ssr: false, loading }))
+export const FleetScalingDemo = revealify(dynamic(() => import('./fleet-scaling-demo').then(m => ({ default: m.FleetScalingDemo })), { ssr: false, loading }))
+export const PrefillDecodeDemo = revealify(dynamic(() => import('./prefill-decode-demo').then(m => ({ default: m.PrefillDecodeDemo })), { ssr: false, loading }))
+export const DriftMonitorDemo = revealify(dynamic(() => import('./drift-monitor-demo').then(m => ({ default: m.DriftMonitorDemo })), { ssr: false, loading }))
 export const LocalityBoundDemo = dynamic(() => import('./locality-bound-demo').then(m => ({ default: m.LocalityBoundDemo })), { ssr: false, loading })
 export const StorageEngineSim = dynamic(() => import('./storage-engine-sim').then(m => ({ default: m.StorageEngineSim })), { ssr: false, loading })
 

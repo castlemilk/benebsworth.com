@@ -4,7 +4,10 @@ source: "Machine Learning Systems, Vijay Janapa Reddi (Harvard CS249r), CC-BY-NC
 book_url: "https://mlsysbook.ai/vol2/08_fleet_orchestration/08_fleet_orchestration.html"
 canonical_url: "https://benebsworth.com/study/vol2/08-fleet-orchestration/"
 ---
+
 # Fleet Orchestration: Study Packet
+
+A 10,000-GPU cluster burns $480,000 a day whether or not it produces anything. Jobs queue for days while hundreds of its GPUs sit idle. How is that possible?
 
 ## Thesis
 
@@ -36,6 +39,62 @@ W = \frac{\rho}{1-\rho}\cdot\frac{1+C_s^{2}}{2}\cdot\bar{S}
 $$
 
 At the same offered load, a uniform workload waits with ratio about 4 while **a mixed ML workload with coefficient of variation 3 waits with ratio about 20** *(why it matters: The variability term (1 + Cs²)/2 multiplies the load factor. Uniform service times contribute almost nothing; a mix of one-hour debugging jobs and week-long training runs at Cs² ≈ 9 contributes a factor of five. Same rho, five times the queue.)*, five times the wait for the same fleet load. High wait at high load is arithmetic, not mismanagement; idle devices beside a full queue is the different problem, and finding it means tracing feasibility, not tweaking priorities.
+
+
+**Same load, five times the queue**
+
+| Offered load ρ | mixed Cs²=9 | uniform Cs²=1 |
+|---|---|---|
+| 0.500 | 5 | 1 |
+| 0.510 | 5.204 | 1.041 |
+| 0.520 | 5.417 | 1.083 |
+| 0.530 | 5.638 | 1.128 |
+| 0.540 | 5.87 | 1.174 |
+| 0.550 | 6.111 | 1.222 |
+| 0.560 | 6.364 | 1.273 |
+| 0.570 | 6.628 | 1.326 |
+| 0.580 | 6.905 | 1.381 |
+| 0.590 | 7.195 | 1.439 |
+| 0.600 | 7.5 | 1.5 |
+| 0.610 | 7.821 | 1.564 |
+| 0.620 | 8.158 | 1.632 |
+| 0.630 | 8.514 | 1.703 |
+| 0.640 | 8.889 | 1.778 |
+| 0.650 | 9.286 | 1.857 |
+| 0.660 | 9.706 | 1.941 |
+| 0.670 | 10.152 | 2.03 |
+| 0.680 | 10.625 | 2.125 |
+| 0.690 | 11.129 | 2.226 |
+| 0.700 | 11.667 | 2.333 |
+| 0.710 | 12.241 | 2.448 |
+| 0.720 | 12.857 | 2.571 |
+| 0.730 | 13.519 | 2.704 |
+| 0.740 | 14.231 | 2.846 |
+| 0.750 | 15 | 3 |
+| 0.760 | 15.833 | 3.167 |
+| 0.770 | 16.739 | 3.348 |
+| 0.780 | 17.727 | 3.545 |
+| 0.790 | 18.81 | 3.762 |
+| 0.800 | 20 | 4 |
+| 0.810 | 21.316 | 4.263 |
+| 0.820 | 22.778 | 4.556 |
+| 0.830 | 24.412 | 4.882 |
+| 0.840 | 26.25 | 5.25 |
+| 0.850 | 28.333 | 5.667 |
+| 0.860 | 30.714 | 6.143 |
+| 0.870 | 33.462 | 6.692 |
+| 0.880 | 36.667 | 7.333 |
+| 0.890 | 40.455 | 8.091 |
+| 0.900 | 45 | 9 |
+| 0.910 | 50.556 | 10.111 |
+| 0.920 | 57.5 | 11.5 |
+| 0.930 | 66.429 | 13.286 |
+| 0.940 | 78.333 | 15.667 |
+| 0.950 | 95 | 19 |
+| 0.960 | 120 | 24 |
+| 0.970 | 161.667 | 32.333 |
+
+*Kingman wait ratios from the chapter's equation, W/S̄ = ρ/(1−ρ) × (1+Cs²)/2: a uniform workload (Cs² = 1) against a mixed ML workload of one-hour debugging jobs and week-long training runs (Cs² = 9). The variability multiplier lifts the whole curve fivefold at every load — at ρ = 0.8 the ratios are 4 against 20 — and both bend sharply upward near saturation. High wait at high load is arithmetic, not mismanagement.*
 
 ## Feasibility Before Fairness
 

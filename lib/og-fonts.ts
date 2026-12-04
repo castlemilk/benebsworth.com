@@ -1,5 +1,4 @@
 import fs from 'node:fs'
-import path from 'node:path'
 import type { ImageResponse } from 'next/og'
 
 type Fonts = NonNullable<ConstructorParameters<typeof ImageResponse>[1]>['fonts']
@@ -13,12 +12,11 @@ let cachedFonts: Fonts
  */
 export function ogFonts(): NonNullable<Fonts> {
   if (!cachedFonts) {
-    const read = (relative: string) => fs.readFileSync(path.join(process.cwd(), relative))
     cachedFonts = [
-      { name: 'geist', data: read('node_modules/next/dist/compiled/@vercel/og/Geist-Regular.ttf'), weight: 400, style: 'normal' },
-      { name: 'Noto Sans', data: read('assets/og-fonts/NotoSans-Regular.ttf'), weight: 400, style: 'normal' },
-      { name: 'Noto Sans Symbols', data: read('assets/og-fonts/NotoSansSymbols-Regular.ttf'), weight: 400, style: 'normal' },
-      { name: 'Noto Sans Symbols 2', data: read('assets/og-fonts/NotoSansSymbols2-Regular.ttf'), weight: 400, style: 'normal' },
+      { name: 'geist', data: fs.readFileSync('node_modules/next/dist/compiled/@vercel/og/Geist-Regular.ttf'), weight: 400, style: 'normal' },
+      { name: 'Noto Sans', data: fs.readFileSync('assets/og-fonts/NotoSans-Regular.ttf'), weight: 400, style: 'normal' },
+      { name: 'Noto Sans Symbols', data: fs.readFileSync('assets/og-fonts/NotoSansSymbols-Regular.ttf'), weight: 400, style: 'normal' },
+      { name: 'Noto Sans Symbols 2', data: fs.readFileSync('assets/og-fonts/NotoSansSymbols2-Regular.ttf'), weight: 400, style: 'normal' },
     ]
   }
   return cachedFonts

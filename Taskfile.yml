@@ -43,6 +43,25 @@ tasks:
     cmds:
       - task --list
 
+  knowledge:index:
+    desc: Refresh the offline knowledge graph search index and document previews
+    cmds:
+      - node --import tsx scripts/index-knowledge.mts index
+
+  knowledge:reindex:
+    desc: Enrich changed published documents with a model and refresh the knowledge graph
+    summary: |
+      Set KNOWLEDGE_MODEL and OPENAI_API_KEY in .env. Reuses valid records from
+      content/knowledge/enrichment.json. Pass -- --only <node-id> for a single
+      document or repeat --only for several. Review the cache diff before commit.
+    cmds:
+      - node --import tsx scripts/index-knowledge.mts reindex {{.CLI_ARGS}}
+
+  knowledge:check:
+    desc: Verify the generated knowledge graph assets match current published sources
+    cmds:
+      - node --import tsx scripts/index-knowledge.mts check
+
   setup:
     desc: Install dependencies and wire up git hooks (run once per clone)
     summary: |
@@ -167,6 +186,9 @@ tasks:
       benchmark output JSON (public/lab-data/**), the OG .png rewrite, and the
       Pagefind search index. Anything that depends on those must be checked
       against a real `task build` + `task test:e2e`.
+    env:
+      NODE_ENV: development
     cmds:
+      - task: knowledge:index
       - task: build:gen:grounded
       - '{{.BIN}}/next dev'

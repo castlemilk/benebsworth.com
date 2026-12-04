@@ -26,3 +26,10 @@
 .separator { color:var(--color-muted); flex-shrink:0; }
 @media(min-width:1024px) { .desktopNav { display:flex; } .menuButton,.mobileNav { display:none; } }
 @media(max-width:639px) { .headerInner { padding:.85rem 1rem; gap:.5rem; } .brand { font-size:1.2rem; } .actions { gap:.4rem; } .crumbInner { padding:.6rem 1rem; } .crumbList { font-size:.9rem; gap:.2rem .5rem; } .crumbItem { gap:.5rem; } }
+
+.navLink,.mobileLink { gap:.32rem; }
+.mobileLinks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:1.3rem; }
+.mobileLinks li { border-bottom:1px solid var(--color-border); }
+.mobileLinks .mobileLink { padding:.35rem .2rem; width:100%; }
+.mobileLinks .active { font-weight:650; color:var(--editorial-search-focus); }
+.mobileLinks .active::after { left:auto; width:.4rem; height:.4rem; right:.3rem; top:calc(50% - .2rem); background:currentColor; border:0; border-radius:50%; transform:none; }

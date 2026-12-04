@@ -1,0 +1,214 @@
+[
+ {
+  "id": "horizon-compounding",
+  "number": 1,
+  "title": "Reliability compounds over the horizon",
+  "latex": "\\begin{aligned}\n\\Pr(\\mathrm{success}) &= (1 - \\varepsilon)^{H}\\\\\n0.99^{10} &= 90.4\\% \\qquad 0.99^{100} = 36.6\\%\n\\end{aligned}",
+  "caption": "The first principle of the volume: per-step reliability multiplies. At a 99 percent per-step success rate, a ten-step task completes unchecked 90.4 percent of the time but a hundred-step task only 36.6 percent. The same compounding applies to violations: a residual violation rate of 0.1 percent per step leaves 4.9 percent of fifty-turn trajectories violating, which is 488 violating trajectories per day at ten thousand per day. Capability improvements shrink the per-step rate but never drive it to zero, which is why runtime boundaries are not optional at operational horizons.",
+  "symbols": [
+   {
+    "symbol": "\\varepsilon",
+    "name": "per-step failure rate",
+    "meaning": "the probability that any single step fails or violates a constraint, under the stated error model"
+   },
+   {
+    "symbol": "H",
+    "name": "task horizon",
+    "meaning": "the number of sequential steps in the task; the exponent that turns small per-step rates into large trajectory-level failure"
+   },
+   {
+    "symbol": "\\Pr(\\mathrm{success})",
+    "name": "unchecked success probability",
+    "meaning": "the probability that all steps succeed with no intervening check; sufficient check coverage can confine a diagnostic search to one checked window"
+   }
+  ]
+ },
+ {
+  "id": "cost-per-accepted",
+  "number": 2,
+  "title": "Cost per accepted task",
+  "latex": "\\begin{aligned}\nC_{\\mathrm{task}} &= \\frac{\\mathbb{E}[c_{\\mathrm{att}}]}{p_{\\mathrm{acc}}}\\\\\n&= \\frac{\\$20.45}{0.70} = \\$29.21\n\\end{aligned}",
+  "caption": "Every mechanism in the volume is priced in this unit. The incident attempt costs \\$20.45 \u2014 \\$0.15 of model calls, \\$0.10 of telemetry and change tools, \\$0.20 of health-window assessment, and \\$20 of on-call approval review \u2014 and 70 percent of attempts are accepted, so each accepted incident costs \\$29.21. Model calls are 0.7 percent of the attempt cost while approval takes 97.8 percent of the money, which is why doubling the model budget is nearly free and why the acceptance rate, not the token price, dominates the economics.",
+  "symbols": [
+   {
+    "symbol": "C_{\\mathrm{task}}",
+    "name": "cost per accepted task",
+    "meaning": "the comparison quantity for configurations evaluated under the same acceptance contract"
+   },
+   {
+    "symbol": "\\mathbb{E}[c_{\\mathrm{att}}]",
+    "name": "expected attempt cost",
+    "meaning": "the full per-attempt charge including model calls, environment time, verification, and human review, whether the attempt is accepted or not"
+   },
+   {
+    "symbol": "p_{\\mathrm{acc}}",
+    "name": "acceptance probability",
+    "meaning": "the share of attempts that satisfy the pre-adopted acceptance contract"
+   }
+  ]
+ },
+ {
+  "id": "expected-irreversible-loss",
+  "number": 3,
+  "title": "Expected irreversible loss",
+  "latex": "\\begin{aligned}\nL &= \\sum_{a} \\Pr(\\mathrm{bad}\\ a) \\cdot K(a) \\cdot (1 - r_{a})\\\\\n&= 0.04 \\times \\$12{,}000 = \\$480 \\approx 23\\times c_{\\mathrm{att}}\n\\end{aligned}",
+  "caption": "The quantity that sizes the envelope's gates. In the incident, a wrong configuration change is proposed in 4 percent of attempts and costs \\$12,000 when it fully commits, so the expected loss of running unchecked is \\$480 per attempt \u2014 about 23 times the attempt cost itself. The approval binding, expected-version check, and health window are not bureaucracy on top of an otherwise working system; they are the economically forced response to a loss term that dwarfs everything else in the cost model.",
+  "symbols": [
+   {
+    "symbol": "\\Pr(\\mathrm{bad}\\ a)",
+    "name": "bad-action probability",
+    "meaning": "the probability that action a is wrong for the situation, estimated from attribution evidence"
+   },
+   {
+    "symbol": "K(a)",
+    "name": "consequence",
+    "meaning": "the cost of action a when it is wrong and commits fully"
+   },
+   {
+    "symbol": "r_{a}",
+    "name": "recoverable fraction",
+    "meaning": "the share of the consequence that compensation or reversal can recover; spent budgets and sent messages have r near zero"
+   }
+  ]
+ },
+ {
+  "id": "verifier-precision",
+  "number": 4,
+  "title": "Precision of the passing set",
+  "latex": "\\begin{aligned}\n\\pi &= \\frac{p\\,t}{p\\,t + (1 - p)\\,f}\\\\\n&\\text{passing invalid: } 70\\% \\to 11.5\\%\n\\end{aligned}",
+  "caption": "An accurate check shrinks the invalid share of the passing set but never to zero. When only 30 percent of candidates are valid, even a good verifier leaves about one in nine passing candidates invalid \u2014 11.5 percent in the chapter's example. Observing acceptable latency does not prove the approved operation occurred, and confirming application does not prove healthy service; the completion certificate must assemble both, which is why treating passing checks as proof of the whole claim is a fallacy.",
+  "symbols": [
+   {
+    "symbol": "p",
+    "name": "valid share",
+    "meaning": "the fraction of candidates that actually satisfy the contract before verification; only 30 percent in the chapter's comparison"
+   },
+   {
+    "symbol": "t",
+    "name": "valid-case pass rate",
+    "meaning": "the probability the verifier passes a genuinely valid candidate"
+   },
+   {
+    "symbol": "f",
+    "name": "invalid-case pass rate",
+    "meaning": "the probability the verifier passes an invalid candidate; even a small value dominates when the valid share is low"
+   },
+   {
+    "symbol": "\\pi",
+    "name": "verifier precision",
+    "meaning": "the valid fraction of the passing set; the check shrinks the invalid share from 70 percent of candidates to 11.5 percent of passes, not to zero"
+   }
+  ]
+ },
+ {
+  "id": "release-evidence-power",
+  "number": 5,
+  "title": "Release evidence scales with the inverse square",
+  "latex": "\\begin{aligned}\nn_{\\mathrm{arm}} &\\approx \\frac{2(z_{\\alpha} + z_{\\beta})^{2}\\,\\bar{p}(1 - \\bar{p})}{\\delta^{2}}\\\\\n&\\delta/2 \\Rightarrow 4\\times n \\qquad 2\\times n \\Rightarrow \\delta/1.41\n\\end{aligned}",
+  "caption": "The statistical price of a release claim. Halving the detectable difference quadruples the tasks required per arm, so a single incident \u2014 one trial \u2014 cannot settle whether a configuration should be released. Inverting the relation: if a team can afford only twice as many release tasks per arm, the smallest difference it can detect shrinks by a factor of just 1.41, often not enough to rank two configurations that differ by a few points. Release is a population question answered by staged offline, shadow, and canary evidence.",
+  "symbols": [
+   {
+    "symbol": "n_{\\mathrm{arm}}",
+    "name": "tasks per comparison arm",
+    "meaning": "the number of matched tasks each configuration must run for the comparison to detect the target difference"
+   },
+   {
+    "symbol": "\\delta",
+    "name": "target acceptance difference",
+    "meaning": "the smallest acceptance-rate difference the evaluation is powered to detect"
+   },
+   {
+    "symbol": "\\bar{p}",
+    "name": "pooled acceptance probability",
+    "meaning": "the average acceptance rate across arms, which sets the variance of the estimate"
+   },
+   {
+    "symbol": "z_{\\alpha}, z_{\\beta}",
+    "name": "significance and power quantiles",
+    "meaning": "the standard-normal quantiles fixing the false-positive rate and statistical power of the comparison"
+   }
+  ]
+ },
+ {
+  "id": "coordination-tax",
+  "number": 6,
+  "title": "The delegation screen",
+  "latex": "\\begin{aligned}\nS &= \\frac{1}{(1 - f) + f/k + h}\\\\\n&\\text{diagnosis} = 20\\% \\Rightarrow \\text{cap} = \\frac{1}{0.8} = 1.25\\times\n\\end{aligned}",
+  "caption": "Why this incident closed without delegation. Parallelism compresses only the parallel fraction, and in the remediation timeline diagnosis takes 20 percent of the time-to-mitigate while operator approval takes 50 percent. Even infinite parallel diagnostic capacity caps the speedup at 1.25 times before any coordination overhead, so diagnostic sub-agents cannot pay their coordination tax here \u2014 the approval and verification work sits in the serial fraction no matter how many workers join. Delegation must be benchmarked against a capable single controller with matched tools and budgets.",
+  "symbols": [
+   {
+    "symbol": "f",
+    "name": "parallel fraction",
+    "meaning": "the share of baseline elapsed time that can run concurrently; diagnosis is only 20 percent of the incident's time-to-mitigate"
+   },
+   {
+    "symbol": "k",
+    "name": "speedup within the parallel portion",
+    "meaning": "how much the parallelizable work itself accelerates; even infinite acceleration leaves the serial fraction untouched"
+   },
+   {
+    "symbol": "h",
+    "name": "nonoverlapped overhead",
+    "meaning": "dispatch, repeated context, merging, and verification cost expressed as a fraction of baseline elapsed time; it can consume the saving entirely"
+   },
+   {
+    "symbol": "S",
+    "name": "end-to-end speedup",
+    "meaning": "the critical-path acceleration over the single-controller baseline, capped at 1/(1-f) however large k grows"
+   }
+  ]
+ },
+ {
+  "id": "credit-window-search",
+  "number": 7,
+  "title": "Check frequency bounds the blame search",
+  "latex": "\\begin{aligned}\n|\\Omega_{\\mathrm{full}}| &= b^{H} = 4^{50}\\\\\n|\\Omega_{\\mathrm{win}}| &= b^{w} = 4^{5} = 1{,}024\n\\end{aligned}",
+  "caption": "The credit-assignment problem seen from the debugging side. When a trajectory fails only at its final acceptance check, finding the responsible step is a counterfactual search over every untaken branch: four candidate actions per step over a fifty-step task spans 4 to the 50th power paths, far beyond any replay budget. Checks every five steps confine the search to one window of 1,024 alternatives \u2014 about twenty minutes of replay at 1.2 seconds per check \u2014 but only when check coverage establishes the defect lies after the last passing check and the window state is isolated and safely restorable.",
+  "symbols": [
+   {
+    "symbol": "b",
+    "name": "branching factor",
+    "meaning": "the number of candidate actions available at each step; four in the incident example"
+   },
+   {
+    "symbol": "H",
+    "name": "task horizon",
+    "meaning": "the full trajectory length; the exponent that makes unchecked blame search intractable"
+   },
+   {
+    "symbol": "w",
+    "name": "check window",
+    "meaning": "the number of steps between passing checks; the effective exponent when coverage and isolation hold"
+   },
+   {
+    "symbol": "|\\Omega|",
+    "name": "search space size",
+    "meaning": "the number of counterfactual paths a blame search must consider"
+   }
+  ]
+ },
+ {
+  "id": "breakeven-volume",
+  "number": 8,
+  "title": "Intervention payback volume",
+  "latex": "\\begin{aligned}\nN_{\\mathrm{be}} &= \\frac{C_{\\mathrm{invest}}}{c_{\\mathrm{base}} - c_{\\mathrm{adapted}}}\\\\\n&c_{\\mathrm{base}} > c_{\\mathrm{adapted}}\n\\end{aligned}",
+  "caption": "The economic test every rung of the intervention ladder must pass. A one-time investment in data, training, and evaluation is recovered only after enough tasks have run for the per-task saving to repay it, and the comparison holds only while both configurations accept the same share of tasks. Stepping to the next rung \u2014 retrieval, context repair, post-training \u2014 does not ensure the action addresses the attributed failure, so the ladder organizes cost and reversibility but never justifies the climb by itself.",
+  "symbols": [
+   {
+    "symbol": "C_{\\mathrm{invest}}",
+    "name": "adaptation investment",
+    "meaning": "the one-time cost of the intervention: data curation, training runs, and evaluation"
+   },
+   {
+    "symbol": "c_{\\mathrm{base}}, c_{\\mathrm{adapted}}",
+    "name": "per-task costs",
+    "meaning": "the cost per accepted task before and after the intervention, measured under matched acceptance contracts"
+   },
+   {
+    "symbol": "N_{\\mathrm{be}}",
+    "name": "break-even task count",
+    "meaning": "the volume at which cumulative per-task savings repay the investment; payback time divides this by the task arrival rate"
+   }
+  ]
+ }
+]

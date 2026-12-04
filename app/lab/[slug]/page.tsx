@@ -10,9 +10,12 @@ import { LabDetailHeader } from '@/components/lab/lab-detail-header'
 import '../notebook.css'
 import { EffectPlayground } from '@/components/lab/effect-playground'
 import { SpatialLab } from '@/components/mdx/spatial-lab'
-import { isSpatialLab } from '@/lib/lab/spatial/catalog'
+import { getPublishedPosts } from '@/lib/content'
+import { isSpatialLab, SPATIAL_CATALOG } from '@/lib/lab/spatial/catalog'
 import { MdxContent } from '@/components/mdx/mdx-content'
 import { JsonLd, SITE_URL, breadcrumbLd, authorLd } from '@/components/seo/json-ld'
+
+const publishedEssays = new Map(getPublishedPosts().map(post => [post.slug, post.title]))
 
 export function generateStaticParams() {
   const dedicated = new Set(['circuit-sim', 'universe-scale', 'black-hole-sim'])
@@ -64,6 +67,7 @@ export default async function LabEffectPage({ params }: { params: Promise<{ slug
   const e = getEffect(slug)
   if (!e) notFound()
   const body = explainer(slug)
+  const companion = SPATIAL_CATALOG.find(item => item.slug === slug)?.blogSlug
   const catMeta = CATEGORIES.find((c) => c.key === e.category)
   const breadcrumb = breadcrumbLd([
     { name: 'Home', url: `${SITE_URL}/` },
@@ -124,6 +128,9 @@ export default async function LabEffectPage({ params }: { params: Promise<{ slug
           </> : <EffectPlayground slug={slug} variant="editorial" header={detailHeader} />}
         </section>
         {body && <article id="explanation" aria-label={`${e.title} explanation`} className="lab-detail-explanation mt-14 mx-auto max-w-3xl px-4"><MdxContent source={body} /></article>}
+        {companion && publishedEssays.has(companion) && !body.includes(`/blog/${companion}/`) && (
+          <p className="mx-auto mt-6 max-w-3xl px-4"><a className="underline underline-offset-4" href={`/blog/${companion}/`}>{publishedEssays.get(companion)}</a></p>
+        )}
       </main>
       <SiteFooter />
     </>

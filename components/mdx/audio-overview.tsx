@@ -126,8 +126,12 @@ function AudioOverviewSession({ src, segments: initial, hosts: hostsProp, transc
   const [open, setOpen] = useState(false)
   const [full, setFull] = useState(false)
 
+  // Fetch the transcript only on first play or transcript-panel intent: the
+  // aligned word list is ~120 KB of JSON most readers never use, so it stays
+  // out of both the page payload and the network until someone listens.
+  const activated = open || playing
   useEffect(() => {
-    if (initial || !transcriptSrc) return
+    if (initial || !transcriptSrc || !activated) return
     let alive = true
     fetch(transcriptSrc)
       .then((r) => (r.ok ? r.json() : null))
@@ -140,7 +144,7 @@ function AudioOverviewSession({ src, segments: initial, hosts: hostsProp, transc
     return () => {
       alive = false
     }
-  }, [transcriptSrc, initial, hostsProp])
+  }, [transcriptSrc, initial, hostsProp, activated])
 
   const hostName = (id: string) => hosts[id] ?? (id === 'A' ? 'Host one' : 'Host two')
   const hostInitial = (id: string) => (hosts[id]?.[0] ?? id).toUpperCase()

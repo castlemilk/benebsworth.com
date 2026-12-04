@@ -1,0 +1,68 @@
+{
+  "source": "packet.md",
+  "sections": {
+    "Thesis": {
+      "proseOnly": "Introduce the decision that connects the worked sections."
+    },
+    "What an admitted command can reach": {
+      "figure": "::fig[repair-command-reach]",
+      "teaches": "The connection-pool repair agent reads a vendored README while checking a dependency. An instruction hidden in a comment reaches the model as task data, and the model may follow it. An action contract can validate the proposed command's structure, authority, and state preconditions. Once the command starts, its file descriptors, process identity, mounts, network routes, and resource limits determine what it can actually do. Threat modeling starts by treating repository content, retrieved documents, dependencies, and generated code as potentially hostile, then tracing each route from execution to an asset or external effect. Read-only summarization can still disclose readable data over a socket. An external operation can create a compensable or irreversible effect that survives local reset. The task's authority level identifies which effects need controls. The workload's execution interface and the assets at risk determine the envelope.",
+      "source": "The Reach of Admitted Code, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/08_sandboxes/08_sandboxes.qmd#L66-L78; The Agent Threat Model, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/08_sandboxes/08_sandboxes.qmd#L82-L282"
+    },
+    "Why generated code needs a boundary outside the supervisor": {
+      "figure": "::fig[csv-failure-domains]",
+      "teaches": "A research agent's generated Python script may only need to summarize a CSV. Running that script in the supervisor's interpreter lets it share the supervisor's address space and identity. An ordinary Python helper can retain references to its defining module, including imports, configuration, and clients. Hiding interpreter names leaves those references in place. Native extensions also execute with direct access to process memory, and the kernel attributes their system calls to the supervisor. A separate process provides an address-space boundary. It still needs a constrained identity, deliberate descriptor inheritance, a minimal environment, restricted mounts, and a network policy to remove ambient authority. Availability needs separate enforcement because a script can exhaust CPU, memory, process slots, disk, or output capacity using permitted operations.",
+      "source": "Limits of In-Process Restriction, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/08_sandboxes/08_sandboxes.qmd#L286-L329"
+    },
+    "How task authority is granted, delegated, and withdrawn": {
+      "figure": "::fig[repair-edit-expiry]",
+      "teaches": "A capability binds an object to allowed operations and conditions of use. The enforcement point accepts a protected handle or verifies a cryptographically protected grant. An editable pathname or rights string is a request the worker can change. In the connection-pool repair, the supervisor can authorize an edit to src/pool.py and give test helpers a narrower grant derived from the parent. Each child must stay within the parent's object scope, rights, conditions, expiry, and aggregate budget. Expiry can stop issuance of new handles. A writable handle obtained earlier can continue to work until enforcement withdraws it or stops the process holding it. For a private dependency fetch, a broker can verify the task lease and perform the approved fetch using a credential held outside the worker. The GitHub MCP leak illustrates the confused-deputy failure this design addresses. A tool with the user's repository authority can spend it on an operation induced by an attacker.",
+      "source": "Capabilities and Credentials, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/08_sandboxes/08_sandboxes.qmd#L362-L465"
+    },
+    "Choose the isolation boundary from the workload's interface": {
+      "figure": "::fig[execution-interface-paths]",
+      "teaches": "An isolation envelope specifies the interfaces executing code can use, the components it shares, and the mechanisms that enforce its limits. An ordinary container restricts a process while relying on the host kernel to service allowed system calls. An interposed kernel such as gVisor handles the workload's operating-system interface in user space and mediates its contact with the host. A microVM runs a real guest kernel behind a hardware-virtualization boundary, with the monitor and exposed devices still in scope for review. A bytecode runtime such as Wasm exposes selected host imports, which suits a structured parser whose inputs and outputs fit a narrow interface. Native builds and uploaded binaries require checking executable, syscall, and device compatibility. For repair code that drives an accelerator, the device, its mappings, and any state that survives reassignment join the isolation review. Each envelope independently needs limits on CPU, memory, processes, storage, runtime, and output.",
+      "source": "Choosing an Isolation Envelope, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/08_sandboxes/08_sandboxes.qmd#L487-L617"
+    },
+    "Account for setup and ongoing mediation separately": {
+      "figure": "::fig[repair-overhead-by-lifetime]",
+      "teaches": "Setup latency attaches to the lifetime of the envelope. If setup costs S and a repair trajectory issues n commands, fresh setup for each command costs n × S. A leased envelope pays S once, so its average setup cost per command is S ÷ n. Each command can still pay to start a process, attach its workspace, and cross a mediated interface. Compilation, dependency installation, checkout, and tests can make those crossings frequent enough to matter. For a serialized estimate, group operations by type and multiply each count by its incremental cost, then sum the results. Treat that sum as a model and measure elapsed time directly because concurrency, caching, and shared I/O can change which work lands on the critical path. A short parser and a native repair may rank envelopes differently because they exercise different interfaces at different frequencies.",
+      "source": "Choosing an Isolation Envelope, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/08_sandboxes/08_sandboxes.qmd#L503-L689; Sandbox Pools and Reset, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/08_sandboxes/08_sandboxes.qmd#L903-L964"
+    },
+    "Preserve the patch across calls with a private workspace": {
+      "figure": "::fig[r18-workspace-and-copy-up]",
+      "teaches": "The edit that creates patch r18, the compile, and the test run can execute in distinct processes while seeing the same task-private repository. A workspace lease binds that view to one task, owner, envelope, and lifetime. Copy-on-write provisioning pins an immutable lower layer and gives each task its own writable layer. Reads can still expose anything present in the lower layer, so the baseline must contain only approved material. A file-level overlay may materialize an entire lower-layer file on its first modification. A block-level layer can preserve the other blocks and materialize only the affected granules. Plan for that first-write cost on the trajectory where it occurs. Give scratch its own quota and lifetime, keep the evaluator's test logic outside the candidate's writable view, and export selected artifacts through a separate policy check.",
+      "source": "The Agent Workspace, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/08_sandboxes/08_sandboxes.qmd#L725-L842"
+    },
+    "Authorize the connection, the operation, and the payload": {
+      "figure": "::fig[egress-decision-points]",
+      "teaches": "A worker can read proprietary source legitimately and disclose it with an outbound request even when the service credential stays in a broker. Enforce network policy outside the guest. A self-contained test can keep only isolated loopback. A task that needs remote access can use a gateway and service adapter as its sole external path. The gateway must control resolution and the actual connection, checking the address it will use and handling redirects under the same policy. This keeps a permitted name from becoming a route to a local or private service. At the application layer, authorize the repository and specific operation because a code-hosting service can offer fetches, pushes, comments, and release uploads at the same hostname. Check the payload independently. The submit_report case shows how an approved endpoint and permitted operation can still carry source code in a free-text body.",
+      "source": "Egress Control, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/08_sandboxes/08_sandboxes.qmd#L857-L887"
+    },
+    "Make a clean baseline the condition for handing off a worker": {
+      "figure": "::fig[clean-worker-lifecycle]",
+      "teaches": "A standby worker is ready for another tenant when it has a trusted baseline and the preceding lease has lost access to all state that could cross into the new task. Deleting the workspace misses live processes, open sockets, kernel state, scheduled jobs, and secrets held outside the filesystem. Restore a golden snapshot prepared before tenant code or credentials enter it, then attach new task identity, private state, and grants. At lease end, stop the execution boundary, retire the grants, and discard mutable guest state. Check resources that outlive the guest separately, including external handles and attached devices. SWE-bench evaluations and training rollouts depend on the same clean starting point. A candidate patch must earn its result through the target behavior, with trusted tests outside its writable workspace and private scratch for intermediate files.",
+      "source": "Sandbox Pools and Reset, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/08_sandboxes/08_sandboxes.qmd#L913-L1162"
+    },
+    "Size standby against bursts and active leases against memory": {
+      "figure": "::fig[standby-depletion-staircase]",
+      "teaches": "A standby reserve holds clean, unassigned workers that can admit the first arrivals in a burst. Each admission consumes one worker. Once the reserve empties, arrivals wait for a restore unless a ready worker becomes available by another path. Reserve depth sets the number admitted before the first restoration delay. Restore concurrency and duration shape the steps in the delay that follows. Average arrival rate alone can hide short bursts and restore slowdowns under shared storage load. Size the reserve by replaying arrivals against measured restores and reporting the fraction admitted from standby and the tail of arrival-to-admission wait. Budget active leases separately. In steady state their mean count is arrival rate × mean lease duration, while peak resident memory depends on simultaneous leases, private page growth, standby residency, and restore overhead.",
+      "source": "Sandbox Pools and Reset, https://github.com/harvard-edge/cs249r_book/blob/de87c0103806d7bfb1c677dbb77a2b92fa00c298/books/vol3/08_sandboxes/08_sandboxes.qmd#L950-L1154"
+    },
+    "Verify the containment contract and the cost of keeping it": {
+      "proseOnly": "The worked case gives observable outcomes for the patch, export, and next lease. The reader can infer the release decision directly from those checks."
+    },
+    "The physics": {
+      "proseOnly": "Compare the quantities and conditions in a lookup table."
+    },
+    "Glossary": {
+      "proseOnly": "Look up a term encountered in the worked sections."
+    },
+    "→ Ben's world": {
+      "proseOnly": "Apply the mechanisms to concrete engineering decisions."
+    },
+    "Open questions": {
+      "proseOnly": "Identify an experiment or evidence the chapter leaves open."
+    }
+  }
+}

@@ -21,6 +21,8 @@ What crosses is ==collectives=={AllReduce sums a gradient across workers and ret
 
 ::fig[bandwidth-cliff]
 
+::chart[interconnect-climb]
+
 ## The Workload Inversion
 
 The five-level model organizes the chapter: wire and link, transport, switch and topology, fabric behavior, and cluster design. Each level hides a case where ==generic data-center intuition fails=={Web fleets assume many small independent requests, statistical multiplexing, drop-tolerant TCP, and north-south traffic. ML inverts each: flows are elephant-sized, lockstep-synchronized, loss-intolerant at the transport, and mostly east-west between accelerators. ECMP hashing that spreads web flows evenly maps training's few fat flows onto colliding paths and produces persistent hot spots.}. The inversion is why the rest of the chapter's machinery (RDMA, lossless transport, PFC, rail-optimized topology) exists at all.
@@ -75,7 +77,13 @@ $$
 
 ::fig[fattree-cut]
 
+### Counting the torus cut
+
 Alternatives buy different trade-offs: a 16-ary 3D torus holds the same 4,096 endpoints with a diameter of 24 hops and ==512 links crossing the bisection cut vs the fat-tree's 2,048=={Bisection ordering on the scenario: torus < rail < dragonfly < fat-tree. Tori and dragonflies trade worst-case cut bandwidth for fewer long links and shorter cables; fat-trees buy uniform worst-case bandwidth at the price of the deepest spine.}. Optical circuit switches add reconfigurability: the topology itself can be rewired at millisecond scale.
+
+Hold y and z fixed and trace one ring along x. Splitting the ring in half cuts a link in the middle and the wraparound link that closes it. There is one such ring for each position on the end face. At 16 nodes per side that gives 16 × 16 × 2 = 512 crossing links, counting each physical link once.
+
+::fig[torus-bisection]
 
 ## Level 4: Congestion, PFC, and Incast
 

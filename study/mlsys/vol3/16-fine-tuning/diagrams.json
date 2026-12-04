@@ -1,0 +1,56 @@
+[
+  {
+    "id": "three-homes-of-behavior",
+    "title": "What shapes a proposal and what lets it execute",
+    "caption": "The repair policy combines a learned inspection habit with the delivered schema. The runtime refused e2 before dispatch and applies the same checks to the corrected proposal.",
+    "file": "three-homes-of-behavior.svg"
+  },
+  {
+    "id": "corrected-edit-serialization",
+    "title": "Reconstructing the input to e4",
+    "caption": "Build each selected invocation from its own delivery manifest. The later e5 check belongs in the prefix for e6 when the manifest shows it was delivered there.",
+    "file": "corrected-edit-serialization.svg"
+  },
+  {
+    "id": "repair-trace-target-mask",
+    "title": "Where the repair trace contributes loss",
+    "caption": "The refused e2 proposal and the environment replies stay visible wherever the delivery manifest includes them. Only e3, e4, and e6 supply selected policy targets.",
+    "file": "repair-trace-target-mask.svg"
+  },
+  {
+    "id": "attention-at-packing-boundaries",
+    "title": "Which keys a packed query can read",
+    "caption": "Assume two equal-width examples A and B in one buffer. The red block lets B read A under ordinary causal attention. Block-diagonal causal attention removes that path while keeping causal reads inside each example.",
+    "file": "attention-at-packing-boundaries.svg"
+  },
+  {
+    "id": "imitation-bound-by-horizon",
+    "title": "How fast the two imitation bounds grow",
+    "caption": "Illustrative bounds with ε = 2 percent on the relevant state distribution and u = 1 cost unit. At 30 steps the bounds are 18 and 0.6 cost units. The reference-state bound reaches the horizon cap at 50 steps.",
+    "file": "imitation-bound-by-horizon.svg"
+  },
+  {
+    "id": "renamed-schema-branches",
+    "title": "Two proposed keys under the same delivered schema",
+    "caption": "In the illustrative read_file change, the recalled file_path key fails structural validation. The delivered target_uri key clears the key check, after which the runtime checks the path.",
+    "file": "renamed-schema-branches.svg"
+  },
+  {
+    "id": "pool-repair-reference-relative-scores",
+    "title": "The score gap between two successful pool repairs",
+    "caption": "Both continuations fix the leak. Targeted tests plus one final full suite are preferred on verification cost. The assumed reference-relative scores are −1 and +2, giving a gap of 3 before multiplying by β.",
+    "file": "pool-repair-reference-relative-scores.svg"
+  },
+  {
+    "id": "full-versus-adapter-parameter-state",
+    "title": "Resident parameter state for the same base model",
+    "caption": "Illustrative decimal GB for the 8-billion-parameter model. The full update uses 128 GB. The rank-16 run uses 16.13 GB, comprising 16 GB of frozen weights and about 0.134 GB of adapter state. Both totals exclude activations and other overhead.",
+    "file": "full-versus-adapter-parameter-state.svg"
+  },
+  {
+    "id": "repair-record-to-release-gate",
+    "title": "From the admitted recovery record to a release decision",
+    "caption": "The case study produces trained_policy_v1 through imitation of the selected recovery turns. The artifact manifest ties closed-loop evidence to that exact candidate, and the version-conflict trial tests a gap in the admitted record.",
+    "file": "repair-record-to-release-gate.svg"
+  }
+]

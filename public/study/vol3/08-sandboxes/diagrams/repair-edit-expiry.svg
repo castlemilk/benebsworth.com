@@ -1,0 +1,12 @@
+<svg id="repair-edit-expiry" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 207" class="study-fig-fit" role="img" aria-labelledby="study-svg-repair-edit-expiry-node-edit-title" aria-describedby="study-svg-repair-edit-expiry-desc"><style>.dark #repair-edit-expiry [fill="#15243a"] { fill:#d7e2ef }
+.dark #repair-edit-expiry [stroke="#15243a"] { stroke:#d7e2ef }
+.dark #repair-edit-expiry [fill="#208067"] { fill:#77c9ad }
+.dark #repair-edit-expiry [stroke="#208067"] { stroke:#77c9ad }
+.dark #repair-edit-expiry [fill="#687993"] { fill:#9dafc2 }
+.dark #repair-edit-expiry [stroke="#687993"] { stroke:#9dafc2 }
+.dark #repair-edit-expiry [fill="#8b3326"] { fill:#e28b7d }
+.dark #repair-edit-expiry [stroke="#8b3326"] { stroke:#e28b7d }
+.dark #repair-edit-expiry [fill="#a3561a"] { fill:#e0a76d }
+.dark #repair-edit-expiry [stroke="#a3561a"] { stroke:#e0a76d }
+.dark #repair-edit-expiry [fill="#f5f7fb"] { fill:#171d24 }
+.dark #repair-edit-expiry [stroke="#f5f7fb"] { stroke:#171d24 }</style><desc id="study-svg-repair-edit-expiry-desc">The assumed 300-second edit grant stops authorizing new opens at expiry. The existing writable handle continues to confer access until revocation reaches it.</desc><title id="study-svg-repair-edit-expiry-node-edit-title">At 300 seconds new opens are denied, while an existing handle must be revoked explicitly</title><rect x="1" y="1" width="318" height="205" rx="10" fill="#f5f7fb"/><g font-family="sans-serif" font-size="14" fill="#15243a"><text x="14" y="24">Assumed edit phase</text><text x="14" y="52" font-size="13">0 s</text><text x="167" y="52" font-size="13" text-anchor="middle">300 s</text><path d="M167 56v106" stroke="#687993" stroke-width="2" stroke-dasharray="4 4"/><text x="14" y="77">New writable opens</text><path d="M16 91h149" stroke="#208067" stroke-width="6"/><text x="179" y="96" fill="#8b3326">Denied</text><text x="14" y="126">Existing writable handle</text><path d="M75 145h91" stroke="#208067" stroke-width="6"/><path d="M168 145h113m-6-6 6 6-6 6" fill="none" stroke="#a3561a" stroke-width="3"/><circle cx="75" cy="145" r="5" fill="#208067"/><text x="14" y="174" font-size="13">Handle opened</text><text x="179" y="174" font-size="13">Still writable until</text><text x="179" y="191" font-size="13">actively revoked</text></g></svg>

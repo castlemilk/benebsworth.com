@@ -1,3 +1,7 @@
+---
+openingQuestion: "One GPU fails every 50,000 hours. A 10,000-GPU cluster therefore expects a failure every five hours, and each minute unnoticed costs about $340 in idle compute. The resumable checkpoint is 2.45 TB. How often should the run save itself?"
+---
+
 # Fault Tolerance: Study Packet
 
 ## Thesis

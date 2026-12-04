@@ -1,0 +1,12 @@
+<svg id="drr-credit-rounds" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" class="study-fig-fit" role="img" aria-label="Maintenance credit accumulates 8,000 per round and first reaches the 42,000 charge in round six, while interactive credit covers 9.6 calls every round" aria-labelledby="drr-t"><style>.dark #drr-credit-rounds [fill="#202d3a"] { fill:#d7e2ef }
+.dark #drr-credit-rounds [stroke="#202d3a"] { stroke:#d7e2ef }
+.dark #drr-credit-rounds [fill="#236358"] { fill:#74cdb0 }
+.dark #drr-credit-rounds [stroke="#236358"] { stroke:#74cdb0 }
+.dark #drr-credit-rounds [fill="#49637a"] { fill:#9db4c8 }
+.dark #drr-credit-rounds [stroke="#49637a"] { stroke:#9db4c8 }
+.dark #drr-credit-rounds [fill="#8699aa"] { fill:#8ba0b3 }
+.dark #drr-credit-rounds [stroke="#8699aa"] { stroke:#8ba0b3 }
+.dark #drr-credit-rounds [fill="#984720"] { fill:#d98b5f }
+.dark #drr-credit-rounds [stroke="#984720"] { stroke:#d98b5f }
+.dark #drr-credit-rounds [fill="#f4f7fa"] { fill:#161e26 }
+.dark #drr-credit-rounds [stroke="#f4f7fa"] { stroke:#161e26 }</style><title id="drr-t">Carried credit lets unequal requests share one scheduler</title><rect width="340" height="190" rx="10" fill="#f4f7fa"/><path d="M34 20v130h290" fill="none" stroke="#8699aa"/><g font-family="sans-serif" font-size="10" fill="#49637a"><text x="58" y="163">1</text><text x="100" y="163">2</text><text x="142" y="163">3</text><text x="184" y="163">4</text><text x="226" y="163">5</text><text x="268" y="163">6</text><text x="14" y="163" font-size="10" fill="#202d3a">round</text></g><g fill="#984720" opacity="0.75"><rect x="52" y="135" width="22" height="13"/><rect x="94" y="122" width="22" height="26"/><rect x="136" y="109" width="22" height="39"/><rect x="178" y="96" width="22" height="52"/><rect x="220" y="83" width="22" height="65"/><rect x="262" y="70" width="22" height="78"/></g><path d="M40 62h280" stroke="#202d3a" stroke-width="1.5" stroke-dasharray="5 4"/><text x="316" y="58" text-anchor="end" font-family="sans-serif" font-size="11" fill="#202d3a">charge 42,000</text><g fill="#236358"><circle cx="63" cy="30" r="4"/><circle cx="105" cy="30" r="4"/><circle cx="147" cy="30" r="4"/><circle cx="189" cy="30" r="4"/><circle cx="231" cy="30" r="4"/><circle cx="273" cy="30" r="4"/></g><text x="40" y="26" font-family="sans-serif" font-size="11" fill="#236358">interactive: 9.6 calls every round</text><text x="292" y="180" text-anchor="end" font-family="sans-serif" font-size="11" fill="#984720">maintenance first dispatches in round six</text></svg>

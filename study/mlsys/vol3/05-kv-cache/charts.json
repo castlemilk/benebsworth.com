@@ -1,0 +1,62 @@
+[
+ {
+  "id": "concurrency-by-context-length",
+  "kind": "XY",
+  "title": "Context length is a concurrency decision",
+  "caption": "Concurrent resident requests the reference node's 526GB KV pool admits at each context length (book scenario arithmetic on Llama-3-70B geometry, fp16). Doubling context length halves the fleet: 195 requests at 8,192 tokens, 48 at 32,768, 12 at 131,072. The product decision about how much context an agent may carry is simultaneously the capacity decision about how many agents the node serves.",
+  "xLabel": "context length (tokens)",
+  "yLabel": "concurrent resident requests",
+  "xPoints": [
+   "8192",
+   "32768",
+   "131072"
+  ],
+  "series": [
+   {
+    "key": "residents",
+    "label": "resident requests (scenario)",
+    "color": "var(--chart-1)",
+    "values": [
+     195,
+     48,
+     12
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sharing-gain-by-workload",
+  "kind": "BAR_GROUPED",
+  "title": "Prefix sharing pays in proportion to what is actually shared",
+  "caption": "Resident fit with and without block sharing for the book's two reference workloads (scenario arithmetic). The support agent shares 75 percent of its 8,192-token prefix \u2014 system prompt and tool catalog \u2014 and gains 4x capacity (780 versus 195). The repair agent shares only 18.75 percent of its 32,768-token context and gains 1.25x (60 versus 48); with full block-level sharing across forked candidates its shared fraction reaches 70.6 percent and the gain reaches 3.37x (138 versus 41). Sharing economics are workload economics.",
+  "xLabel": "workload",
+  "yLabel": "resident fit",
+  "xPoints": [
+   "support",
+   "repair-shared-prefix",
+   "repair-block-sharing"
+  ],
+  "series": [
+   {
+    "key": "unshared",
+    "label": "without sharing (scenario)",
+    "color": "var(--chart-2)",
+    "values": [
+     195,
+     48,
+     41
+    ]
+   },
+   {
+    "key": "shared",
+    "label": "with sharing (scenario)",
+    "color": "var(--chart-1)",
+    "values": [
+     780,
+     60,
+     138
+    ]
+   }
+  ]
+ }
+]

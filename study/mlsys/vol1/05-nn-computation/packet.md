@@ -1,3 +1,7 @@
+---
+openingQuestion: "A design review projects the layer shapes onto a screen: 784 inputs, then 128, 64, 10 outputs. The room spends an hour debating accuracy. What had the shapes already decided?"
+---
+
 # Neural Computation: Study Packet
 
 *Working through Machine Learning Systems (Reddi, Harvard CS249r, mlsysbook.ai, CC-BY-NC-SA 4.0).

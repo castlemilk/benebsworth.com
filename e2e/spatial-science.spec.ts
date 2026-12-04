@@ -1,5 +1,7 @@
 import { test, expect, type Locator } from '@playwright/test'
 import sharp from 'sharp'
+import { readFileSync } from 'node:fs'
+import matter from 'gray-matter'
 import { SPATIAL_CATALOG } from '../lib/lab/spatial/catalog'
 import { gotoSettled } from './settled'
 
@@ -8,6 +10,20 @@ const pixels = async (canvas: Locator) => canvas.evaluate(node => (node as HTMLC
 test.describe('spatial science collection', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } })
   for (const entry of SPATIAL_CATALOG) {
+    const { data } = matter(readFileSync(`content/blog/${entry.blogSlug}/index.mdx`, 'utf8'))
+    if (data.draft || data.release === false) {
+      test(`${entry.slug}: standalone Lab with an unreleased companion`, async ({ page, request }) => {
+        await gotoSettled(page, `/lab/${entry.slug}/`)
+        const model = page.locator(`[data-workbench="${entry.slug}"]`)
+        await expect(model.locator('canvas')).toBeVisible()
+        const before = await model.locator('[data-readouts]').innerText()
+        await model.getByRole('slider').nth(1).press('End')
+        await expect(model.locator('[data-readouts]')).not.toHaveText(before)
+        await expect(page.locator(`a[href="/blog/${entry.blogSlug}/"]`)).toHaveCount(0)
+        expect((await request.get(`/blog/${entry.blogSlug}/index.md`)).status()).toBe(404)
+      })
+      continue
+    }
     test(`${entry.slug}: published essay, model, controls and assets`, async ({ page, request }) => {
       const errors: string[] = []
       page.on('pageerror', error => errors.push(error.message))
@@ -162,6 +178,7 @@ test('mobile WebGL scenes support dark mode, orbit and camera reset', async ({ b
     const box = (await canvas.boundingBox())!
     expect(box.width).toBeLessThanOrEqual(375)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
+    const startingPhase = await workbench.getAttribute('data-phase')
     const before = await pixels(canvas)
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
     await page.mouse.down()
@@ -169,7 +186,7 @@ test('mobile WebGL scenes support dark mode, orbit and camera reset', async ({ b
     await page.mouse.up()
     await expect.poll(async () => (await pixels(canvas)) !== before).toBe(true)
     await workbench.getByRole('button', { name: 'Reset experiment' }).click()
-    await expect(workbench).toHaveAttribute('data-phase', '0.0000')
+    await expect(workbench).toHaveAttribute('data-phase', startingPhase!)
     // Keep the article header outside the capture: fixed navigation must not obscure the stage.
     await canvas.evaluate(node => node.scrollIntoView({ block: 'center' }))
     await canvas.screenshot({ path: `test-results/spatial-mobile-${entry.slug}.png` })

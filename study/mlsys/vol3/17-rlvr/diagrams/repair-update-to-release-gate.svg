@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 588" role="img" aria-labelledby="study-svg-repair-update-to-release-gate-title" aria-describedby="study-svg-repair-update-to-release-gate-desc" class="study-fig-fit" font-family="system-ui, sans-serif">
+  <title id="study-svg-repair-update-to-release-gate-title">Evidence gates from repair attempts to production</title>
+  <desc id="study-svg-repair-update-to-release-gate-desc">The passing coefficient is relative evidence within an eligible group, not a guarantee of production readiness. Sample from checkpoint: Run three trials from trained_policy_v1 on pool_repair_01. Then Verify the submitted diff: repair_accept_v1 returns [0, 1, 0]; rl_trial_02 passes. Then Admit recorded actions: Require resolved verdicts, complete records, and eligible version lags. Then Update with GRPO: For the eligible group, apply [−0.707107, +1.414214, −0.707107]. Then Gate collection promotion: Check readiness to collect under the training contract. Then Gate production release: Compare held-out metrics with the release criteria.</desc>
+  <g font-family="ui-monospace, monospace">
+  <rect x="3" y="3" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="27" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Sample from checkpoint</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="47">Run three trials from</tspan>
+    <tspan x="19" y="64">trained_policy_v1 on pool_repair_01.</tspan></text>
+  <path d="M172 84v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="104" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="128" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Verify the submitted diff</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="148">repair_accept_v1 returns [0, 1, 0];</tspan>
+    <tspan x="19" y="165">rl_trial_02 passes.</tspan></text>
+  <path d="M172 185v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="205" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="229" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Admit recorded actions</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="249">Require resolved verdicts, complete</tspan>
+    <tspan x="19" y="266">records, and eligible version lags.</tspan></text>
+  <path d="M172 286v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="306" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="330" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Update with GRPO</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="350">For the eligible group, apply</tspan>
+    <tspan x="19" y="367">[−0.707107, +1.414214, −0.707107].</tspan></text>
+  <path d="M172 387v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="407" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="431" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Gate collection promotion</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="451">Check readiness to collect under the</tspan>
+    <tspan x="19" y="468">training contract.</tspan></text>
+  <path d="M172 488v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="508" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="532" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Gate production release</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="552">Compare held-out metrics with the</tspan>
+    <tspan x="19" y="569">release criteria.</tspan></text>
+  </g>
+</svg>

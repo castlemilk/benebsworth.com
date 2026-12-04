@@ -1,0 +1,210 @@
+[
+ {
+  "id": "cost-per-accepted-task",
+  "number": 1,
+  "title": "Cost per accepted task",
+  "latex": "\\begin{aligned}\nC_{\\mathrm{task}} &= \\frac{S_{\\mathrm{cohort}}}{N_{\\mathrm{acc}}}\\\\\nc_{\\mathrm{att}} &= c_{\\mathrm{model}} + c_{\\mathrm{env}} + c_{\\mathrm{verif}}\n\\end{aligned}",
+  "caption": "The organizing ratio of agent economics: divide the whole cohort's spend, including every rejected attempt, sandbox second, and verification run, by the count of accepted outcomes. In the hundred-ticket comparison the frontier model spends \\$41 for 75 accepted tasks (\\$0.55 each) while the tenth-price model spends \\$32.89 for 25 (\\$1.32 each), because the cheap configuration fails three times as often and the environment and verification charges do not scale with token price. Adding \\$10 of human triage per rejection widens the ratio to 8.1x. The ratio is a cohort quantity: averaging per-ticket ratios is a different number with a different denominator.",
+  "symbols": [
+   {
+    "symbol": "C_{\\mathrm{task}}",
+    "name": "cost per accepted task",
+    "meaning": "the comparison quantity for configurations run under the same acceptance contract"
+   },
+   {
+    "symbol": "S_{\\mathrm{cohort}}",
+    "name": "cohort spend",
+    "meaning": "every charge across all initiated tasks, accepted or rejected, including triage of failures"
+   },
+   {
+    "symbol": "N_{\\mathrm{acc}}",
+    "name": "accepted count",
+    "meaning": "tasks meeting the acceptance contract in the cohort; the ratio is undefined when zero"
+   },
+   {
+    "symbol": "c_{\\mathrm{att}}",
+    "name": "all-in attempt cost",
+    "meaning": "one execution attempt: model tokens plus environment lease plus verification charge"
+   },
+   {
+    "symbol": "c_{\\mathrm{model}},\\; c_{\\mathrm{env}},\\; c_{\\mathrm{verif}}",
+    "name": "attempt cost components",
+    "meaning": "model token spend, sandbox/environment lease, and verification charge per attempt"
+   }
+  ]
+ },
+ {
+  "id": "compaction-payback",
+  "number": 2,
+  "title": "Compaction payback horizon",
+  "latex": "\\begin{aligned}\nN_{\\mathrm{payback}} &= \\frac{C_{\\mathrm{compact}}}{\\text{per-turn saving}}\\\\\n\\text{worth it iff}\\quad N_{\\mathrm{payback}} &< \\text{turns remaining}\n\\end{aligned}",
+  "caption": "Compaction compresses the trajectory history at turn 16 down to 12,000 tokens for an upfront \\$0.0585 (the summary call plus re-priming the cache) and then saves \\$0.00555 per turn on the shorter resent prefix. Payback needs 12 further turns; with 15 left in this trajectory it clears by only \\$0.00255. Halving the cached-input discount stretches payback to 23 turns, beyond the horizon, and the same compaction never pays. The arithmetic prices the mechanism only: whether compaction is admissible at all depends on the summary preserving what the acceptance contract needs.",
+  "symbols": [
+   {
+    "symbol": "N_{\\mathrm{payback}}",
+    "name": "payback turns",
+    "meaning": "turns of per-turn saving needed to recover the upfront compaction charge"
+   },
+   {
+    "symbol": "C_{\\mathrm{compact}}",
+    "name": "compaction cost",
+    "meaning": "upfront charge: writing the summary plus re-priming the prefix cache"
+   },
+   {
+    "symbol": "\\text{per-turn saving}",
+    "name": "per-turn saving",
+    "meaning": "input-cost reduction per subsequent turn from the shorter resent prefix"
+   }
+  ]
+ },
+ {
+  "id": "retry-coverage",
+  "number": 3,
+  "title": "Coverage and cost under early stopping",
+  "latex": "\\begin{aligned}\n\\mathrm{coverage}(k) &= 1-(1-p)^{k}\\\\\n\\frac{\\mathbb{E}[\\text{spend}]}{\\mathbb{E}[\\text{accepted}]} &= \\frac{c}{p}\n\\end{aligned}",
+  "caption": "With independent identical attempts at acceptance probability p and all-in cost c, stopping at the first acceptance, coverage after at most k attempts is 1-(1-p)^k and the expected cost per accepted task is exactly c/p, independent of the cap. The retry cap is therefore a coverage decision, not an efficiency decision. In the worked comparison the cheap configuration (\\$0.10, 30 percent) reaches 83.2 percent coverage in five attempts at \\$0.333 per accepted task while the strong model (\\$0.40, 70 percent) covers less at \\$0.571. Real workloads bend the curve: easy tasks filter out early, later rounds draw from a harder surviving pool, and coverage grows closer to log-linearly than to the saturating ideal.",
+  "symbols": [
+   {
+    "symbol": "p",
+    "name": "per-attempt acceptance",
+    "meaning": "probability one attempt meets the acceptance contract, assumed independent across attempts"
+   },
+   {
+    "symbol": "c",
+    "name": "all-in attempt cost",
+    "meaning": "model inference, sandbox runtime, and verification for one attempt"
+   },
+   {
+    "symbol": "k",
+    "name": "attempt cap",
+    "meaning": "maximum attempts before the task is abandoned to fallback"
+   }
+  ]
+ },
+ {
+  "id": "amdahl-acceleration",
+  "number": 4,
+  "title": "Amdahl ceiling on episode acceleration",
+  "latex": "\\begin{aligned}\nT' &= T\\left[(1-f) + \\frac{f}{s}\\right]\\\\\n\\lim_{s\\to\\infty}\\frac{T}{T'} &= \\frac{1}{1-f}\n\\end{aligned}",
+  "caption": "Accelerating one component by factor s when it occupies fraction f of elapsed time bounds the whole-episode gain at 1/(1-f), reached only at infinite speedup. In the instrumented repair episode, model calls are 29.25 of 312.4 seconds (9.4 percent): a 4x inference acceleration saves 21.94 seconds for a 1.08x episode speedup against a hard ceiling of 1.10x, while halving the 245.6-second test suite saves 122.8 seconds and shortens the sandbox lease too. Evaluate the ceiling from the baseline profile before buying faster serving.",
+  "symbols": [
+   {
+    "symbol": "f",
+    "name": "accelerated fraction",
+    "meaning": "share of elapsed time in the component being accelerated, here all model calls"
+   },
+   {
+    "symbol": "s",
+    "name": "acceleration factor",
+    "meaning": "speedup applied to that component alone"
+   },
+   {
+    "symbol": "T'",
+    "name": "accelerated duration",
+    "meaning": "end-to-end elapsed time after acceleration, with all other spans unchanged"
+   }
+  ]
+ },
+ {
+  "id": "littles-law",
+  "number": 5,
+  "title": "Little's law per resource boundary",
+  "latex": "\\begin{aligned}\nL &= \\lambda\\,\\mathbb{E}[T]\\\\\n\\text{admissions:}\\quad \\lambda &= \\frac{G}{a}\n\\end{aligned}",
+  "caption": "In a stable population, mean concurrency equals admission rate times mean residence, applied separately at each resource boundary: sandbox leases, retained attention state, model workers, external calls. One admission per minute at 20 minutes residence holds 20 concurrent trajectories, whose 60 calls of 30,000 tokens each demand 1.8 million tokens per minute, 90 percent of the provider allowance. Delivering goodput G at acceptance fraction a requires admitting G/a trajectories, so a tenth of acceptance loss pushes demand to the full quota: acceptance is a capacity variable.",
+  "symbols": [
+   {
+    "symbol": "L",
+    "name": "mean concurrency",
+    "meaning": "long-run average count of trajectories or items present at one resource boundary"
+   },
+   {
+    "symbol": "\\lambda",
+    "name": "admission rate",
+    "meaning": "trajectories admitted per unit time"
+   },
+   {
+    "symbol": "\\mathbb{E}[T]",
+    "name": "mean residence",
+    "meaning": "mean time from admission to departure at that boundary"
+   },
+   {
+    "symbol": "G",
+    "name": "trajectory goodput",
+    "meaning": "accepted tasks per unit time, the platform's primary deliverable"
+   },
+   {
+    "symbol": "a",
+    "name": "acceptance fraction",
+    "meaning": "share of admitted tasks ultimately accepted under the contract"
+   }
+  ]
+ },
+ {
+  "id": "kingman-wait",
+  "number": 6,
+  "title": "Kingman wait and tail compounding",
+  "latex": "\\begin{aligned}\n\\mathbb{E}[W_q] &\\approx \\frac{\\rho}{1-\\rho}\\cdot\\frac{c_a^2+c_s^2}{2}\\cdot\\mathbb{E}[S]\\\\\nP_{\\mathrm{tail}}(n) &= 1-(1-p_{\\mathrm{tail}})^{n}\n\\end{aligned}",
+  "caption": "The heavy-traffic approximation for mean queue wait before service in a single-server queue: utilization rho, squared coefficients of variation for arrivals and service, mean service time. In the scenario (1 s service, arrival coefficient squared 2, service squared 4) the wait grows from 7 s at 70 percent load to 27 s at 90 percent, a 3.9x increase for a 28.6 percent throughput gain, charged as pure holding waste at \\$0.002 per second of sandbox lease. The tail compounds across the trajectory: thirty calls at 1 percent tail probability each give a 26 percent chance of at least one slow call per episode.",
+  "symbols": [
+   {
+    "symbol": "\\rho",
+    "name": "server load",
+    "meaning": "fraction of capacity the offered traffic consumes; must stay below one"
+   },
+   {
+    "symbol": "c_a^2,\\; c_s^2",
+    "name": "variation coefficients",
+    "meaning": "squared coefficients of variation of interarrival and service times; measure burstiness"
+   },
+   {
+    "symbol": "\\mathbb{E}[S]",
+    "name": "mean service time",
+    "meaning": "average time to serve one call once it starts"
+   },
+   {
+    "symbol": "p_{\\mathrm{tail}}",
+    "name": "per-call tail probability",
+    "meaning": "probability a single call lands in the slow tail"
+   },
+   {
+    "symbol": "n",
+    "name": "calls per trajectory",
+    "meaning": "serial or total calls over which tail exposure compounds"
+   }
+  ]
+ },
+ {
+  "id": "loop-acceptance",
+  "number": 7,
+  "title": "Bounded-loop acceptance and resolved cost",
+  "latex": "\\begin{aligned}\nP_{\\mathrm{loop}}(T) &= 1-\\prod_{t=1}^{T}(1-p_t)\\\\\nC_{\\mathrm{res}} &= \\frac{\\bar{c}+(1-p)\\,H}{p+(1-p)\\,h}\n\\end{aligned}",
+  "caption": "A bounded loop's acceptance compounds the conditional per-turn rates through the reach chain, here 55, 42, 30 percent over at most three turns for 81.73 percent automated resolution. The end-to-end cost divides total spend including the human fallback (cost H, resolving fraction h of what it receives) by combined resolution. Automation-only and combined rankings genuinely differ: the \\$0.001 rule rewriter is cheapest per automated acceptance, but the loop dominates once the \\$35 fallback bill is included. Extending the cap by a turn pays when that turn's conditional acceptance times H exceeds the turn cost.",
+  "symbols": [
+   {
+    "symbol": "p_t",
+    "name": "conditional turn acceptance",
+    "meaning": "probability turn t accepts, given all earlier turns rejected"
+   },
+   {
+    "symbol": "T",
+    "name": "turn cap",
+    "meaning": "maximum turns the loop may run before escalation"
+   },
+   {
+    "symbol": "\\bar{c}",
+    "name": "expected automated cost",
+    "meaning": "expected spend per ticket in the automated tier, including unreached-turn savings"
+   },
+   {
+    "symbol": "H",
+    "name": "fallback cost",
+    "meaning": "cost per ticket routed to human fallback, here \\$35"
+   },
+   {
+    "symbol": "h",
+    "name": "fallback resolution",
+    "meaning": "probability the human resolves an escalated ticket, here 90 percent"
+   }
+  ]
+ }
+]

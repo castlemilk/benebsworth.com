@@ -1,0 +1,28 @@
+<svg id="evidence-states" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" class="study-fig-fit" role="img" aria-label="Unknown sits at the top with two branches to established and established absent, both traversed only by correlated evidence; a timeout moves nothing" aria-labelledby="evid-t"><style>.dark #evidence-states [fill="#202d3a"] { fill:#d7e2ef }
+.dark #evidence-states [stroke="#202d3a"] { stroke:#d7e2ef }
+.dark #evidence-states [fill="#236358"] { fill:#74cdb0 }
+.dark #evidence-states [stroke="#236358"] { stroke:#74cdb0 }
+.dark #evidence-states [fill="#49637a"] { fill:#9db4c8 }
+.dark #evidence-states [stroke="#49637a"] { stroke:#9db4c8 }
+.dark #evidence-states [fill="#8699aa"] { fill:#8ba0b3 }
+.dark #evidence-states [stroke="#8699aa"] { stroke:#8ba0b3 }
+.dark #evidence-states [fill="#984720"] { fill:#d98b5f }
+.dark #evidence-states [stroke="#984720"] { stroke:#d98b5f }
+.dark #evidence-states [fill="#f4f7fa"] { fill:#161e26 }
+.dark #evidence-states [stroke="#f4f7fa"] { stroke:#161e26 }</style><title id="evid-t">Three evidence states govern every dispatched operation</title><rect width="340" height="190" rx="10" fill="#f4f7fa"/>
+<rect x="120" y="22" width="100" height="24" rx="5" fill="none" stroke="#984720" stroke-width="1.5"/>
+<text x="170" y="38" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#984720">unknown</text>
+<path d="M145 46l-55 34" stroke="#49637a" stroke-width="1.5" fill="none"/>
+<path d="M195 46l55 34" stroke="#49637a" stroke-width="1.5" fill="none"/>
+<rect x="30" y="84" width="100" height="24" rx="5" fill="none" stroke="#236358" stroke-width="1.5"/>
+<text x="80" y="100" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#236358">established</text>
+<rect x="210" y="84" width="100" height="24" rx="5" fill="none" stroke="#49637a" stroke-width="1.5"/>
+<text x="260" y="96" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#49637a">established</text>
+<text x="260" y="106" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#49637a">absent</text>
+<text x="170" y="14" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#202d3a">every outcome starts here</text>
+<text x="60" y="66" font-family="sans-serif" font-size="8" fill="#49637a">correlated evidence</text>
+<text x="216" y="66" font-family="sans-serif" font-size="8" fill="#49637a">correlated evidence</text>
+<g font-family="sans-serif" font-size="10" fill="#202d3a">
+<text x="24" y="140">a timeout moves nothing.</text>
+<text x="24" y="156">unknown keeps its reservation, its owner,</text>
+<text x="24" y="172">and blocks what presupposes either branch</text></g></svg>

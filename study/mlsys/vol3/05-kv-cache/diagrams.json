@@ -1,0 +1,50 @@
+[
+  {
+    "id": "context-length-resident-fit",
+    "title": "The same KV pool fits fewer long contexts",
+    "caption": "Modeled unshared residents on the reference node with a 526 GB KV pool and 327,680 bytes per token. An r18 context sits between these two lengths at 32,768 tokens and about 10.7 GB.",
+    "file": "context-length-resident-fit.svg"
+  },
+  {
+    "id": "logical-to-physical-kv-blocks",
+    "title": "A block table maps token order onto physical space",
+    "caption": "The ten-token prefix uses physical blocks 6, 2 and 9. Positions 10 and 11 fill block 9. Position 12 needs another block, shown here with illustrative ID 4. A dotted cell is an allocated slot still available for a token.",
+    "file": "logical-to-physical-kv-blocks.svg"
+  },
+  {
+    "id": "support-and-repair-sharing",
+    "title": "Shared and private context in three capacity comparisons",
+    "caption": "Each strip uses a 0–100% logical-context scale. The support case reports 75% shared and 4× modeled capacity. The first repair case reports 18.75% and about 1.25×. The separate repair block-sharing comparison reports 70.6% shared and fits 138 residents versus 41, a 3.37× gain.",
+    "file": "support-and-repair-sharing.svg"
+  },
+  {
+    "id": "radix-prefix-and-eviction",
+    "title": "A shared radix path leads to separately evictable leaves",
+    "caption": "Illustrative token paths. A new test log follows the common path before diverging. The cache can release an eligible dormant leaf while preserving the live path and its ancestor. The reference timing is 168.6 ms to rebuild the 4,096-token invariant prefix and 1.27 ms for the suffix hit path. The separate 32× comparison has an unspecified timing boundary.",
+    "file": "radix-prefix-and-eviction.svg"
+  },
+  {
+    "id": "prefill-decode-opportunities",
+    "title": "Decode can run between stretches of prefill work",
+    "caption": "The horizontal order is schematic. The reference monolithic 4,096-token prefill blocks decode for 167.7 ms. In the 512-token configuration, decode steps are timed at 5.3 ms and the reported gap ratio falls by 7.8×. The markers represent opportunities to run decode, rather than measurements of individual gaps.",
+    "file": "prefill-decode-opportunities.svg"
+  },
+  {
+    "id": "r18-pause-policy-timeline",
+    "title": "The three policies place HBM use and work at different times",
+    "caption": "Schematic positions for r18's 45-second wait and about 10.7 GB of uniquely reclaimable state. Keep occupies about 483 GB·s. Move takes about 21 ms each way at peak or 84 ms each way at quarter utilization. A 1.3-second rebuild takes about 62× the peak reload time or 15.5× the quarter-rate reload time.",
+    "file": "r18-pause-policy-timeline.svg"
+  },
+  {
+    "id": "r18-reload-burst",
+    "title": "A shared link stretches burst completion",
+    "caption": "Modeled at a shared 512 GB/s peak, a single r18 reload takes about 21 ms. A burst of 32 copies roughly 343 GB and takes about 670 ms to complete, about 32× the isolated time. The burst bar describes completion of all reloads.",
+    "file": "r18-reload-burst.svg"
+  },
+  {
+    "id": "r18-residency-factor",
+    "title": "The tool wait dominates retained residence",
+    "caption": "Illustrative r18-like turns with a 45-second test and an assumed five seconds of active residence. Removing the idle interval gives a 10× first-pass residency reduction, consistent with the chapter's 10–11× reference range. The shorter bar excludes copy residency.",
+    "file": "r18-residency-factor.svg"
+  }
+]

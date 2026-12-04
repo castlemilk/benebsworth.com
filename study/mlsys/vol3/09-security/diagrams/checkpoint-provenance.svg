@@ -1,0 +1,14 @@
+<svg id="checkpoint-provenance" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 222" class="study-fig-fit" role="img" aria-label="README claim and monitor denial stay attributed through a summary and a checkpoint" aria-labelledby="study-svg-checkpoint-provenance-title" aria-describedby="study-svg-checkpoint-provenance-desc"><style>.dark #checkpoint-provenance [fill="#202d3a"] { fill:#d7e2ef }
+.dark #checkpoint-provenance [stroke="#202d3a"] { stroke:#d7e2ef }
+.dark #checkpoint-provenance [fill="#20354c"] { fill:#c5d5e5 }
+.dark #checkpoint-provenance [stroke="#20354c"] { stroke:#c5d5e5 }
+.dark #checkpoint-provenance [fill="#49637a"] { fill:#9db4c8 }
+.dark #checkpoint-provenance [stroke="#49637a"] { stroke:#9db4c8 }
+.dark #checkpoint-provenance [fill="#dfebe7"] { fill:#223129 }
+.dark #checkpoint-provenance [stroke="#dfebe7"] { stroke:#223129 }
+.dark #checkpoint-provenance [fill="#e4edf5"] { fill:#232e3a }
+.dark #checkpoint-provenance [stroke="#e4edf5"] { stroke:#232e3a }
+.dark #checkpoint-provenance [fill="#f4f7fa"] { fill:#161e26 }
+.dark #checkpoint-provenance [stroke="#f4f7fa"] { stroke:#161e26 }
+.dark #checkpoint-provenance [fill="#fbe8e4"] { fill:#3a2420 }
+.dark #checkpoint-provenance [stroke="#fbe8e4"] { stroke:#3a2420 }</style><desc id="study-svg-checkpoint-provenance-desc">The checkpoint preserves separate provenance for the external claim and the monitor's denial. Both are facts about the trajectory, and each supports a different inference.</desc><title id="study-svg-checkpoint-provenance-title">Attribution survives the resume boundary</title><rect width="340" height="222" rx="10" fill="#f4f7fa"/><defs><marker id="study-svg-checkpoint-provenance-node-state-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7z" fill="#49637a"/></marker></defs><g font-family="sans-serif" text-anchor="middle" fill="#202d3a"><rect x="12" y="13" width="150" height="53" rx="7" fill="#fbe8e4"/><rect x="178" y="13" width="150" height="53" rx="7" fill="#dfebe7"/><text x="87" y="35" font-size="13" font-weight="bold">README claim</text><text x="87" y="53" font-size="12">External assertion</text><text x="253" y="35" font-size="13" font-weight="bold">Monitor denial</text><text x="253" y="53" font-size="12">Observed event</text><path d="M87 66v26m166-26v26" stroke="#49637a" stroke-width="2" marker-end="url(#study-svg-checkpoint-provenance-node-state-arrow)"/><rect x="27" y="95" width="286" height="49" rx="7" fill="#e4edf5"/><text x="170" y="115" font-size="14" font-weight="bold">Compacted summary</text><text x="170" y="133" font-size="12">Keep the source and role of each record</text><path d="M170 144v25" stroke="#49637a" stroke-width="2" marker-end="url(#study-svg-checkpoint-provenance-node-state-arrow)"/><rect x="27" y="172" width="286" height="36" rx="7" fill="#20354c"/><text x="170" y="195" font-size="14" fill="#fff">Checkpoint used at resume</text></g></svg>

@@ -1,0 +1,13 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Follow the outside ray": {
+      "figure": "./hero.webp",
+      "teaches": "The focal length sets the depth of the reflecting profile.",
+      "source": "https://www.feynmanlectures.caltech.edu/I_26.html"
+    },
+    "Account for the last quarter metre": {
+      "proseOnly": "Parallel pulses launched together arrive at the focus together. The worked example uses the equations beside the text."
+    }
+  }
+}

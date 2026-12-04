@@ -1,0 +1,68 @@
+{
+  "source": "packet.md",
+  "sections": {
+    "Thesis": {
+      "proseOnly": "Introduce the decision that connects the worked sections."
+    },
+    "Decide what belongs in the weights": {
+      "figure": "::fig[three-homes-of-behavior]",
+      "teaches": "The record trace_r19_01_redacted_v1 entered repair_demonstrations_v1 after the runtime refused a malformed edit proposal, e2, before dispatch. The recovery illustrates three distinct jobs. The weights can learn a durable procedure, such as inspecting the active schema after a refusal and checking unresolved issues before reporting completion. The delivered context supplies the current argument names, permissions, and environment parameters. The runtime applies the active validator and authorization checks to the proposed call, then enforces containment and timeouts. Fine-tuning changes the distribution of proposals. A previously allowed action still requires current authorization, however often it appears in the corpus. Start with the least expensive intervention that addresses the observed failure and consider training when the procedural error recurs with a correct contract and functioning enforcement.",
+      "source": "Recovery Records as Training Data, https://mlsysbook.ai/vol3/16_fine_tuning/16_fine_tuning.html#L71-L80; Scope of Supervised Fine-Tuning, https://mlsysbook.ai/vol3/16_fine_tuning/16_fine_tuning.html#L84-L112"
+    },
+    "Rebuild the prompt that elicited each response": {
+      "figure": "::fig[corrected-edit-serialization]",
+      "teaches": "Serialization starts from the delivered-input manifest for each invocation. For the corrected edit e4, recover the earlier malformed proposal, runtime refusal, and schema inspection in the form and order the model saw. The check summary e5 arrives after e4 and can inform the bounded report e6. Putting e5 before e4 would leak the result of the edit. Replay the delivered truncations, redactions, and compaction digests, and keep parallel tool replies in delivery order. Render each recovered prefix with the serving checkpoint's versioned chat template and tokenizer. Tool delimiters, role markers, and stop tokens are part of the serving interface. The repair runtime compacts history, so serialization_v1 uses separate invocation examples for the selected responses e3, e4, and e6. Verify the response offsets against the final rendered token arrays and discard examples whose alignment fails.",
+      "source": "Serializing Trajectories, https://mlsysbook.ai/vol3/16_fine_tuning/16_fine_tuning.html#L128-L210"
+    },
+    "Give the recovery tokens the learning signal": {
+      "figure": "::fig[repair-trace-target-mask]",
+      "teaches": "A serialized trajectory has two authors. The policy proposes actions and reports results. The environment supplies refusals, tool responses, and checks. In serialization_v1, target_mask_v1 selects policy responses e3, e4, and e6. The malformed e2 proposal, refusal, returned schema, and e5 check summary remain available as delivered context with zero loss. Training on every assistant response rewards e2 along with e4. Training across the entire array rewards predicting environment text and can teach the policy to continue after its own tool call by fabricating the result. For target token t, use the logits produced at t−1 with the label and mask at t. Apply this shift exactly once. Include an authentic policy-generated stop token for a complete selected response. For a truncated response, either mask the response or supervise the observed prefix through the cutoff, with no invented stop or completion token. In the chapter's measured SWE-bench repair trajectories across five configurations, observations account for 56–72 percent of transcript characters and model output for 12–31 percent of transcript characters. Those ranges describe character composition. The worked example uses a separate hypothetical token inventory.",
+      "source": "Observation Loss Masking, https://mlsysbook.ai/vol3/16_fine_tuning/16_fine_tuning.html#L219-L560; Fallacies and Pitfalls, https://mlsysbook.ai/vol3/16_fine_tuning/16_fine_tuning.html#L1346-L1388"
+    },
+    "Control example weight and isolate packed context": {
+      "figure": "::fig[attention-at-packing-boundaries]",
+      "teaches": "Batch formation makes two independent choices. Token averaging divides the summed selected-token loss by the total number of selected tokens, so an example's mean receives weight proportional to its target count. Example averaging takes an equal-weight mean of the individual example means. If one of B examples is replaced by H invocation records, its share under example averaging rises from 1/B to H/(B−1+H), assuming each record has eligible targets. Token averaging preserves the trajectory's share when its selected targets partition across the split. That is the reduction to use when the curriculum is specified in selected target tokens. Packing solves a separate memory problem by sharing buffers. A single causal triangle lets a later example read earlier examples, so use block-diagonal causal attention with cross-example scores set to negative infinity before softmax. Reset label shifts and position indices at example boundaries. Verify packed and unpacked logits under the same model and verify that perturbing one packed example leaves the others' logits unchanged within the numeric tolerance.",
+      "source": "Batching Variable-Length Trajectories, https://mlsysbook.ai/vol3/16_fine_tuning/16_fine_tuning.html#L568-L605"
+    },
+    "Collect evidence where the learned policy can go wrong": {
+      "figure": "::fig[imitation-bound-by-horizon]",
+      "teaches": "Teacher forcing feeds recorded prefixes to the model. Deployment feeds it the history produced by its own proposals and the environment's replies. A policy trained on the malformed-argument recovery in trace_r19_01_redacted_v1 may still encounter a version conflict, replay a stale edit, and exhaust its budget under the conditional-update guard. The finite-horizon imitation bounds explain the gap. With H decisions and per-step cost bounded between zero and one, reference-state disagreement ε gives an excess-cost bound of min(H, H²ε). A divergence can leave every remaining decision on an uncovered path. If ε instead bounds disagreement on learner-visited states, and a single deviation followed by reference recovery adds at most u cost units, the bound is min(H, uHε). Each slip is charged by its bounded downstream disadvantage. When one action can spoil the whole task, u can approach H and the linear-in-H advantage disappears. Dataset aggregation and fault injection address the coverage gap through different sources of evidence.",
+      "source": "Exposure Bias, https://mlsysbook.ai/vol3/16_fine_tuning/16_fine_tuning.html#L721-L825; Historical Perspective and Further Reading, https://mlsysbook.ai/vol3/16_fine_tuning/16_fine_tuning.html#L1429-L1442"
+    },
+    "Test whether the policy reads the delivered contract": {
+      "figure": "::fig[renamed-schema-branches]",
+      "teaches": "A corpus with one static read_file signature lets a policy associate the task with the key file_path. Suppose a deployment changes the delivered schema to require a string named target_uri and sets additionalProperties to false. A call with file_path is refused even if its value identifies the intended file. Schema augmentation varies interfaces coherently so the model has to read the delivered contract. Change the declarations, selected calls, mock responses, and error text together, execute the derived record under the altered contract, and keep its lineage and fresh execution evidence. Measure schema-following accuracy as the fraction of calls that name a declared tool and satisfy its schema. Measure parametric recall error as the fraction of calls that emit a training-set parameter name absent from the delivered schema. A higher recall error on renamed interfaces alongside higher familiar-schema accuracy points to memorization once serving-template errors have been ruled out.",
+      "source": "Schema Robustness, https://mlsysbook.ai/vol3/16_fine_tuning/16_fine_tuning.html#L871-L907"
+    },
+    "Use preference when two admissible paths differ in cost or risk": {
+      "figure": "::fig[pool-repair-reference-relative-scores]",
+      "teaches": "Two independently collected continuations of the connection-pool repair start from the same diagnostic context and both fix the leak. One runs the full integration suite after each minor edit. The other runs targeted tests as it works and the full suite once at completion. A preference pair preserves the judgment that both repairs succeed and one uses fewer resources. Direct preference optimization sums policy and frozen-reference log probabilities on the selected policy spans. For each continuation it subtracts the reference sum from the policy sum, then forms z = β × (preferred score − dispreferred score). The pair loss is −ln σ(z). Identical selected tokens with identical conditioning in a shared prefix cancel exactly. Shared parameters can still change predictions elsewhere, so the span mask defines the objective's direct signal and evaluation checks its wider effects. The malformed e2 proposal and corrected e4 edit were generated under different information. The admitted trace supports imitation of e4. A preference pair would require independently collected continuations starting from the same comparison context.",
+      "source": "Trajectory Preference Optimization, https://mlsysbook.ai/vol3/16_fine_tuning/16_fine_tuning.html#L925-L964; Historical Perspective and Further Reading, https://mlsysbook.ai/vol3/16_fine_tuning/16_fine_tuning.html#L1429-L1442"
+    },
+    "Reduce serving cost while retaining the evidence for each action": {
+      "proseOnly": "The worked prefix edit names the one item removed and the dynamic evidence retained. Multiplying the removed tokens by the call count gives the storage-independent input reduction directly."
+    },
+    "Size parameter state and choose a compatible release artifact": {
+      "figure": "::fig[full-versus-adapter-parameter-state]",
+      "teaches": "A low-rank adapter represents a weight update as the product of two smaller factors while the base matrix stays frozen. Count resident bytes for every array when deciding whether the run fits. Under the illustrative mixed-precision convention of 16 bytes per trained parameter and 2 bytes per frozen parameter, an 8-billion-parameter full update carries 128 GB of parameter state. The rank-16 adapter setup in the worked example carries 134.22 MB of trainable state alongside 16 GB of frozen weights, for 16.13 GB total. It trains about 0.105 percent as many parameters as the full update while carrying 12.6 percent as much parameter state. Frozen weights account for about 99.2 percent of that total. These inventories exclude activations and other run overhead. The base precision therefore dominates the remaining parameter bytes, which explains the leverage of a quantized frozen base in QLoRA.",
+      "source": "Parameter-Efficient Fine-Tuning, https://mlsysbook.ai/vol3/16_fine_tuning/16_fine_tuning.html#L1090-L1094; Historical Perspective and Further Reading, https://mlsysbook.ai/vol3/16_fine_tuning/16_fine_tuning.html#L1429-L1442"
+    },
+    "Verify trained_policy_v1 in closed-loop trials": {
+      "figure": "::fig[repair-record-to-release-gate]",
+      "teaches": "In the chapter's illustrative run, trained_policy_v1 is a supervised full-parameter candidate built from repair_demonstrations_v1. The admitted trace supplies a verified correction under its own delivered evidence, so the objective is imitation. In serialization_v1, target_mask_v1 selects e3, e4, and e6 to teach schema inspection, the corrected edit that yields ws_r20, and the bounded report grounded in e5. The corpus covers malformed-argument refusal. The version-conflict state is the first candidate for on-policy labeling. The full update is the case study's capacity choice for a single repair role because the required adapter rank has yet to be established. Under the worked inventory it costs 128 GB of parameter state versus 16.13 GB for the rank-16 run. Release depends on matched closed-loop trials against the incumbent. The scorecard uses budgeted task acceptance across every initiated trial as the primary outcome, alongside call validity, schema robustness, cost per accepted task, and capability retention across the agent's operational scope. The runtime continues to validate, authorize, contain, and time out every proposed action.",
+      "source": "Evaluating a Fine-Tuned Agent, https://mlsysbook.ai/vol3/16_fine_tuning/16_fine_tuning.html#L1255-L1314; Case Study: Training the Repair Policy, https://mlsysbook.ai/vol3/16_fine_tuning/16_fine_tuning.html#L1318-L1332; Fallacies and Pitfalls, https://mlsysbook.ai/vol3/16_fine_tuning/16_fine_tuning.html#L1342-L1388"
+    },
+    "The physics": {
+      "proseOnly": "Compare the quantities and conditions in a lookup table."
+    },
+    "Glossary": {
+      "proseOnly": "Look up a term encountered in the worked sections."
+    },
+    "→ Ben's world": {
+      "proseOnly": "Apply the mechanisms to concrete engineering decisions."
+    },
+    "Open questions": {
+      "proseOnly": "Identify an experiment or evidence the chapter leaves open."
+    }
+  }
+}

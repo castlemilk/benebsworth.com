@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Two sheets that meet at a point": {
+      "figure": "./mexican-hat.webp",
+      "teaches": "Locate the trough, the cone and the single point where the two sheets touch, and see the carried arrow reversed.",
+      "source": "Equation 2 with K = F = 1; Bersuker, The Jahn-Teller Effect (2006), https://doi.org/10.1017/CBO9780511524769"
+    },
+    "The state turns at half speed": {
+      "figure": "./half-turn.svg",
+      "teaches": "Read the overlap cos(φ/2) falling from +1 to −1 over one circuit of the trough.",
+      "source": "Equations 3 and 4; Herzberg and Longuet-Higgins (1963), https://doi.org/10.1039/DF9633500077"
+    },
+    "Quadratic coupling puts three wells in the trough": {
+      "proseOnly": "A table of the closed-form wells, saddles and barrier at two couplings carries the comparison, and the Lab preset reproduces its middle column."
+    },
+    "Four cones give the sign back": {
+      "figure": "./four-cones.svg",
+      "teaches": "Compare a loop around four intersections with the trough loop: the overlap reaches −1 half way and returns to +1.",
+      "source": "Equation 6; Zwanziger and Grant (1987), https://doi.org/10.1063/1.453083"
+    },
+    "What the surfaces leave out": {
+      "proseOnly": "States the model boundary and the experimental history; there is no measurement to draw."
+    },
+    "Reading further": {
+      "proseOnly": "A list of primary sources."
+    }
+  }
+}

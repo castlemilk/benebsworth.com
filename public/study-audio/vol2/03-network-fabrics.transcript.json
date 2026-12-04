@@ -2500,11 +2500,6 @@
       "text": "The numbers prove it: a four-kilobyte control message takes one point five eight microseconds on NDR versus five point three two on hundred-gig RoCE, a three point four times gap that's almost all alpha. A three-hundred-fifty-megabyte shard takes seven milliseconds versus twenty-eight, a four-times gap that's almost all beta.",
       "start": 211.4,
       "end": 235.08,
-      "visual": {
-        "src": "/study/vol2/03-network-fabrics/diagrams/alpha-beta-map.svg",
-        "title": "Two regimes, one line",
-        "alt": "Log-scale plot of message time versus message size for the alpha-beta model on NDR. A flat alpha floor of 1.5 microseconds runs until the 75 kilobyte crossover, then a rising beta slope takes over. Marked points: 4 kilobytes at 1.58 microseconds on the flat part, 350 megabytes at 7 milliseconds on the slope."
-      },
       "words": [
         {
           "text": "The",
@@ -2751,7 +2746,12 @@
           "start": 233.94,
           "end": 234.28
         }
-      ]
+      ],
+      "visual": {
+        "src": "/study/vol2/03-network-fabrics/diagrams/alpha-beta-map.svg",
+        "title": "Two regimes, one line",
+        "alt": "Calculated NDR message times on log axes: 4 KB takes 1.58 microseconds, 75 KB takes 3 microseconds, and 350 MB takes about 7 milliseconds. The dotted line marks a separate measured collective floor near 17 microseconds."
+      }
     },
     {
       "speaker": "B",
@@ -3402,11 +3402,6 @@
       "text": "Alternatives trade differently: a sixteen-cubed torus holds the same four thousand ninety-six endpoints with five hundred twelve links crossing the cut versus the fat-tree's two thousand forty-eight, at a twenty-four-hop diameter. Rail-optimized fabrics collapse same-rail traffic from three hops to one.",
       "start": 289.15,
       "end": 309.48,
-      "visual": {
-        "src": "/study/vol2/03-network-fabrics/diagrams/fattree-cut.svg",
-        "title": "Oversubscription prices the cut",
-        "alt": "A leaf-spine fat-tree sketch with the bisection cut marked across the spine. At one-to-one the cut carries 25.6 terabytes per second and a worst-case ring AllReduce takes 0.20 seconds; at four-to-one the cut carries 6.4 terabytes per second and the same collective takes 0.80 seconds. A 142.1 million dollar waste figure is attached to the four-to-one side."
-      },
       "words": [
         {
           "text": "Alternatives",
@@ -3608,7 +3603,12 @@
           "start": 308.46,
           "end": 308.8
         }
-      ]
+      ],
+      "visual": {
+        "src": "/study/vol2/03-network-fabrics/diagrams/torus-bisection.svg",
+        "title": "Counting both boundaries of a torus",
+        "alt": "An x-ring has a centre link and a periodic end link across the same partition. The 4 by 4 end face has 16 x-rings, contributing 32 cut links. The chapter\u2019s 16 by 16 face contributes 512."
+      }
     },
     {
       "speaker": "B",

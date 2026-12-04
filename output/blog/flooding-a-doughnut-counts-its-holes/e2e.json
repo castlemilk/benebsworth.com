@@ -1,0 +1,37 @@
+{
+  "slug": "morse-torus",
+  "defaultReadouts": [
+    "578 − 1680 + 1102 = 0",
+    "(1, 1, 0) cylinder · 2 loops round the tube",
+    "−1.266, −0.466, +0.466, +1.266 R"
+  ],
+  "defaultPlateTitle": "At tilt 60° and water level 0.00 R the flooded part is a cylinder with Betti numbers (1, 1, 0) and Euler characteristic 0, bounded by 2 shoreline loops.",
+  "steps": [
+    {
+      "kind": "preset",
+      "button": "Upright",
+      "expectReadouts": [
+        "600 − 1752 + 1152 = 0",
+        "−1.400, −0.600, +0.600, +1.400 R"
+      ]
+    },
+    {
+      "kind": "stop",
+      "button": "One hole left to close",
+      "expectReadouts": [
+        "+1.000 R",
+        "1043 − 3090 + 2046 = −1",
+        "(1, 2, 0) torus minus a disc · 1 loop bounding a disc"
+      ],
+      "expectPlateTitle": "At tilt 90° and water level +1.00 R the flooded part is a torus minus a disc with Betti numbers (1, 2, 0) and Euler characteristic −1"
+    },
+    {
+      "kind": "preset",
+      "button": "Almost flat (2°)",
+      "expectReadouts": [
+        "1093 − 3230 + 2136 = −1",
+        "−0.435, −0.365, +0.365, +0.435 R"
+      ]
+    }
+  ]
+}

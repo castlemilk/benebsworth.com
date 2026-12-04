@@ -35,6 +35,8 @@ $$
 
 The false positive rates diverge further, 55 percent for group A against 20 percent for group B, because approval composition differs across the groups. Three families of criteria are now in tension. Demographic parity wants equal selection rates. Equalized odds and equality of opportunity want equal error rates conditional on outcomes. Calibration wants the score to mean the same thing within each group.
 
+::chart[fairness-worked-example]
+
 ::eq[impossibility-constraint]
 $$
 \mathrm{calib}_{a}=\mathrm{calib}_{b}\;\wedge\;\mathbb{E}[s\mid Y{=}1,a]=\mathbb{E}[s\mid Y{=}1,b]\;\wedge\;\mathbb{E}[s\mid Y{=}0,a]=\mathbb{E}[s\mid Y{=}0,b]\;\Rightarrow\;\text{impossible}

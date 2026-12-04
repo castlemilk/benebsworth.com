@@ -25,6 +25,11 @@
    "teaches": "What the oversubscription ratio actually buys: 1:1 bisection 25.6 TB/s vs 6.4 at 4:1; ring AllReduce 0.20 to 0.80 s; $142.1M waste; radix-vs-rate dial.",
    "source": "k=64 fat-tree (2,048 two-tier / 65,536 three-tier hosts), 2:1 = -23.1%, 4:1 = 4x, torus 512 vs fat-tree 2,048 cut links."
   },
+  "Counting the torus cut": {
+   "figure": "::fig[torus-bisection]",
+   "teaches": "Trace the centre and periodic link on one x-ring, then scale by the number of rings visible on the end face.",
+   "source": "The topology comparison for the chapter’s 16-ary 3D torus. The four-node-per-side cube is a scaled illustrative case."
+  },
   "Level 4: Congestion, PFC, and Incast": {
    "figure": "::fig[incast-cascade]",
    "teaches": "Why buffers cannot absorb a synchronized burst: 12.8 TB/s into 50 GB/s, 32 MB dies in <5 us, before a 5 us feedback loop can return.",

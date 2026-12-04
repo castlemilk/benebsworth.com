@@ -1,0 +1,33 @@
+<svg id="inspection-call-path" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 521" role="img" aria-labelledby="study-svg-inspection-call-path-title" aria-describedby="study-svg-inspection-call-path-desc" class="study-fig-fit" font-family="system-ui, sans-serif"><style>.dark #inspection-call-path { --surface:#2b302c; --fg:#ece7d8; --border:#4b5450; --blog:#ffab7c; --surface-2:#3d4340 }
+@media (prefers-color-scheme: dark) { svg:root#inspection-call-path { --surface:#2b302c; --fg:#ece7d8; --border:#4b5450; --blog:#ffab7c; --surface-2:#3d4340 } }</style>
+  <title id="study-svg-inspection-call-path-title">Where the inspection proposal becomes a read</title>
+  <desc id="study-svg-inspection-call-path-desc">The inference service returns a proposal. A workspace read happens only after the runtime validates and authorizes it. Assemble request: Runtime serializes role-tagged messages, tool schemas, and call settings. Then Generate proposal: Inference service returns a candidate read of src/pool.py. Then Check and authorize: Runtime checks argument shape, the resolved path, and the workspace grant. Then Read if allowed: Runtime performs the permitted read and captures the outcome. Then Record observation: Runtime pairs an excerpt, denial, or read error with the proposal.</desc>
+  <g font-family="ui-monospace, monospace">
+  <rect x="3" y="3" width="338" height="94" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="27" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Assemble request</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="47">Runtime serializes role-tagged</tspan>
+    <tspan x="19" y="64">messages, tool schemas, and call</tspan>
+    <tspan x="19" y="81">settings.</tspan></text>
+  <path d="M172 101v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="121" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="145" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Generate proposal</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="165">Inference service returns a</tspan>
+    <tspan x="19" y="182">candidate read of src/pool.py.</tspan></text>
+  <path d="M172 202v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="222" width="338" height="94" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="246" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Check and authorize</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="266">Runtime checks argument shape, the</tspan>
+    <tspan x="19" y="283">resolved path, and the workspace</tspan>
+    <tspan x="19" y="300">grant.</tspan></text>
+  <path d="M172 320v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="340" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="364" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Read if allowed</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="384">Runtime performs the permitted read</tspan>
+    <tspan x="19" y="401">and captures the outcome.</tspan></text>
+  <path d="M172 421v14m-4-4 4 4 4-4" fill="none" stroke="var(--blog, #984720)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="3" y="441" width="338" height="77" rx="8" fill="var(--surface, #fbf7f0)" stroke="var(--border, #c9bbae)"/>
+  <text x="19" y="465" font-size="15" font-weight="700" fill="var(--fg, #31251d)">Record observation</text>
+  <text font-size="13.5" fill="var(--fg, #31251d)"><tspan x="19" y="485">Runtime pairs an excerpt, denial, or</tspan>
+    <tspan x="19" y="502">read error with the proposal.</tspan></text>
+  </g>
+</svg>

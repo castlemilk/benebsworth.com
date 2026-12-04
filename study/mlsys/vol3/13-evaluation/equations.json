@@ -1,0 +1,235 @@
+[
+ {
+  "id": "variance-decomposition",
+  "number": 1,
+  "title": "Task and run variance",
+  "latex": "\\operatorname{Var}(\\hat p)=\\frac{\\sigma_{\\mathrm{task}}^{2}}{N}+\\frac{\\sigma_{\\mathrm{run}}^{2}}{N\\,R}",
+  "caption": "The task-averaged acceptance estimate carries two variance terms. New tasks shrink both; repeated runs shrink only the run term. Once repeats pass the ratio sigma_run squared over sigma_task squared, the task term dominates and fresh fixtures decide what more precision costs.",
+  "symbols": [
+   {
+    "symbol": "\\hat p",
+    "name": "acceptance estimate",
+    "meaning": "task-averaged fraction of accepted runs"
+   },
+   {
+    "symbol": "N",
+    "name": "task count",
+    "meaning": "independently sampled tasks in the evaluation"
+   },
+   {
+    "symbol": "R",
+    "name": "runs per task",
+    "meaning": "repeated trials of each task"
+   },
+   {
+    "symbol": "\\sigma_{\\mathrm{task}}^{2}",
+    "name": "task variance",
+    "meaning": "variance of task-level acceptance probability across the population"
+   },
+   {
+    "symbol": "\\sigma_{\\mathrm{run}}^{2}",
+    "name": "run variance",
+    "meaning": "mean within-task Bernoulli variance across repeated runs"
+   }
+  ]
+ },
+ {
+  "id": "wilson-interval",
+  "number": 2,
+  "title": "Wilson acceptance interval",
+  "latex": "[L,U]=\\tilde p\\pm\\frac{z}{N+z^{2}}\\sqrt{\\frac{x(N-x)}{N}+\\frac{z^{2}}{4}}",
+  "caption": "The small-sample interval for an acceptance or violation rate. At zero acceptances in 50 tasks the upper limit is z squared over (50 + z squared), 7.13 percent at 95 percent confidence, while the Wald interval collapses to zero width.",
+  "symbols": [
+   {
+    "symbol": "[L,U]",
+    "name": "interval endpoints",
+    "meaning": "lower and upper limits for the population rate"
+   },
+   {
+    "symbol": "\\tilde p",
+    "name": "Wilson center",
+    "meaning": "shrunken center, (x + z squared over 2) / (N + z squared)"
+   },
+   {
+    "symbol": "x",
+    "name": "accepted count",
+    "meaning": "accepted or violating outcomes observed"
+   },
+   {
+    "symbol": "N",
+    "name": "task count",
+    "meaning": "independent trials with complete verdicts"
+   },
+   {
+    "symbol": "z",
+    "name": "confidence quantile",
+    "meaning": "standard normal quantile, 1.96 for two-sided 95 percent"
+   }
+  ]
+ },
+ {
+  "id": "kappa-agreement",
+  "number": 3,
+  "title": "Cohen's kappa",
+  "latex": "\\kappa=\\frac{p_{o}-p_{e}}{1-p_{e}},\\qquad p_{e}=\\sum_c p_{1c}p_{2c}",
+  "caption": "Agreement beyond the marginal label frequencies. Two independent judges that each pass 90 percent of cases agree on 82 percent by chance alone and have kappa exactly zero, so agreement by itself says nothing about correctness.",
+  "symbols": [
+   {
+    "symbol": "\\kappa",
+    "name": "kappa",
+    "meaning": "chance-corrected agreement coefficient"
+   },
+   {
+    "symbol": "p_{o}",
+    "name": "observed agreement",
+    "meaning": "fraction of cases receiving the same label"
+   },
+   {
+    "symbol": "p_{e}",
+    "name": "chance agreement",
+    "meaning": "agreement implied by the two raters' marginal label frequencies"
+   },
+   {
+    "symbol": "p_{1c},p_{2c}",
+    "name": "marginal frequencies",
+    "meaning": "each rater's fraction of labels in category c"
+   }
+  ]
+ },
+ {
+  "id": "paired-difference",
+  "number": 4,
+  "title": "Paired acceptance difference",
+  "latex": "\\hat\\Delta=\\frac{c-b}{N},\\qquad \\operatorname{Var}(\\hat\\Delta)=\\frac{d-\\Delta^{2}}{N}",
+  "caption": "Only the discordant pairs move the estimate: c tasks won by the candidate minus b tasks won by the baseline. Concordant pairs still count in N and in precision. In the worked 150-pair comparison, pairing leaves 40 percent of the independent-arm variance.",
+  "symbols": [
+   {
+    "symbol": "\\hat\\Delta",
+    "name": "paired difference",
+    "meaning": "candidate minus baseline acceptance difference"
+   },
+   {
+    "symbol": "c",
+    "name": "candidate-only count",
+    "meaning": "tasks accepted only by the candidate, 18 in the worked table"
+   },
+   {
+    "symbol": "b",
+    "name": "baseline-only count",
+    "meaning": "tasks accepted only by the baseline, 12 in the worked table"
+   },
+   {
+    "symbol": "d",
+    "name": "discordant fraction",
+    "meaning": "share of pairs with different outcomes, 20 percent in the worked table"
+   },
+   {
+    "symbol": "N",
+    "name": "pair count",
+    "meaning": "independently sampled tasks carrying one pair of runs"
+   }
+  ]
+ },
+ {
+  "id": "comparison-power",
+  "number": 5,
+  "title": "Independent-arm planning count",
+  "latex": "N_{\\mathrm{arm}}\\approx\\frac{2(z_{\\alpha}+z_{\\beta})^{2}\\bar p(1-\\bar p)}{\\delta^{2}}",
+  "caption": "A planning estimate for two independent arms. At mean acceptance one half, 5 percent significance, and 80 percent power, detecting 4 points needs 2,450 tasks per arm and detecting 2 points needs 9,800. Halving the difference quadruples the count.",
+  "symbols": [
+   {
+    "symbol": "N_{\\mathrm{arm}}",
+    "name": "tasks per arm",
+    "meaning": "independent tasks required in each compared configuration"
+   },
+   {
+    "symbol": "z_{\\alpha}",
+    "name": "significance quantile",
+    "meaning": "two-sided confidence quantile, 1.96 at 5 percent significance"
+   },
+   {
+    "symbol": "z_{\\beta}",
+    "name": "power quantile",
+    "meaning": "normal quantile for target power, 0.84 at 80 percent"
+   },
+   {
+    "symbol": "\\bar p",
+    "name": "pooled acceptance",
+    "meaning": "mean acceptance probability across the two arms"
+   },
+   {
+    "symbol": "\\delta",
+    "name": "detectable difference",
+    "meaning": "smallest acceptance difference the plan must resolve"
+   }
+  ]
+ },
+ {
+  "id": "pass-quantifiers",
+  "number": 6,
+  "title": "Availability and consistency",
+  "latex": "\\operatorname{pass@}k=\\mathbb E_i[1-(1-p_i)^k],\\qquad \\operatorname{pass}^{k}=\\mathbb E_i[p_i^k]",
+  "caption": "pass@k asks whether a pool contains at least one passing candidate; pass^k asks whether every recurrence passes. At 90 percent per run and k = 8, availability is effectively certain while consistency falls to 43 percent.",
+  "symbols": [
+   {
+    "symbol": "p_i",
+    "name": "task pass probability",
+    "meaning": "single-run acceptance probability for task i under the declared protocol"
+   },
+   {
+    "symbol": "k",
+    "name": "claim size",
+    "meaning": "candidate pool size or number of recurrences"
+   },
+   {
+    "symbol": "\\mathbb E_i",
+    "name": "task expectation",
+    "meaning": "average over the declared task distribution"
+   }
+  ]
+ },
+ {
+  "id": "selection-costs",
+  "number": 7,
+  "title": "Selection cost per accepted task",
+  "latex": "C_{\\mathrm{batch}}=\\frac{k(c_g+c_v)}{q_k},\\qquad C_{\\mathrm{seq}}=\\frac{c_g+c_v}{p}",
+  "caption": "Under independent candidates and an exact checker, full batch generation pays for all k candidates while sequential stopping pays only until the first pass. At p = 40 percent, cap 3, generation 3 cents, and checking 1 cent, the batch pays 15.3 cents per accepted task against 10 cents sequentially.",
+  "symbols": [
+   {
+    "symbol": "C_{\\mathrm{batch}}",
+    "name": "batch cost",
+    "meaning": "cost per accepted task when all k candidates are generated and checked"
+   },
+   {
+    "symbol": "C_{\\mathrm{seq}}",
+    "name": "sequential cost",
+    "meaning": "cost per accepted task when generation stops at the first pass"
+   },
+   {
+    "symbol": "k",
+    "name": "candidate cap",
+    "meaning": "maximum candidates per task"
+   },
+   {
+    "symbol": "q_k",
+    "name": "availability",
+    "meaning": "probability at least one of k candidates passes"
+   },
+   {
+    "symbol": "c_g",
+    "name": "generation cost",
+    "meaning": "cost to generate one candidate"
+   },
+   {
+    "symbol": "c_v",
+    "name": "checking cost",
+    "meaning": "cost to check one candidate"
+   },
+   {
+    "symbol": "p",
+    "name": "single-candidate pass rate",
+    "meaning": "probability one candidate passes the stipulated check"
+   }
+  ]
+ }
+]

@@ -1,0 +1,176 @@
+{
+ "chapterId": "vol3/10_agent_harness",
+ "title": "Agent Harness self-test",
+ "questions": [
+  {
+   "id": "turns-boundaries-check",
+   "kind": "MCQ",
+   "source": "ORIGINAL",
+   "prompt": "During the r18 repair, the model completes a reply containing a well-formed tool proposal while a pause request is already recorded. What should the harness do with the proposal, and why?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Dispatch it because validation passed before the pause request was recorded in the control path."
+    },
+    {
+     "id": "b",
+     "label": "Dispatch it because a completed reply cannot be canceled once streamed."
+    },
+    {
+     "id": "c",
+     "label": "Recheck the hold at the dispatch boundary and refuse admission while the hold is pending."
+    },
+    {
+     "id": "d",
+     "label": "Discard it outright and record the entire turn as canceled by the operator in the trajectory record."
+    }
+   ],
+   "correctOptionId": "c",
+   "explanation": "Continuation is rechecked immediately before each dispatch. The pending hold blocks new admissions, so the completed proposal waits behind the boundary regardless of when validation ran. A completed reply is not a canceled one, and the turn's outcome must reflect what actually happened."
+  },
+  {
+   "id": "cancellation-timing-check",
+   "kind": "NUMERIC",
+   "source": "ORIGINAL",
+   "prompt": "A model generates at an optimistic 21.075 milliseconds per token with a 4,096-token output allowance. Roughly how long would a pause that passively waits for end-of-reply block, and what mechanism removes that dependence on generation length?",
+   "modelAnswer": "About 86.3 seconds (4,096 multiplied by 21.075 milliseconds) before queueing and memory stalls. Streaming cancellation removes the dependence: it stops the generation in flight instead of waiting for the allowance to complete.",
+   "explanation": "The wait grows linearly with the output allowance, so halving the allowance halves it, but only cancellation removes the dependence entirely."
+  },
+  {
+   "id": "late-evidence-check",
+   "kind": "FEYNMAN",
+   "source": "ORIGINAL",
+   "prompt": "A deadline closes a turn with the r18 test outcome recorded as unknown. The original test later completes successfully. Explain what the harness may settle, what it must not rewrite, and what decides whether a later context can use the result.",
+   "modelAnswer": "The harness may settle the operation. Record the physical outcome and finalize its accounting against the registered attempt. It must not rewrite the closed turn's observation, which stays unknown because that is what the turn knew when it closed. Whether a later context may use the result is a separate observation-eligibility decision governed by the eligibility policy.",
+   "explanation": "Settlement and observation are different events. Preserving what each decision knew keeps the audit honest while still letting valid evidence reach later work."
+  },
+  {
+   "id": "approval-escrow-check",
+   "kind": "MCQ",
+   "source": "ORIGINAL",
+   "prompt": "Repair reviews arrive at 6 per hour with a mean decision time of 2 hours, and each held trajectory retains a 512 MiB workspace lease. How much sandbox memory does approval escrow retain on average, and what else does the wait cost in the remediation case?",
+   "options": [
+    {
+     "id": "a",
+     "label": "About 3 GiB, and remediation also loses tokens because the harness polls the approval service every turn."
+    },
+    {
+     "id": "b",
+     "label": "About 12 GiB, and remediation pays double compute because paused workers keep their full CPU shares warm."
+    },
+    {
+     "id": "c",
+     "label": "About 6 GiB, and remediation loses nothing further because held trajectories release their workspaces while waiting."
+    },
+    {
+     "id": "d",
+     "label": "About 6 GiB, and remediation spends half its 30-minute time to mitigate waiting while the service stays degraded."
+    }
+   ],
+   "correctOptionId": "d",
+   "explanation": "Little's law: 6 per hour times 2 hours holds 12 trajectories, and 12 times 512 MiB is 6 GiB. In the remediation case, approval takes 15 of the 30 minutes to mitigate, 50 percent, with the service degraded throughout, and no model polling turns are consumed in either case."
+  },
+  {
+   "id": "drr-scheduling-check",
+   "kind": "MCQ",
+   "source": "ORIGINAL",
+   "prompt": "Interactive weight 3, maintenance weight 1, base quantum 8,000 charge tokens per unit weight per round. A maintenance call charges 42,000 tokens. Which statement correctly describes the long-run outcome?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Interactive receives 75 percent of token-charge capacity but far more than 75 percent of admitted calls."
+    },
+    {
+     "id": "b",
+     "label": "Maintenance dispatches at least once in every round because its unspent credit carries forward without any ceiling."
+    },
+    {
+     "id": "c",
+     "label": "The classes admit calls in exactly their 3-to-1 weight ratio because the weights fix the call rates directly."
+    },
+    {
+     "id": "d",
+     "label": "Maintenance can never dispatch at all because its charge exceeds a single round of credit under any rotation."
+    }
+   ],
+   "correctOptionId": "a",
+   "explanation": "Weights divide the token charge, not the call count. Interactive averages 9.6 calls per round while maintenance accumulates credit for 5.25 rounds per call. Roughly a fifty-fold difference in admitted call rates. Carried credit is exactly what lets maintenance dispatch at all, and shrinking maintenance inputs accelerates its admission without changing weights."
+  },
+  {
+   "id": "bounded-liability-check",
+   "kind": "MCQ",
+   "source": "ORIGINAL",
+   "prompt": "A trajectory has a \\$3.50 allowance, \\$2.58 settled, a \\$0.50 unsettled reservation, and a \\$0.30 finalization reserve. The next call's bounded liability is \\$0.21. Which admission outcome is correct?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Admit, because \\$2.58 of settled spend plus the \\$0.21 liability stays below the \\$3.50 allowance."
+    },
+    {
+     "id": "b",
+     "label": "Refuse, because true headroom is \\$0.12, and admitting would leave the final checks short once the test settles."
+    },
+    {
+     "id": "c",
+     "label": "Admit, because the reservation is only an estimate and may never convert into real settled spend."
+    },
+    {
+     "id": "d",
+     "label": "Refuse, because any open reservation permanently blocks all further model calls for the rest of the trajectory."
+    }
+   ],
+   "correctOptionId": "b",
+   "explanation": "Bounded-liability admission subtracts settled spend, the reservation, and the finalization reserve: \\$3.50 \u2212 \\$2.58 \u2212 \\$0.50 \u2212 \\$0.30 = \\$0.12, below the \\$0.21 liability. Admitted anyway, the call would leave the final checks \\$0.09 short. Settlement that releases part of the reservation, or compaction that shrinks the input, can make the call admissible later."
+  },
+  {
+   "id": "allowance-meter-check",
+   "kind": "NUMERIC",
+   "source": "ORIGINAL",
+   "prompt": "After 30 turns the meter reads: turns 75 percent used, wall time 51.1 percent, tokens 44.9 percent, dollars 14.2 percent under cached billing. But the same tokens billed uncached cost \\$2.77 instead of \\$0.50. Which allowance leads in each case, and by what cache cost ratio?",
+   "modelAnswer": "With prefix reuse, turns lead at 75 percent. Without reuse, dollars lead at 79.1 percent of the \\$3.50 allowance. The uncached-to-cached charge ratio is 2.77 over 0.50, about 5.5 times for identical tokens.",
+   "explanation": "The leading allowance is the one the next admission negotiates with first, and cache policy, including cross-domain isolation, can flip it mid-trajectory."
+  },
+  {
+   "id": "call-ceiling-check",
+   "kind": "MCQ",
+   "source": "ORIGINAL",
+   "prompt": "Across five published repair-agent configurations, a ceiling at the accepted runs' 90th percentile of calls halts at most 10 percent of eventual successes but 15 to 31 percent of eventual failures. A colleague proposes adopting the 46-call ceiling from the cheapest configuration for all agents. Why is that unsound?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Because ceilings should always be drawn at the 95th percentile rather than the 90th for repair workloads."
+    },
+    {
+     "id": "b",
+     "label": "Because ceilings in practice halt only successful runs and leave failed runs untouched at any threshold."
+    },
+    {
+     "id": "c",
+     "label": "Because the percentile ranges from 46 to 101 across configurations, so one ceiling misprices the rest."
+    },
+    {
+     "id": "d",
+     "label": "Because post-hoc truncation of unconstrained runs exactly reproduces what an enforced ceiling would do."
+    }
+   ],
+   "correctOptionId": "c",
+   "explanation": "The scaffold changes the call distribution as much as the model does. The two agents on one model need 82 versus 101. Post-hoc truncation also differs from enforcement because a visible ceiling changes how the agent spends earlier calls, which is why candidates must be confirmed in enforced trials."
+  },
+  {
+   "id": "persistence-check",
+   "kind": "NUMERIC",
+   "source": "ORIGINAL",
+   "prompt": "Suppose each relevant decision follows an instruction with probability 0.99 conditional on having followed it so far. What is the probability of holding the instruction across all 30 decisions of the reference trajectory, and what does that imply for where enforcement should live?",
+   "modelAnswer": "0.99 to the 30th power, about 74 percent. So the trajectory breaks the instruction about 26 percent of the time even with near-perfect per-decision compliance. Because per-decision reliability compounds against you, rules that matter must be enforced mechanically at dispatch boundaries, not entrusted to the model's memory of constraints.",
+   "explanation": "Near-perfect turns still yield a one-in-four trajectory failure over thirty decisions, which is why harness-checked guards outrank hoped-for compliance."
+  },
+  {
+   "id": "control-cost-check",
+   "kind": "FEYNMAN",
+   "source": "ORIGINAL",
+   "prompt": "A platform team argues the harness's serialized trajectory record is needless overhead because the model rarely misbehaves. Explain what the control plane's costs actually buy, naming at least two concrete costs and what each purchases.",
+   "modelAnswer": "The costs buy verifiable control. A held submission consumes elapsed time with the service degraded, and escrowed workspaces retain memory. Purchasing the guarantee that an approval binds one immutable proposal and cannot be replayed or misdirected. Serialized record updates add work at every guarded transition. Purchasing a versioned history that rejects stale writes and afterward establishes which dispatches, approvals, and charges were actually authorized. When the bill or incident review arrives, the record is the only witness that was always awake.",
+   "explanation": "The audit trail is the product: control that can be verified after the fact is what the overhead pays for."
+  }
+ ]
+}

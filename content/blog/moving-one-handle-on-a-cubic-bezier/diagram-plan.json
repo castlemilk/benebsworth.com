@@ -1,0 +1,15 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Build the point under the cursor": {
+      "figure": "./hero.webp",
+      "teaches": "Four control points determine the cubic.",
+      "source": "https://pages.mtu.edu/~shene/COURSES/cs3621/NOTES/spline/Bezier/de-casteljau.html"
+    },
+    "Lift the handle and keep the anchors fixed": {
+      "figure": "./measurement.svg",
+      "teaches": "A change to the first handle moves the midpoint by three eighths as much.",
+      "source": "https://pages.mtu.edu/~shene/COURSES/cs3621/NOTES/spline/Bezier/de-casteljau.html"
+    }
+  }
+}

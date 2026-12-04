@@ -1,0 +1,229 @@
+{
+ "chapter": "vol3/19",
+ "slug": "19-agent-economics",
+ "questions": [
+  {
+   "id": "q1",
+   "kind": "MCQ",
+   "source": "ORIGINAL",
+   "prompt": "A model whose tokens cost one tenth of the frontier price is evaluated on 100 repair tickets. Its all-in attempt cost is \\$0.329 against the frontier's \\$0.410, but it is accepted on 25 tickets where the frontier is accepted on 75. Total cohort spend is nearly equal. Which quantity decides whether switching saves money?",
+   "options": [
+    {
+     "id": "a",
+     "label": "The all-in cost per attempt, since every ticket consumes the same environment and verification charges regardless of which model produced the attempt"
+    },
+    {
+     "id": "b",
+     "label": "The token price ratio, since model tokens dominate the marginal cost of each additional turn in a long repair trajectory"
+    },
+    {
+     "id": "c",
+     "label": "The cost per accepted task, since the cohort's total spend is divided by accepted outcomes and the cheaper configuration fails three times as often"
+    },
+    {
+     "id": "d",
+     "label": "The mean latency per attempt, since slower cheap attempts hold sandbox leases open longer and accumulate environment charges per ticket"
+    }
+   ],
+   "correctOptionId": "c",
+   "explanation": "Cost per accepted task divides total cohort spend by the accepted count: \\$41 for 75 acceptances (\\$0.55) against \\$32.89 for 25 (\\$1.32). The tenth-price token schedule produced only a 19.8 percent all-in attempt cut, far short of the 66.7 percent needed to tie, and the acceptance gap does the rest. Attempt cost and token price both ignore the denominator the business actually receives."
+  },
+  {
+   "id": "q2",
+   "kind": "MCQ",
+   "source": "ORIGINAL",
+   "prompt": "A 30-turn trajectory compacts its history at turn 16 for an upfront \\$0.0585, saving \\$0.00555 per subsequent turn. Fifteen turns remain. A colleague proposes the same compaction on a provider whose cached-input discount is half as deep, stretching payback to 23 turns. What changes?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Nothing changes in the decision, because compaction improves attention quality and that benefit dominates the small dollar amounts involved either way"
+    },
+    {
+     "id": "b",
+     "label": "The compaction stops paying for itself, because the payback horizon of 23 turns exceeds the 15 turns remaining, so the upfront charge is never recovered"
+    },
+    {
+     "id": "c",
+     "label": "The compaction pays back faster, because a shallower cache discount means each resent token costs more and the per-turn saving grows proportionally larger"
+    },
+    {
+     "id": "d",
+     "label": "The decision becomes provider-independent, because the upfront summary cost scales down by the same factor as the per-turn savings when the discount halves"
+    }
+   ],
+   "correctOptionId": "b",
+   "explanation": "Payback is upfront cost divided by per-turn saving. At the full discount it needs 12 of the 15 remaining turns and barely clears; halving the discount stretches it to 23 turns, beyond the horizon, so the same compaction at the same accuracy becomes a pure cost. Attention quality is a separate admissibility question priced by the acceptance contract, not by the payback arithmetic."
+  },
+  {
+   "id": "q3",
+   "kind": "MCQ",
+   "source": "ORIGINAL",
+   "prompt": "Under independent identical attempts with early stopping, what happens to the expected cost per accepted task as the retry cap k increases?",
+   "options": [
+    {
+     "id": "a",
+     "label": "It rises, because later attempts draw from a harder surviving pool of tasks that have already failed several times"
+    },
+    {
+     "id": "b",
+     "label": "It falls, because fixed setup costs amortize across a larger number of attempts once the harness is already running"
+    },
+    {
+     "id": "c",
+     "label": "It stays exactly c/p, because coverage and expected attempts scale together, so the cap buys coverage rather than efficiency"
+    },
+    {
+     "id": "d",
+     "label": "It follows a U shape, falling while easy tasks dominate the pool and rising once diminishing returns set in past the median difficulty"
+    }
+   ],
+   "correctOptionId": "c",
+   "explanation": "Under the idealized model, coverage after k attempts is 1-(1-p)^k and expected attempts executed equal coverage divided by p, so the ratio collapses to exactly c/p whatever the cap. The cap is a coverage decision. The harder-surviving-pool effect in option (a) is real in production but violates the independent-identical assumption the theorem is conditioned on; it bends realized coverage log-linear rather than changing the idealized ratio."
+  },
+  {
+   "id": "q4",
+   "kind": "MCQ",
+   "source": "ORIGINAL",
+   "prompt": "In the instrumented repair episode (model 29.25 s, tests 245.6 s, sandbox lifecycle 37.35 s, total 312.4 s), an engineer proposes paying for infrastructure that accelerates every model call fourfold. What does Amdahl's argument say before any purchase?",
+   "options": [
+    {
+     "id": "a",
+     "label": "The episode speeds up at most 1.10x even with infinitely fast inference, since model work is only 9.4 percent of elapsed time, so the purchase cannot meet any deadline beyond that ceiling"
+    },
+    {
+     "id": "b",
+     "label": "The episode speeds up close to 4x because acceleration applies uniformly to every model call in the trajectory, and model calls form the serial decision chain that all other spans merely serve"
+    },
+    {
+     "id": "c",
+     "label": "The episode speeds up about 2x because the accelerated model calls overlap with test execution and sandbox lifecycle work, hiding half of the remaining serial time behind the faster inference passes"
+    },
+    {
+     "id": "d",
+     "label": "The ceiling cannot be computed until the accelerated infrastructure is benchmarked in production, because Amdahl's law requires a measured speedup factor rather than the vendor's claimed one"
+    }
+   ],
+   "correctOptionId": "a",
+   "explanation": "The ceiling 1/(1-f) depends only on the baseline profile: f = 0.094 caps the gain at 1.10x whatever the infrastructure delivers, and the actual 4x acceleration yields 1.08x. Halving the test suite saves 122.8 seconds against the model acceleration's 21.94, and shortens the sandbox lease too. The ceiling is computable before purchase, which is exactly what makes it useful as a screen."
+  },
+  {
+   "id": "q5",
+   "kind": "MCQ",
+   "source": "ORIGINAL",
+   "prompt": "A three-tier cascade accepts 99,400 of 100,000 tasks for \\$992 while direct strong-model routing accepts 97,000 for \\$6,100. The cascade is cheaper and covers more. What is its cost?",
+   "options": [
+    {
+     "id": "a",
+     "label": "False-accept harm, because cheap tier gates pass defective candidates at rates the strong model's verifier would have caught downstream"
+    },
+    {
+     "id": "b",
+     "label": "Higher per-attempt cost at the upper tiers, since escalated tasks carry full transcripts that inflate the expensive tier's prompt spend"
+    },
+    {
+     "id": "c",
+     "label": "Time: mean completion stretches to 1.718 seconds and the all-tiers tail takes 6.75 seconds against the direct route's faster turnaround"
+    },
+    {
+     "id": "d",
+     "label": "Coverage variance, because the tier-conditional acceptance chain makes the accepted count far less predictable across cohorts than direct routing"
+    }
+   ],
+   "correctOptionId": "c",
+   "explanation": "Escalation costs time more than money: the mean stretches and the tail that traverses every tier takes 6.75 seconds against 4.9 direct. False-accept harm is a real accounting term but not specific to cascading; transcript forwarding is a mistake the design guidance warns against rather than an inherent cost; and nothing in the scenario indicates worse variance."
+  },
+  {
+   "id": "q6",
+   "kind": "MCQ",
+   "source": "ORIGINAL",
+   "prompt": "A fleet admits one 20-minute repair trajectory per minute. Each trajectory makes 60 calls of 30,000 quota-counted tokens. The provider allowance is 2 million tokens per minute. Acceptance then drops by a tenth. What happens to quota demand at fixed goodput?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Demand rises to the full allowance, because admissions scale as 1/a at fixed goodput and the ten percent acceptance loss pushes mean demand to the entire quota with no burst headroom"
+    },
+    {
+     "id": "b",
+     "label": "Demand falls slightly, because failed trajectories tend to terminate earlier than accepted ones, releasing their sandbox leases and stopping their token consumption before the full sixty calls complete"
+    },
+    {
+     "id": "c",
+     "label": "Demand is unchanged at fixed goodput, because the quota counts tokens per call rather than per outcome, and acceptance affects how many calls succeed rather than how many tokens each one consumes"
+    },
+    {
+     "id": "d",
+     "label": "Demand rises by exactly ten percent, because a tenth of acceptance loss requires exactly a tenth more admissions to hold goodput constant, and per-trajectory token consumption does not change"
+    }
+   ],
+   "correctOptionId": "a",
+   "explanation": "Steady demand is already 90 percent of the quota (1.8 of 2 million tokens per minute). At fixed goodput, admissions scale as 1/a, so a relative acceptance drop of a tenth multiplies admissions by about 1.11 and pushes mean demand to the entire allowance. The reciprocal scaling, not the linear ten percent of option (d), is what eliminates burst headroom. Acceptance is a capacity variable."
+  },
+  {
+   "id": "q7",
+   "kind": "MCQ",
+   "source": "ORIGINAL",
+   "prompt": "The fuzz child is stopped with \\$1.00 of provider work still pending. Its ledger shows apparent free balance \\$1.65. The runtime releases the reservation immediately to reuse the budget elsewhere. What invariant breaks?",
+   "options": [
+    {
+     "id": "a",
+     "label": "Budget conservation: settled plus reserved plus free must equal the root allocation, and releasing the pending dollar early double-counts money the late invoice will still claim"
+    },
+    {
+     "id": "b",
+     "label": "Admission fairness: the released dollar advantages the root's newly admitted tasks over sibling allocations that honored their reservations patiently through the full settlement cycle"
+    },
+    {
+     "id": "c",
+     "label": "The spending window invariant: a reservation release registers as fresh admitted spend inside the trailing window, so the premature release can trip the rate limiter on the very next dispatch"
+    },
+    {
+     "id": "d",
+     "label": "The attenuation invariant: once the child no longer holds sufficient backing to cover the scope of its grant, its authority must be fully revoked before any of its budget can be reused upstream"
+    }
+   ],
+   "correctOptionId": "a",
+   "explanation": "True free balance is \\$0.65, not \\$1.65, because the pending charge may still settle. Releasing early overcommits the root's bound: when the \\$0.70 invoice arrives the money has been spent twice in expectation. Conservation requires settled plus reserved plus free to equal the root budget at every moment, whatever order invoices arrive in, and the late settlement releases only the unused remainder."
+  },
+  {
+   "id": "q8",
+   "kind": "MCQ",
+   "source": "ORIGINAL",
+   "prompt": "A retrospective burn-rate alarm watches settled charges over a trailing window. An agent launches forty concurrent expensive calls. What does the alarm see, and when?",
+   "options": [
+    {
+     "id": "a",
+     "label": "It spikes immediately at dispatch, because the admission of each call registers its bounded charge in the window the moment the dispatch is authorized"
+    },
+    {
+     "id": "b",
+     "label": "It spikes only after the money is spent, because external billing is delayed, so the window stays quiet while the expensive requests are in flight"
+    },
+    {
+     "id": "c",
+     "label": "It spikes progressively as each call crosses its median latency, because providers report usage continuously through streaming meter events"
+    },
+    {
+     "id": "d",
+     "label": "It never spikes, because concurrent calls overlap inside the window and their charges average out against the trailing baseline of quieter periods"
+    }
+   ],
+   "correctOptionId": "b",
+   "explanation": "Retrospective alarms act on money already spent: the trailing window of settled charges stays quiet while requests are in flight and spikes only after execution has halted. The enforceable control is prospective admission limiting, which sums bounded charges at dispatch time and rejects admissions that would exceed the windowed rate before commitment."
+  },
+  {
+   "id": "q9",
+   "kind": "NUMERIC",
+   "source": "ORIGINAL",
+   "prompt": "A bounded loop costs \\$0.008 per reached turn with conditional acceptance probabilities 0.5, 0.4, 0.25 on turns 1, 2, 3. Every candidate pays \\$0.003 verification. Rejected tickets escalate to a human fallback costing \\$30 that resolves everything it receives. Using the loop-cap rule (extend when the turn's conditional acceptance times the fallback cost exceeds the turn cost), should turn 3 run, and what is the loop's automated acceptance over at most three turns?",
+   "answer": "Yes: 0.25 x \\$30 = \\$7.50 far exceeds the \\$0.008 turn cost, so turn 3 should run. Automated acceptance is 1 - (1-0.5)(1-0.4)(1-0.25) = 1 - 0.5 x 0.6 x 0.75 = 1 - 0.225 = 0.775, or 77.5 percent.",
+   "modelAnswer": "The cap rule compares each turn's marginal value against its cost: turn 3's conditional acceptance 0.25 times the \\$30 fallback cost is \\$7.50 of avoided fallback per ticket reaching that turn, against a turn cost of \\$0.008, so running it is not close. The loop's automated acceptance compounds through the reach chain: 1 minus the product of conditional failure probabilities, 1 - (0.5 x 0.6 x 0.75) = 0.775. Note the verification charge does not enter the cap comparison because it is paid per candidate either way once the turn runs."
+  },
+  {
+   "id": "q10",
+   "kind": "FEYNMAN",
+   "source": "ORIGINAL",
+   "prompt": "Explain to a colleague why 'cost per automated acceptance' and 'cost per resolved ticket' can rank the same three architectures in opposite orders, using the dependency-upgrade service as your example. Then explain why the distinction decides which architecture ships.",
+   "modelAnswer": "Cost per automated acceptance divides only the automated spend by the automation's own acceptances; cost per resolved ticket adds the human fallback bill to the numerator and the human resolutions to the denominator. The rules rewriter is cheapest per automated acceptance at fractions of a cent, but it resolves only 32 percent, so the other 68 percent of tickets hit a \\$35 human fallback each. The bounded loop costs more per automated acceptance but resolves 81.73 percent automatically, starving the expensive fallback of volume, and wins on the combined metric. The single frontier call sits between. Shipping decides on the combined metric because the business pays both bills: an architecture chosen on the automation-only number lets expensive human resolutions masquerade as cheap automation, and the floor constraint (95 percent combined resolution) cannot even be evaluated without the combined denominator."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Two conserved quantities draw the whole map": {
+      "figure": "./polhodes.webp",
+      "teaches": "Read stability off the momentum sphere: closed polhodes around the smallest and largest axes, and a separatrix of two great circles crossing at the middle axis.",
+      "source": "Equations 2 and 3 of the essay; Landau and Lifshitz, Mechanics, section 37."
+    },
+    "The middle axis is a saddle": {
+      "figure": "./flip.svg",
+      "teaches": "Compare the linear growth rate with the full solution: a straight line on a log axis at 69.1 times per turn, then a square-wave reversal of the stem component every 2.53 turns.",
+      "source": "Equation 4 of the essay, checked against the RK4 run in lib/lab/spatial/models/intermediate-axis.test.ts."
+    },
+    "How long between flips": {
+      "figure": "./straighter.svg",
+      "teaches": "See the logarithm: a release 100 times straighter climbs the same line for longer and flips every 4.70 turns instead of 2.53.",
+      "source": "Equation 5 of the essay; https://doi.org/10.1007/BF01049489"
+    },
+    "What the model leaves out": {
+      "proseOnly": "The section lists what is not simulated (dissipation, flexible parts, the non-rigid Earth); a figure would have to draw a model the Lab does not contain."
+    },
+    "Reading further": {
+      "proseOnly": "A list of links to the Lab and the primary sources."
+    }
+  }
+}

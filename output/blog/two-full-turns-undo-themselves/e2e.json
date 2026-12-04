@@ -1,0 +1,10 @@
+{
+  "slug": "belt-trick",
+  "defaultReadouts": ["0.707 turns", "180.0° about (0.00, 1.00, 0.00)", "0 (even) · grazing at 180°", "0.0° · +1.000"],
+  "defaultPlateTitle": "0 times (even) and its lift closes at +1 on a circle of radius 0.707",
+  "steps": [
+    { "kind": "preset", "button": "One turn: stuck", "expectReadouts": ["0.354 turns", "180.0° · 0.000", "0 · open path"] },
+    { "kind": "stop", "button": "Fully twisted", "expectReadouts": ["1.000 turns", "1 (odd)", "0.0° · −1.000"], "expectPlateTitle": "1 time (odd), its lift ends at w = −1.000" },
+    { "kind": "preset", "button": "Quarter-belt rung", "expectReadouts": ["2.000 turns", "180.0° about (0.00, 0.00, 1.00)", "2 (even)"] }
+  ]
+}

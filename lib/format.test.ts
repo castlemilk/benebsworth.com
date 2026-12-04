@@ -1,8 +1,9 @@
 import { spawnSync } from 'node:child_process'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { fmtDate } from './format'
 
 const dates = [
+  ['2026-09-28T00:00:00.000Z', '28 SEPT 2026'], // Node and WebKit spell abbreviated September differently.
   ['2026-11-10T07:00:00.000Z', '10 NOV 2026'],
   ['2026-11-10T13:00:00.000Z', '11 NOV 2026'], // Melbourne daylight saving.
   ['2026-07-13T14:00:00.000Z', '14 JULY 2026'], // Melbourne standard time.
@@ -25,6 +26,19 @@ describe('publication dates', () => {
   it('uses the Melbourne calendar across daylight saving and keeps invalid input readable', () => {
     for (const [iso, expected] of dates) expect(fmtDate(iso)).toBe(expected)
     expect(fmtDate('unparseable-date')).toBe('unparseabl')
+  })
+
+  it('keeps the established editorial month labels without depending on ICU abbreviations', () => {
+    const labels = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUNE', 'JULY', 'AUG', 'SEPT', 'OCT', 'NOV', 'DEC']
+    expect(labels.map((_, month) => fmtDate(new Date(Date.UTC(2026, month, 15)).toISOString())))
+      .toEqual(labels.map(label => `15 ${label} 2026`))
+
+    const browserAbbreviation = vi.spyOn(Date.prototype, 'toLocaleDateString').mockReturnValue('28 Sep 2026')
+    try {
+      expect(fmtDate('2026-09-28T00:00:00.000Z')).toBe('28 SEPT 2026')
+    } finally {
+      browserAbbreviation.mockRestore()
+    }
   })
 
   it('renders the same date in UTC, Los Angeles and Melbourne, then hydrates without text recovery', () => {

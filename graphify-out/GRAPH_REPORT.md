@@ -1,16 +1,16 @@
-# Graph Report - benebsworth.com  (2026-11-28)
+# Graph Report - benebsworth.com  (2026-12-04)
 
 ## Corpus Check
-- 2542 files · ~17,365,005 words
+- 3055 files · ~19,632,335 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 17754 nodes · 30797 edges · 1200 communities (1021 shown, 179 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 358 edges (avg confidence: 0.61)
+- 20346 nodes · 34740 edges · 1425 communities (1149 shown, 276 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 387 edges (avg confidence: 0.62)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3e31b9e9`
+- Built from commit: `40d1503e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,7 +21,7 @@
 - plugin-scaffold.mjs
 - layout.ts
 - mdx-components.tsx
-- originals/page.tsx
+- vector-studio-modal.tsx
 - [category]/[task]/page.tsx
 - icons.tsx
 - memory-chip-ecosystem.tsx
@@ -35,20 +35,20 @@
 - provider.ts
 - cn
 - devices.ts
-- circuit-sim/types.ts
+- Circuit
 - render-diagram.py
 - catalog.ts
 - validator.ts
-- lab/types.ts
+- rlc-resonance.ts
 - circuit-studio.tsx
 - storage-engine-sim.tsx
 - cost-dashboard/page.tsx
 - demos/index.ts
 - inline-dependencies.ts
 - admin/storage.ts
-- hiking.ts
-- use-circuit-editor.ts
-- generated-demo.tsx
+- gen/content.ts
+- circuit-sim/types.ts
+- GeneratedDemo
 - mandelbrot-julia.ts
 - universe-scale-studio.tsx
 - seismic-shadow.ts
@@ -64,16 +64,16 @@
 - universe-scale/gl/scene.ts
 - BenchmarkTask
 - components.json
-- folio-pages.test.tsx
-- failure-corpus.ts
+- models/radiation-belt.ts
+- models/belt-trick.ts
 - devDependencies
 - denoising-planner.tsx
-- nested-universes.tsx
+- models/backbone-helix.ts
 - raptor-engine/build.mjs
 - scope-canvas.tsx
 - sandbox.ts
 - plugins/registry.ts
-- generative-svg/registry.ts
+- pattern-ellipse-strings.test.ts
 - surface-code-lattice.tsx
 - gen-harness-eval.mjs
 - Work items
@@ -95,7 +95,7 @@
 - hike-annotate/package.json
 - gen-md-siblings.mjs
 - delta-memory.tsx
-- holographic-reduction.tsx
+- models/morse-torus.ts
 - runlog.ts
 - line.tsx
 - layout.tsx
@@ -108,20 +108,20 @@
 - mcp.ts
 - neural-boundary.ts
 - arcade-cabinet/build.mjs
-- editorial-artwork/registry.ts
+- gallery.tsx
 - deepspec-architecture.tsx
-- game-of-life.tsx
+- lessons/space-vector.ts
 - breadcrumbLd
 - images.ts
 - dependencies
 - time-series-chart-shell.tsx
-- [right]/page.tsx
+- sitemap.ts
 - line-chart.tsx
 - render.ts
 - Site UI and Animated Lab Uplift — Design Specification
 - site-search.tsx
 - chart-context.tsx
-- gen/content.ts
+- skill-provenance.ts
 - folio-consumer-ledger.mjs
 - double-pendulum.ts
 - test-rig/geometry.ts
@@ -138,19 +138,19 @@
 - package.json
 - backfill-failure-reasons.mjs
 - am-modulation.ts
-- compute-graph.tsx
+- lessons/hopf-fibration.ts
 - photo-trail.ts
 - close-packing.ts
-- loading-sweep.tsx
+- projection-utils.ts
 - Blog editorial implementation context
 - inverse-kinematics.ts
-- ControlSpec
+- EffectCanvas
 - random-walk.ts
 - load.ts
-- model-table.tsx
+- lessons/ewald-sphere.ts
 - attn-res-depth.tsx
 - tides.ts
-- run-trace.tsx
+- publish-traces.mjs
 - manifest.ts
 - Trailkit — a branded MDX system for trail guides
 - ripple-tank/build.mjs
@@ -159,8 +159,8 @@
 - constellation-plot.ts
 - additional-studies.ts
 - pid-tuner.ts
-- lab-canvas.tsx
-- bench-ref.ts
+- ControlSpec
+- models/supercoiling.ts
 - embedding-space.tsx
 - ActionMenu
 - lab/registry.ts
@@ -202,7 +202,7 @@
 - benchmarking-openrouter-free-tier/index.mdx
 - Trailkit Implementation Plan
 - Architecture
-- cosmic-expansion.ts
+- lessons/intermediate-axis.ts
 - getting-started-with-tekton/index.md
 - neural-network-zoo-explained/index.md
 - Install
@@ -248,7 +248,7 @@
 - memory-chip-ecosystem/index.md
 - remembering-a-qubit-that-forgets/index.md
 - Orchestrating an agentic child CLI for image classification
-- Validation / sanity checklist
+- lessons/jahn-teller.ts
 - a-transformer-reads-everything-at-once/index.mdx
 - benchmarking-kimi-k3/index.mdx
 - Overview
@@ -265,7 +265,7 @@
 - robots-that-act-by-denoising/index.md
 - universe-inside-a-black-hole/index.md
 - why-thinking-longer-makes-models-smarter/index.md
-- pattern-preset.tsx
+- bar-squares.tsx
 - TODO.md
 - Diagram accuracy — verifying interactive components
 - mode-collapse-strip.tsx
@@ -378,7 +378,7 @@
 - why-time-only-runs-forwards/index.md
 - why-your-shower-temperature-oscillates/index.md
 - P2 — Plugin system (implemented 2026-08-16, future work)
-- kolibri/page.tsx
+- spot-plate/geometry.ts
 - bench
 - benebsworth.com
 - band-gaps-are-bragg-reflection/index.mdx
@@ -407,11 +407,11 @@
 - using-helm/index.md
 - using-kapitan/index.md
 - iso-kit.mjs
-- loaders.ts
+- maths.ts
 - gateway-tasks/manifest.json
 - P3 — Architecture guards (graph-analysis additions)
-- Authoring workflow — research, discover, build
-- markdown.ts
+- packet-annotations.tsx
+- exports.test.ts
 - post-commit
 - delta-rule-linear-attention/index.mdx
 - using-helm/index.mdx
@@ -457,7 +457,7 @@
 - Hiking admin — GCS + Google sign-in
 - Deploy benebsworth.com
 - two-number-sum/index.md
-- Voice & house style
+- generative-svg/registry.ts
 - istio-patterns/index.mdx
 - two-number-sum/index.mdx
 - aliasing-and-nyquist.mdx
@@ -490,8 +490,8 @@
 - seasons.ts
 - nextjs-starter-project/index.mdx
 - llm-benchmark/index.mdx
-- k-means.ts
-- kv-ablation-ledger.tsx
+- Long-Term Memory: Study Packet
+- Tool Calling: Study Packet
 - kubernetes-cicd-part-3/index.mdx
 - circuit-builder-teaser.post.mdx
 - crypto-hash-race.post.mdx
@@ -506,10 +506,10 @@
 - physics-quantum/manifest.json
 - editorial-system/page.tsx
 - rf-electronics/manifest.json
-- llm-benchmark/registry.ts
+- Sandboxes: Study Packet
 - lathe.mjs
 - lagrange-points.ts
-- llm-benchmark/types.ts
+- lab/types.ts
 - Guided notes
 - visual-games/checks.ts
 - ffn-step.tsx
@@ -519,10 +519,10 @@
 - site-release.mjs
 - stress.mjs
 - check-blog-assets.mjs
-- .agents/skills/blog/SKILL.md
+- lab-visuals.md
 - haptics.ts
 - turn-build.mjs
-- pattern-parquet-levy.test.ts
+- pattern-rolling-tiles.test.ts
 - memory-chip-knowledge-graph.ts
 - 0005 — The prebuild that wiped harness-eval history
 - Do design skills change what a model builds?
@@ -535,7 +535,7 @@
 - Research-folio component coverage
 - beating-splash-on-an-m5-max/index.md
 - a-ring-of-silence-proves-the-core-is-liquid/index.mdx
-- Remote blog drafts and publication
+- Vercel previews built in GitHub Actions
 - beating-splash-on-an-m5-max/index.mdx
 - a-wave-packet-has-two-speeds/index.md
 - dna-strands-are-not-opposite/index.md
@@ -578,7 +578,7 @@
 - singular-values-are-stretches/index.md
 - steering-a-beam-without-moving-an-antenna/index.md
 - the-sun-pulls-harder-but-the-moon-makes-the-tides/index.md
-- Blog from a seed
+- Introduction: Study Packet
 - self-attention.ts
 - a-loop-on-a-sphere-turns-an-arrow/index.mdx
 - singular-values-are-stretches/index.mdx
@@ -588,7 +588,7 @@
 - vercel-artifact.mjs
 - Guided notes
 - P1 — Security and integrity
-- Vercel previews built in GitHub Actions
+- The Foundation Model: Study Packet
 - memory-chip-ecosystem.ts
 - voronoi-bloom.ts
 - benchmarking-astra-devin/index.mdx
@@ -642,7 +642,7 @@
 - Editorial UI critique, 2 November 2026
 - batch-03/manifest.json
 - BSM-20261117 — subject motif gap map
-- spot-plate/live.tsx
+- Test-Time Compute: Study Packet
 - Reference-led visual review
 - Backpressure article editorial review
 - Labs field notebook — 1 November 2026
@@ -651,7 +651,7 @@
 - theme-provider.test.tsx
 - install.ts
 - Hike photo annotator — Gemini-driven classify + geo-place + write-back
-- site-navigation.test.tsx
+- Context Engineering: Study Packet
 - Folio uplift — actionable backlog
 - Gamma editorial rollout
 - Reliable local visual review (FOLIO-028)
@@ -674,7 +674,7 @@
 - turn-fixed.mjs
 - Guided notes
 - Hardware Acceleration: Study Packet
-- shadcn
+- KV Cache Management: Study Packet
 - MLSys book study loop
 - grid.tsx
 - graph.ts
@@ -684,10 +684,10 @@
 - 3. Parts vocabulary, with recipes
 - theme-store.ts
 - Grounded Forms 05: Invertebrate structures
-- drops.ts
+- Agent Evaluation: Study Packet
 - Test it
 - batch-01/manifest.json
-- photo-filmstrip.test.tsx
+- Guided notes
 - study-engine/pipeline.mjs
 - MemoryKnowledgeGraph
 - desk-computer/build.mjs
@@ -698,7 +698,7 @@
 - compile.mjs
 - using-my-dot-with-codex/index.mdx
 - Required interaction-state review
-- svg-art-packet.ts
+- build-photo-preview.mjs
 - Style it
 - gw-chirp.ts
 - kinetic-gas.ts
@@ -707,8 +707,8 @@
 - Steps
 - Build a component from @ui-sdk/core
 - Web components
-- PolylineRecorder
-- eye-diagram.ts
+- Guided notes
+- Guided notes
 - fourier-series.ts
 - source-state-v2.ts
 - knowledge-source/repository.ts
@@ -745,10 +745,10 @@
 - draw.tsx
 - turning-dial/live.js
 - MLSys study progress
-- .agents/skills/mlsys-study/SKILL.md
+- Chapter author’s self-critique
 - bollinger.ts
 - use-delayed-tooltip-data.ts
-- integration/repository.ts
+- bridge.ts
 - GraphEdgeRow
 - post-hydration-latency.spec.ts
 - chosen-item.ts
@@ -759,20 +759,20 @@
 - Grounded forms · Set 06: scientific basis
 - Grounded forms · Set 07
 - Grounded Forms · Set 08
-- d3-force
+- Guided notes
 - Grounded Forms · Set 09
 - chapter-write.mjs
 - @next/third-parties
-- @number-flow/react
+- Agent Economics: Study Packet
 - study-source.ts
-- rehype-autolink-headings
+- Guided notes
 - remark-gfm
-- host-seam.ts
+- Guided notes
 - Guided notes
 - Model Training: Study Packet
 - Guided notes
 - @tanstack/react-table
-- @ui-sdk/react
+- Guided notes
 - check-overland-source.py
 - 03-ml-lifecycle/podcast.md
 - put
@@ -783,7 +783,7 @@
 - Fleet Orchestration: Study Packet
 - Guided notes
 - turn-check.mjs
-- bridge.ts
+- Guided notes
 - extract-mdx.ts
 - ML Operations: Study Packet
 - Network Fabrics: Study Packet
@@ -804,8 +804,8 @@
 - Edge Intelligence: Study Packet
 - 14-robust-ai/index.md
 - 15-sustainable-ai/index.md
-- comparison.md
-- at
+- .agents/skills/mlsys-study/SKILL.md
+- Conclusion: Study Packet
 - model.mjs
 - t3EmitRound
 - mdx-options.ts
@@ -840,7 +840,7 @@
 - t3EmitRound
 - 3D: parts that turn in the drawing
 - Motion and interaction
-- projection-utils.ts
+- Operating Agents: Study Packet
 - Grounded Forms fixed-artwork asset provenance
 - Conclusion: Study Packet
 - Conclusion: Study Packet
@@ -865,7 +865,7 @@
 - Distributed Training: Study Packet
 - src/pipeline.mjs
 - t3EmitBall
-- t3Mount
+- Guided notes
 - Batch 03 Computing systems
 - chapter-cli.mjs
 - Fault Tolerance: Study Packet
@@ -873,7 +873,7 @@
 - markupBox
 - t3Mount
 - t3EmitBall
-- hike-journey.tsx
+- hiking.ts
 - batch-02/manifest.json
 - Exact generation prompts and settings
 - ornamental-studies.test.ts
@@ -886,7 +886,7 @@
 - canvas-painter.mjs
 - knowledge-console-motion-regression.test.tsx
 - KG 01: explicit source/discovery integration proposal
-- pattern-atlas.ts
+- Guided notes
 - chapter-plan.mjs
 - Hardware Acceleration: Self-test
 - t3Emit
@@ -895,11 +895,11 @@
 - Exact image generation requests
 - review
 - BLOG KG 01 — Source model and navigation contract
-- import-grounded-set05.mjs
+- import-grounded-set09.mjs
 - Guided notes
 - Conclusion: Study Packet
 - Verify
-- Hardware Acceleration: Study Packet
+- Guided notes
 - folio-review/page.tsx
 - batch-05/inspect_assets.py
 - make_specimens.py
@@ -973,9 +973,9 @@
 - knowledge-console-filter-regression.test.tsx
 - band-structure.ts
 - bloch-sphere.ts
-- pole-zero.ts
+- Guided notes
 - constraint-cascade-demo.tsx
-- locality-bound-demo.tsx
+- Guided notes
 - Recovered category artwork originals
 - Add science and living systems category artwork studies
 - Blog category art batch 01
@@ -999,17 +999,17 @@
 - Model Training -- self-test
 - Self-test -- ch9 · Data Selection
 - d3-force-3d.d.ts
-- bezelPt
+- Guided notes
 - onBody
 - PULL_REQUEST_TEMPLATE.md
-- 4. The authoring API
+- Guided notes
 - capture-selector.test.mjs
 - react-readout-target.test.mjs
 - react-visibility-target.test.mjs
 - Security
 - ArgumentError
 - cue_sheet.py
-- tech-colors.ts
+- Guided notes
 - micropod-ci-on-apple-silicon/index.mdx
 - Visual findings
 - Source and provenance
@@ -1018,13 +1018,13 @@
 - Editable editorial counterparts
 - Grounded Forms Set09 integration checkpoint
 - 0006 — The karaoke follower interpolated; it was never accurate
-- local-llm/types.ts
+- Guided notes
 - package-manager-contract.test.ts
 - preview.mjs
 - preview.browser.mjs
 - Self-test: Neural Computation
 - Neural Network Architectures -- self-test
-- pdf-button.mjs
+- Guided notes
 - Publishing a figure to the community gallery
 - audit-projection.test.mjs
 - audit-slide-clearance.test.mjs
@@ -1034,7 +1034,7 @@
 - lines-arcs.test.mjs
 - lines-round.test.mjs
 - lines.test.mjs
-- hardware-reel.md
+- Guided notes
 - grounded/manifest.json
 - Artistic vector factory
 - batch-02/inspect_assets.py
@@ -1048,7 +1048,7 @@
 - 09-data-selection/podcast.md
 - report.mjs
 - jsdom.d.ts
-- cpPoint
+- Guided notes
 - coneShare
 - FTP
 - raptor-engine/sheet.mjs
@@ -1097,9 +1097,9 @@
 - curve-density.test.mjs
 - lines-bezier.test.mjs
 - lines-rounded-rect.test.mjs
-- animejs
+- Guided notes
 - content/blog/micropod-ci-on-apple-silicon/benchmark-summary.md
-- d3-force-3d
+- Thesis
 - design/AGENTS.md
 - art-consolidation-20261117/README.md
 - batch-01/PROVENANCE.md
@@ -1107,12 +1107,12 @@
 - blog-category-art-batch-01-source-pack/README.md
 - README-FIRST.md
 - APPLY.md
-- next-mdx-remote
+- Thesis
 - brief.md
-- katex
-- rehype-katex
-- roughjs
-- tailwind-merge
+- Thesis
+- Guided notes
+- Guided notes
+- Guided notes
 - three
 - unified
 - @usefluid/motion
@@ -1152,10 +1152,232 @@
 - kolibri/podcast.md
 - kolibri/progress.md
 - [RA, RB]
+- Guided notes
+- usb-wifi-diagrams.tsx
+- 2026-12-01 (15), vol2/04 essay: the-checkpoint-is-the-workload
+- entropy-mixing.tsx
+- Craft
+- chart-parent-size.tsx
+- moe-block.tsx
+- gravitational-lensing.ts
+- reaction-diffusion.ts
+- data-build-demo.tsx
+- diffusion-loop.tsx
+- roofline-explorer-demo.tsx
+- 8. Round parts and pipes
+- isLeaf
+- Independent review: belt-trick / two-full-turns-undo-themselves (2026-12-02)
+- every-circle-here-links-every-other/index.md
+- inline-kit.mjs
+- architecture-ledger-demo.tsx
+- dispatch-timeline-demo.tsx
+- prefill-decode-demo.tsx
+- useTheme
+- every-circle-here-links-every-other/index.mdx
+- Independent review: intermediate-axis (2026-12-02)
+- Independent review: morse-torus / flooding-a-doughnut-counts-its-holes
+- Verification: backbone-helix
+- a-molecule-that-cannot-keep-its-symmetry/index.md
+- a-still-crystal-barely-diffracts/index.md
+- a-twisted-loop-must-writhe/index.md
+- bandwidth-is-baked-into-the-package/index.md
+- the-machine-is-not-the-model/index.md
+- two-full-turns-undo-themselves/index.md
+- Session log
+- knowledge-preview.tsx
+- black-hole.ts
+- exoplanet-transit.ts
+- ising-model.ts
+- alpha-beta-demo.tsx
+- a-molecule-that-cannot-keep-its-symmetry/index.mdx
+- a-still-crystal-barely-diffracts/index.mdx
+- a-twisted-loop-must-writhe/index.mdx
+- bandwidth-is-baked-into-the-package/index.mdx
+- the-machine-is-not-the-model/index.mdx
+- two-full-turns-undo-themselves/index.mdx
+- samples.ts
+- Second-reader review: jahn-teller / a-molecule-that-cannot-keep-its-symmetry
+- Independent review: ewald-sphere / a-still-crystal-barely-diffracts
+- Second-reader review: radiation-belt / a-trapped-proton-keeps-three-clocks
+- Verification
+- Second-reader review: space-vector / An inverter lives on the corners of a cube
+- Independent review: hopf-fibration / every-circle-here-links-every-other
+- Brief: Flooding a doughnut counts its holes
+- Independent review: backbone-helix / two-angles-wind-a-protein-helix
+- a-neural-network-is-a-budget-before-it-is-a-program/index.md
+- a-spinning-wingnut-flips-with-no-torque/index.md
+- an-inverter-lives-on-the-corners-of-a-cube/index.md
+- every-number-has-a-boundary/index.md
+- only-one-term-does-arithmetic/index.md
+- the-elephants-move-in-lockstep/index.md
+- the-silicon-waits-on-python/index.md
+- your-architecture-is-a-cost-signature/index.md
+- your-dataset-is-a-build-artifact/index.md
+- truchet-tiles.ts
+- a-neural-network-is-a-budget-before-it-is-a-program/index.mdx
+- a-spinning-wingnut-flips-with-no-torque/index.mdx
+- an-inverter-lives-on-the-corners-of-a-cube/index.mdx
+- every-number-has-a-boundary/index.mdx
+- only-one-term-does-arithmetic/index.mdx
+- the-elephants-move-in-lockstep/index.mdx
+- the-silicon-waits-on-python/index.mdx
+- your-architecture-is-a-cost-signature/index.mdx
+- your-dataset-is-a-build-artifact/index.mdx
+- Verification (2026-12-02)
+- Brief: A trapped proton keeps three clocks
+- Review: supercoiling / a-twisted-loop-must-writhe (second reader, 2026-12-02)
+- Verification (2026-12-02)
+- Verification: An inverter lives on the corners of a cube
+- Verification
+- Verification
+- Verification: belt-trick
+- a-trapped-proton-keeps-three-clocks/index.md
+- every-token-costs-the-same/index.md
+- flooding-a-doughnut-counts-its-holes/index.md
+- load-is-the-hazard/index.md
+- the-checkpoint-is-the-workload/index.md
+- the-fastest-candidate-fails/index.md
+- the-iron-law-run-backwards/index.md
+- the-specification-never-bounded-the-harm/index.md
+- the-system-is-the-model/index.md
+- two-angles-wind-a-protein-helix/index.md
+- Study authoring engine
+- Study slide reels
+- word-blob.tsx
+- theme-store.test.ts
+- a-trapped-proton-keeps-three-clocks/index.mdx
+- every-token-costs-the-same/index.mdx
+- flooding-a-doughnut-counts-its-holes/index.mdx
+- load-is-the-hazard/index.mdx
+- the-checkpoint-is-the-workload/index.mdx
+- the-fastest-candidate-fails/index.mdx
+- the-iron-law-run-backwards/index.mdx
+- the-specification-never-bounded-the-harm/index.mdx
+- the-system-is-the-model/index.mdx
+- two-angles-wind-a-protein-helix/index.mdx
+- 0012 — Reviewer findings were lost to invented section labels
+- graduate-studies.spec.ts
+- Verification
+- the-workload-picks-the-winner/index.md
+- Upstream patterns for MLSys figures
+- the-workload-picks-the-winner/index.mdx
+- perf-bench.cjs
+- ai-catalog.json/route.ts
+- a-gear-flank-on-the-end-of-a-string/index.mdx
+- a-pulse-at-the-air-glass-boundary/index.mdx
+- equal-paths-in-a-parabolic-mirror/index.mdx
+- how-much-chain-fits-between-two-hooks/index.mdx
+- moving-one-handle-on-a-cubic-bezier/index.mdx
+- reading-phase-from-an-oscilloscope-ellipse/index.mdx
+- the-bottom-of-a-wheel-stands-still/index.mdx
+- the-length-of-one-screw-thread/index.mdx
+- two-counts-tie-a-trefoil/index.mdx
+- where-a-latitude-lands-on-paper/index.mdx
+- backbone-helix.mdx
+- belt-trick.mdx
+- ewald-sphere.mdx
+- hopf-fibration.mdx
+- intermediate-axis.mdx
+- jahn-teller.mdx
+- morse-torus.mdx
+- radiation-belt.mdx
+- space-vector.mdx
+- supercoiling.mdx
+- Sources (all checked 2026-12-02)
+- Sources (all checked 2026-12-02)
+- Introduction self-test
+- The Foundation Model self-test
+- Test-Time Compute self-test
+- Context Engineering self-test
+- KV Cache Management self-test
+- Long-Term Memory self-test
+- Tool Calling self-test
+- Sandboxes self-test
+- Agent Security self-test
+- Agent Harness self-test
+- Durable Execution
+- Failure Recovery
+- 13-evaluation/podcast.md
+- Agent Evaluation
+- Operating Agents self-test
+- Trajectory Curation self-test
+- Trajectory Fine-Tuning self-test
+- RL from Verifiable Rewards self-test
+- Multi-Agent Coordination self-test
+- Agent Economics self-test
+- Conclusion self-test
+- @base-ui/react
+- class-variance-authority
+- bezier-handles.mdx
+- hanging-chain.mdx
+- hatano-nelson.mdx
+- helical-pitch.mdx
+- kelvin-shear.mdx
+- parabolic-focus.mdx
+- refracted-ray.mdx
+- rolling-wheel.mdx
+- scope-figures.mdx
+- sphere-to-plane.mdx
+- torus-winding.mdx
+- unwinding-string.mdx
+- d3-array
+- d3-shape
+- indexing.md
+- curve-inspection.spec.ts
+- exifr
+- loom-core
+- motion
+- @next/mdx
+- a-molecule-that-cannot-keep-its-symmetry/brief.md
+- a-molecule-that-cannot-keep-its-symmetry/image-brief.md
+- a-spinning-wingnut-flips-with-no-torque/brief.md
+- a-spinning-wingnut-flips-with-no-torque/image-brief.md
+- a-still-crystal-barely-diffracts/brief.md
+- a-still-crystal-barely-diffracts/image-brief.md
+- a-still-crystal-barely-diffracts/sources.md
+- a-still-crystal-barely-diffracts/verification.md
+- a-trapped-proton-keeps-three-clocks/image-brief.md
+- a-twisted-loop-must-writhe/brief.md
+- a-twisted-loop-must-writhe/image-brief.md
+- an-inverter-lives-on-the-corners-of-a-cube/brief.md
+- an-inverter-lives-on-the-corners-of-a-cube/image-brief.md
+- every-circle-here-links-every-other/brief.md
+- every-circle-here-links-every-other/image-brief.md
+- flooding-a-doughnut-counts-its-holes/image-brief.md
+- two-angles-wind-a-protein-helix/brief.md
+- two-angles-wind-a-protein-helix/image-brief.md
+- two-full-turns-undo-themselves/brief.md
+- two-full-turns-undo-themselves/image-brief.md
+- ogl
+- react-dom
+- rehype-slug
+- remark-math
+- remark-parse
+- remark-rehype
+- 2026-12-01 (9), visual-overlap audit of all essay demos + latex bugfix
+- vol3/01-introduction/podcast.md
+- 02-foundation-model/podcast.md
+- 03-test-time-compute/podcast.md
+- 04-context-engineering/podcast.md
+- 05-kv-cache/podcast.md
+- 06-long-term-memory/podcast.md
+- 07-tool-calling/podcast.md
+- 08-sandboxes/podcast.md
+- 09-security/podcast.md
+- 10-agent-harness/podcast.md
+- 11-durable-execution/podcast.md
+- 12-failure-recovery/podcast.md
+- 14-agent-operations/podcast.md
+- 15-trajectory-curation/podcast.md
+- 16-fine-tuning/podcast.md
+- 17-rlvr/podcast.md
+- 18-multi-agent/podcast.md
+- 19-agent-economics/podcast.md
+- 20-conclusion/podcast.md
 
 ## God Nodes (most connected - your core abstractions)
 1. `cn()` - 125 edges
-2. `breadcrumbLd()` - 69 edges
+2. `breadcrumbLd()` - 71 edges
 3. `EffectModule` - 66 edges
 4. `Params` - 61 edges
 5. `ControlSpec` - 60 edges
@@ -1174,17 +1396,17 @@
   app/blog/[slug]/opengraph-image.tsx → lib/content.ts
 - `AlertRow()` --calls--> `harnessModelPath()`  [EXTRACTED]
   app/lab/cost-dashboard/page.tsx → lib/lab/harness-eval/nav.ts
-- `KolibriStudyPage()` --calls--> `renderMarkdown()`  [EXTRACTED]
-  app/study/research/kolibri/page.tsx → lib/study/markdown.ts
+- `LlmBenchmarkPage()` --indirect_call--> `stripOutput()`  [INFERRED]
+  app/lab/llm-benchmark/page.tsx → lib/lab/llm-benchmark/results.ts
 
 ## Import Cycles
 - 1-file cycle: `lib/lab/llm-benchmark/probes.ts -> lib/lab/llm-benchmark/probes.ts`
 
-## Communities (1200 total, 179 thin omitted)
+## Communities (1425 total, 276 thin omitted)
 
 ### Community 0 - "run-benchmark.mjs"
 Cohesion: 0.03
-Nodes (137): ModelTableProps, RowData, runBenchmark(), formatQuotaWindow(), QuotaLock, quotaLockedModels(), AcquireLockOptions, acquireRecoveryLock() (+129 more)
+Nodes (135): runBenchmark(), getPlugins(), formatQuotaWindow(), parseQuotaResetMs(), QuotaLock, quotaLockedModels(), AcquireLockOptions, acquireRecoveryLock() (+127 more)
 
 ### Community 1 - "circuit-canvas.tsx"
 Cohesion: 0.07
@@ -1196,35 +1418,35 @@ Nodes (23): args, byWp, stamp, t0, pexec, server, AGY_BIN, AGY_MODEL (+15 more)
 
 ### Community 3 - "plugin-scaffold.mjs"
 Cohesion: 0.12
-Nodes (23): camelCase(), nextSteps(), pascalCase(), PLUGIN_ID_PATTERN, PluginIdCheck, renderTemplate(), templateVars(), HERE (+15 more)
+Nodes (22): camelCase(), nextSteps(), pascalCase(), PLUGIN_ID_PATTERN, PluginIdCheck, renderTemplate(), templateVars(), HERE (+14 more)
 
 ### Community 4 - "layout.ts"
 Cohesion: 0.05
 Nodes (45): ARCH_ASYNC, ARCH_AUTH, ARCH_CONN, ARCH_DOT, BOTTOM_PAD, FLOW_CONN, FLOW_DOT, FLOW_NODE_FILL (+37 more)
 
 ### Community 5 - "mdx-components.tsx"
-Cohesion: 0.04
-Nodes (71): DriftMonitorDemo(), gaussian(), Policy, AiMemorySizer, AttentionHeatmap, ColorLegend, ComputeGraph, ComputeScaling (+63 more)
+Cohesion: 0.03
+Nodes (83): A, B, C, ComputeGraph(), EdgeKey, fmt(), Mode, NODE (+75 more)
 
-### Community 6 - "originals/page.tsx"
+### Community 6 - "vector-studio-modal.tsx"
 Cohesion: 0.06
-Nodes (47): metadata, PIPELINE_FACTS, PIPELINE_STEPS, VectorsPage(), metadata, CardCopyState, CardScale, COPY_STATUS (+39 more)
+Nodes (45): metadata, VectorsPage(), metadata, CardCopyState, CardScale, COPY_STATUS, CopyState, copySvgSource() (+37 more)
 
 ### Community 7 - "[category]/[task]/page.tsx"
-Cohesion: 0.06
-Nodes (84): BenchmarkCategoryPage(), generateMetadata(), BenchmarkTaskPage(), generateMetadata(), statusClass(), ModelDetailPage(), statusClass(), FREE_COMPANIES (+76 more)
+Cohesion: 0.04
+Nodes (121): BenchmarkCategoryPage(), generateMetadata(), BenchmarkTaskPage(), generateMetadata(), statusClass(), generateMetadata(), ModelDetailPage(), statusClass() (+113 more)
 
 ### Community 8 - "icons.tsx"
 Cohesion: 0.05
-Nodes (60): Pt, deriveDifficulty(), Difficulty, DIFFICULTY_LABEL, DIFFICULTY_VAR, difficultyScore(), ORDER, Gear() (+52 more)
+Nodes (61): Pt, smoothPath(), deriveDifficulty(), Difficulty, DIFFICULTY_LABEL, DIFFICULTY_VAR, difficultyScore(), ORDER (+53 more)
 
 ### Community 9 - "memory-chip-ecosystem.tsx"
 Cohesion: 0.03
 Nodes (42): AI_PRESETS, CAPEX_EDGE_IDS, EDGE_COLORS, EVIDENCE_STYLES, FINANCIAL_CANVAS_EDGE_IDS, fmt, FORCE_GRAPH_EDGES, FORCE_GRAPH_NODES (+34 more)
 
 ### Community 10 - "executable.ts"
-Cohesion: 0.05
-Nodes (48): available, Candidate, CodeFailureKind, CodeLanguage, collectCandidates(), decodeEntities(), dedent(), defaultInterpreter() (+40 more)
+Cohesion: 0.04
+Nodes (64): pluginScorers(), behavioralScorer, available, Candidate, CodeFailureKind, CodeLanguage, collectCandidates(), decodeEntities() (+56 more)
 
 ### Community 11 - "black-hole-sim/physics.ts"
 Cohesion: 0.07
@@ -1240,31 +1462,31 @@ Nodes (45): root, expandPath(), manifest, parseArgs(), printTable(), resolveExpl
 
 ### Community 14 - "chart-tooltip.tsx"
 Cohesion: 0.04
-Nodes (86): BarXAxis(), ChartConfigContext, ChartConfigProviderProps, ChartConfigValue, DEFAULT_CHART_CONFIG, resolveTooltipBoxMotion(), SpringConfig, useChartConfig() (+78 more)
+Nodes (81): ChartConfigContext, ChartConfigProviderProps, ChartConfigValue, DEFAULT_CHART_CONFIG, resolveTooltipBoxMotion(), SpringConfig, useChartConfig(), formatBandRange() (+73 more)
 
 ### Community 15 - "neural-graph.tsx"
 Cohesion: 0.10
-Nodes (34): ENTRIES, LegendEntry, FigureLegend(), NodeTooltip(), SwatchSVG(), NeuralGraph(), SPEED_OPTIONS, ARCHS (+26 more)
+Nodes (35): ENTRIES, LegendEntry, ColorLegend, FigureLegend(), NodeTooltip(), SwatchSVG(), NeuralGraph(), SPEED_OPTIONS (+27 more)
 
 ### Community 16 - "grid-nav.tsx"
-Cohesion: 0.10
-Nodes (23): homeEmbedSlug(), CASCADE, COLOR, GridNav(), HREF, Latest, latestLines(), parseRGB() (+15 more)
+Cohesion: 0.12
+Nodes (20): homeEmbedSlug(), CASCADE, COLOR, GridNav(), HREF, Latest, latestLines(), parseRGB() (+12 more)
 
 ### Community 17 - "provider.ts"
-Cohesion: 0.04
-Nodes (89): modelReliability, UsageContribution, buildCacheKey(), CACHE_FILE, CachedResponse, CacheEntry, clearCache(), entries (+81 more)
+Cohesion: 0.03
+Nodes (104): modelReliability, costFromUsage(), safe(), summarizeUsage(), free, model, UsageContribution, buildCacheKey() (+96 more)
 
 ### Community 18 - "cn"
-Cohesion: 0.05
-Nodes (51): Circles(), PatternCirclesProps, PatternOrientation, PatternOrientationType, Hexagons(), PatternHexagonsProps, Lines(), pathForOrientation() (+43 more)
+Cohesion: 0.04
+Nodes (76): Circles(), PatternCirclesProps, PatternOrientation, PatternOrientationType, Hexagons(), PatternHexagonsProps, Lines(), pathForOrientation() (+68 more)
 
 ### Community 19 - "devices.ts"
-Cohesion: 0.10
-Nodes (33): Props, D_GMIN, D_IS, D_N, D_VT, DC_STAMPS, pnjlim(), stampCapacitorTransient() (+25 more)
+Cohesion: 0.16
+Nodes (18): DC_STAMPS, pnjlim(), stampCapacitorTransient(), stampConductance(), StampContext, stampCurrent(), stampCurrentSource(), stampDiode() (+10 more)
 
-### Community 20 - "circuit-sim/types.ts"
-Cohesion: 0.11
-Nodes (27): SolveEnv, checkKCL(), checkKVL(), checkPowerConservation(), checkRCTransient(), fuzzKCL(), generateRandomCircuit(), resistorPower() (+19 more)
+### Community 20 - "Circuit"
+Cohesion: 0.09
+Nodes (35): Props, D_GMIN, D_IS, D_N, D_VT, SolveEnv, checkKCL(), checkKVL() (+27 more)
 
 ### Community 21 - "render-diagram.py"
 Cohesion: 0.09
@@ -1275,12 +1497,12 @@ Cohesion: 0.12
 Nodes (39): BLACK, blobModel(), circle(), COL, darken(), dotCloud(), drawAnt(), DrawArgs (+31 more)
 
 ### Community 23 - "validator.ts"
-Cohesion: 0.08
-Nodes (31): DT_PRESETS, DURATION_PRESETS, Props, Toolbar(), CategorizedSample, CATEGORY_ORDER, SAMPLE_META, SampleCategory (+23 more)
+Cohesion: 0.09
+Nodes (25): DT_PRESETS, DURATION_PRESETS, Props, Toolbar(), componentNodes(), AdjacencyOptions, assertDC(), assertTransient() (+17 more)
 
-### Community 24 - "lab/types.ts"
-Cohesion: 0.05
-Nodes (32): Props, resolveTheme(), scroll, controls, cyclicAutomaton, defaults, NEIGHBORS, controls (+24 more)
+### Community 24 - "rlc-resonance.ts"
+Cohesion: 0.11
+Nodes (12): scroll, controls, defaults, rlcResonance, RlcState, basePalettes, contrast(), css (+4 more)
 
 ### Community 25 - "circuit-studio.tsx"
 Cohesion: 0.07
@@ -1288,7 +1510,7 @@ Nodes (31): AnalysisPanel(), DRAG_MIME, CircuitStudio(), clamp(), DT_PRESETS, DU
 
 ### Community 26 - "storage-engine-sim.tsx"
 Cohesion: 0.10
-Nodes (31): Amp, BInsertResult, BLayout, BNode, btreeAmp(), btreeHeight(), btreeInsert(), btreeKeyCount() (+23 more)
+Nodes (22): Amp, BInsertResult, BLayout, BNode, btreeAmp(), btreeKeyCount(), clamp01(), emptyLsm() (+14 more)
 
 ### Community 27 - "cost-dashboard/page.tsx"
 Cohesion: 0.17
@@ -1304,19 +1526,19 @@ Nodes (23): ADDON_IMPORT_TO_SCRIPT, buildUrlMap(), DependencyRewriteResult, dete
 
 ### Community 30 - "admin/storage.ts"
 Cohesion: 0.06
-Nodes (64): AdminPage(), metadata, Admin, AdminProvider(), Ctx, TokenClient, TokenClientError, TokenResponse (+56 more)
+Nodes (63): AdminPage(), metadata, Admin, AdminProvider(), Ctx, TokenClient, TokenClientError, TokenResponse (+55 more)
 
-### Community 31 - "hiking.ts"
-Cohesion: 0.06
-Nodes (47): mocks, alt, contentType, dynamic, Image(), size, alt, contentType (+39 more)
+### Community 31 - "gen/content.ts"
+Cohesion: 0.08
+Nodes (35): generateMetadata(), HikeCard(), HikeCover(), buildProfile(), PAD_BOT, PAD_TOP, PAD_X, peakIndex() (+27 more)
 
-### Community 32 - "use-circuit-editor.ts"
-Cohesion: 0.18
-Nodes (15): componentCurrent(), componentVoltage(), nodeVoltage(), DEFAULT_COMPONENT_VALUES, DEFAULT_SCOPE_SETTINGS, DEFAULT_WAVEFORM, makeProbe(), newCircuit() (+7 more)
+### Community 32 - "circuit-sim/types.ts"
+Cohesion: 0.14
+Nodes (26): Props, componentCurrent(), componentVoltage(), nodeVoltage(), evalSource(), sourceDCValue(), sourceValue(), sine (+18 more)
 
-### Community 33 - "generated-demo.tsx"
-Cohesion: 0.10
-Nodes (21): GeneratedDemo(), run(), GeneratedDemoProps, HTML_CATEGORIES, isHtmlRunnable(), LoadState, OutputPane(), ArtifactFrame() (+13 more)
+### Community 33 - "GeneratedDemo"
+Cohesion: 0.14
+Nodes (12): GeneratedDemo(), run(), isHtmlRunnable(), OutputPane(), ArtifactFrame(), ArtifactFrameInner(), run(), ArtifactFrameLazy (+4 more)
 
 ### Community 34 - "mandelbrot-julia.ts"
 Cohesion: 0.25
@@ -1328,7 +1550,7 @@ Nodes (28): UniverseGL, focusFor(), JUMPS, logToInitial(), MARKERS, UniverseScal
 
 ### Community 36 - "seismic-shadow.ts"
 Cohesion: 0.08
-Nodes (45): actualRadius(), buildModel(), clampUnit(), coreRefraction(), crossing(), degrees(), directTravelTime(), EARTH_RADIUS (+37 more)
+Nodes (44): actualRadius(), buildModel(), clampUnit(), coreRefraction(), crossing(), degrees(), directTravelTime(), EARTH_RADIUS (+36 more)
 
 ### Community 37 - "compilerOptions"
 Cohesion: 0.07
@@ -1339,16 +1561,16 @@ Cohesion: 0.08
 Nodes (21): controls, defaults, dotLattice, controls, defaults, flowField, controls, defaults (+13 more)
 
 ### Community 39 - "softmax-lab.tsx"
-Cohesion: 0.13
-Nodes (25): attendsTo(), attentionMatrix(), D_K, DEFAULT_SCALE, RAW_SCORES, rawRow(), SCALE_MAX, SCALE_MIN (+17 more)
+Cohesion: 0.12
+Nodes (27): attendsTo(), attentionMatrix(), D_K, DEFAULT_SCALE, RAW_SCORES, rawRow(), SCALE_MAX, SCALE_MIN (+19 more)
 
 ### Community 40 - "lib/content.ts"
-Cohesion: 0.06
-Nodes (50): generateMetadata(), generateStaticParams(), PostPage(), dynamic, escapeXml(), GET(), Home(), metadata (+42 more)
+Cohesion: 0.04
+Nodes (67): generateMetadata(), generateStaticParams(), PostPage(), dynamic, escapeXml(), GET(), dynamic, GET() (+59 more)
 
 ### Community 41 - "hike-gallery.tsx"
-Cohesion: 0.07
-Nodes (38): GalleryResults(), HikeGallery(), rowHeightFor(), useContainerWidth(), gallery, observers, photos, TrailButton() (+30 more)
+Cohesion: 0.08
+Nodes (37): GalleryResults(), HikeGallery(), rowHeightFor(), useContainerWidth(), JourneyContent(), gallery, photos, TrailButton() (+29 more)
 
 ### Community 42 - "scripts"
 Cohesion: 0.06
@@ -1356,11 +1578,11 @@ Nodes (31): scripts, artwork:check, artwork:prepare, benchmark:run, build, build
 
 ### Community 43 - "useInViewport"
 Cohesion: 0.04
-Nodes (73): accAt(), clamp(), ComputeScaling(), crossoverC(), reducedMotion(), STRATEGIES, Strategy, StrategyKey (+65 more)
+Nodes (63): accAt(), clamp(), ComputeScaling(), crossoverC(), reducedMotion(), STRATEGIES, Strategy, StrategyKey (+55 more)
 
 ### Community 44 - "hash-table-demo.tsx"
-Cohesion: 0.21
-Nodes (11): djb2(), emptySlots(), HashTableDemo(), overLoad(), PRESET_KEYS, probeSequence(), RANDOM_POOL, Slot (+3 more)
+Cohesion: 0.19
+Nodes (12): djb2(), emptySlots(), HashTableDemo(), overLoad(), PRESET_KEYS, probeSequence(), RANDOM_POOL, Slot (+4 more)
 
 ### Community 45 - "hr-diagram.ts"
 Cohesion: 0.13
@@ -1372,55 +1594,55 @@ Nodes (21): blobData(), C, createUniverseGL(), buildSpec(), galaxyData(), helixD
 
 ### Community 47 - "BenchmarkTask"
 Cohesion: 0.05
-Nodes (61): BenchBoard, WHY: the CLI child we spawn IS the model, and its output is published, scrubEnv(), BenchMcpDeps, generate, model, task, ARTIFACT_INDEX_FILE (+53 more)
+Nodes (63): WHY: the CLI child we spawn IS the model, and its output is published, scrubEnv(), redactArgs(), generate, model, task, generateAgy(), ARTIFACT_INDEX_FILE (+55 more)
 
 ### Community 48 - "components.json"
 Cohesion: 0.08
 Nodes (23): aliases, components, hooks, lib, ui, utils, iconLibrary, menuAccent (+15 more)
 
-### Community 49 - "folio-pages.test.tsx"
-Cohesion: 0.07
-Nodes (28): AboutPage(), metadata, metadata, metadata, metadata, alt, contentType, dynamic (+20 more)
-
-### Community 50 - "failure-corpus.ts"
+### Community 49 - "models/radiation-belt.ts"
 Cohesion: 0.05
-Nodes (49): CaseComparison, CaseOutcome, CaseVerdict, checkRowsOf(), compareCase(), compareEntries(), CORPUS_FAIL_SCORE, failedCheckNames() (+41 more)
+Nodes (71): CLOCK_TICKS, clockX(), latitudeX(), RadiationBeltDiagram(), ratioY(), buildStage(), fieldLine(), lesson (+63 more)
+
+### Community 50 - "models/belt-trick.ts"
+Cohesion: 0.06
+Nodes (73): BeltTrickDiagram(), clamp01(), sectionPieces(), signed(), toPlate(), add(), ball(), BALL_CENTRE (+65 more)
 
 ### Community 51 - "devDependencies"
 Cohesion: 0.03
 Nodes (65): autoprefixer, @bufbuild/buf, eslint, @eslint/js, eslint-plugin-react, eslint-plugin-react-hooks, globals, jsdom (+57 more)
 
 ### Community 52 - "denoising-planner.tsx"
-Cohesion: 0.15
-Nodes (19): alphaBars(), buildSamples(), clearanceAt(), DenoisingPlanner(), EXPERT_LOWER, EXPERT_UPPER, GOAL, hexToRgb() (+11 more)
+Cohesion: 0.14
+Nodes (20): alphaBars(), buildSamples(), clearanceAt(), DenoisingPlanner(), EXPERT_LOWER, EXPERT_UPPER, GOAL, hexToRgb() (+12 more)
 
-### Community 53 - "nested-universes.tsx"
-Cohesion: 0.27
-Nodes (9): formatLength(), formatSci(), Level, LEVELS, NestedUniverses(), schwarzschildRadius(), SUPERSCRIPTS, toSuperscript() (+1 more)
+### Community 53 - "models/backbone-helix.ts"
+Cohesion: 0.06
+Nodes (74): at(), BackboneHelixDiagram(), Backdrop, backdrops, MARKS, near(), path(), px() (+66 more)
 
 ### Community 54 - "raptor-engine/build.mjs"
 Cohesion: 0.01
 Nodes (135): across, along, ARM, ARM_Y, back, backSvg, balance, beamBolts (+127 more)
 
 ### Community 55 - "scope-canvas.tsx"
-Cohesion: 0.09
-Nodes (34): Props, BodeCanvas(), DECADE_OPTIONS, fmtHz(), Props, Props, INSTRUMENT, ProbeManager() (+26 more)
+Cohesion: 0.11
+Nodes (30): Props, BodeCanvas(), DECADE_OPTIONS, fmtHz(), Props, ProbeManager(), Props, ChannelLegend() (+22 more)
 
 ### Community 56 - "sandbox.ts"
-Cohesion: 0.06
-Nodes (48): FRAME_PRELUDE, BAD_GATEWAY_ARTIFACT, GATEWAY_FIXTURE_EXPECTATIONS, GOOD_GATEWAY_ARTIFACT, BehavioralScoreOptions, BehavioralScoreResult, scoreBehavioral(), scoreWithBreakdown() (+40 more)
+Cohesion: 0.05
+Nodes (54): FRAME_PRELUDE, isFullHtmlDoc(), needsRuntimeCompiler(), withPrelude(), BAD_GATEWAY_ARTIFACT, GATEWAY_FIXTURE_EXPECTATIONS, GOOD_GATEWAY_ARTIFACT, BehavioralScoreOptions (+46 more)
 
 ### Community 57 - "plugins/registry.ts"
 Cohesion: 0.03
-Nodes (82): cellLocator(), clickCell(), MAX_POINTS, readBoard(), tttGridInteracts(), tttWinDetected(), Cell, LINES (+74 more)
+Nodes (85): cellLocator(), clickCell(), MAX_POINTS, readBoard(), tttGridInteracts(), tttWinDetected(), Cell, LINES (+77 more)
 
-### Community 58 - "generative-svg/registry.ts"
-Cohesion: 0.13
-Nodes (21): Study, LISSAJOUS_EXAMPLE, at(), confocalLoom(), ellipticPoint(), LOOM_BRANCH_SEGMENTS, LOOM_ELLIPSE_SEGMENTS, LOOM_FOCAL_DISTANCE (+13 more)
+### Community 58 - "pattern-ellipse-strings.test.ts"
+Cohesion: 0.20
+Nodes (10): at(), confocalLoom(), ellipticPoint(), LOOM_BRANCH_SEGMENTS, LOOM_ELLIPSE_SEGMENTS, LOOM_FOCAL_DISTANCE, parabolicCornerStrings(), PATTERN_ELLIPSE_STRINGS (+2 more)
 
 ### Community 59 - "surface-code-lattice.tsx"
-Cohesion: 0.16
-Nodes (18): anticommutes(), boundaryDist(), buildLattice(), correctionFlips(), DataQubit, Distance, ErrType, Lattice (+10 more)
+Cohesion: 0.15
+Nodes (19): SurfaceCodeLattice, anticommutes(), boundaryDist(), buildLattice(), correctionFlips(), DataQubit, Distance, ErrType (+11 more)
 
 ### Community 60 - "gen-harness-eval.mjs"
 Cohesion: 0.11
@@ -1455,16 +1677,16 @@ Cohesion: 0.23
 Nodes (14): AttentionCostCurve(), linearPath, Marker, MARKERS, quadPath, sampleCurve(), SUP, tooltipStyle() (+6 more)
 
 ### Community 68 - "istio-flows.tsx"
-Cohesion: 0.17
-Nodes (10): FlowDiagram(), FlowDiagramProps, FlowLayer, FlowStep, InlineProse(), parseBlocks(), renderInline(), egressAdvancedSteps (+2 more)
+Cohesion: 0.14
+Nodes (13): FlowDiagram(), FlowDiagramProps, FlowLayer, FlowStep, InlineProse(), parseBlocks(), renderInline(), egressAdvancedSteps (+5 more)
 
 ### Community 69 - "verify-results.ts"
 Cohesion: 0.05
 Nodes (48): boardFor(), CHECK_BY_ID, checkBudget(), checkCorpusEntry(), CheckDef, checkFailureReason(), checkFeedback(), checkIndexAlignment() (+40 more)
 
 ### Community 70 - "zoo-mini-map.tsx"
-Cohesion: 0.13
-Nodes (7): Arch, BUILDERS, COLOURS, EdgeXY, NodeXY, ORDER, TARGET_ID
+Cohesion: 0.12
+Nodes (8): ZooMiniMap, Arch, BUILDERS, COLOURS, EdgeXY, NodeXY, ORDER, TARGET_ID
 
 ### Community 71 - "Circuit Simulator — Rich Build Implementation Plan"
 Cohesion: 0.05
@@ -1483,8 +1705,8 @@ Cohesion: 0.15
 Nodes (6): controls, defaults, MinHeap, N4, N8, pathfinding
 
 ### Community 75 - "dct-block.tsx"
-Cohesion: 0.26
-Nodes (12): Block, C(), coeffFill(), cosT, DctBlock(), forwardDct(), grayFill(), inverseDct() (+4 more)
+Cohesion: 0.23
+Nodes (13): Block, C(), coeffFill(), cosT, DctBlock(), forwardDct(), grayFill(), inverseDct() (+5 more)
 
 ### Community 76 - "gateway-tasks/checks.ts"
 Cohesion: 0.18
@@ -1502,21 +1724,21 @@ Nodes (12): absolutiseImages(), CHECK_ONLY, COMPONENT_DESCRIPTIONS, OUT, process
 Cohesion: 0.27
 Nodes (11): applyWrite(), basis(), close(), DeltaMemory(), fmt(), Mode, query(), SUB (+3 more)
 
-### Community 80 - "holographic-reduction.tsx"
-Cohesion: 0.27
-Nodes (7): clamp01(), fmtBig(), fmtLengthMeters(), HolographicReduction(), sub(), sup(), SUPER
+### Community 80 - "models/morse-torus.ts"
+Cohesion: 0.06
+Nodes (72): MorseTorusDiagram(), NODE_LABEL, REGIME_NOTE, SHORT_STAGE, signed(), spread(), Y(), CRITICAL_BAND (+64 more)
 
 ### Community 81 - "runlog.ts"
-Cohesion: 0.04
-Nodes (77): ADDRESSED_NAME, BARE_ADDRESS, CONTENT_ADDRESS_CHARS, contentAddress(), ContentAddressCheck, contentAddressedName(), isContentAddress(), parseContentAddress() (+69 more)
+Cohesion: 0.02
+Nodes (117): ADDRESSED_NAME, BARE_ADDRESS, CONTENT_ADDRESS_CHARS, contentAddress(), ContentAddressCheck, contentAddressedName(), isContentAddress(), parseContentAddress() (+109 more)
 
 ### Community 82 - "line.tsx"
-Cohesion: 0.08
-Nodes (45): AreaGradientDefs, AreaGradientDefsProps, DashTailStroke(), DashTailStrokeProps, areaVerticalFadeStops(), clampFadeEdgesLength(), colorAt(), dedupeStops() (+37 more)
+Cohesion: 0.06
+Nodes (54): AreaGradientDefs, AreaGradientDefsProps, chartCssVars, ChartLoadingLabel(), ChartLoadingLabelProps, DashTailStroke(), DashTailStrokeProps, areaVerticalFadeStops() (+46 more)
 
 ### Community 83 - "layout.tsx"
-Cohesion: 0.25
-Nodes (6): metadata, mono, plexMono, sans, viewport, Analytics()
+Cohesion: 0.22
+Nodes (7): metadata, mono, plexMono, sans, viewport, Analytics(), ThemeProvider()
 
 ### Community 84 - "cmb-sky.ts"
 Cohesion: 0.20
@@ -1531,8 +1753,8 @@ Cohesion: 0.15
 Nodes (14): getArticleHeadings(), MobileToc(), TableOfContents(), arriveAtArticleHeading(), articleClearance(), currentArticleHeading(), empty, Heading (+6 more)
 
 ### Community 87 - "schwarzschild-calculator.tsx"
-Cohesion: 0.36
-Nodes (10): formatLength(), formatMass(), formatRatio(), formatSci(), Preset, PRESETS, SchwarzschildCalculator(), schwarzschildRadius() (+2 more)
+Cohesion: 0.32
+Nodes (11): SchwarzschildCalculator, formatLength(), formatMass(), formatRatio(), formatSci(), Preset, PRESETS, SchwarzschildCalculator() (+3 more)
 
 ### Community 88 - "PortraitHero"
 Cohesion: 0.33
@@ -1543,8 +1765,8 @@ Cohesion: 0.29
 Nodes (8): applyMap(), conformalGrid, controls, defaults, exponentialMap(), inversionMap(), joukowskiMap(), powerMap()
 
 ### Community 90 - "mcp.ts"
-Cohesion: 0.07
-Nodes (49): ./lib/lab/llm-benchmark/mcp-fs.ts, callTool(), CallToolResult, checksUsed(), clampBytes(), fail(), failedChecks(), FailedCheckSummary (+41 more)
+Cohesion: 0.06
+Nodes (56): RowData, BenchBoard, FidelityRecord, ./lib/lab/llm-benchmark/mcp-fs.ts, BenchMcpDeps, callTool(), CallToolResult, checksUsed() (+48 more)
 
 ### Community 91 - "neural-boundary.ts"
 Cohesion: 0.22
@@ -1552,23 +1774,23 @@ Nodes (7): controls, defaults, gauss(), INDIGO, makeData(), NeuralBoundary, ORAN
 
 ### Community 92 - "arcade-cabinet/build.mjs"
 Cohesion: 0.02
-Nodes (98): ANODE_F, anodeAt, anodeN, back, BAND, bd, BEZEL_B, BEZEL_OPEN (+90 more)
+Nodes (127): ANODE_F, anodeAt, anodeN, at(), back, ball(), BAND, bd (+119 more)
 
-### Community 93 - "editorial-artwork/registry.ts"
-Cohesion: 0.13
-Nodes (18): ArtworkCollection(), Artwork, ARTWORK_TAGS, artworkSearchRecords(), artworkSearchText(), artworkUrl(), searchArtwork(), STUDIES (+10 more)
+### Community 93 - "gallery.tsx"
+Cohesion: 0.08
+Nodes (30): ArtworkCollection(), ExportActions(), GenerativeGallery(), kindLabel(), StudyWorkbench(), download(), selected(), source() (+22 more)
 
 ### Community 94 - "deepspec-architecture.tsx"
-Cohesion: 0.27
-Nodes (9): classNames(), DeepSpecArchitecture(), draftTokens, LoadId, loadProfiles, StepId, steps, SurvivalBars() (+1 more)
+Cohesion: 0.24
+Nodes (10): classNames(), DeepSpecArchitecture(), draftTokens, LoadId, loadProfiles, StepId, steps, SurvivalBars() (+2 more)
 
-### Community 95 - "game-of-life.tsx"
-Cohesion: 0.08
-Nodes (29): FolioDemo(), fields, TargetStudy(), GammaButton(), GammaButtonProps, RangeSlider(), RangeSliderProps, countPop() (+21 more)
+### Community 95 - "lessons/space-vector.ts"
+Cohesion: 0.06
+Nodes (74): HEX, hexPoint(), SpaceVectorDiagram(), stateXY(), WAVE, waveX(), waveY(), add() (+66 more)
 
 ### Community 96 - "breadcrumbLd"
-Cohesion: 0.06
-Nodes (58): ISSUERS, BlogPage(), metadata, HikingPage(), HikePage(), KnowledgePage(), metadata, BlackHoleSimPageRoute() (+50 more)
+Cohesion: 0.04
+Nodes (95): AboutPage(), ISSUERS, metadata, TimelineGroups(), BlogPage(), metadata, HikingPage(), metadata (+87 more)
 
 ### Community 97 - "images.ts"
 Cohesion: 0.09
@@ -1576,39 +1798,39 @@ Nodes (31): buildQwenImageWorkflow(), ComfyHistoryImage, ComfyImageOptions, Comf
 
 ### Community 98 - "dependencies"
 Cohesion: 0.04
-Nodes (57): @base-ui/react, @carbon/icons-react, class-variance-authority, clsx, d3-array, d3-scale, d3-shape, exifr (+49 more)
+Nodes (57): animejs, babel-plugin-react-compiler, @carbon/icons-react, clsx, d3-force, d3-force-3d, d3-scale, gray-matter (+49 more)
 
 ### Community 99 - "time-series-chart-shell.tsx"
 Cohesion: 0.04
-Nodes (94): bandConfigFromProps(), BandConfigProps, bandKeysByAxis(), defaultBandLabel(), extractBandConfigs(), getChildComponentName(), nonEmptyString(), BarOrientation (+86 more)
+Nodes (101): bandConfigFromProps(), BandConfigProps, bandKeysByAxis(), defaultBandLabel(), extractBandConfigs(), getChildComponentName(), nonEmptyString(), BarOrientation (+93 more)
 
-### Community 100 - "[right]/page.tsx"
+### Community 100 - "sitemap.ts"
 Cohesion: 0.04
-Nodes (83): ComparePage(), dynamicParams, formatDuration(), formatTokens(), generateMetadata(), generateStaticParams(), pairs(), RunCell() (+75 more)
+Nodes (85): ComparePage(), dynamicParams, formatDuration(), formatTokens(), generateMetadata(), generateStaticParams(), pairs(), RunCell() (+77 more)
 
 ### Community 101 - "line-chart.tsx"
-Cohesion: 0.06
-Nodes (59): BarChart(), BarChartProps, ChartInnerProps, BarChartLoadingProps, EMPTY_DATA, ChartContextValue, Margin, useStableMargin() (+51 more)
+Cohesion: 0.10
+Nodes (37): BarChartProps, ChartInnerProps, ChartContextValue, Margin, useStableMargin(), ChartPhase, ChartStatus, DEFAULT_CHART_LIFECYCLE (+29 more)
 
 ### Community 102 - "render.ts"
-Cohesion: 0.09
-Nodes (36): Drawing, ExportActions(), GenerativeGallery(), kindLabel(), selected(), source(), StudyWorkbench(), download() (+28 more)
+Cohesion: 0.13
+Nodes (26): Drawing, StyleLab(), input, coordinates(), parse(), sampleCurve(), activePreset(), Appearance (+18 more)
 
 ### Community 103 - "Site UI and Animated Lab Uplift — Design Specification"
 Cohesion: 0.05
 Nodes (36): 1. How Motion Reveals Depth, 1. Navigation data, 2. An Electron Can Have Negative Mass, 2. SiteNav, 3. Rock–Paper–Scissors Paints Spirals, 3. SiteSearch, 4. Breadcrumb and sticky behavior, 5. PageFrame and page rhythm (+28 more)
 
 ### Community 104 - "site-search.tsx"
-Cohesion: 0.11
-Nodes (14): photos, createPagefindLoader(), loadInBrowser, loadPagefind(), Pagefind, Hit, mapSearchHit(), PagefindData (+6 more)
+Cohesion: 0.14
+Nodes (13): createPagefindLoader(), loadInBrowser, loadPagefind(), Pagefind, Hit, mapSearchHit(), PagefindData, revealSearchSelection() (+5 more)
 
 ### Community 105 - "chart-context.tsx"
 Cohesion: 0.06
-Nodes (47): BandConfig, ChartHoverContext, ChartHoverContextValue, ChartHoverStore, ChartHoverStoreContext, ChartHoverStoreProvider(), ChartProvider(), ChartStableContext (+39 more)
+Nodes (45): BandConfig, ChartHoverContext, ChartHoverContextValue, ChartHoverStore, ChartHoverStoreContext, ChartHoverStoreProvider(), ChartProvider(), ChartStableContext (+37 more)
 
-### Community 106 - "gen/content.ts"
-Cohesion: 0.07
-Nodes (38): HalftoneHero(), MASK_H, OLD_LOCAL_KEYS, ssGet(), KIND_GLYPH, SkillCard(), Positioned(), profileCardPosition() (+30 more)
+### Community 106 - "skill-provenance.ts"
+Cohesion: 0.08
+Nodes (28): HalftoneHero(), MASK_H, OLD_LOCAL_KEYS, ssGet(), KIND_GLYPH, SkillCard(), Positioned(), profileCardPosition() (+20 more)
 
 ### Community 107 - "folio-consumer-ledger.mjs"
 Cohesion: 0.10
@@ -1620,11 +1842,11 @@ Nodes (4): controls, defaults, doublePendulum, shiftHue()
 
 ### Community 109 - "test-rig/geometry.ts"
 Cohesion: 0.04
-Nodes (104): ARM, BARS, barScrews(), barTicks(), BASE_ART, BASE_SCREWS, BLOCK, BUSHES (+96 more)
+Nodes (106): ARM, BARS, barScrews(), barTicks(), BASE_ART, BASE_SCREWS, BLOCK, BUSHES (+98 more)
 
 ### Community 110 - "EffectModule"
 Cohesion: 0.03
-Nodes (53): BoidsFlocking, controls, defaults, controls, coupledOscillators, defaults, A_BRIGHT, A_DIM (+45 more)
+Nodes (47): BoidsFlocking, controls, defaults, controls, coupledOscillators, defaults, controls, cyclicAutomaton (+39 more)
 
 ### Community 111 - "virus-capsid.ts"
 Cohesion: 0.15
@@ -1635,32 +1857,32 @@ Cohesion: 0.05
 Nodes (39): Adding a Demo, Adding a Model, Adding a new API provider runner, Adding a Task, Automated Scoring, Billing + usage provenance (`billing.ts`), Citing benchmark evidence (`bench://` cross-run references, #32), CLI-based providers (+31 more)
 
 ### Community 113 - "deepspec-eli5-flow.tsx"
-Cohesion: 0.32
-Nodes (6): classNames(), DeepSpecEli5Flow(), Metric(), StageId, stages, tokenRows
+Cohesion: 0.28
+Nodes (7): classNames(), DeepSpecEli5Flow(), Metric(), StageId, stages, tokenRows, DeepSpecEli5Flow
 
 ### Community 114 - "Personal Site Rebuild Implementation Plan"
 Cohesion: 0.06
 Nodes (34): File Structure, Personal Site Rebuild Implementation Plan, Phase 0 — Repo Preparation, Phase 1 — Scaffold the Next.js App, Phase 2 — Landing Engine, Phase 3 — Content Pipeline & Migration, Phase 4 — Section Pages, Phase 5 — Archive (+26 more)
 
 ### Community 115 - "kv-cache-compressor.tsx"
-Cohesion: 0.29
-Nodes (6): COST_COLOR, CostClass, keptColumns(), KvCacheCompressor(), Mech, MECHS
+Cohesion: 0.25
+Nodes (7): COST_COLOR, CostClass, keptColumns(), KvCacheCompressor(), Mech, MECHS, KvCacheCompressor
 
 ### Community 116 - "kv-context-histogram.tsx"
-Cohesion: 0.29
-Nodes (4): bins(), FULL, KvContextHistogram(), SMOKE
+Cohesion: 0.25
+Nodes (5): bins(), FULL, KvContextHistogram(), SMOKE, KvContextHistogram
 
 ### Community 117 - "audit.mjs"
 Cohesion: 0.06
-Nodes (99): audit(), auditOrExit(), baseSdf(), belongs(), body(), bodyDepth(), boundsOf(), box() (+91 more)
+Nodes (98): audit(), auditOrExit(), baseSdf(), belongs(), body(), bodyDepth(), boundsOf(), box() (+90 more)
 
 ### Community 118 - "feedback.ts"
-Cohesion: 0.06
-Nodes (56): CuratorNoteRow(), CuratorNotes(), CuratorNotesPanel(), CuratorTally(), ModelOutputComparison(), ModelOutputComparisonProps, OutputPaneProps, OutputState (+48 more)
+Cohesion: 0.04
+Nodes (82): CuratorNoteRow(), CuratorNotes(), CuratorNotesPanel(), CuratorTally(), RelatedRunRow(), RelatedRunsPanel(), EventText(), bad() (+74 more)
 
 ### Community 119 - "useChartStable"
-Cohesion: 0.03
-Nodes (97): clipRevealTransition(), DEFAULT_ANIMATION_DURATION_MS, DEFAULT_ANIMATION_EASING, DEFAULT_CHART_ENTER_TRANSITION, GRID_ANGLE_LABEL_FADE_S, GRID_ANGLE_LABEL_STAGGER_S, GRID_RING_SPRING, GRID_RING_STAGGER_S (+89 more)
+Cohesion: 0.04
+Nodes (76): clipRevealTransition(), DEFAULT_ANIMATION_DURATION_MS, DEFAULT_ANIMATION_EASING, DEFAULT_CHART_ENTER_TRANSITION, GRID_ANGLE_LABEL_FADE_S, GRID_ANGLE_LABEL_STAGGER_S, GRID_RING_SPRING, GRID_RING_STAGGER_S (+68 more)
 
 ### Community 120 - "package.json"
 Cohesion: 0.29
@@ -1674,21 +1896,21 @@ Nodes (11): classify(), CLI_MODEL_IDS, CLI_PROVIDERS, cliTimeoutsOnly, extractSt
 Cohesion: 0.33
 Nodes (5): amModulation, controls, defaults, drawSpectrum(), drawSpike()
 
-### Community 123 - "compute-graph.tsx"
-Cohesion: 0.40
-Nodes (5): ComputeGraph(), EdgeKey, fmt(), Mode, NODE
+### Community 123 - "lessons/hopf-fibration.ts"
+Cohesion: 0.06
+Nodes (57): degrees(), HopfFibrationDiagram(), signed(), contrast(), css, luminance(), value(), GraduateSlug (+49 more)
 
 ### Community 124 - "photo-trail.ts"
 Cohesion: 0.08
-Nodes (49): PhotoMarkerControls(), measure(), areas, group, viewport, PhotoTrailMap(), OVERLAND_LANDMARKS, groupOf() (+41 more)
+Nodes (51): PhotoMarkerControls(), measure(), areas, group, viewport, PhotoTrailMap(), OVERLAND_LANDMARKS, groupOf() (+43 more)
 
 ### Community 125 - "close-packing.ts"
 Cohesion: 0.11
 Nodes (32): bodyCentredFraction(), CLASS_COLOUR, closePackedFraction(), CONTACT_RADIUS, contactCount(), contactNeighbours(), distance(), explodeFactor() (+24 more)
 
-### Community 126 - "loading-sweep.tsx"
-Cohesion: 0.09
-Nodes (31): ChartLoadingLabel(), ChartLoadingLabelProps, LINE_LOADING_LOOP_PAUSE_MS, LINE_LOADING_PULSE_CYCLE_S, LINE_LOADING_PULSE_EASE, LOADING_LABEL_EXIT_S, LOADING_LABEL_EXIT_Y_PX, AreaClosedConfig (+23 more)
+### Community 126 - "projection-utils.ts"
+Cohesion: 0.07
+Nodes (42): AreaClosedConfig, areaClosedD(), LinePath(), LinePathConfig, linePathD(), LinePathProps, PathAccessor, BarLoadingSkeleton() (+34 more)
 
 ### Community 127 - "Blog editorial implementation context"
 Cohesion: 0.09
@@ -1698,21 +1920,21 @@ Nodes (22): Archive continuation, Blog editorial implementation context, Column-
 Cohesion: 0.29
 Nodes (4): controls, createRenderer(), defaults, inverseKinematics
 
-### Community 129 - "ControlSpec"
-Cohesion: 0.06
-Nodes (24): specs, blackHole, controls, defaults, Star, controls, defaults, DOWN (+16 more)
+### Community 129 - "EffectCanvas"
+Cohesion: 0.14
+Nodes (13): EffectCanvas(), loop(), paintStatic(), size(), start(), stop(), resolveTheme(), stages (+5 more)
 
 ### Community 130 - "random-walk.ts"
 Cohesion: 0.29
 Nodes (4): controls, defaults, makePRNG(), randomWalk
 
 ### Community 131 - "load.ts"
-Cohesion: 0.04
-Nodes (82): metadata, LearningPage(), ConceptsPage(), StudyPage(), dynamic, esc(), generateStaticParams(), GET() (+74 more)
+Cohesion: 0.02
+Nodes (135): LearningPage(), ConceptsPage(), KolibriStudyPage(), metadata, dynamic, esc(), generateStaticParams(), GET() (+127 more)
 
-### Community 132 - "model-table.tsx"
-Cohesion: 0.12
-Nodes (19): COMPANY_MAP, getModelLogo(), LogoDef, LogoKey, LOGOS, ModelLogo(), ModelLogoBadge(), PROVIDER_MAP (+11 more)
+### Community 132 - "lessons/ewald-sphere.ts"
+Cohesion: 0.06
+Nodes (59): EwaldSphereDiagram(), fixed(), tickStep(), Plate, PLATE_HEIGHT, PLATE_WIDTH, PlateProps, arrow() (+51 more)
 
 ### Community 133 - "attn-res-depth.tsx"
 Cohesion: 0.43
@@ -1722,9 +1944,9 @@ Nodes (6): ALPHAS, AttnResDepth(), blockName(), blockY(), Mode, strokeFor()
 Cohesion: 0.12
 Nodes (32): BELOW_REFERENCE_DEGREES, BULGE_SCALE, chartPoint(), describeHighWaters(), dot(), equilibriumAmplitude(), EXAGGERATION, highWaters() (+24 more)
 
-### Community 135 - "run-trace.tsx"
-Cohesion: 0.04
-Nodes (80): AggregateLine(), Artifact(), EventLine(), ExportState, groupByIteration(), isAggregate(), isSandboxPolicy(), Label() (+72 more)
+### Community 135 - "publish-traces.mjs"
+Cohesion: 0.06
+Nodes (52): RunTraceProps, COMPARED_FIELDS, FidelityProblem, FidelityReport, format(), lastAggregate(), ENTRY, GOOD_FILES (+44 more)
 
 ### Community 137 - "Trailkit — a branded MDX system for trail guides"
 Cohesion: 0.07
@@ -1736,7 +1958,7 @@ Nodes (91): ARM_LENGTH, ARM_N, ARM_U, armRing(), at(), at16, at28, back (+83 mor
 
 ### Community 139 - "vsepr.ts"
 Cohesion: 0.15
-Nodes (33): add(), angleBetween(), c2vEnergy(), c2vMinimum(), clampLonePairs(), cross(), degrees(), DESCENT_STEP (+25 more)
+Nodes (34): linspace(), add(), angleBetween(), c2vEnergy(), c2vMinimum(), clampLonePairs(), cross(), degrees() (+26 more)
 
 ### Community 140 - "bode-plotter.ts"
 Cohesion: 0.33
@@ -1754,25 +1976,25 @@ Nodes (17): ADDITIONAL_STUDIES, ancestors(), arrow(), attentionWeights(), axes()
 Cohesion: 0.33
 Nodes (4): controls, createRenderer(), defaults, pidTuner
 
-### Community 144 - "lab-canvas.tsx"
-Cohesion: 0.10
-Nodes (27): generateMetadata(), Controls(), Props, EffectCanvas(), loop(), paintStatic(), size(), start() (+19 more)
+### Community 144 - "ControlSpec"
+Cohesion: 0.09
+Nodes (19): controls, cosmicExpansion, defaults, MODE_PRESETS, controls, defaults, LogisticBifurcation, PURPLE (+11 more)
 
-### Community 145 - "bench-ref.ts"
-Cohesion: 0.11
-Nodes (26): generateMetadata(), RelatedRunRow(), RelatedRunsPanel(), EventText(), BENCH_REF_SCHEME, BenchRef, BenchRefMissCode, BenchRefParseCode (+18 more)
+### Community 145 - "models/supercoiling.ts"
+Cohesion: 0.07
+Nodes (63): curves(), CurveSample, signed(), SupercoilingDiagram(), GRADUATE_STUDIES, frameFor(), lesson, stills (+55 more)
 
 ### Community 146 - "embedding-space.tsx"
-Cohesion: 0.47
-Nodes (5): dist(), EmbeddingSpace(), idx(), Word, WORDS
+Cohesion: 0.38
+Nodes (6): dist(), EmbeddingSpace(), idx(), Word, WORDS, EmbeddingSpace
 
 ### Community 147 - "ActionMenu"
 Cohesion: 0.11
 Nodes (17): ActionMenu(), close(), closeMenu(), onKeyDown(), onMenuKeyDown(), onPointerDown(), openMenu(), requestOpen() (+9 more)
 
 ### Community 148 - "lab/registry.ts"
-Cohesion: 0.07
-Nodes (36): alt, contentType, dynamic, Image(), size, dynamic, GET(), normaliseTopic() (+28 more)
+Cohesion: 0.08
+Nodes (32): generateMetadata(), normaliseTopic(), RelatedLabs(), Controls(), Props, specs, EffectPlayground(), EffectPlaygroundInner() (+24 more)
 
 ### Community 149 - "0001 — The sweep hang"
 Cohesion: 0.40
@@ -1799,8 +2021,8 @@ Cohesion: 0.50
 Nodes (4): cost(), models, results, seed
 
 ### Community 157 - "x-axis.tsx"
-Cohesion: 0.11
-Nodes (30): BarXAxisInner, BarXAxisLabel(), BarXAxisLabelProps, BarXAxisProps, selectTooltipData(), ChartLabelCount, resolveResponsiveChartLabelCount(), ResponsiveChartLabelCount (+22 more)
+Cohesion: 0.16
+Nodes (22): selectTooltipData(), allIndexLayouts(), appendProjectionTailTicks(), AxisTick, binomial(), buildDataAlignedTicks(), buildDomainTicks(), composePositiveSum() (+14 more)
 
 ### Community 159 - "layering.test.ts"
 Cohesion: 0.11
@@ -1816,7 +2038,7 @@ Nodes (3): env, key, [slug, scene]
 
 ### Community 162 - "spot-plate/rig.ts"
 Cohesion: 0.04
-Nodes (82): rings(), along(), BLADE, bladeAt(), BladePose, fanOf(), LEAD, place() (+74 more)
+Nodes (100): atTop(), cache, concaveRuns(), ease(), GlassShape, Glint, glintsOf(), Grid (+92 more)
 
 ### Community 167 - "spacetime-curvature.ts"
 Cohesion: 0.29
@@ -1832,7 +2054,7 @@ Nodes (5): DeploymentTests, hostname(), inspect(), NoRedirect, validate()
 
 ### Community 170 - "renderOgCard"
 Cohesion: 0.05
-Nodes (51): alt, contentType, dynamic, Image(), size, alt, contentType, dynamic (+43 more)
+Nodes (58): alt, contentType, dynamic, Image(), size, alt, contentType, dynamic (+50 more)
 
 ### Community 173 - "iso-kit.ts"
 Cohesion: 0.04
@@ -1859,8 +2081,8 @@ Cohesion: 0.25
 Nodes (7): Decision (2026-08-17), Method, Reproducing, Result, Scorer/display prelude parity — measurement, The divergence being measured, What this does and does not establish
 
 ### Community 182 - "Writing Blog Posts"
-Cohesion: 0.10
-Nodes (21): Adding a new MDX component (when the existing set isn't enough), Adjacent content, Bespoke interactive components, Build, preview, deploy, Commissioning a post, Common mistakes, Desk house angles, Editorial MDX Palette (for enhanced readability) (+13 more)
+Cohesion: 0.05
+Nodes (42): 10. Deployment, 1. Build and serve, 2. Component presence and count, 3. Data / labeling accuracy, 4. Interactive behaviour, 5. Performance sanity, 6. Cross-theme verification, 7. LLM-readable .md sibling (+34 more)
 
 ### Community 183 - "Executable scoring: measured impact on the stored records"
 Cohesion: 0.25
@@ -1894,9 +2116,9 @@ Nodes (17): Self-Review (completed during plan authoring), Task 0: Confirm basel
 Cohesion: 0.11
 Nodes (17): AC analysis (`ac.ts`, `complex-solver.ts`), Architecture, Circuit Simulator — Rich Build Design, Current State (baseline), Data model (`types.ts`), Device models, Goal, Layout & responsiveness (+9 more)
 
-### Community 191 - "cosmic-expansion.ts"
-Cohesion: 0.29
-Nodes (4): controls, cosmicExpansion, defaults, MODE_PRESETS
+### Community 191 - "lessons/intermediate-axis.ts"
+Cohesion: 0.07
+Nodes (60): AXIS_COLOUR, AXIS_NAME, formatAngle(), IntermediateAxisDiagram(), TILT_MAX, AXIS_COLOUR, AXIS_WORD, axisOf() (+52 more)
 
 ### Community 192 - "getting-started-with-tekton/index.md"
 Cohesion: 0.11
@@ -1979,15 +2201,15 @@ Cohesion: 0.14
 Nodes (13): 1. create kubernetes cluster, 2. deploy demo application, 3. allow ingress to application, 4. troubleshooting, 5. hot-reloading, 6. Remote staging deployment, Configuration Management, Developer Experience (+5 more)
 
 ### Community 212 - "knowledge-console.tsx"
-Cohesion: 0.07
-Nodes (30): Props, SpringButton(), Props, SpringSwitch(), isHub(), KIND_COLOR, KINDS, KnowledgeConsole() (+22 more)
+Cohesion: 0.08
+Nodes (28): Props, SpringButton(), Props, SpringSwitch(), isHub(), KIND_COLOR, KINDS, KnowledgeConsole() (+20 more)
 
 ### Community 213 - "Local Deployment"
 Cohesion: 0.15
 Nodes (12): 1. create kubernetes cluster, 2. deploy demo application, 3. allow ingress to application, 4. troubleshooting, 5. hot-reloading, 6. Remote staging deployment, Configuration Management, Developer Experience (+4 more)
 
 ### Community 229 - "settled.ts"
-Cohesion: 0.25
+Cohesion: 0.24
 Nodes (4): collectionEvidence(), screenshotEvidence(), gotoSettled(), waitForSettled()
 
 ### Community 239 - "category-nav.tsx"
@@ -2058,9 +2280,9 @@ Nodes (11): A bit that forgets two ways at once, Below threshold: more qubits, f
 Cohesion: 0.18
 Nodes (10): Auth separation (keep the two explicit), CLI vs MCP, CRITICAL gotcha — close stdin, Feed geo + context into the prompt, Orchestrating an agentic child CLI for image classification, Reading repo TypeScript data from a plain Node tool, Review-then-write is non-negotiable, Strict-JSON contract (+2 more)
 
-### Community 256 - "Validation / sanity checklist"
-Cohesion: 0.18
-Nodes (11): 10. Deployment, 1. Build and serve, 2. Component presence and count, 3. Data / labeling accuracy, 4. Interactive behaviour, 5. Performance sanity, 6. Cross-theme verification, 7. LLM-readable .md sibling (+3 more)
+### Community 256 - "lessons/jahn-teller.ts"
+Cohesion: 0.07
+Nodes (58): fixed(), JahnTellerDiagram(), phaseLabel(), plotPoints(), clipRadius(), CLOSE_REACH, lesson, OUTER_CONE_RANGE (+50 more)
 
 ### Community 257 - "a-transformer-reads-everything-at-once/index.mdx"
 Cohesion: 0.18
@@ -2092,7 +2314,7 @@ Nodes (10): 1. Taxonomy, 2. Universe-Scale simulator (centrepiece, circuit-sim-c
 
 ### Community 264 - "test-rig/rig.ts"
 Cohesion: 0.04
-Nodes (70): StretchArt(), TestRigFigure(), apply(), clamp(), ease(), Hand, Nodes, Props (+62 more)
+Nodes (73): apply(), clamp(), ease(), Hand, Nodes, Props, RESTING_TEXT, restShown() (+65 more)
 
 ### Community 265 - "a-neural-net-learns-a-shape/index.md"
 Cohesion: 0.18
@@ -2126,9 +2348,9 @@ Nodes (10): A speculative step further (this part is mine, not the literature's)
 Cohesion: 0.18
 Nodes (10): A verifier turns a guesser into a searcher, Chain of thought is a scratchpad, Key takeaways, Reading further, Recap, Sample many paths, and let them vote, Teaching the model to think, The inference-time scaling law (+2 more)
 
-### Community 273 - "pattern-preset.tsx"
-Cohesion: 0.10
-Nodes (26): Background(), BackgroundPatternLayer(), BackgroundPatternLayerProps, BackgroundPatternPreset, BackgroundProps, clampFadeLength(), fadeMaskStops(), isCirclePattern() (+18 more)
+### Community 273 - "bar-squares.tsx"
+Cohesion: 0.06
+Nodes (46): Background(), BackgroundPatternLayer(), BackgroundPatternLayerProps, BackgroundPatternPreset, BackgroundProps, clampFadeLength(), fadeMaskStops(), AnimatedBar() (+38 more)
 
 ### Community 274 - "TODO.md"
 Cohesion: 0.14
@@ -2139,12 +2361,12 @@ Cohesion: 0.20
 Nodes (10): Diagram accuracy — verifying interactive components, Pattern: color legend / swatches don't match the diagrams, Pattern: cursor / marker doesn't ride the trace, Pattern: mathematical correctness, Pattern: `mdx-components.tsx` gets broken by overlapping patches, Pattern: ring buffer trails, Pattern: scroll/TOC jank on dense pages, Pattern: simulation doesn't reset on parameter change (+2 more)
 
 ### Community 276 - "mode-collapse-strip.tsx"
-Cohesion: 0.40
-Nodes (9): Draw, gaussian(), makeDraws(), mixturePdf(), ModeCollapseStrip(), mulberry32(), normalPdf(), peakDensity() (+1 more)
+Cohesion: 0.35
+Nodes (10): ModeCollapseStrip, Draw, gaussian(), makeDraws(), mixturePdf(), ModeCollapseStrip(), mulberry32(), normalPdf() (+2 more)
 
 ### Community 277 - "build.ts"
-Cohesion: 0.08
-Nodes (59): BuildCache, buildKnowledgeSnapshot(), BuildResult, CacheState, cacheStates, checkAliases(), evidence(), fail() (+51 more)
+Cohesion: 0.07
+Nodes (42): BuildCache, BuildResult, CacheState, cacheStates, Fragment, sourceUrl(), alias(), aliasFile (+34 more)
 
 ### Community 278 - "cs-algorithms/manifest.json"
 Cohesion: 0.20
@@ -2578,9 +2800,9 @@ Nodes (7): Key takeaways, Reading further, Recap, The delay is the villain, The 
 Cohesion: 0.25
 Nodes (8): P2 — Plugin system (implemented 2026-08-16, future work), [x] 33. Plugin system core (SHIPPED), [x] 34. Plugin authoring guide + template generator (SHIPPED), [x] 35. Plugin-provided runners (new providers as plugins), [x] 36. Plugin prompt overrides (per-task sandbox contract), [x] 37. Plugin bundle selection in sweep profiles, [x] 38. Community plugin hosting + validation, [x] 39. Benchmark data as an MCP server
 
-### Community 386 - "kolibri/page.tsx"
-Cohesion: 0.08
-Nodes (29): KolibriStudyPage(), metadata, ChapterActions(), markReviewedNow(), MicroScroller(), ChapterProgress, EMPTY, ensureStorageListener() (+21 more)
+### Community 386 - "spot-plate/geometry.ts"
+Cohesion: 0.07
+Nodes (40): rings(), BASE_SCREWS, clean(), DECK_SCREWS, FEET, knurl(), line(), lines() (+32 more)
 
 ### Community 388 - "benebsworth.com"
 Cohesion: 0.22
@@ -2690,9 +2912,9 @@ Nodes (6): Compiled output, Input types: many ways to render the same data, Key 
 Cohesion: 0.06
 Nodes (57): slab(), attrs(), axesAt(), axisVector(), AZIMUTH, circleRing(), convexHull(), cylinder() (+49 more)
 
-### Community 415 - "loaders.ts"
-Cohesion: 0.10
-Nodes (29): CameraView, project(), SpatialFallback(), Renderable, SceneApi, SpatialScene(), SPATIAL_DESK_LABEL, SpatialWorkbench() (+21 more)
+### Community 415 - "maths.ts"
+Cohesion: 0.11
+Nodes (27): complexRoots, continuedRoot(), cross(), dot(), mathsLessons, mul(), parallelTransport, rootPoint() (+19 more)
 
 ### Community 416 - "gateway-tasks/manifest.json"
 Cohesion: 0.20
@@ -2702,13 +2924,13 @@ Nodes (9): capabilities, description, id, checks, demos, tasks, name, tasks (+1 
 Cohesion: 0.67
 Nodes (3): P3 — Architecture guards (graph-analysis additions), [x] 17. Dependency-layering guard test, [x] 18. Sweep resume from event-log checkpoints
 
-### Community 418 - "Authoring workflow — research, discover, build"
-Cohesion: 0.33
-Nodes (6): Authoring workflow — research, discover, build, Phase 1: Discover — what's worth writing?, Phase 2: Research — what's the canonical source?, Phase 3: Build — write the post, Phase 4: Verify — does it actually work?, What makes a post engaging (insight, not just content)
+### Community 418 - "packet-annotations.tsx"
+Cohesion: 0.11
+Nodes (29): FigureExplorer(), figures, addAnnotation(), EMPTY, ensureStorageListener(), listeners, read(), removeAnnotation() (+21 more)
 
-### Community 419 - "markdown.ts"
-Cohesion: 0.09
-Nodes (28): dynamic, escapeHtml(), GET(), dynamic, GET(), collectGloss(), eqRefOf(), figRefOf() (+20 more)
+### Community 419 - "exports.test.ts"
+Cohesion: 0.29
+Nodes (6): dynamic, escapeHtml(), GET(), dynamic, GET(), Kolibri self-test
 
 ### Community 421 - "delta-rule-linear-attention/index.mdx"
 Cohesion: 0.33
@@ -2751,8 +2973,8 @@ Cohesion: 0.20
 Nodes (9): capabilities, description, id, checks, demos, tasks, name, tasks (+1 more)
 
 ### Community 431 - "kv-quant-dial.tsx"
-Cohesion: 0.36
-Nodes (6): BASE, hadamard16(), KvQuantDial(), quantise(), QuantResult, rotate()
+Cohesion: 0.31
+Nodes (7): BASE, hadamard16(), KvQuantDial(), quantise(), QuantResult, rotate(), KvQuantDial
 
 ### Community 432 - "black-hole.mdx"
 Cohesion: 0.40
@@ -2886,9 +3108,9 @@ Nodes (4): Architecture, Deploy, Deploy benebsworth.com, Rollback / dormant AWS
 Cohesion: 0.40
 Nodes (4): Key takeaways, Non-optimal solution, Optimization through memoization, structured input - further optimisations
 
-### Community 465 - "Voice & house style"
-Cohesion: 0.50
-Nodes (4): Prose validation and anti-AI review, Punctuation & rhythm — the em-dash tell, The author's voice (the pre-AI profile), Voice & house style
+### Community 465 - "generative-svg/registry.ts"
+Cohesion: 0.12
+Nodes (20): selected(), source(), Study, LISSAJOUS_EXAMPLE, STUDY_REGISTRY, area(), cross(), settings (+12 more)
 
 ### Community 466 - "istio-patterns/index.mdx"
 Cohesion: 0.50
@@ -3010,13 +3232,13 @@ Nodes (25): associatedLegendre(), BOHR_PM, densityCage(), effectiveNumbers(), en
 Cohesion: 0.17
 Nodes (23): add(), cap(), circle(), clamp(), dailyInsolation(), dayLength(), degrees(), distanceRatio() (+15 more)
 
-### Community 498 - "k-means.ts"
-Cohesion: 0.22
-Nodes (4): controls, defaults, KMeans, PALETTE
+### Community 498 - "Long-Term Memory: Study Packet"
+Cohesion: 0.09
+Nodes (22): Answer key, Audio overview, → Ben's world, Choose when to retrieve and what to search, Combine retrieval rankings without losing evidence identity, Connect associative search with maintained state, Evaluate memory from write through final decision, From the book (+14 more)
 
-### Community 499 - "kv-ablation-ledger.tsx"
-Cohesion: 0.29
-Nodes (5): GROUPS, Row, ROWS, Verdict, VERDICT_COLOR
+### Community 499 - "Tool Calling: Study Packet"
+Cohesion: 0.09
+Nodes (22): A tool call is a proposal until the runtime dispatches it, Answer key, Audio overview, → Ben's world, Bind a write to the revision the agent inspected, Choose tool scope and catalog size by testing whole repairs, Discover a tool, identify its server, then authorize the call, Drain the process continuously and select what the model sees (+14 more)
 
 ### Community 508 - "distributed-systems/manifest.json"
 Cohesion: 0.20
@@ -3024,35 +3246,35 @@ Nodes (9): brief, canvasUrl, category, completedAt, id, items, label, runId (+1 
 
 ### Community 509 - "study-chart.tsx"
 Cohesion: 0.04
-Nodes (52): StudyChartFigure, Bar(), BarYAxis(), BarYAxisInner, BarYAxisLabel(), BarYAxisLabelProps, BarYAxisProps, ChartTooltip() (+44 more)
+Nodes (49): Bar(), BarChart(), BarChartLoadingProps, EMPTY_DATA, BarColumnTrackInner, BarXAxis(), BarXAxisInner, BarXAxisLabel() (+41 more)
 
 ### Community 517 - "physics-quantum/manifest.json"
 Cohesion: 0.20
 Nodes (9): brief, canvasUrl, category, completedAt, id, items, label, runId (+1 more)
 
 ### Community 518 - "editorial-system/page.tsx"
-Cohesion: 0.06
-Nodes (45): metadata, FolioArchiveHeading(), AnnotatedBlock(), AnnotationTarget(), MarginNote(), NoteProps, TargetProps, connectorPath() (+37 more)
+Cohesion: 0.05
+Nodes (51): metadata, FolioDemo(), fields, TargetStudy(), FolioArchiveHeading(), RangeSlider(), RangeSliderProps, AnnotatedBlock() (+43 more)
 
 ### Community 519 - "rf-electronics/manifest.json"
 Cohesion: 0.20
 Nodes (9): brief, canvasUrl, category, completedAt, id, items, label, runId (+1 more)
 
-### Community 520 - "llm-benchmark/registry.ts"
+### Community 520 - "Sandboxes: Study Packet"
 Cohesion: 0.09
-Nodes (29): absoluteUrl(), dynamic, page(), sitemap(), SitemapEntry, CategoryGrid(), harnessSuitePath(), BENCHMARK_BASE_PATH (+21 more)
+Nodes (22): Account for setup and ongoing mediation separately, Answer key, Audio overview, Authorize the connection, the operation, and the payload, → Ben's world, Choose the isolation boundary from the workload's interface, From the book, Glossary (+14 more)
 
 ### Community 521 - "lathe.mjs"
 Cohesion: 0.11
-Nodes (61): cameraOf(), coil(), depthOf(), iso(), pathOf(), sideArc(), sideRing(), angleToward() (+53 more)
+Nodes (63): cameraOf(), coil(), depthOf(), iso(), pathOf(), sideArc(), sideRing(), angleToward() (+55 more)
 
 ### Community 522 - "lagrange-points.ts"
 Cohesion: 0.16
 Nodes (21): acceleration(), collinearPoints(), contourPolylines(), effectivePotential(), gridAxis(), hillRadius(), integrateTrajectory(), jacobiConstant() (+13 more)
 
-### Community 523 - "llm-benchmark/types.ts"
-Cohesion: 0.06
-Nodes (39): costFromUsage(), safe(), summarizeUsage(), free, model, ./generate, estimateCost(), RunBenchmarkOptions (+31 more)
+### Community 523 - "lab/types.ts"
+Cohesion: 0.13
+Nodes (15): Props, controls, defaults, hexToRgb(), layerColor(), LayerState, spirographRose, controls (+7 more)
 
 ### Community 524 - "Guided notes"
 Cohesion: 0.10
@@ -3063,12 +3285,12 @@ Cohesion: 0.22
 Nodes (18): car(), drag(), frame(), hold(), lighthouseOrbit, lighthouseReset, lighthouseRotation, racerAcceleration (+10 more)
 
 ### Community 526 - "ffn-step.tsx"
-Cohesion: 0.43
-Nodes (4): barFill(), FfnStep(), w1(), w2()
+Cohesion: 0.36
+Nodes (5): barFill(), FfnStep(), w1(), w2(), FfnStep
 
 ### Community 527 - "spatial/types.ts"
-Cohesion: 0.07
-Nodes (51): arrayFactor(), circle(), coaxFields(), engineeringLessons, gratingDirections(), phasedArray, poynting, rotating (+43 more)
+Cohesion: 0.04
+Nodes (94): CurveDiagram(), curveDiagramStills, Handle(), Props, Pulse(), project(), SpatialFallback(), Renderable (+86 more)
 
 ### Community 528 - "dna-grooves.ts"
 Cohesion: 0.20
@@ -3090,9 +3312,9 @@ Nodes (53): cable(), argv, BACK, backSvg, BENCH, body, digit(), FINGER_Y (+45 mo
 Cohesion: 0.28
 Nodes (14): ASSET_ATTRIBUTES, checkBlogAssets(), collectAssetReferences(), gitChangedFiles(), gitTrackedFiles(), inspectPath(), isPublished(), issue() (+6 more)
 
-### Community 533 - ".agents/skills/blog/SKILL.md"
-Cohesion: 0.29
-Nodes (3): Blog invocation, Examples, Verified host basis
+### Community 533 - "lab-visuals.md"
+Cohesion: 0.07
+Nodes (21): Blog invocation, Examples, Verified host basis, Choose the view that reveals the answer, Connect the working parts, Designing an experiment and its companion essay, Graduate-level experiments, Review the inference (+13 more)
 
 ### Community 534 - "haptics.ts"
 Cohesion: 0.14
@@ -3100,11 +3322,11 @@ Nodes (10): DPad(), Slider(), canVibrate(), crosses(), Haptic, hasSwitch(), patt
 
 ### Community 535 - "turn-build.mjs"
 Cohesion: 0.07
-Nodes (49): attrs(), build(), closest(), convexOrThrow(), dotsMarkup(), esc(), fine(), finePath() (+41 more)
+Nodes (48): attrs(), build(), closest(), convexOrThrow(), dotsMarkup(), esc(), fine(), finePath() (+40 more)
 
-### Community 536 - "pattern-parquet-levy.test.ts"
-Cohesion: 0.06
-Nodes (33): Point, HEX_VERTICES, integerIn(), levyLacePath(), levyLacePolygon(), PATTERN_PARQUET_LEVY, RhombilleEdge, RhombilleFace (+25 more)
+### Community 536 - "pattern-rolling-tiles.test.ts"
+Cohesion: 0.12
+Nodes (16): rhombilleParquet(), dragonFoldLattice(), dragonFoldPath(), EPITROCHOID_PEN_OFFSETS, EPITROCHOID_RATIOS, EPITROCHOID_SEGMENTS, epitrochoidCrown(), gcd() (+8 more)
 
 ### Community 537 - "memory-chip-knowledge-graph.ts"
 Cohesion: 0.13
@@ -3150,9 +3372,9 @@ Nodes (10): How the work ran, Key takeaways, Measure before you optimise, then m
 Cohesion: 0.20
 Nodes (9): A lens the size of a planet, Lehmann's faint arrivals inside the ring, Numbers for a planet you cannot drill, Rays bend because the Earth gets faster with depth, Reading further, Shear waves simply stop, The liquid core bends P waves the wrong way, What to try first (+1 more)
 
-### Community 549 - "Remote blog drafts and publication"
-Cohesion: 0.15
-Nodes (10): Cuttlefish is an execution choice, not a YAML label, Draft and review, Explicit release, Integration status at 24 October 2026, Remote blog drafts and publication, Supported path, Credential-free blog Build Output validation, Exact source and explicit public profile (+2 more)
+### Community 549 - "Vercel previews built in GitHub Actions"
+Cohesion: 0.10
+Nodes (17): Cuttlefish is an execution choice, not a YAML label, Draft and review, Explicit release, Integration status at 24 October 2026, Remote blog drafts and publication, Supported path, Credential-free blog Build Output validation, Exact source and explicit public profile (+9 more)
 
 ### Community 550 - "beating-splash-on-an-m5-max/index.mdx"
 Cohesion: 0.20
@@ -3318,9 +3540,9 @@ Nodes (7): A beam built from agreement, Add the arrows, Key takeaways, Make the 
 Cohesion: 0.25
 Nodes (7): Key takeaways, Reading further, Spin under two bulges, Subtract the pull at the centre, The shape of the equilibrium ocean, What the equilibrium tide is not, Why you get two highs a day, and why they are not equal
 
-### Community 592 - "Blog from a seed"
-Cohesion: 0.29
-Nodes (7): Blog from a seed, First establish the brief, Invocation and arguments, Remote handoff, Research, write and illustrate, Route by the actual work, Verify and hand off
+### Community 592 - "Introduction: Study Packet"
+Cohesion: 0.09
+Nodes (21): Answer key, Audio overview, → Ben's world, Build the repair system in dependency order, Calculate how success compounds across unchecked turns, Charge every attempt to the accepted repairs, Count the input resent on each turn, Enforce the bounds and verify the repair (+13 more)
 
 ### Community 593 - "self-attention.ts"
 Cohesion: 0.29
@@ -3358,9 +3580,9 @@ Nodes (18): AI engineering as a discipline, Ben's world, Book organization + fal
 Cohesion: 0.67
 Nodes (3): P1 — Security and integrity, [x] 4. Credential scrub for CLI spawns, [x] 5. Results invariants verification (anti-regression)
 
-### Community 602 - "Vercel previews built in GitHub Actions"
-Cohesion: 0.29
-Nodes (7): Current source configuration, Editorial preview lane, Failure and rollback, Focused checks, Legacy opt-in preview workflow, Preserve the existing release boundaries, Vercel previews built in GitHub Actions
+### Community 602 - "The Foundation Model: Study Packet"
+Cohesion: 0.09
+Nodes (21): A model proposes the read and the runtime performs it, A small output can dominate inference time, Answer key, Audio overview, → Ben's world, Compare accepted repairs under the same deadline, Each generated token changes what comes next, Follow the evidence from generation to acceptance (+13 more)
 
 ### Community 603 - "memory-chip-ecosystem.ts"
 Cohesion: 0.13
@@ -3452,7 +3674,7 @@ Nodes (3): Astra extra high and Devin SWE-2, New tasks and checks, Reproduce
 
 ### Community 634 - "model.ts"
 Cohesion: 0.11
-Nodes (33): ARTISTIC_NATURE, branch(), etch(), fill(), moth(), registry, ARTISTIC_PAPER_INK, fill() (+25 more)
+Nodes (34): ARTISTIC_NATURE, branch(), etch(), fill(), moth(), registry, ARTISTIC_PAPER_INK, fill() (+26 more)
 
 ### Community 635 - "validate"
 Cohesion: 0.26
@@ -3467,8 +3689,8 @@ Cohesion: 0.18
 Nodes (10): Additional evidence, not yet fixed, Bounded correction and confirmation, Confirmed implementation defects, Editorial alignment critique — 28 October 2026, Next composition batch, Preserve, Prioritised findings, Review outcomes (+2 more)
 
 ### Community 639 - "band.tsx"
-Cohesion: 0.07
-Nodes (47): Band(), BandFillType, BandProps, BandStrokeProps, bandAreaPath(), bandDataSignature(), bandEdgePath(), BandEdgePolylines (+39 more)
+Cohesion: 0.06
+Nodes (48): Band(), BandFillType, BandProps, BandStrokeProps, bandAreaPath(), bandDataSignature(), bandEdgePath(), BandEdgePolylines (+40 more)
 
 ### Community 640 - "authorize"
 Cohesion: 0.29
@@ -3479,8 +3701,8 @@ Cohesion: 0.11
 Nodes (17): audio(), burst(), context(), enabled, installSound(), keyVoice(), listeners, play() (+9 more)
 
 ### Community 645 - "source-view-v2.ts"
-Cohesion: 0.10
-Nodes (36): SOURCE_PROVIDER, DescriptorAction, hostGuard, HostIdentity, HostResolution, KnowledgeNode, choiceError(), context() (+28 more)
+Cohesion: 0.06
+Nodes (64): KnowledgeGraph, BridgeReport, SOURCE_PROVIDER, actionNodeDescriptor(), buildHostHref(), DescriptorAction, hasControl(), historyPlan() (+56 more)
 
 ### Community 646 - "Blog development checkpoint"
 Cohesion: 0.15
@@ -3491,8 +3713,8 @@ Cohesion: 0.22
 Nodes (9): Blog development, Implement and verify, Pick one coherent slice, Present decisions at real stages, Preserve this blog's identity, Recover before implementing, Run the feedback layers honestly, Solidify the win (+1 more)
 
 ### Community 648 - "token-sampler.tsx"
-Cohesion: 0.09
-Nodes (27): applyTopK(), applyTopP(), CANDIDATES, LOGITS, sampleDistribution(), sampleIndex(), softmaxTemp(), STEM (+19 more)
+Cohesion: 0.05
+Nodes (52): countPop(), GameOfLife(), idx(), Palette, PatternName, PATTERNS, randomGrid(), reducedMotion() (+44 more)
 
 ### Community 649 - "Editorial reading-surface rollout"
 Cohesion: 0.22
@@ -3534,9 +3756,9 @@ Nodes (42): assets, base_revision, batch, branch, browser_acceptance, complete, 
 Cohesion: 0.05
 Nodes (37): Alternatives rejected for repetition, BSM-20261117 — subject motif gap map, Evidence and scope, Exact source associations, Existing category coverage, Ownership, preservation and review limits, Semantic boundaries, The four selected subject gaps (+29 more)
 
-### Community 659 - "spot-plate/live.tsx"
-Cohesion: 0.08
-Nodes (37): LiquidArt(), GlassShape, RowShape, FanPose, SpotPlateFigure(), apply(), BladeNodes, emptyBlade() (+29 more)
+### Community 659 - "Test-Time Compute: Study Packet"
+Cohesion: 0.09
+Nodes (21): Account for the noise that wins a ranking, Answer key, Audio overview, → Ben's world, Choose an operating point under a 75-second deadline, From the book, Glossary, Key equations (+13 more)
 
 ### Community 660 - "Reference-led visual review"
 Cohesion: 0.29
@@ -3560,7 +3782,7 @@ Nodes (5): Durable cycle checkpoint, Dependency installation, Recovery and build
 
 ### Community 665 - "theme-provider.test.tsx"
 Cohesion: 0.17
-Nodes (6): Reader(), ThemeProvider(), THEME_SCRIPT, DARK_QUERY, THEME_STORAGE_KEY, ThemeSync()
+Nodes (6): Reader(), THEME_SCRIPT, DARK_QUERY, subscribeTheme(), THEME_STORAGE_KEY, ThemeSync()
 
 ### Community 666 - "install.ts"
 Cohesion: 0.22
@@ -3569,6 +3791,10 @@ Nodes (11): Hardware(), copied, installBlockCaret(), installHaptics(), installIn
 ### Community 667 - "Hike photo annotator — Gemini-driven classify + geo-place + write-back"
 Cohesion: 0.12
 Nodes (15): 10. Open questions for the plan stage, 1. Problem & goal, 2. Ground truth (from the scan), 3. Decisions (locked), 4. Architecture, 5. Data flow, 6. Auth, 7. Error handling (+7 more)
+
+### Community 668 - "Context Engineering: Study Packet"
+Cohesion: 0.09
+Nodes (21): Answer key, Audio overview, Audit the record before it replaces active history, → Ben's world, Budget the next repair decision, Choose by cost per accepted repair, Compact for the next action and leave room to grow, Context Engineering: Study Packet (+13 more)
 
 ### Community 669 - "Folio uplift — actionable backlog"
 Cohesion: 0.33
@@ -3591,8 +3817,8 @@ Cohesion: 0.05
 Nodes (39): artworks, baseline, batch_id, branch, concept_count, created_date, accent, ink (+31 more)
 
 ### Community 674 - "export-knowledge-integration.mts"
-Cohesion: 0.13
-Nodes (14): contrast(), css, luminance(), value(), args, cases, destination, files (+6 more)
+Cohesion: 0.17
+Nodes (11): value(), args, cases, destination, files, fixtures, hostRevision, options (+3 more)
 
 ### Community 676 - "Editorial previews built and published in CI"
 Cohesion: 0.40
@@ -3611,8 +3837,8 @@ Cohesion: 0.50
 Nodes (3): Add a generated asset, Reuse, Reuse and extend editorial artwork
 
 ### Community 681 - "turn-audit.mjs"
-Cohesion: 0.11
-Nodes (35): frameOf(), apply(), areaOfPath(), back(), clipArea(), continuity(), convexHull(), EYE (+27 more)
+Cohesion: 0.10
+Nodes (36): frameOf(), apply(), areaOfPath(), back(), clipArea(), continuity(), convexHull(), EYE (+28 more)
 
 ### Community 682 - "Personal folio extension, 4 November 2026"
 Cohesion: 0.40
@@ -3638,41 +3864,45 @@ Nodes (34): Attention and long context, → Ben's world, Figure guide, Follow on
 Cohesion: 0.05
 Nodes (36): 10. A serial request takes 250 µs. A projection consumes 150 µs of that baseline and is made 3 times faster. All other work stays fixed. Calculate the new request time, end-to-end speedup and maximum speedup if that projection became instantaneous., 11. An FP16 weight tile is 128 × 128, its FP16 input tile is 128 × 32, and its FP32 accumulator is 128 × 32. How many KiB are live with one set of tiles? Can a second weight and input tile coexist with a further 1 KiB of workspace in a 96 KiB local store?, 1. A layer-normalization kernel has intensity 4 FLOP/byte on a device with 1.5 TB/s memory bandwidth and a compatible 312 TFLOP/s compute peak. What is its simple roofline rate ceiling?, 2. A batch-one decoder fits entirely in device memory but still spends most of its token time streaming weights. Which distinction best explains this?, 3. For $Y_{ij}=\sum_k W_{ik}X_{kj}$, which loop can reuse a locally held weight $W_{ik}$ without changing it?, 4. A model has 50% zeros scattered across a weight tensor. When can an advertised 2:4 sparse matrix path exploit it?, 5. A projection uses a matrix unit, but a normalization operation does not. What should you check before calling that normalization a CPU fallback?, 6. A phone CPU, GPU and NPU share physical memory. Which cost can still remain when moving a model between them? (+28 more)
 
+### Community 693 - "KV Cache Management: Study Packet"
+Cohesion: 0.09
+Nodes (21): A prefix hit must be compatible, available, and permitted, Answer key, Audio overview, → Ben's world, Branch capacity depends on how much state stays shared, Chunked prefill gives active streams more opportunities to decode, Context length sets the resident footprint, Diagnose the pressure before changing the cache (+13 more)
+
 ### Community 694 - "MLSys book study loop"
-Cohesion: 0.13
-Nodes (15): Author a full chapter, Drafting individual worked sections on a token budget, Generated artifacts, Invocation, Layout, MLSys book study loop, Packet verification checklist, Phase 1 — PACKET (+7 more)
+Cohesion: 0.12
+Nodes (16): Author a full chapter, Drafting individual worked sections on a token budget, Engine orchestration gotchas (burned across vol3/01–04), Generated artifacts, Invocation, Layout, MLSys book study loop, Packet verification checklist (+8 more)
 
 ### Community 695 - "grid.tsx"
 Cohesion: 0.18
 Nodes (19): Grid(), GridProps, hideEdgeTicks(), GridColumns(), GridColumnsProps, gridLine(), gridLinePositions(), GridLinesBaseProps (+11 more)
 
 ### Community 696 - "graph.ts"
-Cohesion: 0.21
-Nodes (13): buildKnowledgeGraph(), EdgeKind, KGEdge, KGNode, NodeKind, norm(), byId, graph (+5 more)
+Cohesion: 0.07
+Nodes (45): BLOG_ADDITIONS, LAB_ADDITIONS, documentFromBody(), extractKnowledgeBody(), ignored, inline(), loadKnowledgeDocuments(), localThumbnail() (+37 more)
 
 ### Community 701 - "Patterns the blocks leave to you"
 Cohesion: 0.15
 Nodes (12): A `createFocusRecovery` fallback, A search box over options with `createListbox`, `createRovingFocus`: `remember: false`, Focus into a field from a grid, Grid arrows with `createRovingFocus` and `move`, Patterns the blocks leave to you, Reasons the vocabulary lacks, Selection in internal state (+4 more)
 
 ### Community 703 - "turn.mjs"
-Cohesion: 0.08
-Nodes (32): T3_EB, T3_EYE, T3_LB, T3_MAT_KEYS, T3_MAT_TUBE, T3_MATERIALS, T3_ROOT, T3_SHINE (+24 more)
+Cohesion: 0.07
+Nodes (43): T3_EB, T3_EYE, T3_LB, T3_MAT_KEYS, T3_MAT_TUBE, T3_MATERIALS, T3_ROOT, T3_SHINE (+35 more)
 
 ### Community 704 - "3. Parts vocabulary, with recipes"
-Cohesion: 0.06
-Nodes (34): 10. Screens and things on faces, 11. Shaders, 1. What "crafted" means, 2. Anti-patterns, 3. Parts vocabulary, with recipes, 4. Tones, 5. Painter's order, 6. Camera and composition (+26 more)
+Cohesion: 0.14
+Nodes (14): 3. Parts vocabulary, with recipes, Base plate on feet, Coil spring around a rod (split for painter's order), Dial gauge (face up), Drawer with a pull and label holder, Knurled knob with a pointer, Lamp, probe and finger, Perforations, vents and a pulsing dot grid (+6 more)
 
 ### Community 705 - "theme-store.ts"
-Cohesion: 0.14
-Nodes (22): applyToDocument(), getServerThemeSnapshot(), getThemeSnapshot(), listeners, onStorage(), onSystemChange(), publish(), readPreference() (+14 more)
+Cohesion: 0.27
+Nodes (15): applyToDocument(), getServerThemeSnapshot(), getThemeSnapshot(), listeners, onStorage(), onSystemChange(), publish(), readPreference() (+7 more)
 
 ### Community 706 - "Grounded Forms 05: Invertebrate structures"
 Cohesion: 0.06
 Nodes (34): 01 · Stomatal gate, 02 · Root hair zone, 03 · Xylem vessel, 04 · Pollen tube, 05 · Fern sorus, 06 Coral polyp, 07 Sponge canal, 08 Bivalve hinge (+26 more)
 
-### Community 707 - "drops.ts"
-Cohesion: 0.10
-Nodes (33): atTop(), cache, concaveRuns(), ease(), Glint, glintsOf(), Grid, Hidden (+25 more)
+### Community 707 - "Agent Evaluation: Study Packet"
+Cohesion: 0.09
+Nodes (21): Agent Evaluation: Study Packet, Answer key, Audio overview, → Ben's world, Glossary, Guided notes, How the evidence composes, Key equations (+13 more)
 
 ### Community 708 - "Test it"
 Cohesion: 0.20
@@ -3681,6 +3911,10 @@ Nodes (10): A real browser, Break it on purpose, Check a pattern, Contrast, jsdo
 ### Community 709 - "batch-01/manifest.json"
 Cohesion: 0.06
 Nodes (33): all_originals, assets, base_revision, batch, browser_checks, completed_concept_count, date, default_branch (+25 more)
+
+### Community 710 - "Guided notes"
+Cohesion: 0.09
+Nodes (21): Answer key, Audio overview, → Ben's world, Count records, stored tokens, and selected target tokens, Find the failure that belongs in the weights, Give each learning use its own admission rule, Glossary, Guided notes (+13 more)
 
 ### Community 711 - "study-engine/pipeline.mjs"
 Cohesion: 0.11
@@ -3703,8 +3937,8 @@ Cohesion: 0.22
 Nodes (9): 1. Find the components, 2. Put the parts together, 3. State, 4. Forms, 5. Styles, 6. Framework rules, 7. Example, 8. Test it (+1 more)
 
 ### Community 716 - "push-button/build.mjs"
-Cohesion: 0.14
-Nodes (28): at(), BASE, body, BRIDGE, cap(), CELL, column(), COLUMNS (+20 more)
+Cohesion: 0.12
+Nodes (31): at(), BASE, body, BRIDGE, cap(), CELL, column(), COLUMNS (+23 more)
 
 ### Community 717 - "WebGL inside the drawing"
 Cohesion: 0.06
@@ -3722,9 +3956,9 @@ Nodes (8): A look inside the working environment, CI investigations with a small
 Cohesion: 0.22
 Nodes (9): Hiking viewer feedback, 5 November 2026, Hover exit and simplified controls, In-photo expand action, In-photo location action, Keep keyboard commands within the active surface, Keep the current photograph visible in its filmstrip, Location-icon arrival at the selected marker, Portrait scrolling and an always-reachable exit (+1 more)
 
-### Community 721 - "svg-art-packet.ts"
-Cohesion: 0.15
-Nodes (14): input, args, files, inputs, out, [output,fixtures], provenance, root (+6 more)
+### Community 721 - "build-photo-preview.mjs"
+Cohesion: 0.22
+Nodes (6): files, inputs, out, [output,fixtures], provenance, root
 
 ### Community 722 - "Style it"
 Cohesion: 0.25
@@ -3739,8 +3973,8 @@ Cohesion: 0.25
 Nodes (5): COLD, controls, defaults, HOT, KineticGas
 
 ### Community 725 - "dial-indicator/build.mjs"
-Cohesion: 0.12
-Nodes (27): at(), BLOCKS, body, byDepth(), CARRIAGE, D(), DIAL, fixture() (+19 more)
+Cohesion: 0.17
+Nodes (20): at(), BLOCKS, body, byDepth(), CARRIAGE, D(), DIAL, fixture() (+12 more)
 
 ### Community 726 - "build-preview.mjs"
 Cohesion: 0.25
@@ -3758,21 +3992,25 @@ Nodes (7): Build a component from @ui-sdk/core, Compose ours, Other frameworks, 
 Cohesion: 0.29
 Nodes (7): Differences from React, Elements of your own, Setup, Tag names and markup, Testing, Web components, Without a bundler
 
-### Community 732 - "eye-diagram.ts"
-Cohesion: 0.29
-Nodes (3): controls, defaults, EyeDiagram
+### Community 731 - "Guided notes"
+Cohesion: 0.09
+Nodes (21): Answer key, Audio overview, → Ben's world, Collect evidence where the learned policy can go wrong, Control example weight and isolate packed context, Decide what belongs in the weights, Give the recovery tokens the learning signal, Glossary (+13 more)
+
+### Community 732 - "Guided notes"
+Cohesion: 0.09
+Nodes (21): Answer key, Assigning credit before the final edit, Audio overview, → Ben's world, Budgeting for groups that contain both outcomes, Diagnosing lost exploration, verbose failure, and apparent recovery, From a repair update to a production decision, From a supervised checkpoint to fresh repair attempts (+13 more)
 
 ### Community 733 - "fourier-series.ts"
 Cohesion: 0.29
 Nodes (4): controls, defaults, Epicycle, fourierSeries
 
 ### Community 734 - "source-state-v2.ts"
-Cohesion: 0.14
-Nodes (25): buildSourceViewHref(), context(), decodedName(), hasControl(), HOST_KEYS, hrefParts(), initialSourceViewState(), malformedParameter() (+17 more)
+Cohesion: 0.17
+Nodes (23): readHostState(), buildSourceViewHref(), context(), decodedName(), hasControl(), HOST_KEYS, hrefParts(), initialSourceViewState() (+15 more)
 
 ### Community 735 - "knowledge-source/repository.ts"
 Cohesion: 0.17
-Nodes (28): assertImportedRegistries(), capture(), Captured, digest(), evidence(), file(), frontmatter(), identity() (+20 more)
+Nodes (29): assertImportedRegistries(), capture(), Captured, digest(), evidence(), file(), frontmatter(), identity() (+21 more)
 
 ### Community 736 - "Hiking photo discovery, local candidate"
 Cohesion: 0.29
@@ -3891,24 +4129,24 @@ Cohesion: 0.50
 Nodes (4): getForceEdgeColor(), getForceEdgeWidth(), GraphForceEdge(), hashString()
 
 ### Community 766 - "draw.tsx"
-Cohesion: 0.11
-Nodes (23): BASE_ART, BOTTLE_ART, DECK_ART, LABEL, TRAY_ART, GlassPaths, KeyMark, LegendKey (+15 more)
+Cohesion: 0.08
+Nodes (30): LiquidArt(), BASE_ART, BOTTLE_ART, DECK_ART, LABEL, TRAY_ART, StretchArt(), TestRigFigure() (+22 more)
 
 ### Community 767 - "turning-dial/live.js"
 Cohesion: 0.10
 Nodes (23): backLayer, controller, describe(), draw(), first, hold(), ignite(), paint() (+15 more)
 
 ### Community 768 - "MLSys study progress"
-Cohesion: 0.11
-Nodes (17): 2026-11-25, vol2/10 Inference: packet + media complete, 2026-11-25, vol2/11 Edge Intelligence: packet + media complete, 2026-11-26 (17), vol2/08 Fleet Orchestration: packet + media complete, 2026-11-26 (18), vol2/09 Fleet Efficiency: packet + media complete, 2026-11-26 (19), vol2/12 Operations at Scale: packet + media complete, 2026-11-26 (20), vol2/13 Security and Privacy: packet + media complete, 2026-11-26 (21), vol2/14 Robust AI: packet + media complete, 2026-11-26 (22), vol2/15 Sustainable AI: packet + media complete (+9 more)
+Cohesion: 0.06
+Nodes (33): 2026-11-25, vol2/10 Inference: packet + media complete, 2026-11-25, vol2/11 Edge Intelligence: packet + media complete, 2026-11-26 (17), vol2/08 Fleet Orchestration: packet + media complete, 2026-11-26 (18), vol2/09 Fleet Efficiency: packet + media complete, 2026-11-26 (19), vol2/12 Operations at Scale: packet + media complete, 2026-11-26 (20), vol2/13 Security and Privacy: packet + media complete, 2026-11-26 (21), vol2/14 Robust AI: packet + media complete, 2026-11-26 (22), vol2/15 Sustainable AI: packet + media complete (+25 more)
 
-### Community 769 - ".agents/skills/mlsys-study/SKILL.md"
+### Community 769 - "Chapter author’s self-critique"
+Cohesion: 0.40
+Nodes (4): Chapter author’s self-critique, Close the review, Reader checklist, Set up the read
+
+### Community 772 - "bridge.ts"
 Cohesion: 0.09
-Nodes (15): Agent notes — benebsworth.com, Interactive study diagrams, Chapter author’s self-critique, Close the review, Reader checklist, Set up the read, Comparing the Model Compression and Hardware Acceleration packets, Study renderer regression notes (+7 more)
-
-### Community 772 - "integration/repository.ts"
-Cohesion: 0.14
-Nodes (21): CURATED_TERMS, LOADED_POLICY_HASH, withCuratedTerms(), sha256(), loadIntegrationSources(), mergeFiles(), POLICIES, supplementalFiles() (+13 more)
+Nodes (56): buildKnowledgeSnapshot(), checkAliases(), evidence(), fail(), fragmentFor(), nodeNavigation(), normalizedDocument(), relation() (+48 more)
 
 ### Community 773 - "GraphEdgeRow"
 Cohesion: 0.67
@@ -3926,6 +4164,10 @@ Nodes (26): 01 · Chloroplast grana, 02 · Striated sarcomere, 03 · Chemical sy
 Cohesion: 0.07
 Nodes (26): 01 · Alveolar sac, 02 · Intestinal villus, 03 · Myelinated axon, 04 · Insect trachea, 05 · Renal nephron, 06 · Karst cavern, 07 · Oxbow cutoff, 08 · Alluvial fan (+18 more)
 
+### Community 789 - "Guided notes"
+Cohesion: 0.09
+Nodes (21): Answer key, Audio overview, → Ben's world, Bind assignments and receipts to evidence, Carry authority and revocation through every hop, Close admission, stop execution, and settle obligations, Decide whether earlier acceptance is worth the spend, Glossary (+13 more)
+
 ### Community 791 - "Grounded Forms · Set 09"
 Cohesion: 0.07
 Nodes (26): 01 · Anther section, 02 · Legume pod, 03 · Pine cone scale, 04 · Dandelion pappus, 05 · Moss capsule, 06 · Compact bone osteon, 07 · Tendon fascicle, 08 · Epidermal barrier (+18 more)
@@ -3934,13 +4176,21 @@ Nodes (26): 01 · Anther section, 02 · Legume pod, 03 · Pine cone scale, 04 ·
 Cohesion: 0.15
 Nodes (25): assemble(), author, bullets(), cell(), chapterTransferIssues(), checkDraft(), editor, findSeedSection() (+17 more)
 
+### Community 794 - "Agent Economics: Study Packet"
+Cohesion: 0.09
+Nodes (21): Accelerate the critical path, not the model, Agent Economics: Study Packet, Answer key, Audio overview, → Ben's world, Budget retries against acceptance, not against hope, Buy capacity or rent it: the break-even crossing, Cascade models, and price the gate errors (+13 more)
+
 ### Community 795 - "study-source.ts"
 Cohesion: 0.17
-Nodes (23): conceptId(), contentId(), normalizeTag(), synthetic(), captureFile(), captureSlice(), cleanLine(), fail() (+15 more)
+Nodes (22): compare(), normalizeTag(), CapturedFile, captureFile(), captureSlice(), cleanLine(), fail(), hostKey() (+14 more)
 
-### Community 798 - "host-seam.ts"
-Cohesion: 0.18
-Nodes (22): actionNodeDescriptor(), buildHostHref(), hasControl(), historyPlan(), HOST_KINDS, HostContext, HostEvent, HostState (+14 more)
+### Community 796 - "Guided notes"
+Cohesion: 0.10
+Nodes (20): A blocked action can still influence tomorrow's repair, A permitted call can cross the wrong boundary, A shared prefix cache can expose timing information, Agent Security: Study Packet, Answer key, Audio overview, Audit the boundary each defense actually enforces, Authorize the resolved action before it leaves (+12 more)
+
+### Community 798 - "Guided notes"
+Cohesion: 0.10
+Nodes (20): Agent Harness: Study Packet, Answer key, Audio overview, → Ben's world, Glossary, Guided notes, How a pause takes effect during generation, How interactive and maintenance work share model service (+12 more)
 
 ### Community 799 - "Guided notes"
 Cohesion: 0.08
@@ -3954,17 +4204,21 @@ Nodes (25): Answer key, Audio overview, → Ben's world, Book questions, Fallaci
 Cohesion: 0.08
 Nodes (25): Answer key, Audio overview, Authorized Callers Still Leak, → Ben's world, Defenses Are a Stack, Not a Product, Differential Privacy Is an Account, Not a Label, Fallacies and Pitfalls, Five Ways In at Five Lifecycle Gates (+17 more)
 
+### Community 803 - "Guided notes"
+Cohesion: 0.10
+Nodes (20): Answer key, Audio overview, → Ben's world, Durable Execution: Study Packet, Glossary, Guided notes, How a replacement worker earns the right to continue, How checkpoints bind record to workspace (+12 more)
+
 ### Community 808 - "put"
 Cohesion: 0.16
 Nodes (25): at(), ballAt(), band(), boss(), boxAt(), cable(), clampAt(), Dots() (+17 more)
 
 ### Community 809 - "pattern-ripples.test.ts"
-Cohesion: 0.14
-Nodes (19): compareKeys(), CONTOUR_EXACT_HIT_SHIFT, ContourGrid, ContourResult, contourSampledGrid(), ContourSegment, PATTERN_RIPPLES, RIPPLE_BOUNDS (+11 more)
+Cohesion: 0.06
+Nodes (40): Point, PATTERN_ATLAS_BATCHES, PATTERN_ATLAS_STUDIES, TruchetArc, at(), CENTER, octagonalGridSegment(), PATTERN_FIELDS (+32 more)
 
 ### Community 810 - "import-grounded-artwork.mjs"
-Cohesion: 0.18
-Nodes (20): CATALOGUE_SHA256, checkCatalogue(), CURATION, importInventory(), INVENTORY_SHA256, json(), metadataFor(), renderWebp() (+12 more)
+Cohesion: 0.16
+Nodes (22): CATALOGUE_SHA256, checkCatalogue(), CURATION, importInventory(), INVENTORY_SHA256, json(), metadataFor(), PILOT_CATALOGUE_SHA256 (+14 more)
 
 ### Community 811 - "Neural Network Architectures: Study Packet"
 Cohesion: 0.08
@@ -3986,25 +4240,25 @@ Nodes (24): A Release Is a Contract, Not a Deploy, Answer key, Audio overview, �
 Cohesion: 0.15
 Nodes (18): chromePath(), main(), parse(), problemWith(), usage(), chromePort(), chromePath(), main() (+10 more)
 
-### Community 816 - "bridge.ts"
-Cohesion: 0.18
-Nodes (21): KnowledgeGraph, deepFreeze(), BridgeReport, buildIntegrationBridge(), clone(), Correspondence, fail(), HOST_PROVIDER (+13 more)
+### Community 816 - "Guided notes"
+Cohesion: 0.10
+Nodes (20): Answer key, Audio overview, → Ben's world, Failure Recovery: Study Packet, Glossary, Guided notes, How obligations get registered before the effect, How retries multiply against a failing dependency (+12 more)
 
 ### Community 817 - "extract-mdx.ts"
 Cohesion: 0.16
 Nodes (22): Attribute, bibliographyHeadings, codeElements, ExtractedReference, ExtractionDiagnostic, extractMdxReferences(), addLink(), collect() (+14 more)
 
 ### Community 818 - "ML Operations: Study Packet"
-Cohesion: 0.08
-Nodes (23): Answer key, Audio overview, → Ben's world, Case Studies, Charts, Development Infrastructure, Fallacies and Pitfalls, From the book (+15 more)
+Cohesion: 0.09
+Nodes (22): Answer key, Audio overview, → Ben's world, Case Studies, Development Infrastructure, Fallacies and Pitfalls, From the book, Glossary (+14 more)
 
 ### Community 819 - "Network Fabrics: Study Packet"
 Cohesion: 0.08
-Nodes (23): Answer key, Audio overview, → Ben's world, Charts, Fallacies and Pitfalls, From the book, Glossary, Key equations (+15 more)
+Nodes (24): Answer key, Audio overview, → Ben's world, Charts, Counting the torus cut, Fallacies and Pitfalls, From the book, Glossary (+16 more)
 
 ### Community 820 - "sha256"
-Cohesion: 0.17
-Nodes (20): sha256(), importSet08(), json(), metadataForSet08(), SET08_BATCH_SHA256, SET08_CATALOGUE_SHA256, SET08_HASHES_SHA256, SUBJECT_BY_GROUP (+12 more)
+Cohesion: 0.20
+Nodes (17): sha256(), importSet05(), json(), metadataForSet05(), SET05_BATCH_SHA256, SET05_HASHES_SHA256, verifySet05Baseline(), verifySet05Catalogue() (+9 more)
 
 ### Community 821 - "Guided notes"
 Cohesion: 0.08
@@ -4039,8 +4293,8 @@ Cohesion: 0.17
 Nodes (18): checkDiagramPlan(), json(), localImage(), main(), markdown, mdx, nonempty(), plainText() (+10 more)
 
 ### Community 829 - "pattern-constructions.test.ts"
-Cohesion: 0.14
-Nodes (11): CENTER, gcd(), hilbertGrid(), HYPOTROCHOID_RATIOS, HYPOTROCHOID_SEGMENTS, hypotrochoidContours(), integerIn(), modularChordEdges() (+3 more)
+Cohesion: 0.15
+Nodes (10): CENTER, gcd(), hilbertGrid(), HYPOTROCHOID_RATIOS, HYPOTROCHOID_SEGMENTS, hypotrochoidContours(), integerIn(), modularChordEdges() (+2 more)
 
 ### Community 830 - "Neural Computation: Study Packet"
 Cohesion: 0.09
@@ -4070,13 +4324,13 @@ Nodes (21): A Fired Metric Is Not a Retraining Command, Accuracy Is Not Evidence
 Cohesion: 0.09
 Nodes (21): A Footprint Is Only as Good as Its Boundary, Audio overview, → Ben's world, Carbon Is Energy Times a Grid, Decode Is a Memory Problem, Embodied Carbon Starts Before Boot, Every Mitigation Tier Multiplies, Except One, Fallacies and Pitfalls (+13 more)
 
-### Community 837 - "comparison.md"
-Cohesion: 0.10
-Nodes (15): Author a brief, Generate a chapter, Open a private local preview, Run the two pilots, Study authoring engine, What the pilot measured, Answer key, Hardware Acceleration self-test (+7 more)
+### Community 837 - ".agents/skills/mlsys-study/SKILL.md"
+Cohesion: 0.06
+Nodes (21): Agent notes — benebsworth.com, Interactive study diagrams, Comparing the Model Compression and Hardware Acceleration packets, Study renderer regression notes, Choose a treatment, Frame the visual, MLSys study visuals, Verify the inference (+13 more)
 
-### Community 838 - "at"
-Cohesion: 0.15
-Nodes (21): at(), ball(), bead, board(), boltHeads, box(), cable(), chip() (+13 more)
+### Community 838 - "Conclusion: Study Packet"
+Cohesion: 0.10
+Nodes (20): Answer key, Audio overview, → Ben's world, Bind the change to the incident contract, Bound the uncertainty that survives closure, Build an empirical safety case, Choose the remedy that addresses the failure, Conclusion: Study Packet (+12 more)
 
 ### Community 839 - "model.mjs"
 Cohesion: 0.15
@@ -4087,8 +4341,8 @@ Cohesion: 0.24
 Nodes (21): t3Arcs(), t3At(), t3BoxOf(), t3Broken(), t3EmitLathe(), t3EmitPrism(), t3EmitRibs(), t3EmitRound() (+13 more)
 
 ### Community 841 - "mdx-options.ts"
-Cohesion: 0.14
-Nodes (17): article, references, sibling, source, mdxComponents, imageDimensions(), mdxOptions(), rehypeImageAttrs() (+9 more)
+Cohesion: 0.15
+Nodes (16): article, references, sibling, source, imageDimensions(), mdxOptions(), rehypeImageAttrs(), remarkImageBasePath() (+8 more)
 
 ### Community 842 - "Model Compression: Study Packet"
 Cohesion: 0.10
@@ -4155,7 +4409,7 @@ Cohesion: 0.11
 Nodes (18): → Ben's world, Benchmark Carpentry, Benchmark Suites and Their Claims, Benchmarking: Study Packet, Best Practices: Is the Difference Real?, Fallacies and Pitfalls, Glossary, Granularity: Micro, Macro, End-to-End (+10 more)
 
 ### Community 858 - "anatomy/README.md"
-Cohesion: 0.12
+Cohesion: 0.11
 Nodes (12): Contributing, Examples, Gallery, How it works, Install, License, Limits, Quick start (+4 more)
 
 ### Community 859 - "batch-01/review-assets.py"
@@ -4184,7 +4438,7 @@ Nodes (17): → Ben's world, Case Studies, Development Infrastructure, Fallacies
 
 ### Community 865 - "Network Fabrics: Study Packet"
 Cohesion: 0.11
-Nodes (17): → Ben's world, Fallacies and Pitfalls, Glossary, Level 1: Wire and Link, Level 2: Transport and the Alpha-Beta Model, Level 3: Switch and Topology, Level 4: Congestion, PFC, and Incast, Level 5: Cluster Design (+9 more)
+Nodes (18): → Ben's world, Counting the torus cut, Fallacies and Pitfalls, Glossary, Level 1: Wire and Link, Level 2: Transport and the Alpha-Beta Model, Level 3: Switch and Topology, Level 4: Congestion, PFC, and Incast (+10 more)
 
 ### Community 866 - "Data Storage: Study Packet"
 Cohesion: 0.11
@@ -4204,19 +4458,19 @@ Nodes (17): A Footprint Is Only as Good as Its Boundary, → Ben's world, Carbon
 
 ### Community 870 - "t3EmitRound"
 Cohesion: 0.27
-Nodes (17): t3Arcs(), t3At(), t3BoxOf(), t3Broken(), t3EmitLathe(), t3EmitRibs(), t3EmitRound(), t3Faded() (+9 more)
+Nodes (18): t3Arcs(), t3At(), t3BoxOf(), t3Broken(), t3Dome(), t3EmitLathe(), t3EmitRibs(), t3EmitRound() (+10 more)
 
 ### Community 871 - "3D: parts that turn in the drawing"
-Cohesion: 0.12
-Nodes (17): 10. Shading and fades, 11. Static layers and a messy workshop around a turntable, 12. Shaders that follow the turn and the groups, 13. The orbit audit, 14. Browser checks, 15. Performance, 16. Known limits, 1. When a figure earns 3D (+9 more)
+Cohesion: 0.09
+Nodes (22): 10. Shading and fades, 11. Static layers and a messy workshop around a turntable, 12. Shaders that follow the turn and the groups, 13. The orbit audit, 14. Browser checks, 15. Performance, 16. Known limits, 1. When a figure earns 3D (+14 more)
 
 ### Community 872 - "Motion and interaction"
 Cohesion: 0.12
 Nodes (16): Announcing phases, Arming, Critically damped settle, CSS motion, Depth re-sorting of moving parts, Envelopes for one-shot events, Exploded views, Keyboard and accessibility (+8 more)
 
-### Community 873 - "projection-utils.ts"
-Cohesion: 0.22
-Nodes (16): buildAutoFutureValues(), buildProjectionPath(), BuildProjectionPathOptions, buildTargetPath(), computeProjectionAnchorTangentSlope(), intervalFromAdjacentRows(), intervalFromSeriesSpan(), linearRegressionSlope() (+8 more)
+### Community 873 - "Operating Agents: Study Packet"
+Cohesion: 0.10
+Nodes (19): Answer key, Audio overview, → Ben's world, Budget diagnostic storage around the verdict window, Calculate how long the canary needs to decide, Find which work controls elapsed time, Glossary, Guided notes (+11 more)
 
 ### Community 874 - "Grounded Forms fixed-artwork asset provenance"
 Cohesion: 0.12
@@ -4314,9 +4568,9 @@ Nodes (13): mergeLibraryAssets(), readLibrary(), annotateHike(), downloadThumb()
 Cohesion: 0.16
 Nodes (15): t3ArcPoints(), t3ClipConvex(), t3Dome(), t3EmitBall(), t3Enclose(), t3Grown(), t3Hull(), t3HullOut() (+7 more)
 
-### Community 898 - "t3Mount"
-Cohesion: 0.15
-Nodes (15): t3Anchor(), t3Apart(), t3Camera(), t3Cams(), t3Cover(), t3Disjoint(), t3Enclose(), t3Frame() (+7 more)
+### Community 898 - "Guided notes"
+Cohesion: 0.11
+Nodes (17): → Ben's world, Choose when to retrieve and what to search, Combine retrieval rankings without losing evidence identity, Connect associative search with maintained state, Evaluate memory from write through final decision, Glossary, Guided notes, Keep current reads sound during index refresh (+9 more)
 
 ### Community 899 - "Batch 03 Computing systems"
 Cohesion: 0.13
@@ -4331,8 +4585,8 @@ Cohesion: 0.13
 Nodes (14): → Ben's world, Elastic and Stateless Recovery, Failure Becomes a Rate, Fallacies and Pitfalls, Fault Tolerance: Study Packet, Four Ways to Fail, One Invisible, Glossary, Open questions (+6 more)
 
 ### Community 902 - "Responsible AI: Study Packet"
-Cohesion: 0.13
-Nodes (14): Accountability Does Not Transfer, Conservation of Overhead, Fallacies and Pitfalls, Glossary, Open questions, Privacy Is a Retraining Architecture, Reliability Breeds Over-Reliance, Responsible AI: Study Packet (+6 more)
+Cohesion: 0.09
+Nodes (19): Build an interaction that makes a prediction checkable, Putting a visual in a chapter, Use the current reader surfaces, Verify the shipped view, Worked routing examples, Accountability Does Not Transfer, Conservation of Overhead, Fallacies and Pitfalls (+11 more)
 
 ### Community 903 - "markupBox"
 Cohesion: 0.23
@@ -4343,12 +4597,12 @@ Cohesion: 0.16
 Nodes (14): t3Anchor(), t3Apart(), t3Camera(), t3Cams(), t3Cover(), t3Disjoint(), t3Frame(), t3Gjk() (+6 more)
 
 ### Community 905 - "t3EmitBall"
-Cohesion: 0.18
-Nodes (14): t3ArcPoints(), t3ClipConvex(), t3Dome(), t3EmitBall(), t3Grown(), t3Hull(), t3HullOut(), t3LatheMid() (+6 more)
+Cohesion: 0.20
+Nodes (11): t3ArcPoints(), t3ClipConvex(), t3EmitBall(), t3Grown(), t3Hull(), t3HullOut(), t3LatheMid(), t3LatheOutline() (+3 more)
 
-### Community 906 - "hike-journey.tsx"
-Cohesion: 0.16
-Nodes (5): HikeJourney(), gallery, source, OVERLAND_REFERENCE_URL, originalFetch
+### Community 906 - "hiking.ts"
+Cohesion: 0.05
+Nodes (25): mocks, alt, contentType, dynamic, Image(), size, alt, contentType (+17 more)
 
 ### Community 907 - "batch-02/manifest.json"
 Cohesion: 0.14
@@ -4371,8 +4625,8 @@ Cohesion: 0.14
 Nodes (13): → Ben's world, D·A·M reading + fallacies, From logic to arithmetic, Glossary, Guided notes, Handwritten digit recognition, Inference pipeline, Learning process (+5 more)
 
 ### Community 912 - "Guided notes"
-Cohesion: 0.14
-Nodes (14): Anatomy of an Accelerator, Beyond One Accelerator, Choosing an Accelerator, Compilers and Runtimes, Compute Primitives, Compute Units, Fallacies and Pitfalls, Guided notes (+6 more)
+Cohesion: 0.10
+Nodes (20): Anatomy of an Accelerator, → Ben's world, Beyond One Accelerator, Choosing an Accelerator, Compilers and Runtimes, Compute Primitives, Compute Units, Fallacies and Pitfalls (+12 more)
 
 ### Community 913 - "Introduction: Study Packet"
 Cohesion: 0.14
@@ -4383,7 +4637,7 @@ Cohesion: 0.20
 Nodes (12): ctx, lat, lng, n, t0, buildPrompt(), classifyImage(), extractJson() (+4 more)
 
 ### Community 915 - "Contributor Covenant Code of Conduct"
-Cohesion: 0.15
+Cohesion: 0.17
 Nodes (12): 1. Correction, 2. Warning, 3. Temporary Ban, 4. Permanent Ban, Attribution, Contributor Covenant Code of Conduct, Enforcement, Enforcement Guidelines (+4 more)
 
 ### Community 916 - "canvas-painter.mjs"
@@ -4398,25 +4652,25 @@ Nodes (4): box, graph, probe, { push }
 Cohesion: 0.15
 Nodes (12): Actual source census at the inspected baseline, Coordination and integration order, Edge semantics and loss, Host seam: explicit proposal for the two UI owners, KG 01: explicit source/discovery integration proposal, Nine real tag alias groups, Provenance, reproducibility and tests, Real study packet identity and glossary evidence (+4 more)
 
-### Community 919 - "pattern-atlas.ts"
-Cohesion: 0.27
-Nodes (7): PATTERN_ATLAS_BATCHES, PATTERN_ATLAS_STUDIES, at(), CENTER, octagonalGridSegment(), PATTERN_FIELDS, standingWaveLoop()
+### Community 919 - "Guided notes"
+Cohesion: 0.11
+Nodes (17): A tool call is a proposal until the runtime dispatches it, → Ben's world, Bind a write to the revision the agent inspected, Choose tool scope and catalog size by testing whole repairs, Discover a tool, identify its server, then authorize the call, Drain the process continuously and select what the model sees, Glossary, Guided notes (+9 more)
 
 ### Community 920 - "chapter-plan.mjs"
 Cohesion: 0.32
 Nodes (11): chapterEvidence(), cleanExcerpt(), digest(), nonblank(), planChapter(), record(), draws(), qmd (+3 more)
 
 ### Community 921 - "Hardware Acceleration: Self-test"
-Cohesion: 0.15
-Nodes (13): 10. A serial request takes 250 µs. A projection consumes 150 µs of that baseline and is made 3 times faster. All other work stays fixed. Calculate the new request time, end-to-end speedup and maximum speedup if that projection became instantaneous., 11. An FP16 weight tile is 128 × 128, its FP16 input tile is 128 × 32, and its FP32 accumulator is 128 × 32. How many KiB are live with one set of tiles? Can a second weight and input tile coexist with a further 1 KiB of workspace in a 96 KiB local store?, 1. A layer-normalization kernel has intensity 4 FLOP/byte on a device with 1.5 TB/s memory bandwidth and a compatible 312 TFLOP/s compute peak. What is its simple roofline rate ceiling?, 2. A batch-one decoder fits entirely in device memory but still spends most of its token time streaming weights. Which distinction best explains this?, 3. For $Y_{ij}=\sum_k W_{ik}X_{kj}$, which loop can reuse a locally held weight $W_{ik}$ without changing it?, 4. A model has 50% zeros scattered across a weight tensor. When can an advertised 2:4 sparse matrix path exploit it?, 5. A projection uses a matrix unit, but a normalization operation does not. What should you check before calling that normalization a CPU fallback?, 6. A phone CPU, GPU and NPU share physical memory. Which cost can still remain when moving a model between them? (+5 more)
+Cohesion: 0.11
+Nodes (15): After the SWE-2 revision, Hardware Acceleration in the published reader layout, 10. A serial request takes 250 µs. A projection consumes 150 µs of that baseline and is made 3 times faster. All other work stays fixed. Calculate the new request time, end-to-end speedup and maximum speedup if that projection became instantaneous., 11. An FP16 weight tile is 128 × 128, its FP16 input tile is 128 × 32, and its FP32 accumulator is 128 × 32. How many KiB are live with one set of tiles? Can a second weight and input tile coexist with a further 1 KiB of workspace in a 96 KiB local store?, 1. A layer-normalization kernel has intensity 4 FLOP/byte on a device with 1.5 TB/s memory bandwidth and a compatible 312 TFLOP/s compute peak. What is its simple roofline rate ceiling?, 2. A batch-one decoder fits entirely in device memory but still spends most of its token time streaming weights. Which distinction best explains this?, 3. For $Y_{ij}=\sum_k W_{ik}X_{kj}$, which loop can reuse a locally held weight $W_{ik}$ without changing it?, 4. A model has 50% zeros scattered across a weight tensor. When can an advertised 2:4 sparse matrix path exploit it? (+7 more)
 
 ### Community 922 - "t3Emit"
 Cohesion: 0.29
 Nodes (12): t3Box(), t3Emit(), t3EmitDots(), t3EmitFixed(), t3EmitPlanes(), t3EmitPrism(), t3Fix(), t3Grow() (+4 more)
 
 ### Community 923 - "React and Next.js"
-Cohesion: 0.17
-Nodes (8): File layout for one figure, Hydration, React and Next.js, Readout, Styles, The large-page key-warning trap, The server/client split, dates
+Cohesion: 0.29
+Nodes (7): File layout for one figure, Hydration, React and Next.js, Readout, Styles, The large-page key-warning trap, The server/client split
 
 ### Community 924 - "segmented-control-pointer-regression.test.tsx"
 Cohesion: 0.21
@@ -4434,9 +4688,9 @@ Nodes (12): review, evidence, findings, minimum_substantial_foreground_margin_pe
 Cohesion: 0.17
 Nodes (11): Actual gaps and integration order, BLOG KG 01 — Source model and navigation contract, Concrete source fixtures, Current source coverage, Identity and collision rules, Publication, freshness and failed reads, Relationship semantics, Scope and evidence (+3 more)
 
-### Community 928 - "import-grounded-set05.mjs"
-Cohesion: 0.26
-Nodes (10): PILOT_CATALOGUE_SHA256, SET05_CATALOGUE_SHA256, THEMES, importSet05(), json(), metadataForSet05(), SET05_BATCH_SHA256, SET05_HASHES_SHA256 (+2 more)
+### Community 928 - "import-grounded-set09.mjs"
+Cohesion: 0.23
+Nodes (11): THEMES, SET08_CATALOGUE_SHA256, importSet09(), json(), metadataForSet09(), SET09_BATCH_SHA256, SET09_CATALOGUE_SHA256, SET09_HASHES_SHA256 (+3 more)
 
 ### Community 929 - "Guided notes"
 Cohesion: 0.17
@@ -4450,13 +4704,13 @@ Nodes (11): Conclusion: Study Packet, Fallacies and Pitfalls, Glossary, No Corne
 Cohesion: 0.18
 Nodes (11): Audit, Capture, Checklist for 3D figures, Close-ups, Common faults and fixes, Drive, Light-theme shaders, Line ends (+3 more)
 
-### Community 932 - "Hardware Acceleration: Study Packet"
-Cohesion: 0.18
-Nodes (8): After the SWE-2 revision, Hardware Acceleration in the published reader layout, → Ben's world, Glossary, Hardware Acceleration: Study Packet, Open questions, The physics, Thesis
+### Community 932 - "Guided notes"
+Cohesion: 0.11
+Nodes (17): Account for setup and ongoing mediation separately, Authorize the connection, the operation, and the payload, → Ben's world, Choose the isolation boundary from the workload's interface, Glossary, Guided notes, How task authority is granted, delegated, and withdrawn, Make a clean baseline the condition for handing off a worker (+9 more)
 
 ### Community 933 - "folio-review/page.tsx"
-Cohesion: 0.29
-Nodes (5): equationFixture, metadata, FolioReview(), { setTheme }, technicalProseFixture
+Cohesion: 0.26
+Nodes (6): equationFixture, metadata, FolioReview(), { setTheme }, technicalProseFixture, mdxComponents
 
 ### Community 934 - "batch-05/inspect_assets.py"
 Cohesion: 0.33
@@ -4491,8 +4745,8 @@ Cohesion: 0.18
 Nodes (6): CATALOGUE_BYTES, CHUNK_BYTES, MAX_CATALOGUE_BYTES, MAX_PART_TEXT_BYTES, catalogue, manifest
 
 ### Community 942 - "rescore-cli-pair.mjs"
-Cohesion: 0.22
-Nodes (9): args, dependencyBodies, file, { header, events }, model, option(), runs, sourceDir (+1 more)
+Cohesion: 0.12
+Nodes (18): ASSIGNMENT_RE, AUTH_HEADER_RE, CLI_FLAG_RE, isPlainObject(), REDACTED, redactValue(), SECRET_FLAG_NAME_RE, SECRET_NAME_PATTERN (+10 more)
 
 ### Community 943 - "chapter-write.test.mjs"
 Cohesion: 0.27
@@ -4531,8 +4785,8 @@ Cohesion: 0.44
 Nodes (9): cutaway(), hatch(), interface(), main(), n(), polygon(), sequence(), shape() (+1 more)
 
 ### Community 952 - "render_assets.mjs"
-Cohesion: 0.20
-Nodes (7): here, manifest, output, reports, require, root, sharp
+Cohesion: 0.15
+Nodes (11): QuantizationTradeoffDemo, density(), QuantizationTradeoffDemo(), quantize(), here, manifest, output, reports (+3 more)
 
 ### Community 953 - "Grounded Forms Set08 integration checkpoint"
 Cohesion: 0.20
@@ -4567,8 +4821,8 @@ Cohesion: 0.36
 Nodes (9): t3Emit(), t3EmitDots(), t3EmitFixed(), t3EmitPlanes(), t3Fix(), t3Grow(), t3Matrix(), t3Num() (+1 more)
 
 ### Community 961 - "t3EmitTube"
-Cohesion: 0.31
-Nodes (9): t3Basis(), t3Cloud(), t3EmitTube(), t3PrepareBall(), t3Pts(), t3Sides(), t3StripeEnd(), t3TubeCap() (+1 more)
+Cohesion: 0.20
+Nodes (14): t3Basis(), t3Cloud(), t3Cut(), t3EmitTube(), t3PointAlong(), t3PrepareBall(), t3PrepareTube(), t3Pts() (+6 more)
 
 ### Community 962 - "lines.mjs"
 Cohesion: 0.22
@@ -4655,8 +4909,8 @@ Cohesion: 0.33
 Nodes (4): at(), cam, chain(), P
 
 ### Community 983 - "Interactive study diagrams"
-Cohesion: 0.29
-Nodes (7): Author and integrate, Check the evidence, Choose the diagram, Draw among suitable styles, Interactive study diagrams, Plan the whole reading path, Review the coverage
+Cohesion: 0.25
+Nodes (8): Author and integrate, Check the evidence, Choose the chart kind, Choose the diagram, Draw among suitable styles, Interactive study diagrams, Plan the whole reading path, Review the coverage
 
 ### Community 984 - "library-list.tsx"
 Cohesion: 0.38
@@ -4738,17 +4992,17 @@ Nodes (3): bandStructure, controls, defaults
 Cohesion: 0.33
 Nodes (3): blochSphere, controls, defaults
 
-### Community 1006 - "pole-zero.ts"
-Cohesion: 0.33
-Nodes (3): controls, defaults, PoleZero
+### Community 1006 - "Guided notes"
+Cohesion: 0.11
+Nodes (17): A blocked action can still influence tomorrow's repair, A permitted call can cross the wrong boundary, A shared prefix cache can expose timing information, Agent Security: Study Packet, Audit the boundary each defense actually enforces, Authorize the resolved action before it leaves, → Ben's world, Count compromised episodes and useful repairs separately (+9 more)
 
 ### Community 1007 - "constraint-cascade-demo.tsx"
-Cohesion: 0.47
-Nodes (5): ConstraintCascadeDemo(), exposedDays(), fmtWk(), Stage, STAGES
+Cohesion: 0.38
+Nodes (6): ConstraintCascadeDemo(), exposedDays(), fmtWk(), Stage, STAGES, ConstraintCascadeDemo
 
-### Community 1008 - "locality-bound-demo.tsx"
-Cohesion: 0.47
-Nodes (5): LocalityBoundDemo(), Preset, PRESETS, propagationMs(), transmissionMs()
+### Community 1008 - "Guided notes"
+Cohesion: 0.11
+Nodes (17): Agent Harness: Study Packet, → Ben's world, Glossary, Guided notes, How a pause takes effect during generation, How interactive and maintenance work share model service, How outstanding bills can block an affordable-looking call, Open questions (+9 more)
 
 ### Community 1009 - "Recovered category artwork originals"
 Cohesion: 0.33
@@ -4842,9 +5096,9 @@ Nodes (5): Answer key, Book questions, Feynman prompts, Numeric problems, Self-t
 Cohesion: 0.33
 Nodes (4): d3-force-3d, ForceZ, Simulation3D, SimulationNodeDatum3D
 
-### Community 1032 - "bezelPt"
-Cohesion: 0.40
-Nodes (5): bezelMatrix(), bezelPt(), faceClip, openClip, planeMatrix()
+### Community 1032 - "Guided notes"
+Cohesion: 0.11
+Nodes (17): → Ben's world, Durable Execution: Study Packet, Glossary, Guided notes, How a replacement worker earns the right to continue, How checkpoints bind record to workspace, How often should the trajectory pause, Open questions (+9 more)
 
 ### Community 1033 - "onBody"
 Cohesion: 0.50
@@ -4854,9 +5108,9 @@ Nodes (5): DOME_BOSS, domeAt(), onBody(), radiusOn(), slopeOn()
 Cohesion: 0.40
 Nodes (4): Checks, Screenshots, What this changes, Why
 
-### Community 1035 - "4. The authoring API"
-Cohesion: 0.40
-Nodes (5): 4. The authoring API, Constructors, Details (in the part's frame: `s` along the axis, `x` and `y` in `u` and `v`), Runtime (`kit/turn.mjs`, inlined with `turnScript()`), Scene
+### Community 1035 - "Guided notes"
+Cohesion: 0.11
+Nodes (17): → Ben's world, Failure Recovery: Study Packet, Glossary, Guided notes, How obligations get registered before the effect, How retries multiply against a failing dependency, How the mechanisms compose, How work halts without an error (+9 more)
 
 ### Community 1036 - "capture-selector.test.mjs"
 Cohesion: 0.60
@@ -4882,9 +5136,9 @@ Nodes (4): ArgumentError, main(), parse(), ValueError
 Cohesion: 0.60
 Nodes (4): clock(), cue(), main(), Read a generated study transcript as a cue sheet, leaving its timing files…
 
-### Community 1042 - "tech-colors.ts"
-Cohesion: 0.40
-Nodes (4): TimelineGroups(), MAP, PALETTE, techColor()
+### Community 1042 - "Guided notes"
+Cohesion: 0.11
+Nodes (17): Agent Evaluation: Study Packet, → Ben's world, Glossary, Guided notes, How the evidence composes, Open questions, The physics, Thesis (+9 more)
 
 ### Community 1043 - "micropod-ci-on-apple-silicon/index.mdx"
 Cohesion: 0.40
@@ -4914,9 +5168,9 @@ Nodes (4): Final local verification, Grounded Forms Set09 integration checkpoint
 Cohesion: 0.40
 Nodes (4): 0006 — The karaoke follower interpolated; it was never accurate, Guardrails, Root cause, Timeline
 
-### Community 1052 - "local-llm/types.ts"
-Cohesion: 0.40
-Nodes (4): LocalAggregate, LocalDataset, LocalEntry, LocalHardware
+### Community 1052 - "Guided notes"
+Cohesion: 0.11
+Nodes (17): → Ben's world, Count records, stored tokens, and selected target tokens, Find the failure that belongs in the weights, Give each learning use its own admission rule, Glossary, Guided notes, Keep the refusal in context and supervise the correction, Open questions (+9 more)
 
 ### Community 1053 - "package-manager-contract.test.ts"
 Cohesion: 0.40
@@ -4934,9 +5188,9 @@ Nodes (4): Book-check MCQs, Feynman prompts, Numerics, Self-test: Neural Computa
 Cohesion: 0.40
 Nodes (4): Book questions, Feynman prompts, Neural Network Architectures -- self-test, Numeric problems
 
-### Community 1059 - "pdf-button.mjs"
-Cohesion: 0.67
-Nodes (3): escape(), PDF_BUTTON_CSS, pdfButton()
+### Community 1059 - "Guided notes"
+Cohesion: 0.11
+Nodes (17): → Ben's world, Collect evidence where the learned policy can go wrong, Control example weight and isolate packed context, Decide what belongs in the weights, Give the recovery tokens the learning signal, Glossary, Guided notes, Open questions (+9 more)
 
 ### Community 1060 - "Publishing a figure to the community gallery"
 Cohesion: 0.50
@@ -4961,6 +5215,10 @@ Nodes (3): check(), execute, lines
 ### Community 1068 - "lines.test.mjs"
 Cohesion: 0.67
 Nodes (3): check(), execute, lines
+
+### Community 1069 - "Guided notes"
+Cohesion: 0.11
+Nodes (17): Assigning credit before the final edit, → Ben's world, Budgeting for groups that contain both outcomes, Diagnosing lost exploration, verbose failure, and apparent recovery, From a repair update to a production decision, From a supervised checkpoint to fresh repair attempts, Glossary, Guided notes (+9 more)
 
 ### Community 1070 - "grounded/manifest.json"
 Cohesion: 0.50
@@ -4998,9 +5256,9 @@ Nodes (3): and it charges its own compute tax., Chapter 9 -- Data Selection. The
 Cohesion: 1.00
 Nodes (3): card(), esc(), writeReport()
 
-### Community 1083 - "cpPoint"
-Cohesion: 0.67
-Nodes (3): cpPoint(), cpTop(), overlay
+### Community 1083 - "Guided notes"
+Cohesion: 0.11
+Nodes (17): → Ben's world, Bind assignments and receipts to evidence, Carry authority and revocation through every hop, Close admission, stop execution, and settle obligations, Decide whether earlier acceptance is worth the spend, Glossary, Guided notes, Measure what reviewer agreement can certify (+9 more)
 
 ### Community 1084 - "coneShare"
 Cohesion: 0.67
@@ -5014,25 +5272,489 @@ Nodes (3): FTP, FTP_HOUSING, FTP_LOW
 Cohesion: 0.67
 Nodes (3): owned_paths, docs/design/category-expansion/batch-05/, public/artwork/category-expansion-v1/batch-05/
 
+### Community 1137 - "Guided notes"
+Cohesion: 0.11
+Nodes (17): Accelerate the critical path, not the model, Agent Economics: Study Packet, → Ben's world, Budget retries against acceptance, not against hope, Buy capacity or rent it: the break-even crossing, Cascade models, and price the gate errors, Glossary, Govern spend as a conserved quantity (+9 more)
+
+### Community 1139 - "Thesis"
+Cohesion: 0.12
+Nodes (16): → Ben's world, Build the repair system in dependency order, Calculate how success compounds across unchecked turns, Charge every attempt to the accepted repairs, Count the input resent on each turn, Enforce the bounds and verify the repair, Fix the known workflow and test the value of diagnosis, Follow a repair turn from context to recorded evidence (+8 more)
+
+### Community 1148 - "Thesis"
+Cohesion: 0.12
+Nodes (16): A model proposes the read and the runtime performs it, A small output can dominate inference time, → Ben's world, Compare accepted repairs under the same deadline, Each generated token changes what comes next, Follow the evidence from generation to acceptance, Glossary, Growing history drives quadratic resend (+8 more)
+
+### Community 1150 - "Thesis"
+Cohesion: 0.12
+Nodes (16): Account for the noise that wins a ranking, → Ben's world, Choose an operating point under a 75-second deadline, Glossary, Open questions, Price a passing verdict when valid patches are rare, Probe the runtime premise before drafting a repair, Prune early enough to control search growth (+8 more)
+
+### Community 1151 - "Guided notes"
+Cohesion: 0.12
+Nodes (16): Audit the record before it replaces active history, → Ben's world, Budget the next repair decision, Choose by cost per accepted repair, Compact for the next action and leave room to grow, Context Engineering: Study Packet, Give each piece of state a durable home, Glossary (+8 more)
+
+### Community 1152 - "Guided notes"
+Cohesion: 0.12
+Nodes (16): → Ben's world, Bind the change to the incident contract, Bound the uncertainty that survives closure, Build an empirical safety case, Choose the remedy that addresses the failure, Conclusion: Study Packet, Glossary, Guided notes (+8 more)
+
+### Community 1153 - "Guided notes"
+Cohesion: 0.12
+Nodes (16): A prefix hit must be compatible, available, and permitted, → Ben's world, Branch capacity depends on how much state stays shared, Chunked prefill gives active streams more opportunities to decode, Context length sets the resident footprint, Diagnose the pressure before changing the cache, Glossary, Guided notes (+8 more)
+
+### Community 1200 - "Guided notes"
+Cohesion: 0.12
+Nodes (15): → Ben's world, Budget diagnostic storage around the verdict window, Calculate how long the canary needs to decide, Find which work controls elapsed time, Glossary, Guided notes, Keep recovery, diagnosis, and counting intact, Match the rollout stage to the authority it needs (+7 more)
+
+### Community 1201 - "usb-wifi-diagrams.tsx"
+Cohesion: 0.15
+Nodes (12): BringupTimeline(), DriverLayerStack(), fmtMs(), IDENTITIES, LAYERS, SHARES, STAGES, TOTAL_MS (+4 more)
+
+### Community 1202 - "2026-12-01 (15), vol2/04 essay: the-checkpoint-is-the-workload"
+Cohesion: 0.14
+Nodes (14): 2026-12-01 (15), vol2/04 essay: the-checkpoint-is-the-workload, 2026-12-01. Vol3/01 Introduction packet (first vol3 chapter), 2026-12-02. Vol3/09 Agent Security packet built, 2026-12-02. Vol3/10 Agent Harness packet hand-written (engine quota-blocked), 2026-12-02. Vol3/11 Durable Execution packet hand-written, vol3/12 Failure Recovery session log (2026-12-02, hand-written), vol3/13 Agent Evaluation session log (2026-12-02, hand-written), vol3/14 Operating Agents session log (2026-12-02, engine-generated) (+6 more)
+
+### Community 1203 - "entropy-mixing.tsx"
+Cohesion: 0.29
+Nodes (11): computeReadout(), EntropyMixing(), makeSeparated(), mulberry32(), Particle, Readout, reducedMotion(), stepUntilMixed() (+3 more)
+
+### Community 1204 - "Craft"
+Cohesion: 0.18
+Nodes (11): 10. Screens and things on faces, 11. Shaders, 1. What "crafted" means, 2. Anti-patterns, 4. Tones, 5. Painter's order, 6. Camera and composition, 7. Themes (+3 more)
+
+### Community 1205 - "chart-parent-size.tsx"
+Cohesion: 0.27
+Nodes (10): ChartParentSizeProps, ElementSize, ElementSizeOptions, leadingDebounce(), ParentSize(), readElementSize(), sameSize(), useElementSize() (+2 more)
+
+### Community 1206 - "moe-block.tsx"
+Cohesion: 0.24
+Nodes (10): MoEBlock, ATTN, fmtB(), GATE, gateOut, gridCellCenter(), MoEBlock(), OUT (+2 more)
+
+### Community 1207 - "gravitational-lensing.ts"
+Cohesion: 0.20
+Nodes (6): controls, defaults, GravitationalLensing, INDIGO, Star, VIOLET
+
+### Community 1208 - "reaction-diffusion.ts"
+Cohesion: 0.20
+Nodes (5): controls, defaults, Fields, PRESETS, reactionDiffusion
+
+### Community 1209 - "data-build-demo.tsx"
+Cohesion: 0.24
+Nodes (9): DataBuildDemo(), DefectId, DEFECTS, rebuildCost(), Stage, STAGES, terminalStage(), ValidationLevel (+1 more)
+
+### Community 1210 - "diffusion-loop.tsx"
+Cohesion: 0.33
+Nodes (9): alphaBars(), DiffusionLoop(), makeNoiseField(), makeSmiley(), mulberry32(), NoiseSchedule(), reducedMotion(), DiffusionLoop (+1 more)
+
+### Community 1211 - "roofline-explorer-demo.tsx"
+Cohesion: 0.24
+Nodes (9): RooflineExplorerDemo, DEVICES, floorUs(), LOGX_MAX, LOGX_MIN, LOGY_MAX, LOGY_MIN, projection() (+1 more)
+
+### Community 1212 - "8. Round parts and pipes"
+Cohesion: 0.22
+Nodes (9): 8. Round parts and pipes, Choosing waypoints, Clearance and crossings, Contacts and junctions, Harness routing, Parts on a round body, Pipes, Shading and textures on curved surfaces (+1 more)
+
+### Community 1213 - "isLeaf"
+Cohesion: 0.36
+Nodes (9): btreeHeight(), btreeInsert(), isLeaf(), layoutBTree(), makeBNode(), makeBNodeClone(), nodeWidth(), splitChild() (+1 more)
+
+### Community 1214 - "Independent review: belt-trick / two-full-turns-undo-themselves (2026-12-02)"
+Cohesion: 0.22
+Nodes (8): Citations, Findings, Gates (final state), Independent recomputations (work/belt-trick/review/independent.mts), Independent review: belt-trick / two-full-turns-undo-themselves (2026-12-02), Links, Not verified, The points the orchestrator asked about
+
+### Community 1215 - "every-circle-here-links-every-other/index.md"
+Cohesion: 0.22
+Nodes (8): Count the crossings, Flattened, the circles stay round, Key takeaways, One circle over every point, Reading further, Then check it with Gauss's integral, What the picture leaves out, Why no product can do this
+
+### Community 1216 - "inline-kit.mjs"
+Cohesion: 0.43
+Nodes (7): fixedScript(), glScript(), glSharedScript(), KIT, kitScript(), strip(), turnScript()
+
+### Community 1217 - "architecture-ledger-demo.tsx"
+Cohesion: 0.39
+Nodes (7): ArchitectureLedgerDemo(), fmtInt(), fmtKB(), fmtRate(), Ledger, price(), ArchitectureLedgerDemo
+
+### Community 1218 - "dispatch-timeline-demo.tsx"
+Cohesion: 0.32
+Nodes (7): DispatchTimelineDemo(), fmtPct(), fmtUs(), Preset, PRESETS, Price, DispatchTimelineDemo
+
+### Community 1219 - "prefill-decode-demo.tsx"
+Cohesion: 0.32
+Nodes (7): PrefillDecodeDemo, fmtBytes(), fmtS(), MODELS, ModelSpec, PrefillDecodeDemo(), Price
+
+### Community 1220 - "useTheme"
+Cohesion: 0.36
+Nodes (4): state, ThemeToggle(), useReducedMotion(), useTheme()
+
+### Community 1221 - "every-circle-here-links-every-other/index.mdx"
+Cohesion: 0.25
+Nodes (7): Count the crossings, Flattened, the circles stay round, One circle over every point, Reading further, Then check it with Gauss's integral, What the picture leaves out, Why no product can do this
+
+### Community 1222 - "Independent review: intermediate-axis (2026-12-02)"
+Cohesion: 0.25
+Nodes (7): Citations, Findings, Gates (final state), Independent recomputation, Independent review: intermediate-axis (2026-12-02), Lab, Links
+
+### Community 1223 - "Independent review: morse-torus / flooding-a-doughnut-counts-its-holes"
+Cohesion: 0.25
+Nodes (7): Citation check, Entry readouts, Findings, Gates (final state), Independent recomputations (`indep.mjs`), Independent review: morse-torus / flooding-a-doughnut-counts-its-holes, Lab as read
+
+### Community 1224 - "Verification: backbone-helix"
+Cohesion: 0.25
+Nodes (7): After independent review (2026-12-02), Brief anchors corrected, Commands (run in the site copy, 2026-12-02), Independent checks, Numbers in the essay and the test that asserts each, Verification: backbone-helix, Visual review
+
+### Community 1225 - "a-molecule-that-cannot-keep-its-symmetry/index.md"
+Cohesion: 0.25
+Nodes (7): Four cones give the sign back, Key takeaways, Quadratic coupling puts three wells in the trough, Reading further, The state turns at half speed, Two sheets that meet at a point, What the surfaces leave out
+
+### Community 1226 - "a-still-crystal-barely-diffracts/index.md"
+Cohesion: 0.25
+Nodes (7): Electrons flatten the sphere, How rare is a reflection?, Key takeaways, One sphere, one condition, Reading further, Turning the crystal, What the model leaves out
+
+### Community 1227 - "a-twisted-loop-must-writhe/index.md"
+Cohesion: 0.25
+Nodes (7): Key takeaways, One integer, two real numbers, Reading further, The plectoneme wins by a wide margin, What it costs to twist and what it costs to bend, What the model leaves out, When the circle gives way
+
+### Community 1228 - "bandwidth-is-baked-into-the-package/index.md"
+Cohesion: 0.25
+Nodes (7): Key takeaways, The floor is a bandwidth statement, The portable lesson, The rack is plumbing, the pod is a power grid, The same model is a different purchase, The staircase inside the chassis, Why bandwidth can't be bought later
+
+### Community 1229 - "the-machine-is-not-the-model/index.md"
+Cohesion: 0.25
+Nodes (7): Detection is bounded by the labels, Five percent machine learning, Key takeaways, Retraining is economics, not cadence, The consistency imperative, priced, The loop is the product, The time signature of decay
+
+### Community 1230 - "two-full-turns-undo-themselves/index.md"
+Cohesion: 0.25
+Nodes (7): A belt is a path of rotations, Key takeaways, One turn is stuck at the antipode, Reading further, Two turns slide off the sphere, What the model leaves out, What the neutron saw
+
+### Community 1231 - "Session log"
+Cohesion: 0.25
+Nodes (8): 2026-12-01. Vol3/02 The Foundation Model packet built, 2026-12-01. Vol3/03 Test-Time Compute packet built, 2026-12-01. Vol3/04 Context Engineering packet built, 2026-12-01. Vol3/05 KV Cache Management packet built, 2026-12-01. Vol3/06 Long-Term Memory packet built, 2026-12-01. Vol3/07 Tool Calling packet built, 2026-12-01. Vol3/08 Sandboxes packet built, Session log
+
+### Community 1232 - "knowledge-preview.tsx"
+Cohesion: 0.33
+Nodes (4): KnowledgePreview(), Button(), Tone, KGNode
+
+### Community 1233 - "black-hole.ts"
+Cohesion: 0.29
+Nodes (4): blackHole, controls, defaults, Star
+
+### Community 1234 - "exoplanet-transit.ts"
+Cohesion: 0.29
+Nodes (5): A_BRIGHT, A_DIM, controls, defaults, ExoplanetTransit
+
+### Community 1235 - "ising-model.ts"
+Cohesion: 0.29
+Nodes (6): controls, defaults, DOWN, IsingModel, LN1P_SQRT2, UP
+
+### Community 1236 - "alpha-beta-demo.tsx"
+Cohesion: 0.43
+Nodes (6): AlphaBetaDemo(), fmtB(), fmtT(), TRANSPORTS, xfer(), AlphaBetaDemo
+
+### Community 1237 - "a-molecule-that-cannot-keep-its-symmetry/index.mdx"
+Cohesion: 0.29
+Nodes (6): Four cones give the sign back, Quadratic coupling puts three wells in the trough, Reading further, The state turns at half speed, Two sheets that meet at a point, What the surfaces leave out
+
+### Community 1238 - "a-still-crystal-barely-diffracts/index.mdx"
+Cohesion: 0.29
+Nodes (6): Electrons flatten the sphere, How rare is a reflection?, One sphere, one condition, Reading further, Turning the crystal, What the model leaves out
+
+### Community 1239 - "a-twisted-loop-must-writhe/index.mdx"
+Cohesion: 0.29
+Nodes (6): One integer, two real numbers, Reading further, The plectoneme wins by a wide margin, What it costs to twist and what it costs to bend, What the model leaves out, When the circle gives way
+
+### Community 1240 - "bandwidth-is-baked-into-the-package/index.mdx"
+Cohesion: 0.29
+Nodes (6): The floor is a bandwidth statement, The portable lesson, The rack is plumbing, the pod is a power grid, The same model is a different purchase, The staircase inside the chassis, Why bandwidth can't be bought later
+
+### Community 1241 - "the-machine-is-not-the-model/index.mdx"
+Cohesion: 0.29
+Nodes (6): Detection is bounded by the labels, Five percent machine learning, Retraining is economics, not cadence, The consistency imperative, priced, The loop is the product, The time signature of decay
+
+### Community 1242 - "two-full-turns-undo-themselves/index.mdx"
+Cohesion: 0.29
+Nodes (6): A belt is a path of rotations, One turn is stuck at the antipode, Reading further, Two turns slide off the sphere, What the model leaves out, What the neutron saw
+
+### Community 1243 - "samples.ts"
+Cohesion: 0.33
+Nodes (6): CategorizedSample, CATEGORY_ORDER, SAMPLE_META, SampleCategory, SampleCircuit, SAMPLES
+
+### Community 1244 - "Second-reader review: jahn-teller / a-molecule-that-cannot-keep-its-symmetry"
+Cohesion: 0.29
+Nodes (6): Citations, Findings, Gates (final state), Independent recomputation (`work/jahn-teller/review/indep.mjs`, no model imports), Lab, Second-reader review: jahn-teller / a-molecule-that-cannot-keep-its-symmetry
+
+### Community 1245 - "Independent review: ewald-sphere / a-still-crystal-barely-diffracts"
+Cohesion: 0.29
+Nodes (6): Citations, Findings, Gates (final), Independent recomputation (no model imports), Independent review: ewald-sphere / a-still-crystal-barely-diffracts, Lab as seen
+
+### Community 1246 - "Second-reader review: radiation-belt / a-trapped-proton-keeps-three-clocks"
+Cohesion: 0.29
+Nodes (6): Citations, Findings, Gates (final state), Independent recomputation (`indep.mjs`, SI units, no model imports), Links, Second-reader review: radiation-belt / a-trapped-proton-keeps-three-clocks
+
+### Community 1247 - "Verification"
+Cohesion: 0.29
+Nodes (6): Commands run (from SITE) and results, Could not verify, Independent checks inside the tests, Previews inspected, Quantitative claims in the essay, Verification
+
+### Community 1248 - "Second-reader review: space-vector / An inverter lives on the corners of a cube"
+Cohesion: 0.29
+Nodes (6): Citations, Findings, Gates (final state), Independent recomputation (`work/space-vector/review/indep.mjs`, no imports from the unit), Lab, Second-reader review: space-vector / An inverter lives on the corners of a cube
+
+### Community 1249 - "Independent review: hopf-fibration / every-circle-here-links-every-other"
+Cohesion: 0.29
+Nodes (6): Citations, Findings, Gates (final state), Independent recomputation (`indep.mjs`, no imports from the unit), Independent review: hopf-fibration / every-circle-here-links-every-other, Unresolved
+
+### Community 1250 - "Brief: Flooding a doughnut counts its holes"
+Cohesion: 0.29
+Nodes (6): Assumptions and conventions, Brief: Flooding a doughnut counts its holes, Outline, The prediction that fails, Thesis, Things worth an editor's eye
+
+### Community 1251 - "Independent review: backbone-helix / two-angles-wind-a-protein-helix"
+Cohesion: 0.29
+Nodes (6): Citations, Findings, Gates (final), Independent recomputation, Independent review: backbone-helix / two-angles-wind-a-protein-helix, Links
+
+### Community 1252 - "a-neural-network-is-a-budget-before-it-is-a-program/index.md"
+Cohesion: 0.29
+Nodes (6): Key takeaways, Scores are not decisions, The knob hiding in plain sight, The ledger is readable off the shapes, The point of counting, Training is a different machine
+
+### Community 1253 - "a-spinning-wingnut-flips-with-no-torque/index.md"
+Cohesion: 0.29
+Nodes (6): How long between flips, Key takeaways, Reading further, The middle axis is a saddle, Two conserved quantities draw the whole map, What the model leaves out
+
+### Community 1254 - "an-inverter-lives-on-the-corners-of-a-cube/index.md"
+Cohesion: 0.29
+Nodes (6): Dwell times are the gaps between the duties, Eight states, three duties, one cube, Key takeaways, Reading further, Sliding along the diagonal, What the cube leaves out
+
+### Community 1255 - "every-number-has-a-boundary/index.md"
+Cohesion: 0.29
+Nodes (6): Energy: the boundary you integrate, Granularity: where the speedup goes, Key takeaways, The discipline in one line, The specification is a floor plus limits, The vendor card problem
+
+### Community 1256 - "only-one-term-does-arithmetic/index.md"
+Cohesion: 0.29
+Nodes (6): Fleet size is a network-pressure decision, Half the growth was the fleet, Key takeaways, The barrier has no spare capacity, The taxonomy is the volume's map, The walls that don't care about your step time
+
+### Community 1257 - "the-elephants-move-in-lockstep/index.md"
+Cohesion: 0.29
+Nodes (6): Alpha, beta, and the wrong half, Key takeaways, PFC is a blunt instrument, and incast is why it's needed, The inversion, The quietest failure in the volume, The topology math and its price tags
+
+### Community 1258 - "the-silicon-waits-on-python/index.md"
+Cohesion: 0.29
+Nodes (6): Compilation is a purchase, Key takeaways, The cost of feeding the machine, The other two problems in one pass, The overhead law, What the runtime can see
+
+### Community 1259 - "your-architecture-is-a-cost-signature/index.md"
+Cohesion: 0.29
+Nodes (6): Key takeaways, Selection is a triage, The contract with physics, The table that never computes, The transformer is two machines, The zoo, read in three counts
+
+### Community 1260 - "your-dataset-is-a-build-artifact/index.md"
+Cohesion: 0.29
+Nodes (6): Key takeaways, The build that fails by succeeding, The compile you didn't know you were running, The inverted cost structure, The paragraph I keep returning to, What the rigor actually looks like
+
+### Community 1261 - "truchet-tiles.ts"
+Cohesion: 0.33
+Nodes (3): controls, defaults, TruchetTiles
+
+### Community 1262 - "a-neural-network-is-a-budget-before-it-is-a-program/index.mdx"
+Cohesion: 0.33
+Nodes (5): Scores are not decisions, The knob hiding in plain sight, The ledger is readable off the shapes, The point of counting, Training is a different machine
+
+### Community 1263 - "a-spinning-wingnut-flips-with-no-torque/index.mdx"
+Cohesion: 0.33
+Nodes (5): How long between flips, Reading further, The middle axis is a saddle, Two conserved quantities draw the whole map, What the model leaves out
+
+### Community 1264 - "an-inverter-lives-on-the-corners-of-a-cube/index.mdx"
+Cohesion: 0.33
+Nodes (5): Dwell times are the gaps between the duties, Eight states, three duties, one cube, Reading further, Sliding along the diagonal, What the cube leaves out
+
+### Community 1265 - "every-number-has-a-boundary/index.mdx"
+Cohesion: 0.33
+Nodes (5): Energy: the boundary you integrate, Granularity: where the speedup goes, The discipline in one line, The specification is a floor plus limits, The vendor card problem
+
+### Community 1266 - "only-one-term-does-arithmetic/index.mdx"
+Cohesion: 0.33
+Nodes (5): Fleet size is a network-pressure decision, Half the growth was the fleet, The barrier has no spare capacity, The taxonomy is the volume's map, The walls that don't care about your step time
+
+### Community 1267 - "the-elephants-move-in-lockstep/index.mdx"
+Cohesion: 0.33
+Nodes (5): Alpha, beta, and the wrong half, PFC is a blunt instrument, and incast is why it's needed, The inversion, The quietest failure in the volume, The topology math and its price tags
+
+### Community 1268 - "the-silicon-waits-on-python/index.mdx"
+Cohesion: 0.33
+Nodes (5): Compilation is a purchase, The cost of feeding the machine, The other two problems in one pass, The overhead law, What the runtime can see
+
+### Community 1269 - "your-architecture-is-a-cost-signature/index.mdx"
+Cohesion: 0.33
+Nodes (5): Selection is a triage, The contract with physics, The table that never computes, The transformer is two machines, The zoo, read in three counts
+
+### Community 1270 - "your-dataset-is-a-build-artifact/index.mdx"
+Cohesion: 0.33
+Nodes (5): The build that fails by succeeding, The compile you didn't know you were running, The inverted cost structure, The paragraph I keep returning to, What the rigor actually looks like
+
+### Community 1271 - "Verification (2026-12-02)"
+Cohesion: 0.33
+Nodes (5): Commands and results, Not verified, Previews inspected, Quantitative claims, Verification (2026-12-02)
+
+### Community 1272 - "Brief: A trapped proton keeps three clocks"
+Cohesion: 0.33
+Nodes (5): Assumptions held fixed, Brief: A trapped proton keeps three clocks, Outline, The failed prediction, Thesis
+
+### Community 1273 - "Review: supercoiling / a-twisted-loop-must-writhe (second reader, 2026-12-02)"
+Cohesion: 0.33
+Nodes (5): Citation check, Findings, Gates (final state), Independent recomputations (`work/supercoiling/review/`), Review: supercoiling / a-twisted-loop-must-writhe (second reader, 2026-12-02)
+
+### Community 1274 - "Verification (2026-12-02)"
+Cohesion: 0.33
+Nodes (5): Claim → value → test, Commands and results, Preview inspection, Review pass (second reader, 2026-12-02), Verification (2026-12-02)
+
+### Community 1275 - "Verification: An inverter lives on the corners of a cube"
+Cohesion: 0.33
+Nodes (5): Commands (run from SITE, final pass), Not verified, Previews inspected, Quantitative claims, Verification: An inverter lives on the corners of a cube
+
+### Community 1276 - "Verification"
+Cohesion: 0.33
+Nodes (5): Commands and results, Not verified, Previews inspected (work/hopf-fibration/preview), Quantitative claims → tests, Verification
+
+### Community 1277 - "Verification"
+Cohesion: 0.33
+Nodes (5): Commands and results (run from SITE, 2026-12-02), Not verified, or verified only outside the test suite, Previews inspected (work/morse-torus/preview and shots), Quantitative claims in the essay, Verification
+
+### Community 1278 - "Verification: belt-trick"
+Cohesion: 0.33
+Nodes (5): Commands run (2026-12-02), Not verified, Previews inspected, Quantitative claims → tests, Verification: belt-trick
+
+### Community 1279 - "a-trapped-proton-keeps-three-clocks/index.md"
+Cohesion: 0.33
+Nodes (5): Key takeaways, The field does no work, so the pitch angle has to give, The loss cone is the bottle's missing floor, Three clocks, each slower by a factor of 1/η, Where the first invariant gives out
+
+### Community 1280 - "every-token-costs-the-same/index.md"
+Cohesion: 0.33
+Nodes (5): Key takeaways, The catch, The inequality that decides, The wall the numerator hides behind, Value needs a unit price
+
+### Community 1281 - "flooding-a-doughnut-counts-its-holes/index.md"
+Cohesion: 0.33
+Nodes (5): Count handles as the water rises, Find where the tangent plane is level, Key takeaways, Lay it flat and the count degenerates, What the flood does not tell you
+
+### Community 1282 - "load-is-the-hazard/index.md"
+Cohesion: 0.33
+Nodes (5): Key takeaways, Killer microseconds and the hidden stages, The knee is the lesson, The tail is a composition rule, What batching buys, and the price nobody mentions
+
+### Community 1283 - "the-checkpoint-is-the-workload/index.md"
+Cohesion: 0.33
+Nodes (5): Key takeaways, The arithmetic of the save button, The commit boundary is correctness machinery, The discipline generalizes, The inversion, again
+
+### Community 1284 - "the-fastest-candidate-fails/index.md"
+Cohesion: 0.33
+Nodes (5): Gates, not ratios, Key takeaways, Precision is a calibration trade, The resource that binds, The rest of the toolbox in one pass
+
+### Community 1285 - "the-iron-law-run-backwards/index.md"
+Cohesion: 0.33
+Nodes (5): 598 gigabytes down to 66.8, Eta is the engineer's, Key takeaways, The memory term that is not in the law, What training systems actually buy
+
+### Community 1286 - "the-specification-never-bounded-the-harm/index.md"
+Cohesion: 0.33
+Nodes (5): In operation, fairness is a stability property, Key takeaways, The criteria measure different errors, and they conflict, The proxy decorrelates under optimization, Undeclared slices cannot be tested
+
+### Community 1287 - "the-system-is-the-model/index.md"
+Cohesion: 0.33
+Nodes (5): Budgets, not certificates, Key takeaways, The regime is not the model name, The scale ahead, The thirteen principles, regrouped
+
+### Community 1288 - "two-angles-wind-a-protein-helix/index.md"
+Cohesion: 0.33
+Nodes (5): Every repeated pair is a screw, Key takeaways, Residues per turn in closed form, What the model leaves out, Why 3.6 and not 3 or 4
+
+### Community 1289 - "Study authoring engine"
+Cohesion: 0.33
+Nodes (6): Author a brief, Generate a chapter, Open a private local preview, Run the two pilots, Study authoring engine, What the pilot measured
+
+### Community 1290 - "Study slide reels"
+Cohesion: 0.40
+Nodes (5): Attach cues, Choose and compose the frame, Review like a listener, Storyboard against the voice, Study slide reels
+
+### Community 1291 - "word-blob.tsx"
+Cohesion: 0.40
+Nodes (3): WordBlob, Props, WordBlobHandle
+
+### Community 1293 - "a-trapped-proton-keeps-three-clocks/index.mdx"
+Cohesion: 0.40
+Nodes (4): The field does no work, so the pitch angle has to give, The loss cone is the bottle's missing floor, Three clocks, each slower by a factor of 1/η, Where the first invariant gives out
+
+### Community 1294 - "every-token-costs-the-same/index.mdx"
+Cohesion: 0.40
+Nodes (4): The catch, The inequality that decides, The wall the numerator hides behind, Value needs a unit price
+
+### Community 1295 - "flooding-a-doughnut-counts-its-holes/index.mdx"
+Cohesion: 0.40
+Nodes (4): Count handles as the water rises, Find where the tangent plane is level, Lay it flat and the count degenerates, What the flood does not tell you
+
+### Community 1296 - "load-is-the-hazard/index.mdx"
+Cohesion: 0.40
+Nodes (4): Killer microseconds and the hidden stages, The knee is the lesson, The tail is a composition rule, What batching buys, and the price nobody mentions
+
+### Community 1297 - "the-checkpoint-is-the-workload/index.mdx"
+Cohesion: 0.40
+Nodes (4): The arithmetic of the save button, The commit boundary is correctness machinery, The discipline generalizes, The inversion, again
+
+### Community 1298 - "the-fastest-candidate-fails/index.mdx"
+Cohesion: 0.40
+Nodes (4): Gates, not ratios, Precision is a calibration trade, The resource that binds, The rest of the toolbox in one pass
+
+### Community 1299 - "the-iron-law-run-backwards/index.mdx"
+Cohesion: 0.40
+Nodes (4): 598 gigabytes down to 66.8, Eta is the engineer's, The memory term that is not in the law, What training systems actually buy
+
+### Community 1300 - "the-specification-never-bounded-the-harm/index.mdx"
+Cohesion: 0.40
+Nodes (4): In operation, fairness is a stability property, The criteria measure different errors, and they conflict, The proxy decorrelates under optimization, Undeclared slices cannot be tested
+
+### Community 1301 - "the-system-is-the-model/index.mdx"
+Cohesion: 0.40
+Nodes (4): Budgets, not certificates, The regime is not the model name, The scale ahead, The thirteen principles, regrouped
+
+### Community 1302 - "two-angles-wind-a-protein-helix/index.mdx"
+Cohesion: 0.40
+Nodes (4): Every repeated pair is a screw, Residues per turn in closed form, What the model leaves out, Why 3.6 and not 3 or 4
+
+### Community 1303 - "0012 — Reviewer findings were lost to invented section labels"
+Cohesion: 0.40
+Nodes (4): 0012 — Reviewer findings were lost to invented section labels, Guardrails, Root cause, Timeline
+
+### Community 1304 - "graduate-studies.spec.ts"
+Cohesion: 0.40
+Nodes (3): Step, STUDIES, Study
+
+### Community 1305 - "Verification"
+Cohesion: 0.40
+Nodes (4): Commands (run from SITE, 2026-12-02), Not verified, Previews inspected (Read tool, PNG), Verification
+
+### Community 1306 - "the-workload-picks-the-winner/index.md"
+Cohesion: 0.40
+Nodes (4): Arithmetic is nearly free, Key takeaways, The fine print on every floor, Two machines, one matrix
+
+### Community 1307 - "Upstream patterns for MLSys figures"
+Cohesion: 0.50
+Nodes (4): Anatomy for parts and paths, Diagram Design for structure and editorial hierarchy, Hairline for a single responsive gesture, Upstream patterns for MLSys figures
+
+### Community 1308 - "the-workload-picks-the-winner/index.mdx"
+Cohesion: 0.50
+Nodes (3): Arithmetic is nearly free, The fine print on every floor, Two machines, one matrix
+
+### Community 1309 - "perf-bench.cjs"
+Cohesion: 0.50
+Nodes (3): { chromium }, fs, PAGES
+
 ## Knowledge Gaps
-- **8334 isolated node(s):** `HERE`, `PLATE`, `P`, `V`, `KS` (+8329 more)
+- **9768 isolated node(s):** `HERE`, `PLATE`, `P`, `V`, `KS` (+9763 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **179 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **276 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `radius()` connect `knowledge-console.tsx` to `raptor-engine/build.mjs`?**
-  _High betweenness centrality (0.057) - this node is a cross-community bridge._
-- **Why does `cn()` connect `cn` to `kolibri/page.tsx`, `load.ts`, `model-table.tsx`, `editorial-system/page.tsx`, `[category]/[task]/page.tsx`, `run-trace.tsx`, `icons.tsx`, `originals/page.tsx`, `black-hole-sim/physics.ts`, `chart-tooltip.tsx`, `x-axis.tsx`, `generated-demo.tsx`, `universe-scale-studio.tsx`, `lib/content.ts`, `use-article-navigation.ts`, `breadcrumbLd`, `time-series-chart-shell.tsx`, `line-chart.tsx`, `feedback.ts`, `study-chart.tsx`, `loading-sweep.tsx`?**
-  _High betweenness centrality (0.037) - this node is a cross-community bridge._
-- **Why does `BENCHMARK_MODELS` connect `[category]/[task]/page.tsx` to `run-benchmark.mjs`, `generated-demo.tsx`, `model-table.tsx`, `verify-results.ts`, `run-trace.tsx`, `llm-benchmark/registry.ts`, `probes.ts`, `rescore-cli-pair.mjs`, `BenchmarkTask`, `bench-ref.ts`, `lab/registry.ts`, `feedback.ts`, `run-benchmark-loops.ts`, `backfill-failure-reasons.mjs`, `mcp.ts`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
+  _High betweenness centrality (0.040) - this node is a cross-community bridge._
+- **Why does `cn()` connect `cn` to `breadcrumbLd`, `GeneratedDemo`, `time-series-chart-shell.tsx`, `universe-scale-studio.tsx`, `line-chart.tsx`, `editorial-system/page.tsx`, `[category]/[task]/page.tsx`, `lib/content.ts`, `icons.tsx`, `load.ts`, `black-hole-sim/physics.ts`, `vector-studio-modal.tsx`, `chart-tooltip.tsx`, `usb-wifi-diagrams.tsx`, `line.tsx`, `use-article-navigation.ts`, `study-chart.tsx`?**
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+- **Why does `BENCHMARK_TASKS` connect `[category]/[task]/page.tsx` to `breadcrumbLd`, `run-benchmark.mjs`, `sitemap.ts`, `verify-results.ts`, `lib/content.ts`, `executable.ts`, `rescore-cli-pair.mjs`, `runlog.ts`, `feedback.ts`, `sandbox.ts`, `plugins/registry.ts`, `mcp.ts`, `run-benchmark-loops.ts`?**
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **What connects `HERE`, `PLATE`, `P` to the rest of the system?**
-  _8334 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _9768 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `run-benchmark.mjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.02617924528301887 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.02696443341604632 - nodes in this community are weakly interconnected._
 - **Should `circuit-canvas.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.0733099209833187 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07374890254609306 - nodes in this community are weakly interconnected._
 - **Should `server.mjs` be split into smaller, more focused modules?**
   _Cohesion score 0.13257575757575757 - nodes in this community are weakly interconnected._

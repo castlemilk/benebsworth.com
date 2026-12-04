@@ -12,7 +12,7 @@
 
     <!-- 80 GB HBM mark: log10 scale, x = 118 + (log10(gb)-1.5)*140 ; 80 -> 1.903 -> x=174 -->
     <line x1="174" x2="174" y1="58" y2="242" stroke="var(--fig-mark, #b4571f)" stroke-width="1.4" stroke-dasharray="5 4"/>
-    <text x="174" y="54" font-size="9" text-anchor="middle" fill="var(--fig-mark, #b4571f)" font-weight="650">80 GB HBM</text>
+    <text x="174" y="66" font-size="9" text-anchor="middle" fill="var(--fig-mark, #b4571f)" font-weight="650">80 GB HBM</text>
 
     <!-- A: DP-1024 -> 2,800 GB, log 3.447, x_w = (3.447-1.5)*140 = 273 -->
     <g>

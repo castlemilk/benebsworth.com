@@ -132,7 +132,10 @@ function processChapter(volDir, slugDir) {
 
   let body = packetToMd(packet, ctx)
   if (typeof data.openingQuestion === 'string' && data.openingQuestion.trim()) {
-    body = body.replace(/^# .+$/m, heading => `${heading}\n\n${data.openingQuestion.trim()}`)
+    const question = data.openingQuestion.trim()
+    body = /^# .+$/m.test(body)
+      ? body.replace(/^# .+$/m, heading => `${heading}\n\n${question}`)
+      : `${question}\n\n${body}`
   }
 
   const sections = []

@@ -4,6 +4,8 @@ source: "Machine Learning Systems, Vijay Janapa Reddi (Harvard CS249r), CC-BY-NC
 book_url: "https://mlsysbook.ai/vol2/14_robust_ai/14_robust_ai.html"
 canonical_url: "https://benebsworth.com/study/vol2/14-robust-ai/"
 ---
+Flip one exponent bit of one FP32 weight and its value explodes toward 10^37 — finite, so it passes every NaN check. Every dashboard stays green while the model quietly stops being right. What would ever catch it?
+
 
 ## Thesis
 

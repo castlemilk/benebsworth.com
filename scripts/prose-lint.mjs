@@ -536,6 +536,34 @@ function addPhraseFindings(findings, text, source, file, phrases, rule, severity
   }
 }
 
+
+function proseFamily(filePath) {
+  if (!filePath.startsWith('study/mlsys/')) {
+    return filePath.startsWith('content/blog/') ? 'essay' : 'interface'
+  }
+  if (filePath.endsWith('/podcast.md')) return 'spoken'
+  if (filePath.endsWith('/quiz.md')) return 'quiz'
+  if (filePath.endsWith('/packet.md')) return 'packet'
+  return 'study-reference'
+}
+
+const LONGFORM_VOICE_RULES = new Set(['long-sentence', 'passive-voice', 'ing-main-verb', 'nominalisation'])
+const STRUCTURAL_RHYTHM_RULES = new Set(['long-paragraph', 'semicolon'])
+
+export function warningRuleEnabled(filePath, rule) {
+  const family = proseFamily(filePath)
+  if (family === 'spoken' || family === 'study-reference') {
+    return !(LONGFORM_VOICE_RULES.has(rule) || STRUCTURAL_RHYTHM_RULES.has(rule))
+  }
+  if (family === 'quiz') {
+    return rule === 'long-sentence' || !(LONGFORM_VOICE_RULES.has(rule) || STRUCTURAL_RHYTHM_RULES.has(rule))
+  }
+  if (family === 'essay' || family === 'packet') {
+    return !LONGFORM_VOICE_RULES.has(rule)
+  }
+  return true
+}
+
 export function lintProse(filePath, source, { mode = 'source-audit' } = {}) {
   const extracted = extractProse(filePath, source)
   const text = extracted.maskedText
@@ -578,7 +606,8 @@ export function lintProse(filePath, source, { mode = 'source-audit' } = {}) {
   const budget = Math.max(3, Math.ceil(words / 500))
   const firstDash = text.search(/[—–]/)
   if (emDashes > budget) findings.push(finding(filePath, source, firstDash, 'em-dash-budget', 'error', `${emDashes} (budget ${budget})`, 'replace some dashes with full stops or commas', mode))
-  return { mode, file: filePath, words, emDashes, emDashBudget: budget, findings: sortFindings(findings), hasHardFailures: findings.some((item) => item.severity === 'error') }
+  const visibleFindings = findings.filter((item) => item.severity !== 'warning' || warningRuleEnabled(filePath, item.rule))
+  return { mode, file: filePath, words, emDashes, emDashBudget: budget, findings: sortFindings(visibleFindings), hasHardFailures: visibleFindings.some((item) => item.severity === 'error') }
 }
 
 export function lintFiles(files, { mode = 'source-audit' } = {}) {

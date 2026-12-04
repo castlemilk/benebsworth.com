@@ -18,7 +18,7 @@
 
     <!-- axes -->
     <path d="M60 234 H360 M60 234 V66" stroke="var(--fig-rule, #6e6a5b)" stroke-width="1.1" fill="none"/>
-    <text x="360" y="252" font-size="9" text-anchor="end" fill="var(--fig-rule, #6e6a5b)">message size →</text>
+    <text x="360" y="264" font-size="9" text-anchor="end" fill="var(--fig-rule, #6e6a5b)">message size →</text>
     <text x="64" y="252" font-size="9" fill="var(--fig-rule, #6e6a5b)">1 KB</text>
     <text x="356" y="246" font-size="9" text-anchor="end" fill="var(--fig-rule, #6e6a5b)">10 GB</text>
     <text x="46" y="80" font-size="9" text-anchor="end" fill="var(--fig-rule, #6e6a5b)">T</text>
@@ -40,7 +40,7 @@
 
     <!-- double binary tree dashed following min -->
     <path d="M64 212 L170 180 L356 104" stroke="var(--fig-ink, #252923)" stroke-width="1.4" fill="none" stroke-dasharray="4 3" opacity="0.75"/>
-    <text x="262" y="140" font-size="8.5" fill="var(--fig-ink, #252923)">double binary tree</text>
+    <text x="220" y="132" font-size="8.5" fill="var(--fig-ink, #252923)">double binary tree</text>
 
     <!-- annotation of the two regimes -->
     <text x="20" y="272" font-size="9" fill="var(--fig-rule, #6e6a5b)">below M*: fewer rounds beat fewer bytes</text>

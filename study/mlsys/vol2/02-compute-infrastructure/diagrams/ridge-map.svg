@@ -14,8 +14,8 @@
     <line x1="204" y1="104" x2="356" y2="104" stroke="var(--fig-outline, #364c50)" stroke-width="2"/>
     <line x1="204" y1="104" x2="204" y2="232" stroke="var(--fig-rule, #6e6a5b)" stroke-width="0.8" stroke-dasharray="3 4"/>
     <text x="204" y="246" font-size="10" text-anchor="middle">ridge ≈ 295 FLOP/B</text>
-    <text x="356" y="96" font-size="10" text-anchor="end" fill="var(--fig-rule, #6e6a5b)">nameplate peak</text>
-    <text x="52" y="98" font-size="10" fill="var(--fig-rule, #6e6a5b)" transform="rotate(-45 52 98)">bandwidth slope</text>
+    <text x="356" y="78" font-size="10" text-anchor="end" fill="var(--fig-rule, #6e6a5b)">nameplate peak</text>
+    <text x="76" y="130" font-size="10" fill="var(--fig-rule, #6e6a5b)" transform="rotate(-45 76 130)">bandwidth slope</text>
 
     <circle cx="66" cy="218" r="5" fill="var(--fig-mark, #b45a2d)"/>
     <text x="76" y="222" font-size="10.5">decode b=1 · 1 FLOP/B · ~0.34% of peak</text>
@@ -30,8 +30,8 @@
 
     <line x1="46" y1="232" x2="356" y2="232" stroke="var(--fig-rule, #6e6a5b)" stroke-width="0.8"/>
     <text x="46" y="262" font-size="10.5" fill="var(--fig-rule, #6e6a5b)">arithmetic intensity →</text>
-    <text x="330" y="262" font-size="10.5" fill="var(--fig-rule, #6e6a5b)">left of ridge:</text>
-    <text x="330" y="275" font-size="10.5" fill="var(--fig-rule, #6e6a5b)">buy bandwidth</text>
+    <text x="356" y="262" font-size="10.5" text-anchor="end" fill="var(--fig-rule, #6e6a5b)">left of ridge:</text>
+    <text x="356" y="275" font-size="10.5" text-anchor="end" fill="var(--fig-rule, #6e6a5b)">buy bandwidth</text>
     <text x="46" y="275" font-size="10.5" fill="var(--fig-rule, #6e6a5b)">right of ridge: FLOPs pay</text>
   </g>
 </svg>

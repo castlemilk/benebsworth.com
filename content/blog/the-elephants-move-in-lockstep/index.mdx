@@ -18,7 +18,7 @@ During an AllGather on a SuperPOD scalable unit, 256 senders converge on one egr
 
 <Callout type="warning" title="Working through a textbook">
 
-This essay is part of a series where I work through *[Machine Learning Systems](https://mlsysbook.ai)* (Vijay Janapa Reddi, Harvard CS249r, CC-BY-NC-SA), one idea per chapter. Last time: [bandwidth is baked into the package](/blog/bandwidth-is-baked-into-the-package/): the node ending at its NVLink boundary. This is chapter 3 of volume 2: network fabrics, everything that happens after the traffic leaves the node.
+This essay is part of a series where I work through *[Machine Learning Systems](https://mlsysbook.ai)* (Vijay Janapa Reddi, Harvard CS249r, CC-BY-NC-SA), one idea per chapter. Last time: [bandwidth is baked into the package](/blog/bandwidth-is-baked-into-the-package/) ended at the node's NVLink boundary. This is chapter 3 of volume 2: network fabrics, everything that happens after the traffic leaves the node.
 
 </Callout>
 
@@ -48,7 +48,7 @@ The fat-tree math falls out of the port count with unusual cleanliness: radix k 
 
 The debugging case is the chapter's closing argument, and it is volume 1's silent-failure thesis discovering the wiring. On day 3, step time moves from 4.2 to 4.8 seconds, plus 14%, with GPU busy rate sliding 92% to 85%. No alarm fired. The bisection workflow eventually finds it with a pairwise bandwidth test: one link at half the healthy rate, a single degraded lane negotiation, invisible to every fleet-level dashboard. Now price the silent version: a transceiver degrading 10% of one link's bandwidth slows every step 2–3% across a 737,280 GPU-hour run. Tens of thousands of dollars, never attributed. And the exposure is actuarial: a 4,096-GPU cluster carries 24,576 transceivers, and at a per-module degradation rate of 0.001% per day, the probability that *something is degrading today* is about 22%. Not the probability of a dramatic failure. Of a quiet tax. The fleet's most expensive failures are not the ones that page you. They never page anyone; they just make every step slightly slower, forever, on hardware you already paid for. Volume 1 ended with the observation that the method is always the same: name the invisible quantity, build the instrument, price the trade. The invisible quantity here is link health; the instrument is pairwise probing; the trade is the 22% you are probably paying right now.
 
-Next time: collective communication: the algorithms that move the gradients, and why the ring is a proof as much as a protocol.
+Next time: collective communication and the algorithms that move the gradients, including why the ring is a proof as much as a protocol.
 
 ---
 

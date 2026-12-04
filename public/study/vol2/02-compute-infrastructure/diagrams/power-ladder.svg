@@ -29,7 +29,8 @@
     <text x="169" y="196" font-size="11.5">rack · 33.5 kW · coolant loop</text>
 
     <rect x="46" y="224" width="224" height="22" rx="4" fill="var(--fig-rule, #6e6a5b)"/>
-    <text x="280" y="240" font-size="11.5">pod · ~8 MW · facility</text>
+    <text x="280" y="234" font-size="11">pod · ~8 MW</text>
+    <text x="280" y="247" font-size="11">facility</text>
 
     <text x="20" y="270" font-size="10.5" fill="var(--fig-rule, #6e6a5b)">700 W over ~814 mm² is ~86 W/cm² — past air's reach;</text>
     <text x="20" y="283" font-size="10.5" fill="var(--fig-rule, #6e6a5b)">a GB200-class rack wants ~170 L/min at a 10 K rise.</text>

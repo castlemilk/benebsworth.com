@@ -18,7 +18,7 @@ A 175B training run reads a 6 TB tokenized corpus all epoch. Twenty-five days of
 
 <Callout type="warning" title="Working through a textbook">
 
-This essay is part of a series where I work through *[Machine Learning Systems](https://mlsysbook.ai)* (Vijay Janapa Reddi, Harvard CS249r, CC-BY-NC-SA), one idea per chapter. Last time: [the elephants move in lockstep](/blog/the-elephants-move-in-lockstep/): the fabric as gradient bus. This is chapter 4 of volume 2: data storage, the fuel line and the save button.
+This essay is part of a series where I work through *[Machine Learning Systems](https://mlsysbook.ai)* (Vijay Janapa Reddi, Harvard CS249r, CC-BY-NC-SA), one idea per chapter. Last time: [the elephants move in lockstep](/blog/the-elephants-move-in-lockstep/) treated the fabric as a gradient bus. This is chapter 4 of volume 2: data storage, the fuel line and the save button.
 
 </Callout>
 
@@ -44,7 +44,7 @@ The chapter's quietest lesson is its most important, because it is about wrongne
 
 What makes this chapter feel like a hinge in the volume is that its lessons are the series' lessons with new physics. The workload inversion is the same inversion networking taught, one layer down: systems built for the old workload misprice the new one, and the mispricing is multiplicative, not additive. The two-phase checkpoint is the alpha-beta split wearing a durability costume: pay the small fixed cost synchronously, move the large variable cost off the critical path. And the silent double-count is the series' founding observation once more: the system does not fail loudly, it fails into the data, and the instruments that would catch it are exactly the ones nobody built because the dashboards were all pointed at the machines. Procurement sizes for the corpus because the corpus is what the data team talks about. The checkpoint is the workload because the checkpoint is what the system actually does.
 
-Next time: collective communication: the algorithms that move the gradients across the fabric, and why the ring is a proof as much as a protocol.
+Next time: collective communication and the algorithms that move the gradients across the fabric, including why the ring is a proof as much as a protocol.
 
 ---
 

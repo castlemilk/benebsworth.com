@@ -51,8 +51,8 @@
     <!-- LogP worked numbers -->
     <g>
       <rect x="60" y="188" width="236" height="52" rx="5" fill="none" stroke="var(--fig-rule, #6e6a5b)" stroke-dasharray="3 3"/>
-      <text x="70" y="205" font-size="9">toy budget: L = 100 μs transit hides under 500 μs compute</text>
-      <text x="70" y="219" font-size="9">2o = 100 μs stays exposed on the execution resource</text>
+      <text x="70" y="205" font-size="8.5">toy budget: L=100 μs hides under 500 μs compute</text>
+      <text x="70" y="219" font-size="8.5">2o=100 μs stays exposed on the execution resource</text>
       <text x="70" y="233" font-size="9.5" font-weight="650">T_eff = 2o + max(compute, L) = 600 μs</text>
     </g>
 

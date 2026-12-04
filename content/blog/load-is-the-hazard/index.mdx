@@ -48,7 +48,7 @@ Throughput has its own chapter-within-the-chapter, because batching is the great
 
 The chapter closes in generative territory, where all of these lessons reappear wearing new names. Decode serving is bandwidth-bound per token, the weight stream from chapter 6 arriving at production scale, so throughput is continuous batching's game: requests join and leave the batch at each decode step instead of waiting for a static batch to finish, the throughput gain that made LLM serving economical. And the concurrency limit is not compute but KV memory, each conversation's cache growing with context, which is why session-affinity routing exists. The chapters of this series do not repeat themselves, but they rhyme at the rate of one lesson per layer of the stack: count the bytes, respect the tail, and never provision exactly to the load.
 
-Next time: chapter 14, ML operations: what happens after the deployment, when the system you measured, compressed, and provisioned meets the one adversary no benchmark includes: time.
+Next time: chapter 14, ML operations, when the system you measured, compressed, and provisioned meets the one adversary no benchmark includes: time.
 
 ---
 

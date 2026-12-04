@@ -4,6 +4,8 @@ source: "Machine Learning Systems, Vijay Janapa Reddi (Harvard CS249r), CC-BY-NC
 book_url: "https://mlsysbook.ai/vol2/15_sustainable_ai/15_sustainable_ai.html"
 canonical_url: "https://benebsworth.com/study/vol2/15-sustainable-ai/"
 ---
+A hyperscaler plans a 500 MW campus. The utility caps the interconnection at 320 MW for three years, and the capital to buy the electricity exists several times over. Why doesn't the money matter?
+
 
 ## Thesis
 

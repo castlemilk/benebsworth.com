@@ -2,7 +2,7 @@
 title: "Bandwidth is baked into the package"
 date: "2026-12-01T00:00:00.000Z"
 author: Ben Ebsworth
-description: "Your serving fleet must decode a 2 TB model under a 150 ms per-token floor. Part A advertises over 4,000 TFLOP/s FP8 on HBM3 at 8 TB/s; part B has half the FLOPs but HBM4 at 16 TB/s. The FLOP-heavy spec sheet looks obviously better, and fails the floor, because batch-1 decode never touches it."
+description: "Your serving fleet must decode a 2 TB model under a 150 ms per-token floor. Part A advertises over 4,000 TFLOP/s FP8 on HBM3 at 8 TB/s; part B has half the FLOPs but HBM4 at 16 TB/s. The FLOP-heavy spec sheet looks obviously better but fails the floor because batch-1 decode never touches it."
 labels: machine-learning,mlsys
 draft: false
 release: true
@@ -18,7 +18,7 @@ Your serving fleet must decode a 2 TB model under a 150 ms per-token floor, and 
 
 <Callout type="warning" title="Working through a textbook">
 
-This essay is part of a series where I work through *[Machine Learning Systems](https://mlsysbook.ai)* (Vijay Janapa Reddi, Harvard CS249r, CC-BY-NC-SA), one idea per chapter. Last time: [only one term does arithmetic](/blog/only-one-term-does-arithmetic/), volume 2's opening: the fleet step decomposing into compute, communication, and coordination. This is chapter 2: compute infrastructure, the silicon and plumbing underneath everything.
+This essay is part of a series where I work through *[Machine Learning Systems](https://mlsysbook.ai)* (Vijay Janapa Reddi, Harvard CS249r, CC-BY-NC-SA), one idea per chapter. Last time: [only one term does arithmetic](/blog/only-one-term-does-arithmetic/) opened volume 2 by decomposing the fleet step into compute, communication, and coordination. This is chapter 2: compute infrastructure, the silicon and plumbing underneath everything.
 
 </Callout>
 
@@ -52,7 +52,7 @@ One level up, silicon meets plumbing. A DGX H100 rack draws 33.5 kW against a tr
 
 Volume 1 ended with the observation that the discipline is one move repeated: name the invisible quantity, build the instrument, price the trade. Compute infrastructure is where the quantity stops being invisible and becomes *physical*. You can touch it, or more precisely you can't, because it is sandwiched into an interposer you will never open. The spec sheet is a marketing document that happens to contain engineering numbers; the engineering reading of it is a ridge point, a memory capacity, and a power draw, everything else being a ceiling you will approach only in the regimes you may never run. The team that bought part A for a decode fleet did not make a arithmetic error. They made a category error. They priced the wrong machine, because the machine they needed was made of bandwidth, and bandwidth is baked into the package.
 
-Next time: networking: the fabric between the nodes, where the communication term gets its own physics.
+Next time: networking and the fabric between the nodes, where the communication term gets its own physics.
 
 ---
 

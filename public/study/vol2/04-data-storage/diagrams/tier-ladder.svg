@@ -14,7 +14,7 @@
     <path d="M330 62 v92" stroke="var(--fig-mark, #b4571f)" stroke-width="1.4" fill="none"/>
     <path d="M326 62 h8 M326 154 h8" stroke="var(--fig-mark, #b4571f)" stroke-width="1.4" fill="none"/>
     <text x="340" y="104" font-size="10" font-weight="650" fill="var(--fig-mark, #b4571f)">≈479×</text>
-    <text x="340" y="117" font-size="7" fill="var(--fig-rule, #6e6a5b)">HBM↔NVMe</text>
+    <text x="374" y="117" font-size="7" text-anchor="end" fill="var(--fig-rule, #6e6a5b)">HBM↔NVMe</text>
 
     <!-- tier rows: box + name + bw + scope -->
     <g font-size="11">

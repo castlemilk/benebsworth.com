@@ -23,7 +23,7 @@ The model proposes an operation and arguments. The runtime verifies that the pro
 
 A restart proposal names a container and an operation; it does not itself send a request. The runtime first checks that the call is complete and matches the restart tool’s schema. It resolves the name to the target resource, then checks whether the current task grant permits a restart of that resource. The handler enforces its own preconditions and limits before the adapter sends the request. **Authority follows the resolved target** *(why it matters: A permitted-looking name cannot authorize an action on a different resource reached through resolution.)* This check applies on every invocation, including reads that could disclose private data.
 
-A prompt saying “restart only staging” can guide the model, and a decoding grammar can ensure that its arguments have the right shape. Neither establishes what the name resolves to now or what the session may do. Even a required tool call remains a proposal until the boundary approves it. A rejection before dispatch establishes that this invocation was not sent; a deadline after dispatch establishes only that the caller stopped waiting.
+A prompt saying “restart only staging” can guide the model, and a decoding grammar can force its arguments into the right shape. Neither establishes what the name resolves to now or what the session may do. Even a required tool call remains a proposal until the boundary approves it. A rejection before dispatch establishes that this invocation was not sent; a deadline after dispatch establishes only that the caller stopped waiting.
 
 The runtime records the dispatched attempt and returns its observation under the same call ID. **Correlation identifies the attempt, not its effect** *(why it matters: A timeout attached to the right call still does not establish whether the restart occurred.)* The next turn must retain that uncertainty: the request may have completed, may still be running or delayed, or may never have arrived. A retry needs an endpoint contract or reconciliation evidence that also addresses a delayed first attempt.
 
@@ -63,7 +63,7 @@ When the other operation reaches its commit point, the file is at `r18`, so its 
 *Both proposals were prepared from r17. The revision at commit determines whether the replacement proceeds.*
 A stale-version diagnostic is evidence that the proposed baseline no longer matched at commit, not evidence that the task lacks write authority. Retrying the same replacement without a guard would risk erasing the first writer’s work. The observable test is the guarded commit’s mismatch response; the action is to reread and recompute, then validate the resulting repair.
 
-Conversely, changing arguments after an authorization denial cannot create a grant. The caller must stop that write or obtain an appropriately authorized task. The same separation matters when a tool is discovered through a server: finding an operation describes what can be requested, while the runtime must still identify the server and authorize the actual call.
+Conversely, changing arguments after an authorization denial cannot create a grant. The caller must stop that write or get an appropriately authorized task. The same separation matters when a tool is discovered through a server: finding an operation describes what can be requested, while the runtime must still identify the server and authorize the actual call.
 
 ### Discover a tool, identify its server, then authorize the call
 
@@ -113,7 +113,7 @@ The event ordering illustrates a separate cause of duplication. Read downward in
 ![A delayed restart is overtaken by its retry](https://benebsworth.com/study/vol3/07-tool-calling/diagrams/delayed-restart-overtaken.svg)
 
 *In this illustrative ordering, the probe sees the container before either request arrives. B restarts it first, then the original request A restarts it again.*
-The same tool name and arguments do not identify an intention: two transmissions can be one requested restart, and two separately requested restarts can have identical arguments. Creating a new key after every timeout defeats deduplication; reusing a key for a later deliberate restart can suppress work the operator actually requested. Inspect the endpoint’s operation record by ID and compare its arguments, status, retention window, and any linked target event. If the record establishes completion, report that result; if it establishes a safely retryable outcome under the contract, retry with the same ID. If it cannot settle the attempt before the checking deadline, escalate with the uncertainty intact. Long-running work also needs supervision and bounded output so that the runtime can obtain useful evidence without overwhelming the model.
+The same tool name and arguments do not identify an intention: two transmissions can be one requested restart, and two separately requested restarts can have identical arguments. Creating a new key after every timeout defeats deduplication; reusing a key for a later deliberate restart can suppress work the operator actually requested. Inspect the endpoint’s operation record by ID and compare its arguments, status, retention window, and any linked target event. If the record establishes completion, report that result; if it establishes a safely retryable outcome under the contract, retry with the same ID. If it cannot settle the attempt before the checking deadline, escalate with the uncertainty intact. Long-running work also needs supervision and bounded output so that the runtime can get useful evidence without overwhelming the model.
 
 ### Drain the process continuously and select what the model sees
 
@@ -282,7 +282,7 @@ The **scope of a result** *(why it matters: Evidence can support a narrower clai
 - **Process disposition**: The observed manner in which a child process ended, such as normal exit or termination by a signal.
 - **Job handle**: A reference to a submitted background job used to check its state, inspect output, or request cancellation within the task's authority.
 - **Catalog staging**: Selection of the tool descriptors presented to the model on a given turn.
-- **Confused deputy**: A component that uses its own authority to perform an access the requesting party is unauthorized to obtain.
+- **Confused deputy**: A component that uses its own authority to perform an access the requesting party is unauthorized to receive.
 
 ## → Ben's world
 
@@ -358,7 +358,7 @@ $$
 ## Self-test
 
 1. A runtime receives three complete calls in one batch: read `config/a`, read `config/b`, and replace `config/a` using contents returned by the first read. The adapter confirms that the two reads have no shared mutable state. Which scheduling decision preserves the dependency?
-   - A. Run all three calls concurrently and match their results by call ID, since the ID is issued before dispatch begins.
+   - A. Run all three calls concurrently and match their results by call ID, since the ID is issued before dispatch starts.
    - B. Run both reads concurrently, then construct and submit the replacement after the `config/a` result arrives.
    - C. Run the replacement first, then run both reads concurrently, because the runtime buffers output for the caller.
    - D. Run the two reads sequentially and submit the replacement without their results, matching how synchronous local reads behave.
@@ -373,7 +373,7 @@ $$
 
 4. A deployment runtime sends one authorized restart with operation ID R. Its reply times out. The endpoint retains IDs for one hour, rejects changed arguments under an existing ID, and guarantees that concurrent or recovered requests with the same ID produce at most one restart. Five minutes later, the runtime still needs the result of that same intended restart. What should it do, and why?
 
-5. An adapter reports that a test exited with status 0. Its observation contains the first and last 4 KiB of stdout; the notice says the intervening bytes were discarded during capture and no raw artifact exists. The visible tail refers to a failure detail that is absent. What should the engineer do to obtain evidence of that detail?
+5. An adapter reports that a test exited with status 0. Its observation contains the first and last 4 KiB of stdout; the notice says the intervening bytes were discarded during capture and no raw artifact exists. The visible tail refers to a failure detail that is absent. What should the engineer do to get evidence of that detail?
    - A. Read the missing range through an inspection handle for this run in the next call.
    - B. Accept status 0 as proof that the missing detail is immaterial in the next call.
    - C. Increase the model payload limit and resend the existing capture in the next call.

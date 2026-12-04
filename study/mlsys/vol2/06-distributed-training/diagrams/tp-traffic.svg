@@ -36,7 +36,7 @@
       <text x="48" y="228" font-size="7.5" text-anchor="middle" fill="var(--fig-rule,#6e6a5b)">t=2</text>
       <text x="342" y="228" font-size="7.5" text-anchor="middle" fill="var(--fig-rule,#6e6a5b)">t=8</text>
       <text x="342" y="169" font-size="9" text-anchor="middle" font-weight="650" fill="var(--fig-mark,#b4571f)">1.75x</text>
-      <text x="48" y="169" font-size="8" text-anchor="middle" fill="var(--fig-rule,#6e6a5b)">1.0x</text>
+      <text x="48" y="199" font-size="8" text-anchor="middle" fill="var(--fig-rule,#6e6a5b)">1.0x</text>
       <text x="190" y="244" font-size="8.5" text-anchor="middle" fill="var(--fig-rule,#6e6a5b)">each AllReduce pays 2(t−1)/t times the data — no free lunch wider</text>
     </g>
 

@@ -288,6 +288,23 @@ describe('prose rules and reporting', () => {
     expect(report.findings.filter((finding: { severity: string }) => finding.severity === 'error')).toHaveLength(0)
   })
 
+
+  it('applies the long-form voice policy without hiding interface or hard-rule findings', async () => {
+    const { lintProse, warningRuleEnabled } = await import('../scripts/prose-lint.mjs')
+    const longSentence = 'This sentence is deliberately much longer than twenty words because it keeps going with enough extra detail to cross the rhythm threshold for the prose linter.'
+    const source = `${longSentence} The result is measured; it keeps reading.`
+    const essay = lintProse('content/blog/test/index.mdx', source)
+    expect(essay.findings.some((finding: { rule: string }) => finding.rule === 'long-sentence')).toBe(false)
+    expect(essay.findings.some((finding: { rule: string }) => finding.rule === 'passive-voice')).toBe(false)
+    expect(essay.findings.some((finding: { rule: string }) => finding.rule === 'semicolon')).toBe(true)
+    const quiz = lintProse('study/mlsys/vol1/01-introduction/quiz.md', source)
+    expect(quiz.findings.some((finding: { rule: string }) => finding.rule === 'long-sentence')).toBe(true)
+    expect(quiz.findings.some((finding: { rule: string }) => finding.rule === 'semicolon')).toBe(false)
+    expect(warningRuleEnabled('study/mlsys/vol1/01-introduction/podcast.md', 'long-sentence')).toBe(false)
+    expect(warningRuleEnabled('app/page.tsx', 'long-sentence')).toBe(true)
+    expect(warningRuleEnabled('app/page.tsx', 'passive-voice')).toBe(true)
+  })
+
   it('sorts findings by file, line, column, then rule', async () => {
     const { sortFindings } = await import('../scripts/prose-lint.mjs')
     const findings = sortFindings([

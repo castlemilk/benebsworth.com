@@ -45,7 +45,8 @@ print statement.
 - `scripts/task-env.test.mjs` checks the loader, `.gitignore` coverage and the
   credential-using task entry points.
 - `.env.secrets` is gitignored and `.env.secrets.example` documents which
-  values are private.
+  values are private. The release inventory explicitly allows only documented
+  example files while still rejecting real local env files.
 - The loader explicitly exports parsed key names because Task's embedded shell
   does not propagate nested-source assignments and `set -a` in the same way as
   native bash. `task doctor` is the live smoke test for that behaviour.

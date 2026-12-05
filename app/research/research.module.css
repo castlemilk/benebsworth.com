@@ -1,0 +1,26 @@
+.lede,
+.notes p,
+.method {
+  max-width: 65ch;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.lede,
+.byline { margin-top: 1.2rem; }
+.byline,
+.number { color: var(--muted); }
+.byline a,
+.notes a,
+.index h3 a { text-decoration: underline; text-underline-offset: .18em; }
+.notes,
+.index { display: grid; gap: 1.25rem; }
+.notes li,
+.index li { padding-bottom: 1.15rem; border-bottom: 1px solid var(--border); }
+.index li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .65rem; }
+.index h3 { font: 500 clamp(1.35rem, 3vw, 2rem)/1.2 'Folio Serif', Georgia, serif; }
+.index p,
+.notes p { margin-top: .4rem; }
+.number { font-variant-numeric: tabular-nums; align-self: start; margin-top: .2rem; }
+.method { list-style-type: decimal; margin-inline-start: 1.5rem; }
+.method li + li { margin-top: .85rem; }

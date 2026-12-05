@@ -18,6 +18,10 @@ describe('sitemap', () => {
     for (const path of [
       '/',
       '/about/',
+      '/research/',
+      '/research/small-models-and-verified-loops/',
+      '/research/world-models-and-persistent-interfaces/',
+      '/research/language-models-on-raspberry-pi/',
       '/blog/',
       '/projects/',
       '/hiking/',

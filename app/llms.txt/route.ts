@@ -1,3 +1,4 @@
+import { researchPath, researchReviews } from '@/content/research'
 import { getPublishedPosts } from '@/lib/content'
 import { getAllChapterParams, getChapter } from '@/lib/study/load'
 import { LAB_CONCEPT_GUIDES, LAB_DEMO_EFFECTS, CATEGORIES } from '@/lib/lab/registry'
@@ -51,6 +52,7 @@ export function GET() {
   lines.push('')
   for (const u of [
     { name: 'Home', url: '/', desc: 'Landing page with the latest post and a random lab matrix.' },
+    { name: 'Research', url: researchPath(), desc: 'Source-backed literature reviews and proposed experiments.' },
     { name: 'About', url: '/about/', desc: 'Career timeline, talks, skills, certifications.' },
     { name: 'Now', url: '/now/', desc: "What Ben is focused on right now: work, building, learning, writing." },
     { name: 'Uses', url: '/uses/', desc: 'Tools, languages, platform stack and how this site is built.' },
@@ -62,6 +64,9 @@ export function GET() {
   ]) {
     lines.push(`- [${u.name}](${base}${u.url}): ${u.desc}`)
   }
+  lines.push('')
+  lines.push('## Research reviews', '')
+  for (const review of researchReviews) lines.push(`- [${review.title}](${base}${researchPath(review.slug)}): ${review.thesis}`)
   lines.push('')
   lines.push(`## Recent posts (${recent.length} of ${posts.length})`)
   lines.push('')

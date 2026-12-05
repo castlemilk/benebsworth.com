@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports, no-empty */
 // Core Web Vitals benchmark: LCP, FCP, CLS, TTFB, JS/CSS/bytes transferred per page type.
 // Usage: node .cache/perf-bench.cjs [label] — writes .cache/perf-<label>.json
 const { chromium } = require('playwright');

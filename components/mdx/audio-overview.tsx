@@ -129,9 +129,11 @@ function AudioOverviewSession({ src, segments: initial, hosts: hostsProp, transc
   // Fetch the transcript only on first play or transcript-panel intent: the
   // aligned word list is ~120 KB of JSON most readers never use, so it stays
   // out of both the page payload and the network until someone listens.
+  const hasInlineTranscript = Boolean(initial?.length)
+  const transcriptAvailable = Boolean(transcriptSrc || segments.length)
   const activated = open || playing
   useEffect(() => {
-    if (initial || !transcriptSrc || !activated) return
+    if (hasInlineTranscript || !transcriptSrc || !activated) return
     let alive = true
     fetch(transcriptSrc)
       .then((r) => (r.ok ? r.json() : null))
@@ -144,7 +146,7 @@ function AudioOverviewSession({ src, segments: initial, hosts: hostsProp, transc
     return () => {
       alive = false
     }
-  }, [transcriptSrc, initial, hostsProp, activated])
+  }, [transcriptSrc, hasInlineTranscript, hostsProp, activated])
 
   const hostName = (id: string) => hosts[id] ?? (id === 'A' ? 'Host one' : 'Host two')
   const hostInitial = (id: string) => (hosts[id]?.[0] ?? id).toUpperCase()
@@ -290,7 +292,7 @@ function AudioOverviewSession({ src, segments: initial, hosts: hostsProp, transc
         >
           {SPEEDS.map((v) => <option key={v} value={v}>{v}×</option>)}
         </select>
-        {segments.length > 0 && (
+        {transcriptAvailable && (
           <button
             type="button"
             className="ao-toggle"
@@ -298,7 +300,7 @@ function AudioOverviewSession({ src, segments: initial, hosts: hostsProp, transc
             aria-expanded={open}
             aria-label={open ? 'Hide transcript' : 'Show transcript'}
           >
-            transcript <span className="ao-toggle-count">{segments.length}</span>
+            transcript {segments.length > 0 && <span className="ao-toggle-count">{segments.length}</span>}
             <svg className="ao-chevron" data-open={open || undefined} viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg>
           </button>
         )}

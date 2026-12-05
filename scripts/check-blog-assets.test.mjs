@@ -162,7 +162,7 @@ test('--base does not exempt modified assets, mismatches or missing public files
   assert.deepEqual(checkBlogAssets(options).warnings, [])
 })
 
-test('sanitisation removes only draft export assets and stale export Markdown', (t) => {
+test('sanitisation removes stale export Markdown while preserving reusable draft assets', (t) => {
   const f = fixture(t)
   f.post('private-note', 'release: false\n')
   f.post('published')
@@ -172,8 +172,9 @@ test('sanitisation removes only draft export assets and stale export Markdown', 
   f.write('public/blog/private-note/hero.webp')
   f.write('out/keep.txt', 'keep')
   const result = sanitizeDraftExport(f.check())
-  assert.deepEqual(result, { removed: ['out/blog/private-note'], errors: [] })
-  assert.equal(fs.existsSync(path.join(f.root, 'out/blog/private-note')), false)
+  assert.deepEqual(result, { removed: ['out/blog/private-note/index.md'], errors: [] })
+  assert.equal(fs.existsSync(path.join(f.root, 'out/blog/private-note/index.md')), false)
+  assert.equal(fs.existsSync(path.join(f.root, 'out/blog/private-note/hero.webp')), true)
   for (const file of ['content/blog/private-note/index.mdx', 'public/blog/private-note/hero.webp', 'out/blog/published/index.html', 'out/keep.txt']) assert.equal(fs.existsSync(path.join(f.root, file)), true)
 })
 

@@ -1,11 +1,14 @@
 // @vitest-environment jsdom
 import React from 'react'
-import { afterEach, describe, expect, it } from 'vitest'
-import { act, cleanup, fireEvent, render } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react'
 import { AudioOverview, wordIndexAt, wordViews } from './audio-overview'
 import type { TranscriptSegment } from '@/lib/gen/study'
 
-afterEach(() => cleanup())
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+})
 
 const seg = (over: Partial<TranscriptSegment>): TranscriptSegment => ({
   speaker: 'A',
@@ -124,5 +127,19 @@ describe('AudioOverview karaoke', () => {
     expect(container.querySelector('.ao-transcript')?.hasAttribute('hidden')).toBe(false)
     expect(queryByRole('figure', { name: 'Current slide' })).toBeNull()
     expect(queryByRole('button', { name: 'Next slide' })).toBeNull()
+  })
+
+  it('shows the transcript control before a lazy transcript arrives', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ hosts: { A: 'Host one' }, segments: [seg({})] }),
+    }))
+    const { container, getByRole } = render(<AudioOverview src="/x.m4a" transcriptSrc="/transcript.json" />)
+    fireEvent.click(getByRole('button', { name: 'Show transcript' }))
+    expect(fetch).toHaveBeenCalledWith('/transcript.json')
+    expect(container.querySelector('.ao-toggle-count')).toBeNull()
+    await waitFor(() => expect(container.querySelector('.ao-transcript')?.textContent).toContain('alpha beta gamma'))
+    expect(container.querySelector('.ao-toggle-count')?.textContent).toBe('1')
+    expect(getByRole('button', { name: 'Hide transcript' })).toBeTruthy()
   })
 })

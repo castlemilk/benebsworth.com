@@ -1,5 +1,17 @@
 @layer ui-sdk;
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@source "../app/**/*.ts";
+@source "../app/**/*.tsx";
+@source "../app/**/*.mdx";
+@source "../components/**/*.ts";
+@source "../components/**/*.tsx";
+@source "../components/**/*.mdx";
+@source "../content/**/*.ts";
+@source "../content/**/*.tsx";
+@source "../content/**/*.mdx";
+@source "../lib/**/*.ts";
+@source "../lib/**/*.tsx";
+@source "../lib/**/*.mdx";
 @import "tw-animate-css";
 @import "../components/gamma/controls.css";
 @import "../components/gamma/action-menu.css";

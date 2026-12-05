@@ -250,8 +250,8 @@ export function sanitizeDraftExport({ root = process.cwd(), posts } = {}) {
     const target = `out/blog/${post.slug}`
     try {
       // A draft route should never be emitted. Do not hide a routing regression
-      // by deleting its HTML; static public assets and stale Markdown are safe
-      // to scrub once the route absence has been established.
+      // by deleting its HTML. Markdown is draft text; images and diagrams are
+      // static assets that standalone pages may deliberately reuse.
       if (inspectPath(root, `out/blog/${post.slug}.html`)) throw new Error('unexpected draft HTML route')
       const info = inspectPath(root, target)
       if (!info) continue
@@ -265,11 +265,19 @@ export function sanitizeDraftExport({ root = process.cwd(), posts } = {}) {
         }
       }
       scan(target)
-      targets.push(target)
+      const walk = (relative) => {
+        for (const entry of fs.readdirSync(path.join(root, relative), { withFileTypes: true })) {
+          const child = `${relative}/${entry.name}`
+          const stat = inspectPath(root, child)
+          if (stat.isDirectory()) walk(child)
+          else if (entry.name === 'index.md') targets.push(child)
+        }
+      }
+      walk(target)
     } catch (error) { errors.push(issue('draft-export', target, error.message)) }
   }
   if (errors.length) return { removed: [], errors }
-  for (const target of targets) fs.rmSync(path.join(root, target), { recursive: true })
+  for (const target of targets) fs.rmSync(path.join(root, target))
   return { removed: targets, errors }
 }
 
@@ -291,7 +299,7 @@ export function main(args = process.argv.slice(2), root = process.cwd()) {
       const scrub = sanitizeDraftExport(result)
       for (const error of scrub.errors) process.stderr.write(`${error.file}: [${error.code}] ${error.message}\n`)
       if (scrub.errors.length) return 1
-      process.stdout.write(`Draft export directories removed: ${scrub.removed.length}${scrub.removed.length ? ` (${scrub.removed.join(', ')})` : ''}.\n`)
+      process.stdout.write(`Draft export Markdown files removed: ${scrub.removed.length}${scrub.removed.length ? ` (${scrub.removed.join(', ')})` : ''}.\n`)
     }
     return 0
   } catch (error) {

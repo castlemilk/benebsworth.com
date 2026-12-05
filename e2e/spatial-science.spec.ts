@@ -92,6 +92,7 @@ test.describe('spatial science collection', () => {
   }
 
   test('all spatial labs appear in their category with loaded posters', async ({ page }) => {
+    test.setTimeout(SPATIAL_CATALOG.length * 1_000)
     await gotoSettled(page, '/lab/')
     for (const entry of SPATIAL_CATALOG) {
       const card = page.locator(`#cat-${entry.category} a[href="/lab/${entry.slug}/"]`)
@@ -103,6 +104,7 @@ test.describe('spatial science collection', () => {
 })
 
 test('mobile, light theme, reduced motion and WebGL fallback retain the experiment', async ({ browser }) => {
+  test.setTimeout(SPATIAL_CATALOG.length * 2_000)
   const context = await browser.newContext({ viewport: { width: 375, height: 812 }, reducedMotion: 'reduce', colorScheme: 'light' })
   const page = await context.newPage()
   await page.addInitScript(() => {

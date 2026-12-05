@@ -77,3 +77,6 @@ The mechanism. Why the code was wrong in a way that reading it did not reveal.
 | [0010](0010-redesign-never-reached-production.md) | The folio redesign looked "wiped" from production | Two publishing paths, and production could move sideways off master |
 | [0011](0011-ci-build-dropped-public-config.md) | Hike photos vanished when production moved to a CI build | Public client config silently defaulted to unconfigured in a clean build |
 | [0012](0012-reviewer-section-labels.md) | Reviewer findings were lost to invented section labels | Exact-string validation discarded resolvable ownership evidence |
+| [0013](0013-lazy-transcript-control.md) | Lazy transcripts could never be opened | Data availability depended on the control hidden behind that data |
+| [0014](0014-draft-export-poster-scrub.md) | Draft sanitisation deleted reusable posters | One path represented both a route and a static asset namespace |
+| [0015](0015-tailwind-autoscan-deadline.md) | Cold CSS compilation missed its worker deadline | Repository-wide text scanning coupled build cost to corpus growth |

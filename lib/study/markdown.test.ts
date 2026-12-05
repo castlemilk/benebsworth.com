@@ -1,5 +1,16 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { renderMarkdown, type StudyEmbedReport } from './markdown'
+
+
+function packetFiles(root: string): string[] {
+  if (!fs.existsSync(root)) return []
+  return fs.readdirSync(root, { withFileTypes: true }).flatMap((entry) => {
+    const file = path.join(root, entry.name)
+    return entry.isDirectory() ? packetFiles(file) : entry.name === 'packet.md' ? [file] : []
+  })
+}
 
 const figures = new Map([
   ['loop', { title: 'Loop', caption: 'the loop', svg: '<svg viewBox="0 0 1 1"></svg>' }],
@@ -100,4 +111,28 @@ it('links reference book figures without exporting SVG or raster bytes', async (
   expect(html).toContain('Reference image not republished')
   expect(html).not.toContain('upstream-bytes')
   expect(html).not.toContain('data:image')
+})
+
+describe('study annotation currency', () => {
+  it('keeps escaped currency dollars inside glosses out of math parsing', async () => {
+    const html = await renderMarkdown('One ==half-speed straggler=={about \\$1,024 an hour while every heartbeat still passes.} on a job costs ~\\$1,024/hour.')
+    expect(html).not.toContain('katex-error')
+    expect(html).toContain('study-mark-gloss')
+    expect(html).toContain('about $1,024 an hour')
+  })
+})
+
+describe('packet corpus', () => {
+  it('renders every active packet without KaTeX fallback errors', async () => {
+    const files = ['study/mlsys', 'study/research'].flatMap(packetFiles)
+    expect(files.length).toBeGreaterThan(0)
+    const failures: string[] = []
+    for (const file of files) {
+      const source = fs.readFileSync(file, 'utf8').replace(/^\s*#[^\n]*\n+/, '')
+      const html = await renderMarkdown(source)
+      const count = (html.match(/katex-error/g) ?? []).length
+      if (count) failures.push(`${file}: ${count}`)
+    }
+    expect(failures).toEqual([])
+  }, 60000)
 })

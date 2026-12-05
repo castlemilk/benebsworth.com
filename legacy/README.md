@@ -1,3 +1,9 @@
+# Dependency freeze
+
+This directory is dormant archival source for the old Gatsby site, not an active application. Its npm/Yarn manifests are quarantined as `*.archived` because the Gatsby v2 / Node 8 dependency chains carry hundreds of known vulnerabilities and cannot be modernised without a real migration. The checked-in `public/` directory is the frozen archive artifact used by `scripts/build-archive.sh`.
+
+Do not restore the archived manifests merely to install or rebuild. Regenerating this site from source is a migration project in an isolated disposable toolchain. The retired Firebase contact function under `cloudfunctions/` is likewise archival; changing these files does not patch or disable any service that may still exist outside this repository.
+
 <!-- AUTO-GENERATED-CONTENT:START (STARTER) -->
 <p align="center">
   <a href="https://www.gatsbyjs.org">

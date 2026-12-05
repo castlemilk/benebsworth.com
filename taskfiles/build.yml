@@ -280,21 +280,17 @@ tasks:
       - task: ":lint:types"
 
   archive:
-    desc: Build the dormant legacy Gatsby archive into out/archive (needs Node 16 + libvips)
+    desc: Copy the frozen dormant legacy Gatsby archive into out/archive
     summary: |
-      Legacy Gatsby v2 site, prefixed at /archive. KNOWN TO FAIL on this dev
-      machine and is skipped by every normal deploy.
-
-      REQUIREMENTS (Node 16 is necessary but NOT sufficient)
-        1. Node <= 16.x (Gatsby v2 does not run on 18+).
-        2. System libvips (`brew install vips` / `apt-get install libvips-dev`).
-        3. A toolchain where the bundled old `sharp` native sources compile —
-           on Darwin 25.5 / Node 16.20.2 this FAILS with
-           `fatal error: 'vips/vips8' file not found`. The reliable path is a
-           Linux CI image (node:16-bullseye + libvips-dev), not this machine.
+      Legacy Gatsby v2 site, prefixed at /archive. The source is dormant and
+      its dependency manifests are quarantined as *.archived because the old
+      Gatsby/Firebase dependency chains cannot be safely modernised in place.
+      This task copies the checked-in frozen `legacy/public/` artifact; it does
+      not run npm, Gatsby, Node 16, sharp, or libvips.
 
       When skipped, out/archive/ is absent — which is why the AWS deploy path
       passes `--exclude 'archive/*'` so `s3 sync --delete` leaves the
-      already-deployed archive keys alone.
+      already-deployed archive keys alone. Regenerating the archive from source
+      is a migration project, not a routine build step.
     cmds:
       - bash scripts/build-archive.sh

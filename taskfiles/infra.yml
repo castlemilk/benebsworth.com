@@ -50,7 +50,10 @@ tasks:
       www->apex http_request_dynamic_redirect ruleset, and the google-verify TXT.
     dir: infra/cloudflare
     cmds:
-      - terraform plan
+      - |
+        export BENE_ENV_ROOT="{{.ROOT_DIR}}"
+        . "{{.ROOT_DIR}}/scripts/load-env.sh"
+        terraform plan
 
   cf:apply:
     desc: Terraform apply for the LIVE Cloudflare stack — plan first, prompts
@@ -63,7 +66,10 @@ tasks:
       again and ask for confirmation.
     dir: infra/cloudflare
     cmds:
-      - terraform apply
+      - |
+        export BENE_ENV_ROOT="{{.ROOT_DIR}}"
+        . "{{.ROOT_DIR}}/scripts/load-env.sh"
+        terraform apply
 
   aws:plan:
     desc: 'Terraform plan for a dormant AWS env — `task infra:aws:plan ENV=prod|staging`'
@@ -96,16 +102,18 @@ tasks:
       vars: [ENV]
     dir: infra/envs/{{.ENV}}
     env:
-      # .env stores the raw DNSimple token as DNSSIMPLE_TOKEN; Terraform wants
-      # TF_VAR_dnsimple_token. Mapped here so the staging env never has to be
-      # exported by hand (prod is AWS-only and ignores both).
-      TF_VAR_dnsimple_token: '{{.DNSSIMPLE_TOKEN}}'
+      # DNSSIMPLE_TOKEN is loaded inside the command and mapped to
+      # TF_VAR_dnsimple_token there, never through a Task template value.
       # MUST be the numeric account id. The NAME ("benebsworth") makes the
       # provider call GET /v2/benebsworth/... and 401 — which presents as a
       # missing DNS record but is purely bad auth.
       TF_VAR_dnsimple_account: '54968'
     cmds:
-      - terraform plan
+      - |
+        export BENE_ENV_ROOT="{{.ROOT_DIR}}"
+        . "{{.ROOT_DIR}}/scripts/load-env.sh"
+        export TF_VAR_dnsimple_token="${DNSSIMPLE_TOKEN:-}"
+        terraform plan
 
   aws:apply:
     desc: 'Terraform apply for a dormant AWS env — `task infra:aws:apply ENV=prod|staging`'
@@ -122,10 +130,13 @@ tasks:
       vars: [ENV]
     dir: infra/envs/{{.ENV}}
     env:
-      TF_VAR_dnsimple_token: '{{.DNSSIMPLE_TOKEN}}'
       TF_VAR_dnsimple_account: '54968'
     cmds:
-      - terraform apply
+      - |
+        export BENE_ENV_ROOT="{{.ROOT_DIR}}"
+        . "{{.ROOT_DIR}}/scripts/load-env.sh"
+        export TF_VAR_dnsimple_token="${DNSSIMPLE_TOKEN:-}"
+        terraform apply
 
   gcp:plan:
     desc: Terraform plan for the GCP hiking photo bucket
@@ -137,14 +148,20 @@ tasks:
       Account: ben.ebsworth@gmail.com. Setup runbook: docs/hiking-admin-setup.md.
     dir: infra/gcp
     cmds:
-      - terraform plan
+      - |
+        export BENE_ENV_ROOT="{{.ROOT_DIR}}"
+        . "{{.ROOT_DIR}}/scripts/load-env.sh"
+        terraform plan
 
   gcp:apply:
     desc: Terraform apply for the GCP hiking photo bucket — prompts
     prompt: Apply Terraform to the GCP hiking bucket? IAM on this bucket is the only access control.
     dir: infra/gcp
     cmds:
-      - terraform apply
+      - |
+        export BENE_ENV_ROOT="{{.ROOT_DIR}}"
+        . "{{.ROOT_DIR}}/scripts/load-env.sh"
+        terraform apply
 
   headers:show:
     desc: Show the live edge headers config (public/_headers) served by Cloudflare Pages

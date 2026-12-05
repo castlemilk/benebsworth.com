@@ -7,10 +7,15 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 const [slug, scene] = process.argv.slice(2)
 if (!slug || !scene) { console.error('usage: gen-hero.mjs <slug> "<scene>"'); process.exit(1) }
 
-// Load OPENAI_API_KEY from project .env without printing it
-const env = readFileSync('.env', 'utf8')
-const key = env.match(/^OPENAI_API_KEY=(.+)$/m)?.[1]?.trim().replace(/^["']|["']$/g, '')
-if (!key) { console.error('OPENAI_API_KEY missing from .env'); process.exit(1) }
+// Load OPENAI_API_KEY without printing it. Prefer split secret storage while
+// retaining .env compatibility for older local checkouts.
+const readKey = (file) => {
+  try {
+    return readFileSync(file, 'utf8').match(/^OPENAI_API_KEY=(.+)$/m)?.[1]?.trim().replace(/^["']|["']$/g, '')
+  } catch { return undefined }
+}
+const key = readKey('.env.secrets') ?? readKey('.env')
+if (!key) { console.error('OPENAI_API_KEY missing from .env.secrets or .env'); process.exit(1) }
 
 const NO_TEXT = 'Strict: no text, no letters, no numbers, no logos, no watermarks anywhere in the image.'
 

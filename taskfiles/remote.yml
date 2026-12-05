@@ -39,6 +39,6 @@ tasks:
       production route preservation. A failed/blocked live read stops upload.
       Never use this to publish unrelated dirty work or bypass protection.
     requires:
-      vars: [EXPECTED_SHA, ARTICLE_PATH, PUBLISH_CONFIRMATION, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID]
+      vars: [EXPECTED_SHA, ARTICLE_PATH, PUBLISH_CONFIRMATION]
     cmds:
       - bash scripts/publish-checked-site.sh

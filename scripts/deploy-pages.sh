@@ -10,15 +10,11 @@ case "$ENV" in
   *) echo "error: ENV must be 'staging' or 'prod' (got '$ENV')" >&2; exit 1 ;;
 esac
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
-# `next build` runs locally before Wrangler uploads the static export. Load the
-# project env here as well as through Task's dotenv support so the npm deploy
-# aliases cannot accidentally build without public build-time configuration.
-if [[ -f .env ]]; then
-  set -a
-  # shellcheck disable=SC1091
-  . ./.env
-  set +a
-fi
+# `next build` runs locally before Wrangler uploads the static export. Load
+# public config and private deploy credentials explicitly; Task deliberately
+# does not global-dotenv them because `--summary` prints loaded env values.
+# shellcheck disable=SC1091
+. ./scripts/load-env.sh
 
 GA_ID="${NEXT_PUBLIC_GA_MEASUREMENT_ID:-}"
 if [[ "$ENV" == "prod" && ! "$GA_ID" =~ ^G-[A-Z0-9]+$ ]]; then

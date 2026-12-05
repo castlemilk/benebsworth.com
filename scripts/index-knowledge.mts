@@ -63,7 +63,7 @@ async function run() {
     const modelId = process.env.KNOWLEDGE_MODEL
     const baseUrl = process.env.KNOWLEDGE_OPENAI_BASE_URL
     const apiKey = process.env.KNOWLEDGE_API_KEY ?? (baseUrl ? undefined : process.env.OPENAI_API_KEY)
-    if (!modelId || (!baseUrl && !apiKey)) throw new Error('Set KNOWLEDGE_MODEL and OPENAI_API_KEY in .env for model reindexing')
+    if (!modelId || (!baseUrl && !apiKey)) throw new Error('Set KNOWLEDGE_MODEL and OPENAI_API_KEY in .env.secrets or the environment for model reindexing')
     model = createOpenAIKnowledgeModel({ model: modelId, apiKey, baseUrl })
   }
 

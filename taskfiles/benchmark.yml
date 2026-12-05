@@ -94,7 +94,7 @@ tasks:
     requires:
       vars: [CLI_ARGS]
     cmds:
-      - '{{.BIN}}/tsx scripts/run-benchmark.mjs --profile {{.CLI_ARGS}}'
+      - . ./scripts/load-env.sh && {{.BIN}}/tsx scripts/run-benchmark.mjs --profile {{.CLI_ARGS}}
 
   devin-preflight:
     desc: One live SWE-2 call verifying sandboxed command execution and HTML file delivery
@@ -112,7 +112,8 @@ tasks:
       pass TASKS= when debugging one provider.
 
       CREDENTIALS  Only the providers whose keys are present are configured;
-      a model whose key is missing simply fails its calls. Keys read from .env:
+      a model whose key is missing simply fails its calls. Keys are read from
+      .env/.env.secrets by the explicit loader:
       OPENROUTER_API_KEY, MOONSHOT_API_KEY (+ MOONSHOT_BASE_URL), OPENAI_API_KEY,
       ANTHROPIC_API_KEY, GOOGLE_API_KEY. CLI providers (agy, codex, devin) need no key —
       they use the locally authenticated CLI.
@@ -147,7 +148,7 @@ tasks:
       RUN_TIMEOUT_MS: '{{.TIMEOUT}}'
       RUN_BUST_CACHE: '{{.BUST}}'
     cmds:
-      - '{{.BIN}}/tsx scripts/run-benchmark.mjs'
+      - . ./scripts/load-env.sh && {{.BIN}}/tsx scripts/run-benchmark.mjs
 
   smoke:
     desc: One iteration of one model — cheapest possible check that the harness works
@@ -255,7 +256,7 @@ tasks:
       and get the REAL `SANDBOX_CONSTRAINTS` appended at run time — contract
       text is never copied into the JSON, so a probe cannot drift from prompts.ts.
     cmds:
-      - '{{.BIN}}/tsx scripts/prompt-probe.mjs {{.CLI_ARGS}}'
+      - . ./scripts/load-env.sh && {{.BIN}}/tsx scripts/prompt-probe.mjs {{.CLI_ARGS}}
 
   verify:
     desc: Typecheck + run the benchmark unit tests
@@ -488,7 +489,7 @@ tasks:
       Decisions are logged to stdout AND appended to sweeps/recovery.log
       (gitignored).
     cmds:
-      - '{{.BIN}}/tsx scripts/sweep-recovery.mjs {{.CLI_ARGS}}'
+      - . ./scripts/load-env.sh && {{.BIN}}/tsx scripts/sweep-recovery.mjs {{.CLI_ARGS}}
 
   methodology-check:
     desc: Check that published benchmark claims cite their reproduction inputs (free, offline)

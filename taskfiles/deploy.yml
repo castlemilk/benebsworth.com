@@ -45,8 +45,8 @@ tasks:
     cmds:
       - |
         . ./scripts/load-env.sh
-        : "${CLOUDFLARE_API_TOKEN:?set CLOUDFLARE_API_TOKEN in .env.secrets or the environment}"
-        : "${CLOUDFLARE_ACCOUNT_ID:?set CLOUDFLARE_ACCOUNT_ID in .env.secrets or the environment}"
+        : "${CLOUDFLARE_API_TOKEN:?set CLOUDFLARE_API_TOKEN in .env or the environment}"
+        : "${CLOUDFLARE_ACCOUNT_ID:?set CLOUDFLARE_ACCOUNT_ID in .env or the environment}"
         base="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID"
         pages_file="/tmp/cf-pages-$$.json"
         trap 'rm -f "$pages_file"' EXIT
@@ -71,7 +71,7 @@ tasks:
       Builds a clean static export and publishes it to the `benebsworth-next`
       Pages project, then verifies the live site.
 
-      CREDENTIALS  CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID (from .env.secrets
+      CREDENTIALS  CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID (from .env
       or the environment; loaded by scripts/deploy-pages.sh, never printed).
 
       WHY --branch MATTERS  scripts/deploy-pages.sh passes --branch equal to the

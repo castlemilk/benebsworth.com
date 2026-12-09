@@ -113,7 +113,7 @@ tasks:
 
       CREDENTIALS  Only the providers whose keys are present are configured;
       a model whose key is missing simply fails its calls. Keys are read from
-      .env/.env.secrets by the explicit loader:
+      .env by the explicit loader:
       OPENROUTER_API_KEY, MOONSHOT_API_KEY (+ MOONSHOT_BASE_URL), OPENAI_API_KEY,
       ANTHROPIC_API_KEY, GOOGLE_API_KEY. CLI providers (agy, codex, devin) need no key —
       they use the locally authenticated CLI.

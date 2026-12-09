@@ -54,9 +54,9 @@ test('ignored local environment files cannot silently affect a release', (t) => 
   f.write('.env.local', 'EXAMPLE=fixture')
   assert.throws(() => stamp(f.root, f.commit), /not local .env files/)
   rmSync(join(f.root, '.env.local'))
-  f.write('.env.secrets.example', '# example only\n')
-  f.git('add', '.env.secrets.example')
-  f.git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', '-c', 'core.hooksPath=/dev/null', 'commit', '-m', 'document secret env example')
+  f.write('.env.example', '# example only\n')
+  f.git('add', '.env.example')
+  f.git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', '-c', 'core.hooksPath=/dev/null', 'commit', '-m', 'document env example')
   stamp(f.root, f.git('rev-parse', 'HEAD'))
 })
 test('403 is a verification failure and is not retried', async () => {

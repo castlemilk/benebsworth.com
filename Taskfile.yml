@@ -11,11 +11,11 @@
 # but `task` is the supported entry point.
 version: '3'
 
-# Public local configuration lives in .env; private credentials belong in
-# .env.secrets. Do NOT re-enable Task's global `dotenv:` here: `task <name>
-# --summary` prints loaded environment values, so global dotenv turns routine
-# documentation lookup into credential disclosure. Commands that need local
-# credentials source scripts/load-env.sh explicitly.
+# Local configuration and credentials live in the gitignored .env file. Do NOT
+# re-enable Task's global `dotenv:` here: `task <name> --summary`
+# prints loaded environment values, so global dotenv turns routine documentation
+# lookup into credential disclosure. Commands that need local credentials source
+# scripts/load-env.sh explicitly.
 
 vars:
   # Task does NOT do npm's PATH munging, and it ignores an `env: PATH:` override
@@ -53,7 +53,7 @@ tasks:
   knowledge:reindex:
     desc: Enrich changed published documents with a model and refresh the knowledge graph
     summary: |
-      Set KNOWLEDGE_MODEL and OPENAI_API_KEY in .env.secrets (or export them).
+      Set KNOWLEDGE_MODEL and OPENAI_API_KEY in .env (or export them).
       Reuses valid records from
       content/knowledge/enrichment.json. Pass -- --only <node-id> for a single
       document or repeat --only for several. Review the cache diff before commit.
@@ -114,7 +114,7 @@ tasks:
           printf '  %-22s %s\n' "$t" "$(test -x node_modules/.bin/$t && echo 'present (local)' || echo 'missing — run: npm ci')"
         done
         . ./scripts/load-env.sh
-        echo "== credentials (.env/.env.secrets)  [PRESENCE only — values are never printed]"
+        echo "== credentials (.env)  [PRESENCE only — values are never printed]"
         check() {
           if [ -n "$(printenv "$1")" ]; then printf '  %-26s set\n' "$1"
           else printf '  %-26s MISSING  -> blocks: %s\n' "$1" "$2"; fi

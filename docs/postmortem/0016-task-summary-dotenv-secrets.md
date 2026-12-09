@@ -33,20 +33,21 @@ print statement.
 
 - `Taskfile.yml` must not reintroduce global `dotenv:`; a regression test
   asserts its absence.
-- `scripts/load-env.sh` is sourced only by commands that need local `.env` or
-  `.env.secrets` values. It prints nothing and gives `.env.secrets` precedence.
-  It deliberately does not walk upward from a subdirectory: an unrelated parent
-  `.env` must never shadow the repository's files. Infra tasks pass the
-  repository root explicitly.
+- `scripts/load-env.sh` is sourced only by commands that need local `.env`
+  values. It prints nothing. It deliberately does not walk upward from a
+  subdirectory: an unrelated parent `.env` must never shadow the repository's
+  file. Infra tasks pass the repository root explicitly.
 - Deploy, benchmark, infrastructure and knowledge-reindex entry points load
   credentials inside the command shell rather than through Task templates.
   DNSimple is mapped to `TF_VAR_dnsimple_token` in the shell so the token never
   becomes a Task template value.
 - `scripts/task-env.test.mjs` checks the loader, `.gitignore` coverage and the
   credential-using task entry points.
-- `.env.secrets` is gitignored and `.env.secrets.example` documents which
-  values are private. The release inventory explicitly allows only documented
-  example files while still rejecting real local env files.
+- `.env` is gitignored and `.env.example` documents both public and private
+  values without carrying real secrets. The release inventory explicitly allows
+  only that documented example file while still rejecting real local env files.
+  `.env.secrets` remains gitignored as legacy local residue, but repository
+  commands deliberately do not read it; `.env` is the single local source.
 - The loader explicitly exports parsed key names because Task's embedded shell
   does not propagate nested-source assignments and `set -a` in the same way as
   native bash. `task doctor` is the live smoke test for that behaviour.

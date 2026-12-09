@@ -20,7 +20,7 @@ export function assertCommit(root, expected, { allowLocalEnv = false } = {}) {
   const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim()
   if (git('rev-parse', 'HEAD') !== expected) throw new Error('Checkout does not match the selected commit')
   if (git('status', '--porcelain', '--untracked-files=normal')) throw new Error('Release requires a clean, fully committed checkout')
-  const allowedEnvExamples = new Set(['.env.example', '.env.secrets.example'])
+  const allowedEnvExamples = new Set(['.env.example'])
   if (!allowLocalEnv && readdirSync(root).some((name) => name.startsWith('.env') && !allowedEnvExamples.has(name))) throw new Error('Remote release must use explicit workflow configuration, not local .env files')
 }
 export function inventory(directory) {

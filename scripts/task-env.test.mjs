@@ -13,24 +13,25 @@ test('Task does not load dotenv files globally', () => {
   assert.match(taskfile, /--summary.*prints loaded environment values/s)
 })
 
-test('.env.secrets is ignored', () => {
+test('.env and legacy .env.secrets are ignored', () => {
   const gitignore = readFileSync(join(root, '.gitignore'), 'utf8')
+  assert.match(gitignore, /^\.env$/m)
   assert.match(gitignore, /^\.env\.secrets$/m)
 })
 
-test('load-env sources public and secret files without printing values', () => {
+test('load-env sources only .env without printing values', () => {
   const fixture = mkdtempSync(join(tmpdir(), 'bene-env-'))
   try {
     mkdirSync(join(fixture, 'scripts'))
-    writeFileSync(join(fixture, '.env'), 'PUBLIC_VALUE=public\nOVERRIDDEN=public\n')
-    writeFileSync(join(fixture, '.env.secrets'), 'SECRET_VALUE=secret\nOVERRIDDEN=secret\n')
-    const script = `. '${join(root, 'scripts/load-env.sh')}' && printf '%s,%s,%s' "$PUBLIC_VALUE" "$SECRET_VALUE" "$OVERRIDDEN"`
+    writeFileSync(join(fixture, '.env'), 'BENE_TEST_PUBLIC=public\nBENE_TEST_SECRET=secret\nBENE_TEST_OVERRIDDEN=public\n')
+    writeFileSync(join(fixture, '.env.secrets'), 'BENE_TEST_SECRET=legacy\nBENE_TEST_OVERRIDDEN=legacy\n')
+    const script = `. '${join(root, 'scripts/load-env.sh')}' && printf '%s,%s,%s' "$BENE_TEST_PUBLIC" "$BENE_TEST_SECRET" "$BENE_TEST_OVERRIDDEN"`
     const result = spawnSync('bash', ['-c', script], {
       env: { ...process.env, BENE_ENV_ROOT: fixture },
       encoding: 'utf8',
     })
     assert.equal(result.status, 0, result.stderr)
-    assert.equal(result.stdout, 'public,secret,secret')
+    assert.equal(result.stdout, 'public,secret,public')
   } finally {
     rmSync(fixture, { recursive: true, force: true })
   }

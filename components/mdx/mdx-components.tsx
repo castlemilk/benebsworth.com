@@ -106,6 +106,10 @@ import {
   HolographicReduction,
   NestedUniverses,
   WhiteHoleBounce,
+  BenchmarkBars,
+  BenchmarkDumbbell,
+  BenchmarkProgression,
+  BenchmarkRings,
 } from './lazy-mdx-components'
 
 export const mdxComponents: MDXComponents = {
@@ -183,6 +187,10 @@ export const mdxComponents: MDXComponents = {
   HolographicReduction,
   NestedUniverses,
   WhiteHoleBounce,
+  BenchmarkBars,
+  BenchmarkDumbbell,
+  BenchmarkProgression,
+  BenchmarkRings,
   IngressFlowBasic,
   EgressFlowBasic,
   EgressFlowAdvanced,

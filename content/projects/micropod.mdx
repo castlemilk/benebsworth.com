@@ -1,0 +1,46 @@
+---
+slug: micropod
+title: Micropod
+description: Rootless Rust Hypervisor.framework VMM, shared Docker engine, and sub-100 ms Linux VMs for Apple Silicon
+image: /projects/micropod.png
+order: 0
+link: { url: "https://github.com/castlemilk/micropod", outbound: true }
+technologies:
+  - { text: Rust, color: "#ff7a59" }
+  - { text: Swift, color: "#f05138" }
+  - { text: Go, color: "#00add8" }
+  - { text: Linux, color: "#eab308" }
+  - { text: Hypervisor.framework, color: "#7c5cff" }
+  - { text: APFS, color: "#00e0b8" }
+---
+
+## Overview
+
+Micropod runs Linux containers, ephemeral micro-VM sandboxes, and persistent Linux VMs directly on Apple Silicon. One native Rust virtual machine monitor (`micropod-vmm`) drives Apple's `Hypervisor.framework` without Docker Desktop or Virtualization.framework overhead.
+
+A single shared Linux guest backs Docker CLI, Compose, BuildKit, `kind`, and GitHub Actions runners. When a workload needs hardware isolation, the same VMM boots standalone Linux VMs under 100 ms quiet. It also forks warm workers over APFS copy-on-write in 10.7 ms.
+
+## What it does
+
+- **Shared HVF Docker engine**: one rootless Linux VM runs `containerd` 2.2 and BuildKit with full Docker API and Testcontainers support. It scales to 1,000 live containers at ~7 MiB idle guest RAM each.
+
+- **Fast Linux VMs and sandboxes**: `micropod sandbox` defaults to HVF (`171.7 ms` median vs Apple VZ `348.3 ms`). `micropod vm` manages persistent VMs with `26.6 ms` APFS snapshots, `16.7 ms` exec and `0.25%` idle CPU.
+
+- **Coherent Virtio-FS host mounts**: kernel `keep-cache` with live `kqueue` and `FSEvents` invalidation reaches `6.98 µs` `readdir` (11.1x faster than OrbStack) and `1.33 ms` host-edit visibility with zero `.fseventsd` clutter.
+
+- **15-ecosystem shared caches**: a persistent `caches.ext4` disk shares Go, npm, pnpm, Cargo, pip, uv, Maven, Gradle and Playwright stores. Volatile overlayfs copy-on-write views isolate untrusted pull requests.
+
+- **Multi-tenant CI rigs**: delegated per-family Docker sockets, scoped image namespaces, owner-gated `kind` and `docker:dind`, and atomic `renamex_np` rig upgrades power Cuttlefish CI fleets on Mac hardware.
+
+## How it works
+
+The host layer splits cleanly across three languages. **Rust** owns `micropod-vmm`: ARM64 GICv3 interrupt coalescing, `VirtioConsole` (`hvc0`), ARM `PL031` RTC, `PSCI_CPU_OFF` vCPU hotplug, 4-queue `VirtioBlk` (`87.9k IOPS` under an `fsync` storm), `GUEST_TSO4` `eth0` (`7.2 GiB/s` download), `VirtioFs`, and `mincore(2)` sparse memory snapshots.
+
+**Go** powers the Linux guest init (`mp-hvf-init`) and container engine (`guest/runner`). It speaks CRI to `containerd`, routes per-family Docker sockets over vsock and enforces cache ACLs and crash fences. **Swift** wraps the macOS CLI, Connect/REST API, 81-tool MCP server, Sparkle desktop app and launchd supervision.
+
+## Writing
+
+- [Building Micropod: a Rust Hypervisor.framework VMM for Apple Silicon](/blog/building-micropod-rust-hvf-vmm/)
+- [Sub-100 ms Linux VMs: chasing every exit, wakeup and flush in Micropod](/blog/sub-100ms-linux-vms-and-vmm-performance/)
+- [Running Cuttlefish CI rigs on Micropod](/blog/running-cuttlefish-ci-rigs-on-micropod/)
+- [Eight CI services on one Mac with Micropod](/blog/micropod-ci-on-apple-silicon/)

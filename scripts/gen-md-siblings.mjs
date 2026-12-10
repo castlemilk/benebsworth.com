@@ -49,6 +49,14 @@ const COMPONENT_DESCRIPTIONS = {
     'Interactive, clearly-speculative ladder of nested universes: a 4-D bulk universe whose black-hole horizon is our 3+1-D universe, whose black holes in turn encode 2-D "universes", and so on. Click a level to descend; each shows its dimensionality and what plays the role of its Big Bang. The rendered post has the live version.',
   WhiteHoleBounce:
     'Interactive schematic of gravitational collapse with a toggle between two endings: a classical singularity, or an Einstein-Cartan torsion bounce (Poplawski) where collapse rebounds into an expanding new universe whose rebound is a white-hole-like Big Bang. The rendered post has the live version.',
+  BenchmarkBars:
+    'Interactive multi-series vertical or horizontal comparison bar chart with rounded caps, dashed gridlines, floating tooltips, sibling hover dimming, delta ratio pills, and clickable series legend filters. The rendered post shows the live chart with exact values and comparisons.',
+  BenchmarkDumbbell:
+    'Interactive paired A/B dumbbell comparison chart plotting individual trial runs as translucent dots beside baseline and optimised medians connected by a directional rail, with hover dimming and per-pair tooltips. The rendered post shows the live trial distribution.',
+  BenchmarkProgression:
+    'Interactive commit-by-commit monotone spline area chart with a dashed baseline reference line, inline regression and recovery callout pills, and a pointer-tracking crosshair tooltip. The rendered post shows the live progression.',
+  BenchmarkRings:
+    'Interactive grid of concentric radial ring gauges encoding large overhead reductions (for example 154x fewer exits or 15.4x lower wakeups) as remaining inner arcs against a 100% baseline ring, with hover tooltips showing exact before and after measurements.',
   FfnnFlow:
     'Interactive SVG diagram (feed-forward network). See the rendered post for a live, animated visualisation with input sliders, edge weights, and a per-frame activation readout.',
   RnnFlow:

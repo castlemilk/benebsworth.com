@@ -209,6 +209,10 @@ const BY_SLUG: Record<string, Topic> = {
   // Hiking desk (trail guides)
   'overland-track-guide': TOPIC.hiking,
   'haute-route-guide': TOPIC.hiking,
+  // Micropod & Apple Silicon systems
+  'building-micropod-rust-hvf-vmm': TOPIC.software,
+  'sub-100ms-linux-vms-and-vmm-performance': TOPIC.software,
+  'running-cuttlefish-ci-rigs-on-micropod': TOPIC.kubernetes,
 }
 
 /**

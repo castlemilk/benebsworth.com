@@ -98,3 +98,9 @@ export const SchwarzschildCalculator = dynamic(() => import('./schwarzschild-cal
 export const HolographicReduction = dynamic(() => import('./holographic-reduction').then(m => ({ default: m.HolographicReduction })), { ssr: false, loading })
 export const NestedUniverses = dynamic(() => import('./nested-universes').then(m => ({ default: m.NestedUniverses })), { ssr: false, loading })
 export const WhiteHoleBounce = dynamic(() => import('./white-hole-bounce').then(m => ({ default: m.WhiteHoleBounce })), { ssr: false, loading })
+
+// Bklit-inspired reusable benchmark & performance comparison charts.
+export const BenchmarkBars = dynamic(() => import('./benchmark-charts').then(m => ({ default: m.BenchmarkBars })), { ssr: false, loading })
+export const BenchmarkDumbbell = dynamic(() => import('./benchmark-charts').then(m => ({ default: m.BenchmarkDumbbell })), { ssr: false, loading })
+export const BenchmarkProgression = dynamic(() => import('./benchmark-charts').then(m => ({ default: m.BenchmarkProgression })), { ssr: false, loading })
+export const BenchmarkRings = dynamic(() => import('./benchmark-charts').then(m => ({ default: m.BenchmarkRings })), { ssr: false, loading })

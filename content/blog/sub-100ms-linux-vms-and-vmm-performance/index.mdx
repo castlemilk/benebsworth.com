@@ -1,0 +1,198 @@
+---
+title: "Sub-100 ms Linux VMs: chasing every exit, wakeup and flush in Micropod"
+date: "2026-12-10T00:00:00.000Z"
+description: "Paired Apple M5 Max benchmarks of Micropod's HVF VMM: 154x fewer boot MMIO exits, 15.4x fewer idle wakeups, 7.2 GiB/s eth0 downloads, 4.09x fsync-storm disk IOPS and the 4-queue VirtioFs bug we caught."
+labels: software,performance,rust,apple-silicon,linux
+release: true
+heroImage: /blog/sub-100ms-linux-vms-and-vmm-performance/hero.webp
+takeaways:
+  - "VirtioConsole (hvc0) cut boot MMIO exits 154x (36,460 to 236). Quiet cold Linux boots dropped to 98.36 ms median."
+  - "Event-driven kqueue, coalesced GIC SPIs and VIRTIO_RING_F_EVENT_IDX dropped idle host wakeups 15.4x (423.5/s to 27.5/s) and quiet idle CPU 2.69x (0.805% to 0.299%)."
+  - "Multi-queue VirtioBlk lifted 16 KiB random reads under an fsync storm 4.09x (21,506 to 87,894 IOPS), while GUEST_TSO4 doubled eth0 downloads to 7,200 MiB/s."
+  - "Defaulting VirtioFs to 4 queues regressed parallel walks by 79% from Mutex<FsCore> contention. Reverting to 1 queue turned it into a 12.7% win."
+---
+
+Even after Micropod's shared container engine beat OrbStack on Virtio-FS mounts and Testcontainers, `micropod-vmm` still carried obvious desktop-class overhead. Every boot trapped 36,460 MMIO exits printing early kernel bytes through an emulated PL011 UART. Every idle VM woke macOS 423 times per second with all four vCPUs asleep in `WFI`.
+
+I profiled the Rust VMM, `mp-hvf-init` and our Linux VM paths on Gamma. Gamma is an 18-core Apple M5 Max with 128 GiB RAM, macOS 26.5.1 and Linux `7.3.5-micropod-cc` (16 KiB pages). Every number below compares `v0.20.0` (`c6dbe1837`) against `perf/vmm-linux-vms` (`77356ad78`) using paired interleaved runs, with raw JSON receipts in [docs/benchmarks/2026-12-10/hvf-vmm-and-linux-vms.json](https://github.com/castlemilk/micropod/blob/master/docs/benchmarks/2026-12-10/hvf-vmm-and-linux-vms.json).
+
+<StatGroup>
+  <Stat label="Quiet Cold Boot" value="98.36 ms" context="Down from 126.67 ms (best 88.56 ms, 236 MMIO exits)" />
+  <Stat label="Idle Wakeups" value="27.5 / s" context="Down 15.4x from 423.5/s in paired A/B" />
+  <Stat label="eth0 Download" value="7.2 GiB/s" context="1-stream TCP (1.91x, peak 58.8 Gbps)" />
+</StatGroup>
+
+## Cutting 154x boot exits and 15.4x idle wakeups
+
+Tracing a cold boot showed 99.3% of MMIO traps came from `printk` writing one byte at a time to PL011. Adding `VirtioConsole` (`hvc0`) moved console traffic onto batched virtqueue descriptors. Boot MMIO exits fell from 36,460 to 236.
+
+Zero-copy `mmap` kernel loading (plus transparent `Image.gz` support) stopped the VMM from touching unused boot RAM. Idle host physical footprint dropped 29.6 MiB (`145.3` to `115.7 MiB`). Quiet cold Linux boot fell 22.3% from `126.67 ms` to `98.36 ms` median.
+
+Idle wakeups came from 5 to 20 ms host poll timeouts and redundant interrupt calls. Four changes fixed them:
+
+- **Event-driven `kqueue`**: `EVFILT_USER` wakeups and `EVFILT_VNODE` watchers let host device threads sleep until work arrives.
+- **Coalesced GIC SPI assertion**: an asserted-SPI bitmap suppresses duplicate `hv_gic_set_spi` calls while an interrupt line stays high.
+- **Lock-free `INTERRUPT_ACK`**: `AtomicU32::fetch_and` removes a hot mutex on every guest IRQ return.
+- **`EVENT_IDX` and `INDIRECT_DESC`**: negotiated ring features cut unnecessary doorbell kicks and handle deep scatter-gather chains cleanly.
+
+<BenchmarkRings
+  title="Hypervisor overhead reduction: v0.20.0 (c6dbe1837) to 77356ad78"
+  subtitle="Inner arc shows the fraction of baseline overhead remaining; hover any ring for paired and quiet figures."
+  footer="4 vCPU, 1 GiB VM on Gamma (Apple M5 Max). Wakeups and footprint from 3-pair interleaved A/B; idle CPU shown quiet (loaded paired: 0.779% to 0.482%, 1.62x)."
+  items={[
+    { label: "Boot MMIO exits", before: 36460, after: 236, beforeLabel: "36,460", afterLabel: "236", delta: "154x", deltaSub: "fewer", detail: "VirtioConsole hvc0 replaces bytewise PL011 traps" },
+    { label: "Idle wakeups / s", before: 423.5, after: 27.5, beforeLabel: "423.5/s", afterLabel: "27.5/s", delta: "15.4x", deltaSub: "lower", detail: "kqueue + GIC SPI dedup (quiet: 422.2 to 29.5/s)" },
+    { label: "Quiet idle CPU", before: 0.805, after: 0.299, beforeLabel: "0.805%", afterLabel: "0.299%", delta: "2.69x", deltaSub: "lower", detail: "4 s idle proc_pid_rusage (loaded: 0.779% to 0.482%)" },
+    { label: "Idle host RAM", before: 145.3, after: 115.7, beforeLabel: "145.3 MiB", afterLabel: "115.7 MiB", delta: "-20.4%", deltaSub: "-29.6 MiB", detail: "Zero-copy mmap kernel avoids dirtying unused pages" },
+  ]}
+/>
+
+## Doubling eth0 and isolating fsync storms
+
+Guest egress over `eth0` previously pushed 1,500-byte MTU frames one descriptor at a time. Negotiating `VIRTIO_NET_F_MRG_RXBUF`, `CSUM`, `GUEST_CSUM` and `GUEST_TSO4` lets the host emit 64 KiB GSO super-frames directly into merged guest RX buffers. An async TX worker stops outbound socket backpressure from stalling RX delivery.
+
+<BenchmarkBars
+  title="VMM bulk I/O throughput: perf/vmm-linux-vms vs v0.20.0"
+  subtitle="3-pair interleaved medians on Gamma (MiB/s, higher wins). Click legend pills to isolate one series."
+  footer="128 MiB eth0 TCP transfers and 64 MiB VirtioBlk seq write + fsync (4 vCPU, 1 GiB). Peak 1-stream download hit 7,354 MiB/s (58.8 Gbps)."
+  unit="MiB/s"
+  orientation="vertical"
+  higherIsBetter={true}
+  series={[
+    { key: "opt", label: "perf/vmm-linux-vms (77356ad78)" },
+    { key: "base", label: "Baseline v0.20.0 (c6dbe1837)" },
+  ]}
+  data={[
+    { label: "eth0 1-stream DL", opt: 7200, base: 3764, badge: "1.91x", note: "Peak 7,354 MiB/s (58.8 Gbps), faster 3/3" },
+    { label: "eth0 4-stream DL", opt: 6802, base: 3161, badge: "2.15x", note: "Peak 6,804 MiB/s (54.4 Gbps), faster 3/3" },
+    { label: "VirtioBlk 64M write+fsync", opt: 5988, base: 3854, badge: "1.55x", note: "Peak 6,288 MiB/s, MQ=4 + WRITE_ZEROES" },
+    { label: "eth0 1-stream UL", opt: 4110, base: 4195, badge: "-2.0% flat", neutral: true, note: "Flat (faster 2/3 pairs, one loaded outlier)" },
+  ]}
+/>
+
+Single-stream upload stayed flat (`4,195` vs `4,110 MiB/s`). The 2x win lives strictly on host-to-guest downloads where `MRG_RXBUF` and `GUEST_TSO4` coalesce frames.
+
+`VirtioBlk` had a nastier stall. With one virtqueue in `v0.20.0`, an `F_BARRIERFSYNC` flush blocked every read queued behind it. Adding 4 hardware queues (`VIRTIO_BLK_F_MQ`) with per-queue worker threads plus `WRITE_ZEROES` and `DISCARD` (`F_PUNCHHOLE`) isolates flushes from concurrent readers.
+
+<BenchmarkBars
+  title="VirtioBlk 16 KiB random read IOPS: isolating fsync storms"
+  subtitle="3-pair interleaved median on Gamma (higher wins). Four queues keep readers moving while another queue flushes."
+  unit="IOPS"
+  orientation="horizontal"
+  scale="global"
+  higherIsBetter={true}
+  series={[
+    { key: "opt", label: "perf/vmm-linux-vms (MQ=4)" },
+    { key: "base", label: "Baseline v0.20.0 (1 queue)" },
+  ]}
+  data={[
+    { label: "16K rand under fsync storm", opt: 87894, base: 21506, badge: "4.09x", sub: "Peak 88,498 IOPS, faster 3/3 pairs" },
+    { label: "16K rand QD8 (no flush)", opt: 108348, base: 104110, badge: "+4.1%", sub: "Zero regression at steady depth" },
+    { label: "16K rand QD1 (no flush)", opt: 41625, base: 40937, badge: "+1.7%", sub: "Faster 3/3 pairs (peak 80.5k IOPS)" },
+  ]}
+/>
+
+## The 4-queue VirtioFs bug we caught and reverted
+
+Multi-queue worked so well on block I/O that we tried the same default on `VirtioFs`. In commit `bdd4d4837`, we bumped default `request_queues` from `1` to `4` alongside unlocked `pread`/`pwrite` I/O, `FALLOCATE`/`LSEEK`/`STATX` parity and `kqueue` watch deduplication.
+
+The benchmark caught an immediate 79% regression. `virtiofs_workspace par8_read` jumped from `42.14 ms` to `75.38 ms`, and small writes jumped from `17.98 ms` to `45.31 ms`.
+
+<PullQuote>
+  Adding worker threads to a metadata-heavy FUSE tree walk turned cheap single-core inode lookups into four-core Mutex cache-line ping-pong.
+</PullQuote>
+
+A 512-file source walk spends most of its time in short `LOOKUP`, `OPEN`, `GETATTR` and `RELEASE` calls that touch the shared inode map under `Mutex<FsCore>`. Spreading those calls across four host threads made lock contention worse than serial execution.
+
+In commit `30af7093b`, we restored `1` default request queue (keeping `MICROPOD_VIRTIOFS_QUEUES=N` for parallel bulk-read workloads) while keeping unlocked `pread`/`pwrite` and watch deduplication. Workspace `par8_read` dropped to `41.02 ms` (`-12.7%` paired) and small writes dropped `-10.2%` (`19.83` to `17.81 ms`).
+
+<BenchmarkProgression
+  title="Commit progression: catching the 4-queue VirtioFs mutex regression"
+  subtitle="VirtioFs workspace par8_read (512 files, 32 MiB, lower wins). Scrub across commits to inspect exact causes."
+  footer="Commits c6dbe1837 through bdd4d4837 from quiet progression captures; final 77356ad78 from 3-pair interleaved A/B median (paired baseline: 46.98 ms)."
+  unit="ms"
+  seriesLabel="workspace par8_read"
+  baselineLine={{ value: 42.14, label: "v0.20.0 quiet baseline" }}
+  points={[
+    { label: "v0.20.0", commit: "c6dbe1837", value: 42.14, note: "1 request queue baseline" },
+    { label: "Idle / IRQ", commit: "8caa3c5bb", value: 42.72, note: "kqueue + EVENT_IDX + GIC dedup" },
+    { label: "VM HW", commit: "8ec7762b1", value: 46.25, note: "VirtioConsole + PL031 + PSCI" },
+    { label: "4Q VirtioFs", commit: "bdd4d4837", value: 75.38, tone: "warn", callout: "4Q mutex bug: 75.4 ms (+79%)", badge: "+78.9%", note: "OPEN/RELEASE/LOOKUP contended on Mutex<FsCore>" },
+    { label: "1Q default", commit: "77356ad78", value: 41.02, tone: "win", callout: "Fixed: 41.0 ms (-12.7% paired)", badge: "-12.7% paired", note: "1Q default + unlocked pread/pwrite + kq dedup" },
+  ]}
+/>
+
+## Faster sandboxes and persistent Linux VMs
+
+Moving `micropod sandbox run` onto `micropod-vmm` and `mp-hvf-init` cut ephemeral Debian sandbox startups in half compared with Apple Virtualization.framework. Each run clones an 8 GiB sparse ext4 rootfs with `clonefile(2)` and boots straight into PID 1 without systemd. A framed vsock channel (`frameExecAck`) streams stdio and exit codes.
+
+<BenchmarkDumbbell
+  title="Cold Linux boot and ephemeral sandbox wall time: medians and every trial"
+  subtitle="Each translucent dot plots one real interleaved run. Solid teal marks Micropod HVF median; hollow ring marks baseline or Apple VZ."
+  footer="Sandbox pairs ran micropod sandbox run golang:1.27.4 -- /bin/echo ok with the same signed debug CLI binary on both HVF and Apple VZ. HVF won 8 of 8 pairs."
+  unit="ms"
+  scale="row"
+  higherIsBetter={false}
+  seriesLabels={["Micropod HVF", "Baseline / Apple VZ"]}
+  rows={[
+    {
+      label: "Cold Linux boot (quiet)",
+      sublabel: "n=5 rounds, 4 vCPU",
+      optimized: 98.36,
+      baseline: 126.67,
+      optimizedRuns: [92.96, 96.12, 98.36, 99.31, 100.46],
+      baselineRuns: [120.35, 124.09, 126.67, 127.51, 127.98],
+      badge: "-22.3%",
+    },
+    {
+      label: "Cold Linux boot (load 24)",
+      sublabel: "5 interleaved pairs",
+      optimized: 183.57,
+      baseline: 219.15,
+      optimizedRuns: [158.21, 177.49, 183.57, 187.31, 232.61],
+      baselineRuns: [199.48, 202.95, 219.15, 222.42, 278.42],
+      badge: "-16.2% (4/5)",
+    },
+    {
+      label: "Sandbox run (quiet vs VZ)",
+      sublabel: "3 interleaved pairs",
+      optimized: 171.7,
+      baseline: 348.3,
+      optimizedRuns: [157.1, 171.7, 175.3],
+      baselineRuns: [345.3, 348.3, 351.9],
+      badge: "2.03x (3/3)",
+    },
+    {
+      label: "Sandbox run (load 24 vs VZ)",
+      sublabel: "5 interleaved pairs",
+      optimized: 601.0,
+      baseline: 879.7,
+      optimizedRuns: [316.3, 361.7, 601.0, 633.6, 676.5],
+      baselineRuns: [601.0, 689.4, 879.7, 960.1, 1097.4],
+      badge: "1.46x (5/5)",
+    },
+  ]}
+/>
+
+Persistent `micropod vm` Linux VMs reuse that same runtime for stateful devboxes (`create`, `exec`, `shell`, `snapshot`, `clone`, `stop`, `start`). On a 4 vCPU, 2 GiB Debian VM:
+
+| Operation | Quiet Gamma (`30af7093b`) | Loaded Gamma (`load1 24.34`) | Notes |
+| --- | ---: | ---: | --- |
+| `vm create` (APFS clone + boot) | 169.4 / 288.4 ms CLI | 329.9 ms CLI | 154 / 273 ms internal boot |
+| Warm `vm exec -- /bin/echo` | 16.7 ms median (16.2 min) | 25.0 ms median | ~15 ms debug Swift CLI startup, ~1–2 ms vsock |
+| `vm snapshot` (APFS CoW) | 26.6 ms | 31.4 ms | Metadata-only `clonefile(2)` |
+| `vm clone` (APFS CoW + boot) | 278.2 ms CLI (263 boot) | 464.8 ms CLI | Independent writable ext4 rootfs |
+| `vm stop` (graceful PSCI) | 80.1 ms | 215.8 ms | `SIGTERM` + `sync` + read-only ext4 remount |
+| Idle 2 GiB Debian VM (5 s) | — | 0.252% CPU, 20.6/s wakeups | 143.9 MiB host physical footprint |
+
+## Honest caveats and background load
+
+Gamma runs a live CI rig. Halfway through the 3-pair VMM sweep, a CI wave raised 1-minute load to `24.34`. That jump skewed the non-interleaved 5-boot loop inside Suite A (`B_opt_1` and `B_opt_2` absorbed the wave while `A_base_0` and `A_base_1` ran quiet). A strictly alternating 5-pair boot check under load `24.34` still dropped cold boot from `219.15` to `183.57 ms` (4/5 pairs). We publish both quiet and loaded figures side by side.
+
+<Callout type="warning">
+  Three rows did not win under load: single-stream eth0 upload stayed flat (-2.0%), virtiofs_extra small writes rose +1.1 ms (+6.5% while gaining full kqueue invalidation and FALLOCATE/LSEEK/STATX parity) and VirtioBalloon reclaim improved quiet (6.56 to 4.47 ms) but sat within noise at load 24 (7.29 vs 6.79 ms).
+</Callout>
+
+Two more notes matter for reproducing these numbers. Sandbox and `micropod vm` runs used the signed 129 MB debug Swift binary (~15 ms launch tax). Both VZ and HVF paid that same tax in the 2.03x ratio. Ephemeral sandboxes also fall back to Apple VZ automatically when `--allow-host`, `--secret`, `--rootless-docker` or `-p` flags appear.
+
+<GithubLink url="https://github.com/castlemilk/micropod" />

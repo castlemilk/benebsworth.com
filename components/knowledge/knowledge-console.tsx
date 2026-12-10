@@ -5,6 +5,7 @@ import { Network, Columns3, Orbit, Cloud, Search, ChevronRight, Undo2 } from 'lu
 import { useRouter } from 'next/navigation'
 import { buildKnowledgeSearchIndex, searchKnowledge, type KnowledgeSearchIndex } from 'loom-core/knowledge'
 import { KnowledgePreview } from './knowledge-preview'
+import { KnowledgeBootConstellation } from './knowledge-boot-constellation'
 import './knowledge-console.css'
 import {
   forceCollide,
@@ -180,6 +181,8 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
   const reduceMotion = React.useRef(false)
   const [paused, setPaused] = React.useState(false)
   const pausedRef = React.useRef(false)
+  const [mapReady, setMapReady] = React.useState(false)
+  const mapReadyRef = React.useRef(false)
   React.useEffect(() => {
     selectedRef.current = selected
   }, [selected])
@@ -368,6 +371,7 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
     const canvas = canvasRef.current
     const screen = screenRef.current
     if (!canvas || !screen) return
+    const bootStarted = performance.now()
     paletteRef.current = resolvePalette(screen)
     const media = window.matchMedia('(prefers-reduced-motion: reduce)')
     reduceMotion.current = media.matches
@@ -506,16 +510,19 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
       .stop()
 
     simRef.current = { sim, sim3, nodes, links, nodes3, links3, neighbors, arts, warmed3: false }
-    // Configure forces, then pre-run synchronously so the first paint is
-    // already organized; a low simmer stays live for drags and toggles.
+    // Configure forces, then warm the opening layout in frame-sized slices.
+    // The total tick count is unchanged, but splitting it keeps the boot
+    // constellation animating instead of freezing the main thread for the
+    // whole settle. Once warm, the same low simmer stays live for drags and
+    // toggles.
     applyForces()
     sim.stop()
-    for (let i = 0; i < 220; i += 1) sim.tick()
-    if (!reduceMotion.current && !pausedRef.current) sim.alpha(0.18).restart()
-
-    // Auto-fit once after the warm-up so the settled map starts fully in
-    // frame instead of cropped at whatever the default zoom happens to show.
-    {
+    let warmTicks = 220
+    let warmed = false
+    const finishWarmup = () => {
+      warmed = true
+      // Auto-fit once after the warm-up so the settled map starts fully in
+      // frame instead of cropped at whatever the default zoom happens to show.
       const b = nodeBounds(nodes)
       const box = screen.getBoundingClientRect()
       if (b && box.width > 0 && box.height > 0) {
@@ -524,6 +531,17 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
         zoomGoal.current = z
         setZoom(z)
       }
+      if (!reduceMotion.current && !pausedRef.current) sim.alpha(0.18).restart()
+      wake(6000) // settle window: the sim's opening drift gets real frames
+    }
+    const warmStep = () => {
+      if (warmed) return
+      const deadline = performance.now() + 10
+      do {
+        sim.tick()
+        warmTicks -= 1
+      } while (warmTicks > 0 && performance.now() < deadline)
+      if (warmTicks === 0) finishWarmup()
     }
 
     const ctx = canvas.getContext('2d')!
@@ -1060,6 +1078,10 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
         }
       }
       ctx.restore()
+      if (!mapReadyRef.current && warmed && performance.now() - bootStarted > 620) {
+        mapReadyRef.current = true
+        setMapReady(true)
+      }
     }
 
     // Sleep gate: while nothing can produce new ink — sim asleep, no camera
@@ -1077,6 +1099,7 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
     let autoStopped = false
     const frame = () => {
       const s = simRef.current
+      if (!warmed) warmStep()
       const now = performance.now()
       const settling = !pausedRef.current && !reduceMotion.current &&
         ((s?.sim.alpha() ?? 0) > 0.012 || (modeRef.current === 'cloud' && (s?.sim3.alpha() ?? 0) > 0.012))
@@ -1084,7 +1107,7 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
         Math.abs(view.current.zoom - zoomGoal.current) > 0.0008 ||
         Math.abs(spin.yaw) + Math.abs(spin.pitch) > 0.00008 ||
         activePointer !== null || pinch != null || dragNode != null
-      if (onScreen && (now < awakeRef.current || settling || easing)) {
+      if (onScreen && (!warmed || now < awakeRef.current || settling || easing)) {
         const t0 = performance.now()
         paint()
         costAvg += (performance.now() - t0 - costAvg) * 0.08
@@ -1136,7 +1159,7 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
     })
     io.observe(screen)
     resize()
-    wake(6000) // settle window: the sim's opening drift gets real frames
+    wake(1800) // keep frames alive while the sliced warm-up settles
     raf = requestAnimationFrame(frame)
 
     // ── pointer interaction ──────────────────────────────────────────
@@ -1583,6 +1606,10 @@ export function KnowledgeConsole({ graph }: { graph: KnowledgeGraph }) {
                 aria-label={`Knowledge graph: ${counts.blog} posts, ${counts.lab} lab studies, ${counts.study} chapters, linked by tags and concepts. Arrow keys pan or tumble, plus and minus zoom, Enter opens the selected node.`}
                 onKeyDown={onCanvasKey}
               />
+              <div className="kg-map-boot" data-ready={mapReady} aria-hidden={mapReady} role={mapReady ? undefined : 'status'}>
+                <KnowledgeBootConstellation />
+                <span>balancing the map</span>
+              </div>
               </div>
             </Display>
           </div>

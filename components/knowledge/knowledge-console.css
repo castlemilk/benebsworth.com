@@ -717,3 +717,287 @@
 .kg-panel,.kg-neighbors,.kg-top,.kg-body,.kg-deck { min-width:0; }
 .kg-find input::placeholder { color:#b6b6ad; opacity:1; }
 @media(max-width:860px) { .kg-body,.kg-top { grid-template-columns:minmax(0,1fr); } }
+
+/* Cold start: the same instrument, but reduced to one phosphor ink. The
+   silhouette is a close-up of the thing being built — a small constellation —
+   rather than a generic spinner or a row of gray cards. */
+.kg-boot {
+  overflow: hidden;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.kg-boot-id {
+  margin-left: auto;
+  opacity: 0.62;
+}
+
+.kg-boot-grid {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) minmax(190px, 260px);
+  gap: 12px;
+  min-height: 0;
+}
+
+.kg-boot-screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  overflow: hidden;
+  color: var(--key-color, #d4501f);
+  background:
+    radial-gradient(circle at 50% 46%, color-mix(in srgb, currentColor 9%, transparent), transparent 34%),
+    linear-gradient(180deg, #101410, #070907);
+  border: 1px solid rgb(27 27 25 / 0.75);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.04),
+    inset 0 18px 50px rgb(0 0 0 / 0.45);
+}
+
+.kg-boot-screen::after,
+.kg-map-boot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, transparent 0 3px, rgb(255 255 255 / 0.025) 3px 4px);
+  mix-blend-mode: screen;
+}
+
+.kg-boot-screen svg,
+.kg-map-boot svg {
+  width: min(68%, 500px);
+  max-height: 72%;
+  overflow: visible;
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+.kg-boot-screen path,
+.kg-map-boot path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  opacity: 0.56;
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: kg-boot-trace 2.4s ease-in-out infinite;
+}
+
+.kg-boot-screen circle,
+.kg-map-boot circle {
+  fill: currentColor;
+  opacity: 0.16;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kg-boot-node 1.8s ease-in-out infinite;
+}
+
+.kg-boot-screen circle:nth-of-type(2),
+.kg-map-boot circle:nth-of-type(2) { animation-delay: 0.16s; }
+.kg-boot-screen circle:nth-of-type(3),
+.kg-map-boot circle:nth-of-type(3) { animation-delay: 0.31s; }
+.kg-boot-screen circle:nth-of-type(4),
+.kg-map-boot circle:nth-of-type(4) { animation-delay: 0.48s; }
+.kg-boot-screen circle:nth-of-type(5),
+.kg-map-boot circle:nth-of-type(5) { animation-delay: 0.66s; }
+.kg-boot-screen circle:nth-of-type(6),
+.kg-map-boot circle:nth-of-type(6) { animation-delay: 0.82s; }
+.kg-boot-screen circle:nth-of-type(7),
+.kg-map-boot circle:nth-of-type(7) { animation-delay: 0.97s; }
+
+.kg-boot-scanline {
+  position: absolute;
+  inset: -30% 0 auto;
+  height: 30%;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, currentColor 13%, transparent), transparent);
+  animation: kg-boot-scan 2.8s linear infinite;
+}
+
+.kg-boot-caption {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: currentColor;
+  text-shadow: 0 0 8px currentColor;
+}
+
+.kg-boot-caption span {
+  opacity: 0.58;
+}
+
+.kg-boot-caption strong {
+  font-weight: 500;
+}
+
+.kg-boot-rail,
+.kg-boot-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding-top: 8px;
+}
+
+.kg-boot-rail span {
+  width: 34px;
+  height: 12px;
+  border-radius: 999px;
+  background: rgb(27 27 25 / 0.78);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.4);
+  animation: kg-boot-slot 1.6s ease-in-out infinite;
+}
+
+.kg-boot-rail span:nth-child(2) { animation-delay: 0.14s; }
+.kg-boot-rail span:nth-child(3) { animation-delay: 0.28s; }
+.kg-boot-rail span:nth-child(4) { animation-delay: 0.42s; }
+.kg-boot-rail span:nth-child(5) { animation-delay: 0.56s; }
+
+.kg-boot-panel i {
+  display: block;
+  height: 11px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgb(27 27 25 / 0.11), rgb(27 27 25 / 0.24), rgb(27 27 25 / 0.11));
+  background-size: 220% 100%;
+  animation: kg-boot-shimmer 1.8s linear infinite;
+}
+
+.kg-boot-panel i:nth-child(1) { width: 52%; height: 16px; }
+.kg-boot-panel i:nth-child(2) { width: 92%; }
+.kg-boot-panel i:nth-child(3) { width: 76%; }
+.kg-boot-panel i:nth-child(4) { width: 84%; height: 42px; border-radius: 8px; }
+
+.kg-boot-progress {
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(27 27 25 / 0.16);
+}
+
+.kg-boot-progress span {
+  display: block;
+  width: 34%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--key-color, #d4501f);
+  animation: kg-boot-progress 1.35s ease-in-out infinite;
+}
+
+/* First-paint bridge inside the real console. It keeps the phosphor boot alive
+   while the force layout does its synchronous warm-up, then lets the actual
+   nodes take over without a hard cut. */
+.kg-map-boot {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  color: var(--key-color, #d4501f);
+  pointer-events: auto;
+  background: linear-gradient(180deg, rgb(10 13 10 / 0.94), rgb(6 8 6 / 0.9));
+  opacity: 1;
+  transition: opacity 420ms ease, visibility 420ms ease;
+}
+
+.kg-map-boot[data-ready='true'] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.kg-map-boot svg {
+  width: min(46%, 330px);
+  opacity: 0.9;
+}
+
+.kg-map-boot span {
+  position: absolute;
+  bottom: 18px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  text-shadow: 0 0 8px currentColor;
+}
+
+@keyframes kg-boot-trace {
+  0% { stroke-dashoffset: 260; opacity: 0.34; }
+  45%, 72% { stroke-dashoffset: 0; opacity: 0.5; }
+  100% { stroke-dashoffset: -260; opacity: 0.3; }
+}
+
+@keyframes kg-boot-node {
+  0%, 100% { opacity: 0.13; transform: scale(0.72); }
+  48% { opacity: 0.92; transform: scale(1.18); }
+}
+
+@keyframes kg-boot-scan {
+  from { transform: translateY(0); }
+  to { transform: translateY(430%); }
+}
+
+@keyframes kg-boot-slot {
+  0%, 100% { box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.4); opacity: 0.72; }
+  50% { box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.4), 0 0 8px var(--key-color, #d4501f); opacity: 1; }
+}
+
+@keyframes kg-boot-shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+
+@keyframes kg-boot-progress {
+  0% { transform: translateX(-110%); }
+  55% { transform: translateX(150%); }
+  100% { transform: translateX(310%); }
+}
+
+@media (max-width: 860px) {
+  .kg-boot-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kg-boot-rail,
+  .kg-boot-panel {
+    display: none;
+  }
+
+  .kg-boot-screen {
+    min-height: 56svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kg-boot-screen path,
+  .kg-boot-screen circle,
+  .kg-boot-scanline,
+  .kg-boot-rail span,
+  .kg-boot-panel i,
+  .kg-boot-progress span,
+  .kg-map-boot path,
+  .kg-map-boot circle {
+    animation: none;
+  }
+
+  .kg-boot-screen path,
+  .kg-map-boot path {
+    stroke-dashoffset: 0;
+  }
+
+  .kg-boot-screen circle,
+  .kg-map-boot circle {
+    opacity: 0.72;
+  }
+
+  .kg-map-boot {
+    transition: none;
+  }
+}

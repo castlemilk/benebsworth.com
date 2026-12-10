@@ -2,7 +2,7 @@
 // Portable release evidence. This script never uploads or changes source files.
 import { createHash } from 'node:crypto'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { lstatSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -71,9 +71,36 @@ export function sitemapPaths(xml) {
   if (!paths.size) throw new Error('Sitemap has no URLs')
   return paths
 }
-export function assertPreservesRoutes(liveXml, builtXml) {
+export function redirectEntries(text) {
+  const entries = []
+  for (const line of text.split('\n')) {
+    const trimmed = line.trim()
+    if (!trimmed || trimmed.startsWith('#')) continue
+    const [source, target, status] = trimmed.split(/\s+/)
+    if (!source?.startsWith('/') || !target || !['301', '308'].includes(status ?? '')) continue
+    let targetPath = null
+    try {
+      const url = new URL(target, 'https://benebsworth.com')
+      if (url.origin === 'https://benebsworth.com') targetPath = url.pathname
+    } catch {
+      // A malformed target cannot satisfy route preservation.
+      continue
+    }
+    entries.push({ source, targetPath })
+  }
+  return entries
+}
+export function assertPreservesRoutes(liveXml, builtXml, { redirects = '' } = {}) {
   const live = sitemapPaths(liveXml), built = sitemapPaths(builtXml)
-  const missing = [...live].filter((path) => !built.has(path))
+  const redirected = new Set()
+  for (const entry of redirectEntries(redirects)) {
+    // Internal redirect targets must themselves survive the release. External
+    // targets are deliberately out of scope for the local sitemap check.
+    if (entry.targetPath && !built.has(entry.targetPath)) continue
+    redirected.add(entry.source)
+    if (!entry.source.endsWith('/')) redirected.add(`${entry.source}/`)
+  }
+  const missing = [...live].filter((path) => !built.has(path) && !redirected.has(path))
   if (missing.length) throw new Error(`Release would remove ${missing.length} published routes: ${missing.join(', ')}`)
   return { liveRoutes: live.size, builtRoutes: built.size, missing: [] }
 }
@@ -92,7 +119,8 @@ export function normalizeEdgeHtml(html) {
 }
 export async function preflight(root, base, fetcher = fetch) {
   const live = await readPublic(`${base}/sitemap.xml?release-check=${Date.now()}`, fetcher)
-  return assertPreservesRoutes(live.toString(), readFileSync(join(root, 'out/sitemap.xml'), 'utf8'))
+  const redirects = existsSync(join(root, 'out/_redirects')) ? readFileSync(join(root, 'out/_redirects'), 'utf8') : ''
+  return assertPreservesRoutes(live.toString(), readFileSync(join(root, 'out/sitemap.xml'), 'utf8'), { redirects })
 }
 export function articleFiles(root, files, articlePath) {
   validateArticlePath(articlePath)

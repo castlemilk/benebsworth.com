@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { seoDescription } from './seo'
+import { clipAtWord, seoDescription } from './seo'
 
 describe('seoDescription', () => {
   it('keeps concise descriptions unchanged', () => {
@@ -15,5 +15,9 @@ describe('seoDescription', () => {
     const result = seoDescription(long)
     expect(result.length).toBeLessThanOrEqual(160)
     expect(result).not.toMatch(/\b(and|the|of|to|with)…$/i)
+  })
+  it('clips composed labels at a word boundary with an ellipsis', () => {
+    expect(clipAtWord('Consensus / DeepSeek V4 Pro + Qwen3.8 Max Preview', 33)).toBe('Consensus / DeepSeek V4 Pro…')
+    expect(clipAtWord('short label', 33)).toBe('short label')
   })
 })

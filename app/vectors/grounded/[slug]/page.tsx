@@ -6,13 +6,14 @@ import { Breadcrumb } from '@/components/site/breadcrumb'
 import { JsonLd, SITE_URL, breadcrumbLd } from '@/components/seo/json-ld'
 import { GroundedDetail } from '@/components/grounded-artwork/detail'
 import { GROUNDED_ARTWORK, getGroundedArtwork, groundedArtworkUrl } from '@/lib/grounded-artwork/registry'
+import { seoDescription } from '@/lib/seo'
 
 export const dynamicParams = false
 export function generateStaticParams() { return GROUNDED_ARTWORK.map(a => ({ slug: a.slug })) }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const artwork = getGroundedArtwork((await params).slug)
   if (!artwork) notFound()
-  return { title: `${artwork.title} · Grounded Forms`, description: artwork.caption, alternates: { canonical: groundedArtworkUrl(artwork) }, openGraph: { title: artwork.title, description: artwork.caption, url: groundedArtworkUrl(artwork), type: 'website', images: [{ url: artwork.variants.light.preview, width: 960, height: 960, alt: artwork.title }] }, twitter: { card: 'summary_large_image', title: artwork.title, description: artwork.caption, images: [artwork.variants.light.preview] } }
+  return { title: `${artwork.title} · Grounded Forms`, description: seoDescription(artwork.caption), alternates: { canonical: groundedArtworkUrl(artwork) }, openGraph: { title: artwork.title, description: seoDescription(artwork.caption), url: groundedArtworkUrl(artwork), type: 'website', images: [{ url: artwork.variants.light.preview, width: 960, height: 960, alt: artwork.title }] }, twitter: { card: 'summary_large_image', title: artwork.title, description: seoDescription(artwork.caption), images: [artwork.variants.light.preview] } }
 }
 export default async function GroundedArtworkPage({ params }: { params: Promise<{ slug: string }> }) {
   const artwork = getGroundedArtwork((await params).slug)

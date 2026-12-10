@@ -17,6 +17,7 @@ import { ScoreBar } from '@/components/lab/llm-benchmark/score-bar'
 import { StatStrip } from '@/components/lab/llm-benchmark/stat-strip'
 import { modelCompletion } from '@/lib/lab/llm-benchmark/analytics'
 import { aggregateFeedback } from '@/lib/lab/llm-benchmark/feedback'
+import { seoDescription } from '@/lib/seo'
 import { CURATOR_FEEDBACK } from '@/lib/lab/llm-benchmark/feedback-data'
 import { CuratorTally } from '@/components/lab/llm-benchmark/curator-note'
 import { IterationChecks } from '@/components/lab/llm-benchmark/iteration-checks'
@@ -53,7 +54,7 @@ export async function generateMetadata({
   const m = getModel(model)
   const url = modelPath(m!)
   const description = m
-    ? `${m.name} results across the LLM benchmark — ${m.capabilities}`
+    ? seoDescription(`${m.name} results across the LLM benchmark — ${m.capabilities}`)
     : 'LLM benchmark model'
   return {
     title: m ? `${m.name} · LLM Benchmark` : 'LLM Benchmark',

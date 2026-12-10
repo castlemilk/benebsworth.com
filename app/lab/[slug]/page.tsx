@@ -14,6 +14,7 @@ import { getPublishedPosts } from '@/lib/content'
 import { isSpatialLab, SPATIAL_CATALOG } from '@/lib/lab/spatial/catalog'
 import { MdxContent } from '@/components/mdx/mdx-content'
 import { JsonLd, SITE_URL, breadcrumbLd, authorLd } from '@/components/seo/json-ld'
+import { seoDescription } from '@/lib/seo'
 
 const publishedEssays = new Map(getPublishedPosts().map(post => [post.slug, post.title]))
 
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // blurb is the on-page intro; for search/social we add the category
   // and 1-2 tags to give the OG card more text and a stronger signal.
   const description = e
-    ? `${e.blurb} — ${e.title}, an interactive ${e.category} simulation in the lab. Drag the controls; watch the math.`
+    ? seoDescription(`${e.blurb} Interactive ${e.category} simulation in the lab.`)
     : 'Lab effect'
   const ogImage = `${url}opengraph-image.png`
   return {

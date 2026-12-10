@@ -16,6 +16,7 @@ import { AudioOverview } from '@/components/mdx/audio-overview'
 import { QuizRunner, type PreparedQuiz } from '@/components/study/quiz-runner'
 import { StudyChartFigureLazy } from '@/components/study/study-chart-lazy'
 import { JsonLd, SITE_URL, breadcrumbLd, studyChapterLd } from '@/components/seo/json-ld'
+import { seoDescription } from '@/lib/seo'
 import { EquationList } from '@/components/study/equation-list'
 import { ChapterActions } from '@/components/study/chapter-actions'
 import { QuestionKind, QuestionSource, type EquationSymbol, type StudyChart } from '@/lib/gen/study'
@@ -37,9 +38,14 @@ export async function generateMetadata({ params }: { params: Promise<{ volume: s
   const loaded = getChapter(volume, chapter)
   if (!loaded) return { title: 'Not found' }
   const title = `${loaded.chapter.title} · ${loaded.volume.title}`
+  const sectionSummary = loaded.chapter.sections.slice(0, 3).map((s) => s.title).filter(Boolean).join('; ')
+  const baseDescription = loaded.packetDescription
+    ?? (sectionSummary
+      ? `Study packet: ${loaded.chapter.title}. ${sectionSummary}`
+      : `Study packet: ${loaded.chapter.title} — chapter notes, original diagrams and a self-test for Machine Learning Systems.`)
   return {
     title,
-    description: `Study packet: ${loaded.chapter.title}. ${loaded.chapter.sections.slice(0, 3).map((s) => s.title).join('; ')}`,
+    description: seoDescription(baseDescription),
     // rel="alternate" type="text/markdown" → LLM crawlers get the flattened
     // packet (markers resolved, charts as tables) at /study/<vol>/<slug>/index.md.
     alternates: {

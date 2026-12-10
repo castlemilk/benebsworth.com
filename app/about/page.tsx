@@ -17,7 +17,7 @@ import type { CSSProperties } from 'react'
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Ben Ebsworth — software, platform & hardware engineer in Melbourne. Building across the stack from electrical/embedded hardware to distributed platforms, AI-native. Timeline, talks, certifications and skills.',
+    'Ben Ebsworth — software, platform and hardware engineer in Melbourne. Timeline, talks, certifications and skills.',
   alternates: { canonical: '/about/' },
   openGraph: {
     type: 'profile',

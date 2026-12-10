@@ -15,6 +15,7 @@ import {
   harnessModelPath,
   harnessModelSlug,
 } from '@/lib/lab/harness-eval/nav';
+import { clipAtWord } from '@/lib/seo';
 import { ArrowRight, Cpu } from 'lucide-react';
 
 export function generateStaticParams() {
@@ -30,21 +31,22 @@ export async function generateMetadata({
   const modelId = harnessModelIdFromSlug(modelSlug);
   const summary = ALL_SUMMARIES.find((s) => s.model.id === modelId);
   const url = harnessModelPath(modelId);
+  const label = formatModelLabel(modelId);
   return {
-    title: summary ? `${summary.model.displayName} · Harness Eval` : 'Harness Eval',
+    title: summary ? `${label} · Harness Eval` : 'Harness Eval',
     description: summary
-      ? `${summary.model.displayName} (${summary.model.provider}) — ${String(summary.passRate)}% pass rate across ${String(summary.totalTasks)} tasks.`
+      ? `${clipAtWord(label, 60)} — ${String(summary.passRate)}% pass rate across ${String(summary.totalTasks)} benchmark tasks. Compare outcomes, cost, tokens, duration and failures.`
       : 'Harness eval model detail',
     alternates: { canonical: url },
     openGraph: {
       type: 'article',
-      title: summary ? `${summary.model.displayName} · Harness Eval · Ben Ebsworth` : 'Harness Eval',
-      description: summary?.model.provider || '',
+      title: summary ? `${label} · Harness Eval · Ben Ebsworth` : 'Harness Eval',
+      description: summary ? `${label} — ${String(summary.passRate)}% pass rate across ${String(summary.totalTasks)} benchmark tasks.` : '',
       url,
       siteName: 'Ben Ebsworth',
       locale: 'en_AU',
     },
-    twitter: { card: 'summary_large_image', title: summary?.model.displayName, creator: '@benebsworth', site: '@benebsworth' },
+    twitter: { card: 'summary_large_image', title: summary ? label : undefined, creator: '@benebsworth', site: '@benebsworth' },
   };
 }
 

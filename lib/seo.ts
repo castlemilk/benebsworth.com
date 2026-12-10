@@ -25,3 +25,13 @@ export function seoDescription(value: string, max = 160): string {
   while (words.length > 1 && /^(a|an|and|as|at|but|by|for|from|in|into|of|on|or|the|to|with)$/i.test(words.at(-1)!)) words.pop()
   return `${words.join(' ')}…`
 }
+
+export function clipAtWord(value: string, max: number): string {
+  const text = value.replace(/\s+/g, ' ').trim()
+  if (text.length <= max) return text
+  const limit = Math.max(1, max - 1)
+  const slice = text.slice(0, limit)
+  const boundary = slice.lastIndexOf(' ')
+  const end = boundary >= Math.floor(limit * 0.6) ? boundary : slice.length
+  return `${slice.slice(0, end).trimEnd().replace(/[\s/+—–-]+$/, '')}…`
+}

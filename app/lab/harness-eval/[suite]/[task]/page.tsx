@@ -10,6 +10,7 @@ import { HARNESS_TASKS, suiteForSlug } from '@/lib/lab/harness-eval/registry';
 import { resultsForTask } from '@/lib/lab/harness-eval/results';
 import { loadTaskContent } from '@/lib/lab/harness-eval/content';
 import { harnessModelPath } from '@/lib/lab/harness-eval/nav';
+import { clipAtWord } from '@/lib/seo';
 import { ArrowRight, Terminal } from 'lucide-react';
 
 export function generateStaticParams() {
@@ -24,14 +25,17 @@ export async function generateMetadata({
   const { suite, task: taskId } = await params;
   const task = HARNESS_TASKS.find((t) => t.id === taskId && t.suite === suite);
   const url = `/lab/harness-eval/${suite}/${taskId}/`;
+  const description = task
+    ? `${clipAtWord(task.title, 66)} — coding-agent benchmark task. Compare pass rates, cost, tokens, duration and failure modes.`
+    : 'Harness eval task detail';
   return {
     title: task ? `${task.title} · Harness Eval` : 'Harness Eval',
-    description: task?.description || task?.title || 'Harness eval task detail',
+    description,
     alternates: { canonical: url },
     openGraph: {
       type: 'article',
       title: task ? `${task.title} · Harness Eval · Ben Ebsworth` : 'Harness Eval',
-      description: task?.description || '',
+      description,
       url,
       siteName: 'Ben Ebsworth',
       locale: 'en_AU',

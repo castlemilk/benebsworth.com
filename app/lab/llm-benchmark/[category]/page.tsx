@@ -15,6 +15,7 @@ import {
 import { resultsForTask } from '@/lib/lab/llm-benchmark/results'
 import { aggregateResults } from '@/lib/lab/llm-benchmark/harness'
 import { loadCategoryMdx } from '@/lib/lab/llm-benchmark/content'
+import { seoDescription } from '@/lib/seo'
 import { BenchmarkNav } from '@/components/lab/llm-benchmark/benchmark-nav'
 import { formatScore, formatRuntime, formatCost } from '@/components/lab/llm-benchmark/format'
 import { ArrowRight, Gauge, Clock, DollarSign, Hash } from 'lucide-react'
@@ -32,7 +33,7 @@ export async function generateMetadata({
   const cat = getCategory(category)
   const url = `/lab/llm-benchmark/${category}/`
   const description = cat
-    ? `${cat.blurb} — ${cat.label} tasks in the LLM benchmark.`
+    ? seoDescription(`${cat.blurb} — ${cat.label} tasks in the LLM benchmark.`)
     : 'LLM benchmark category'
   return {
     title: cat ? `${cat.label} · LLM Benchmark` : 'LLM Benchmark',

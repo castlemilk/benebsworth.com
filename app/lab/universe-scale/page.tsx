@@ -8,7 +8,7 @@ import { UniverseScaleStudio } from '@/components/lab/universe-scale/universe-sc
 export const metadata: Metadata = {
   title: 'Universe Scale · Lab',
   description:
-    'An interactive logarithmic zoom from the Planck length to the observable universe — ant, human, whale, skyscraper, Mount Everest, Earth, Sun, galaxy, and beyond. Scroll or drag to travel 62 orders of magnitude.',
+    'Zoom logarithmically from the Planck length to the observable universe — 62 orders of magnitude in one interactive scale.',
   alternates: { canonical: '/lab/universe-scale/' },
   openGraph: {
     type: 'website',

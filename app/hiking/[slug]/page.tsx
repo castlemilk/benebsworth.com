@@ -10,6 +10,7 @@ import { HikeCover } from '@/components/hiking/hike-cover'
 import { HikeJourney } from '@/components/hiking/hike-journey'
 import trail from '@/components/hiking/trail-journal.module.css'
 import { JsonLd, SITE_URL, breadcrumbLd, hikeLd } from '@/components/seo/json-ld'
+import { seoDescription } from '@/lib/seo'
 
 export function generateStaticParams() {
   return hikes.map((h) => ({ slug: h.slug }))
@@ -20,13 +21,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const h = getHike(slug)
   const url = `/hiking/${slug}/`
   const title = h ? `${h.name} · Hiking` : 'Hike'
+  const description = h ? seoDescription(h.summary) : undefined
   return {
     title,
-    description: h?.summary,
+    description,
     keywords: h ? [h.name, h.region, h.country, 'hiking', 'trek', 'trail guide'] : undefined,
     alternates: { canonical: url },
-    openGraph: { type: 'article', title: h ? h.name : undefined, description: h?.summary, url, siteName: 'Ben Ebsworth', locale: 'en_AU' },
-    twitter: { card: 'summary_large_image', title: h?.name, description: h?.summary },
+    openGraph: { type: 'article', title: h ? h.name : undefined, description, url, siteName: 'Ben Ebsworth', locale: 'en_AU' },
+    twitter: { card: 'summary_large_image', title: h?.name, description },
   }
 }
 

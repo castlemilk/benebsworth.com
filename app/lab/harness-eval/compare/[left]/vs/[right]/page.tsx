@@ -60,6 +60,7 @@ export async function generateMetadata({
     title,
     description: `Task-by-task comparison of ${formatModelLabel(leftId)} and ${formatModelLabel(rightId)} across the harness eval suites: pass rate, tokens, cost, duration, and turns on the same tasks.`,
     alternates: { canonical: url },
+    robots: { index: false, follow: true },
     openGraph: {
       type: 'article',
       title: `${title} · Ben Ebsworth`,

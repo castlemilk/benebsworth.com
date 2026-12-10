@@ -30,6 +30,10 @@ test('only explicit complete SHA and article path are accepted', () => {
 test('missing production routes and malformed/empty sitemaps fail closed', () => {
   assert.throws(() => assertPreservesRoutes(xml('/', '/blog/published/'), xml('/')), /would remove/)
   assert.deepEqual(assertPreservesRoutes(xml('/'), xml('/', '/blog/new/')).missing, [])
+  assert.deepEqual(assertPreservesRoutes(xml('/old/'), xml('/', '/new/'), { redirects: '/old/ /new/ 301\n' }).missing, [])
+  assert.throws(() => assertPreservesRoutes(xml('/old/'), xml('/'), { redirects: '/old/ /new/ 301\n' }), /would remove/)
+  assert.throws(() => assertPreservesRoutes(xml('/old/'), xml('/', '/new/'), { redirects: '/old/ /new/ 302\n' }), /would remove/)
+  assert.throws(() => assertPreservesRoutes(xml('/old/'), xml('/'), { redirects: '/other/ /new/ 301\n' }), /would remove/)
   assert.throws(() => assertPreservesRoutes('<html>blocked</html>', xml('/')))
   assert.throws(() => assertPreservesRoutes('<urlset/>', xml('/')))
 })

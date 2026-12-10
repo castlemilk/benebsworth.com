@@ -23,14 +23,18 @@ export async function generateMetadata({
   const { suite } = await params;
   const s = suiteForSlug(suite);
   const url = `/lab/harness-eval/${suite}/`;
+  const taskCount = s ? tasksForSuite(suite).length : 0;
+  const description = s
+    ? `${s.label} — ${String(taskCount)} coding-agent benchmark tasks comparing model pass rates, cost, tokens, duration and failure modes.`
+    : `Benchmark suite: ${suite}`;
   return {
     title: s ? `${s.label} · Harness Eval` : 'Harness Eval',
-    description: s?.description || `Benchmark suite: ${suite}`,
+    description,
     alternates: { canonical: url },
     openGraph: {
       type: 'website',
       title: s ? `${s.label} · Harness Eval · Ben Ebsworth` : 'Harness Eval',
-      description: s?.description || `Benchmark suite: ${suite}`,
+      description,
       url,
       siteName: 'Ben Ebsworth',
       locale: 'en_AU',

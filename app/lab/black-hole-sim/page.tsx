@@ -8,7 +8,7 @@ import { BlackHoleStudio } from '@/components/lab/black-hole-sim/black-hole-stud
 export const metadata: Metadata = {
   title: 'Black Hole Ray Tracer · Lab',
   description:
-    'A general-relativistic ray tracer running live in your browser: per-pixel null geodesics around a Schwarzschild black hole, a physically-shaded Shakura–Sunyaev accretion disk, Doppler beaming, and live EHT-scale readouts for Sgr A*, M87*, and more.',
+    'A browser ray tracer for a Schwarzschild black hole: null geodesics, a shaded accretion disk, Doppler beaming and EHT-scale readouts.',
   alternates: { canonical: '/lab/black-hole-sim/' },
   openGraph: {
     type: 'website',

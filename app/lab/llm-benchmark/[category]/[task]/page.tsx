@@ -15,6 +15,7 @@ import {
 import { resultsForTask, stripOutput } from '@/lib/lab/llm-benchmark/results'
 import { getPlugin, pluginTaskCard } from '@/lib/lab/llm-benchmark/plugins'
 import { aggregateResults } from '@/lib/lab/llm-benchmark/harness'
+import { seoDescription } from '@/lib/seo'
 import { loadTaskMdx, loadTaskPostMdx } from '@/lib/lab/llm-benchmark/content'
 import { feedbackForTask } from '@/lib/lab/llm-benchmark/feedback'
 import { CURATOR_FEEDBACK } from '@/lib/lab/llm-benchmark/feedback-data'
@@ -50,7 +51,7 @@ export async function generateMetadata({
   const { category, task } = await params
   const t = getTask(task)
   const url = `/lab/llm-benchmark/${category}/${task}/`
-  const description = t ? `${t.blurb} — ${t.title} in the LLM benchmark.` : 'LLM benchmark task'
+  const description = t ? seoDescription(`${t.blurb} — ${t.title} in the LLM benchmark.`) : 'LLM benchmark task'
   return {
     title: t ? `${t.title} · LLM Benchmark` : 'LLM Benchmark',
     description,

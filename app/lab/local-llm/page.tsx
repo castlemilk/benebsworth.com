@@ -17,7 +17,7 @@ const OG_IMAGE = { url: '/lab/local-llm/opengraph-image.png', width: 1200, heigh
 
 export const metadata: Metadata = {
   title: 'Local LLM Benchmark — M5 Max 128GB',
-  description: `On-device LLM speed on Apple M5 Max 128GB: ${DATA.models.map(m => m.id).join(', ')} tokens/sec, TTFT, prompt eval via Ollama Metal.`,
+  description: 'On-device LLM speed on Apple M5 Max 128GB: tokens/sec, TTFT and prompt evaluation for local models via Ollama Metal.',
   alternates: { canonical: '/lab/local-llm/' },
   openGraph: {
     type: 'website',

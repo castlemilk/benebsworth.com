@@ -176,12 +176,12 @@ describe('personal folio page preservation', () => {
     expect(html).toContain(smoothPath(completedHikes[0].waypoints.map(project)))
   })
 
-  it('preserves both ordered projects, descriptions, emblems, technology badges and schema destinations', () => {
+  it('preserves all ordered projects, descriptions, emblems, technology badges and schema destinations', () => {
     const doc = render(ProjectsPage)
     const projects = getAllProjects()
-    expect(projects.map(p => p.slug)).toEqual(['nutry', 'this-site'])
+    expect(projects.map(p => p.slug)).toEqual(['micropod', 'nutry', 'this-site'])
     const entries = doc.querySelectorAll('ol[aria-label="Selected projects"] > li')
-    expect(entries).toHaveLength(2)
+    expect(entries).toHaveLength(3)
     projects.forEach((project, i) => {
       expect(text(entries[i].querySelector('h2'))).toBe(project.title)
       expect(text(entries[i])).toContain(project.description)

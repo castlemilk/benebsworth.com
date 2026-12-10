@@ -22,7 +22,7 @@ const CATEGORY_ACCENT: Record<string, string> = {
 export const metadata: Metadata = {
   title: 'Lab',
   description:
-    'Interactive experiments in generative art, mathematics, physics, chemistry, life sciences, earth and space science, and electrical engineering — canvas and 3D animations with live parameter controls.',
+    'Interactive canvas and 3D experiments across generative art, maths, physics, chemistry, biology, earth science and engineering.',
   alternates: { canonical: '/lab/' },
   openGraph: {
     type: 'website',

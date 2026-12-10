@@ -41,7 +41,7 @@ export default async function ConceptsPage() {
           items={[
             { label: 'Home', href: '/' },
             { label: 'Learning', href: '/learning/' },
-            { label: 'Machine Learning Systems', href: '/learning/ml-systems/' },
+            { label: 'Machine Learning Systems', href: '/study/' },
             { label: 'Concept index' },
           ]}
         />

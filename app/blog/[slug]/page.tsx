@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { getPublishedPosts, getPost, isPublished } from '@/lib/content'
 import { hikeForGuide, getHike } from '@/content/hiking'
 import { topicFor } from '@/lib/topics'
+import { seoDescription } from '@/lib/seo'
 import { MdxContent } from '@/components/mdx/mdx-content'
 import { ArticleMasthead } from '@/components/blog/article-masthead'
 import { SiteNav } from '@/components/site/site-nav'
@@ -29,9 +30,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const topic = topicFor(p)
   const url = `/blog/${slug}/`
   const ogImage = `${url}opengraph-image.png`
+  const metaDescription = seoDescription(p.description)
   return {
     title: p.title,
-    description: p.description,
+    description: metaDescription,
     keywords: p.tags,
     // rel="alternate" type="text/markdown" → tells LLM crawlers (GPTBot,
     // ClaudeBot, PerplexityBot, etc.) and SEO tools that a plain-Markdown

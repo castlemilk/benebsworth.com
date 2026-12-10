@@ -11,7 +11,7 @@ import { JsonLd, SITE_URL, breadcrumbLd, collectionPageLd } from '@/components/s
 export const metadata: Metadata = {
   title: 'Hiking',
   description:
-    'Long-distance hikes and treks by Ben Ebsworth — the Walker’s Haute Route, Tasmania’s Overland Track, the Larapinta Trail, the Dolomites, and what’s planned next. Journey maps, stats and galleries.',
+    'Long-distance hikes including the Haute Route, Overland Track, Larapinta and Dolomites — maps, stats and galleries.',
   alternates: { canonical: '/hiking/' },
   openGraph: {
     type: 'website',

@@ -164,8 +164,8 @@ export default async function ChapterPage({ params }: { params: Promise<{ volume
           breadcrumbLd([
             { name: 'Home', url: `${SITE_URL}/` },
             { name: 'Learning', url: `${SITE_URL}/learning/` },
-            { name: 'Machine Learning Systems', url: `${SITE_URL}/learning/ml-systems/` },
-            { name: `Volume ${vol.number}`, url: `${SITE_URL}/learning/ml-systems/` },
+            { name: 'Machine Learning Systems', url: `${SITE_URL}/study/` },
+            { name: `Volume ${vol.number}`, url: `${SITE_URL}/study/` },
             { name: ch.title, url: `${SITE_URL}/study/${vol.id}/${ch.slug}/` },
           ]),
         ]}
@@ -177,7 +177,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ volume
           items={[
             { label: 'Home', href: '/' },
             { label: 'Learning', href: '/learning/' },
-            { label: 'Machine Learning Systems', href: '/learning/ml-systems/' },
+            { label: 'Machine Learning Systems', href: '/study/' },
             { label: `Vol ${ROMAN_NUMERAL[vol.number] ?? vol.number}` },
             { label: ch.title },
           ]}

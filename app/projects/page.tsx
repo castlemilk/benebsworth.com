@@ -11,7 +11,7 @@ import { JsonLd, SITE_URL, breadcrumbLd, collectionPageLd } from '@/components/s
 
 export const metadata: Metadata = {
   title: 'Projects',
-  description: 'Selected projects by Ben Ebsworth — platforms, tools and product work spanning software, cloud infrastructure and embedded hardware, built end-to-end from data layer to interface.',
+  description: 'Selected platforms, tools and product work across software, cloud infrastructure and embedded hardware.',
   alternates: { canonical: '/projects/' },
   openGraph: {
     type: 'website',

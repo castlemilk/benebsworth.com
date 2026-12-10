@@ -276,7 +276,7 @@ export function studyChapterLd({
     isPartOf: {
       '@type': 'CreativeWorkSeries',
       name: `Machine Learning Systems — study packets, volume ${volumeNumber}`,
-      url: `${SITE_URL}/learning/ml-systems/`,
+      url: `${SITE_URL}/study/`,
     },
     isBasedOn: {
       '@type': 'Book',

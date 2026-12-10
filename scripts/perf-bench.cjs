@@ -10,7 +10,7 @@ const PAGES = {
   'study-chapter-katex': '/study/vol3/19-agent-economics/',
   'blog-post': '/blog/every-number-has-a-boundary/',
   'lab-index': '/lab/',
-  'learning-index': '/learning/ml-systems/',
+  'learning-index': '/study/',
 };
 
 (async () => {

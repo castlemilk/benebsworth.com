@@ -9,7 +9,7 @@ import { JsonLd, personLd, websiteLd } from '@/components/seo/json-ld'
 
 export const metadata: Metadata = {
   description:
-    'Ben Ebsworth · software, platform & hardware engineer in Melbourne, Australia. Writing, projects and generative experiments across Kubernetes, distributed systems, embedded hardware and AI.',
+    'Software, platform and hardware engineer in Melbourne — writing on Kubernetes, distributed systems, embedded hardware and AI.',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',

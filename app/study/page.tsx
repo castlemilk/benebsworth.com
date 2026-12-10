@@ -26,12 +26,12 @@ export default function StudyPage() {
           breadcrumbLd([
             { name: 'Home', url: `${SITE_URL}/` },
             { name: 'Learning', url: `${SITE_URL}/learning/` },
-            { name: 'Machine Learning Systems', url: `${SITE_URL}/learning/ml-systems/` },
+            { name: 'Machine Learning Systems', url: `${SITE_URL}/study/` },
           ]),
           collectionPageLd({
             name: `${course.title} — study packets`,
             description: 'Chapter notes, original diagrams, self-tests and generated audio overviews for Machine Learning Systems.',
-            url: `${SITE_URL}/learning/ml-systems/`,
+            url: `${SITE_URL}/study/`,
             items: course.volumes.flatMap((v) =>
               v.chapters.filter((c) => c.hasPacket).map((c) => ({ name: c.title, url: `${SITE_URL}/study/${v.id}/${c.slug}/` })),
             ),

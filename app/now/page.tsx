@@ -12,7 +12,7 @@ const link = 'underline decoration-fg/30 underline-offset-4 transition-colors ho
 export const metadata: Metadata = {
   title: 'Now',
   description:
-    "What Ben Ebsworth is focused on right now — current work at Atlassian, what he's building in the lab, going deep on, and writing. A periodically-updated snapshot.",
+    "What Ben Ebsworth is focused on now — work, building, learning and writing.",
   alternates: { canonical: '/now/' },
   openGraph: {
     type: 'website',
@@ -21,8 +21,9 @@ export const metadata: Metadata = {
     url: '/now/',
     siteName: 'Ben Ebsworth',
     locale: 'en_AU',
+    images: [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: 'Ben Ebsworth' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Now · Ben Ebsworth', creator: '@benebsworth', site: '@benebsworth' },
+  twitter: { card: 'summary_large_image', title: 'Now · Ben Ebsworth', creator: '@benebsworth', site: '@benebsworth', images: ['/opengraph-image.png'] },
 }
 
 /**

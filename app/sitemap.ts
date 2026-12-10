@@ -73,7 +73,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/lab/', { changeFrequency: 'weekly', priority: 0.9 }),
     page('/study/', { changeFrequency: 'weekly', priority: 0.7 }),
     page('/learning/', { changeFrequency: 'weekly', priority: 0.7 }),
-    page('/learning/ml-systems/', { changeFrequency: 'weekly', priority: 0.6 }),
     page('/knowledge/', { changeFrequency: 'weekly', priority: 0.6 }),
     page('/lab/black-hole-sim/', { changeFrequency: 'monthly', priority: 0.7 }),
     page('/lab/carbon/', { changeFrequency: 'monthly', priority: 0.7 }),

@@ -1,0 +1,278 @@
+.card {
+  position: relative;
+  display: flex;
+  min-height: 420px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 16px;
+  background: #17251d;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 20px 52px rgba(14, 28, 20, .2), 0 3px 12px rgba(14, 28, 20, .14);
+  transform: translateY(0);
+  transition: transform 480ms cubic-bezier(.16, 1, .3, 1), box-shadow 480ms cubic-bezier(.16, 1, .3, 1);
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 64px rgba(14, 28, 20, .26), 0 5px 16px rgba(14, 28, 20, .16);
+}
+.card:focus-visible {
+  outline: 3px solid var(--trail-accent);
+  outline-offset: 5px;
+}
+.feature { min-height: clamp(500px, 54vw, 640px); }
+.standard { min-height: clamp(390px, 38vw, 480px); }
+.compact { min-height: 360px; }
+.media,
+.mediaItem {
+  position: absolute;
+  inset: 0;
+}
+.media {
+  z-index: -1;
+  overflow: hidden;
+  background: #17251d;
+}
+.mediaItem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.012);
+  transition: opacity 560ms ease, transform 1800ms cubic-bezier(.16, 1, .3, 1);
+}
+.mediaItem.current {
+  z-index: 1;
+  opacity: 1;
+}
+.active .mediaItem.current {
+  transform: scale(1.065);
+}
+.videoItem {
+  background: #17251d;
+}
+.unavailable {
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  color: rgba(255, 255, 255, .88);
+  font: 500 .95rem/1.5 var(--font-sans), sans-serif;
+  text-align: center;
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(5, 13, 9, .48) 0%, rgba(5, 13, 9, 0) 28%, rgba(5, 13, 9, .08) 48%, rgba(5, 13, 9, .88) 100%),
+    linear-gradient(115deg, color-mix(in srgb, var(--card-accent) 24%, transparent) 0%, transparent 58%);
+  pointer-events: none;
+}
+.reelProgress {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 3px;
+  padding: 10px 14px 0;
+}
+.reelProgress span {
+  height: 2px;
+  flex: 1 1 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .28);
+  transition: background 240ms ease;
+}
+.reelProgress span.progressSeen { background: rgba(255, 255, 255, .68); }
+.reelProgress span.progressCurrent { background: var(--card-accent); }
+.content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  padding-top: clamp(1.7rem, 2.8vw, 2.2rem);
+  text-shadow: 0 1px 14px rgba(0, 0, 0, .36);
+}
+.topline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  color: rgba(255, 255, 255, .92);
+  font: 560 .82rem/1.45 var(--font-sans), sans-serif;
+  letter-spacing: .015em;
+}
+.topline span:last-child {
+  text-align: right;
+}
+.bottom {
+  min-width: 0;
+}
+.caption {
+  min-height: 1.35em;
+  margin: 0;
+  color: rgba(255, 255, 255, .88);
+  font: 550 .86rem/1.35 'Folio Condensed', sans-serif;
+  letter-spacing: .035em;
+}
+.bottom h3 {
+  max-width: 12ch;
+  margin: .18rem 0 0;
+  color: #fff;
+  font: 500 clamp(2rem, 4vw, 3.35rem)/1.03 'Folio Serif', Georgia, serif;
+  letter-spacing: -.032em;
+  text-wrap: balance;
+}
+.feature h3 { font-size: clamp(2.55rem, 5vw, 4.35rem); }
+.compact h3 { font-size: clamp(1.75rem, 2.8vw, 2.35rem); }
+.summary {
+  display: -webkit-box;
+  max-width: 61ch;
+  margin: .8rem 0 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, .89);
+  font: 400 clamp(.98rem, .94rem + .2vw, 1.08rem)/1.56 'Folio Serif', Georgia, serif;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  text-wrap: pretty;
+}
+.feature .summary {
+  max-width: 56ch;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+.compact .summary {
+  font-size: .94rem;
+  line-height: 1.5;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.bottomRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-top: 1.15rem;
+}
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem 1.35rem;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.stats > div {
+  display: flex;
+  min-width: 4.8rem;
+  flex-direction: column;
+  gap: .1rem;
+}
+.stats dt {
+  order: 2;
+  color: rgba(255, 255, 255, .74);
+  font: 550 .72rem/1.3 'Folio Condensed', sans-serif;
+  letter-spacing: .055em;
+}
+.stats dd {
+  order: 1;
+  margin: 0;
+  color: #fff;
+  font: 500 1rem/1.25 'Folio Serif', Georgia, serif;
+}
+.feature .stats dd { font-size: 1.15rem; }
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: .48rem;
+  min-height: 44px;
+  margin-bottom: -.55rem;
+  color: #fff;
+  font: 600 .84rem/1.4 'Folio Condensed', sans-serif;
+  letter-spacing: .045em;
+  white-space: nowrap;
+}
+.action svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 360ms cubic-bezier(.16, 1, .3, 1);
+}
+.card:hover .action svg,
+.card:focus-visible .action svg {
+  transform: translateX(4px);
+}
+@media (max-width: 700px) {
+  .feature { min-height: 480px; }
+  .standard { min-height: 390px; }
+  .compact { min-height: 350px; }
+  .content { padding: 1.1rem; padding-top: 1.65rem; }
+  .topline { font-size: .76rem; }
+  .bottom h3,
+  .feature h3 { font-size: clamp(2rem, 10vw, 2.8rem); }
+  .compact h3 { font-size: clamp(1.7rem, 8vw, 2.2rem); }
+  .summary { font-size: .94rem; }
+  .bottomRow { align-items: flex-start; flex-direction: column; gap: .35rem; }
+  .action { min-height: 34px; margin-bottom: 0; }
+}
+@media (max-width: 420px) {
+  .feature { min-height: 440px; }
+  .standard,
+  .compact { min-height: 360px; }
+  .stats { gap: .55rem 1rem; }
+  .stats > div { min-width: 4.2rem; }
+}
+
+@media (forced-colors: active) {
+  .card {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+  .card:focus-visible {
+    outline-color: Highlight;
+  }
+  .content {
+    text-shadow: none;
+  }
+  .topline,
+  .bottom {
+    padding: .55rem .65rem;
+    background: Canvas;
+    color: CanvasText;
+  }
+  .caption,
+  .bottom h3,
+  .summary,
+  .stats dt,
+  .stats dd,
+  .action {
+    color: inherit;
+  }
+  .reelProgress span {
+    background: CanvasText;
+    opacity: .42;
+  }
+  .reelProgress span.progressSeen {
+    opacity: .7;
+  }
+  .reelProgress span.progressCurrent {
+    background: Highlight;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .mediaItem,
+  .reelProgress span,
+  .action svg {
+    transition-duration: .01ms !important;
+  }
+  .card:hover { transform: none; }
+  .active .mediaItem.current { transform: scale(1.012); }
+}

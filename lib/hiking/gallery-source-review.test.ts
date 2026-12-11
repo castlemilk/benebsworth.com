@@ -9,7 +9,7 @@ describe('reviewed cross-hike duplicate display guard',()=>{
     expect(shared).toHaveLength(51)
     expect(galleryForHike('dolomites-alta-via-1',originals)).toEqual([])
     expect(originals).toHaveLength(51)
-    expect(galleryAssignmentNotice('dolomites-alta-via-1',originals)).toContain('copies are hidden')
+    expect(galleryAssignmentNotice('dolomites-alta-via-1',originals)).toContain('temporarily unavailable')
   })
   it('preserves Haute Route, Overland and unrelated assignments exactly',()=>{
     for(const slug of ['haute-route','overland-track','other-hike']) {

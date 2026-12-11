@@ -12,12 +12,12 @@ import { USES } from '@/content/uses'
 import { NOW, NOW_UPDATED, NOW_UPDATED_ISO } from '@/content/now'
 import { about } from '@/content/about'
 import { hikeImagery } from '@/content/hiking-imagery'
+import { hikeReelFor } from '@/content/hiking-reels'
 import { completedHikes, plannedHikes } from '@/content/hiking'
 import { getAllProjects } from '@/lib/content'
-import { project, smoothPath } from '@/components/hiking/journey-core'
 import { SITE_URL, profilePageLd } from '@/components/seo/json-ld'
 import { youtubeId } from '@/lib/youtube'
-import { FolioHikeEntry } from './hike-entry'
+import { HikeMediaCard } from '@/components/hiking/hike-media-card'
 import type { Skill } from '@/lib/gen/content'
 
 // Keep data, JSON-LD, entry rendering and link destinations real. Stub only
@@ -147,7 +147,7 @@ describe('personal folio page preservation', () => {
     expect(text(doc.querySelector('#lab'))).toContain('oscillators, attractors, filters, modulation, signal integrity')
   })
 
-  it('preserves every hike, status, stat, image, destination and authored route trace', () => {
+  it('preserves every hike, status, stat, lead image, destination and editorial card content', () => {
     const doc = render(HikingPage)
     expect(doc.querySelector('main')?.getAttribute('data-hiking-page')).toBe('index')
     expect(doc.querySelector('.hand-underline, .annotated-block, .handwritten-note, [data-annotation-anchor]')).toBeNull()
@@ -157,23 +157,27 @@ describe('personal folio page preservation', () => {
     for (const hike of [...completedHikes, ...plannedHikes]) {
       const anchor = link(doc, `/hiking/${hike.slug}/`)
       for (const value of [hike.name, hike.region, hike.country, hike.summary, `${hike.distanceKm} km`, `${hike.days} days`, `${hike.maxAltitudeM.toLocaleString('en-AU')} m`, hike.status === 'planned' ? 'Planned' : hike.year]) expect(text(anchor)).toContain(value)
-      expect(anchor.querySelector('img')?.getAttribute('src')).toBe(hikeImagery(hike).src)
-      const paths = anchor.querySelectorAll('svg path')
-      expect(paths).toHaveLength(1)
-      for (const path of paths) expect(path.getAttribute('d')).toBe(smoothPath(hike.waypoints.map(project)))
-      expect(text(anchor)).toContain('Schematic route')
-      expect(anchor.querySelector('figure')?.getAttribute('data-image-kind')).toBe(hikeImagery(hike).kind)
+      const firstReelItem = hikeReelFor(hike.slug)?.items[0]
+      expect(anchor.querySelector('img')?.getAttribute('src')).toBe(firstReelItem?.type === 'image' ? firstReelItem.src : hikeImagery(hike).src)
+      expect(text(anchor)).toContain('Open journal')
+      const media = hikeImagery(hike)
+      const caption = hikeReelFor(hike.slug)?.items[0].caption ?? (media.kind === 'photograph' ? media.caption : '')
+      if (caption) expect(text(anchor)).toContain(caption)
     }
+    expect(text(link(doc, '/hiking/larapinta-trail/'))).not.toContain('frame')
+    expect(text(link(doc, '/hiking/larapinta-trail/'))).not.toContain('Photograph')
+    expect(text(link(doc, '/hiking/dolomites-alta-via-1/'))).not.toContain('Photograph')
     const items = structured(doc).find(item => item['@type'] === 'CollectionPage')?.mainEntity?.itemListElement ?? []
     expect(items).toHaveLength(10)
     expect(items.map((item: { url: string }) => item.url)).toEqual([...completedHikes, ...plannedHikes].map(hike => `${SITE_URL}/hiking/${hike.slug}/`))
   })
 
-  it('shows an honest empty image state while retaining route information when a hike has no hero', () => {
-    const html = renderToStaticMarkup(<FolioHikeEntry hike={{ ...completedHikes[0], hero: '' }} />)
+  it('shows an honest empty image state when a non-reel hike has no hero', () => {
+    const hike = { ...plannedHikes[0], hero: '' }
+    const html = renderToStaticMarkup(<HikeMediaCard hike={hike} />)
     expect(html).toContain('Image unavailable')
-    expect(html).toContain(completedHikes[0].name)
-    expect(html).toContain(smoothPath(completedHikes[0].waypoints.map(project)))
+    expect(html).toContain(hike.name)
+    expect(html).toContain(`${hike.distanceKm} km`)
   })
 
   it('preserves all ordered projects, descriptions, emblems, technology badges and schema destinations', () => {

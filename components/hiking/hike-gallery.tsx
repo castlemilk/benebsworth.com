@@ -46,19 +46,26 @@ export function HikeGallery({ gallery: publishedGallery, hike, active, onSelect,
   const filtered = active !== null || unlabelled || location !== 'all' || areaId !== null || Boolean(selectedTrailArea)
   const clear = () => { onSelect(null); setUnlabelled(false); setLocation('all'); setAreaId(null); onClearTrailArea?.(); headingRef.current?.focus() }
   const value = active !== null ? `place:${active}` : unlabelled ? 'unlabelled' : 'all'
+  const intro = trailConnections
+    ? 'Browse by place or choose a photo area on the walking reference. Areas are approximate and do not mark exact route positions.'
+    : places.length > 0
+      ? 'Browse by place or nearby photo areas. Labels are approximate, not exact positions on the schematic route.'
+      : recorded > 0
+        ? 'Browse nearby photo areas. Locations are approximate.'
+        : null
 
   return <section className={styles.panel} aria-label={`${hike.name} photo gallery`} style={{ '--accent': 'var(--trail-accent, var(--color-fg))' } as CSSProperties}>
     <div className={styles.heading}>
       <h3 data-photo-focus-target ref={headingRef} tabIndex={-1} className={`${styles.title} type-h3`}>Gallery</h3>
       {!loading && !error && <span role="status" aria-live="polite" className={styles.count}>{shown.length} photo{shown.length === 1 ? '' : 's'}{filtered ? ` of ${gallery.length}` : ''}</span>}
     </div>
-    {!loading && !error && assignmentNotice && <aside className={styles.notice} aria-label="Photo source review">{assignmentNotice}</aside>}
+    {!loading && !error && assignmentNotice && <aside className={styles.notice} aria-label="Gallery notice">{assignmentNotice}</aside>}
     {loading ? <div className={styles.status} role="status">Loading photographs…</div>
       : error ? <div className={styles.status} role="alert"><p>Photographs could not be loaded. Please try again.</p>{onRetry && <TrailButton onClick={onRetry}>Try again</TrailButton>}</div>
       : gallery.length === 0 ? <p className={styles.status}>{assignmentNotice ? 'No verified photographs are available for this hike yet.' : `${hike.status === 'planned' ? 'This walk is still planned. ' : ''}No gallery photographs are available to display.`}</p>
       : <>
         {selectedTrailArea&&<p className={styles.selectedArea}>{trailArea?`Trail photo area ${trailArea.number}. Locations are approximate.`:'Photographs not linked to this walking reference.'}</p>}
-        {!selectedTrailArea&&<p className={styles.intro}>{trailConnections ? 'Browse published place labels or use a photo area on the walking reference. Open a photograph to return to its approximate area; place labels and proximity do not prove a walked stage.' : places.length > 0 ? 'Browse by published place labels or nearby photo areas. Place labels are not exact positions on the schematic route.' : 'These photographs have no published place labels yet. Browse nearby photo areas where location metadata is available; no place names are inferred.'}</p>}
+        {!selectedTrailArea && intro && <p className={styles.intro}>{intro}</p>}
         {(places.length > 0 || active || (recorded > 0 && recorded < gallery.length) || filtered) && <div className={styles.filters}>
           {places.length > 0 || active ? <TrailSelect label="Place" className={styles.field} value={value} onChange={event => {
               const next = event.target.value

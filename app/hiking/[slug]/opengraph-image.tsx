@@ -19,7 +19,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   return renderOgCard({
     eyebrow: h ? (h.status === 'planned' ? 'Hiking · Planned' : `Hiking · ${h.year}`) : 'Hiking',
     title: h?.name ?? 'Hike',
-    description: h ? `${h.region} · ${h.country} · ${hikeImagery(h).kind === 'photograph' ? 'Photograph' : 'Illustration'}` : undefined,
+    description: h ? `${h.region} · ${h.country}` : undefined,
     footer: h ? `${h.distanceKm} km · ${h.days} days · ${h.maxAltitudeM.toLocaleString()} m` : 'benebsworth.com',
     accent: h?.accent ?? '#5b9e6f',
     glyph: backgroundUri ? undefined : '⛰',

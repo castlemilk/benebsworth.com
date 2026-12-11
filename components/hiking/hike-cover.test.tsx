@@ -35,7 +35,7 @@ describe('consistent hiking image family', () => {
     expect(cover.querySelector('figcaption')?.textContent).toContain(media.caption)
     expect(cover.querySelector('figcaption svg path')?.getAttribute('d')).toBe(smoothPath(hike.waypoints.map(project)))
     expect(img.parentElement?.querySelector('svg')).toBeNull()
-    expect(media.kind).toBe(['haute-route', 'overland-track'].includes(hike.slug) ? 'photograph' : 'illustration')
+    expect(media.kind).toBe(['dolomites-alta-via-1', 'larapinta-trail', 'haute-route', 'overland-track'].includes(hike.slug) ? 'photograph' : 'illustration')
     expect(doc(<HikeCard hike={hike} />).querySelector('img')?.getAttribute('src')).toBe(media.src)
   })
 
@@ -64,7 +64,8 @@ describe('consistent hiking image family', () => {
   })
 
   it('keeps guide thumbnails compact while preserving honest alternative text', () => {
-    const html = doc(<HikeCover hike={hikes[0]} compact />)
+    const hike = hikes.find(hike => hike.status === 'planned')!
+    const html = doc(<HikeCover hike={hike} compact />)
     expect(html.querySelector('figcaption')).toBeNull()
     expect(html.querySelector('img')?.getAttribute('sizes')).toBe('128px')
     expect(html.querySelector('img')?.getAttribute('alt')).toContain('Illustration')

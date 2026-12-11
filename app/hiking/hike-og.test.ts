@@ -8,10 +8,10 @@ import Image from './[slug]/opengraph-image'
 import IndexImage from './opengraph-image'
 
 describe('hiking social thumbnails', () => {
-  it.each(hikes)('uses the same $slug image and truthful type as the page', async hike => {
+  it.each(hikes)('uses the same $slug image and hike metadata as the page', async hike => {
     await Image({params:Promise.resolve({slug:hike.slug})})
     expect(mocks.image).toHaveBeenLastCalledWith(hikeImagery(hike).src, {width:1200,height:630,fit:'cover'})
-    expect(mocks.render).toHaveBeenLastCalledWith(expect.objectContaining({title:hike.name, backgroundContrast:'high', backgroundUri:`data:${hikeImagery(hike).src}`, description:expect.stringContaining(hikeImagery(hike).kind === 'photograph' ? 'Photograph' : 'Illustration')}))
+    expect(mocks.render).toHaveBeenLastCalledWith(expect.objectContaining({title:hike.name, backgroundContrast:'high', backgroundUri:`data:${hikeImagery(hike).src}`, description:`${hike.region} · ${hike.country}`}))
   })
   it('brings the index into the same cover family', async () => {
     await IndexImage()

@@ -61,11 +61,11 @@ describe('photo opener identity across responsive gallery regrouping',()=>{
   it('waits for scrollbar-width regrouping before restoring focus',()=>{
     width=456
     vi.spyOn(HTMLElement.prototype,'clientWidth','get').mockImplementation(()=>document.body.style.overflow==='hidden'?466:456)
-    render(gallery());open();resize(466)
-    const beforeUnlock=screen.getByRole('button',{name:'Photo 3'})
+    render(gallery());open(5);resize(466)
+    const beforeUnlock=screen.getByRole('button',{name:'Photo 5'})
     expect(beforeUnlock.parentElement?.children.length).toBe(3)
     fireEvent.keyDown(screen.getByRole('dialog'),{key:'Escape'})
-    const afterUnlock=screen.getByRole('button',{name:'Photo 3'})
+    const afterUnlock=screen.getByRole('button',{name:'Photo 5'})
     expect(beforeUnlock.isConnected).toBe(false)
     expect(afterUnlock.parentElement?.children.length).toBe(2)
     expect(document.activeElement).toBe(afterUnlock)

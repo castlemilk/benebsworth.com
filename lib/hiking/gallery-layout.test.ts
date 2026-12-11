@@ -11,6 +11,11 @@ describe('photographic contact sheet',()=>{
    for(const item of row.items){expect(item.width).toBeGreaterThanOrEqual(112-.01);expect(item.width/row.height).toBeCloseTo(item.asset.width/item.asset.height)}
   }
  })
+ it('rebalances rows instead of leaving a lone final photograph when a full-width arrangement exists',()=>{
+  const rows=justifyGalleryRows(Array.from({length:9},(_,i)=>photo(i,4/3)),960,230,12)
+  expect(rows.map(row=>row.items.length)).toEqual([3,3,3])
+  for(const row of rows)expect(row.items.reduce((n,item)=>n+item.width,0)+12*(row.items.length-1)).toBeCloseTo(960,1)
+ })
  it('does not stretch a lone normal photograph to fill a desktop row',()=>{expect(justifyGalleryRows([photo(1,1.5)],960,230,12)[0].height).toBe(230)})
  it('handles no available width and a tiny container without overflow',()=>{expect(justifyGalleryRows([photo(1,.5)],0,150,12)).toEqual([]);expect(justifyGalleryRows([photo(1,.5)],80,150,12)[0].items[0].width).toBe(80)})
 })

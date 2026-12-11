@@ -68,6 +68,6 @@ export function galleryForHike(slug: string, gallery: Asset[]): Asset[] {
 }
 export function galleryAssignmentNotice(slug: string, gallery: Asset[]) {
   return slug === 'dolomites-alta-via-1' && gallery.some(photo => sharedUrls.has(photo.url))
-    ? 'Source check: this gallery includes photographs also published in the Walker’s Haute Route gallery. Their assignment to Alta Via 1 is unverified, so those copies are hidden here pending source review. The originals are unchanged.'
+    ? 'Some photographs are temporarily unavailable while this gallery is being reviewed.'
     : null
 }

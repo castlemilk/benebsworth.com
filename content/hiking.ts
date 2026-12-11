@@ -1,12 +1,13 @@
 import type { Hike } from '@/lib/gen/content'
 
 /**
- * Hiking section content. Stats and routes are DRAFTS — approximate figures and
- * stylized (non-geographic) waypoint coordinates meant to evoke each route's
- * shape on the bespoke journey map. Verify the numbers and tweak waypoint
- * x/y (normalized 0..1) to taste. Photos are managed separately via the admin
- * console (per-hike manifest.json in the GCS bucket); galleries fall back to
- * placeholders until images are added.
+ * Hiking section content. Stats and routes remain approximate unless verified
+ * against the owner's trip metadata; waypoint x/y coordinates are stylized
+ * (normalized 0..1) for the bespoke journey map rather than geographic. The
+ * Larapinta and Alta Via durations and stop labels reflect the 2025 photo
+ * record. Photos are managed separately via the admin console (per-hike
+ * manifest.json in the GCS bucket); the verified local selections in
+ * hiking-galleries.ts are the public fallback for Larapinta and Alta Via 1.
  */
 export const hikes: Hike[] = [
   // ── Completed (most recent first) ─────────────────────────────────────────
@@ -17,12 +18,12 @@ export const hikes: Hike[] = [
     country: 'Italy',
     status: 'completed',
     year: '2025',
-    dates: '2025',
+    dates: '20–26 September 2025',
     accent: '#7c93c9',
     summary:
-      'The classic high route through the Dolomites: Lago di Braies south to Belluno, hut to hut beneath the pale vertical walls and across high cols, a string of rifugios stitched between limestone cathedrals.',
+      'The classic high route through the Dolomites: Lago di Braies south to the La Pissa road end, hut to hut beneath the pale vertical walls and across high cols, a string of rifugios stitched between limestone cathedrals.',
     distanceKm: 120,
-    days: 10,
+    days: 7,
     elevationGainM: 6500,
     maxAltitudeM: 2752,
     highlights: ['Lago di Braies at dawn', 'Lagazuoi & the WWI tunnels', 'Cinque Torri', 'Civetta’s great wall'],
@@ -30,13 +31,13 @@ export const hikes: Hike[] = [
     hero: '/hiking/art/dolomites-alta-via-1.webp',
     waypoints: [
       { name: 'Lago di Braies', x: 0.5, y: 0.07, elev: 1496, day: 'Day 1', note: 'The turquoise lake start.' },
-      { name: 'Rifugio Fanes', x: 0.43, y: 0.22, elev: 2060, day: 'Day 2', note: '' },
-      { name: 'Lagazuoi', x: 0.57, y: 0.34, elev: 2752, day: 'Day 3', note: 'High point; WWI front-line tunnels.' },
-      { name: 'Cinque Torri', x: 0.47, y: 0.46, elev: 2137, day: 'Day 4', note: 'Five towers of rock.' },
-      { name: 'Rifugio Coldai', x: 0.55, y: 0.58, elev: 2132, day: 'Day 5', note: '' },
-      { name: 'Civetta', x: 0.45, y: 0.7, elev: 2000, day: 'Day 6', note: 'The great 1000 m wall.' },
-      { name: 'Rifugio Pramperet', x: 0.53, y: 0.82, elev: 1857, day: 'Day 8', note: '' },
-      { name: 'Belluno', x: 0.5, y: 0.93, elev: 390, day: 'Day 10', note: 'Down into the valley.' },
+      { name: 'Rifugio Fanes', x: 0.43, y: 0.22, elev: 2060, day: 'Day 1', note: 'First hut, on the Fanes plateau.' },
+      { name: 'Rifugio Lagazuoi', x: 0.57, y: 0.34, elev: 2752, day: 'Day 2', note: 'High point; WWI front-line tunnels.' },
+      { name: 'Rifugio Città di Fiume', x: 0.47, y: 0.46, elev: 1918, day: 'Day 3', note: 'Beneath Monte Pelmo.' },
+      { name: 'Rifugio Coldai', x: 0.55, y: 0.58, elev: 2191, day: 'Day 4', note: 'Below the Civetta wall.' },
+      { name: 'Rifugio Vazzoler', x: 0.45, y: 0.7, elev: 1714, day: 'Day 5', note: 'In the Val Corpassa.' },
+      { name: 'Rifugio Pian de Fontana', x: 0.53, y: 0.82, elev: 1632, day: 'Day 6', note: 'The final hut.' },
+      { name: 'La Pissa', x: 0.5, y: 0.93, elev: 450, day: 'Day 7', note: 'Down to the bus for Belluno.' },
     ],
   },
   {
@@ -46,32 +47,35 @@ export const hikes: Hike[] = [
     country: 'Australia · NT',
     status: 'completed',
     year: '2025',
-    dates: '2025',
+    dates: '15–25 July 2025',
     accent: '#c2693a',
     summary:
-      'End to end along the spine of the West MacDonnell Ranges: Alice Springs Telegraph Station west to Mt Sonder. Red quartzite ridgelines, hidden gorges and waterholes, and the desert sky at night.',
+      'End to end along the spine of the West MacDonnell Ranges, walked west to east from Mt Sonder to Alice Springs Telegraph Station. Red quartzite ridgelines, hidden gorges and waterholes, and the desert sky at night.',
     distanceKm: 223,
-    days: 14,
-    elevationGainM: 6500,
+    days: 11,
+    elevationGainM: 7500,
     maxAltitudeM: 1380,
     highlights: ['Mt Sonder sunrise', 'Counts Point ridge', 'Ormiston Gorge', 'Standley Chasm'],
     order: 2,
     hero: '/hiking/art/larapinta-trail.webp',
     waypoints: [
-      { name: 'Telegraph Station', x: 0.92, y: 0.5, elev: 580, day: 'Day 1', note: 'Alice Springs start.' },
-      { name: 'Simpsons Gap', x: 0.8, y: 0.44, elev: 620, day: 'Day 2', note: '' },
-      { name: 'Standley Chasm', x: 0.68, y: 0.56, elev: 680, day: 'Day 4', note: '' },
-      { name: 'Hugh Gorge', x: 0.56, y: 0.42, elev: 750, day: 'Day 6', note: '' },
-      { name: 'Ellery Creek', x: 0.45, y: 0.56, elev: 640, day: 'Day 8', note: 'Big waterhole.' },
-      { name: 'Ormiston Gorge', x: 0.31, y: 0.46, elev: 720, day: 'Day 11', note: '' },
-      { name: 'Redbank Gorge', x: 0.18, y: 0.54, elev: 780, day: 'Day 13', note: '' },
-      { name: 'Mt Sonder', x: 0.08, y: 0.4, elev: 1380, day: 'Day 14', note: 'Sunrise on the final summit.' },
+      { name: 'Mt Sonder', x: 0.08, y: 0.4, elev: 1380, day: 'Day 1', note: 'Sunrise at the western end.' },
+      { name: 'Ormiston Gorge', x: 0.16, y: 0.54, elev: 720, day: 'Day 2', note: '' },
+      { name: 'Waterfall Gorge', x: 0.25, y: 0.46, elev: 800, day: 'Day 3', note: '' },
+      { name: 'Serpentine Gorge', x: 0.34, y: 0.56, elev: 780, day: 'Day 4', note: '' },
+      { name: 'Ellery Creek', x: 0.43, y: 0.46, elev: 640, day: 'Day 5', note: 'Big waterhole.' },
+      { name: 'Hugh Gorge', x: 0.52, y: 0.56, elev: 750, day: 'Day 6', note: '' },
+      { name: 'Birthday Waterhole', x: 0.61, y: 0.44, elev: 690, day: 'Day 7', note: '' },
+      { name: 'Brinkley Bluff', x: 0.7, y: 0.34, elev: 1100, day: 'Day 8', note: 'A high quartzite ridge camp.' },
+      { name: 'Jay Creek', x: 0.78, y: 0.54, elev: 650, day: 'Day 9', note: '' },
+      { name: 'Wallaby Gap', x: 0.85, y: 0.44, elev: 620, day: 'Day 10', note: '' },
+      { name: 'Telegraph Station', x: 0.92, y: 0.5, elev: 580, day: 'Day 11', note: 'Alice Springs finish.' },
     ],
   },
   {
     slug: 'overland-track',
     name: 'Overland Track',
-    region: 'Cradle Mtn – Lake St Clair',
+    region: 'Cradle Mtn · Lake St Clair',
     country: 'Australia · Tasmania',
     status: 'completed',
     year: '2024',
@@ -255,7 +259,7 @@ export const hikes: Hike[] = [
     dates: '',
     accent: '#8fae6b',
     summary:
-      'The northern stretch of Sweden’s King’s Trail — Abisko to Nikkaluokta through Arctic tundra above the tree line, past Sweden’s highest mountain, in the land of the midnight sun.',
+      'The northern stretch of Sweden’s King’s Trail: Abisko to Nikkaluokta through Arctic tundra above the tree line, past Sweden’s highest mountain, in the land of the midnight sun.',
     distanceKm: 105,
     days: 7,
     elevationGainM: 2600,
@@ -284,7 +288,7 @@ export const hikes: Hike[] = [
     dates: '',
     accent: '#c98a4b',
     summary:
-      'Often called the toughest trail in Europe — the high traverse of Corsica north to south, along a jagged granite spine of scrambles, slabs and exposed ridgelines between the sea and the sky.',
+      'Often called the toughest trail in Europe: the high traverse of Corsica north to south, along a jagged granite spine of scrambles, slabs and exposed ridgelines between the sea and the sky.',
     distanceKm: 180,
     days: 15,
     elevationGainM: 12000,

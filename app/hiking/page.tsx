@@ -5,7 +5,7 @@ import { Breadcrumb } from '@/components/site/breadcrumb'
 import styles from '@/components/personal/folio.module.css'
 import trail from '@/components/hiking/trail-journal.module.css'
 import { completedHikes, plannedHikes } from '@/content/hiking'
-import { FolioHikeEntry } from '@/components/personal/hike-entry'
+import { HikeMediaCard } from '@/components/hiking/hike-media-card'
 import { JsonLd, SITE_URL, breadcrumbLd, collectionPageLd } from '@/components/seo/json-ld'
 
 export const metadata: Metadata = {
@@ -25,7 +25,6 @@ export const metadata: Metadata = {
 }
 
 export default function HikingPage() {
-  const [lead, ...otherCompleted] = completedHikes
   return <>
     <JsonLd data={[
       collectionPageLd({ name: 'Hiking', description: 'Long-distance hikes and treks by Ben Ebsworth.', url: `${SITE_URL}/hiking/`, items: [...completedHikes, ...plannedHikes].map(h => ({ name: h.name, url: `${SITE_URL}/hiking/${h.slug}/` })) }),
@@ -43,12 +42,11 @@ export default function HikingPage() {
       </header>
       <section id="completed" className={styles.section}>
         <div className={styles.sectionHead}><h2>Completed</h2><p>On foot · long-distance trails</p></div>
-        {lead && <div id="featured-trail" className={styles.trailFeature}><FolioHikeEntry hike={lead} featured /></div>}
-        {otherCompleted.map(hike => <FolioHikeEntry key={hike.slug} hike={hike} />)}
+        <div className={trail.completedGrid}>{completedHikes.map((hike, index) => <HikeMediaCard key={hike.slug} hike={hike} variant={index < 2 ? 'feature' : 'standard'} priority={index < 2} />)}</div>
       </section>
       <section id="planned" className={styles.section}>
         <div className={styles.sectionHead}><h2>On the list</h2><p>Where they’re headed next.</p></div>
-        <div className={styles.plannedGrid}>{plannedHikes.map(hike => <FolioHikeEntry key={hike.slug} hike={hike} />)}</div>
+        <div className={trail.plannedMediaGrid}>{plannedHikes.map(hike => <HikeMediaCard key={hike.slug} hike={hike} variant="compact" />)}</div>
       </section>
     </main>
     <SiteFooter />

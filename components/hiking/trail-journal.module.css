@@ -37,7 +37,32 @@
 .page .indexHero { padding-block: 3rem; }
 .page .jumpLinks a { font: 500 .95rem/1.5 var(--font-sans), sans-serif; letter-spacing: 0; text-decoration: none; border-bottom: 1px solid var(--border); }
 .page .jumpLinks a:hover { border-color: var(--trail-accent); }
+
+.completedGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.completedGrid > :nth-child(1) { grid-column: span 7; }
+.completedGrid > :nth-child(2) { grid-column: span 5; }
+.completedGrid > :nth-child(n+3) { grid-column: span 6; }
+.plannedMediaGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+@media (max-width: 980px) {
+  .completedGrid > :nth-child(n) { grid-column: span 6; }
+  .plannedMediaGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .completedGrid,
+  .plannedMediaGrid { grid-template-columns: 1fr; }
+  .completedGrid > :nth-child(n) { grid-column: auto; }
+}
+
 .entry .entryMeta { font: 500 .8rem/1.6 var(--font-sans), sans-serif; letter-spacing: 0; text-transform: none; color: var(--muted); }
+
 .entry .entryMeta span { color: var(--trail-accent); font-weight: 600; }
 .entry:hover h3 { text-decoration-color: var(--trail-accent); }
 .detailHero .detailMeta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .75rem; font: 500 .875rem/1.6 var(--font-sans), sans-serif; color: var(--trail-accent); }

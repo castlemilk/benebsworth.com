@@ -6,7 +6,7 @@ const photo = (id:string, slot='',lat=0,lng=0):Asset => ({id,url:`/photos/${id}.
 describe('published photo discovery', () => {
   it('flags only known ambiguous assignments and clears for corrected source URLs', () => {
     const shared={...photo('known'),url:`https://storage.googleapis.com/benebsworth-hiking/assets/${reviewedSharedAssetIds[0]}.webp`}
-    expect(galleryAssignmentNotice('dolomites-alta-via-1',[shared])).toContain('assignment to Alta Via 1 is unverified')
+    expect(galleryAssignmentNotice('dolomites-alta-via-1',[shared])).toContain('temporarily unavailable')
     expect(galleryAssignmentNotice('haute-route',[shared])).toBeNull()
     expect(galleryAssignmentNotice('dolomites-alta-via-1',[{...shared,url:'/corrected-photo.webp'}])).toBeNull()
     expect(galleryAssignmentNotice('dolomites-alta-via-1',[])).toBeNull()

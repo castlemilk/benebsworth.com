@@ -2,20 +2,23 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Hike, Asset } from '@/lib/gen/content'
-import { cacheBust, manifestUrl } from '@/lib/admin/storage'
+import { cacheBust, listingHas, manifestListingUrl, manifestObject, manifestUrl } from '@/lib/admin/storage'
+import { localHikeGallery } from '@/content/hiking-galleries'
 import { stageAnchor } from './journey-core'
 import { JourneyMap } from './journey-map'
 import { HikeGallery } from './hike-gallery'
 import { readPublishedGallery } from '@/lib/hiking/photo-discovery'
+import { galleryForHike } from '@/lib/hiking/gallery-source-review'
 import {PhotoTrailMap} from './photo-trail-map'
 import {connectPhotosToTrail,readRetainedPhotoTrail,OVERLAND_REFERENCE_URL,type PhotoTrailReference} from '@/lib/hiking/photo-trail'
 
 /**
  * Client orchestrator for a hike detail page: holds the shared "active waypoint"
  * selection (links the journey map ↔ gallery) and reads the live photo manifest
- * from GCS (managed in /admin). Read-only — there is no inline editor on public
- * pages anymore. When a published trail guide exists (`guideSlug`), each waypoint
- * deep-links into that day's section of the guide.
+ * from GCS (managed in /admin). Locally curated published galleries are the
+ * fallback where no remote manifest exists. Read-only — there is no inline
+ * editor on public pages anymore. When a published trail guide exists
+ * (`guideSlug`), each waypoint deep-links into that day's section of the guide.
  */
 export function HikeJourney({ hike, guideSlug }: { hike: Hike; guideSlug?: string }) {
   return <JourneyContent key={hike.slug} hike={hike} guideSlug={guideSlug} />
@@ -71,17 +74,54 @@ function JourneyContent({ hike, guideSlug }: { hike: Hike; guideSlug?: string })
   const [attempt, setAttempt] = useState(0)
   useEffect(() => {
     const url = manifestUrl('hike', hike.slug)
-    if (!url) { setLoading(false); return }
+    const localFallback = localHikeGallery(hike.slug)
+    if (!url) {
+      setGallery(localFallback)
+      setLoading(false)
+      return
+    }
     let alive = true
     const controller = new AbortController()
-    fetch(cacheBust(url), { cache: 'no-store', signal: controller.signal })
-      .then(async response => {
-        if (response.status === 404) return []
-        if (!response.ok) throw new Error('Gallery request failed')
-        return readPublishedGallery(await response.json())
+    const readRemote = async () => {
+      const listingUrl = manifestListingUrl('hike', hike.slug)
+      if (listingUrl) {
+        const listingResponse = await fetch(cacheBust(listingUrl), { cache: 'no-store', signal: controller.signal })
+        if (listingResponse.ok) {
+          const payload = await listingResponse.json()
+          // fields=items(name) returns either {} or { items: [...] }. Anything
+          // else is already a manifest-shaped payload (as in the component tests)
+          // or an unexpected compatibility response, so parse it as the manifest.
+          const isListing = payload && typeof payload === 'object' && (
+            Array.isArray((payload as { items?: unknown }).items) || Object.keys(payload).length === 0
+          )
+          if (isListing) {
+            if (!listingHas(payload, manifestObject('hike', hike.slug))) return []
+            const response = await fetch(cacheBust(url), { cache: 'no-store', signal: controller.signal })
+            if (response.status === 404) return []
+            if (!response.ok) throw new Error('Gallery request failed')
+            return readPublishedGallery(await response.json())
+          }
+          return readPublishedGallery(payload)
+        }
+      }
+      const response = await fetch(cacheBust(url), { cache: 'no-store', signal: controller.signal })
+      if (response.status === 404) return []
+      if (!response.ok) throw new Error('Gallery request failed')
+      return readPublishedGallery(await response.json())
+    }
+    readRemote()
+      .then(photos => {
+        if (!alive) return
+        // A source-reviewed remote gallery wins when it still has usable
+        // photographs. If every remote assignment is withheld as unverified,
+        // the locally curated published selection is the honest replacement.
+        setGallery(galleryForHike(hike.slug, photos).length > 0 ? photos : localFallback)
       })
-      .then(photos => { if (alive) setGallery(photos) })
-      .catch(() => { if (alive) setError(true) })
+      .catch(() => {
+        if (!alive) return
+        setGallery(localFallback)
+        setError(localFallback.length === 0)
+      })
       .finally(() => { if (alive) setLoading(false) })
     return () => { alive = false; controller.abort() }
   }, [hike.slug, attempt])

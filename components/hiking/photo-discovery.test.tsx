@@ -8,10 +8,11 @@ import {hikes} from '@/content/hiking'
 import type {Asset} from '@/lib/gen/content'
 import {reviewedSharedAssetIds} from '@/lib/hiking/gallery-source-review'
 import type * as Storage from '@/lib/admin/storage'
-vi.mock('@/lib/admin/storage', async importOriginal => ({...await importOriginal<typeof Storage>(),manifestUrl:(_type:string,slug:string)=>`https://example.test/manifest/${slug}.json`,cacheBust:(url:string)=>url}))
+vi.mock('@/lib/admin/storage', async importOriginal => ({...await importOriginal<typeof Storage>(),manifestUrl:(_type:string,slug:string)=>`https://example.test/manifest/${slug}.json`,manifestListingUrl:(_type:string,slug:string)=>`https://example.test/api/list/${slug}.json`,cacheBust:(url:string)=>url}))
 vi.mock('./journey-map',()=>({JourneyMap:({active,onSelect}:{active:string|null;onSelect:(s:string|null)=>void})=><button onClick={()=>onSelect('No photos here')}>Map selection {active}</button>}))
 const photo=(id:string,slot='',lat=0,lng=0):Asset=>({id,url:`/photos/${id}.webp`,thumb:'',alt:`Photo ${id}`,caption:'',slot,lat,lng,width:1200,height:800,takenAt:''})
 const gallery=[photo('a','First place',46,12),photo('b','Second place',46.1,12),photo('c','',46.101,12),photo('d','First place')]
+const hikeWithoutLocalGallery=hikes.find(hike=>hike.slug==='tour-du-mont-blanc')!
 function View({initial=null}:{initial?:string|null}) {const [active,setActive]=useState(initial);return <HikeGallery hike={hikes[0]} gallery={gallery} active={active} onSelect={setActive}/>}
 beforeEach(()=>{vi.stubGlobal('ResizeObserver',class{observe(){}disconnect(){}})})
 afterEach(()=>{cleanup();vi.unstubAllGlobals()})
@@ -57,14 +58,14 @@ describe('photo location discovery',()=>{
  it('withholds known cross-hike copies without deleting source data, and restores corrected photos',()=>{
   const ambiguous={...photo('reviewed'),alt:'',url:`https://storage.googleapis.com/benebsworth-hiking/assets/${reviewedSharedAssetIds[0]}.webp`}
   const view=render(<HikeGallery hike={hikes[0]} gallery={[ambiguous]} active={null} onSelect={()=>{}}/>)
-  expect(screen.getByLabelText('Photo source review').textContent).toContain('assignment to Alta Via 1 is unverified')
+  expect(screen.getByLabelText('Gallery notice').textContent).toContain('temporarily unavailable')
   expect(screen.queryByRole('button',{name:'Published gallery photo 1 — open'})).toBeNull()
   expect(screen.getByRole('status').textContent).toBe('0 photos')
   expect(screen.getByText('No verified photographs are available for this hike yet.')).toBeTruthy()
   expect(document.querySelector('img')).toBeNull()
   expect(ambiguous.url).toContain(reviewedSharedAssetIds[0])
   view.rerender(<HikeGallery hike={hikes[0]} gallery={[{...ambiguous,url:'/corrected.webp'}]} active={null} onSelect={()=>{}}/>)
-  expect(screen.queryByLabelText('Photo source review')).toBeNull()
+  expect(screen.queryByLabelText('Gallery notice')).toBeNull()
   expect(screen.getByRole('status').textContent).toBe('1 photo')
   expect(document.querySelector('img')?.getAttribute('src')).toBe('/corrected.webp')
  })
@@ -106,8 +107,14 @@ describe('photo location discovery',()=>{
  it('makes an all-unlabelled GPS gallery discoverable without redundant GPS filtering',()=>{
   render(<HikeGallery hike={hikes[0]} gallery={gallery.slice(0,3).map(p=>({...p,slot:''}))} active={null} onSelect={()=>{}}/>)
   expect(screen.queryByLabelText('Place')).toBeNull();expect(screen.queryByLabelText('Location metadata')).toBeNull()
-  expect(screen.getByText(/no published place labels yet/)).toBeTruthy()
+  expect(screen.getByText('Browse nearby photo areas. Locations are approximate.')).toBeTruthy()
   fireEvent.click(screen.getByRole('button',{name:'Area 2, 2 photographs'}));expect(screen.getByRole('status').textContent).toBe('2 photos of 3')
+ })
+ it('keeps an unlocated gallery free of internal metadata explanation',()=>{
+  render(<HikeGallery hike={hikes[0]} gallery={[photo('unlocated')]} active={null} onSelect={()=>{}}/>)
+  expect(screen.getByRole('status').textContent).toBe('1 photo')
+  expect(screen.queryByText(/published place labels|location metadata/i)).toBeNull()
+  expect(screen.getByRole('button',{name:'Photo unlocated'})).toBeTruthy()
  })
  it('contains keyboard focus, closes on Escape and closes stale lightboxes after parent selection changes',()=>{
   const view=render(<HikeGallery hike={hikes[0]} gallery={gallery} active={null} onSelect={()=>{}}/>)
@@ -148,16 +155,38 @@ describe('photo location discovery',()=>{
 describe('published gallery loading',()=>{
  it('distinguishes request failure from empty content and retries successfully',async()=>{
   const fetcher=vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce({ok:true,status:200,json:async()=>({gallery})});vi.stubGlobal('fetch',fetcher)
-  render(<HikeJourney hike={hikes[0]}/>);expect(screen.getByRole('status').textContent).toContain('Loading')
+  render(<HikeJourney hike={hikeWithoutLocalGallery}/>);expect(screen.getByRole('status').textContent).toContain('Loading')
   await screen.findByRole('alert');expect(screen.queryByText(/No gallery photographs/)).toBeNull()
   fireEvent.click(screen.getByRole('button',{name:'Try again'}));await screen.findByRole('button',{name:'Photo a'});expect(fetcher).toHaveBeenCalledTimes(2)
  })
  it.each([{ok:false,status:404,json:async()=>null},{ok:true,status:200,json:async()=>({gallery:[]})}])('keeps missing/empty published galleries honest',async response=>{
-  vi.stubGlobal('fetch',vi.fn().mockResolvedValue(response));render(<HikeJourney hike={hikes[0]}/>);await screen.findByText('No gallery photographs are available to display.');expect(screen.queryByRole('alert')).toBeNull()
+  vi.stubGlobal('fetch',vi.fn().mockResolvedValue(response));render(<HikeJourney hike={hikeWithoutLocalGallery}/>);await screen.findByText('This walk is still planned. No gallery photographs are available to display.');expect(screen.queryByRole('alert')).toBeNull()
  })
  it.each([{ok:false,status:503,json:async()=>null},{ok:true,status:200,json:async()=>({gallery:'broken'})},{ok:true,status:200,json:async()=>{throw new Error('invalid JSON')}}])('does not misreport a broken response as no photos',async response=>{
-  vi.stubGlobal('fetch',vi.fn().mockResolvedValue(response));render(<HikeJourney hike={hikes[0]}/>);await screen.findByRole('alert');expect(screen.queryByText(/No gallery photographs/)).toBeNull()
+  vi.stubGlobal('fetch',vi.fn().mockResolvedValue(response));render(<HikeJourney hike={hikeWithoutLocalGallery}/>);await screen.findByRole('alert');expect(screen.queryByText(/No gallery photographs/)).toBeNull()
  })
+ it('uses the curated local gallery without fetching a missing manifest object',async()=>{
+  const fetcher=vi.fn().mockResolvedValue({ok:true,status:200,json:async()=>({})})
+  vi.stubGlobal('fetch',fetcher)
+  render(<HikeJourney hike={hikes.find(hike=>hike.slug==='larapinta-trail')!}/>)
+  await screen.findByRole('button',{name:'Red desert ridgeline at dawn on the Larapinta Trail'})
+  expect(screen.getByRole('status').textContent).toBe('9 photos')
+  expect(fetcher).toHaveBeenCalledTimes(1)
+  expect(String(fetcher.mock.calls[0][0])).toBe('https://example.test/api/list/larapinta-trail.json')
+ })
+
+ it('lets a published remote gallery take precedence over the local fallback',async()=>{
+  const fetcher=vi.fn()
+    .mockResolvedValueOnce({ok:true,status:200,json:async()=>({items:[{name:'manifest/hike/larapinta-trail.json'}]})})
+    .mockResolvedValueOnce({ok:true,status:200,json:async()=>({gallery:[photo('remote','Remote place')]})})
+  vi.stubGlobal('fetch',fetcher)
+  render(<HikeJourney hike={hikes.find(hike=>hike.slug==='larapinta-trail')!}/>)
+  await screen.findByRole('button',{name:'Photo remote'})
+  expect(screen.getByRole('status').textContent).toBe('1 photo')
+  expect(screen.queryByRole('button',{name:'Red desert ridgeline at dawn on the Larapinta Trail'})).toBeNull()
+  expect(fetcher).toHaveBeenCalledTimes(2)
+ })
+
  it('clears old gallery/filter state on hike change and ignores a stale request',async()=>{
   let resolveFirst!:(value:unknown)=>void
   const fetcher=vi.fn().mockImplementationOnce(()=>new Promise(resolve=>{resolveFirst=resolve})).mockResolvedValue({ok:true,status:200,json:async()=>({gallery:[photo('new','New place')]})})

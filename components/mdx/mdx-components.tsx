@@ -110,6 +110,7 @@ import {
   BenchmarkDumbbell,
   BenchmarkProgression,
   BenchmarkRings,
+  FlameChart,
 } from './lazy-mdx-components'
 
 export const mdxComponents: MDXComponents = {
@@ -191,6 +192,7 @@ export const mdxComponents: MDXComponents = {
   BenchmarkDumbbell,
   BenchmarkProgression,
   BenchmarkRings,
+  FlameChart,
   IngressFlowBasic,
   EgressFlowBasic,
   EgressFlowAdvanced,

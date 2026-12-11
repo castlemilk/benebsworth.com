@@ -104,3 +104,4 @@ export const BenchmarkBars = dynamic(() => import('./benchmark-charts').then(m =
 export const BenchmarkDumbbell = dynamic(() => import('./benchmark-charts').then(m => ({ default: m.BenchmarkDumbbell })), { ssr: false, loading })
 export const BenchmarkProgression = dynamic(() => import('./benchmark-charts').then(m => ({ default: m.BenchmarkProgression })), { ssr: false, loading })
 export const BenchmarkRings = dynamic(() => import('./benchmark-charts').then(m => ({ default: m.BenchmarkRings })), { ssr: false, loading })
+export const FlameChart = dynamic(() => import('./flame-chart').then(m => ({ default: m.FlameChart })), { ssr: false, loading })

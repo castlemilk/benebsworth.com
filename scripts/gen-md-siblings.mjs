@@ -57,6 +57,8 @@ const COMPONENT_DESCRIPTIONS = {
     'Interactive commit-by-commit monotone spline area chart with a dashed baseline reference line, inline regression and recovery callout pills, and a pointer-tracking crosshair tooltip. The rendered post shows the live progression.',
   BenchmarkRings:
     'Interactive grid of concentric radial ring gauges encoding large overhead reductions (for example 154x fewer exits or 15.4x lower wakeups) as remaining inner arcs against a 100% baseline ring, with hover tooltips showing exact before and after measurements.',
+  FlameChart:
+    'Interactive icicle CPU flamechart with before/after profile comparison tabs, a Fill-100% vs Proportional-CPU width toggle, live frame search filtering with matched percentage readout, click-to-zoom call-stack inspection, and floating hover tooltips showing inclusive and self sample counts.',
   FfnnFlow:
     'Interactive SVG diagram (feed-forward network). See the rendered post for a live, animated visualisation with input sliders, edge weights, and a per-frame activation readout.',
   RnnFlow:

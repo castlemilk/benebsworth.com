@@ -91,6 +91,7 @@ export default function AboutPage() {
           <p className={styles.role}>Software, platform &amp; hardware engineer · AI-native · Melbourne, Australia</p>
           <p className={styles.profileMeta}>10+ years building</p>
           <nav aria-label="About sections" className={styles.jumpLinks}>
+            <a href="/research/">Research portfolio</a>
             <a href="#resume">Career</a>
             <a href="#skills">Technical practice</a>
             <a href="#certifications">Education &amp; credentials</a>

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { researchPath, researchReviews, researchUpdated } from '@/content/research'
 import { GROUNDED_ARTWORK, groundedArtworkUrl } from '@/lib/grounded-artwork/registry'
 import { SITE_URL } from '@/components/seo/json-ld'
 import { getPublishedPosts, getAllProjects } from '@/lib/content'
@@ -61,6 +62,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
     page('/', { changeFrequency: 'weekly', priority: 1 }),
     page('/about/', { changeFrequency: 'monthly', priority: 0.6 }),
+    page(researchPath(), { lastModified: researchUpdated }),
+    ...researchReviews.map(review => page(researchPath(review.slug), { lastModified: researchUpdated })),
     page('/blog/', { changeFrequency: 'weekly', priority: 0.9 }),
     page('/hiking/', { changeFrequency: 'monthly', priority: 0.7 }),
     page('/now/', { changeFrequency: 'monthly', priority: 0.5 }),

@@ -41,6 +41,14 @@ export default function Home() {
       <main id="main-content">
       <GridNav latest={latest ? { title: latest.title, href: `/blog/${latest.slug}/` } : null} />
 
+      <section className="latest-writing mx-auto w-full max-w-5xl px-6 pt-12 sm:px-8" aria-labelledby="research-heading">
+        <header className="latest-writing__header">
+          <h2 id="research-heading" className="latest-writing__title">Research</h2>
+          <Link href="/research/" className="latest-writing__archive-link">Research portfolio →</Link>
+        </header>
+        <p className="latest-writing__lede">Literature reviews and proposed experiments on small models, persistent interfaces and constrained hardware.</p>
+      </section>
+
       {/* ── Latest writing ──────────────────────────────────────── */}
       <section className="latest-writing relative z-10 mx-auto w-full max-w-5xl px-6 pb-16 pt-12 sm:px-8" aria-labelledby="latest-writing-heading">
         <header className="latest-writing__header">

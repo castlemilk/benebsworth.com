@@ -1,6 +1,14 @@
 # Micropod benchmark summary
 
-26 November 2026 · Gamma, Apple M5 Max · [Full article](https://benebsworth.com/blog/micropod-ci-on-apple-silicon/)
+Updated 12 December 2026 · Gamma, Apple M5 Max · [Full article](https://benebsworth.com/blog/micropod-ci-on-apple-silicon/)
+
+## 12 December · Docker Engine API
+
+On the shared CI worker with 16 vCPUs and 47 GiB, Micropod v0.23.3 took a median 131.35 ms to create an Alpine container, start it, execute a command, read logs, stop it gracefully and remove it. A separate batch of ten concurrent lifecycles with immediate shutdown finished in 635.5 ms with zero errors.
+
+The median warm disk report fell from 1,873.76 ms on v0.23.2 to 139.94 ms on v0.23.3. Host load also fell from 80.94 to 36.79. [December benchmark data](https://github.com/castlemilk/micropod/blob/8930cd8ed3d347907106897ef44b2ce7dcb747bf/docs/benchmarks/2026-12-12/wave1-wave2-docker-lifecycle-and-engine.json)
+
+## 26 November · Service readiness and checkout timings
 
 Micropod’s native Linux CI worker uses Apple’s Hypervisor.framework. Recent work improved VM startup, cache reuse on Mac-mounted checkouts and Docker networking across container restarts. On the integrated engine, stock Docker containers running as two different users shared exact Go cache bytes. Stock Buildx loaded an image, reused a cached step and exported the expected contents. [Integrated engine verification](https://github.com/castlemilk/micropod/blob/7b73d35b25470bf3e611fd828103e813bbcce787/docs/benchmarks/2026-11-26/native-engine-landing-verification.json)
 

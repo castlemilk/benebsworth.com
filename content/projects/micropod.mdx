@@ -1,7 +1,11 @@
 ---
 slug: micropod
 title: Micropod
-description: Rootless Rust Hypervisor.framework VMM, shared Docker engine, and sub-100 ms Linux VMs for Apple Silicon
+description: Run Compose, Testcontainers and local Kubernetes on Apple silicon. Give each CI job its own Docker socket on a shared Linux VM.
+website: https://castlemilk.github.io/micropod/
+homepage:
+  category: Containers on macOS
+  description: Replace Docker Desktop on Apple silicon. Run Compose stacks, build images and start local Kubernetes clusters from the same terminal.
 image: /projects/micropod.png
 order: 0
 link: { url: "https://github.com/castlemilk/micropod", outbound: true }
@@ -14,23 +18,27 @@ technologies:
   - { text: APFS, color: "#00e0b8" }
 ---
 
-## Overview
+## Switching from Docker Desktop
 
-Micropod runs Linux containers, ephemeral micro-VM sandboxes, and persistent Linux VMs directly on Apple Silicon. One native Rust virtual machine monitor (`micropod-vmm`) drives Apple's `Hypervisor.framework` without Docker Desktop or Virtualization.framework overhead.
+[Micropod](https://castlemilk.github.io/micropod/) bundles a Docker-compatible CLI and a local engine for [Apple silicon](https://developer.apple.com/documentation/apple-silicon). You can run `docker compose up`, build images and run tests without installing [Docker Desktop](https://www.docker.com/products/docker-desktop/) or [OrbStack](https://orbstack.dev/).
 
-A single shared Linux guest backs Docker CLI, Compose, BuildKit, `kind`, and GitHub Actions runners. When a workload needs hardware isolation, the same VMM boots standalone Linux VMs under 100 ms quiet. It also forks warm workers over APFS copy-on-write in 10.7 ms.
+One Linux VM runs [containerd](https://containerd.io/) and [BuildKit](https://docs.docker.com/build/buildkit/) on Apple’s [Hypervisor framework](https://developer.apple.com/documentation/hypervisor). The same socket supports [Docker Compose](https://docs.docker.com/compose/), [Testcontainers](https://testcontainers.com/) and local Kubernetes clusters with [kind](https://kind.sigs.k8s.io/).
+
+The [migration guide](https://github.com/castlemilk/micropod/blob/master/docs/docker-replacement.md) covers switching contexts and moving images. Check the command list first if you rely on Docker Swarm, Compose Watch or Buildx Bake. Micropod doesn’t support those commands yet.
 
 ## What it does
 
-- **Shared HVF Docker engine**: one rootless Linux VM runs `containerd` 2.2 and BuildKit with full Docker API and Testcontainers support. It scales to 1,000 live containers at ~7 MiB idle guest RAM each.
+- **Disposable test containers**. Start a database for a test suite, run commands against it and throw it away. The [December benchmark](https://castlemilk.github.io/micropod/blog/hvf-everyday-docker-and-wave2-engine/) timed a lightweight Alpine container on v0.23.3. From creation through command execution, logs and graceful removal, the median was 131.35 ms.
 
-- **Fast Linux VMs and sandboxes**: `micropod sandbox` defaults to HVF (`171.7 ms` median vs Apple VZ `348.3 ms`). `micropod vm` manages persistent VMs with `26.6 ms` APFS snapshots, `16.7 ms` exec and `0.25%` idle CPU.
+- **Shared engine**. In a test with 1,000 running containers, each idle container used about 7 MiB of guest memory.
 
-- **Coherent Virtio-FS host mounts**: kernel `keep-cache` with live `kqueue` and `FSEvents` invalidation reaches `6.98 µs` `readdir` (11.1x faster than OrbStack) and `1.33 ms` host-edit visibility with zero `.fseventsd` clutter.
+- **Dedicated sandboxes**. A worker can start from an APFS snapshot when it needs its own VM. Across five serial restores, Docker answered its first ping in a median of 10.68 ms. The first Alpine container finished 126.1 ms after launch.
 
-- **15-ecosystem shared caches**: a persistent `caches.ext4` disk shares Go, npm, pnpm, Cargo, pip, uv, Maven, Gradle and Playwright stores. Volatile overlayfs copy-on-write views isolate untrusted pull requests.
+- **Coherent Virtio-FS host mounts** use `keep-cache`, `kqueue` and `FSEvents`. In the directory-read benchmark, `readdir` took `6.98 µs`, 11.1× faster than [OrbStack](https://orbstack.dev/). Host edits appeared in the guest in `1.33 ms`.
 
-- **Multi-tenant CI rigs**: delegated per-family Docker sockets, scoped image namespaces, owner-gated `kind` and `docker:dind`, and atomic `renamex_np` rig upgrades power Cuttlefish CI fleets on Mac hardware.
+- **Shared build caches**. A persistent disk stores Go, npm, pnpm, Cargo and other packages. Each pull request gets a copy-on-write view so its changes stay separate.
+
+- **Local CI**. [Cuttlefish](https://cuttlefish.sh/) uses Micropod to run jobs on Macs. Separate Docker sockets and image namespaces keep one job’s containers out of another job’s view.
 
 ## How it works
 
@@ -40,8 +48,8 @@ The host layer splits cleanly across three languages. **Rust** owns `micropod-vm
 
 ## Writing
 
+- [Eight CI services on one Mac, updated with December Docker timings](/blog/micropod-ci-on-apple-silicon/)
 - [Flamechart-driven VMM optimization: 71.5 Gbps eth0, 96.9% leaner disks, and eBPF profiling in Micropod](/blog/flamechart-driven-micropod-optimizations/)
 - [Building Micropod: a Rust Hypervisor.framework VMM for Apple Silicon](/blog/building-micropod-rust-hvf-vmm/)
 - [Sub-100 ms Linux VMs: chasing every exit, wakeup and flush in Micropod](/blog/sub-100ms-linux-vms-and-vmm-performance/)
 - [Running Cuttlefish CI rigs on Micropod](/blog/running-cuttlefish-ci-rigs-on-micropod/)
-- [Eight CI services on one Mac with Micropod](/blog/micropod-ci-on-apple-silicon/)

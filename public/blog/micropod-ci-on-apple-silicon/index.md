@@ -2,9 +2,9 @@
 title: Eight CI services on one Mac with Micropod
 date: '2026-11-26T00:00:00.000Z'
 description: >-
-  Micropod and OrbStack run the same eight-service CI job on an M5 Max. The
-  timings explain where host scheduling, file caching and Docker networking
-  changed the result.
+  Eight services reached each other in 439 ms on an M5 Max. The December update
+  measures how quickly Micropod v0.23.3 can start, inspect and remove
+  containers.
 labels: 'software,containers,performance,ci,apple-silicon'
 release: true
 heroImage: /blog/micropod-ci-on-apple-silicon/hero.webp
@@ -14,12 +14,15 @@ takeaways:
     1,196 ms on OrbStack. Those are medians on a busy M5 Max. A warm Git and Go
     job finished 42 ms sooner on Micropod.
   - >-
+    On 12 December, Micropod v0.23.3 ran ten Alpine containers through setup, a
+    command, logs and immediate cleanup in 635.5 ms on a shared CI worker.
+  - >-
     Keeping unchanged file pages in the Linux guest cut repeated work on a Mac
     checkout. Two live host watchers tell the guest when it needs to discard
     cached data.
   - >-
     The merged engine passed a stock Docker and Buildx test with two users
-    sharing a cache. The wider Docker API audit still has gaps in version
+    sharing a cache. The November Docker API audit found gaps in version
     negotiation, Swarm and plugins.
 markdown_url: /blog/micropod-ci-on-apple-silicon/
 canonical_url: 'https://benebsworth.com/blog/micropod-ci-on-apple-silicon/'
@@ -27,14 +30,36 @@ canonical_url: 'https://benebsworth.com/blog/micropod-ci-on-apple-silicon/'
 ## Key takeaways
 
 - Eight services reached their neighbours over HTTP in 439 ms on Micropod and 1,196 ms on OrbStack. Those are medians on a busy M5 Max. A warm Git and Go job finished 42 ms sooner on Micropod.
+- On 12 December, Micropod v0.23.3 ran ten Alpine containers through setup, a command, logs and immediate cleanup in 635.5 ms on a shared CI worker.
 - Keeping unchanged file pages in the Linux guest cut repeated work on a Mac checkout. Two live host watchers tell the guest when it needs to discard cached data.
-- The merged engine passed a stock Docker and Buildx test with two users sharing a cache. The wider Docker API audit still has gaps in version negotiation, Swarm and plugins.
+- The merged engine passed a stock Docker and Buildx test with two users sharing a cache. The November Docker API audit found gaps in version negotiation, Swarm and plugins.
 
 Docker gave a restarted container its old IP address. DNS resolved its name. The container next door still couldn't reach it. Its ARP table remembered the hardware address from before the restart, and Micropod had assigned a new one. Deriving a stable MAC address from each named endpoint's IPv4 address fixed the failure. It's a good reason to keep the benchmark clock running after `docker run` returns. [Network restart investigation](https://github.com/castlemilk/micropod/blob/7b73d35b25470bf3e611fd828103e813bbcce787/docs/benchmarks/2026-11-26/workspace-reply-wait-and-native-network.md#stock-docker-networking)
 
-Micropod runs Linux containers on macOS. For this work I used its native engine, a Rust virtual machine monitor built on Apple's Hypervisor.framework. The CI containers share a Linux worker and speak the Docker Engine API through a local socket. Gamma, the benchmark Mac, has an 18-core M5 Max and 128 GB of memory. I gave the Micropod worker four virtual CPUs and 4 GiB of RAM. The comparison was OrbStack 2.2.5 on the same machine. [Hypervisor.framework](https://developer.apple.com/documentation/hypervisor) · [Configuration and benchmark summary](/blog/micropod-ci-on-apple-silicon/benchmark-summary.md)
+[Micropod](/projects/micropod/) lets you run a Compose stack on your Mac and point Testcontainers at the same Docker socket. When two CI jobs need their own databases, each job can have its own socket and container names while sharing a warm Linux VM.
+
+## Ten containers on a busy Mac
+
+**12 December 2026 update.** How much time does the engine spend on a short test that throws its container away? On Micropod v0.23.3, the median was **131.35 ms** across ten Alpine 3.20 runs. The timer covered creation, startup, running a command, reading its logs, stopping the container and removing it. Starting the container took 53.59 ms at the median. Starting a command inside it took 4.57 ms.
+
+Cleanup took the biggest share. Alpine handled `SIGTERM` and stopped in a median of 64.56 ms. A separate batch of ten concurrent containers used a zero-second shutdown timeout. **All ten finished in 635.5 ms** without errors. That measures how quickly the worker can recycle disposable containers. A database that needs time to flush writes deserves its own test.
+
+| Docker operation | v0.23.2 | v0.23.3 |
+| --- | ---: | ---: |
+| Create a network | 38.12 ms | 4.62 ms |
+| Delete a volume | 20.42 ms | 3.25 ms |
+| Report volume usage | 174.12 ms | 0.80 ms |
+| Full disk report, warm | 1,873.76 ms | 139.94 ms |
+
+The biggest change shows up when you ask where the disk space went. Micropod remembers the sizes of idle volumes and checks the writable layers of several containers at once. The first full report after boot took 695.85 ms. Once warm, the engine could answer the volume part alone in under a millisecond.
+
+Both releases ran on the same M5 Max with 16 virtual CPUs and 47 GiB of guest memory. The table shows median Docker API times across ten network or volume changes and five warm reports per query. Host load fell from 80.94 to 36.79 between runs, so we can’t assign the entire difference to the code. [Explore the timings](/projects/micropod/#docker-operations) or read the [engine changes](https://castlemilk.github.io/micropod/blog/hvf-everyday-docker-and-wave2-engine/) and [benchmark data](https://github.com/castlemilk/micropod/blob/8930cd8ed3d347907106897ef44b2ce7dcb747bf/docs/benchmarks/2026-12-12/wave1-wave2-docker-lifecycle-and-engine.json).
 
 ## Time the last HTTP response
+
+In November I measured how soon eight services could talk to each other. I used Micropod’s native engine, a Rust virtual machine monitor built on Apple's Hypervisor.framework. The CI containers share a Linux worker and speak the Docker Engine API through a local socket.
+
+Gamma, the benchmark Mac, has an 18-core M5 Max and 128 GB of memory. I gave the Micropod worker four virtual CPUs and 4 GiB of RAM. The comparison was OrbStack 2.2.5 on the same machine. [Hypervisor.framework](https://developer.apple.com/documentation/hypervisor) · [Configuration and benchmark summary](/blog/micropod-ci-on-apple-silicon/benchmark-summary.md)
 
 Eight stock Docker clients started eight Alpine containers on a named bridge. Each service had half a CPU and 256 MiB of memory. It had to resolve its neighbour by name and fetch the unique body that neighbour served. Both engines already had the same image layers. The host timer stopped when all eight checks passed. A second timer ran through removal of the test resources. [Eight-service driver](https://github.com/castlemilk/micropod/blob/7b73d35b25470bf3e611fd828103e813bbcce787/scripts/bench_named_bridge_ci.py)
 
@@ -76,10 +101,10 @@ In a separate test, Testcontainers started PostgreSQL 16 with a SQL initialisati
 
 Build caching mattered after the first job, too. An earlier multi-stage C build took 8.030 seconds cold and 1.015 seconds warm. After a worker reboot, BuildKit still reported six cached steps and produced the same binary in 2.833 seconds. [BuildKit cache measurements](https://github.com/castlemilk/micropod/blob/7b73d35b25470bf3e611fd828103e813bbcce787/docs/benchmarks/2026-11-26/phase-b7-real-ci-and-caching.md)
 
-The performance table belongs to the signed package with guest runner `4d0fb3989ee4`. The later build on Micropod's default branch has its own correctness tests. Two stock Docker containers running as different non-root users wrote and read the same bytes through the shared Go cache. Stock Buildx loaded an offline image, returned its exact image ID and reused a build step on the second run. Exporting the image returned the expected bytes. [Merged-engine verification](https://github.com/castlemilk/micropod/blob/7b73d35b25470bf3e611fd828103e813bbcce787/docs/benchmarks/2026-11-26/native-engine-landing-verification.json)
+The November performance table belongs to the signed package with guest runner `4d0fb3989ee4`. The later build on Micropod's default branch has its own correctness tests. Two stock Docker containers running as different non-root users wrote and read the same bytes through the shared Go cache. Stock Buildx loaded an offline image, returned its exact image ID and reused a build step on the second run. Exporting the image returned the expected bytes. [Merged-engine verification](https://github.com/castlemilk/micropod/blob/7b73d35b25470bf3e611fd828103e813bbcce787/docs/benchmarks/2026-11-26/native-engine-landing-verification.json)
 
 The disposable APFS volume had Spotlight off. A final read-only inspection found zero persistent FSEvents journal bytes. Live FSEvents notifications still told the guest about file changes while the worker ran. [Benchmark storage audit](https://github.com/castlemilk/micropod/blob/7b73d35b25470bf3e611fd828103e813bbcce787/docs/benchmarks/2026-11-26/workspace-reply-wait-and-native-network.md#benchmark-storage-and-original-baseline)
 
-Full Docker compatibility is still open. The pinned Docker API 1.47 comparison matched 16 of 27 groups. Across the fixed suite and extra probes, the tests exercised 49 of 107 operations, including partial coverage. The outstanding differences in the fixed comparison involve version negotiation and discovery, Swarm, and plugins. [Docker API audit](https://github.com/castlemilk/micropod/blob/7b73d35b25470bf3e611fd828103e813bbcce787/docs/benchmarks/2026-11-26/workspace-reply-wait-and-native-network.md#stock-docker-networking)
+In November, the pinned Docker API 1.47 comparison matched 16 of 27 groups. Across the fixed suite and extra probes, the tests exercised 49 of 107 operations, including partial coverage. The outstanding differences in the fixed comparison involve version negotiation and discovery, Swarm, and plugins. [Docker API audit](https://github.com/castlemilk/micropod/blob/7b73d35b25470bf3e611fd828103e813bbcce787/docs/benchmarks/2026-11-26/workspace-reply-wait-and-native-network.md#stock-docker-networking)
 
 One change I kept out of the running engine was automatic recovery of a cache after a crash. A second process could clear the first writer's dirty marker. On restart the prototype could then move a cache directory while a live writer still held it. Sharing the Go cache across CI jobs is already useful. Recovering it safely means proving who still has it open. [Cache recovery regression tests](https://github.com/castlemilk/micropod/blob/7b73d35b25470bf3e611fd828103e813bbcce787/docs/research/2026-11-25-phase-b4-plan.md#shared-cache-crash-recovery)

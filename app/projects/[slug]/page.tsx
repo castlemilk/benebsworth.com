@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { getAllProjects, getProject } from '@/lib/content'
 import { MdxContent } from '@/components/mdx/mdx-content'
+import { DockerOperations, EngineComparison } from '@/components/projects/visuals/engine-comparison'
 import { SiteNav } from '@/components/site/site-nav'
 import { SiteFooter } from '@/components/site/site-footer'
 import { Breadcrumb } from '@/components/site/breadcrumb'
@@ -94,6 +95,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <img src={p.image} alt={`${p.title} emblem`} width={160} height={160} />
           </div>
         </header>
+
+        {slug === 'micropod' && (
+          <>
+            <DockerOperations />
+            <EngineComparison />
+          </>
+        )}
 
         <article className={`research-article ${styles.projectWriteup}`}>
           <MdxContent source={p.body} />

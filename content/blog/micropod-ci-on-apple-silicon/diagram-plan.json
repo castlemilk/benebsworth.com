@@ -1,0 +1,22 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Ten containers on a busy Mac": {
+      "proseOnly": "Use a table for exact API medians and link to the interactive project comparison. Batch and single-container timers have different shutdown rules."
+    },
+    "Time the last HTTP response": {
+      "figure": "./eight-service-pairs.png",
+      "teaches": "Compare the time to verified HTTP across four paired runs on the busy host.",
+      "source": "November 26 Gamma named bridge measurements, workspace-reply-wait-and-native-network-gamma.json"
+    },
+    "Keeping a Mac checkout warm in Linux": {
+      "proseOnly": "Explain when host edits invalidate cached pages."
+    },
+    "Where scheduling and snapshots paid off": {
+      "proseOnly": "Distinguish the timing boundaries for different CI tasks."
+    },
+    "The Docker workflows that passed": {
+      "proseOnly": "Describe individual compatibility checks and the cache recovery failure."
+    }
+  }
+}

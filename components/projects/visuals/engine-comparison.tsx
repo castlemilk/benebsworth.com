@@ -62,10 +62,10 @@ export function DockerOperations() {
                   <th scope="col">Median<small>p50</small></th>
                   <th scope="col">95th percentile<small>p95</small></th>
                 </>
-              ) : typeof comparison === 'string' ? (
+              ) : comparison === 'orbstack' ? (
                 <>
                   <th scope="col"><EngineLink engine={engines[0]} /></th>
-                  <th scope="col"><EngineLink engine={comparison === 'orbstack' ? engines[2] : engines[1]} /></th>
+                  <th scope="col"><EngineLink engine={engines[2]} /></th>
                 </>
               ) : (
                 <>

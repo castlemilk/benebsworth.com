@@ -7,8 +7,6 @@ const postgres = docs + 'benchmarks/2026-11-26/testcontainers-ryuk-and-observabi
 const mounted = docs + 'benchmarks/2026-11-26/phase-b8-virtiofs-notify-and-keep-cache.md#executive-summary'
 const cache = docs + 'performance.md#starts-under-churn-with-cache-reader-views-2026-11-29'
 const files = docs + 'benchmarks/2026-12-11/conformance-kind-and-engine-perf.json'
-const lifecycle = docs + 'performance.md#L527-L553'
-const api = docs + 'performance.md#L527-L540'
 export const engineReport = docs + 'benchmarks/2026-12-02/kind-engines'
 
 type Operation = {
@@ -22,7 +20,7 @@ type Operation = {
 
 type Suite = {
   label: string
-  comparison: 'percentiles' | 'orbstack' | 'docker-desktop' | { newer: string; earlier: string }
+  comparison: 'percentiles' | 'orbstack' | { newer: string; earlier: string }
   conditions: string
   note: string
   rows: Operation[]
@@ -54,38 +52,6 @@ export const dockerFacts: [Fact, Fact, Fact] = [
 ]
 
 const launchNote = 'For Alpine, Micropod used “micropod ci run” and OrbStack used “docker run --rm”. The clock started before the command and stopped when the client exited.'
-
-const desktopSuites: Suite[] = [
-  {
-    label: 'Legacy API', comparison: 'docker-desktop',
-    conditions: 'September 2026 · Median of 30 calls per endpoint on the same Mac. This test used Micropod’s earlier Apple container runtime and a warm Docker Desktop engine.',
-    note: 'Micropod cached the container and image lists for one second. These timings measure warm API responses. They exclude container startup and image downloads.',
-    rows: [
-      { name: 'Ping', detail: 'Check engine health', values: [0.3, 1.9], unit: 'ms', digits: 1, source: api },
-      { name: 'docker version', detail: 'Read engine version', values: [0.4, 5.4], unit: 'ms', digits: 1, source: api },
-      { name: 'docker ps -a', detail: 'Cached container list', values: [0.3, 35.2], unit: 'ms', digits: 1, source: api },
-      { name: 'docker images', detail: 'Cached image list', values: [0.3, 153.7], unit: 'ms', digits: 1, source: api },
-      { name: 'docker inspect', detail: 'Read container metadata', values: [0.5, 1.8], unit: 'ms', digits: 1, source: api },
-      { name: 'docker info', detail: 'Read engine configuration', values: [0.4, 4.6], unit: 'ms', digits: 1, source: api },
-      { name: 'docker system df', detail: 'Report disk usage', values: [3, 9003.1], unit: 'ms', digits: 1, source: api },
-    ],
-  },
-  {
-    label: 'Legacy lifecycle', comparison: 'docker-desktop',
-    conditions: 'September 2026 · Median Docker API timings across ten Alpine lifecycles on a warm M-series Mac. Micropod’s earlier Apple runtime booted a VM for every container.',
-    note: 'Docker Desktop started Alpine sooner. Its stop call waited the full two-second grace period, while Micropod stopped the VM immediately. That difference accounts for most of the total gap.',
-    rows: [
-      { name: 'Create', detail: 'Cached Alpine 3.20', values: [39.2, 45.2], unit: 'ms', digits: 1, source: lifecycle },
-      { name: 'Start', detail: 'Start the created container', values: [529, 69.6], unit: 'ms', digits: 1, source: lifecycle },
-      { name: 'Exec create', detail: 'Prepare the command', values: [0.9, 2.5], unit: 'ms', digits: 1, source: lifecycle },
-      { name: 'Exec start', detail: 'Run the command', values: [73.1, 19.6], unit: 'ms', digits: 1, source: lifecycle },
-      { name: 'Logs', detail: 'Read container output', values: [28.3, 4.6], unit: 'ms', digits: 1, source: lifecycle },
-      { name: 'Stop', detail: 'Docker waited 2 s for shutdown', values: [72.2, 2083], unit: 'ms', digits: 1, source: lifecycle },
-      { name: 'Remove', detail: 'Delete the stopped container', values: [69.5, 26.8], unit: 'ms', digits: 1, source: lifecycle },
-      { name: 'Full lifecycle', detail: 'Includes shutdown wait', values: [838, 2252], unit: 'ms', digits: 0, source: lifecycle },
-    ],
-  },
-]
 
 const orbStackSuites: Suite[] = [
   {
@@ -236,6 +202,5 @@ const latestSuites: Suite[] = [
 export const dockerGroups = [
   { label: 'Micropod · December 2026', suites: latestSuites },
   { label: 'vs OrbStack', suites: orbStackSuites },
-  { label: 'Desktop · Sep 2026', suites: desktopSuites },
   { label: 'Micropod builds', suites: buildSuites },
 ]

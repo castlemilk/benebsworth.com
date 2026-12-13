@@ -7,6 +7,9 @@ test('the December CI update links to lifecycle percentiles and concurrent batch
   await page.getByRole('link', { name: 'Explore the timings', exact: true }).first().click()
   await page.waitForURL('**/projects/micropod/#docker-operations', { waitUntil: 'load' })
   const panel = page.getByRole('region', { name: 'Everyday Docker performance' })
+  await expect(panel.getByRole('button', { name: /legacy/i })).toHaveCount(0)
+  await expect(panel.getByRole('group', { name: /Sep 2026/ })).toHaveCount(0)
+  await expect(panel.getByRole('button', { name: 'Docker API', exact: true })).toBeVisible()
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 900 })
     const lifecycle = panel.getByRole('table', { name: 'Lifecycle' })

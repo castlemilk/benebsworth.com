@@ -98,8 +98,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
         {slug === 'micropod' && (
           <>
-            <DockerOperations />
             <EngineComparison />
+            <DockerOperations />
           </>
         )}
 

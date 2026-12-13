@@ -53,7 +53,7 @@
 .operations table { width: 100%; table-layout: fixed; border-collapse: collapse; }
 .operations tr { border-bottom: 1px solid var(--border); }
 .operations th { text-align: left; font: 600 1.15rem/1.2 var(--font-label); }
-.result a, .performance p a, .product > span > span {
+.method a, .result a, .performance p a, .product > span > span {
   text-decoration: underline;
   text-underline-offset: .19em;
   text-decoration-thickness: 1px;
@@ -76,15 +76,7 @@
 .performance li:first-child .track > span { background: currentColor; }
 .operations .header { align-items: stretch; flex-direction: column; gap: 1.1rem; }
 .operations .header [role=group] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.suites { display: grid; grid-template-columns: 2fr 2fr 1fr; gap: .9rem; }
-.suites > div > span {
-  display: block;
-  font: 600 1.1rem/1.3 var(--font-label);
-  margin-bottom: .45rem;
-  color: var(--muted);
-}
-.suites > div:has([aria-pressed=true]) > span { color: var(--accent); }
-.matched .header [role=group], .suites > div:nth-child(-n+2) [role=group] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.matched .header [role=group] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .operations button { min-width: 0; padding: .35rem .2rem; text-wrap: balance; }
 .operations th:first-child { width: 31%; }
 .operations thead th.change { width: 19%; }
@@ -116,15 +108,12 @@
 .matched thead th.change { width: 13%; text-wrap: balance; }
 .matched thead th:nth-child(3) { width: 20%; }
 .matched thead small { font-size: .78rem; color: var(--muted); }
-.matched td:nth-of-type(2) .track > span { background: light-dark(#2479be,#65b8f7); }
+.operations td:nth-of-type(2) .track > span { background: light-dark(#2479be,#65b8f7); }
 .matched td:nth-of-type(3) .track > span { background: light-dark(#7963b8,#c1afff); }
 @media (max-width: 1020px) {
   .matched .product { font-size: 1rem; gap: .36rem; }
   .matched .product img { width: 1.65rem; }
   .matched .product svg { display: none; }
-}
-@media (max-width: 1100px) {
-  .suites { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
   .operations table, .operations thead, .operations tbody { display: block; }
@@ -138,8 +127,7 @@
     overflow: hidden;
   }
   .operations :is(td,th), .operations :is(td,th):not(:last-child) { padding: 0; }
-  .operations tbody th:first-child { width: auto; grid-column: 1 / -1; grid-row: 1; padding-right: 35%; }
-  .operations:not(.matched) td.change { grid-column: 1 / -1; grid-row: 1; align-self: start; justify-self: end; max-width: 34%; font-size: 1rem; }
+  .operations tbody th:first-child { width: auto; grid-column: 1 / -1; grid-row: 1; }
   .operations td { font-size: .93rem; }
   .operations .product { font-size: 1.05rem; gap: .35rem; }
   .operations .product img { width: 1.65rem; }
@@ -161,13 +149,10 @@
   .matched .product img { width: 2rem; }
 }
 @media (max-width: 550px) {
-  .matched .header [role=group], .suites > div:nth-child(-n+2) [role=group] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .suites { column-gap: .6rem; }
-  .suites button { font-size: .95rem; }
-  .suites > div > span { font-size: 1rem; }
+  .matched .header [role=group] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .matched tbody tr td.change { display: block; }
   .matched td.change::after { display: block; margin-top: .1rem; }
-  .matched thead small { display: none; }
+  .matched thead small { font-size: .72rem; }
   .matched .product { font-size: .98rem; }
 }
 @media (max-width: 420px) {
@@ -191,6 +176,7 @@
   font: 550 .9rem/1.4 var(--font-mono);
 }
 .performance .product { font: 600 1.08rem/1.25 var(--font-label); gap: .5rem; }
+.performance .product small { display: block; color: var(--muted); font: .8rem var(--font-mono); }
 .performance img { width: 1.8rem; }
 .performance strong { text-align: right; white-space: nowrap; }
 .performance p a { color: var(--fg); }

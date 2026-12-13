@@ -34,7 +34,7 @@ The [migration guide](https://github.com/castlemilk/micropod/blob/master/docs/do
 
 - **Dedicated sandboxes**. A worker can start from an APFS snapshot when it needs its own VM. Across five serial restores, Docker answered its first ping in a median of 10.68 ms. The first Alpine container finished 126.1 ms after launch.
 
-- **Coherent Virtio-FS host mounts** use `keep-cache`, `kqueue` and `FSEvents`. In the directory-read benchmark, `readdir` took `6.98 µs`, 11.1× faster than [OrbStack](https://orbstack.dev/). Host edits appeared in the guest in `1.33 ms`.
+- **Coherent Virtio-FS host mounts** use `keep-cache`, `kqueue` and `FSEvents`. In the directory-read benchmark, `readdir` took `6.98 µs`. Host edits appeared in the guest in `1.33 ms`.
 
 - **Shared build caches**. A persistent disk stores Go, npm, pnpm, Cargo and other packages. Each pull request gets a copy-on-write view so its changes stay separate.
 

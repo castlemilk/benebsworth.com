@@ -1,6 +1,9 @@
 {
   "source": "index.mdx",
   "sections": {
+    "Micropod vs Docker Desktop vs OrbStack": {
+      "proseOnly": "Compare the four measured workflows in a compact table with versioned headers and link to the interactive three-engine breakdown."
+    },
     "Ten containers on a busy Mac": {
       "proseOnly": "Use a table for exact API medians and link to the interactive project comparison. Batch and single-container timers have different shutdown rules."
     },

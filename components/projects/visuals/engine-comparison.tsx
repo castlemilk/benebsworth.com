@@ -4,109 +4,80 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
 import { trials } from './engine-trials'
-import { dockerGroups, engineReport, formatOperation } from './docker-operations'
+import { apiReport, engineReport, qualification, suites } from './docker-operations'
 import styles from './engine-comparison.module.css'
 
 const source = '/blog/running-cuttlefish-ci-rigs-on-micropod/#running-kind-and-docker-in-docker-inside-ci-jobs'
 const engines = [
-  { id: 'micropod', name: 'Micropod', version: 'ded6407fa', href: 'https://castlemilk.github.io/micropod/' },
-  { id: 'docker-desktop', name: 'Docker Desktop', version: '4.101.0', href: 'https://www.docker.com/products/docker-desktop/' },
-  { id: 'orbstack', name: 'OrbStack', version: '2.2.5', href: 'https://orbstack.dev/' },
+  { id: 'micropod', name: 'Micropod', version: 'v0.14.3', href: 'https://castlemilk.github.io/micropod/' },
+  { id: 'docker-desktop', name: 'Docker Desktop', version: 'v4.101.0', href: 'https://www.docker.com/products/docker-desktop/' },
+  { id: 'orbstack', name: 'OrbStack', version: 'v2.2.5', href: 'https://orbstack.dev/' },
 ] as const
 
 type Engine = typeof engines[number]
 
-function EngineLink({ engine, version = false }: { engine: Engine; version?: boolean }) {
+function EngineLink({ engine, version = engine.version }: { engine: Engine; version?: string }) {
   return (
     <a className={styles.product} href={engine.href} target="_blank" rel="noreferrer" aria-label={engine.name}>
       <img src={`/projects/${engine.id}.png`} alt="" width={40} height={40} />
       <span>
         <span>{engine.name}<ArrowUpRight aria-hidden="true" size={15} /></span>
-        {version && <small>{engine.version}</small>}
+        <small>{version}</small>
       </span>
     </a>
   )
 }
 
+const milliseconds = new Intl.NumberFormat('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+
 export function DockerOperations() {
-  const [suite, setSuite] = useState(dockerGroups[0].suites[0])
-  const { comparison, rows } = suite
-  const percentiles = comparison === 'percentiles'
+  const [suite, setSuite] = useState(suites[0])
   return (
     <section className={styles.operations} aria-labelledby="docker-operations">
       <div className={styles.header}>
         <h2 id="docker-operations">Everyday Docker performance</h2>
-        <div className={styles.suites}>
-          {dockerGroups.map(group => (
-            <div key={group.label}>
-              <span>{group.label}</span>
-              <div role="group" aria-label={group.label}>
-                {group.suites.map(item => (
-                  <button key={item.label} type="button" aria-pressed={suite === item} onClick={() => setSuite(item)}>
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+        <div role="group" aria-label="Docker operations">
+          {suites.map(item => (
+            <button key={item.label} type="button" aria-pressed={suite === item} onClick={() => setSuite(item)}>
+              {item.label}
+            </button>
           ))}
         </div>
       </div>
+      <p className={styles.conditions}>
+        Micropod v0.23.3 ran on 12 December 2026 on an M5 Max with 16 vCPUs and 47 GiB of guest memory.
+        The report uses Docker Desktop measurements from a different Mac in September. It gives no Desktop version or OrbStack results for these operations.
+      </p>
       <div aria-live="polite" aria-atomic="true">
-        <p className={styles.conditions}>{suite.conditions}</p>
-        <table aria-label={suite.label} aria-describedby="operation-scale">
+        <p className={styles.method} id="operation-method">{suite.conditions}</p>
+        <table aria-label={suite.label} aria-describedby="operation-method">
           <thead>
             <tr>
               <th scope="col">Operation</th>
-              {percentiles ? (
-                <>
-                  <th scope="col">Median<small>p50</small></th>
-                  <th scope="col">95th percentile<small>p95</small></th>
-                </>
-              ) : comparison === 'orbstack' ? (
-                <>
-                  <th scope="col"><EngineLink engine={engines[0]} /></th>
-                  <th scope="col"><EngineLink engine={engines[2]} /></th>
-                </>
-              ) : (
-                <>
-                  <th scope="col">Newer build<small>{comparison.newer}</small></th>
-                  <th scope="col">Earlier build<small>{comparison.earlier}</small></th>
-                </>
-              )}
-              {!percentiles && <th scope="col" className={styles.change}>Change</th>}
+              <th scope="col"><EngineLink engine={engines[0]} version="v0.23.3" /></th>
+              <th scope="col"><EngineLink engine={engines[1]} version="Sep 2026" /></th>
             </tr>
           </thead>
           <tbody>
-            {rows.map(row => {
-              const [current, baseline] = row.values
-              const maximum = Math.max(...row.values)
-              const time = row.unit === 'ms' || row.unit === 'µs'
-              return (
-                <tr key={row.name}>
-                  <th scope="row">
-                    <a href={row.source} target="_blank" rel="noreferrer" title="Open benchmark source">
-                      {row.name}<ArrowUpRight aria-hidden="true" size={14} />
-                    </a>
-                    <small>{row.detail}</small>
-                  </th>
-                  {row.values.map((value, i) => (
-                    <td key={i}>
-                      {formatOperation(row, value)}
-                      <span className={styles.track} aria-hidden="true">
-                        <span style={{ width: `${value / maximum * 100}%` }} />
-                      </span>
-                    </td>
-                  ))}
-                  {!percentiles && <Change current={current} baseline={baseline} time={time} />}
-                </tr>
-              )
-            })}
+            {suite.rows.map(([name, detail, micropod, desktop]) => (
+              <tr key={name}>
+                <th scope="row">{name}<small>{detail}</small></th>
+                {[micropod, desktop].map((value, i) => (
+                  <td key={i}>
+                    {milliseconds.format(value)} ms
+                    <span className={styles.track} aria-hidden="true">
+                      <span style={{ width: `${value / Math.max(micropod, desktop) * 100}%` }} />
+                    </span>
+                  </td>
+                ))}
+              </tr>
+            ))}
           </tbody>
         </table>
-        <p id="operation-scale" className={styles.scale}>
-          Each row has its own scale. Lower times and higher throughput are better. Operation names link to the original results.
-        </p>
-        <p className={styles.method}>{suite.note}</p>
+      </div>
+      <div className={styles.result}>
+        <span className={styles.scale}>Shorter is faster. Each row has its own scale.</span>
+        <a href={apiReport}>Docker API report · 12 Dec 2026 <ArrowUpRight aria-hidden="true" size={15} /></a>
       </div>
     </section>
   )
@@ -192,12 +163,12 @@ export function EnginePerformance() {
   )
 }
 
-function Change({ current, baseline, time, against }: { current: number; baseline: number; time: boolean; against?: string }) {
+function Change({ current, baseline, against }: { current: number; baseline: number; against: string }) {
   const percent = Math.abs(current / baseline - 1) * 100
   const rounded = current < baseline && percent >= 99.5 ? '>99' : percent < 1 ? percent.toFixed(1) : Math.round(percent)
   return (
-    <td className={styles.change} data-against={against} data-improved={current !== baseline && time === (current < baseline)}>
-      {current === baseline ? 'Same median' : rounded + '% ' + (current < baseline ? 'less' : 'more') + (time ? ' time' : ' throughput')}
+    <td className={styles.change} data-against={against} data-improved={current < baseline}>
+      {current === baseline ? 'Same median' : rounded + '% ' + (current < baseline ? 'less' : 'more') + ' time'}
     </td>
   )
 }
@@ -208,6 +179,10 @@ export function EngineComparison() {
     <section className={styles.operations + ' ' + styles.matched} aria-labelledby="engine-comparison">
       <div className={styles.header}>
         <h2 id="engine-comparison">Micropod <i>vs</i> <span>Docker Desktop</span> <i>vs</i> OrbStack</h2>
+        <p className={styles.method}>
+          2 December 2026 · The latest three-engine run used Micropod v0.14.3 (ded6407fa), Docker Desktop v4.101.0 and OrbStack v2.2.5.
+          The newer <a href={qualification}>v0.23.4 candidate</a> has no published timings yet.
+        </p>
         <div role="group" aria-label="Choose a workload">
           {trials.map(item => (
             <button key={item.label} type="button" aria-pressed={item === trial} onClick={() => setTrial(item)}>
@@ -222,7 +197,7 @@ export function EngineComparison() {
           <thead>
             <tr>
               <th scope="col">Operation</th>
-              {engines.map(engine => <th key={engine.id} scope="col"><EngineLink engine={engine} version /></th>)}
+              {engines.map(engine => <th key={engine.id} scope="col"><EngineLink engine={engine} /></th>)}
               <th scope="col" className={styles.change}>vs Docker Desktop</th>
               <th scope="col" className={styles.change}>vs OrbStack</th>
             </tr>
@@ -239,8 +214,8 @@ export function EngineComparison() {
                     </span>
                   </td>
                 ))}
-                <Change current={seconds[0]} baseline={seconds[1]} against="Docker Desktop" time />
-                <Change current={seconds[0]} baseline={seconds[2]} against="OrbStack" time />
+                <Change current={seconds[0]} baseline={seconds[1]} against="Docker Desktop" />
+                <Change current={seconds[0]} baseline={seconds[2]} against="OrbStack" />
               </tr>
             ))}
           </tbody>

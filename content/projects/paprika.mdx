@@ -1,0 +1,56 @@
+---
+slug: paprika
+title: Paprika
+website: https://paprikacd.github.io/paprika/
+description: An operations monolith for Kubernetes. Paprika brings Argo CD–style GitOps, progressive releases, health checks and observability into one control plane.
+homepage:
+  category: Kubernetes operations
+  description: Reconcile a change from Git, release it to 10% of traffic and check the traces before sending it to everyone. Paprika puts the whole rollout in one console.
+image: /projects/paprika.webp
+order: 1
+link: { url: "https://github.com/paprikacd/paprika", outbound: true }
+technologies:
+  - { text: Go, color: "#00add8" }
+  - { text: Kubernetes, color: "#326ce5" }
+  - { text: Next.js, color: "#7c5cff" }
+---
+
+## Why I’m building an operations monolith
+
+When checkout latency climbs after a release, the first thing I want to know is
+which version served the slow request. Git tells me what we merged. A release
+log tells me what we approved. Neither tells me how much traffic reached the
+new version in the affected cluster.
+
+I built Paprika around one shared record of the application and its releases.
+From the rollout I can see which revision reached the cluster, inspect the
+pods serving it and follow a slow request into its logs and trace. That’s
+what I mean by an operations monolith.
+
+## What’s actually running?
+
+Like [Argo CD](https://argo-cd.readthedocs.io/en/stable/), Paprika compares
+the configuration in Git with the resources running in Kubernetes. Its
+`Application` also describes the build pipeline, release stages and checks
+that decide when a change can advance.
+
+Consider a production release that gets approved after the deployment window
+closes. If someone changes a live resource overnight, Paprika repairs it using
+the last accepted deployment. The approved candidate waits for the window.
+If latency spikes overnight, I can rule out the candidate before spending
+an hour reading its diff.
+
+[How environment promotion works](https://github.com/paprikacd/paprika/blob/c41018b298301ea028246e45a8da8d7fb34feaeb/docs/guides/environment-promotion.md)
+
+## What stays together?
+
+The default Helm installation runs the controller, API and webhook in one pod.
+Teams can split those processes and run the optional observability gateway
+separately. Insights can query the Prometheus metrics, Loki logs and Tempo
+traces they already collect.
+
+In Insights I can overlay release events on the checkout latency chart.
+That puts the decision to send more traffic to v2 next to the evidence I
+need to make it.
+
+[Explore the service dashboard with sample data](https://paprikacd.github.io/paprika/demo/dashboard/insights/?example=1&dashboard=example-paprika-storefront-service)

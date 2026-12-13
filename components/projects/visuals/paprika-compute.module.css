@@ -1,0 +1,106 @@
+.compute {
+  --ink: light-dark(#086755, #5bd8bc);
+  --alt: light-dark(#65779a, #a5b8e1);
+  padding-block: clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--border);
+  container-type: inline-size;
+  font: 400 1.06rem/1.5 var(--font-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.kicker {
+  color: var(--ink);
+  font: 600 .925rem/1.4 var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: .065em;
+  margin-bottom: .45rem;
+}
+.compute h2 {
+  scroll-margin-top: 9rem;
+  font: 650 clamp(1.85rem, 3.5vw, 2.4rem)/1.12 var(--font-serif);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.compute p:not(.kicker) {
+  color: color-mix(in srgb, var(--fg) 72%, var(--muted));
+  text-wrap: pretty;
+}
+.intro { margin-top: .8rem; max-width: 74ch; }
+.scope { margin-top: .8rem; font: 550 1.05rem/1.4 var(--font-label); }
+.compute a { text-decoration: underline; text-underline-offset: .22em; }
+.compute :is(a, summary):hover { color: var(--ink); }
+.compute :is(a, summary):focus-visible { outline: 2px solid var(--blog); outline-offset: .25rem; }
+.workloads { margin-top: 1rem; border-top: 1px solid var(--border); }
+.workloads > div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) minmax(8rem, .9fr) 3fr;
+  align-items: center;
+  gap: 1.2rem;
+  border-bottom: 1px solid var(--border);
+  padding-block: 1.1rem;
+}
+.compute .provider {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: .72rem;
+  font: 650 1.18rem/1.35 var(--font-label);
+  text-decoration: none;
+}
+.compute .provider:hover { text-decoration: underline; }
+.provider img { width: 2rem; height: 2rem; object-fit: contain; }
+.sandboxMark { border-radius: 18%; background: light-dark(transparent, #f5f3ec); }
+.workloads strong { font-size: 1.7rem; line-height: 1.2; font-weight: 640; letter-spacing: -.025em; }
+.workloads small { display: block; color: var(--muted); font: 550 .98rem/1.35 var(--font-label); }
+.workloads b { font-weight: 620; }
+.workloads p { margin-top: .15rem; font-size: 1rem; }
+.notes { padding-block: .35rem; }
+.notes summary { cursor: pointer; width: fit-content; padding: .6rem 0; font: 600 1.05rem/1.4 var(--font-label); }
+.notes p { margin-block: .6rem; max-width: 77ch; font-size: 1rem; }
+.burst {
+  margin-top: 1.6rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  align-items: center;
+  gap: clamp(1.6rem, 4cqi, 3rem);
+}
+.burst h2 { font-size: clamp(1.55rem, 3cqi, 1.85rem); }
+.burst p:not(.kicker) { font-size: 1rem; margin-block: .65rem; }
+.burst > div > a { font: 600 1.05rem/1.4 var(--font-label); }
+.burst table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.burst th { font: 600 1rem/1.35 var(--font-label); }
+.burst thead { color: var(--muted); text-align: right; }
+.burst thead th { padding-block: .55rem; }
+.burst th:first-child { width: 7rem; text-align: left; }
+.burst tbody tr { border-top: 1px solid var(--border); }
+.burst .provider { font-size: 1.05rem; gap: .5rem; vertical-align: middle; }
+.burst img { width: 1.5rem; height: 1.5rem; }
+.burst td { text-align: right; padding-block: 1rem; font: 550 .88rem/1.3 var(--font-mono); white-space: nowrap; }
+.burst :is(td, th) + :is(td, th) { padding-left: 1.2rem; }
+.burst td span { display: block; margin-top: .4rem; background: color-mix(in srgb, var(--muted) 14%, transparent); }
+.burst td i { display: block; height: .55rem; background: var(--alt); }
+.burst tr:last-child td i { background: var(--ink); }
+@container (max-width: 49rem) {
+  .burst { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+}
+@container (max-width: 38rem) {
+  .workloads > div { grid-template-columns: 1fr auto; gap: .6rem; }
+  .workloads > div > div:first-of-type { text-align: right; }
+  .workloads > div > div:last-child { grid-column: 1 / -1; }
+  .workloads strong { font-size: 1.4rem; }
+  .workloads small { font-size: .88rem; }
+  .provider img { width: 1.65rem; height: 1.65rem; }
+  .compute .provider { gap: .45rem; font-size: 1.05rem; }
+  .burst th:first-child { width: 5.6rem; }
+  .burst .provider { font-size: 1rem; }
+  .burst img { width: 1.2rem; height: 1.2rem; }
+  .burst :is(td, th) + :is(td, th) { padding-left: .7rem; }
+  .burst td { font-size: clamp(.7rem, 3.6cqi, .88rem); }
+}
+@container (max-width: 20rem) {
+  .burst th:first-child { width: 3.8rem; }
+  .burst .provider { flex-direction: column; gap: .2rem; }
+  .burst :is(td, th) + :is(td, th) { padding-left: .35rem; }
+}
+@media (forced-colors: active) {
+  .burst td i { background: CanvasText; }
+}

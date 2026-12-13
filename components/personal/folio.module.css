@@ -226,7 +226,7 @@
 .projectHero .technologies li { font-size: .9rem; color: var(--fg); }
 .projectCopy .textLink { margin-top: 1.25rem; font-weight: 500; }
 .projectDetailPlate { min-height: 320px; }
-.projectWriteup { max-width: 44rem; padding-top: 3rem; border-top: 1px solid var(--border); }
+.projectWriteup { max-width: 44rem; padding-top: 2.5rem; }
 .projectWriteup :global(.prose > h2:first-child) { margin-top: 0; padding-top: 0; border-top: 0; }
 .projectFooterNav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
 .projectFooterNav .textLink { font-weight: 500; }
@@ -265,3 +265,9 @@
 
 /* The breadcrumb strip sits flush under the header; the page's top space goes below it. */
 .page > nav[data-site-breadcrumb]:first-child { margin-top: -2rem; margin-bottom: 2rem; }
+
+.page.projectsPage { max-width: 72rem; padding: 0 2rem 5rem; }
+.page.projectsPage > nav[data-site-breadcrumb]:first-child { margin-block: 0; }
+@media (max-width: 639px) {
+  .page.projectsPage { padding-inline: 1rem; }
+}

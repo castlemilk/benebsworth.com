@@ -1,0 +1,47 @@
+---
+slug: loom
+title: Loom
+website: https://castlemilk.github.io/loom/
+description: Loom is a TypeScript knowledge graph library and visual editor. On this blog it powers search and reading previews across articles, experiments and study notes.
+homepage:
+  category: Knowledge graphs
+  description: Explore the knowledge graph behind this blog. Follow a topic from an article to an interactive experiment or a study chapter.
+image: /projects/loom.svg
+order: 3
+link: { url: "https://github.com/castlemilk/loom", outbound: true }
+technologies:
+  - { text: TypeScript, color: "#3178c6" }
+  - { text: WebGL2, color: "#aa4828" }
+  - { text: SQLite, color: "#0b76a0" }
+---
+
+## A graph you can read
+
+Start with [why your shower temperature oscillates](/blog/why-your-shower-temperature-oscillates/).
+Open [Feedback in the knowledge graph](/knowledge/#node=concept%3Afeedback)
+and you’ll find the [PID tuner](/lab/pid-tuner/) alongside it. Try changing
+the gain to see how a correction can make an oscillation worse.
+
+The graph connects pages through shared tags and glossary terms. Loom
+indexes the documents so you can search their contents and read a preview
+without losing your place in [the full graph](/knowledge/).
+
+## What does a line mean?
+
+In the [Wikipedia example](https://castlemilk.github.io/loom/studio/wikispeedia/?connections=music,science&edge=74%3A2863),
+follow the link from Music to Sound. You can read the archived passage that
+connects the articles, then bring both into view on the map.
+
+Loom draws nodes and links with WebGL2. For larger collections, a SQLite
+database queried through WebAssembly lets the browser fetch a topic as you
+open it. The first view can be a small neighbourhood.
+
+## From a sketch to a working graph
+
+In [Studio](https://castlemilk.github.io/loom/studio/?example=blank), draw two
+nodes, connect them and inspect the JSON. The visual controls and the editor
+API use the same commands. Each batch can name the revision it expects,
+so the editor can reject an edit if the graph has changed underneath it.
+
+Export the scene to keep its layout and styling, or download a TypeScript
+project to embed it in an application.

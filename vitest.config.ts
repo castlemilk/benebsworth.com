@@ -24,7 +24,7 @@ export default defineConfig({
     globals: true,
     // Only run app unit tests. Exclude legacy Gatsby tests and Playwright e2e
     // specs (the latter import @playwright/test and are run via `npm run e2e`).
-    include: ['{components,lib,app}/**/*.{test,spec}.{ts,tsx}'],
+    include: ['{components,lib,app,integrations}/**/*.{test,spec}.{ts,tsx}'],
     exclude: ['node_modules', 'legacy', 'e2e', 'out', '.next'],
   },
 })

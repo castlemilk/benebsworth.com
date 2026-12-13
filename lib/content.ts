@@ -114,7 +114,11 @@ export function getLatestPost(): LoadedPost | null {
   return getPublishedPosts()[0] ?? null
 }
 
-export type LoadedProject = Project & { body: string }
+export type LoadedProject = Project & {
+  body: string
+  website?: string
+  homepage?: { category: string; description: string }
+}
 
 export function getAllProjects(): LoadedProject[] {
   const files = fs.readdirSync(PROJECT_DIR).filter((f) => f.endsWith('.mdx'))
@@ -127,8 +131,12 @@ export function getAllProjects(): LoadedProject[] {
       slug: String(data.slug),
       title: String(data.title),
       description: String(data.description ?? ''),
+      homepage: data.homepage?.category && data.homepage?.description
+        ? { category: String(data.homepage.category), description: String(data.homepage.description) }
+        : undefined,
       image: String(data.image ?? ''),
       link: data.link ?? undefined,
+      website: data.website ?? undefined,
       technologies: (data.technologies ?? []) as Project['technologies'],
       order: Number(data.order ?? 99),
       body: content,

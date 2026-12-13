@@ -5,12 +5,13 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { getAllProjects, getProject } from '@/lib/content'
 import { MdxContent } from '@/components/mdx/mdx-content'
-import { DockerOperations, EngineComparison } from '@/components/projects/visuals/engine-comparison'
+import { MicropodArchitecture, MicropodTuning, ProjectInsights, projectNotes } from '@/components/projects/project-insights'
+import { ArticleScroller } from '@/components/blog/article-scroller'
 import { SiteNav } from '@/components/site/site-nav'
 import { SiteFooter } from '@/components/site/site-footer'
 import { Breadcrumb } from '@/components/site/breadcrumb'
-import { HandUnderline } from '@/components/mdx/hand-underline'
 import styles from '@/components/personal/folio.module.css'
+import projectsStyle from '@/components/projects/projects.module.css'
 import { JsonLd, SITE_URL, breadcrumbLd, authorLd } from '@/components/seo/json-ld'
 
 export function generateStaticParams() {
@@ -30,20 +31,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 }
 
-/**
- * A project detail is the Projects index entry opened up: the same paper,
- * serif title with its measured underline, ruled plate and quiet technology
- * list, followed by the authored writeup in the blog's reading prose. Copy
- * precedes the emblem in source so a phone reads title → description → plate,
- * and the page ends with the way back to the index rather than dropping into
- * the footer.
- */
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const projects = getAllProjects()
   const index = projects.findIndex((candidate) => candidate.slug === slug)
   const p = index === -1 ? undefined : projects[index]
   if (!p) notFound()
+  const report = projectNotes(slug, projects.length)
+  const source = p.link?.url && new URL(p.link.url).hostname === 'github.com'
+  const access = source ? 'Source available' : p.link?.url ? 'Web service' : 'Case study'
   const next = projects.length > 1 ? projects[(index + 1) % projects.length] : undefined
 
   const url = `${SITE_URL}/projects/${slug}/`
@@ -68,16 +64,24 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     <>
       <JsonLd data={ld} />
       <SiteNav />
+      <ArticleScroller />
 
-      <main id="main-content" className={styles.page}>
+      <main id="main-content" className={`${styles.page} ${styles.projectsPage}`}>
         <Breadcrumb
           items={[{ label: 'Home', href: '/' }, { label: 'Projects', href: '/projects/' }, { label: p.title }]}
         />
 
-        <header className={`${styles.hero} ${styles.projectHero}`}>
-          <div className={styles.projectCopy}>
-            <h1 className={styles.title}><HandUnderline>{p.title}</HandUnderline></h1>
-            <p className={styles.intro}>{p.description}</p>
+        <header className={projectsStyle.detail}>
+          <div>
+            {report && <div className={projectsStyle.identity}>
+              <span>{report.field}</span>
+              <span>{access}</span>
+            </div>}
+            <hgroup>
+              <h1>{p.title}</h1>
+              <p className={report?.introduction ? projectsStyle.headline : undefined}>{p.description}</p>
+            </hgroup>
+            {report?.introduction && <p>{report.introduction}</p>}
             {p.technologies.length > 0 && (
               <ul className={styles.technologies} aria-label="Built with">
                 {p.technologies.map((tech) => (
@@ -85,26 +89,33 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 ))}
               </ul>
             )}
-            {p.link?.url && (
-              <a href={p.link.url} target="_blank" rel="noreferrer" className={styles.textLink}>
-                View source <ArrowUpRight size={16} aria-hidden="true" className={styles.externalArrow} />
-              </a>
-            )}
+            <div className={projectsStyle.outbound}>
+              {p.website && <a href={p.website} target="_blank" rel="noreferrer" className={styles.textLink}>
+                Visit {p.title} <ArrowUpRight size={16} aria-hidden="true" className={styles.externalArrow} />
+              </a>}
+              {p.link?.url && (
+                <a href={p.link.url} target="_blank" rel="noreferrer" className={styles.textLink}>
+                  {source ? 'View source' : 'Visit site'} <ArrowUpRight size={16} aria-hidden="true" className={styles.externalArrow} />
+                </a>
+              )}
+            </div>
           </div>
-          <div className={`${styles.projectPlate} ${styles.projectDetailPlate}`}>
-            <img src={p.image} alt={`${p.title} emblem`} width={160} height={160} />
-          </div>
+          <img className={projectsStyle.mark} src={p.image} alt={`${p.title} emblem`} width={192} height={192} />
         </header>
 
-        {slug === 'micropod' && (
-          <>
-            <EngineComparison />
-            <DockerOperations />
-          </>
-        )}
-
-        <article className={`research-article ${styles.projectWriteup}`}>
-          <MdxContent source={p.body} />
+        <article>
+          {report && <ProjectInsights report={report} />}
+          <div className={slug === 'micropod' ? projectsStyle.withDiagram : undefined}>
+            <div className={`research-article ${styles.projectWriteup}`}>
+              <MdxContent source={p.body} />
+            </div>
+            {slug === 'micropod' && (
+              <div className={projectsStyle.diagrams}>
+                <MicropodArchitecture />
+                <MicropodTuning />
+              </div>
+            )}
+          </div>
         </article>
 
         <nav aria-label="More projects" className={styles.projectFooterNav}>

@@ -1,0 +1,11 @@
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(11rem, 1.7fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: center;
+}
+.pair img { width: 100%; max-width: 12rem; aspect-ratio: 1; object-fit: contain; }
+@media (max-width: 420px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .pair img { width: 9rem; justify-self: center; }
+}

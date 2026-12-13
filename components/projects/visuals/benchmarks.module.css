@@ -1,0 +1,61 @@
+.chart {
+  display: grid;
+  align-content: space-evenly;
+  row-gap: .75rem;
+  min-height: 9.5rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chart li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .3rem .5rem;
+  color: var(--fg);
+  font: 600 1rem/1.2 var(--font-label);
+}
+
+.chart strong {
+  font: 600 .8125rem/1.4 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  flex-basis: 100%;
+  height: .75rem;
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+  border-radius: 0 3px 3px 0;
+}
+
+.track > span {
+  display: block;
+  height: 100%;
+  background: var(--plot-alt);
+  border-radius: inherit;
+}
+
+.chart li:last-child .track > span { background: var(--plot-ink); }
+
+.caption {
+  margin: 0;
+  color: var(--muted);
+  font: 400 1rem/1.45 var(--font-serif);
+  text-wrap: pretty;
+}
+
+.caption a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.caption a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+@media (forced-colors: active) {
+  .track { outline: 1px solid CanvasText; }
+  .track > span { forced-color-adjust: none; background: CanvasText; }
+  .chart li:last-child .track > span { background: Highlight; }
+}

@@ -13,12 +13,14 @@ vi.mock('@/components/search/site-search', () => ({ SiteSearch: () => <button>Se
 vi.mock('@/components/mdx/use-scroll-activity', () => ({ useScrollActivity: () => false }))
 
 let desktop = false
+let headerWidth = 1269
 let headerHeight = 69
 let breadcrumbHeight = 37
 let breakpointListeners: Set<() => void>
 let observers: { callback: () => void; disconnect: ReturnType<typeof vi.fn> }[]
 beforeEach(() => {
   desktop = false
+  headerWidth = 1269
   headerHeight = 69
   breadcrumbHeight = 37
   route.pathname = '/blog/istio-patterns/'
@@ -35,7 +37,7 @@ beforeEach(() => {
     observe() {}
   })
   vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
-    return { height: this.matches('[data-site-nav]') ? headerHeight : breadcrumbHeight } as DOMRect
+    return { width: headerWidth, height: this.matches('[data-site-nav]') ? headerHeight : breadcrumbHeight } as DOMRect
   })
 })
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); document.documentElement.removeAttribute('style') })
@@ -133,15 +135,19 @@ describe('preserved site navigation', () => {
   it('publishes actual header and wrapped breadcrumb sizes, reacts to resize and cleans up', () => {
     const view = render(<><SiteNav /><Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'A long title' }]} /></>)
     const root = document.documentElement.style
+    expect(root.getPropertyValue('--site-nav-width')).toBe('1269px')
     expect(root.getPropertyValue('--site-nav-height')).toBe('69px')
     expect(root.getPropertyValue('--site-breadcrumb-height')).toBe('37px')
     expect(view.getByRole('navigation', { name: 'Breadcrumb' }).className).toContain('top-[var(--site-nav-height,69px)]')
+    headerWidth = 390
     headerHeight = 310; breadcrumbHeight = 58
     act(() => observers.forEach(observer => observer.callback()))
+    expect(root.getPropertyValue('--site-nav-width')).toBe('390px')
     expect(root.getPropertyValue('--site-nav-height')).toBe('310px')
     expect(root.getPropertyValue('--site-breadcrumb-height')).toBe('58px')
     expect(view.getByText('A long title').getAttribute('aria-current')).toBe('page')
     view.unmount()
+    expect(root.getPropertyValue('--site-nav-width')).toBe('')
     expect(root.getPropertyValue('--site-nav-height')).toBe('0px')
     expect(root.getPropertyValue('--site-breadcrumb-height')).toBe('0px')
     expect(observers.every(observer => observer.disconnect.mock.calls.length === 1)).toBe(true)

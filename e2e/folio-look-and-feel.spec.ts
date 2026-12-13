@@ -29,6 +29,100 @@ test('home has one main the skip link can reach, and both entry sections share a
   await expect(label).toHaveCSS('color', ink)
 })
 
+test('project filter survives a detail visit and browser Back, then resets', async ({ page }) => {
+  await page.goto('/projects/')
+  const filter = page.getByRole('combobox', { name: 'Filter projects by technology' })
+  const list = page.getByRole('list', { name: 'Selected projects' })
+  const titles = list.getByRole('heading', { level: 2 })
+  const count = page.getByRole('main').getByRole('status')
+  await expect(titles.first()).toHaveText('Micropod')
+  const allTitles = await titles.allTextContents()
+
+  await filter.selectOption({ label: 'Kubernetes' })
+  await expect(titles).toHaveText(['Paprika', 'Cuttlefish'])
+  await expect(count).toHaveText(`2 of ${allTitles.length} projects`)
+  await expect(page).toHaveURL(/\/projects\/?\?.*Kubernetes/i)
+  const filteredUrl = page.url()
+  await list.getByRole('link', { name: 'Paprika' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Paprika')
+  await page.goBack()
+  await expect(page).toHaveURL(filteredUrl)
+  await expect(filter).toHaveValue('Kubernetes')
+  await expect(titles).toHaveText(['Paprika', 'Cuttlefish'])
+
+  await filter.selectOption({ label: 'All technologies' })
+  await expect(page).toHaveURL(/\/projects\/?$/)
+  await expect(titles).toHaveText(allTitles)
+  await expect(count).toHaveText(`${allTitles.length} projects`)
+})
+
+test('project breadcrumbs line up with the header when a scrollbar takes space', async ({ page }) => {
+  for (const path of ['/projects/', '/projects/nutry/']) {
+    await page.goto(path)
+    // Reproduce an 11px scrollbar gutter even on machines with overlay scrollbars.
+    await page.addStyleTag({ content: 'body { margin-inline-end: 11px; }' })
+    const header = page.locator('[data-site-nav]')
+    const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' })
+    await expect(breadcrumb).toBeVisible()
+    for (const width of [1280, 390]) {
+      await page.setViewportSize({ width, height: 780 })
+      await expect.poll(async () => {
+        const nav = await header.boundingBox()
+        const crumb = await breadcrumb.boundingBox()
+        if (!nav || !crumb || nav.width >= width) return Infinity
+        return Math.max(Math.abs(nav.x - crumb.x), Math.abs(nav.width - crumb.width))
+      }, { message: `${path} at ${width}px` }).toBeLessThan(1)
+    }
+  }
+})
+
+test('project comparisons keep one chart visible for keyboard and pointer input', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const [slug, width] of [['shorted', 320], ['cuttlefish', 1280], ['brandbrain', 390]] as const) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/projects/' + slug + '/')
+    const explorer = page.locator('[data-project-explorer]')
+    const choices = explorer.getByRole('radio')
+    await expect(choices).toHaveCount(3)
+    await choices.first().focus()
+    for (let index = 0; index < 3; index++) {
+      if (index) await page.keyboard.press('ArrowRight')
+      const selected = choices.nth(index)
+      await expect(selected).toBeChecked()
+      await expect(explorer.locator('div[id]:visible')).toHaveCount(1)
+      await expect(explorer.locator('div[id]:visible')).toHaveAttribute('id', (await selected.getAttribute('aria-controls'))!)
+      expect(await explorer.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1)
+    }
+    await explorer.locator('label').first().click()
+    await expect(choices.first()).toBeChecked()
+  }
+})
+
+test('Micropod charts use the same time scale for both milestones and cluster sizes', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/projects/micropod/#engine-comparison')
+  const comparison = page.getByRole('region', { name: 'Micropod vs Docker Desktop vs OrbStack' })
+  await expect(comparison).toBeVisible()
+  await page.evaluate(() => document.fonts.ready)
+  for (const width of [1280, 761, 760, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 })
+    const scale: number[] = []
+    for (const name of ['1 node', '3 nodes']) {
+      const button = comparison.getByRole('button', { name })
+      await button.click()
+      await expect(button).toHaveAttribute('aria-pressed', 'true')
+      const bars = await comparison.getByRole('cell').evaluateAll(cells => cells.map(cell => {
+        const bar = cell.querySelector('[aria-hidden] > span')!
+        return bar.getBoundingClientRect().width / parseFloat(cell.textContent!)
+      }))
+      expect(bars).toHaveLength(6)
+      scale.push(...bars)
+    }
+    expect(Math.min(...scale)).toBeGreaterThan(0)
+    expect(Math.max(...scale) - Math.min(...scale), `Pixels per second at ${width}px`).toBeLessThan(.01)
+  }
+})
+
 test('project detail reads title → description → emblem and returns to the index', async ({ page }) => {
   await page.goto('/projects/nutry/')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nutry')
@@ -36,23 +130,45 @@ test('project detail reads title → description → emblem and returns to the i
   await expect(header.getByRole('list', { name: 'Built with' })).toBeVisible()
   await expect(header.locator('img[alt="Nutry emblem"]')).toBeVisible()
   const order = await header.evaluate((el) => {
-    const copy = [...el.querySelectorAll('p')].find((p) => p.textContent?.includes('Aggregated nutritional'))
+    const copy = el.querySelector('p')
     const plate = el.querySelector('img')
     return Boolean(copy && plate && copy.compareDocumentPosition(plate) & Node.DOCUMENT_POSITION_FOLLOWING)
   })
   expect(order).toBe(true)
   await expect(page.locator('[data-slot="badge"]')).toHaveCount(0)
   await expect(page.locator('main')).not.toContainText('Writeup')
-  // No page overflow on the real detail routes at desktop and phone widths (<=650px collapses the hero).
-  for (const slug of ['this-site', 'nutry']) {
+  // Check rendered order as well as DOM order on either side of the single-column breakpoint.
+  for (const slug of ['this-site', 'storagesentry', 'nutry']) {
     await page.goto(`/projects/${slug}/`)
     await page.evaluate(() => document.fonts.ready)
-    for (const width of [1280, 390, 320]) {
+    const naturalWidth = await header.locator('img').evaluate(async img => {
+      if (!(img instanceof HTMLImageElement)) return 0
+      await img.decode()
+      return img.naturalWidth
+    })
+    expect(naturalWidth, `${slug} emblem`).toBeGreaterThan(0)
+    for (const width of [1280, 601, 600, 390, 320]) {
       await page.setViewportSize({ width, height: 844 })
-      expect(
-        await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
-        `/projects/${slug}/ at ${width}px`,
-      ).toBe(true)
+      const context = `/projects/${slug}/ at ${width}px`
+      const { frame, copy, emblem, overflow } = await header.evaluate(el => ({
+        frame: el.getBoundingClientRect().toJSON(),
+        copy: el.querySelector('div')!.getBoundingClientRect().toJSON(),
+        emblem: el.querySelector('img')!.getBoundingClientRect().toJSON(),
+        overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      }))
+      expect(overflow, context).toBe(false)
+      for (const item of [copy, emblem]) {
+        expect(item.width, context).toBeGreaterThan(0)
+        expect(item.left, context).toBeGreaterThanOrEqual(frame.left - 1)
+        expect(item.right, context).toBeLessThanOrEqual(frame.right + 1)
+      }
+      if (width > 600) {
+        expect(emblem.left, context).toBeGreaterThan(copy.right)
+        expect(emblem.top, context).toBeLessThan(copy.bottom)
+        expect(emblem.bottom, context).toBeGreaterThan(copy.top)
+      } else {
+        expect(emblem.top, context).toBeGreaterThan(copy.bottom)
+      }
     }
   }
   await page.setViewportSize({ width: 1280, height: 720 })

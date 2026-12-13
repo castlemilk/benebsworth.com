@@ -1,0 +1,38 @@
+---
+slug: telesis
+title: Telesis
+description: Monitor HTTP responses, run Playwright journeys and check endpoint security. Telesis streams results over gRPC and brings scheduled jobs and incidents into the same view.
+image: /projects/telesis.png
+order: 7
+link: { url: "https://telesis.dev/", outbound: true }
+technologies:
+  - { text: Go, color: "#00add8" }
+  - { text: Playwright, color: "#2e9a4d" }
+  - { text: PostgreSQL, color: "#336791" }
+---
+
+## What did the check measure?
+
+The embedded checks use the same public [Quick Check](https://telesis.dev/)
+service you can use to test a URL. The browser option makes a separate
+request from your device. Each bar covers one UTC hour. Green means the
+recorded checks passed. A single failure or timeout turns that hour red,
+even if a later request succeeds. Grey means there was no measurement.
+Select a bar to inspect the hour.
+
+## The page loads. Is the data fresh?
+
+An HTTP check can return 200 all morning while a dashboard serves
+yesterday’s figures. Telesis can monitor both the page and the scheduled
+job that supplies its data.
+
+The simplest job sends a check-in when it finishes. Adding a start event
+lets Telesis distinguish a job that never began from one that started and
+hung. A browser check can go a step further and exercise the page the way
+a visitor would.
+
+## Following an incident
+
+Each check keeps its own history. You can inspect a failed browser assertion
+or a missing check-in from the service overview, then use the same service
+record to route an alert, open an incident and update the public status page.

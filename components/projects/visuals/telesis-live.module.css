@@ -1,0 +1,19 @@
+.section { padding-block: clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--border); }
+.section > p:first-child {
+  color: light-dark(#086755, #5bd8bc);
+  font: 600 .94rem/1.35 var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: .055em;
+}
+.section h2 {
+  margin: .45rem 0 .85rem;
+  scroll-margin-top: 9rem;
+  font: 650 clamp(1.85rem, 3.5vw, 2.35rem)/1.12 var(--font-serif);
+  letter-spacing: -.035em;
+}
+.section h2 + p {
+  max-width: 76ch;
+  font: 400 1.06rem/1.5 var(--font-serif);
+  color: color-mix(in srgb, var(--fg) 72%, var(--muted));
+  text-wrap: pretty;
+}

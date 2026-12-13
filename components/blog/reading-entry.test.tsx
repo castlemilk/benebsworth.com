@@ -2,13 +2,16 @@ import React from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { LoadedPost } from '@/lib/content'
-import { getPublishedPosts } from '@/lib/content'
+import { getAllProjects, getPublishedPosts } from '@/lib/content'
 import { fmtDate } from '@/lib/format'
 import { ReadingEntry } from './reading-entry'
 import { RelatedPosts } from './related-posts'
 import Home from '@/app/page'
 
-vi.mock('@/lib/content', () => ({ getPublishedPosts: vi.fn() }))
+vi.mock('@/lib/content', async importOriginal => ({
+  ...await importOriginal<object>(),
+  getPublishedPosts: vi.fn(),
+}))
 vi.mock('@/components/landing/grid-nav', () => ({ GridNav: () => <div data-testid="grid-nav" /> }))
 vi.mock('@/components/landing/lab-matrix', () => ({ LabMatrix: () => <div data-testid="lab-matrix" /> }))
 
@@ -54,6 +57,17 @@ describe('shared reading entry', () => {
 })
 
 describe('reading contexts', () => {
+  it('shows the four project use cases with accessible links and original artwork', () => {
+    const home = renderToStaticMarkup(<Home />)
+    for (const project of getAllProjects().slice(0, 4)) {
+      expect(project.homepage).toBeDefined()
+      expect(home).toContain(project.homepage!.category)
+      expect(home).toContain(project.homepage!.description)
+      expect(home).toContain(`aria-labelledby="project-${project.slug}"`)
+      expect(home).toContain(`src="${project.image}"`)
+    }
+  })
+
   it('keeps the homepage latest three in their input order and leaves the other sections intact', () => {
     vi.mocked(getPublishedPosts).mockReturnValue(['first', 'second', 'third', 'fourth'].map(slug => post(slug)))
     const html = renderToStaticMarkup(<Home />)

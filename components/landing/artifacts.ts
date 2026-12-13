@@ -1,6 +1,13 @@
 import type { Artifact } from '@/lib/gen/content'
 import { ArtifactKind } from '@/lib/gen/content'
 
+// Draw order and particle shapes (0 square, 1 circle, 2 triangle).
+export const WORDS = [
+  { key: 'blog', text: 'BLOG', href: '/blog/', accent: 'var(--color-blog)', shape: 0 },
+  { key: 'projects', text: 'PROJECTS', href: '/projects/', accent: 'var(--color-project)', shape: 1 },
+  { key: 'about', text: 'ABOUT', href: '/about/', accent: 'var(--color-about)', shape: 2 },
+]
+
 /**
  * Pool of artifact tiles for landing gaps. More than the gap count so the
  * selection reshuffles each load. `latest post` is patched at runtime with the

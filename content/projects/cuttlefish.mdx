@@ -1,0 +1,62 @@
+---
+slug: cuttlefish
+title: Cuttlefish
+description: Cuttlefish is a workflow engine for running CI locally or on your own fleet. Define the jobs once, run independent checks in parallel and move work off paid GitHub Actions runners.
+homepage:
+  category: CI workflow engine
+  description: Run CI on your Mac, retry a failed job and send the same workflow to your fleet. See how much you could save on GitHub Actions.
+image: /projects/cuttlefish.png
+order: 2
+link: { url: "https://cuttlefish.sh/", outbound: true }
+technologies:
+  - { text: Go, color: "#00add8" }
+  - { text: PostgreSQL, color: "#336791" }
+  - { text: Kubernetes, color: "#326ce5" }
+---
+
+## Why run CI locally?
+
+When a test fails on the third step of a build, I want to run that job
+again while the workspace is still warm. I also want to see the first
+failure afterwards. Cuttlefish keeps the logs and artefacts for each attempt.
+
+In the example above, lint and type checking both passed. If the rig still
+has their outputs and the test failed because of a transient problem, I can
+inspect the first attempt and retry just that node.
+
+```sh
+cuttle run logs "$RUN_ID" \
+  --node tests --attempt 1
+cuttle run retry "$RUN_ID" \
+  --node tests
+```
+
+The control plane coordinates the run. The rig supplies the CPU, memory and
+workspace. I can use the same workflow file on a shared rig when my laptop
+is busy. The scheduler checks the rig’s free slots and resources before
+starting another job.
+
+## Moving work off GitHub Actions
+
+For a repository that already uses GitHub Actions, I start by running a
+supported workflow in shadow mode. Cuttlefish reports a separate neutral
+check so I can compare the two runs before switching over. The original
+job still uses GitHub runner time until I move it.
+
+That makes frequent pull request checks a good place to start. I can leave
+the release workflow where it is and move the jobs I run dozens of times a day.
+
+## Sharing a machine
+
+Two jobs on one Mac can both build an image called `app:latest`. Give them
+the same Docker socket and one job can overwrite the image the other is
+about to test. On [Micropod](/projects/micropod/), each job gets its own
+view of the shared engine.
+
+In a [separate full CI benchmark](https://github.com/castlemilk/micropod/blob/c74ac95f337e366941f179834f2d196453c319a5/docs/benchmarks/2026-11-20/full-ci.md),
+the Micropod rig took 5.65 seconds after a source edit and 3.28 seconds
+on the same revision. OrbStack took 22.55 and 8.73 seconds respectively.
+That test ran entirely on the Mac.
+
+I wrote about [running Cuttlefish rigs on Micropod](/blog/running-cuttlefish-ci-rigs-on-micropod/),
+including how the jobs share build caches and what happens during an upgrade.

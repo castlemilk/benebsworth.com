@@ -1,0 +1,30 @@
+---
+slug: shorted
+title: Shorted
+description: Daily charts and historical comparisons of reported short positions in ASX-listed companies.
+image: /projects/shorted.webp
+order: 5
+link: { url: "https://shorted.com.au/", outbound: true }
+technologies:
+  - { text: Go, color: "#00add8" }
+  - { text: PostgreSQL, color: "#336791" }
+  - { text: Next.js, color: "#7c5cff" }
+---
+
+## A ranking misses the movement
+
+Imagine two companies with 5% of their shares reported short. A month ago
+one was at 2% and the other at 8%. They sit next to each other in today’s
+ranking, but their short positions moved three percentage points in opposite
+directions.
+
+Shorted turns ASIC’s daily short position reports into a history for each
+ASX code. The [market snapshots](https://shorted.com.au/market) let you go
+back to a trading date. The [screener](https://shorted.com.au/screener)
+helps you narrow the list before opening a company’s chart.
+
+## Which day does a point represent?
+
+ASIC publishes the figures with a delay. The date of the position matters
+when you line up a change with a company announcement. Shorted keeps the
+trading date on the series so you can see which period each point covers.

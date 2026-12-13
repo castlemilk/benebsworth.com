@@ -180,33 +180,37 @@ describe('personal folio page preservation', () => {
     expect(html).toContain(`${hike.distanceKm} km`)
   })
 
-  it('preserves all ordered projects, descriptions, emblems, technology badges and schema destinations', () => {
+  it('preserves all ordered projects, descriptions, emblems, technology lists and schema destinations', () => {
     const doc = render(ProjectsPage)
+    expect(text(doc.querySelector('h1'))).toBe('Projects')
+    expect(doc.querySelector('main :is(h1, h2, h3) .hand-underline')).toBeNull()
     const projects = getAllProjects()
-    expect(projects.map(p => p.slug)).toEqual(['micropod', 'nutry', 'this-site'])
+    expect(projects.map(p => p.slug)).toEqual([
+      'micropod', 'paprika', 'cuttlefish', 'loom', 'storagesentry', 'shorted',
+      'flaggr', 'telesis', 'brandbrain', 'nutry', 'this-site',
+    ])
     const entries = doc.querySelectorAll('ol[aria-label="Selected projects"] > li')
-    expect(entries).toHaveLength(3)
+    expect(entries).toHaveLength(projects.length)
     projects.forEach((project, i) => {
       expect(text(entries[i].querySelector('h2'))).toBe(project.title)
       expect(text(entries[i])).toContain(project.description)
       expect(entries[i].querySelector('a')?.getAttribute('href')).toBe(`/projects/${project.slug}`)
       expect(entries[i].querySelector('img')?.getAttribute('src')).toBe(project.image)
-      const badges = entries[i].querySelectorAll('[data-slot="badge"]')
-      expect([...badges].map(text)).toEqual(project.technologies.map(tech => tech.text))
-      for (const badge of badges) expect((badge as HTMLElement).style.color).toMatch(/rgb\((0, 0, 0|255, 255, 255)\)/)
+      const technologies = entries[i].querySelectorAll('ul[aria-label="Built with"] li')
+      expect([...technologies].map(text)).toEqual(project.technologies.map(tech => tech.text))
     })
     const items = structured(doc).find(item => item['@type'] === 'CollectionPage')?.mainEntity?.itemListElement ?? []
     expect(items.map((item: { url: string }) => item.url)).toEqual(projects.map(project => `${SITE_URL}/projects/${project.slug}/`))
   })
 
-  it('aligns each project detail with the index and keeps its facts, emblem, source link and return journeys', async () => {
-    const projects = getAllProjects()
-    for (const [i, project] of projects.entries()) {
+  const projects = getAllProjects()
+  for (const [i, project] of projects.entries()) {
+    it(`keeps ${project.title} facts, emblem, source and return links consistent with the index`, async () => {
       const doc = new DOMParser().parseFromString(renderToStaticMarkup(await ProjectPage({ params: Promise.resolve({ slug: project.slug }) })), 'text/html')
       expect(doc.querySelectorAll('main#main-content')).toHaveLength(1)
       expect(doc.querySelectorAll('h1')).toHaveLength(1)
       expect(text(doc.querySelector('h1'))).toBe(project.title)
-      expect(doc.querySelector('h1 .hand-underline')).not.toBeNull()
+      expect(doc.querySelector('main :is(h1, h2, h3) .hand-underline')).toBeNull()
       expect(text(doc.querySelector('header'))).toContain(project.description)
       expect(doc.querySelector('header img')?.getAttribute('src')).toBe(project.image)
       expect(doc.querySelector('header img')?.getAttribute('alt')).toBe(`${project.title} emblem`)
@@ -222,9 +226,17 @@ describe('personal folio page preservation', () => {
       expect(technologies.map(text)).toEqual(project.technologies.map(tech => tech.text))
       project.technologies.forEach((tech, j) => expect((technologies[j] as HTMLElement).getAttribute('style')).toContain(tech.color))
       expect(doc.querySelector('[data-slot="badge"]')).toBeNull()
+      if (project.website) {
+        const destination = header.querySelector('a[href="' + project.website + '"]')
+        expect(destination?.textContent).toContain('Visit ' + project.title)
+        expect(destination?.getAttribute('target')).toBe('_blank')
+      }
+      if (project.slug === 'micropod') {
+        expect(text(header.querySelector('hgroup'))).toContain('A Docker Desktop replacement for Apple silicon Macs')
+      }
       if (project.link?.url) {
         const source = link(doc, project.link.url)
-        expect(text(source)).toContain('View source')
+        expect(text(source)).toContain(project.link.url.startsWith('https://github.com/') ? 'View source' : 'Visit site')
         expect(source.getAttribute('target')).toBe('_blank')
         expect(source.getAttribute('rel')).toContain('noreferrer')
       }
@@ -243,8 +255,8 @@ describe('personal folio page preservation', () => {
         { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE_URL}/projects/` },
         { '@type': 'ListItem', position: 3, name: project.title, item: `${SITE_URL}/projects/${project.slug}/` },
       ])
-    }
-  })
+    })
+  }
 
   it('keeps every Uses group and entry in order, as readable headings and a name → note ledger', () => {
     const doc = render(UsesPage)

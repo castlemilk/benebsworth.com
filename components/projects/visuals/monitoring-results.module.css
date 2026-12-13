@@ -1,0 +1,81 @@
+.requests, .timeline {
+  font: 550 1.05rem/1.25 var(--font-label);
+}
+.requests strong, .timeline strong, .axis {
+  font: 550 .93rem/1.3 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.requests {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  text-align: center;
+  padding-top: .15rem;
+}
+.requests li {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  align-items: end;
+  justify-items: center;
+  text-wrap: balance;
+}
+.requests li:not(:first-child) strong { color: var(--ink); }
+.matrix {
+  width: min(100%, 9.5rem);
+  aspect-ratio: 1;
+  color: var(--ink);
+  background: var(--track);
+  mask: radial-gradient(circle closest-side, #000 68%, transparent 79%) 0 0 / 10% 10%;
+}
+.requests li:first-child .matrix { color: var(--compare); }
+.matrix > div { height: 100%; background: currentColor; }
+.timeline { padding-inline: .3rem; }
+.timeline ul { display: grid; gap: 1rem; }
+.timeline li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .5rem;
+  color: var(--muted);
+}
+.timeline [data-selected=true] { color: var(--ink); font-weight: 650; }
+.ticks {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 1.25rem;
+  color: var(--compare);
+  background:
+    linear-gradient(var(--border), var(--border)) center / 100% 1px no-repeat,
+    linear-gradient(to right, var(--border) 1px, transparent 1px) 0 0 / 10% 100%;
+  box-shadow: 1px 0 var(--border);
+}
+.ticks i {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: .46rem;
+  aspect-ratio: 1;
+  background: currentColor;
+  border-radius: 50%;
+}
+.timeline [data-selected=true] i { color: var(--ink); width: .62rem; }
+.axis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  color: var(--muted);
+  font-size: .8rem;
+  margin-top: .5rem;
+}
+.axis span:first-child { text-align: left; }
+.axis span:last-child { text-align: right; }
+@media (max-width: 540px) {
+  .requests { gap: .55rem; }
+  .requests strong { font: 600 1rem/1.2 var(--font-label); }
+}
+@media (forced-colors: active) {
+  .matrix, .ticks { forced-color-adjust: none; color: CanvasText; }
+  .matrix { background: GrayText; }
+  .matrix > div, .ticks i { background: CanvasText; }
+  .timeline [data-selected=true] i { background: Highlight; }
+}

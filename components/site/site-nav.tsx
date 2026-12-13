@@ -38,7 +38,11 @@ export function SiteNav() {
     const header = headerRef.current
     if (!header) return
     const root = document.documentElement
-    const measure = () => root.style.setProperty('--site-nav-height', `${header.getBoundingClientRect().height}px`)
+    const measure = () => {
+      const { width, height } = header.getBoundingClientRect()
+      root.style.setProperty('--site-nav-height', `${height}px`)
+      root.style.setProperty('--site-nav-width', `${width}px`)
+    }
     measure()
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
     observer?.observe(header)
@@ -47,6 +51,7 @@ export function SiteNav() {
       observer?.disconnect()
       window.removeEventListener('resize', measure)
       root.style.setProperty('--site-nav-height', '0px')
+      root.style.removeProperty('--site-nav-width')
     }
   }, [])
 

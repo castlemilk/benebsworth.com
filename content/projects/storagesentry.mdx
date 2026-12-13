@@ -1,0 +1,33 @@
+---
+slug: storagesentry
+title: Storage Sentry
+website: https://storagesentry.vercel.app/
+description: A native Mac app for tracing disk usage back to workspaces, build caches and duplicate files.
+image: /projects/storagesentry.webp
+order: 4
+technologies:
+  - { text: Swift, color: "#f05138" }
+  - { text: SwiftUI, color: "#1972dd" }
+  - { text: SQLite, color: "#0b76a0" }
+---
+
+## Where did the space go?
+
+Finding a large folder is easy. Working out which project still needs it
+takes a little more digging. Storage Sentry puts build output beside the
+repository and worktree it belongs to. You can start with a treemap of a
+drive, follow a directory down to a file and inspect its full path.
+
+There are separate views for Docker storage, package caches and local AI
+models. If the app couldn’t read part of a drive, the scan shows the gap.
+
+## Which copy stays?
+
+Two files with the same SHA-256 digest might be your working copy and its
+backup. The duplicate view puts both locations side by side and lets you
+choose what to keep. Selected files go into a review queue, where you can
+check the paths again before moving anything to the Trash.
+
+The app records the size of the selection separately from the change in
+available disk space. Moving a file to the Trash is a good example of why
+those two numbers differ.

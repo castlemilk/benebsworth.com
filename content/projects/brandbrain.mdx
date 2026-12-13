@@ -1,0 +1,44 @@
+---
+slug: brandbrain
+title: BrandBrain
+description: Discover a brand by name or domain. BrandBrain connects company metadata and logo variants with screen captures, design tokens and reusable components.
+image: /projects/brandbrain.webp
+order: 8
+link: { url: "https://brandbrain.dev/", outbound: true }
+technologies:
+  - { text: Go, color: "#00add8" }
+  - { text: Playwright, color: "#2e9a4d" }
+  - { text: Next.js, color: "#7c5cff" }
+---
+
+## From a domain to a design system
+
+When I’m designing a directory, I need a logo that reads at 24 pixels.
+When I’m building the company’s product page, I need to know how it uses
+colour, type and space. Both searches can start with the same domain.
+
+A [brand profile](https://brandbrain.dev/brands/spotify) gives me a name,
+a canonical domain and a set of assets. I can then compare page captures
+across screen sizes. A shade that fills an illustration might appear nowhere
+on a button. Seeing the component in context tells me which colour to use.
+
+## Which logo belongs to the site?
+
+A single page can carry a company wordmark, a product icon and a dozen
+customer logos. Picking the biggest image is a poor way to decide which
+one represents the company.
+
+BrandBrain looks up a brand by name or domain. If it hasn’t seen the
+site before, it starts a discovery job. A browser renders the site so
+the collector can inspect the page, find logo candidates and extract the
+colours and fonts in use.
+
+## Working with the result
+
+For a concrete example, open [BrandBrain’s own design system](https://brandbrain.dev/design-system).
+Compare the violet of the mark with the darker shade for interactive controls.
+The system names both roles and documents the components that use them.
+
+I also use BrandBrain to prepare [the illustrations on this site](/vectors/originals/).
+You can inspect the source artwork and compare the vector paths with the
+raster export.

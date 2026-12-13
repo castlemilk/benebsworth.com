@@ -1,0 +1,100 @@
+.caption {
+  margin: 0;
+  color: var(--muted);
+  font: 400 1rem/1.45 var(--font-serif);
+  text-wrap: pretty;
+}
+.layers, .timeline, .graph {
+  margin: 1rem auto;
+  font: 600 1rem/1.25 var(--font-label);
+  color: var(--fg);
+}
+.layers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .45rem 0;
+  max-width: 28rem;
+  text-align: center;
+}
+.layers > span {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  color: var(--muted);
+  font-size: .85rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.layers > span::before, .layers > span::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--border);
+}
+.route { color: var(--muted); }
+.route > div {
+  position: relative;
+  line-height: 60px;
+  font-size: .9rem;
+}
+.route svg { position: absolute; inset: 0; }
+.route path { stroke: currentColor; fill: none; stroke-width: 2; }
+.route[data-active=false] path { stroke-width: 1.5; stroke-dasharray: 3 3; }
+.route[data-active=true] { color: var(--plot-ink); }
+
+.graph {
+  position: relative;
+  max-width: 28rem;
+  height: 13rem;
+  margin-top: 0;
+}
+.graph path { stroke: var(--plot-alt); stroke-width: 1.5; fill: none; }
+.graph path[data-active=true] { stroke: var(--plot-ink); stroke-width: 3; }
+.graph strong, .graph button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  color: var(--fg);
+}
+.graph strong {
+  left: 50%;
+  top: 50%;
+  width: 3.5rem;
+  height: 3.5rem;
+  background: var(--bg);
+  border: 2px solid var(--plot-ink);
+  border-radius: 50%;
+  font: 650 1.05rem/1 var(--font-serif);
+}
+.graph button {
+  width: 34%;
+  max-width: 6rem;
+  height: 4.25rem;
+  cursor: pointer;
+  font: inherit;
+}
+.graph button::before {
+  content: '';
+  width: .82rem;
+  height: .82rem;
+  background: var(--bg);
+  border: 2px solid var(--plot-alt);
+  border-radius: 50%;
+}
+.graph button span { position: absolute; top: calc(50% + .8rem); }
+.graph button span[data-above=true] { top: auto; bottom: calc(50% + .8rem); }
+.graph button[aria-pressed=true] { color: var(--plot-ink); }
+.graph button[aria-pressed=true]::before, .graph strong {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--plot-ink) 14%, transparent);
+}
+.graph button[aria-pressed=true]::before { border-color: currentColor; background: currentColor; }
+.graph button:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: .18em; }
+.graph button:focus-visible { outline: 2px solid var(--plot-ink); }
+
+.timeline { padding-inline: .45rem; }
+.timeline > div { display: flex; justify-content: space-between; }
+.timeline span, .timeline svg { color: var(--plot-ink); }
+.timeline svg { display: block; overflow: visible; }
+.timeline text { fill: var(--muted); font: 500 .92rem var(--font-label); }
+.timeline text[y="68"] { font: 500 .78rem var(--font-mono, monospace); }

@@ -1,0 +1,37 @@
+---
+slug: flaggr
+title: Flaggr
+description: Evaluate feature flags in your app, then compare Web Vitals, errors and conversions by variant before expanding a rollout.
+homepage:
+  category: Feature flags
+  description: Run Flaggr’s evaluator in your browser. See how a checkout rollout changes response times, errors and conversions on mobile and desktop.
+image: /projects/flaggr.svg
+order: 6
+link: { url: "https://flaggr.dev/", outbound: true }
+technologies:
+  - { text: OpenFeature, color: "#5865c6" }
+  - { text: TypeScript, color: "#3178c6" }
+  - { text: Go, color: "#00add8" }
+---
+
+## A flag check inside the request
+
+A checkout request can depend on several flags. An extra network call for each
+one makes the customer wait. Flaggr can stream configuration changes to the
+SDK so it can evaluate eligible rules from memory. For rules that need the
+server, such as cohort membership, the client can request several flags at once.
+
+The [standalone evaluator](https://github.com/flaggr-dev/flaggr-js/tree/c388eb1c95eff7fe18bad2a1ddcb29fcedaccace/packages/evaluator)
+on this page runs locally. Select a rule to see which test visitors get the
+new checkout. Each square represents one targeting key. The benchmark uses
+the same keys on every pass.
+
+## Following a decision into the browser
+
+Flaggr records the active flag values alongside browser events. That means I
+can start with a slow interaction, find the checkout version the shopper saw
+and compare it with the original on the same device type.
+
+In the example above, the mobile group is small enough that a few failed
+orders move the conversion rate noticeably. I’d look at the JavaScript errors
+and repeat the checkout on a phone before attributing the drop to the flag.

@@ -1,0 +1,140 @@
+Flaggr local flag evaluation · 12 December 2026
+
+Go data plane · darwin/arm64 · Apple M2 Max · Go 1.27.4 · GOMAXPROCS=1
+Source revision 0584b95ba2988b01688859cab6fb48f161ee3fe3
+Package services/flaggr-api/evaluator
+
+The benchmark below calls Evaluate in a single loop with an in-memory flag and
+4,096 prebuilt visitor contexts. It skips transport, storage, analytics and
+configuration sync. Each row in the raw output reports a run mean. The chart
+uses the median of seven means. Decisions per second = 1,000,000,000 / ns per
+decision. These rates do not predict HTTP throughput or tail latency.
+
+To reproduce against that checkout, add the Go test below as evaluator/bench_test.go
+under services/flaggr-api. This measurement used a Go overlay for the same file.
+From services/flaggr-api run
+
+go test -mod=readonly ./evaluator -bench='^BenchmarkCheckout$' -benchmem -benchtime=500ms -count=7 -cpu=1
+
+Go results
+----------
+goos: darwin
+goarch: arm64
+pkg: github.com/flaggr/flaggr/services/flaggr-api/evaluator
+cpu: Apple M2 Max
+BenchmarkCheckout/EnabledDefault         	 3256353	       172.5 ns/op	         0 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/EnabledDefault         	 4723833	       135.4 ns/op	         0 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/EnabledDefault         	 4272979	       159.9 ns/op	         0 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/EnabledDefault         	 2284515	       376.7 ns/op	         0 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/EnabledDefault         	 2709525	       218.1 ns/op	         0 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/EnabledDefault         	 3329414	       168.3 ns/op	         0 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/EnabledDefault         	 4312078	       147.9 ns/op	         0 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/CountryAndPlan         	 3292125	       193.6 ns/op	      4096 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/CountryAndPlan         	 2765017	       203.1 ns/op	      4096 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/CountryAndPlan         	 3525914	       177.2 ns/op	      4096 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/CountryAndPlan         	 2892688	       196.0 ns/op	      4096 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/CountryAndPlan         	 2778627	       218.1 ns/op	      4096 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/CountryAndPlan         	 2795190	       217.4 ns/op	      4096 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/CountryAndPlan         	 2094442	       265.0 ns/op	      4096 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/CountryAndPlan5Pct     	 1874503	       314.5 ns/op	       208.0 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/CountryAndPlan5Pct     	 1287914	       480.0 ns/op	       208.0 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/CountryAndPlan5Pct     	 1423977	       385.1 ns/op	       208.0 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/CountryAndPlan5Pct     	 2173831	       326.9 ns/op	       208.0 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/CountryAndPlan5Pct     	 2156289	       273.3 ns/op	       208.0 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/CountryAndPlan5Pct     	 1860096	       399.8 ns/op	       208.0 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/CountryAndPlan5Pct     	 1000000	       555.9 ns/op	       208.0 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/Split50x50             	 1468671	       377.7 ns/op	      2048 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/Split50x50             	 2232404	       292.4 ns/op	      2048 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/Split50x50             	 1348118	       433.3 ns/op	      2048 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/Split50x50             	 1303333	       490.9 ns/op	      2048 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/Split50x50             	 1582596	       415.3 ns/op	      2048 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/Split50x50             	 1376467	       436.1 ns/op	      2048 enabled/4096	      80 B/op	       1 allocs/op
+BenchmarkCheckout/Split50x50             	 1864381	       311.7 ns/op	      2048 enabled/4096	      80 B/op	       1 allocs/op
+PASS
+ok  	github.com/flaggr/flaggr/services/flaggr-api/evaluator	18.086s
+
+Go benchmark
+------------
+package evaluator
+
+import (
+	"fmt"
+	"testing"
+)
+
+var sink *Result
+
+func BenchmarkCheckout(b *testing.B) {
+	const n = 4096
+	contexts := make([]EvalContext, n)
+	for i := range contexts {
+		contexts[i] = EvalContext{TargetingKey: fmt.Sprintf("visitor-%04d", i), Properties: map[string]any{"country": "AU", "plan": "pro"}}
+	}
+	pct := uint32(5)
+	rule := TargetingRule{
+		ID:                "au-pro",
+		Conditions:        []Condition{{Property: "country", Operator: "equals", Value: "AU"}, {Property: "plan", Operator: "equals", Value: "pro"}},
+		ConditionOperator: "and", Value: true,
+	}
+	rollout := rule
+	rollout.RolloutPercentage = &pct
+	for _, tc := range []struct {
+		name string
+		flag Flag
+	}{
+		{"EnabledDefault", Flag{Key: "checkout-v2", Enabled: true, DefaultValue: false}},
+		{"CountryAndPlan", Flag{Key: "checkout-v2", Enabled: true, DefaultValue: false, Targeting: []TargetingRule{rule}}},
+		{"CountryAndPlan5Pct", Flag{Key: "checkout-v2", Enabled: true, DefaultValue: false, Targeting: []TargetingRule{rollout}}},
+		{"Split50x50", Flag{Key: "checkout-v2", Enabled: true, DefaultValue: false, Variants: []Variant{{Name: "control", Value: false, Weight: 50}, {Name: "test", Value: true, Weight: 50}}}},
+	} {
+		b.Run(tc.name, func(b *testing.B) {
+			trues := 0
+			for i := range contexts {
+				if Evaluate(&tc.flag, &contexts[i]).Value == true {
+					trues++
+				}
+			}
+			if (tc.name == "EnabledDefault" && trues != 0) || (tc.name == "CountryAndPlan" && trues != n) || (tc.name == "CountryAndPlan5Pct" && (trues < 80 || trues > 350)) || (tc.name == "Split50x50" && (trues < 1750 || trues > 2350)) {
+				b.Fatalf("Unexpected true count: %d", trues)
+			}
+			b.ReportAllocs()
+			i := 0
+			for b.Loop() {
+				sink = Evaluate(&tc.flag, &contexts[i&(n-1)])
+				i++
+			}
+			b.ReportMetric(float64(trues), "enabled/4096")
+		})
+	}
+}
+
+Browser benchmark
+-----------------
+The optional in-page benchmark uses @flaggr/evaluator 0.3.0, the TypeScript
+evaluator, with the same four configurations and targeting keys. One warm-up
+pass and seven timed passes per configuration. Each pass processes all 4,096
+keys eight times. Browser timings vary with hardware, load and timer precision.
+
+https://github.com/flaggr-dev/flaggr-js/tree/c388eb1c95eff7fe18bad2a1ddcb29fcedaccace/packages/evaluator
+
+MIT License
+
+Copyright (c) 2024-present Flaggr Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

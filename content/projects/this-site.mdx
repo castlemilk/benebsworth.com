@@ -1,9 +1,9 @@
 ---
 slug: this-site
 title: This Site
-description: Lightweight personal site with an animated grid landing, built with Next.js
+description: A static Next.js site for my writing, interactive experiments and study notes.
 image: /projects/this-site.png
-order: 2
+order: 10
 link: { url: "https://github.com/castlemilk/benebsworth.com", outbound: true }
 technologies:
   - { text: Next.js, color: "#7c5cff" }
@@ -12,34 +12,25 @@ technologies:
   - { text: Terraform, color: "#844fba" }
 ---
 
-## Overview
+## A navigation puzzle
 
-The site you're on now: a rebuild of my personal site as a fast, fully static
-playground. The old Gatsby version is preserved at [`/archive`](/archive/) for fun;
-everything else is new.
+The [home page](/) gives each letter a cell on a grid. To spell a word,
+the next letter can go one cell right or one cell down. No two words can
+use the same cell.
 
-## Highlights
+The solver tries the longest word first. If it runs out of room for a
+shorter word, it backs up and tries another path. A seed controls the order
+of those choices, so I can reproduce a particular layout when it fails on
+a small screen.
 
-- **Generative landing**: the nav (`blog · project · about`) is laid out by a
-  seeded solver that packs each word as a monotone staircase into a responsive
-  grid, then a DFS "snake" draws the words in with a connecting trail. It's a
-  different layout every refresh.
-- **The Lab**: a small system of efficient canvas animations (orbits, flow field,
-  starfield, cyclic automaton, ripple grid), each with live, URL-shareable knobs and
-  a writeup. A tiny one rides along on the home page.
-- **Paint-reveal portrait**: the About hero shows a line drawing by default and
-  paints the real photo in as you move the cursor.
-- **Light & dark**: full theming via a shadcn token system and a small theme store that never re-renders the page.
+## A static site with moving parts
 
-## How it's built
+Next.js turns the MDX articles and project notes into HTML at build time.
+Pagefind reads the exported pages to build a search index. The
+[knowledge graph](/knowledge/) offers another way through the material,
+linking posts to related experiments and study chapters.
 
-**Next.js** (App Router, React 19) exported as **fully static** HTML/CSS/JS — no
-server, no runtime cost. Content (blog posts, projects, the about timeline) is
-**MDX** validated against **Protobuf**-defined data models, with code highlighting via
-Shiki. The animations are hand-rolled Canvas 2D on a shared harness that pauses
-off-screen and respects reduced motion: no animation library.
-
-It deploys to **Cloudflare Pages** (global edge CDN, HTTPS, per-branch preview
-deploys), with **Cloudflare** handling DNS, edge redirects and security headers;
-the DNS and zone config managed in **Terraform**. The whole thing — source, infra,
-and the generative bits — is on [GitHub](https://github.com/castlemilk/benebsworth.com).
+The [Lab](/lab/) runs its simulations in the browser. Try
+[Fourier series](/lab/fourier-series/) and watch the approximation change
+as you add terms. The article and the experiment can travel together as
+static files, with the reader’s device doing the maths.

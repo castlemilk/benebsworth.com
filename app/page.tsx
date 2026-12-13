@@ -3,7 +3,9 @@ import Link from 'next/link'
 import { GridNav } from '@/components/landing/grid-nav'
 import { LabMatrix } from '@/components/landing/lab-matrix'
 import { LAB_DEMO_EFFECTS } from '@/lib/lab/registry'
-import { getPublishedPosts } from '@/lib/content'
+import { ArrowRight } from 'lucide-react'
+import styles from '@/components/projects/projects.module.css'
+import { getAllProjects, getPublishedPosts } from '@/lib/content'
 import { ReadingEntry } from '@/components/blog/reading-entry'
 import { JsonLd, personLd, websiteLd } from '@/components/seo/json-ld'
 
@@ -29,6 +31,7 @@ export const metadata: Metadata = {
 }
 
 export default function Home() {
+  const projects = getAllProjects()
   const posts = getPublishedPosts().slice(0, 3)
   const latest = posts[0] ?? null
   return (
@@ -36,10 +39,31 @@ export default function Home() {
       <JsonLd data={[personLd, websiteLd]} />
       {/* One <main> owns the whole page so the layout's skip link lands on
           real content. GridNav is the full-viewport letter-grid hero (with the
-          theme toggle); the two entry sections below share the editorial
+          theme toggle); the entry sections below share the editorial
           heading + archive-link hierarchy so home reads as one system. */}
       <main id="main-content">
       <GridNav latest={latest ? { title: latest.title, href: `/blog/${latest.slug}/` } : null} />
+
+      <section className="latest-writing relative z-10 mx-auto w-full max-w-5xl px-4 pb-14 pt-6 sm:px-8" aria-labelledby="projects-heading">
+        <header className="latest-writing__header latest-writing__header--featured">
+          <h2 id="projects-heading" className="latest-writing__title">Selected projects</h2>
+          <Link href="/projects/" className="latest-writing__archive-link">All {projects.length} projects →</Link>
+        </header>
+        <ul className={styles.homeList}>
+          {projects.slice(0, 4).map(p => (
+            <li key={p.slug}>
+              <Link href={`/projects/${p.slug}/`} className={styles.homeEntry} aria-labelledby={`project-${p.slug}`}>
+                <div>
+                  {p.homepage && <span className={styles.category}>{p.homepage.category}</span>}
+                  <h3 id={`project-${p.slug}`}>{p.title}<ArrowRight size={18} aria-hidden /></h3>
+                  <p>{p.homepage?.description ?? p.description}</p>
+                </div>
+                <img src={p.image} className={styles.mark} alt="" width={96} height={96} loading="lazy" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {/* ── Latest writing ──────────────────────────────────────── */}
       <section className="latest-writing relative z-10 mx-auto w-full max-w-5xl px-6 pb-16 pt-12 sm:px-8" aria-labelledby="latest-writing-heading">

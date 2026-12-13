@@ -75,4 +75,8 @@
 .panel li a[aria-current] { color: var(--fg); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg)); }
 .panel li a[aria-current] span { color: var(--accent); }
 .track :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (max-width: 639px) {
+  .track { width: 1rem; }
+  .tick[data-current] { width: 11px; margin-left: -5px; }
+}
 @media print { .track { display: none; } }

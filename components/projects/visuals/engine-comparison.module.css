@@ -82,6 +82,7 @@
 .operations thead th.change { width: 19%; }
 .operations :is(td,th) { padding-block: .82rem; vertical-align: middle; }
 .operations :is(td,th):not(:last-child) { padding-right: var(--gutter); }
+.operations:not(.matched) :is(td,th):last-child { padding-right: var(--gutter); }
 .operations :is(td,th).change { text-align: right; }
 .operations thead th { color: var(--muted); font-size: 1.05rem; }
 .operations .product { gap: .5rem; font-size: 1.14rem; color: var(--fg); vertical-align: middle; }
@@ -106,7 +107,7 @@
 .matched { --gutter: clamp(.5rem, 1.6vw, 1.4rem); }
 .matched th:first-child { width: 20%; }
 .matched thead th.change { width: 13%; text-wrap: balance; }
-.matched thead th:nth-child(3) { width: 20%; }
+
 .matched thead small { font-size: .78rem; color: var(--muted); }
 .operations td:nth-of-type(2) .track > span { background: light-dark(#2479be,#65b8f7); }
 .matched td:nth-of-type(3) .track > span { background: light-dark(#7963b8,#c1afff); }
@@ -134,7 +135,6 @@
   .matched tr { grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: .65rem; }
   .matched tbody th:first-child { padding-right: 0; }
   .matched tr > :is(th, td):not(:first-child) { grid-column: span 2; }
-  .matched thead th:nth-child(3) { width: auto; }
   .matched tbody tr td.change {
     grid-column: span 3;
     text-align: left;

@@ -43,7 +43,7 @@ test('project filter survives a detail visit and browser Back, then resets', asy
   await expect(count).toHaveText(`2 of ${allTitles.length} projects`)
   await expect(page).toHaveURL(/\/projects\/?\?.*Kubernetes/i)
   const filteredUrl = page.url()
-  await list.getByRole('link', { name: 'Paprika' }).click()
+  await list.getByRole('link', { name: 'Paprika', exact: true }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Paprika')
   await page.goBack()
   await expect(page).toHaveURL(filteredUrl)
@@ -98,7 +98,7 @@ test('project comparisons keep one chart visible for keyboard and pointer input'
   }
 })
 
-test('Micropod charts use the same time scale for both milestones and cluster sizes', async ({ page }) => {
+test('Micropod gives all engines the same time scale within each operation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/projects/micropod/#engine-comparison')
   const comparison = page.getByRole('region', { name: 'Micropod vs Docker Desktop vs OrbStack' })
@@ -106,20 +106,31 @@ test('Micropod charts use the same time scale for both milestones and cluster si
   await page.evaluate(() => document.fonts.ready)
   for (const width of [1280, 761, 760, 390, 320]) {
     await page.setViewportSize({ width, height: 900 })
-    const scale: number[] = []
-    for (const name of ['1 node', '3 nodes']) {
-      const button = comparison.getByRole('button', { name })
+    for (const name of ['Docker-in-Docker', 'CI job', '1 node', '3 nodes']) {
+      const button = comparison.getByRole('button', { name, exact: true })
       await button.click()
       await expect(button).toHaveAttribute('aria-pressed', 'true')
-      const bars = await comparison.getByRole('cell').evaluateAll(cells => cells.map(cell => {
-        const bar = cell.querySelector('[aria-hidden] > span')!
-        return bar.getBoundingClientRect().width / parseFloat(cell.textContent!)
-      }))
-      expect(bars).toHaveLength(6)
-      scale.push(...bars)
+      const rows = await comparison.locator('tbody tr').evaluateAll(rows => rows.map(row =>
+        [...row.querySelectorAll('td:not([data-against])')].map(cell => {
+          const track = cell.querySelector('[aria-hidden]')!
+          return {
+            seconds: parseFloat(cell.textContent!),
+            width: track.getBoundingClientRect().width,
+            bar: track.firstElementChild!.getBoundingClientRect().width,
+          }
+        })
+      ))
+      expect(rows.length).toBeGreaterThan(0)
+      for (const row of rows) {
+        expect(row).toHaveLength(3)
+        const longest = Math.max(...row.map(cell => cell.seconds))
+        expect(row[0].width).toBeGreaterThan(0)
+        for (const cell of row) {
+          const expected = row[0].width * cell.seconds / longest
+          expect(Math.abs(cell.bar - expected), name + ' at ' + width + 'px').toBeLessThan(1)
+        }
+      }
     }
-    expect(Math.min(...scale)).toBeGreaterThan(0)
-    expect(Math.max(...scale) - Math.min(...scale), `Pixels per second at ${width}px`).toBeLessThan(.01)
   }
 })
 

@@ -48,7 +48,7 @@ const notes: Record<string, ProjectNotes> = {
     context: 'Three engines · Apple M5 Max',
     title: 'Container performance',
     visual: <EnginePerformance />,
-    comparison: <><EngineComparison /><DockerOperations /></>,
+    comparison: <><DockerOperations /><EngineComparison /></>,
     featureTitle: 'Running CI on a Mac',
     source: <a href="https://castlemilk.github.io/micropod/benchmarks/">Explore all Micropod benchmarks</a>,
     features: [

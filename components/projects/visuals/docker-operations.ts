@@ -1,24 +1,37 @@
 const archive = 'https://github.com/castlemilk/micropod/blob/7f9c1d6025d3cc8f5506980732b56e84c4334c89/docs/'
 export const engineReport = archive + 'benchmarks/2026-12-02/kind-engines'
 export const apiReport = archive + 'benchmarks/2026-12-12/wave1-wave2-docker-lifecycle-and-engine.json'
-export const qualification = archive + 'qualified-releases/v0.23.4.json'
+export const releaseNotes = 'https://github.com/castlemilk/micropod/releases/tag/v0.23.4'
 
 type Fact = [string, string]
 export const dockerFacts: [Fact, Fact, Fact] = [
   ['1.40 s', 'Docker-in-Docker · Docker Desktop 1.58 s, OrbStack 1.44 s'],
   ['25.16 s', 'First pod in CI · Docker Desktop 25.42 s, OrbStack 27.75 s'],
-  ['4.2 GiB', 'Idle node memory · Docker Desktop 6.1 GiB, OrbStack 3.1 GiB'],
+  ['635.5 ms', '10 concurrent lifecycles · Docker Desktop reference 2,620 ms'],
 ]
 
 type Suite = {
   label: string
   conditions: string
-  rows: [operation: string, detail: string, micropodMs: number, desktopMs: number][]
+  rows: [operation: string, detail: string, micropodMs: number, desktopMs: number, lowerMs?: number][]
 }
 
 // Only show operations with a Docker Desktop reference in the same report.
 // The lifecycle reference ran sleep with a two-second stop timeout.
 export const suites: Suite[] = [
+  {
+    label: 'v0.23.4 highlights',
+    conditions: 'The release notes combine Alpine 3.20 runs with different shutdown settings. Start shows the range of reported medians. The batch measures wall time for all ten containers with immediate shutdown on Micropod.',
+    rows: [
+      ['Create', 'Container metadata', 2.02, 45.2],
+      ['Start', 'Across test variants', 53.59, 69.6, 28.15],
+      ['Exec create', 'Prepare a command', 0.49, 2.5],
+      ['Exec start', 'Run the command', 4.57, 19.6],
+      ['Logs', 'Read output', 0.58, 4.6],
+      ['Remove', 'Delete the container', 2.29, 26.8],
+      ['10 concurrent lifecycles', 'Entire batch', 635.5, 2620],
+    ],
+  },
   {
     label: 'Docker API',
     conditions: 'Median of 30 calls per endpoint on Micropod, or five warm calls for disk usage. These times exclude CLI startup.',

@@ -53,7 +53,7 @@
 .operations table { width: 100%; table-layout: fixed; border-collapse: collapse; }
 .operations tr { border-bottom: 1px solid var(--border); }
 .operations th { text-align: left; font: 600 1.15rem/1.2 var(--font-label); }
-.method a, .result a, .performance p a, .product > span > span {
+.conditions a, .method a, .result a, .performance p a, .product > span > span {
   text-decoration: underline;
   text-underline-offset: .19em;
   text-decoration-thickness: 1px;
@@ -75,7 +75,7 @@
 .performance li:first-child { color: var(--accent); }
 .performance li:first-child .track > span { background: currentColor; }
 .operations .header { align-items: stretch; flex-direction: column; gap: 1.1rem; }
-.operations .header [role=group] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.operations .header [role=group] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .matched .header [role=group] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .operations button { min-width: 0; padding: .35rem .2rem; text-wrap: balance; }
 .operations th:first-child { width: 31%; }
@@ -159,6 +159,7 @@
   .operations .product svg { display: none; }
   .operations tr { column-gap: .8rem; }
   .operations td { font-size: .85rem; }
+  .operations:not(.matched) td { padding-right: 0; font-size: clamp(.73rem, 3.5vw, .85rem); }
 }
 .performance { scroll-margin-top: 15rem; }
 .performance div[role=group] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }

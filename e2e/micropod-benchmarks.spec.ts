@@ -8,6 +8,9 @@ test('Micropod identifies the measured builds and keeps Docker Desktop in every 
   await page.waitForURL('**/projects/micropod/#engine-comparison', { waitUntil: 'load' })
   const matched = page.getByRole('region', { name: 'Micropod vs Docker Desktop vs OrbStack' })
   const api = page.getByRole('region', { name: 'Everyday Docker performance' })
+  await expect(api.getByRole('button', { name: 'v0.23.4 highlights' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(api.getByRole('row', { name: /10 concurrent/ })).toContainText('635.50 ms')
+  await expect(api.getByRole('row', { name: /10 concurrent/ })).toContainText('2,620.00 ms')
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 900 })
     for (const panel of [matched, api]) {

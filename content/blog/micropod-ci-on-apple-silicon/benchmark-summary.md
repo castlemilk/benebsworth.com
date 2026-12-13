@@ -19,8 +19,14 @@ The Kubernetes medians cover 11 interleaved rounds. Docker Desktop deployed 30 r
 
 On the shared CI worker with 16 vCPUs and 47 GiB, Micropod v0.23.3 took a median 131.35 ms to create an Alpine container, start it, execute a command, read logs, stop it gracefully and remove it. A separate batch of ten concurrent lifecycles with immediate shutdown finished in 635.5 ms with zero errors.
 
-| Median time | Micropod v0.23.3 | Docker Desktop reference |
+The [Micropod v0.23.4 release notes](https://github.com/castlemilk/micropod/releases/tag/v0.23.4) put that batch alongside Docker Desktop’s 2.62 seconds. The [raw measurements](https://github.com/castlemilk/micropod/blob/v0.23.4/docs/benchmarks/2026-12-12/wave1-wave2-docker-lifecycle-and-engine.json) identify the tested engine as v0.23.3. The release summary draws on several shutdown settings, which explains the range of start times.
+
+| Operation | Micropod v0.23.3 | Docker Desktop reference |
 | --- | ---: | ---: |
+| Create a container | 2.02 ms | 45.20 ms |
+| Start a container, range of medians | 28.15–53.59 ms | 69.60 ms |
+| Start a command | 4.57 ms | 19.60 ms |
+| Ten concurrent lifecycles, wall time | 635.50 ms | 2,620.00 ms |
 | List containers | 0.40 ms | 35.20 ms |
 | Read container metadata | 0.45 ms | 1.80 ms |
 | Full disk report, warm | 139.94 ms | 9,003.10 ms |

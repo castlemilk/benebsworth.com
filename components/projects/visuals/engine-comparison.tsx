@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
 import { trials } from './engine-trials'
-import { apiReport, engineReport, qualification, suites } from './docker-operations'
+import { apiReport, engineReport, releaseNotes, suites } from './docker-operations'
 import styles from './engine-comparison.module.css'
 
 const source = '/blog/running-cuttlefish-ci-rigs-on-micropod/#running-kind-and-docker-in-docker-inside-ci-jobs'
@@ -45,8 +45,9 @@ export function DockerOperations() {
         </div>
       </div>
       <p className={styles.conditions}>
-        Micropod v0.23.3 ran on 12 December 2026 on an M5 Max with 16 vCPUs and 47 GiB of guest memory.
-        The report uses Docker Desktop measurements from a different Mac in September. It gives no Desktop version or OrbStack results for these operations.
+        The <a href={releaseNotes}>Micropod v0.23.4 release notes</a> report measurements from v0.23.3 on 12 December 2026.
+        That run used an M5 Max with 16 vCPUs and 47 GiB of guest memory. The Docker Desktop reference comes from a different Mac in September.
+        The report gives no Desktop version or OrbStack timings for these operations.
       </p>
       <div aria-live="polite" aria-atomic="true">
         <p className={styles.method} id="operation-method">{suite.conditions}</p>
@@ -59,12 +60,12 @@ export function DockerOperations() {
             </tr>
           </thead>
           <tbody>
-            {suite.rows.map(([name, detail, micropod, desktop]) => (
+            {suite.rows.map(([name, detail, micropod, desktop, lower]) => (
               <tr key={name}>
                 <th scope="row">{name}<small>{detail}</small></th>
                 {[micropod, desktop].map((value, i) => (
                   <td key={i}>
-                    {milliseconds.format(value)} ms
+                    {i === 0 && lower !== undefined && `${milliseconds.format(lower)}–`}{milliseconds.format(value)} ms
                     <span className={styles.track} aria-hidden="true">
                       <span style={{ width: `${value / Math.max(micropod, desktop) * 100}%` }} />
                     </span>
@@ -76,7 +77,7 @@ export function DockerOperations() {
         </table>
       </div>
       <div className={styles.result}>
-        <span className={styles.scale}>Shorter is faster. Each row has its own scale.</span>
+        <span className={styles.scale}>Shorter is faster. Each row has its own scale.{suite.rows.some(row => row[4] !== undefined) && ' The Start bar uses the upper median.'}</span>
         <a href={apiReport}>Docker API report · 12 Dec 2026 <ArrowUpRight aria-hidden="true" size={15} /></a>
       </div>
     </section>
@@ -181,7 +182,7 @@ export function EngineComparison() {
         <h2 id="engine-comparison">Micropod <i>vs</i> <span>Docker Desktop</span> <i>vs</i> OrbStack</h2>
         <p className={styles.method}>
           2 December 2026 · The latest three-engine run used Micropod v0.14.3 (ded6407fa), Docker Desktop v4.101.0 and OrbStack v2.2.5.
-          The newer <a href={qualification}>v0.23.4 candidate</a> has no published timings yet.
+          See the <a href="#docker-operations">v0.23.4 release benchmarks</a> for individual Docker operations.
         </p>
         <div role="group" aria-label="Choose a workload">
           {trials.map(item => (

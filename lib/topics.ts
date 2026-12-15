@@ -214,6 +214,7 @@ const BY_SLUG: Record<string, Topic> = {
   'sub-100ms-linux-vms-and-vmm-performance': TOPIC.software,
   'running-cuttlefish-ci-rigs-on-micropod': TOPIC.kubernetes,
   'flamechart-driven-micropod-optimizations': TOPIC.software,
+  'finding-an-8x-disk-stall-inside-my-own-hypervisor': TOPIC.software,
 }
 
 /**

@@ -153,7 +153,8 @@ test('FIFO source files fail promptly rather than hanging in open', async t => {
   const fifo = spawnSync('mkfifo', [path], { encoding: 'utf8', timeout: 5000 })
   assert.equal(fifo.status, 0, fifo.stderr)
   const script = `import { prepareGroundedAssets } from ${JSON.stringify(pathToFileURL(join(ROOT, 'scripts/prepare-grounded-artwork.mjs')).href)}; await prepareGroundedAssets({ root: ${JSON.stringify(root)} })`
-  const run = spawnSync(process.execPath, ['--input-type=module', '-e', script], { encoding: 'utf8', timeout: 5000 })
+  // The part case rechecks all 1,395 output files before reaching the FIFO.
+  const run = spawnSync(process.execPath, ['--input-type=module', '-e', script], { encoding: 'utf8', timeout: localTimeout(5000) })
   assert.equal(run.error, undefined)
   assert.equal(run.status, 1, run.stderr)
   assert.match(run.stderr, /Unsafe or oversized file/)

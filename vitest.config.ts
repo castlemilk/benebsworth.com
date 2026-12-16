@@ -25,6 +25,7 @@ export default defineConfig({
     // Bound file-level contention: integrity suites each scan thousands of assets.
     maxWorkers: 1,
     testTimeout: localTimeout(5_000),
+    hookTimeout: localTimeout(10_000),
     globals: true,
     // Only run app unit tests. Exclude legacy Gatsby tests and Playwright e2e
     // specs (the latter import @playwright/test and are run via `npm run e2e`).

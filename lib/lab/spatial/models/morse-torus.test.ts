@@ -372,8 +372,8 @@ describe('the triangulated torus', () => {
     }
   })
 
-  it('disagrees with the smooth prediction only inside a band ρ(1 − cos 7.5°) around a critical height', () => {
-    for (const tilt of [2, 10, 30, 60, 82, 90]) for (const ratio of [0.2, 0.4, 0.6]) {
+  it.each([2, 10, 30, 60, 82, 90])('at %i° disagrees with the smooth prediction only inside a band ρ(1 − cos 7.5°) around a critical height', (tilt) => {
+    for (const ratio of [0.2, 0.4, 0.6]) {
       const alpha = radians(tilt), mesh = torusMesh(alpha, ratio), values = criticalValues(alpha, ratio)
       const breaks = [...new Set([...mesh.heights, ...values])].sort((a, b) => a - b)
       const probes = breaks.flatMap((level, n) => n + 1 < breaks.length ? [level, (level + breaks[n + 1]) / 2] : [level])
@@ -464,25 +464,23 @@ describe('timeline and clipping', () => {
     expect(waterLevel(2, 1, 0.4)).toBe(waterLevel(1, 1, 0.4))
   })
 
-  it('cuts the mesh into wet and dry parts that tile the whole surface', () => {
-    for (const tilt of [0, 2, 30, 60, 90]) {
-      const alpha = radians(tilt), mesh = torusMesh(alpha, 0.4)
-      const whole = splitMesh(mesh, 10)
-      expect([whole.wet.length, whole.dry.length, whole.cuts.length]).toEqual([3 * 2304, 0, 0])
-      const total = surfaceArea(mesh.points, whole.wet)
-      // The inscribed mesh falls short of Pappus’s 4π²ρ by about half a percent.
-      expect(total / (4 * Math.PI ** 2 * 0.4)).toBeGreaterThan(0.99)
-      expect(total / (4 * Math.PI ** 2 * 0.4)).toBeLessThan(1)
-      for (const fraction of [0.05, 0.225, 0.4, 0.5, 0.775, 0.95]) {
-        const level = waterLevel(fraction, alpha, 0.4), split = splitMesh(mesh, level)
-        const vertices = [...mesh.points, ...split.cuts]
-        expect(surfaceArea(vertices, split.wet) + surfaceArea(vertices, split.dry)).toBeCloseTo(total, 9)
-        for (const cut of split.cuts) expect(cut[1]).toBe(level)
-        // A vertex within TIE of the level is wet by definition (see `isWetHeight`).
-        for (const k of split.wet) expect(vertices[k][1]).toBeLessThanOrEqual(level + TIE)
-        for (const k of split.dry) expect(vertices[k][1]).toBeGreaterThanOrEqual(level)
-        expect(Math.max(...split.wet, ...split.dry, 0)).toBeLessThan(vertices.length)
-      }
+  it.each([0, 2, 30, 60, 90])('cuts the mesh into wet and dry parts that tile the whole surface at %i°', (tilt) => {
+    const alpha = radians(tilt), mesh = torusMesh(alpha, 0.4)
+    const whole = splitMesh(mesh, 10)
+    expect([whole.wet.length, whole.dry.length, whole.cuts.length]).toEqual([3 * 2304, 0, 0])
+    const total = surfaceArea(mesh.points, whole.wet)
+    // The inscribed mesh falls short of Pappus’s 4π²ρ by about half a percent.
+    expect(total / (4 * Math.PI ** 2 * 0.4)).toBeGreaterThan(0.99)
+    expect(total / (4 * Math.PI ** 2 * 0.4)).toBeLessThan(1)
+    for (const fraction of [0.05, 0.225, 0.4, 0.5, 0.775, 0.95]) {
+      const level = waterLevel(fraction, alpha, 0.4), split = splitMesh(mesh, level)
+      const vertices = [...mesh.points, ...split.cuts]
+      expect(surfaceArea(vertices, split.wet) + surfaceArea(vertices, split.dry)).toBeCloseTo(total, 9)
+      for (const cut of split.cuts) expect(cut[1]).toBe(level)
+      // A vertex within TIE of the level is wet by definition (see `isWetHeight`).
+      for (const k of split.wet) expect(vertices[k][1]).toBeLessThanOrEqual(level + TIE)
+      for (const k of split.dry) expect(vertices[k][1]).toBeGreaterThanOrEqual(level)
+      expect(Math.max(...split.wet, ...split.dry, 0)).toBeLessThan(vertices.length)
     }
   })
 

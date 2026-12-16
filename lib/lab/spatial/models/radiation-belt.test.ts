@@ -404,8 +404,8 @@ describe('full orbit: Boris pusher in the dimensionless dipole', () => {
     expect(run(0.08, 2.6, 10).end).toBe('runs')
     expect(run(0.02, 2.6, 10).end).toBe('lost')
   })
-  it('never leaves the shell anywhere on the sliders, and stays inside the step budget', () => {
-    for (let shell = 1.5; shell <= 6.01; shell += 0.5) for (const degrees of [5, 20, 45, 70, 90]) for (const eta of [0.02, 0.07, 0.12]) {
+  it.each([1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6])('never leaves shell %s anywhere on the sliders, and stays inside the step budget', (shell) => {
+    for (const degrees of [5, 20, 45, 70, 90]) for (const eta of [0.02, 0.07, 0.12]) {
       const orbit = run(eta, shell, degrees)
       expect(orbit.end).not.toBe('escaped')
       expect(orbit.steps).toBeLessThanOrEqual(40_000)

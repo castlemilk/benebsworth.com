@@ -30,7 +30,8 @@ jobs:
     if: github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch'
     environment: Production
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    # Schol runs the full WebGL suite on the Linux CPU renderer, one worker at a time.
+    timeout-minutes: 125
     env:
       CI: 'true'
       NEXT_TELEMETRY_DISABLED: '1'

@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
+import { localTimeout } from './scripts/tests/local-timeout.mjs'
 
 export default defineConfig({
   plugins: [react()],
@@ -23,6 +24,7 @@ export default defineConfig({
     server: { deps: { inline: ['@schol/viewer'] } },
     // Bound file-level contention: integrity suites each scan thousands of assets.
     maxWorkers: 1,
+    testTimeout: localTimeout(5_000),
     globals: true,
     // Only run app unit tests. Exclude legacy Gatsby tests and Playwright e2e
     // specs (the latter import @playwright/test and are run via `npm run e2e`).

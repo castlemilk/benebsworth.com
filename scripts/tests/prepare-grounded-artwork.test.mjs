@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { localTimeout } from './local-timeout.mjs'
 import { spawnSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 import assert from 'node:assert/strict'
@@ -45,7 +46,7 @@ test('all original SVG bytes round-trip and packaging is deterministic with the 
  assert.deepEqual({ originalBytes, compressedBytes, encodedBytes, parts }, { originalBytes: 14181219, compressedBytes: 1114462, encodedBytes: 1486339, parts: 171 })
 })
 
-test('a fresh checkout restores all 1395 exact public bytes, dimensions and alpha sequentially', { timeout: 180000 }, async t => {
+test('a fresh checkout restores all 1395 exact public bytes, dimensions and alpha sequentially', { timeout: localTimeout(180_000) }, async t => {
  const root = await fixture(t, false)
  const report = await prepareGroundedAssets({ root })
  assert.equal(report.written, 1395); assert.equal(report.verified, 0)

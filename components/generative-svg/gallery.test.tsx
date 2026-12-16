@@ -4,6 +4,7 @@ vi.mock('@/components/theme/use-theme', () => ({ useTheme: () => ({resolvedTheme
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { renderToString } from 'react-dom/server'
+import { localTimeout } from '@/scripts/tests/local-timeout.mjs'
 import { GenerativeGallery } from './gallery'
 import { STUDIES } from '@/lib/generative-svg/model'
 import { renderStudySvg } from '@/lib/generative-svg/render'
@@ -56,7 +57,7 @@ describe('generative SVG gallery', () => {
       if (svg.includes(' stroke-width="')) expect(svg).toContain('stroke-linecap="butt"')
       expect(link.getAttribute('download')).toBe(`${study.id}.svg`)
     }
-  }, 30000)
+  }, localTimeout(30_000))
   it('does not regenerate unchanged thumbnails when tuning the selected study', () => {
     const renderSvg = vi.spyOn(svgRenderer, 'renderStudySvg')
     render(<GenerativeGallery />)

@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import React from 'react'
+vi.mock('@/components/theme/use-theme', () => ({ useTheme: () => ({resolvedTheme:'light'}) }))
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { renderToString } from 'react-dom/server'
@@ -11,7 +12,7 @@ import * as svgRenderer from '@/lib/generative-svg/render'
 const writeText = vi.fn<(_text: string) => Promise<void>>()
 const selected = () => screen.getByRole('region', { name: 'Selected study' })
 const download = () => within(selected()).getByRole('link', { name: 'Download SVG' }) as HTMLAnchorElement
-const source = () => decodeURIComponent(download().getAttribute('href')!.split(',').slice(1).join(','))
+const source = (link = download()) => decodeURIComponent(link.getAttribute('href')!.split(',').slice(1).join(','))
 const geometry = (svg: string) => [...new DOMParser().parseFromString(svg, 'image/svg+xml').querySelectorAll('polyline,polygon,circle,text,path')].map(n => ['points','cx','cy','r','x','y','d'].map(a => n.getAttribute(a)))
 // Keep each DOM journey bounded as the catalogue grows, without dropping studies.
 const studyGroups = [...new Set(STUDIES.map(s => s.category))].flatMap(category => {
@@ -39,15 +40,21 @@ describe('generative SVG gallery', () => {
     render(<GenerativeGallery />)
     fireEvent.change(screen.getByLabelText('Style preset'), { target: { value: 'technical' } })
     fireEvent.change(screen.getByLabelText('Subject'), { target: { value: category } })
-    expect(screen.getAllByRole('button', { name: /^Open / })).toHaveLength(STUDIES.filter(s => s.category === category).length)
+    const collection=within(screen.getByRole('region',{name:'The collection'}))
+    const editor=within(selected())
+    expect(collection.getAllByRole('button', { name: /^Open / })).toHaveLength(STUDIES.filter(s => s.category === category).length)
     for (const study of studies) {
-      fireEvent.click(screen.getByRole('button', { name: `Open ${study.title}` }))
-      for (const parameter of study.parameters) fireEvent.change(screen.getByLabelText(parameter.label), { target: { value: String(parameter.max) } })
-      const recipe = JSON.parse(new DOMParser().parseFromString(source(), 'image/svg+xml').querySelector('metadata')!.textContent!)
+      fireEvent.click(collection.getByRole('button', { name: `Open ${study.title}` }))
+      for (const parameter of study.parameters) fireEvent.change(editor.getByLabelText(parameter.label), { target: { value: String(parameter.max) } })
+      const link = editor.getByRole('link', { name: 'Download SVG' }) as HTMLAnchorElement
+      const svg = source(link)
+      const recipe = JSON.parse(new DOMParser().parseFromString(svg, 'image/svg+xml').querySelector('metadata')!.textContent!)
       expect(recipe.study).toBe(study.id)
       expect(recipe.parameters).toEqual(Object.fromEntries(study.parameters.map(p => [p.key, p.max])))
-      expect(source()).toContain('stroke-linecap="butt"')
-      expect(download().getAttribute('download')).toBe(`${study.id}.svg`)
+      expect(recipe.appearance.linecap).toBe('butt')
+      // Fill-only studies have no stroke caps to serialize.
+      if (svg.includes(' stroke-width="')) expect(svg).toContain('stroke-linecap="butt"')
+      expect(link.getAttribute('download')).toBe(`${study.id}.svg`)
     }
   }, 30000)
   it('does not regenerate unchanged thumbnails when tuning the selected study', () => {
@@ -123,7 +130,9 @@ describe('generative SVG gallery', () => {
     expect(screen.getAllByRole('button', { name: /^Open / })).toHaveLength(STUDIES.filter(s => s.category === 'Mathematics').length)
     fireEvent.change(screen.getByLabelText('Find a study'), { target: { value: 'prism' } })
     expect(screen.getByRole('heading', { name: 'No matching studies' })).toBeTruthy()
+    const renderSvg = vi.spyOn(svgRenderer, 'renderStudySvg')
     fireEvent.click(screen.getByRole('button', { name: 'Show all studies' }))
+    expect(renderSvg).not.toHaveBeenCalled()
     expect(document.activeElement).toBe(screen.getByLabelText('Find a study'))
     expect(screen.getAllByRole('button', { name: /^Open / })).toHaveLength(STUDIES.length)
   })
@@ -249,7 +258,9 @@ describe('generative SVG gallery', () => {
     fireEvent.change(screen.getByLabelText('Tag'), { target: { value: 'modulation' } })
     fireEvent.change(screen.getByLabelText('Subject'), { target: { value: 'Physics' } })
     expect(screen.getByRole('heading', { name: 'No matching studies' })).toBeTruthy()
+    const renderSvg = vi.spyOn(svgRenderer, 'renderStudySvg')
     fireEvent.click(screen.getByRole('button', { name: 'Show all studies' }))
+    expect(renderSvg).not.toHaveBeenCalled()
     expect(document.activeElement).toBe(screen.getByLabelText('Find a study'))
     expect((screen.getByLabelText('Tag') as HTMLSelectElement).value).toBe('')
     expect((screen.getByLabelText('Amplitude') as HTMLInputElement).value).toBe('0.4')

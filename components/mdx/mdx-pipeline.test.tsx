@@ -8,6 +8,28 @@ import { mdxComponents } from './mdx-components'
 import { technicalProseFixture } from '@/app/lab/folio-review/technical-prose-fixture'
 
 describe('production technical MDX pipeline', () => {
+  it('reserves space for a local SVG diagram without guessing dimensions for missing images', async () => {
+    const { content } = await compileMDX({
+      source: '![Energy minimum](./energy-minimum.svg)\n\n![Missing](./missing.svg)',
+      options: mdxOptions('/blog/a-twisted-loop-must-writhe'),
+    })
+    const html = renderToStaticMarkup(<>{content}</>)
+    const images = html.match(/<img\b[^>]*>/g) ?? []
+    expect(images).toHaveLength(2)
+    expect(images[0]).toContain('width="320"')
+    expect(images[0]).toContain('height="278"')
+    expect(images[1]).not.toMatch(/(?:width|height)=/)
+  })
+
+  it('keeps code comments legible on the dark code surface', async () => {
+    const { content } = await compileMDX({
+      source: '```bash\n# Keep this explanation readable\necho ok\n```',
+      options: mdxOptions(),
+    })
+    const html = renderToStaticMarkup(<>{content}</>)
+    expect(html).toMatch(/color:#9da9b7[^>]*># Keep this explanation readable/i)
+  })
+
   it('renders real GFM, slugs, highlighted code, source destinations and footnote backlinks', async () => {
     const { content } = await compileMDX({ source: technicalProseFixture, options: mdxOptions(), components: mdxComponents })
     const html = renderToStaticMarkup(<>{content}</>)

@@ -12,12 +12,12 @@ const link = 'underline decoration-fg/30 underline-offset-4 transition-colors ho
 export const metadata: Metadata = {
   title: 'Now',
   description:
-    "What Ben Ebsworth is focused on now — work, building, learning and writing.",
+    'What Ben Ebsworth is building, learning and writing about.',
   alternates: { canonical: '/now/' },
   openGraph: {
     type: 'website',
     title: 'Now · Ben Ebsworth',
-    description: "A snapshot of what I'm focused on right now — work, building, learning and writing.",
+    description: 'What I’m building, learning and writing about.',
     url: '/now/',
     siteName: 'Ben Ebsworth',
     locale: 'en_AU',
@@ -42,7 +42,7 @@ export default function NowPage() {
       '@type': 'WebPage',
       name: 'Now · Ben Ebsworth',
       url: `${SITE_URL}/now/`,
-      description: "What Ben Ebsworth is focused on right now — work, building, learning and writing.",
+      description: metadata.description,
       dateModified: NOW_UPDATED_ISO,
     },
   ]
@@ -57,10 +57,6 @@ export default function NowPage() {
 
         <header className={`${styles.hero} ${styles.notesHero}`}>
           <h1 className={styles.title}>What I&rsquo;m doing now</h1>
-          <p className={styles.intro}>
-            A snapshot of where my attention is right now. Not a status feed, just the handful of
-            things that are front-of-mind this season.
-          </p>
           <p className={styles.profileMeta}>
             Updated <time dateTime={NOW_UPDATED_ISO}>{NOW_UPDATED}</time>
           </p>
@@ -73,15 +69,13 @@ export default function NowPage() {
           </section>
         ))}
 
-        <p className={styles.notesFooter}>
-          This is a{' '}
-          <a href="https://nownownow.com/about" target="_blank" rel="noreferrer" className={link}>
-            now page
-          </a>{' '}
-          — an idea from Derek Sivers. Curious what I&rsquo;m building longer-term? See{' '}
-          <Link href="/projects/" className={link}>projects</Link>, or{' '}
-          <Link href="/uses/" className={link}>what I use</Link> to make it.
-        </p>
+        <footer className={styles.notesFooter}>
+          <p>Inspired by Derek Sivers’ <a href="https://nownownow.com/about" target="_blank" rel="noreferrer" className={link}>now page</a>.</p>
+          <nav aria-label="More about Ben">
+            <Link href="/projects/" className={link}>My projects</Link>
+            <Link href="/uses/" className={link}>What I use</Link>
+          </nav>
+        </footer>
       </main>
 
       <SiteFooter />

@@ -19,6 +19,8 @@ export default defineConfig({
     execArgv: process.allowedNodeEnvironmentFlags.has('--no-experimental-webstorage')
       ? ['--no-experimental-webstorage']
       : [],
+    // Schol ships TypeScript with a CSS side effect. Transform it just like the app.
+    server: { deps: { inline: ['@schol/viewer'] } },
     // Bound file-level contention: integrity suites each scan thousands of assets.
     maxWorkers: 1,
     globals: true,

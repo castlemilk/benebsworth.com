@@ -13,6 +13,9 @@ function require_(cond: unknown, msg: string): asserts cond {
 export type LoadedPost = BlogPost & {
   body: string
   release: boolean
+  thumbnail?: string
+  /** Short copy for Latest writing. Keep the canonical article and archive metadata intact. */
+  homepage?: Pick<BlogPost, 'title' | 'description'>
   dateModified?: string
   /** Skimmable insights for the post header + JSON-LD abstract + .md siblings. */
   takeaways?: string[]
@@ -23,7 +26,7 @@ export type LoadedPost = BlogPost & {
 }
 
 /** Minimal post shape for list/feed views — excludes the heavy `body` MDX source. */
-export type BlogPostSummary = Pick<LoadedPost, 'slug' | 'title' | 'date' | 'description' | 'tags' | 'heroImage' | 'readingTime'>
+export type BlogPostSummary = Pick<LoadedPost, 'slug' | 'title' | 'date' | 'description' | 'tags' | 'heroImage' | 'thumbnail' | 'readingTime'>
 
 /**
  * Word count over the rendered prose only — strip fenced code, JSX/component
@@ -78,9 +81,13 @@ export function getAllPosts(): LoadedPost[] {
       title: String(data.title),
       date: String(data.date),
       description: String(data.description ?? ''),
+      homepage: data.homepage?.title && data.homepage?.description
+        ? { title: String(data.homepage.title), description: String(data.homepage.description) }
+        : undefined,
       tags: (data.tags ?? (typeof data.labels === 'string'
         ? data.labels.split(',').map((t) => t.trim()).filter(Boolean)
         : data.labels) ?? []) as string[],
+      thumbnail: data.thumbnail ? String(data.thumbnail) : undefined,
       heroImage: String(data.heroImage ?? data.hero_image ?? ''),
       // Optional freshness signal. When a post is materially revised, set
       // `dateModified` in frontmatter; otherwise JSON-LD/OG fall back to `date`.

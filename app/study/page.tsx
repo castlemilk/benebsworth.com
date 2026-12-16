@@ -39,23 +39,23 @@ export default function StudyPage() {
         ]}
       />
       <SiteNav />
-      <main id="main-content" className="mx-auto w-full max-w-6xl px-6 pb-20 sm:px-8">
+      <main id="main-content" className="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-8">
         <Breadcrumb className="mb-8" items={[{ label: 'Home', href: '/' }, { label: 'Learning', href: '/learning/' }, { label: 'Machine Learning Systems' }]} />
 
         <header className="mb-6 max-w-3xl">
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{course.title}</h1>
-          <p className="mt-4 leading-relaxed text-muted-foreground">
+          <h1 className="font-serif text-4xl font-[450] tracking-tight sm:text-6xl">{course.title}</h1>
+          <p className="mt-4 font-serif text-lg leading-relaxed text-muted">
             Chapter notes, diagrams and self-tests for{' '}
             <a href={course.sourceUrl} className="underline underline-offset-4" target="_blank" rel="noreferrer">
               <em>{course.sourceTitle}</em>
             </a>{' '}
             by {course.sourceAuthor} ({course.license}).
           </p>
-          <p className="mt-4 font-mono text-xs text-muted-foreground">
+          <p className="mt-4 font-label text-base text-muted">
             <Link href="/study/concepts/" className="underline underline-offset-4 hover:text-foreground">
-              concept index
+              Concept index
             </Link>{' '}
-            · every glossary term across packets
+            · glossary terms from every chapter
           </p>
         </header>
 

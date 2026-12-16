@@ -33,6 +33,7 @@ export default function BlogPage() {
     description: p.description,
     tags: p.tags,
     heroImage: p.heroImage,
+    thumbnail: p.thumbnail,
     readingTime: p.readingTime,
   }))
 
@@ -57,7 +58,7 @@ export default function BlogPage() {
       )}
       <SiteNav />
 
-      <main id="main-content" className="folio-archive mx-auto w-full max-w-6xl px-6 pb-32 sm:px-8">
+      <main id="main-content" className="folio-archive mx-auto w-full max-w-6xl px-4 pb-20 sm:px-8">
         <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Blog' }]} />
 
         <FolioArchiveHeading />

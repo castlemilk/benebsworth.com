@@ -35,7 +35,7 @@ export default async function ConceptsPage() {
   return (
     <>
       <SiteNav />
-      <main id="main-content" className="mx-auto w-full max-w-4xl px-6 pb-20 sm:px-8">
+      <main id="main-content" className="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-8">
         <Breadcrumb
           className="mb-8"
           items={[
@@ -47,53 +47,51 @@ export default async function ConceptsPage() {
         />
 
         <header className="mb-10 max-w-3xl">
-          <div className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            learning · reference
-          </div>
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Concept index</h1>
-          <p className="mt-4 leading-relaxed text-muted-foreground">
-            Every term the packets define, across chapters: {terms.length} terms so far. Each
-            links back to the packet glossary that owns it.
+          <h1 className="font-serif text-4xl font-[450] tracking-tight sm:text-6xl">Concept index</h1>
+          <p className="mt-4 font-serif text-lg leading-relaxed text-muted">
+            {terms.length} definitions from <em>Machine Learning Systems</em>. Select a term to read it in the chapter glossary.
           </p>
         </header>
 
-        <nav aria-label="Jump to letter" className="mb-8 flex flex-wrap gap-x-3 gap-y-1 font-mono text-sm">
+        <nav aria-label="Jump to letter" className="mb-8 flex flex-wrap gap-1 border-y border-border py-2 font-label text-lg">
           {letters.map((l) => (
-            <a key={l} href={`#c-${l}`} className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+            <a key={l} href={`#c-${l}`} className="inline-grid min-h-11 min-w-10 place-items-center text-fg underline-offset-4 hover:underline">
               {l}
             </a>
           ))}
         </nav>
 
-        <dl className="space-y-8">
+        <div className="space-y-8">
           {letters.map((l) => (
-            <section key={l} id={`c-${l}`} className="scroll-mt-24">
-              <h2 className="mb-3 border-b border-border/60 pb-2 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            <section key={l} id={`c-${l}`} className="scroll-mt-[var(--article-anchor-offset)]">
+              <h2 className="mb-3 border-b border-border pb-2 font-serif text-3xl">
                 {l}
               </h2>
-              {terms
-                .filter((t) => (t.term[0]?.toUpperCase() ?? '#') === l)
-                .map((t) => (
-                  <div key={t.term} className="grid gap-1 py-2 sm:grid-cols-[14rem_1fr] sm:gap-6">
-                    <dt className="font-medium">
-                      <a
-                        href={`${chapterHref({ volumeId: t.sources[0].volume, slug: t.sources[0].slug })}#glossary`}
-                        className="underline-offset-4 hover:underline"
-                      >
-                        <span dangerouslySetInnerHTML={{ __html: t.termHtml }} />
-                      </a>
-                    </dt>
-                    <dd className="text-sm leading-relaxed text-muted-foreground">
-                      <span dangerouslySetInnerHTML={{ __html: t.defHtml }} />{' '}
-                      <span className="font-mono text-xs">
-                        {t.sources.map((s) => `${s.volume} · ${s.title}`).join(', ')}
-                      </span>
-                    </dd>
-                  </div>
-                ))}
+              <dl>
+                {terms
+                  .filter((t) => (t.term[0]?.toUpperCase() ?? '#') === l)
+                  .map((t) => (
+                    <div key={t.term} className="grid gap-1 py-3 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] sm:gap-6">
+                      <dt className="font-medium [overflow-wrap:anywhere]">
+                        <a
+                          href={`${chapterHref({ volumeId: t.sources[0].volume, slug: t.sources[0].slug })}#glossary`}
+                          className="underline-offset-4 hover:underline"
+                        >
+                          <span dangerouslySetInnerHTML={{ __html: t.termHtml }} />
+                        </a>
+                      </dt>
+                      <dd className="max-w-[68ch] text-base leading-relaxed text-muted [overflow-wrap:anywhere]">
+                        <span dangerouslySetInnerHTML={{ __html: t.defHtml }} />{' '}
+                        <span className="mt-1 block font-label text-sm">
+                          {t.sources.map((s) => `${s.volume} · ${s.title}`).join(', ')}
+                        </span>
+                      </dd>
+                    </div>
+                  ))}
+              </dl>
             </section>
           ))}
-        </dl>
+        </div>
       </main>
       <SiteFooter />
     </>

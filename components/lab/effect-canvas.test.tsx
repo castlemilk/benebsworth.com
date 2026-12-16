@@ -61,6 +61,20 @@ function mockEffect() {
 }
 
 describe('EffectCanvas measured renderer lifecycle', () => {
+  it('sizes the mini bitmap without pinning its CSS size to transformed screen pixels', () => {
+    const env = setup()
+    const { effect } = mockEffect()
+    const { container } = render(<EffectCanvas effect={effect} params={{}} quality="mini" />)
+    const canvas = container.querySelector('canvas')!
+    for (const size of [53, 79]) {
+      env.resize(size, size)
+      expect([canvas.width, canvas.height]).toEqual([size, size])
+      expect([canvas.style.width, canvas.style.height]).toEqual(['', ''])
+      expect(canvas.classList.contains('w-full')).toBe(true)
+      expect(canvas.classList.contains('h-full')).toBe(true)
+    }
+  })
+
   it('defers zero/one-pixel rendering, preserves valid bitmap on collapse and resumes latest params', () => {
     const env = setup()
     const { effect, createRenderer, step, destroy } = mockEffect()

@@ -1,0 +1,96 @@
+---
+slug: schol
+title: Schol
+description: Explore 3D anatomy, adjust spinal curves and follow the forces on your model from heel strike to push-off.
+website: /schol/
+image: /projects/schol.svg
+order: 3.5
+technologies:
+  - { text: TypeScript, color: "#3178c6" }
+  - { text: Three.js, color: "#339589" }
+  - { text: WebGL, color: "#b45c37" }
+---
+
+## Follow the load through a step
+
+[Pause a walk as the left foot takes weight](/schol/?movement=walking&impact=vertical&units=bw&forces=1&time=0.08&playing=0). Select a **Landing peak** to jump to that step. The highest force and the fastest rise can occur at different times. **Loading rate** measures the rise from 20% to 80% of the landing peak. **Foot pressure** shows where that load falls on the sole.
+
+[Compare lower-back moments with and without a spinal curve](/schol/?movement=walking&alignment=scoliosis&thoracic=45&lumbar=-21&leftLeg=15&basis=legs&impact=l5&jointLoad=frontal&forceDelta=1&time=0.14&camera=back&playing=0). **Same legs** keeps the 15 mm difference in both models. **Neutral** removes it from the reference. Drag the chart to compare the same instant, then switch to the knee or hip. **Samples CSV** saves every frame at 120 Hz. **Results CSV** saves peaks, timing and impulses.
+
+[Explore 39 walks with different S curves](/schol/forces/#effect). Choose a load at the lower back, knee or foot. Each bar compares the whole stride with a walk at the same leg lengths and no bend. **Inspect this frame in Schol** opens the instant when the two walks differ most.
+
+Open **Left vs right** to compare the two steps. Try changing the leg lengths while keeping the spinal curve fixed. **Results CSV** gives the signed gap for each measure. Positive means the left side is higher. [See how much the two steps differed in 999 recorded walks](/schol/forces/#pairs).
+
+[Compare the neutral walk with force-plate recordings](/schol/forces/). Schol follows a prescribed stride. Its estimates show how the model responds to a change in posture. They cannot predict an individual’s gait, resolve a brief heel collision or measure pressure inside a disc.
+
+## From a movement to a single structure
+
+Open **Head** and choose **Smile**. Pause as the cheeks lift, then switch to **Cutaway** to see the muscles under the skin. Try **Blink** at quarter speed to watch the lids close and reopen.
+
+## Try a condition in motion
+
+[Configure a spinal curve](/schol/?condition=scoliosis) or [adjust a shoulder blade](/schol/?condition=scapular-winging). Select the movement thumbnail in the editor, or tap **Motion** on a phone. Choose a movement and select **Apply movement**.
+
+Select the condition name above the moving model to pause and refine your settings. **Use in Motion** brings you back to the same frame. Select the movement name to try a different clip with that setup.
+
+## Compare a movement
+
+[Watch a curved spine through a stride](/schol/?movement=walking&alignment=scoliosis&thoracic=52&lumbar=-36&camera=back&preset=skeleton&lines=ll,sbl&track=ll&xray=1&time=0.42) or [follow the shoulder blade in an overhead reach](/schol/?movement=overhead-reach&alignment=scapular-winging&camera=back&preset=skeleton&lines=sbal,bfl&track=sbal&xray=1&time=0.5&delta=1). In **Motion**, switch between **Reference** and **Adjusted** to hold the same moment while changing the frame.
+
+In **Fascia chains**, choose a path and select **Solo** to trace it. Turn on **X-ray** to see hidden segments. In **Strain**, blue marks shortening and red marks lengthening. Open **Details** on a phone. Drag the chart to move through the cycle.
+
+[Compare the left and right lower back during a side bend](/schol/?movement=side-bend&time=0.79&alignment=scoliosis&camera=back&lines=sbl,ll&track=sbl&preset=skeleton&section=18&xray=1). Open **All sections** and sort by **Largest change**, or choose **Pick on model** and tap a line. The chart follows that interval on both sides. Select a peak to pause there. Expand **Path lengths (mm)** to see how far each side has lengthened or shortened since standing.
+
+Choose **Compare** to see all 11 chains on the same clock. Pick a side, then drag across a row to see what the body is doing at that moment. Choose **vs reference** to see how much the condition changes the result at that instant.
+
+Each percentage compares a path with quiet standing in the same alignment. The difference between the two percentages is shown in percentage points. If the adjusted path lengthens by 3% and the reference shortens by 2%, the difference is +5 pp.
+
+Use **120 Hz** to catch short peaks between the 1% samples. **Chart SVG** saves the plotted curves. **Section CSV** includes the two landmarks and the lengths in millimetres. **All CSV** in the cycle view saves both sides of every chain. The paths follow a single anatomy model and can cross bone near bent joints. The estimates can differ from local strain in living tissue.
+
+The strips under the chart show how much upward force each foot receives from the ground. Scrub a strip to move one frame at a time. Open **Balance** to jump to either foot’s peak or download **Balance CSV**.
+
+Select the warning count on the timeline to pause where the model exceeds a support, friction or acceleration limit. Slow playback changes the viewing speed. The calculations use the movement’s original timing.
+
+## Follow pressure through a step
+
+[Pause a walk just after heel strike](/schol/?movement=walking&camera=feet&pressure=live&time=0.12&playing=0&lines=sbl,ll&track=sbl). Play the movement and watch the dot travel from heel to toes. The ring follows the hottest region across both feet. Tap a footprint or a coloured patch under the model to pin a region. The floor ring follows that region’s peak while it carries load. Drag to rotate the view. Try [quiet standing](/schol/?movement=standing&pressure=integral&time=0.25&playing=0&camera=feet&region=inner-heel) to see how the feet carry weight through one breath.
+
+**Peak** shows the highest pressure at each point. **Exposure** adds up pressure over time, so a brief peak and a sustained load look different. Open **Compare both feet** and select a value to jump to the instant it occurred.
+
+[Compare a curved spine and unequal leg lengths with the same walk](/schol/?movement=walking&alignment=scoliosis&thoracic=45&leftLeg=15&pressure=peak&pressureDelta=1&camera=feet&region=mt3&time=0.37&playing=0&lines=sbl,ll&track=sbl). Blue shows lower pressure and red shows higher pressure than the reference at that point. The ring marks the biggest change at one point in your region. **Compare both feet** shows how the regional peaks changed, even if they occurred at different times.
+
+**Compare all chains** ranks how closely pressure in the pinned region follows each fascia path on that side. Switch on **Account for foot load** to see how much the two signals still move together after removing their linear relationship with that foot’s vertical force. Shared movement timing can explain a correlation.
+
+Open **Peak timing** to jump between the highest pressure and the longest chain in those same frames. The gap follows the shorter interval around the loop, even when a foot stays planted across the end of a stride.
+
+[Compare pressure across 75 walks](/schol/pressure/). Pick a spinal curve and vary the length of each leg. Jump to the strongest hotspot or open the two frames where the pressure centre moves furthest. Download the full comparison as a CSV.
+
+[Follow the right inner heel and Spiral Line across 75 walks](/schol/pressure/#strain-12-right-inner-heel-sl-load). Turn **Account for foot load** on and off. Some weak correlations switch sign when you remove the effect of the foot’s total vertical force. Select a square and choose **View traces in Schol** to inspect the two signals at that region’s peak.
+
+[Compare the neutral walk with recorded footprints](/schol/pressure/#reference). The report shows how much the hotspot position varies between walkers and includes a [downloadable comparison chart](/schol/pressure/pressure-reference.svg).
+
+When the pressure estimate reaches a model limit, **Review limited samples** lists the affected foot and time. Choose a row to inspect that instant. The map keeps those values and the correlation for that foot skips them.
+
+The maps estimate pressure from ground forces and a model of the sole. They cannot tell you where your own feet take the most pressure. **Map SVG** saves the current view of both soles. **Map + traces SVG** adds the pressure and fascia curves, marks the selected instant and shades samples left out of the comparison. **Cycle CSV** saves both feet and all 11 fascia chains in one file. Each chain has a column marking the frames used in its correlation. **Correlations CSV** gives both scores for all ten regions on each foot.
+
+## Layer organs
+
+[Open the heart and lungs together](/schol/?view=heart&organs=heart,lungs:55&layers=cardiovascular,visceral). In **Layers**, use the eye next to **Liver** to add it, then choose **Fit** to frame all three. Select a percentage to adjust opacity. You can bring bones, muscle or fascia back into the same view.
+
+Select an organ name to focus it. **Isolate** hides the surrounding layers and **Restore layers** brings back the combination. Watch the heart beat as the lungs expand. Pause to save that moment as a 3D model. Both motions are illustrative.
+
+## Change the frame
+
+Choose a C or S curve in [Scoliosis](/schol/?condition=scoliosis). Drag either handle sideways to bend the spine up to 90° left or right. Drag up or down to move the centre of the curve.
+
+[Try a 90° / 80° S curve at 85% strength](/schol/?condition=scoliosis&thoracic=90&lumbar=-80&strength=85&layer=bones). Move **Curve strength** from 0% to 100% to scale both bends together while keeping the two angle settings. **Sweep** shows the range of lean in each part of the model.
+
+Change one leg by 15 mm, then compare **Feet planted** and **Level pelvis** in **Full body**. Watch the hip line and the space under the shorter leg.
+
+In [Scapular winging](/schol/?condition=scapular-winging), raise the arms and compare the selected shoulder with **Reference** at the same angle. Choose a muscle, open **Path through motion** and drag the slider to inspect its attachments. **Tightness** lets you try a shorter resting length while holding the pose fixed.
+
+These studies use one atlas and simplified movement rules. Large curves reshape the atlas for illustration. The model cannot measure a clinical Cobb angle or diagnose muscle tightness from a change in path length.
+
+## Save a view
+
+Choose **Export** to save the camera view without controls. Select a structure first to take a transparent cutout or download its 3D geometry. In Conditions, **Study data** includes measurements and a link to reopen the pose. Keep the [model credits and licence terms](/schol/credits.txt) with your work.

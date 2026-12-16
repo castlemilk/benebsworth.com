@@ -43,8 +43,8 @@ describe('structured path authoring', () => {
       expect(geometryFor(example([mark])).marks).toEqual([mark])
     }
   })
-  it('adds Illustration without altering any existing subject assignments', () => {
-    expect(STUDY_CATEGORIES).toEqual(['Mathematics', 'Algorithms', 'Physics', 'Electronics', 'Distributed systems', 'Illustration'])
+  it('includes life sciences and keeps subject assignments stable when adding a study', () => {
+    expect(STUDY_CATEGORIES).toEqual(['Mathematics', 'Algorithms', 'Physics', 'Electronics', 'Distributed systems', 'Illustration', 'Biology', 'Anatomy'])
     const before = STUDIES.map(study => [study.id, study.category])
     const study = example([hole]), registry = createStudyRegistry([...STUDIES, study])
     expect(registry.studies.slice(0, STUDIES.length).map(study => [study.id, study.category])).toEqual(before)

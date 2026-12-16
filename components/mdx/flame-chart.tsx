@@ -1,6 +1,8 @@
 'use client'
 
 import React, { useMemo, useRef, useState } from 'react'
+import { Tabs, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs'
+import styles from './flame-chart.module.css'
 import flameDataRaw from './flame-chart-data.json'
 
 export type FlameNode = {
@@ -36,13 +38,13 @@ type CatStyle = {
 }
 
 const FLAME_CATS: Record<string, CatStyle> = {
-  net: { label: 'VirtioNet', fill: '#3b82f6', stroke: '#2563eb' },
-  fs: { label: 'VirtioFs', fill: '#10b981', stroke: '#059669' },
-  hvf: { label: 'HVF / vCPU', fill: '#6366f1', stroke: '#4f46e5' },
-  cache: { label: 'Caches', fill: '#d97706', stroke: '#b45309' },
-  runtime: { label: 'Lock / Mem / GC', fill: '#ef4444', stroke: '#dc2626' },
-  kernel: { label: 'Kernel / Syscall', fill: '#0ea5e9', stroke: '#0284c7' },
-  other: { label: 'Other', fill: '#64748b', stroke: '#475569' },
+  net: { label: 'VirtioNet', fill: '#225faf', stroke: '#2563eb' },
+  fs: { label: 'VirtioFs', fill: '#096b53', stroke: '#059669' },
+  hvf: { label: 'HVF / vCPU', fill: '#5348ab', stroke: '#4f46e5' },
+  cache: { label: 'Caches', fill: '#94500c', stroke: '#b45309' },
+  runtime: { label: 'Lock / Mem / GC', fill: '#ae393e', stroke: '#dc2626' },
+  kernel: { label: 'Kernel / Syscall', fill: '#19647c', stroke: '#0284c7' },
+  other: { label: 'Other', fill: '#506075', stroke: '#475569' },
 }
 
 const CAT_ORDER = ['net', 'fs', 'hvf', 'cache', 'runtime', 'kernel', 'other'] as const
@@ -81,13 +83,7 @@ function sumMatched(node: FlameNode, query: string): number {
   return total
 }
 
-function layoutFrames(
-  root: FlameNode,
-  denom: number,
-  width: number,
-  rowH: number,
-  gap: number,
-): LayoutRect[] {
+function layoutFrames(root: FlameNode, denom: number, width: number, rowH: number, gap: number): LayoutRect[] {
   const out: LayoutRect[] = []
   function walk(n: FlameNode, x: number, depth: number) {
     const w = denom > 0 ? (n.v / denom) * width : 0
@@ -107,7 +103,7 @@ function layoutFrames(
 }
 
 function shortLabel(name: string, widthPx: number): string {
-  const maxChars = Math.floor((widthPx - 10) / 6.3)
+  const maxChars = Math.floor((widthPx - 10) / 7.8)
   if (maxChars < 4) return ''
   if (name.length <= maxChars) return name
   return `${name.slice(0, maxChars - 1)}\u2026`
@@ -164,8 +160,23 @@ export function FlameChart({
   const stageRef = useRef<HTMLDivElement | null>(null)
 
   const active = resolved[profileIdx] ?? resolved[0]
-  const W = 740
-  const ROW_H = 22
+  // Lay out frames in CSS pixels. Scaling a desktop viewBox down to a phone
+  // would also shrink its labels and the rows people need to tap.
+  const [width, setWidth] = useState(640)
+  const [vertical, setVertical] = useState(false)
+  React.useEffect(() => {
+    const stage = stageRef.current
+    if (!stage || typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width <= 0) return
+      setWidth(Math.round(entry.contentRect.width))
+      // Match the container query, even for an embed in a narrow desktop column.
+      setVertical(stage.clientWidth <= 34 * parseFloat(getComputedStyle(document.documentElement).fontSize))
+    })
+    observer.observe(stage)
+    return () => observer.disconnect()
+  }, [active?.id])
+  const ROW_H = 27
   const GAP = 2
   const baselineTotal = resolved[0]?.tree.v || 1
   const profileTotal = active?.tree.v || 1
@@ -186,10 +197,20 @@ export function FlameChart({
   const curDepth = root ? Math.max(maxDepth, maxDepthOf(root, 0)) : maxDepth
   const svgH = (curDepth + 1) * (ROW_H + GAP) + 6
 
-  const rects = useMemo(
-    () => (root ? layoutFrames(root, denom, W, ROW_H, GAP) : []),
-    [root, denom],
-  )
+  const rects = useMemo(() => (root ? layoutFrames(root, denom, width, ROW_H, GAP) : []), [root, denom, width])
+
+  const trimmedQuery = query.trim().toLowerCase()
+  // Include tiny frames omitted from the plot so keyboard and touch users
+  // can inspect every call, even when the frame would be under one pixel.
+  const calls = useMemo(() => {
+    const rows: FlameNode[] = []
+    function add(node: FlameNode) {
+      if (!trimmedQuery || node.n.toLowerCase().includes(trimmedQuery)) rows.push(node)
+      node.k?.forEach(add)
+    }
+    if (active) add(active.tree)
+    return rows
+  }, [active, trimmedQuery])
 
   const presentCats = useMemo(() => {
     const s = new Set<string>()
@@ -197,12 +218,11 @@ export function FlameChart({
     return CAT_ORDER.filter((c) => s.has(c))
   }, [resolved])
 
-  const trimmedQuery = query.trim().toLowerCase()
   const matchedPct = useMemo(() => {
-    if (!trimmedQuery || !root) return null
-    const mv = sumMatched(root, trimmedQuery)
+    if (!trimmedQuery || !active) return null
+    const mv = sumMatched(active.tree, trimmedQuery)
     return ((mv / profileTotal) * 100).toFixed(1)
-  }, [root, trimmedQuery, profileTotal])
+  }, [active, trimmedQuery, profileTotal])
 
   if (!active || !root) return null
 
@@ -210,7 +230,7 @@ export function FlameChart({
     if (!tip) return null
     const stageW = stageRef.current?.clientWidth ?? 640
     const stageH = stageRef.current?.clientHeight ?? 240
-    const estW = 268
+    const estW = Math.min(268, stageW - 20)
     const estH = zoomNode ? 132 : 112
     const px = tip.anchorX * stageW
     const py = tip.anchorY * stageH
@@ -223,23 +243,20 @@ export function FlameChart({
     const pctTotal = ((n.v / profileTotal) * 100).toFixed(1)
     const selfVal = n.s ?? 0
     const selfPct = ((selfVal / profileTotal) * 100).toFixed(1)
-    const badgeCls =
-      n.c === 'runtime'
-        ? 'bg-[#f87171]/20 text-[#fca5a5]'
-        : 'bg-[#00e0b8]/20 text-[#5ff7d9]'
+    const badgeCls = n.c === 'runtime' ? 'bg-[#f87171]/20 text-[#fca5a5]' : 'bg-[#00e0b8]/20 text-[#5ff7d9]'
 
     return (
       <div
         role="status"
         aria-live="polite"
-        className="pointer-events-none absolute top-0 left-0 z-20 w-[268px] rounded-xl border border-white/15 bg-[#121218]/95 px-3 py-2.5 text-[#ececf0] shadow-2xl backdrop-blur-md transition-transform duration-100"
+        className="pointer-events-none absolute top-0 left-0 z-20 w-[268px] max-w-[calc(100%-20px)] rounded-xl border border-white/15 bg-[#121218]/95 px-3 py-2.5 text-[#ececf0] shadow-2xl backdrop-blur-md transition-transform duration-100"
         style={{ transform: `translate3d(${Math.round(left)}px, ${Math.round(top)}px, 0)` }}
       >
         <div className="flex items-start justify-between gap-2">
-          <span className="break-all font-mono text-[0.7rem] font-semibold leading-snug text-white">
-            {n.n}
-          </span>
-          <span className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[0.62rem] font-semibold tabular-nums ${badgeCls}`}>
+          <span className="break-all font-mono text-[0.7rem] font-semibold leading-snug text-white">{n.n}</span>
+          <span
+            className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[0.62rem] font-semibold tabular-nums ${badgeCls}`}
+          >
             {pctTotal}%
           </span>
         </div>
@@ -277,65 +294,25 @@ export function FlameChart({
     )
   }
 
-  return (
-    <figure className="not-prose my-10 overflow-visible rounded-2xl border border-[var(--color-border)] bg-surface">
-      <figcaption className="flex flex-wrap items-center justify-between gap-3 rounded-t-2xl border-b border-[var(--color-border)] bg-surface-2/50 px-4 py-3 sm:px-5">
-        <div className="min-w-0">
-          <div className="font-display text-sm font-semibold leading-snug text-fg">{title}</div>
-          {subtitle && <div className="mt-0.5 font-sans text-xs leading-snug text-muted">{subtitle}</div>}
-        </div>
-        {resolved.length > 1 && (
-          <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Profile snapshots">
-            {resolved.map((p, idx) => {
-              const isSelected = idx === profileIdx
-              const badgeCls =
-                p.badgeTone === 'win'
-                  ? 'bg-[#34d399]/18 text-[#10b981]'
-                  : p.badgeTone === 'warn'
-                    ? 'bg-[#f87171]/18 text-[#ef4444]'
-                    : 'bg-surface-2 text-muted'
-              return (
-                <button
-                  key={p.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => {
-                    setProfileIdx(idx)
-                    setZoomNode(null)
-                    setTip(null)
-                  }}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[0.68rem] transition-all ${
-                    isSelected
-                      ? 'border-[var(--color-blog)] bg-[var(--color-blog)]/12 font-semibold text-fg'
-                      : 'border-[var(--color-border)] bg-surface text-fg/75 hover:border-[var(--color-muted)] hover:text-fg'
-                  }`}
-                >
-                  <span>{p.label}</span>
-                  {p.badge && (
-                    <span className={`rounded-full px-1.5 py-0.5 text-[0.6rem] font-semibold tabular-nums ${badgeCls}`}>
-                      {p.badge}
-                    </span>
-                  )}
-                </button>
-              )
-            })}
-          </div>
-        )}
-      </figcaption>
-
+  const panel = (
+    <>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border)] bg-surface px-4 py-2 sm:px-5">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={searchPlaceholder}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              setZoomNode(null)
+              setTip(null)
+            }}
+            placeholder="Filter frames"
+            title={searchPlaceholder}
             aria-label="Filter flamechart frames"
-            className="w-60 max-w-full rounded-lg border border-[var(--color-border)] bg-surface-2/60 px-2.5 py-1 font-mono text-[0.72rem] text-fg placeholder:text-muted focus:border-[var(--color-blog)] focus:outline-none"
+            className="min-h-11 w-60 max-w-full rounded-md border border-[var(--color-border)] bg-surface-2/60 px-2.5 py-1 font-sans text-base text-fg placeholder:text-muted focus:border-[var(--color-blog)] focus:outline-none"
           />
           {matchedPct !== null && (
-            <span className="rounded-full bg-[var(--color-blog)]/15 px-2.5 py-0.5 font-mono text-[0.66rem] font-semibold tabular-nums text-fg">
+            <span className="rounded-full bg-[var(--color-blog)]/15 px-2.5 py-0.5 font-sans text-sm font-semibold tabular-nums text-fg">
               Matched: {matchedPct}%
             </span>
           )}
@@ -346,7 +323,7 @@ export function FlameChart({
                 setZoomNode(null)
                 setTip(null)
               }}
-              className="rounded-lg border border-[var(--color-blog)] bg-[var(--color-blog)]/12 px-2.5 py-1 font-mono text-[0.68rem] font-medium text-fg transition-colors hover:bg-[var(--color-blog)]/20"
+              className="min-h-11 rounded-md border border-[var(--color-blog)] bg-[var(--color-blog)]/12 px-2.5 py-1 font-sans text-sm font-medium text-fg transition-colors hover:bg-[var(--color-blog)]/20"
             >
               Reset zoom
             </button>
@@ -364,7 +341,7 @@ export function FlameChart({
                 setTip(null)
               }}
               title="Scale total bar width relative to baseline total CPU samples"
-              className={`rounded-lg border px-2.5 py-1 font-mono text-[0.68rem] transition-colors ${
+              className={`min-h-11 rounded-md border px-2.5 py-1 font-sans text-sm transition-colors ${
                 proportional
                   ? 'border-[var(--color-blog)] bg-[var(--color-blog)]/12 font-semibold text-fg'
                   : 'border-[var(--color-border)] bg-surface-2/50 text-fg/80 hover:border-[var(--color-muted)]'
@@ -373,30 +350,27 @@ export function FlameChart({
               {proportional ? 'Scale: Proportional CPU' : 'Scale: Fill 100%'}
             </button>
           )}
-          <span className="font-mono text-[0.68rem] tabular-nums text-muted">
+          <span className="font-sans text-sm tabular-nums text-muted">
             {zoomNode ? `Zoom ${((root.v / profileTotal) * 100).toFixed(1)}% of ` : ''}
-            {profileTotal.toLocaleString('en-US')} {active.unit}
-            {active.metric ? ` \u00b7 ${active.metric}` : ''}
+            {active.metric ?? `${profileTotal.toLocaleString('en-US')} ${active.unit}`}
           </span>
         </div>
       </div>
 
-      <div
-        ref={stageRef}
-        className="relative px-3 py-3 sm:px-4"
-        onPointerLeave={() => setTip(null)}
-      >
+      <div ref={stageRef} className="relative px-3 py-3 sm:px-4" onPointerLeave={() => setTip(null)}>
         <svg
-          viewBox={`0 0 ${W} ${svgH}`}
+          viewBox={`0 0 ${width} ${svgH}`}
+          height={svgH}
+          preserveAspectRatio="none"
           role="img"
           aria-label={title}
-          className="block h-auto w-full select-none"
+          className="block w-full select-none"
         >
           {proportional && !zoomNode && profileTotal < denom && (
             <rect
               x={0}
               y={0}
-              width={W}
+              width={width}
               height={ROW_H}
               rx={3}
               fill="var(--color-surface-2, rgba(128,128,128,0.12))"
@@ -419,7 +393,7 @@ export function FlameChart({
                 onPointerEnter={() =>
                   setTip({
                     node: n,
-                    anchorX: (it.x + it.w / 2) / W,
+                    anchorX: (it.x + it.w / 2) / width,
                     anchorY: (it.y + ROW_H / 2) / svgH,
                   })
                 }
@@ -442,7 +416,7 @@ export function FlameChart({
                   <text
                     x={(it.x + 5).toFixed(1)}
                     y={it.y + ROW_H / 2 + 3.5}
-                    className="pointer-events-none fill-white font-mono text-[10.5px] font-medium"
+                    className="pointer-events-none fill-white font-mono text-[12px] font-medium"
                   >
                     {lbl}
                   </text>
@@ -457,19 +431,97 @@ export function FlameChart({
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-border)] bg-surface px-4 py-2 sm:px-5">
         <div className="flex flex-wrap items-center gap-3">
           {presentCats.map((key) => (
-            <span key={key} className="inline-flex items-center gap-1.5 font-mono text-[0.66rem] text-muted">
+            <span key={key} className="inline-flex items-center gap-1.5 font-sans text-xs text-muted">
               <span className="h-2 w-2 rounded-[2px]" style={{ background: FLAME_CATS[key].fill }} />
               {FLAME_CATS[key].label}
             </span>
           ))}
         </div>
-        <span className="font-mono text-[0.65rem] text-muted">
-          Click any frame to zoom &middot; hover for self &amp; inclusive %
-        </span>
+        <span className="font-sans text-xs text-muted">Choose a frame to zoom in.</span>
       </div>
 
+      <details className={styles.values}>
+        <summary>
+          Frame values · {calls.length} {calls.length === 1 ? 'frame' : 'frames'} ({active.unit})
+        </summary>
+        <div>
+          <table aria-label={`Frame values in ${active.unit}`}>
+            <thead>
+              <tr>
+                <th scope="col">Frame</th>
+                <th scope="col">Total</th>
+                <th scope="col">Self</th>
+              </tr>
+            </thead>
+            <tbody>
+              {calls.length === 0 && (
+                <tr>
+                  <td colSpan={3}>No frames match this filter.</td>
+                </tr>
+              )}
+              {calls.map((call, i) => (
+                <tr key={`${call.n}-${i}`}>
+                  <th scope="row">
+                    <button
+                      type="button"
+                      aria-pressed={call === root}
+                      onClick={() => {
+                        setZoomNode(call === root || call === active.tree ? null : call)
+                        setTip(null)
+                      }}
+                    >
+                      {call.n}
+                    </button>
+                  </th>
+                  <td>{call.v.toLocaleString('en-US')}</td>
+                  <td>{(call.s ?? 0).toLocaleString('en-US')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </>
+  )
+
+  return (
+    <figure className={`not-prose ${styles.chart}`}>
+      <figcaption>
+        <div className={styles.title}>{title}</div>
+        {subtitle && <div className={styles.subtitle}>{subtitle}</div>}
+      </figcaption>
+      {resolved.length === 1 ? (
+        panel
+      ) : (
+        <Tabs
+          orientation={vertical ? 'vertical' : 'horizontal'}
+          value={active.id}
+          onValueChange={(id) => {
+            const next = resolved.findIndex((profile) => profile.id === id)
+            if (next < 0) return
+            setProfileIdx(next)
+            setZoomNode(null)
+            setTip(null)
+          }}
+        >
+          <TabsList className={styles.snapshots} aria-label="Profile snapshots">
+            {resolved.map((profile) => (
+              <TabsTab key={profile.id} value={profile.id} className={styles.snapshot}>
+                <span>{profile.label}</span>
+                {profile.badge && <strong data-tone={profile.badgeTone}>{profile.badge}</strong>}
+              </TabsTab>
+            ))}
+          </TabsList>
+          {resolved.map((profile) => (
+            <TabsPanel key={profile.id} value={profile.id}>
+              {profile === active && panel}
+            </TabsPanel>
+          ))}
+        </Tabs>
+      )}
+
       {footer && (
-        <div className="rounded-b-2xl border-t border-[var(--color-border)] bg-surface-2/35 px-4 py-2.5 font-mono text-[0.68rem] leading-relaxed text-muted sm:px-5">
+        <div className="border-t border-[var(--color-border)] px-4 py-3 font-sans text-sm leading-relaxed text-muted sm:px-5">
           {footer}
         </div>
       )}

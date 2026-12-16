@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useScrollMap } from '@/components/site/use-scroll-map'
 import type { TocItem } from './toc-nav'
 
 /**
@@ -16,59 +17,14 @@ import type { TocItem } from './toc-nav'
  * labels are mirrors (tabIndex -1), not a second tab stop per heading.
  */
 export function MicroScroller({ items }: { items: TocItem[] }) {
-  const trackRef = useRef<HTMLDivElement>(null)
+  const { trackRef, geom, scrollY } = useScrollMap(items)
   const downRef = useRef<{ x: number; y: number; grab: number; touch: boolean; scrolled: boolean; rect: DOMRect } | null>(null)
   // A touch tap that pins the panel still emits a compatibility click, and
   // Chromium's fat-finger targeting may retarget it onto a nearby label <a> —
   // which would jump instead of open. Swallow any click for a beat after pin.
   const suppressClickUntil = useRef(0)
-  const [geom, setGeom] = useState<{ docH: number; vh: number; trackH: number; tops: (number | null)[] } | null>(null)
-  const [scrollY, setScrollY] = useState(0)
   const [dragging, setDragging] = useState(false)
   const [pinned, setPinned] = useState(false)
-
-  const measure = useCallback(() => {
-    const track = trackRef.current
-    if (!track) return
-    setGeom({
-      docH: Math.max(1, document.documentElement.scrollHeight),
-      vh: window.innerHeight,
-      trackH: track.getBoundingClientRect().height,
-      tops: items.map((i) => {
-        const el = document.getElementById(i.id)
-        return el ? el.getBoundingClientRect().top + window.scrollY : null
-      }),
-    })
-  }, [items])
-
-  // Heading offsets shift as images/charts/fonts lay out — re-measure whenever
-  // the document body resizes, plus the usual viewport events.
-  useEffect(() => {
-    measure()
-    const ro = new ResizeObserver(measure)
-    ro.observe(document.body)
-    window.addEventListener('resize', measure)
-    window.addEventListener('load', measure)
-    return () => {
-      ro.disconnect()
-      window.removeEventListener('resize', measure)
-      window.removeEventListener('load', measure)
-    }
-  }, [measure])
-
-  useEffect(() => {
-    let raf = 0
-    const onScroll = () => {
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => setScrollY(window.scrollY))
-    }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', onScroll)
-    }
-  }, [])
 
   // Unpin on outside tap or Escape while the touch-pinned panel is open.
   useEffect(() => {

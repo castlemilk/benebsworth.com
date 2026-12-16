@@ -39,7 +39,7 @@ function LabCardLink({ e }: { e: LabEntry }) {
       className="lab-experiment-card group min-w-0 rounded-2xl border border-[var(--color-border)] bg-surface p-4 transition hover:border-[var(--color-muted)]"
     >
       <LabCard slug={e.slug} />
-      <div className="mt-4 flex items-start justify-between gap-3">
+      <div className="mt-4 flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
         <h3 className="type-h3">{e.title}</h3>
         <span
           className="accent-ink mt-0.5 inline-flex items-center gap-1.5 shrink-0 rounded-full border px-2 py-0.5 font-label text-[0.75rem] font-semibold uppercase tracking-[0.06em]"

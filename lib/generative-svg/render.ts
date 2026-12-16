@@ -68,7 +68,9 @@ export function geometryMarkup(geometry: Geometry, options: Partial<Appearance> 
           case 'Z': return 'Z'
         }
       }).join(' ')
-      const paint = mark.paint === 'stroke' ? attributes : `fill="${color}" fill-rule="evenodd" stroke="none"${mark.role === 'guide' ? ` fill-opacity="${number(appearance.guideOpacity)}"` : ''}`
+      const tone = mark.paint === 'fill' && mark.tone ? (mark.tone === 'wash' ? 0.13 : 0.35) : 1
+      const opacity = tone * (mark.role === 'guide' ? appearance.guideOpacity : 1)
+      const paint = mark.paint === 'stroke' ? attributes : `fill="${color}" fill-rule="evenodd" stroke="none"${mark.role === 'guide' || tone < 1 ? ` fill-opacity="${number(opacity)}"` : ''}`
       return `<path d="${d}" ${paint}/>`
     }
     if (mark.kind === 'circle') return `<circle cx="${number(mark.center[0])}" cy="${number(mark.center[1])}" r="${number(mark.radius)}" ${attributes}/>`

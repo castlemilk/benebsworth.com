@@ -15,7 +15,8 @@ describe('site search modal', () => {
   it('escapes the filtered header and invokes the browser top layer', () => {
     const view = render(<header style={{ backdropFilter:'blur(4px)' }}><SiteSearch /></header>)
     const trigger = screen.getByRole('button', { name:'Search the site' })
-    trigger.focus()
+    // A pointer click in WebKit does not move focus to the button first.
+    expect(document.activeElement).not.toBe(trigger)
     fireEvent.click(trigger)
     const dialog = screen.getByRole('dialog', { name:'Search' })
     expect(dialog.parentElement).toBe(document.body)
@@ -47,7 +48,7 @@ describe('site search modal', () => {
     document.body.style.overflow = 'clip'
     const view = render(<SiteSearch />)
     fireEvent.click(screen.getByRole('button', { name:'Search the site' }))
-    fireEvent.click(screen.getByRole('heading', { name:'Find a note or asset' }))
+    fireEvent.click(screen.getByRole('heading', { name:'Search the site' }))
     expect(screen.getByRole('dialog')).toBeTruthy()
     view.unmount()
     expect(document.body.style.overflow).toBe('clip')

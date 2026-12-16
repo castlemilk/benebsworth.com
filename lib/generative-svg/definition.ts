@@ -18,7 +18,7 @@ type StrokeStyle = { emphasis?: boolean; stroke?: 'fine' }
 /** Fill contours are explicitly closed and use even-odd holes, never background-colored paint. */
 export type PathMark = { kind: 'path'; commands: readonly PathCommand[]; role: InkRole } & (
   | ({ paint: 'stroke' } & StrokeStyle)
-  | { paint: 'fill'; emphasis?: never; stroke?: never })
+  | { paint: 'fill'; tone?: 'wash' | 'shade'; emphasis?: never; stroke?: never })
 export type Mark = PathMark | (StrokeStyle & (
   | { kind: 'line'; points: readonly Point[]; role: InkRole; closed?: boolean }
   | { kind: 'circle'; center: Point; radius: number; role: InkRole }
@@ -51,7 +51,7 @@ export interface Parameter { key: string; label: string; min: number; max: numbe
 export interface Study {
   id: string
   title: string
-  category: 'Mathematics' | 'Algorithms' | 'Physics' | 'Electronics' | 'Distributed systems' | 'Illustration'
+  category: 'Mathematics' | 'Algorithms' | 'Physics' | 'Electronics' | 'Distributed systems' | 'Illustration' | 'Biology' | 'Anatomy'
   provenance: 'math-derived' | 'topology' | 'illustrative' | 'simulated'
   description: string
   basis: string

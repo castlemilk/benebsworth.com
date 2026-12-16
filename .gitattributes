@@ -1,0 +1,4 @@
+# Preserve the byte layout of the viewer assets and exported force measurements.
+public/schol/models/**/*.bin binary
+public/schol/models/*.glb binary
+public/schol/forces/*.csv -text whitespace=cr-at-eol

@@ -2,10 +2,11 @@ import { pathPoints, type PathMark } from './definition'
 
 /** A deliberately small path language, validated even at the direct markup entry point. */
 export function validatePathMark(mark: PathMark): void {
-  const fields = ['kind', 'commands', 'role', 'paint', ...(mark.paint === 'stroke' ? ['emphasis', 'stroke'] : [])]
+  const fields = ['kind', 'commands', 'role', 'paint', ...(mark.paint === 'stroke' ? ['emphasis', 'stroke'] : ['tone'])]
   if (mark.kind !== 'path' || Object.keys(mark).some(key => !fields.includes(key))
     || !['ink', 'accent', 'guide'].includes(mark.role)
     || !['stroke', 'fill'].includes(mark.paint)
+    || mark.paint === 'fill' && mark.tone !== undefined && !['wash','shade'].includes(mark.tone)
     || mark.stroke !== undefined && mark.stroke !== 'fine'
     || mark.emphasis !== undefined && typeof mark.emphasis !== 'boolean') throw new Error('Invalid path paint')
   if (!Array.isArray(mark.commands) || mark.commands.length === 0) throw new Error('Invalid path commands')

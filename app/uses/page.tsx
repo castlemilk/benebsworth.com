@@ -12,12 +12,12 @@ const link = 'underline decoration-fg/30 underline-offset-4 transition-colors ho
 export const metadata: Metadata = {
   title: 'Uses',
   description:
-    'The tools, languages, platform stack and machine Ben Ebsworth uses — plus a colophon of exactly how this site is built and deployed.',
+    'The languages, infrastructure and AI tools Ben Ebsworth uses, including how he builds and deploys this site.',
   alternates: { canonical: '/uses/' },
   openGraph: {
     type: 'website',
     title: 'Uses · Ben Ebsworth',
-    description: 'The languages, platform stack, AI toolchain and machine behind the work — and how this site is built.',
+    description: 'My everyday tools and how I build and deploy this site.',
     url: '/uses/',
     siteName: 'Ben Ebsworth',
     locale: 'en_AU',
@@ -41,7 +41,7 @@ export default function UsesPage() {
       '@type': 'WebPage',
       name: 'Uses · Ben Ebsworth',
       url: `${SITE_URL}/uses/`,
-      description: 'The tools, languages, platform stack and machine Ben Ebsworth uses, and how this site is built.',
+      description: metadata.description,
     },
   ]
 
@@ -56,8 +56,7 @@ export default function UsesPage() {
         <header className={`${styles.hero} ${styles.notesHero}`}>
           <h1 className={styles.title}>What I use</h1>
           <p className={styles.intro}>
-            The languages, platform stack and AI toolchain behind the work — and, at the bottom, a
-            colophon of exactly how this site is built and shipped.
+            My everyday tools, plus a colophon of exactly how this site is built and shipped.
           </p>
           <nav aria-label="Uses sections" className={styles.jumpLinks}>
             {USES.map((group) => <a key={group.id} href={`#${group.id}`}>{group.group}</a>)}
@@ -78,12 +77,13 @@ export default function UsesPage() {
           </section>
         ))}
 
-        <p className={styles.notesFooter}>
-          Inspired by{' '}
-          <a href="https://uses.tech" target="_blank" rel="noreferrer" className={link}>uses.tech</a>. For
-          what I&rsquo;m focused on right now, see <Link href="/now/" className={link}>/now</Link>; for the
-          things I&rsquo;ve built with all this, <Link href="/projects/" className={link}>projects</Link>.
-        </p>
+        <footer className={styles.notesFooter}>
+          <p>Inspired by <a href="https://uses.tech" target="_blank" rel="noreferrer" className={link}>uses.tech</a>.</p>
+          <nav aria-label="More about Ben">
+            <Link href="/projects/" className={link}>My projects</Link>
+            <Link href="/now/" className={link}>What I’m doing now</Link>
+          </nav>
+        </footer>
       </main>
 
       <SiteFooter />

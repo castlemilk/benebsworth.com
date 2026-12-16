@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import fs from 'node:fs'
 import path from 'node:path'
+import { ArticleScroller } from '@/components/blog/article-scroller'
 import { SiteNav } from '@/components/site/site-nav'
 import { SiteFooter } from '@/components/site/site-footer'
 import { Breadcrumb } from '@/components/site/breadcrumb'
@@ -114,6 +115,7 @@ export default async function LabEffectPage({ params }: { params: Promise<{ slug
     <>
       <JsonLd data={[breadcrumb, appLd]} />
       <SiteNav />
+      {body && <ArticleScroller />}
       <main id="main-content" className="lab-notebook lab-detail mx-auto w-full max-w-6xl px-6 pb-16 sm:px-8">
         <Breadcrumb className="mb-10"
           items={[

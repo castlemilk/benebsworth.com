@@ -47,3 +47,60 @@
 :global(.folio-reading-page) .related :where(li,a) { min-width: 0; }
 :global(.folio-reading-page) .related :global(.accent-ink) { max-width: 100%; overflow-wrap: anywhere; }
 :global(.folio-reading-page) .related > div:first-child { flex-wrap: wrap; gap: .75rem; }
+
+.link { display: block; color: inherit; text-decoration: none; }
+.link:is(:hover,:focus-visible) > .entry { background: transparent; }
+.link:is(:hover,:focus-visible) h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+.link .entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(10rem, 18vw, 13rem);
+  grid-template-areas: 'meta art' 'title art' 'deck art';
+  align-content: center;
+  column-gap: clamp(2rem, 6vw, 5rem);
+  row-gap: .6rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0;
+  border-top: 0;
+}
+.link .feature {
+  grid-template-areas: 'art meta' 'art title' 'art deck';
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  column-gap: clamp(2rem, 4vw, 3.5rem);
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+.entry .meta {
+  grid-area: meta;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: end;
+  gap: .5rem 1rem;
+  color: var(--muted);
+  font: 500 .94rem/1.35 var(--font-label);
+}
+.latest { color: var(--folio-handwriting); font-weight: 600; }
+.entry.row h2, .entry.feature h2 {
+  grid-area: title;
+  margin: 0;
+  align-self: center;
+  text-wrap: pretty;
+  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+}
+.entry.feature h2 { font-size: clamp(1.9rem, 3.2vw, 3.1rem); line-height: 1.08; }
+.link .entry p {
+  grid-area: deck;
+  margin: 0;
+  max-width: 66ch;
+  font-size: clamp(1.04rem, 1.4vw, 1.15rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+  color: var(--muted);
+}
+.art, .symbol { grid-area: art; place-self: center; }
+.art { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; }
+@media (max-width: 760px) {
+  .link .feature { grid-template-areas: 'art' 'meta' 'title' 'deck'; grid-template-columns: 1fr; gap: .85rem; }
+  .link .row { grid-template-columns: minmax(0, 1fr) 25%; grid-template-areas: 'meta meta' 'title art' 'deck deck'; column-gap: 1rem; }
+  .link .row:not(:has(.art)) { grid-template-columns: 1fr; grid-template-areas: 'meta' 'title' 'deck'; }
+  .row .art { aspect-ratio: 4/3; align-self: start; }
+  .entry .meta { gap: .4rem .75rem; font-size: .875rem; }
+}

@@ -1,0 +1,148 @@
+.intro {
+  position: relative;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 5rem 2rem 1.5rem;
+  display: grid;
+  grid-template-columns: 0.91fr 1.09fr;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+  min-height: clamp(35rem, 74svh, 46rem);
+}
+.contents {
+  position: absolute;
+  inset: 0 2rem auto;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 4rem;
+  border-bottom: 1px solid var(--border);
+}
+.contents nav {
+  margin-right: auto;
+  display: flex;
+  gap: clamp(0.8rem, 3vw, 2.4rem);
+}
+.contents a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.5rem;
+  font: 480 1.1rem/1.3 var(--font-serif);
+}
+.contents a span {
+  font: 540 0.92rem/1 var(--font-label);
+  color: var(--editorial-search-focus);
+  font-variant-numeric: tabular-nums;
+}
+.contents a:is(:hover, :focus-visible) {
+  color: var(--editorial-search-focus);
+}
+.contents :is(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.intro h1 {
+  font: 450 clamp(4.5rem, 7.8vw, 6.75rem)/0.98 var(--font-serif);
+  letter-spacing: -0.055em;
+  max-width: 8ch;
+}
+.intro p {
+  margin-top: 1.5rem;
+  font: 400 clamp(1.15rem, 1.75vw, 1.45rem)/1.5 var(--font-serif);
+  color: var(--muted);
+  max-width: 32ch;
+  text-wrap: pretty;
+}
+.shuffle:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 4px;
+}
+.figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  min-width: 0;
+}
+.diagram {
+  width: min(100%, 36.75rem, 90svh);
+  aspect-ratio: 6 / 5;
+}
+@media (max-width: 559px) {
+  .diagram {
+    width: min(100%, 24rem, 62.5svh);
+    aspect-ratio: 5 / 6;
+  }
+}
+.shuffle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  font: 500 0.95rem/1.4 var(--font-label);
+  color: var(--muted);
+  padding-inline: 1rem;
+  cursor: pointer;
+}
+.shuffle:hover {
+  color: var(--fg);
+}
+@media (max-width: 800px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+    padding-block: 5.75rem 1.5rem;
+    min-height: 0;
+  }
+  .intro h1 {
+    max-width: none;
+    font-size: clamp(2.6rem, 10vw, 4.5rem);
+  }
+  .intro p {
+    margin-top: 0.75rem;
+    font-size: 1.1rem;
+    max-width: 43ch;
+  }
+  .figure {
+    width: min(100%, 28rem);
+    justify-self: center;
+  }
+}
+@media (max-width: 639px) {
+  .contents {
+    inset-inline: 1rem;
+    min-height: 3.55rem;
+    gap: 0;
+  }
+  .contents a {
+    font-size: 1rem;
+    gap: 0.3rem;
+  }
+  .contents a:last-child {
+    display: none;
+  }
+  .intro {
+    padding-inline: 1rem;
+    padding-top: 5.25rem;
+  }
+  .intro h1 {
+    font-size: clamp(2.3rem, 10.5vw, 3.75rem);
+  }
+}
+@media (max-width: 435px) {
+  .contents a span {
+    display: none;
+  }
+}
+@media (max-width: 359px) {
+  .contents nav {
+    gap: 0.65rem;
+  }
+  .contents a {
+    font-size: 0.94rem;
+  }
+}
+.figure a:is(:hover, :focus-visible) > g > rect {
+  stroke: var(--fg);
+  stroke-width: 2;
+}

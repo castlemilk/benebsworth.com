@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
+import { ProjectPrint } from '@/components/projects/project-print'
+import { SiteFooter } from '@/components/site/site-footer'
+import styles from '@/components/projects/projects.module.css'
 import { GridNav } from '@/components/landing/grid-nav'
 import { LabMatrix } from '@/components/landing/lab-matrix'
 import { LAB_DEMO_EFFECTS } from '@/lib/lab/registry'
-import { ArrowRight } from 'lucide-react'
-import styles from '@/components/projects/projects.module.css'
 import { getAllProjects, getPublishedPosts } from '@/lib/content'
 import { ReadingEntry } from '@/components/blog/reading-entry'
 import { JsonLd, personLd, websiteLd } from '@/components/seo/json-ld'
@@ -16,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     title: 'Ben Ebsworth · Software, Platform & Hardware Engineer',
-    description: 'Software, platform & hardware engineer · AI-native · Melbourne, Australia.',
+    description: 'Software, platform & hardware engineer · Melbourne, Australia.',
     url: '/',
     siteName: 'Ben Ebsworth',
     locale: 'en_AU',
@@ -24,104 +26,161 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Ben Ebsworth · Software, Platform & Hardware Engineer',
-    description: 'Software, platform & hardware engineer · AI-native · Melbourne, Australia.',
+    description: 'Software, platform & hardware engineer · Melbourne, Australia.',
     creator: '@benebsworth',
-      site: '@benebsworth',
+    site: '@benebsworth',
   },
 }
 
 export default function Home() {
   const projects = getAllProjects()
+  const liveProject = projects.find((project) => project.slug === 'schol')
   const posts = getPublishedPosts().slice(0, 3)
   const latest = posts[0] ?? null
   return (
     <>
       <JsonLd data={[personLd, websiteLd]} />
-      {/* One <main> owns the whole page so the layout's skip link lands on
-          real content. GridNav is the full-viewport letter-grid hero (with the
-          theme toggle); the entry sections below share the editorial
-          heading + archive-link hierarchy so home reads as one system. */}
       <main id="main-content">
-      <GridNav latest={latest ? { title: latest.title, href: `/blog/${latest.slug}/` } : null} />
+        <GridNav
+          latest={
+            latest
+              ? {
+                  title: latest.title,
+                  href: `/blog/${latest.slug}/`,
+                  image: latest.thumbnail || latest.heroImage,
+                }
+              : null
+          }
+        />
 
-      <section className="latest-writing relative z-10 mx-auto w-full max-w-5xl px-4 pb-14 pt-6 sm:px-8" aria-labelledby="projects-heading">
-        <header className="latest-writing__header latest-writing__header--featured">
-          <h2 id="projects-heading" className="latest-writing__title">Selected projects</h2>
-          <Link href="/projects/" className="latest-writing__archive-link">All {projects.length} projects →</Link>
-        </header>
-        <ul className={styles.homeList}>
-          {projects.slice(0, 4).map(p => (
-            <li key={p.slug}>
-              <Link href={`/projects/${p.slug}/`} className={styles.homeEntry} aria-labelledby={`project-${p.slug}`}>
+        <section
+          className="latest-writing mx-auto w-full max-w-6xl px-4 pb-14 pt-6 sm:px-8"
+          aria-labelledby="projects-heading"
+        >
+          <header className="latest-writing__header latest-writing__header--featured">
+            <h2 id="projects-heading" className="latest-writing__title">
+              <span aria-hidden>01</span>Selected projects
+            </h2>
+            <Link href="/projects/" className="latest-writing__archive-link">
+              All {projects.length} projects →
+            </Link>
+          </header>
+          <div className={styles.selection}>
+            {liveProject && (
+              <Link
+                href={`/projects/${liveProject.slug}/`}
+                className={styles.liveLink}
+                aria-labelledby="project-schol"
+              >
+                <ProjectPrint slug={liveProject.slug} />
                 <div>
-                  {p.homepage && <span className={styles.category}>{p.homepage.category}</span>}
-                  <h3 id={`project-${p.slug}`}>{p.title}<ArrowRight size={18} aria-hidden /></h3>
-                  <p>{p.homepage?.description ?? p.description}</p>
+                  <span className={styles.category}>Live project</span>
+                  <h3 id="project-schol">
+                    {liveProject.title}
+                    <ArrowRight size={25} aria-hidden />
+                  </h3>
+                  <p>{liveProject.description}</p>
                 </div>
-                <img src={p.image} className={styles.mark} alt="" width={96} height={96} loading="lazy" />
               </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+            )}
+            <ul className={styles.homeList}>
+              {projects.slice(0, 4).map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    href={`/projects/${p.slug}/`}
+                    className={styles.homeEntry}
+                    aria-labelledby={`project-${p.slug}`}
+                  >
+                    <div>
+                      {p.homepage && <span className={styles.category}>{p.homepage.category}</span>}
+                      <h3 id={`project-${p.slug}`}>
+                        {p.title}
+                        <ArrowRight size={18} aria-hidden />
+                      </h3>
+                      <p>{p.homepage?.description ?? p.description}</p>
+                    </div>
+                    <img src={p.image} className={styles.mark} alt="" width={96} height={96} loading="lazy" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
-      {/* ── Latest writing ──────────────────────────────────────── */}
-      <section className="latest-writing relative z-10 mx-auto w-full max-w-5xl px-6 pb-16 pt-12 sm:px-8" aria-labelledby="latest-writing-heading">
-        <header className="latest-writing__header">
-          <h2 id="latest-writing-heading" className="latest-writing__title">Latest writing</h2>
-          <Link href="/blog/" className="latest-writing__archive-link">All posts →</Link>
-        </header>
-        <div className="latest-writing__entries">
-          {posts.map((post) => (
-            <ReadingEntry key={post.slug} post={post} headingLevel="h3" showImage />
-          ))}
-        </div>
-      </section>
+        {/* ── Latest writing ──────────────────────────────────────── */}
+        <section
+          className="latest-writing relative z-10 mx-auto w-full max-w-6xl px-4 pb-14 pt-4 sm:px-8"
+          aria-labelledby="latest-writing-heading"
+        >
+          <header className="latest-writing__header latest-writing__header--featured">
+            <h2 id="latest-writing-heading" className="latest-writing__title">
+              <span aria-hidden>02</span>Latest writing
+            </h2>
+            <Link href="/blog/" className="latest-writing__archive-link">
+              All posts →
+            </Link>
+          </header>
+          <div className="latest-writing__entries">
+            {posts.map((post) => (
+              <ReadingEntry
+                key={post.slug}
+                post={post.homepage ? { ...post, ...post.homepage } : post}
+                headingLevel="h3"
+                showImage
+              />
+            ))}
+          </div>
+        </section>
 
-      {/* ── Lab matrix ─────────────────────────────────────────────
-          A 2x3 grid of randomly selected, fully working lab effects,
-          rotated daily. Each tile is a click-through to its full lab
-          page. The matrix serves as a portfolio of the kinds of
-          physics/math/engineering simulations the site hosts. */}
-      <section className="latest-writing relative z-10 mx-auto w-full max-w-5xl px-6 pb-24 pt-12 sm:px-8" aria-labelledby="from-the-lab-heading">
-        <header className="latest-writing__header">
-          <h2 id="from-the-lab-heading" className="latest-writing__title">From the lab</h2>
-          <Link href="/lab/" className="latest-writing__archive-link">All {LAB_DEMO_EFFECTS.length} effects →</Link>
-        </header>
-        <p className="latest-writing__lede">
-          Small, working simulations. Drag the controls on the full pages, or just watch the previews cycle here. The selection rotates daily.
-        </p>
-        <LabMatrix count={6} />
-      </section>
+        <section
+          className="latest-writing relative z-10 mx-auto w-full max-w-6xl px-4 pb-14 pt-4 sm:px-8"
+          aria-labelledby="from-the-lab-heading"
+        >
+          <header className="latest-writing__header latest-writing__header--featured">
+            <h2 id="from-the-lab-heading" className="latest-writing__title">
+              <span aria-hidden>03</span>From the lab
+            </h2>
+            <Link href="/lab/" className="latest-writing__archive-link">
+              All {LAB_DEMO_EFFECTS.length} effects →
+            </Link>
+          </header>
+          <LabMatrix count={6} />
+        </section>
 
-      {/* ── Elsewhere ─────────────────────────────────────────────
+        {/* ── Elsewhere ─────────────────────────────────────────────
           The GridNav artwork links the primary sections; these are the
           content areas it does not reach, in the same editorial hierarchy,
           so both readers and crawlers can find the full site from here. */}
-      <section className="latest-writing relative z-10 mx-auto w-full max-w-5xl px-6 pb-24 pt-4 sm:px-8" aria-labelledby="elsewhere-heading">
-        <header className="latest-writing__header">
-          <h2 id="elsewhere-heading" className="latest-writing__title">Elsewhere</h2>
-        </header>
-        <ul className="elsewhere-list">
-          <li>
-            <Link href="/learning/">Learning</Link>
-            <span>Chapter packets, original diagrams and self-tests for Machine Learning Systems: a full read-through of the book.</span>
-          </li>
-          <li>
-            <Link href="/hiking/">Hiking</Link>
-            <span>Long-distance routes with bespoke journey maps and trail guides.</span>
-          </li>
-          <li>
-            <Link href="/knowledge/">Knowledge</Link>
-            <span>A console over the writing corpus. Concepts, claims and how they connect.</span>
-          </li>
-          <li>
-            <Link href="/vectors/">Vectors</Link>
-            <span>Semantic structure of the posts, embedded and mapped.</span>
-          </li>
-        </ul>
-      </section>
+        <section
+          className="latest-writing relative z-10 mx-auto w-full max-w-6xl px-4 pb-14 pt-4 sm:px-8"
+          aria-labelledby="elsewhere-heading"
+        >
+          <header className="latest-writing__header latest-writing__header--featured">
+            <h2 id="elsewhere-heading" className="latest-writing__title">
+              <span aria-hidden>04</span>Elsewhere
+            </h2>
+          </header>
+          <ul className="elsewhere-list">
+            <li>
+              <Link href="/learning/">Learning</Link>
+              <span>Study notes, diagrams and quizzes on machine learning systems.</span>
+            </li>
+            <li>
+              <Link href="/hiking/">Hiking</Link>
+              <span>Maps, photos and journals from long walks.</span>
+            </li>
+            <li>
+              <Link href="/knowledge/">Knowledge</Link>
+              <span>Follow connections between articles, experiments and study notes.</span>
+            </li>
+            <li>
+              <Link href="/vectors/">Vectors</Link>
+              <span>Adjust a drawing, combine layers and export an SVG.</span>
+            </li>
+          </ul>
+        </section>
       </main>
+      <SiteFooter />
     </>
   )
 }

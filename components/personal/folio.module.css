@@ -1,9 +1,9 @@
 .page {
   --folio-handwriting: #b32624;
   --folio-accent: var(--folio-handwriting);
-  max-width: 1180px;
+  max-width: 72rem;
   margin-inline: auto;
-  padding: 2rem clamp(1.5rem, 4vw, 3rem) 7rem;
+  padding: 0 2rem 5rem;
 }
 :global(.dark) .page { --folio-handwriting: #ffaaa5; }
 :global(:root:not(.dark)):has(.page) {
@@ -31,16 +31,6 @@
 .jumpLinks a, .textLink { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
 .jumpLinks a { font: 600 1rem 'Folio Condensed', sans-serif; letter-spacing: .035em; }
 .jumpLinks a:hover, .textLink:hover { color: var(--folio-handwriting); }
-.aboutHero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .85fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); }
-.aboutCopy .intro { margin-top: 1.5rem; }
-.role { margin-top: 1.5rem !important; font: 600 1rem/1.5 'Folio Condensed', sans-serif; letter-spacing: .025em; max-width: 40ch; }
-.facts { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 1.75rem !important; padding-top: 1.25rem; border-top: 1px solid var(--border); }
-.facts > div { display: flex; gap: .35rem; align-items: baseline; }
-.facts dt { font-weight: 600; font-variant-numeric: tabular-nums; }
-.facts dd { margin: 0; color: var(--muted); font-size: .875rem; }
-.portrait { min-width: 0; }
-.portrait :global(.annotated-block) { margin: 0; gap: 2rem; }
-.portrait :global(.margin-note) { justify-self: end; max-width: 15rem; }
 .page :global(.margin-note-label) { color: var(--muted); font: 600 .8rem/1.4 'Folio Condensed', sans-serif; letter-spacing: .06em; min-height: 44px; }
 .page :global(.handwritten-note) { color: var(--folio-handwriting); font-size: 1.7rem; }
 .portrait :global([data-portrait-style=profile]) { max-width: 20rem; }
@@ -49,13 +39,13 @@
 .portrait :global([data-portrait-style=profile] canvas), .portrait :global([data-portrait-style=profile] img) { filter: none; }
 .portrait :global([data-portrait-style=profile] button) { min-height: 44px; color: var(--fg); }
 .timeline { list-style: none; padding: 0; margin: 0; }
-.timeline > li { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 2rem; padding-block: 1.75rem; border-top: 1px solid var(--border); }
+.timeline > li { padding-block: 1.25rem; border-top: 1px solid var(--border); }
 .timeline > li:first-child { padding-top: 0; border-top: 0; }
-.timelineDate { color: var(--muted); font-size: .9rem; line-height: 1.6; font-variant-numeric: tabular-nums; }
-.timelineHeading { display: flex; align-items: flex-start; gap: 1rem; }
+.timeline > li:last-child { padding-bottom: 0; }
+.timelineDate { margin-bottom: .25rem; color: var(--muted); font-size: .9rem; line-height: 1.6; font-variant-numeric: tabular-nums; }
 .companyLogo { width: 40px; height: 40px; object-fit: contain; flex: 0 0 auto; }
-.timeline h3 { margin-top: .35rem; font: 500 1.65rem/1.2 'Folio Serif', Georgia, serif; letter-spacing: -.02em; }
-.timelineDetail { margin-top: .9rem !important; max-width: 70ch; line-height: 1.75; color: var(--muted); }
+.timeline h4 { font: 480 clamp(1.25rem, 2vw, 1.5rem)/1.3 var(--font-serif); letter-spacing: -.025em; }
+.timelineDetail { margin-top: .65rem; max-width: 68ch; line-height: 1.6; color: var(--muted); }
 .technologies { display: flex; flex-wrap: wrap; gap: .45rem 1.15rem; padding: 0; list-style: none; margin: 1rem 0 0; }
 .technologies li { display: inline-flex; gap: .45rem; align-items: center; font-size: .8rem; color: var(--muted); line-height: 1.6; padding: 0; border: 0; }
 .technologies li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--tech-color, var(--muted)); flex-shrink: 0; }
@@ -105,48 +95,60 @@
 .plannedGrid .hikeEntry { grid-template-columns: 1fr; gap: 1rem; align-content: start; padding-bottom: 2rem; }
 
 .plannedGrid h3 { font-size: 2rem; }
-.projectList { padding: 0; margin: 0; list-style: none; }
-.projectEntry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 3rem; padding-block: 3rem; border-top: 1px solid var(--border); align-items: center; }
-.projectEntry h2 { font: 500 clamp(2.2rem, 4.5vw, 3.6rem)/1.08 'Folio Serif', Georgia, serif; letter-spacing: -.03em; }
-.projectEntry:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
-.projectPlate { display: grid; place-items: center; min-height: 240px; padding: 2.5rem; border: 1px solid var(--border); background: var(--surface); }
-.projectPlate img { width: 160px; height: 160px; object-fit: contain; }
-.projectDescription { margin-top: 1.2rem !important; font: 1.2rem/1.7 'Folio Serif', Georgia, serif; color: var(--muted); }
-.projectTech { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1.5rem; }
-.projectTech > * { border-radius: 2px; font-size: .75rem; }
-.projectAction { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; font-weight: 500; text-decoration: underline; text-underline-offset: .3em; }
-.projectList > li:first-child .projectPlate { min-height: 300px; }
 
-/* About shares the site's chrome, paper and serif voice (docs/type-system.md);
-   its layout, not a second palette, makes it a profile page. */
-.aboutPage, :global(.dark) .aboutPage { --folio-handwriting: var(--fg); --profile-action: #263445; }
-.aboutPage .title { font-family: var(--font-serif); font-size: clamp(2.75rem, 4.8vw, 4rem); font-weight: 450; line-height: 1.06; letter-spacing: -.04em; text-wrap: initial; }
-.aboutPage .aboutHero { grid-template-columns: minmax(0, 1fr) 15rem; grid-template-areas: "identity portrait" "bio portrait"; align-items: start; gap: 1.5rem clamp(2rem, 5vw, 4rem); padding-block: 2.5rem 3rem; }
-.aboutPage .aboutCopy { grid-area: identity; }
-.aboutPage .portrait { grid-area: portrait; }
+/* The same left column holds employers, tool categories and Now headings. */
+.aboutPage {
+  --profile-action: #263445;
+  --profile-offset: calc(var(--site-nav-height, 77px) + var(--site-breadcrumb-height, 47px) + 1rem);
+  max-width: 72rem;
+  padding: 0 2rem 4rem;
+}
+.aboutPage, :global(.dark) .aboutPage { --folio-handwriting: var(--fg); }
+.page.aboutPage > nav[data-site-breadcrumb]:first-child { margin-block: 0; }
+.aboutPage section[id] { scroll-margin-top: var(--profile-offset); }
+.aboutPage .title { font: 450 clamp(2.5rem, 5.1vw, 4.25rem)/1.06 var(--font-serif); letter-spacing: -.04em; }
+.aboutHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(13rem, 22vw, 17rem);
+  grid-template-areas: "identity portrait" "links portrait" "bio portrait";
+  align-items: start;
+  gap: 1.25rem clamp(2rem, 5vw, 4rem);
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+}
+.aboutCopy { grid-area: identity; }
+.portrait { grid-area: portrait; min-width: 0; }
 .aboutPage .portrait :global([data-portrait-style=profile]) { display: flex; flex-direction: column; }
-.aboutPage .portrait :global([data-portrait-controls]) { order: 1; margin: .5rem 0 0; gap: .5rem; min-height: 4rem; }
-.aboutPage .portrait :global([data-portrait-controls] p) { font-size: .75rem; max-width: 7rem; }
-.aboutPage .portrait :global([data-portrait-controls] button) { font-size: .75rem; }
+.aboutPage .portrait :global([data-portrait-controls]) { order: 1; margin: 0; gap: .5rem; min-height: 44px; }
+.aboutPage .portrait :global([data-portrait-controls] p), .aboutPage .portrait :global([data-portrait-controls] button) { font-size: .8125rem; }
 .aboutPage .intro { font: 400 clamp(1.15rem, 1.05rem + .4vw, 1.375rem)/1.55 var(--font-serif); }
-.aboutPage .role { font: 600 1rem/1.6 var(--font-sans), sans-serif; letter-spacing: 0; max-width: 44ch; }
-.profileMeta { margin-top: 1rem; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
-.aboutPage .jumpLinks { gap: .25rem 1.5rem; margin: 1.5rem 0 0; border-bottom: 0; }
-.profileBio { grid-area: bio; max-width: 66ch; margin: 0; font: 400 clamp(1.0625rem, 1rem + .25vw, 1.1875rem)/1.7 var(--font-serif); color: var(--fg); }
-.aboutPage .jumpLinks a { font: 500 .95rem/1.5 var(--font-sans), sans-serif; letter-spacing: 0; }
-.aboutPage .section { padding-top: 2.5rem; padding-bottom: 5rem; }
-.aboutPage .sectionHead { margin-bottom: 2.5rem; }
+.role { margin-top: .9rem; font: 600 clamp(1.05rem, 1.8vw, 1.25rem)/1.4 var(--font-sans), sans-serif; text-wrap: balance; }
+.profileMeta { margin-top: .35rem; color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.aboutHero .jumpLinks { grid-area: links; }
+.aboutPage .jumpLinks { gap: 0 clamp(1rem, 2.1vw, 1.75rem); margin: 0; padding-block: .25rem; }
+.profileBio { grid-area: bio; max-width: 66ch; margin: 0; font: 400 var(--text-body)/1.65 var(--font-serif); text-wrap: pretty; }
+.aboutPage .jumpLinks a { font: 500 .95rem/1.5 var(--font-sans), sans-serif; letter-spacing: 0; text-decoration-color: var(--border); }
+.aboutPage .jumpLinks a:hover { text-decoration-color: currentColor; }
+.aboutPage .section { padding-block: 2rem 3.5rem; }
+.aboutPage .sectionHead { margin-bottom: 2rem; }
 .aboutPage .sectionHead h2 { font: 460 clamp(1.75rem, 3vw, 2.5rem)/1.15 var(--font-serif); letter-spacing: -.035em; }
 .aboutPage .label { font: 600 .85rem/1.5 var(--font-sans), sans-serif; letter-spacing: .015em; text-transform: none; }
-.aboutPage .timeline { margin-left: .25rem; }
-.timelineGroup + .timelineGroup { margin-top: 3rem; }
-.employer { display: flex; align-items: center; gap: 1rem; padding-bottom: 1.5rem; }
-.employer h3 { font: 500 1.2rem/1.4 var(--font-serif); letter-spacing: -.02em; }
-.technologyDetails { margin-top: .75rem; }
+.timelineGroup, .notesPage .section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 1rem clamp(1.5rem, 4vw, 3.5rem);
+}
+.timelineGroup + .timelineGroup { margin-top: 1.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+.employer { display: flex; align-items: center; gap: .8rem; }
+.employer h3 { font: 500 1.25rem/1.3 var(--font-serif); letter-spacing: -.02em; }
+@media screen and (min-width: 901px) and (min-height: 480px) {
+  .employer { position: sticky; top: var(--profile-offset); }
+}
+.technologyDetails { margin-top: .25rem; }
 .technologyDetails summary { width: fit-content; min-height: 44px; align-content: center; cursor: pointer; font-size: .875rem; color: var(--muted); text-decoration: underline; text-underline-offset: .3em; }
 .technologyDetails summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
 .technologyDetails .technologies { margin-top: .25rem; }
-.certificationGroups { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+.certificationGroups { margin-top: 1.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
 .aboutPage :global([data-skill-layout=grouped]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 2rem; }
 .aboutPage :global([data-skill-group]) { min-width: 0; padding-top: 1rem; border-top: 1px solid var(--border); }
 .aboutPage :global([data-skill-group] h3) { margin-bottom: .5rem; font: 600 1rem/1.5 var(--font-sans), sans-serif; }
@@ -154,10 +156,6 @@
 .aboutPage .labContent > section { margin-top: 0; padding-top: 0; border-top: 0; }
 .aboutPage .labContent h2 { font: 460 clamp(1.75rem, 3vw, 2.5rem)/1.15 var(--font-serif); letter-spacing: -.035em; }
 .aboutPage .labIntro { margin-bottom: 2rem; }
-.aboutPage .timeline > li { grid-template-columns: 10rem minmax(0, 1fr); gap: 2.5rem; padding-block: 2rem; }
-.aboutPage .timeline > li:first-child { padding-top: 0; }
-.aboutPage .timeline h4 { font: 480 1.5rem/1.3 var(--font-serif); letter-spacing: -.025em; }
-.aboutPage .timelineDetail { max-width: 68ch; line-height: 1.75; }
 .aboutPage .credentialTitle { font: 500 1.05rem/1.45 var(--font-sans), sans-serif; }
 .aboutPage .credential img { width: 64px; height: 64px; }
 .aboutPage .credentials { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 2rem; }
@@ -172,67 +170,64 @@
 .aboutPage .labIntro { font: 400 1.1rem/1.7 var(--font-serif); }
 .aboutPage .portrait :global([data-portrait-style=profile] [data-portrait-frame]) { border-radius: 4px; }
 @media (max-width: 900px) {
-  .aboutHero { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 2rem; }
+  .aboutHero {
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    grid-template-areas: "identity portrait" "links portrait" "bio bio";
+    column-gap: 2rem;
+  }
+  .timelineGroup, .notesPage .section { grid-template-columns: minmax(0, 1fr); }
   .credentials { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hikingHero { grid-template-columns: 1fr; gap: 1.5rem; }
   .hikeFeature { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
   .aboutPage :global([data-skill-layout=grouped]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .aboutPage .aboutHero { grid-template-columns: minmax(0, 1fr) 13rem; column-gap: 2rem; }
   .recordings { grid-template-columns: 1fr; }
   .recordings .talk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; }
   .recordings .talkCaption { padding-top: 0; }
 }
 @media (max-width: 650px) {
-  .page { padding-top: 1.5rem; }
+
   .hero { padding-block: 2.5rem 3rem; }
-  .aboutHero, .hikeFeature, .hikeEntry, .projectEntry { grid-template-columns: 1fr; }
-  .portrait { margin-top: .5rem; }
-  .portrait :global([data-portrait-style=profile]) { max-width: 18rem; }
-  .portrait :global(.margin-note) { align-self: flex-end; }
-  .timeline > li { grid-template-columns: 1fr; gap: .8rem; }
+  .hikeFeature, .hikeEntry { grid-template-columns: 1fr; }
   .credentials, .talks, .plannedGrid { grid-template-columns: 1fr; }
   .hikeEntry { gap: 1.2rem; }
 
   .hikingTitle { justify-content: space-between; gap: 1rem; }
   .hikingTitle img { width: 48px; height: 48px; }
-  .projectEntry { gap: 1.5rem; padding-block: 2rem; }
-  .projectPlate, .projectList > li:first-child .projectPlate { min-height: 200px; }
-  .projectPlate img { width: 128px; height: 128px; }
   .jumpLinks { gap: .2rem 1.5rem; margin-bottom: 2rem; }
   .hikingJumpLinks { margin-bottom: 0; }
   .section { padding-bottom: 3rem; }
-  .aboutPage .aboutHero, .aboutPage .timeline > li, .aboutPage :global([data-skill-layout=grouped]) { grid-template-columns: 1fr; }
-  .aboutPage .timeline > li { gap: .75rem; }
-  .aboutPage .section { padding-block: 2rem 3.5rem; }
-  .aboutPage .jumpLinks { column-gap: 1.5rem; }
-  .aboutPage .aboutHero { grid-template-areas: "identity" "portrait" "bio"; gap: 1.5rem; }
-  .aboutPage .portrait { width: 15rem; max-width: 100%; margin: 0; }
+  .aboutPage .section { padding-block: 1.5rem 2rem; }
+  .aboutPage .sectionHead { margin-bottom: 1.25rem; }
+  .aboutHero {
+    grid-template-areas: "identity identity" "links portrait" "bio bio";
+    grid-template-columns: minmax(0, 1fr) min(46%, 11rem);
+    gap: 1.25rem .75rem;
+    padding-block: 2rem;
+  }
+  .aboutHero .jumpLinks { flex-direction: column; align-items: flex-start; border-bottom: 0; }
+  .aboutPage .portrait :global([data-portrait-controls]) { flex-direction: column; align-items: center; gap: 0; }
+  .aboutPage .portrait :global([data-portrait-controls] p) { padding: .25rem 0 0; }
+  .aboutPage :global([data-skill-layout=grouped]) { grid-template-columns: 1fr; row-gap: 1.25rem; }
   .aboutPage .credentials, .aboutPage .labContent > section > ul, .talkLinks, .recordings .talk { grid-template-columns: 1fr; }
+}
+@media (max-width: 639px) {
+  .page, .page.aboutPage { padding-inline: 1rem; }
 }
 @media print {
   .page { padding: 0; }
   .page :global(.annotation-connector-layer) { display: none; }
-  .hikeEntry, .projectEntry, .timeline > li { break-inside: avoid; }
+  .hikeEntry, .timeline > li { break-inside: avoid; }
   .technologyDetails > ul { display: flex; }
 }
 
 /* Project detail (#130): the index entry opened up. Copy precedes the plate in
    source so narrow screens read title → description → emblem; the writeup
    borrows the blog's serif reading prose and the page ends with a way back. */
-.projectHero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-.projectCopy { min-width: 0; }
-.projectCopy .intro { margin-top: 1.5rem; }
-.projectHero .technologies { margin-top: 1.5rem; gap: .5rem 1.25rem; }
-.projectHero .technologies li { font-size: .9rem; color: var(--fg); }
-.projectCopy .textLink { margin-top: 1.25rem; font-weight: 500; }
-.projectDetailPlate { min-height: 320px; }
 .projectWriteup { max-width: 44rem; padding-top: 2.5rem; }
 .projectWriteup :global(.prose > h2:first-child) { margin-top: 0; padding-top: 0; border-top: 0; }
 .projectFooterNav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
 .projectFooterNav .textLink { font-weight: 500; }
 @media (max-width: 650px) {
-  .projectHero { grid-template-columns: 1fr; gap: 2rem; }
-  .projectDetailPlate { min-height: 220px; }
   .projectWriteup { padding-top: 2rem; }
   .projectFooterNav { margin-top: 3rem; }
 }
@@ -240,34 +235,30 @@
   .projectFooterNav { display: none; }
 }
 
-/* Uses and Now (#129) join About's clean profile family: `.aboutPage` supplies
-   the type pair and cool neutral surfaces; `.notesPage` tightens the rhythm for
-   short ledger sections. Authored entries are unchanged; only presentation moves. */
-.notesHero { padding-block: 2.5rem 2.5rem; }
-.notesHero .intro { max-width: 60ch; }
-.notesHero .profileMeta { margin-top: 1.25rem; }
-.notesPage .section { padding-block: 2rem 3rem; }
-.notesPage .sectionHead { margin-bottom: 1.25rem; }
+/* Uses and Now keep the same heading column, with narrower tool labels. */
+.notesHero { padding-block: clamp(2rem, 4vw, 3.5rem) 2rem; }
+.notesHero .intro { margin-top: 1rem; text-wrap: pretty; }
+.notesHero .profileMeta { margin-top: .75rem; }
+.notesHero .jumpLinks { margin-top: 1.5rem; border-bottom: 0; padding-bottom: 0; }
+.notesPage .section { padding-block: 2rem; }
+.notesPage .sectionHead { margin-bottom: 0; }
 .notesPage .sectionHead h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
-.notesList { margin: 0; max-width: 72ch; }
-.notesList > div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: .25rem 2rem; padding-block: .7rem; border-top: 1px solid var(--border); }
+.notesList { margin: 0; font-size: 1.0625rem; }
+.notesList > div { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: .25rem 2rem; padding-block: .8rem; border-top: 1px solid var(--border); }
 .notesList > div:first-child { border-top: 0; padding-top: 0; }
+.notesList > div:last-child { padding-bottom: 0; }
 .notesList dt { font-weight: 600; line-height: 1.6; }
 .notesList dd { margin: 0; color: var(--muted); line-height: 1.6; }
-.notesBody { max-width: 68ch; font: 400 clamp(1.0625rem, 1rem + .25vw, 1.1875rem)/1.7 var(--font-serif); }
+.notesBody { max-width: 68ch; font: 400 var(--text-body)/1.65 var(--font-serif); text-wrap: pretty; }
 .notesBody strong { font-weight: 600; }
-.notesFooter { max-width: 68ch; margin-top: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .95rem; line-height: 1.7; }
+.notesFooter { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .95rem; }
+.notesFooter nav { display: flex; flex-wrap: wrap; column-gap: 1.5rem; color: var(--fg); font-weight: 500; }
+.notesFooter a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 650px) {
-  .notesHero { padding-block: 2rem 2rem; }
-  .notesPage .section { padding-block: 1.75rem 2.5rem; }
+  .notesHero { padding-bottom: 1.5rem; }
+  .notesPage .section { padding-block: 1.5rem; gap: .75rem; }
   .notesList > div { grid-template-columns: 1fr; gap: .15rem; }
 }
 
 /* The breadcrumb strip sits flush under the header; the page's top space goes below it. */
-.page > nav[data-site-breadcrumb]:first-child { margin-top: -2rem; margin-bottom: 2rem; }
-
-.page.projectsPage { max-width: 72rem; padding: 0 2rem 5rem; }
-.page.projectsPage > nav[data-site-breadcrumb]:first-child { margin-block: 0; }
-@media (max-width: 639px) {
-  .page.projectsPage { padding-inline: 1rem; }
-}
+.page > nav[data-site-breadcrumb]:first-child { margin-block: 0; }

@@ -1,9 +1,12 @@
 'use client'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
+import { Shuffle } from 'lucide-react'
+import styles from './intro.module.css'
 import { pack, type Placement } from './packer'
 import { shuffle, mulberry32 } from './rng'
-import { ARTIFACTS } from './artifacts'
+import { ARTIFACTS, WORDS } from './artifacts'
+import { ArtifactKind } from '@/lib/gen/content'
 import { ArtifactTile } from './artifact-tiles'
 import type { WordBlobHandle } from './word-blob'
 // Code-split the WebGL blob (pulls in `ogl`, ~40KB) into its own async chunk so
@@ -11,18 +14,12 @@ import type { WordBlobHandle } from './word-blob'
 // the imperative ref WordBlob exposes; it only loads after mount, so the
 // ~146KB ogl WebGL lib is fetched on demand, not in the initial HTML.
 const WordBlob = lazy(() => import('./word-blob').then((m) => ({ default: m.WordBlob })))
-import { HomeEmbed, homeEmbedSlug } from '@/components/lab/home-embed'
+import { HomeEmbed, useReducedMotion } from '@/components/lab/home-embed'
+import { LAB_DEMO_EFFECTS } from '@/lib/lab/registry'
 import { ThemeToggle } from '@/components/theme/theme-toggle'
+import { SiteSearch } from '@/components/search/site-search'
 
-const WORDS = [
-  { key: 'blog', text: 'BLOG' },
-  { key: 'project', text: 'PROJECT' },
-  { key: 'about', text: 'ABOUT' },
-]
-const HREF: Record<string, string> = { blog: '/blog/', project: '/projects/', about: '/about/' }
-const COLOR: Record<string, string> = { blog: 'var(--color-blog)', project: 'var(--color-project)', about: 'var(--color-about)' }
-// Particle shape per section (shader: 0 square · 1 circle · 2 triangle).
-const SHAPE: Record<string, number> = { blog: 0, project: 1, about: 2 }
+const primaryHrefs = new Set(WORDS.map(word => word.href))
 
 /** Parse a computed `rgb(...)`/`rgba(...)` fill into 0..1 rgb for the GL uniform. */
 function parseRGB(css: string): [number, number, number] {
@@ -40,66 +37,71 @@ function parseRGB(css: string): [number, number, number] {
 const BODY_DUR = 760 // ms, time for one word's connector to draw fully
 const START_STAGGER = 320 // ms between successive words' starts (overlapping cascade)
 const HEAD_LEAD = 70 // ms the head fades in ahead of the first letter
-const CASCADE = ['blog', 'project', 'about'] // draw order
 
-type Latest = { title: string; href: string } | null
-
-/** Tile lines for the newest post: "↳ NEW" plus the first two title words,
- *  with a trailing ellipsis when the title continues — so the tile reads as an
- *  intentional teaser instead of text clipped mid-phrase. */
-function latestLines(title: string): string[] {
-  const words = title.split(' ')
-  const shown = words.slice(0, 2)
-  if (words.length > shown.length && shown.length > 0) shown[shown.length - 1] += '…'
-  return ['↳ NEW', ...shown]
-}
-
-function useReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false)
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => setReduced(mq.matches)
-    update()
-    mq.addEventListener('change', update)
-    return () => mq.removeEventListener('change', update)
-  }, [])
-  return reduced
-}
+type Latest = { title: string; href: string; image: string } | null
 
 export function GridNav({ latest }: { latest: Latest }) {
   const reducedMotion = useReducedMotion()
   const [dims, setDims] = useState<{ cols: number; rows: number }>({ cols: 5, rows: 4 })
   const [seed, setSeed] = useState(1)
   const [cell, setCell] = useState(84)
-  const [hovered, setHovered] = useState<number | null>(null)
   const [mounted, setMounted] = useState(false)
+  const contents = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const sections = Array.from(contents.current?.querySelectorAll('a') ?? [], link => link.hash)
+    const { hash } = window.location
+    // Chromium and WebKit may follow the fragment again on Back when the
+    // streamed content replaces the loading screen. Keep the offset per entry.
+    function rememberPosition() {
+      const { hash } = window.location
+      if (!sections.includes(hash)) return
+      history.replaceState({ ...history.state, homeSection: { hash, top: window.scrollY } }, '')
+    }
+    // In-app links leave the document alive, so pagehide won't fire.
+    function onLink(event: MouseEvent) {
+      const link = event.target instanceof Element ? event.target.closest('a[href]') : null
+      if (link instanceof HTMLAnchorElement && link.pathname !== window.location.pathname) rememberPosition()
+    }
+    document.addEventListener('click', onLink, true)
+    window.addEventListener('pagehide', rememberPosition)
+    const frame = requestAnimationFrame(() => {
+      if (!sections.includes(hash) || hash !== window.location.hash) return
+      const saved = history.state?.homeSection
+      if (saved?.hash === hash && Number.isFinite(saved.top)) {
+        window.scrollTo({ top: saved.top, behavior: 'instant' })
+        return
+      }
+      // A cold load can miss a heading while the streamed main is hidden.
+      const navigation = performance.getEntriesByType?.('navigation')[0] as PerformanceNavigationTiming | undefined
+      if ((navigation && navigation.type !== 'navigate') || window.scrollY !== 0) return
+      const target = document.getElementById(hash.slice(1))
+      if (target && target.getBoundingClientRect().top >= window.innerHeight) {
+        target.scrollIntoView({ block: 'start', behavior: 'instant' })
+      }
+    })
+    return () => {
+      document.removeEventListener('click', onLink, true)
+      window.removeEventListener('pagehide', rememberPosition)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
 
   // Effect chosen from the same seed so SSR/first-paint never read it (gated by
   // `mounted`). When the mount effect flips seed + mounted, this re-derives and
   // the doodle tile swaps in a live mini-embed.
-  const embedIndex = Math.floor(mulberry32(seed + 7)() * 1e6)
+  const embed = LAB_DEMO_EFFECTS[Math.floor(mulberry32(seed + 7)() * LAB_DEMO_EFFECTS.length)]
 
   useEffect(() => {
     setMounted(true)
     setSeed(Math.floor(Math.random() * 1e9))
     function fit() {
       const w = window.innerWidth, h = window.innerHeight
-      const portrait = h > w
-      const cols = w < 560 || portrait ? 4 : 5
-      // On a tall portrait phone/tablet the 4-wide grid is width-bound, so it
-      // renders short and floats in the middle of the viewport. Add a row there
-      // so the crossword grows down and the hero actually fills the screen
-      // (≤2 of the extra cells fall through to empty dotted cells — fine, it
-      // reads as crossword negative space). Desktop/landscape are untouched.
-      const rows = cols === 4 ? (portrait && h >= 740 ? 6 : 5) : 4
-      // The grid claims most of the viewport and keeps scaling up on large screens
-      // rather than capping at a fixed pixel box. The width/height budgets grow with
-      // the viewport (so a 1440p/4K monitor gets a much bigger grid) but stay clamped
-      // so ultra-wide/4K never blows out, and CELL_MAX is the final ceiling. Portrait
-      // claims more height so the taller grid fills it; small screens stay bound by
-      // the fractional width fit + the 62px floor.
-      const availW = Math.min(w * (portrait ? 0.96 : 0.94), 1760)
-      const availH = Math.min(h * (portrait ? 0.8 : 0.72), 1100)
+      const narrow = w < 560
+      const cols = narrow ? 4 : 5
+      const rows = narrow ? 5 : 4
+      const availW = Math.min(w - 32, 590)
+      const availH = Math.min(h * .75, 560)
       const PAD_FRAC = 0.5
       const CELL_MIN = 62, CELL_MAX = 220
       const raw = Math.min(availW / (cols + PAD_FRAC * 2), availH / (rows + PAD_FRAC * 2))
@@ -118,16 +120,9 @@ export function GridNav({ latest }: { latest: Latest }) {
 
   const { cols, rows } = dims
   const PAD = cell * 0.5
-  // Extra TOP padding so a hovered artifact-tile label (drawn ABOVE its tile) is
-  // never clipped by the SVG bounds, and so labels open into empty header space
-  // rather than colliding with the shuffle button / content below the grid. cy is
-  // shifted down by LABEL_PAD to claim that top room; left/right padding stays PAD.
-  // On narrow (touch) layouts hover labels rarely open, so trim this so the grid
-  // sits closer to the header instead of carrying a tall empty band up top.
-  const LABEL_PAD = cell * (cols < 5 ? 0.12 : 0.34)
-  const W = cols * cell + PAD * 2, H = rows * cell + PAD * 2 + LABEL_PAD
+  const W = cols * cell + PAD * 2, H = rows * cell + PAD * 2
   const cx = (c: number) => PAD + c * cell + cell / 2
-  const cy = (r: number) => PAD + LABEL_PAD + r * cell + cell / 2
+  const cy = (r: number) => PAD + r * cell + cell / 2
 
   // Connector path through the centres of a word's cells (monotone right/down).
   const connectorD = (path: [number, number][]) =>
@@ -150,7 +145,7 @@ export function GridNav({ latest }: { latest: Latest }) {
   // word's actual glyphs into a soft mask canvas (so the blob follows the text
   // shape) and pass it + the section accent (resolved from the live computed fill,
   // so it tracks the theme) to the shader.
-  const activateBlob = (el: Element) => {
+  const activateBlob = (el: Element, shape: number) => {
     const texts = Array.from(el.querySelectorAll('text'))
     if (!texts.length) return
     const cs = getComputedStyle(texts[0])
@@ -178,36 +173,44 @@ export function GridNav({ latest }: { latest: Latest }) {
     pts.forEach(([x, y], i) => (i === 0 ? c.moveTo(x, y) : c.lineTo(x, y)))
     c.stroke()
     texts.forEach((t, i) => c.fillText(t.textContent || '', pts[i][0], pts[i][1]))
-    const shape = SHAPE[el.getAttribute('aria-label') || ''] ?? 1
     blobRef.current?.setActive(mask, parseRGB(cs.fill), shape)
   }
 
   const rng = mulberry32(seed)
-  const picks = shuffle(ARTIFACTS, rng).slice(0, gaps.length).map((a) =>
+  // Resolve the latest post before excluding destinations already in the grid.
+  const tiles = ARTIFACTS.map((a) =>
     a.id === 'latest' && latest
-      ? { ...a, link: latest.href, lines: latestLines(latest.title) }
+      ? {
+          ...a, link: latest.href, label: `Latest post: ${latest.title}`,
+          kind: latest.image ? ArtifactKind.IMAGE : a.kind, image: latest.image,
+        }
       : a,
-  )
+  ).filter(a => !primaryHrefs.has(a.link))
+  // Reserve one gap for the live thumbnail, and randomise its location too.
+  const picks = shuffle(tiles, rng).slice(0, gaps.length)
+  const live = tiles.find(a => a.id === 'doodle')
+  if (live && picks.length && !picks.includes(live)) picks[Math.floor(rng() * picks.length)] = live
 
   return (
-    <section className="font-mono relative flex min-h-[100svh] flex-col items-center justify-center gap-3 overflow-x-clip p-4 sm:justify-start sm:gap-4 sm:p-6">
-      <ThemeToggle className="absolute right-4 top-4" />
-      <header className="w-full pt-3 text-center sm:pt-4">
-        <h1 className="font-serif text-[clamp(2.6rem,1.7rem+3.6vw,4.25rem)] font-[450] leading-none tracking-[-0.045em] text-fg">Ben Ebsworth</h1>
-        <p className="type-label mt-3 tracking-[0.14em] text-muted">Infrastructure · Software · Hardware</p>
+    <section className={styles.intro}>
+      <div className={styles.contents}>
+        <nav ref={contents} aria-label="On this page">
+          <a href="#projects-heading"><span aria-hidden>01</span>Projects</a>
+          <a href="#latest-writing-heading"><span aria-hidden>02</span>Writing</a>
+          <a href="#from-the-lab-heading"><span aria-hidden>03</span>Lab</a>
+          <a href="#elsewhere-heading"><span aria-hidden>04</span>Elsewhere</a>
+        </nav>
+        <SiteSearch />
+        <ThemeToggle variant="editorial" />
+      </div>
+      <header>
+        <h1>Ben Ebsworth</h1>
+        <p>I’m a software engineer in Melbourne. I build cloud platforms and write about how they work.</p>
       </header>
-      {/* Mobile: the whole title+matrix+shuffle block is centred by the section's
-          justify-center, so the matrix sits tight under the header and the leftover
-          height splits into even margins above the title and below the shuffle.
-          Desktop restores justify-start + a flex-1 wrapper that centres the grid in
-          the hero with the shuffle pinned to the bottom. */}
-      <div className="flex w-full items-center justify-center sm:flex-1">
-      {/* max-w-full + aspect-ratio (not a fixed height): if the computed grid is
-          ever wider than the viewport (e.g. a resize race before `fit` re-runs),
-          the box clamps to the container and the SVG scales down proportionally
-          instead of causing 20px of horizontal page wiggle. Normal case is
-          identical: width W, height W/(W/H) = H. */}
-      <div className="relative max-w-full" style={{ width: W, aspectRatio: `${W} / ${H}` }}>
+      <div className={styles.figure}>
+      {/* Reserve both grid orientations before hydration. The SVG viewBox and
+          WebGL buffer keep their own resolution independent of this CSS size. */}
+      <div className={`${styles.diagram} relative font-mono`}>
       {/* Shared GPU blob, behind the SVG. Mounted only after mount (client-only GL,
           no SSR/hydration concern); fades in per word on hover/focus. */}
       {mounted && (
@@ -221,10 +224,9 @@ export function GridNav({ latest }: { latest: Latest }) {
             <circle key={`${c}-${r}`} cx={cx(c)} cy={cy(r)} r={Math.max(1.6, cell * 0.024)} fill="var(--color-dot)" opacity={0.5} />
           )),
         )}
-        {WORDS.map((w) => {
+        {WORDS.map((w, order) => {
           const path = placement![w.key]
-          const accent = COLOR[w.key]
-          const order = CASCADE.indexOf(w.key)
+          const accent = w.accent
           const wordStart = order * START_STAGGER
           const len = path.length
           // Per-letter delay: the head crosses the word over BODY_DUR at constant
@@ -234,11 +236,11 @@ export function GridNav({ latest }: { latest: Latest }) {
           const d = connectorD(path)
           return (
             // Re-key by seed so a re-roll remounts the group and replays the draw.
-            <Link key={`${w.key}-${seed}`} href={HREF[w.key]} aria-label={w.key}
+            <Link key={`${w.key}-${seed}`} href={w.href} aria-label={w.key}
               className="no-underline"
-              onMouseEnter={(e) => activateBlob(e.currentTarget)}
+              onMouseEnter={(e) => activateBlob(e.currentTarget, w.shape)}
               onMouseLeave={() => blobRef.current?.clear()}
-              onFocus={(e) => activateBlob(e.currentTarget)}
+              onFocus={(e) => activateBlob(e.currentTarget, w.shape)}
               onBlur={() => blobRef.current?.clear()}>
               <g className="word">
                 {/* Persistent connector "snake body": draws in, then stays as the
@@ -249,11 +251,7 @@ export function GridNav({ latest }: { latest: Latest }) {
                   className="snake-body motion-safe:animate-[snakedraw_linear_backwards]"
                   stroke={accent}
                   strokeWidth={Math.max(2, cell * 0.05)}
-                  style={{
-                    animationDuration: `${BODY_DUR}ms`,
-                    animationDelay: `${wordStart}ms`,
-                    filter: `drop-shadow(0 0 ${Math.max(2, cell * 0.04)}px ${accent})`,
-                  }}
+                  style={{ animationDuration: `${BODY_DUR}ms`, animationDelay: `${wordStart}ms` }}
                 />
                 {/* Bright comet head riding the same retracting dash offset, so it
                     stays glued to the draw front. Decorative → skip under reduced
@@ -286,14 +284,6 @@ export function GridNav({ latest }: { latest: Latest }) {
         {gaps.map(([c, r], i) => {
           const a = picks[i]; if (!a) return null
           const external = a.link.startsWith('http')
-          // Hover/focus on the anchor (focus lands on the link, not the inner
-          // <g>, so handlers live here) reveals this tile's label in the top layer.
-          const active = {
-            onMouseEnter: () => setHovered(i),
-            onMouseLeave: () => setHovered((prev) => (prev === i ? null : prev)),
-            onFocus: () => setHovered(i),
-            onBlur: () => setHovered((prev) => (prev === i ? null : prev)),
-          }
           // Lab artifact: after mount, render a live mini-embed via foreignObject
           // and link to the chosen effect's detail page. Before mount (SSR + first
           // paint) it falls through to the static ArtifactTile (ANIM glyph) below,
@@ -302,12 +292,12 @@ export function GridNav({ latest }: { latest: Latest }) {
             const s = cell * 0.84
             const x = cx(c) - s / 2, y = cy(r) - s / 2, rad = s * 0.16
             return (
-              <Link key={i} href={`/lab/${homeEmbedSlug(embedIndex)}/`} aria-label="generative lab" prefetch={false} className="no-underline" {...active}>
+              <Link key={i} href={`/lab/${embed.slug}/`} aria-label={`Open lab: ${embed.title}`} prefetch={false} className="no-underline">
                 <g className="group cursor-pointer">
                   <rect x={x} y={y} width={s} height={s} rx={rad} className="fill-[var(--color-surface)] stroke-[var(--color-border)] [stroke-width:1.5] transition group-hover:stroke-[var(--color-muted)]" />
                   <foreignObject x={x} y={y} width={s} height={s}>
-                    <div style={{ width: '100%', height: '100%', borderRadius: `${rad}px`, overflow: 'hidden' }}>
-                      <HomeEmbed index={embedIndex} px={s} />
+                    <div style={{ position:'relative', width: '100%', height: '100%', borderRadius: `${rad}px`, overflow: 'hidden' }}>
+                      <HomeEmbed key={embed.slug} entry={embed} tiny paused={reducedMotion} />
                     </div>
                   </foreignObject>
                 </g>
@@ -316,44 +306,15 @@ export function GridNav({ latest }: { latest: Latest }) {
           }
           const inner = <ArtifactTile artifact={a} cx={cx(c)} cy={cy(r)} cell={cell} reducedMotion={reducedMotion} />
           return external
-            ? <a key={i} href={a.link} target="_blank" rel="noreferrer" aria-label={a.label} className="no-underline" {...active}>{inner}</a>
-            : <Link key={i} href={a.link} prefetch={a.link === '/archive/' ? false : undefined} aria-label={a.label} className="no-underline" {...active}>{inner}</Link>
-        })}
-        {/* Label layer painted after all tiles so it sits on top of any neighbour.
-            Side is chosen to open into the most space and NOT clash with the big
-            filled tile in the next row: rank each side by what it abuts — the grid
-            edge / outer margin (most room) > a word letter (thin, room around it) >
-            another tile (worst). Clipping past the top/bottom margin is excluded. */}
-        {gaps.map(([c, r], i) => {
-          const a = picks[i]; if (!a || hovered !== i) return null
-          const s = cell * 0.84
-          const fs = Math.max(9, Math.round(cell * 0.13))
-          const aboveY = cy(r) - s / 2 - cell * 0.14
-          const belowY = cy(r) + s / 2 + cell * 0.3
-          const aboveClips = aboveY - fs < 1
-          const belowClips = belowY > H - 1
-          // edge (2, open margin) > letter (1, space around glyph) > tile (0, clashes)
-          const rank = (rr: number) => (rr < 0 || rr >= rows ? 2 : occ.has(`${c},${rr}`) ? 1 : 0)
-          let useAbove: boolean
-          if (!aboveClips && belowClips) useAbove = true
-          else if (aboveClips && !belowClips) useAbove = false
-          else {
-            const ra = rank(r - 1), rb = rank(r + 1)
-            useAbove = ra !== rb ? ra > rb : cy(r) > H / 2
-          }
-          return (
-            <text key={`lbl-${i}`} x={cx(c)} y={useAbove ? aboveY : belowY}
-              textAnchor="middle" fill="var(--color-fg)" fontSize={fs}
-              style={{ pointerEvents: 'none' }}>{a.label}</text>
-          )
+            ? <a key={i} href={a.link} target="_blank" rel="noreferrer" aria-label={a.label} className="no-underline">{inner}</a>
+            : <Link key={i} href={a.link} prefetch={a.link === '/archive/' ? false : undefined} aria-label={a.label} className="no-underline">{inner}</Link>
         })}
       </svg>
       </div>
-      </div>
-      <button type="button" onClick={() => setSeed(Math.floor(Math.random() * 1e9))}
-        className="inline-flex min-h-11 items-center gap-1.5 px-3 text-xs uppercase tracking-wider text-muted hover:text-fg">
-        <span aria-hidden="true">↻</span> shuffle
+      <button type="button" onClick={() => setSeed(Math.floor(Math.random() * 1e9))} className={styles.shuffle}>
+        <Shuffle size={15} aria-hidden /> Shuffle grid
       </button>
+      </div>
     </section>
   )
 }

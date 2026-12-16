@@ -1,0 +1,94 @@
+.matrix { margin-top: -.85rem; }
+.controls, .controls button, .label { display: flex; align-items: center; }
+.controls { gap: .35rem; margin-bottom: .85rem; }
+.controls > span { margin-right: auto; font: 650 .8125rem/1.35 var(--font-mono); color: var(--fg); }
+.controls button {
+  justify-content: center;
+  gap: .4rem;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+.controls button:hover { background: var(--surface); border-color: var(--muted); }
+.grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.stage {
+  --outline: light-dark(#f8f6f0, #101722);
+  display: block;
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  color: var(--fg);
+  background: var(--outline);
+  border: 1px solid var(--border);
+  border-radius: .45rem;
+}
+.stage[data-night-sky] { color: #fff; --outline: #071225; }
+.stage > :is(canvas, img) {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(.45rem - 1px);
+  mask-image: linear-gradient(transparent, rgb(0 0 0 / 14%) 10%, black 22% 85%, rgb(0 0 0 / 30%) 94%, transparent);
+}
+.stage[data-active] {
+  border-color: color-mix(in srgb, var(--fg) 25%, var(--border));
+  box-shadow: 0 3px 6px rgb(0 0 0 / 6%), 0 14px 26px -10px light-dark(rgb(26 30 36 / 23%), rgb(0 0 0 / 65%));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage { --lift: 5px; transition: transform 220ms cubic-bezier(.2,.75,.3,1), box-shadow 220ms ease, border-color 180ms ease; }
+  .stage[data-active] { transform: translateY(calc(-1 * var(--lift))); }
+  /* Keep the lower edge of the original card clickable during the lift. */
+  .stage[data-active]::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: calc(var(--lift) + 1px);
+  }
+}
+.matrix :is(a, button):focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+
+/* Trace the letters themselves so the animation stays visible between them. */
+.stage h3, .label {
+  position: absolute;
+  inset-inline: 4.5%;
+  pointer-events: none;
+  paint-order: stroke fill;
+  -webkit-text-stroke: .14em var(--outline);
+  text-shadow: 0 0 .12em var(--outline);
+}
+.stage h3 {
+  top: 5%;
+  font: 620 clamp(1.025rem, 6.2cqw, 1.5rem)/1.12 var(--font-serif);
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.label {
+  bottom: 5%;
+  justify-content: space-between;
+  gap: .3rem;
+  font: 550 clamp(.8125rem, 4.3cqw, 1rem)/1.2 var(--font-label);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  -webkit-text-stroke-width: .18em;
+}
+.label svg {
+  flex-shrink: 0;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 1px var(--outline)) drop-shadow(0 0 1px var(--outline));
+}
+@media (max-width: 799px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+}
+@media (max-width: 519px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}

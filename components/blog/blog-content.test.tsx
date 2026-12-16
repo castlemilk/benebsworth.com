@@ -26,6 +26,20 @@ describe('archive discovery interactions', () => {
     for (const src of ['/first.webp', '/third.webp']) expect(v.container.querySelector(`img[src="${src}"]`)?.getAttribute('alt')).toBe('')
     expect(v.queryByRole('button', { name: 'Clear search' })).toBeNull()
   })
+  it('uses the cover on the lead and smaller artwork in the list and search results', () => {
+    const v = render(<BlogContent posts={[
+      { ...posts[0], thumbnail: '/first-thumb.webp' },
+      { ...posts[2], thumbnail: '/third-thumb.webp' },
+    ]} />)
+    const images = () => [...v.container.querySelectorAll('article img[loading]')].map(img => img.getAttribute('src'))
+    expect(images()).toEqual(['/first.webp', '/third-thumb.webp'])
+    expect(v.container.querySelector('img[src="/first.webp"]')?.getAttribute('loading')).toBe('eager')
+    fireEvent.change(v.getByRole('searchbox'), { target: { value: 'kubernetes' } })
+    expect(images()).toEqual(['/first-thumb.webp', '/third-thumb.webp'])
+    expect(v.container.querySelector('img[loading="eager"]')).toBeNull()
+    fireEvent.click(v.getByRole('button', { name: 'Clear search' }))
+    expect(images()).toEqual(['/first.webp', '/third-thumb.webp'])
+  })
   it.each([['  SIGNAL  ', ['Signal alpha', 'Second note']], ['RARE-TAG', ['Signal alpha']], ['ordinary', ['Third note']]])('matches title, description and tags for %s', (query, expected) => {
     const v = render(<BlogContent posts={posts} />)
     fireEvent.change(v.getByRole('searchbox'), { target: { value: query } })

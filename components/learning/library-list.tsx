@@ -36,7 +36,7 @@ export function LibraryList({ entries }: { entries: LearningEntry[] }) {
         </label>
         <fieldset className="learning-filters">
           <legend>Type</legend>
-          {filters.map((item) => (
+          {filters.filter(item => item === 'All' || entries.some(entry => entry.type === item)).map((item) => (
             <button key={item} type="button" aria-pressed={filter === item} onClick={() => setFilter(item)}>{filterLabels[item]}</button>
           ))}
         </fieldset>

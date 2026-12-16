@@ -17,16 +17,36 @@ function open(slug: string) {
 }
 
 it.each(projects.map(p => p.slug))('shows facts and a working visual for %s', async slug => {
+  if (slug === 'schol') {
+    vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }))
+  }
   if (slug === 'telesis') vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 404 })))
   const { container } = open(slug)
   if (slug === 'telesis') await screen.findByText(/Recorded Telesis checks/)
-  expect(container.querySelectorAll('dl dt')).toHaveLength(3)
-  expect(container.querySelectorAll('dl dd')).toHaveLength(3)
+  const facts = screen.getByLabelText('Key figures')
+  expect(facts.querySelectorAll('dt')).toHaveLength(3)
+  expect(facts.querySelectorAll('dd')).toHaveLength(3)
   expect(container.querySelectorAll('h3')).toHaveLength(2)
   const figure = screen.getByRole('figure')
   const previous = figure.textContent
   const inactive = figure.querySelector('button[aria-pressed="false"]')
-  if (inactive) {
+  if (slug === 'schol') {
+    expect(screen.getByText('Anatomy studies')).toBeTruthy()
+    expect(within(facts).getByText('Foot pressure sampling')).toBeTruthy()
+    expect(within(facts).getByText('120 Hz')).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Follow a smile' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Isolate a ventricle' })).toBeTruthy()
+    const guide = within(figure).getByRole('button', { name: 'Controls guide' })
+    const hint = document.getElementById(guide.getAttribute('aria-controls')!)!
+    expect(hint.hidden).toBe(true)
+    fireEvent.click(guide)
+    expect(guide.getAttribute('aria-expanded')).toBe('true')
+    expect(hint.hidden).toBe(false)
+    expect(hint.textContent).toContain('transparent PNG')
+    expect(within(hint).getByText('Track a hotspot')).toBeTruthy()
+    expect(within(hint).getByText('Compare fascia strain')).toBeTruthy()
+    expect(hint.textContent).toContain('Correlations CSV')
+  } else if (inactive) {
     fireEvent.click(inactive)
     expect(inactive.getAttribute('aria-pressed')).toBe('true')
   } else {
@@ -47,6 +67,9 @@ it.each([
   ['nutry', 'Potassium', '3.3×'],
   ['this-site', 'Writing', 'Published posts'],
 ])('provides three labelled views with a matching result for %s', async (slug, label, expected) => {
+  if (slug === 'schol') {
+    vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }))
+  }
   if (slug === 'telesis') vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json([])))
   const { container } = open(slug)
   if (slug === 'telesis') await screen.findByText(/Recorded Telesis checks/)

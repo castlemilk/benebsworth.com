@@ -14,7 +14,7 @@ export function ReadingEntry({ post, headingLevel, showImage = false }: {
   const Heading = headingLevel
 
   return (
-    <Link href={`/blog/${post.slug}/`} className="reading-entry__link">
+    <Link href={`/blog/${post.slug}/`} className="reading-entry__link" aria-label={post.title}>
       <FolioEntry accent={topic.accent} className="reading-entry">
         <div className="reading-entry__body">
           <div className="reading-entry__metadata">
@@ -27,7 +27,7 @@ export function ReadingEntry({ post, headingLevel, showImage = false }: {
         </div>
         {showImage && post.heroImage ? (
           <img
-            src={post.heroImage}
+            src={post.thumbnail || post.heroImage}
             alt=""
             loading="lazy"
             decoding="async"

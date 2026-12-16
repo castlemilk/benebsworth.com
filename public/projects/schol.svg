@@ -1,0 +1,7 @@
+<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+<rect width="96" height="96" rx="22" fill="#0d1a26"/>
+<g stroke-linecap="round" fill="none">
+<path stroke="#f7eddd" stroke-width="5" d="M48 14v66"/>
+<path id="rib" stroke="#6fe1c1" stroke-width="4" d="M48 24C31 10 21 23 22 34M48 32C25 15 17 36 18 44M48 42C27 24 14 42 16 54M48 52C29 34 14 52 19 65M48 62C31 45 18 63 25 73M48 71Q36 59 32 78"/>
+<use href="#rib" transform="translate(96 0) scale(-1 1)"/>
+</g></svg>

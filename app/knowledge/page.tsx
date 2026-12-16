@@ -21,9 +21,9 @@ export default function KnowledgePage() {
       <SiteNav />
       <main id="main-content" className="w-full px-3 pb-6 pt-4 sm:px-5" data-pagefind-body>
         <JsonLd data={breadcrumbLd([{ name: 'home', url: '/' }, { name: 'knowledge', url: '/knowledge/' }])} />
-        <header className="mx-auto mb-5 flex max-w-[100rem] flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
-          <h1 className="font-display text-4xl tracking-tight sm:text-5xl">Knowledge graph</h1>
-          <p className="max-w-[43ch] text-sm leading-relaxed text-muted">Find a post or study, then follow its links to related work.</p>
+        <header className="mx-auto mb-4 flex max-w-[100rem] flex-wrap items-center justify-between gap-x-8 gap-y-2 py-2">
+          <h1 className="font-display text-4xl font-[450] tracking-tight sm:text-5xl">Knowledge graph</h1>
+          <p className="max-w-[48ch] font-serif text-base leading-relaxed text-muted">Follow a concept from a chapter or article to the experiments that use it.</p>
         </header>
         <Hardware keyColor={{ l: 0.64, c: 0.31, h: 48 }}><KnowledgeConsoleLoader graph={graph} /></Hardware>
       </main>

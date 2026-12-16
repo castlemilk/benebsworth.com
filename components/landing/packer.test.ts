@@ -1,11 +1,6 @@
 import { describe, it, expect } from 'vitest'
+import { WORDS } from './artifacts'
 import { pack, type Placement } from './packer'
-
-const WORDS = [
-  { key: 'blog', text: 'BLOG' },
-  { key: 'project', text: 'PROJECT' },
-  { key: 'about', text: 'ABOUT' },
-]
 
 function isMonotone(cells: [number, number][]) {
   for (let i = 1; i < cells.length; i++) {
@@ -39,7 +34,7 @@ describe('pack', () => {
       }
       // disjoint
       const seen = new Set(allCells(placement).map(([c, r]) => `${c},${r}`))
-      expect(seen.size).toBe(16)
+      expect(seen.size).toBe(WORDS.reduce((total, word) => total + word.text.length, 0))
     })
   }
 

@@ -16,17 +16,15 @@ test('home has one main the skip link can reach, and both entry sections share a
   await expect(page.getByRole('heading', { name: 'Latest writing' })).toHaveClass(/latest-writing__title/)
   await expect(page.getByRole('heading', { name: 'From the lab' })).toHaveClass(/latest-writing__title/)
   await expect(page.getByRole('link', { name: /All \d+ effects/ })).toHaveAttribute('href', /\/lab\/?$/)
-  // Lab matrix labels take the theme ink, so they read on a light canvas too.
-  const label = page.locator('section[aria-labelledby="from-the-lab-heading"] a[href^="/lab/"] h3').first()
-  await expect(label).toBeVisible() // waits for LabMatrix to replace its placeholders
-  const ink = await page.evaluate(() => {
-    const probe = document.body.appendChild(document.createElement('span'))
-    probe.style.color = 'var(--fg)'
-    const color = getComputedStyle(probe).color
-    probe.remove()
-    return color
-  })
-  await expect(label).toHaveCSS('color', ink)
+  // Captions follow the paper theme unless the scene paints its own night sky.
+  const gallery = page.locator('#lab-previews')
+  await expect(gallery.getByRole('heading')).toHaveCount(6)
+  expect(await gallery.locator('a').evaluateAll(cards => cards.every(card => {
+    const caption = getComputedStyle(card.querySelector('h3')!)
+    const ink = card.hasAttribute('data-night-sky') ? 'rgb(255, 255, 255)' : getComputedStyle(document.body).color
+    return caption.color === ink && caption.webkitTextStrokeColor !== ink
+      && parseFloat(caption.webkitTextStrokeWidth) > 0
+  }))).toBe(true)
 })
 
 test('project filter survives a detail visit and browser Back, then resets', async ({ page }) => {
@@ -134,7 +132,7 @@ test('Micropod gives all engines the same time scale within each operation', asy
   }
 })
 
-test('project detail reads title → description → emblem and returns to the index', async ({ page }) => {
+test('project details pair each title with its emblem and return to the index', async ({ page }) => {
   await page.goto('/projects/nutry/')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nutry')
   const header = page.locator('main header')
@@ -148,7 +146,7 @@ test('project detail reads title → description → emblem and returns to the i
   expect(order).toBe(true)
   await expect(page.locator('[data-slot="badge"]')).toHaveCount(0)
   await expect(page.locator('main')).not.toContainText('Writeup')
-  // Check rendered order as well as DOM order on either side of the single-column breakpoint.
+  // Narrow views put the mark beside the title so the full measure is available for the copy.
   for (const slug of ['this-site', 'storagesentry', 'nutry']) {
     await page.goto(`/projects/${slug}/`)
     await page.evaluate(() => document.fonts.ready)
@@ -161,14 +159,16 @@ test('project detail reads title → description → emblem and returns to the i
     for (const width of [1280, 601, 600, 390, 320]) {
       await page.setViewportSize({ width, height: 844 })
       const context = `/projects/${slug}/ at ${width}px`
-      const { frame, copy, emblem, overflow } = await header.evaluate(el => ({
+      const { frame, copy, title, description, emblem, overflow } = await header.evaluate(el => ({
         frame: el.getBoundingClientRect().toJSON(),
         copy: el.querySelector('div')!.getBoundingClientRect().toJSON(),
+        title: el.querySelector('h1')!.getBoundingClientRect().toJSON(),
+        description: el.querySelector('p')!.getBoundingClientRect().toJSON(),
         emblem: el.querySelector('img')!.getBoundingClientRect().toJSON(),
         overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
       }))
       expect(overflow, context).toBe(false)
-      for (const item of [copy, emblem]) {
+      for (const item of [title, description, emblem]) {
         expect(item.width, context).toBeGreaterThan(0)
         expect(item.left, context).toBeGreaterThanOrEqual(frame.left - 1)
         expect(item.right, context).toBeLessThanOrEqual(frame.right + 1)
@@ -178,7 +178,11 @@ test('project detail reads title → description → emblem and returns to the i
         expect(emblem.top, context).toBeLessThan(copy.bottom)
         expect(emblem.bottom, context).toBeGreaterThan(copy.top)
       } else {
-        expect(emblem.top, context).toBeGreaterThan(copy.bottom)
+        expect(emblem.left, context).toBeGreaterThan(title.right)
+        expect(emblem.top, context).toBeLessThan(title.bottom)
+        expect(emblem.bottom, context).toBeGreaterThan(title.top)
+        expect(description.top, context).toBeGreaterThanOrEqual(Math.max(emblem.bottom, title.bottom))
+        expect(description.width, context).toBeGreaterThan(frame.width * .93)
       }
     }
   }

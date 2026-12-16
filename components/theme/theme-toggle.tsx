@@ -48,7 +48,7 @@ export function ThemeToggle({ className = '', variant = 'default' }: { className
     <button type="button" role="switch" aria-checked={isDark} aria-label="Toggle dark mode"
       title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      className={`inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-[var(--color-border)] text-fg focus-visible:outline-2 focus-visible:outline-offset-4 ${className}`}>
+      className={`inline-flex size-11 shrink-0 items-center justify-center cursor-pointer rounded-full text-fg hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-4 ${className}`}>
       {isDark ? <Moon aria-hidden className="size-5" /> : <Sun aria-hidden className="size-5" />}
     </button>
   )

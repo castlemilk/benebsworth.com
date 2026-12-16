@@ -98,7 +98,7 @@ export function SiteNav() {
           className={styles.brand}
           onClick={closeMenu}
         >
-          ben ebsworth
+          Ben Ebsworth
         </Link>
         <div className={styles.actions}>
           <nav aria-label="Primary" data-desktop-nav="" className={styles.desktopNav}>

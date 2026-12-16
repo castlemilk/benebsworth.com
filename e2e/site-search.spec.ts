@@ -154,3 +154,20 @@ for (const viewport of [{ width: 1180, height: 900 }, { width: 390, height: 844 
     })
   }
 }
+
+test('the home search finds the live Schol project in the static site index', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await gotoSettled(page, '/')
+  await expect(page.locator('[aria-label="Primary"] canvas[data-lab-preview]')).toBeAttached({ timeout: 45000 })
+  await page.getByRole('button', { name: 'Search the site' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Search', exact: true })
+  await dialog.getByRole('textbox').fill('Schol')
+  const project = dialog.locator('a[href="/projects/schol/"]')
+  await expect(project).toContainText('Schol')
+  await expect(project).toContainText('Project')
+  await expect(project.locator('img')).toHaveAttribute('src', '/projects/schol.svg')
+  await project.click()
+  await expect(page).toHaveURL(/\/projects\/schol\/$/)
+  await expect(page.getByRole('heading', { name: 'Schol', level: 1 })).toBeVisible()
+  await expect(page.getByLabel('Explore anatomy')).toBeVisible({ timeout: 60000 })
+})

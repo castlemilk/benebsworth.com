@@ -1,0 +1,104 @@
+Ben Ebsworth · Schol web edition, adapted from Schol 629a888e. Model files are served under /schol/models/. This edition omits nervous.glb and removes both instances of each of the three ossicles from skeletal.glb. None of the exceptions described in the original notice below are included as meshes. Pulse, breathing and facial movement are illustrative. This edition adds surface colour, shading inside the mouth and corrections for eyelid, lip and tooth contact.
+
+The derived display indices reduce bone and muscle detail around an organ. The condition studies use a muscle subset, sampled surfaces, paths and posed previews. These adaptations remain under CC BY-SA 4.0.
+
+The Conditions studies add a subset of the muscle meshes in condition-muscles.glb, sampled skeletal surfaces, attachment paths, a posed skeleton and derived gallery previews. The adapted meshes, derived data, previews and exported geometry remain under CC BY-SA 4.0. The controls illustrate example poses on one atlas. The resulting positions and muscle paths have not been clinically validated.
+
+# Notice — anatomy data and credits
+
+Except for the components listed at the end of this notice, the anatomical models under
+`public/models/**` and the data derived from them under `src/lib/body/data/**` and `public/data/**` are
+Adapted Material under the Creative Commons Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0,
+https://creativecommons.org/licenses/by-sa/4.0/), and are redistributed under the same licence.
+Sources:
+
+- **Z-Anatomy** — The libre 3D atlas of anatomy. CC BY-SA 4.0.
+  https://github.com/Z-Anatomy/Models-of-human-anatomy — authors include Gauthier Kervyn,
+  Marcin Zieliński and Lluís Vinent.
+- **BodyParts3D**, © The Database Center for Life Science (DBCLS), licensed under CC Attribution 4.0 International
+  (the current DBCLS terms, https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html; earlier releases, the
+  OBJ headers and Z-Anatomy's credit: CC Attribution-Share Alike 2.1 Japan), https://lifesciencedb.jp/bp3d/ —
+  includes the kidney and adrenal meshes of `public/models/visceral.glb` (BodyParts3D FJ3145 / FJ3147 and
+  FJ3129 / FJ3130, via Z-Anatomy). By the two-way identity test under the closed-form frame map
+  (`organs-asset.json`) the kidneys are vertex-identical except 57 and 45 removed vertices (removed by the
+  recorded simplify; the two-way identity test finds 57 and 39 BodyParts3D vertices with no shipped vertex within
+  0.5 mm) and a Z-Anatomy edit of 6 right-hilum source vertices (max 10.3 mm): every shipped kidney vertex lies
+  within 0.058 / 0.055 mm of BodyParts3D, and none of the six edited vertices survives the simplify; adrenal
+  meshes: 1,260 and 549 vertices removed by the same simplify (identity test: 1,015 and 456 missing). Z-Anatomy
+  also credits a kidney model by Lissie Cowley (CC BY-NC 4.0); the identity test shows that the shipped kidney
+  meshes are BodyParts3D's, and the parts of undetermined provenance, `Renal pelvis.l/.r`, are removed.
+- **Brain for Blender**, © Anderson M. Winkler, CC BY-SA 3.0 Unported (adapted under CC BY-SA 4.0),
+  https://brainder.org/research/brain-for-blender/ — the cortical parcels (Destrieux) of
+  `public/models/nervous.glb`, via Z-Anatomy.
+- **Cranial Nerves and Foramina**, University of Dundee CAHID, CC BY 4.0, via Z-Anatomy (credited in its
+  README, https://github.com/Z-Anatomy/Models-of-human-anatomy).
+- **HuBMAP Human Reference Atlas (HRA)** 3D reference organs, CC BY 4.0,
+  https://humanatlas.io/3d-reference-library; created using data from the Visible Human Project —
+  Courtesy of the U.S. National Library of Medicine. The kidney and ureter organs (male, left and right) ship as
+  a declared variant of each kidney in `public/models/visceral.glb`, registered by recorded landmark and surface
+  fits; the united male organ set supplies the vertebra and hip-bone registration landmarks only (none of its
+  geometry ships). Per-organ citations (Kristen Browne; Heidi Schlehlein):
+  - 3D Reference Organ for Kidney, Male, Left v1.2 (2022), https://doi.org/10.48539/HBM562.JGPS.244
+  - 3D Reference Organ for Kidney, Male, Right v1.2 (2022), https://doi.org/10.48539/HBM272.ZVPQ.979
+  - 3D Reference Organ for Ureter, Male, Left v1.1 (2022), https://doi.org/10.48539/HBM473.XWNL.438
+  - 3D Reference Organ for Ureter, Male, Right v1.1 (2022), https://doi.org/10.48539/HBM878.DBSR.759
+  - 3D Reference Organ Set for Male v1.5 (2023), https://doi.org/10.48539/HBM646.RKKC.257
+
+Modifications by Schol: meshes joined per anatomical system (one primitive per structure in the
+recorded organ exports below), palette materials, Draco compression, geometry-calibrated joint
+centres and axes, skin weights, muscle attachment atlas, fascial line atlas, face atlas and per-vertex face binding
+(`src/lib/body/data/face-atlas.json`, `public/models/rig/face-binding.bin`), baked motion plans,
+component removal of the non-free Z-Anatomy objects, registration of third-party meshes by
+recorded landmark / surface fits, and the recorded exports below. No digital rights management is
+applied to these files.
+
+- `public/models/skin.glb` (skin v1.0) — Z-Anatomy collection "9: Regions of human body" (242
+  TA-named surface patches; hair, eyelash and nail objects omitted), welded at 0.05 mm, duplicate
+  and overlapping faces removed, re-oriented, seam-stitched with the palpebral fissures and nostrils
+  kept open and each auricle bridged to the head at its root, exported as a canonical right half
+  with one primitive per TA region plus a mirror instance; the source's 3 mm inward Solidify is
+  not applied.
+- `public/models/eyes.glb` — Sclera, Cornea, Iris, Lens, Vitreous body and Anterior chamber of
+  eyeball by object name, Catmull-Clark subdivided, creased and limit-projected as the source's
+  modifiers prescribe, mirror-instanced per side.
+- `public/models/visceral.glb` v2.0 and `public/models/cardiovascular.glb` v2.0 — Z-Anatomy
+  collections "8: Visceral systems" and "5: Cardiovascular system" with one primitive per Z-Anatomy
+  structure: Subsurf, Solidify, Mirror and Bezier-tube modifiers evaluated Blender-free, seam-welded,
+  re-oriented and simplified as recorded; `Renal pelvis.l/.r` removed; the HRA kidney internals and
+  ureters added as a declared variant of each kidney.
+
+The skin and eyes files are built only from Z-Anatomy's own CC BY-SA 4.0 geometry, the visceral and
+cardiovascular files from Z-Anatomy, BodyParts3D (via Z-Anatomy) and HRA geometry; none of the four
+contains a component listed at the end of this notice. Provenance (upstream shas, every processing
+step and parameter, registrations, identity tests, counts): `src/lib/body/data/{skin,organs}-asset.json`
+— `skin-asset.json` for skin and eyes, `organs-asset.json` for visceral and cardiovascular.
+
+`src/lib/body/data/expression-library.json` is curated by Schol from the cited literature (FACS
+action-unit numbering per Ekman, Friesen & Hager 2002; prototype tables per Matsumoto & Ekman 2008;
+timing per Schmidt 2006 / Kwon 2013), not derived from the models; it is offered under the same
+CC BY-SA 4.0 declaration.
+
+Structure descriptions (`public/data/structure-text/**`, generated from `tools/structure-text/items/**`):
+original text by Schol, written from cited references — Gray's Anatomy (1918; US public domain, facts only),
+Terminologia Anatomica 2nd ed. terms (public domain; ids via the Wikidata CC0 crosswalk), Wikidata (CC0),
+UBERON (CC BY 3.0) and peer-reviewed literature cited per item — under CC BY-SA 4.0.
+
+Known exceptions (NOT covered by the CC BY-SA 4.0 declaration above) after phase O1 of the organs
+programme. Each is present under its original terms only and is scheduled for replacement irrespective
+of commercial use; the list shrinks per phase and is empty after cache event 3
+(docs/superpowers/specs/2026-10-08-organs-drilldown-design.md §15):
+
+- the inner-ear model (University of Dundee, CC BY-NC-SA 4.0 — non-commercial, and CC BY-SA 4.0 is
+  not a permitted Adapter's Licence for it; Z-Anatomy objects `Cochlea.l/.r` and `Vestibule.l/.r`),
+  merged into `public/models/nervous.glb`; removed at phase O3 by a component split against the
+  Z-Anatomy source and a re-encode of `nervous.glb`;
+- the white-matter models (University of Washington, no stated licence, so no redistribution licence;
+  Z-Anatomy objects `White matter of telencephalon.l/.r`), merged into `public/models/nervous.glb`;
+  removed at phase O3;
+- the tympanic membrane node in `public/models/nervous.glb` and the three ossicles (malleus, incus,
+  stapes) in `public/models/skeletal.glb`: provenance unconfirmed — the Dundee inner-ear model
+  contains a tympanic membrane and ossicles, and BodyParts3D has neither; the geometry of the
+  tympanic membrane node does not match a tympanic membrane (measured, organs spec §1); replacement
+  scheduled with cache event 3.
+
+The licence of Schol's source code is stated separately in the repository.

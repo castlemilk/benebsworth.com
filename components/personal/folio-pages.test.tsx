@@ -15,6 +15,7 @@ import { hikeImagery } from '@/content/hiking-imagery'
 import { hikeReelFor } from '@/content/hiking-reels'
 import { completedHikes, plannedHikes } from '@/content/hiking'
 import { getAllProjects } from '@/lib/content'
+import { subjects } from '@/components/projects/subjects'
 import { SITE_URL, profilePageLd } from '@/components/seo/json-ld'
 import { youtubeId } from '@/lib/youtube'
 import { HikeMediaCard } from '@/components/hiking/hike-media-card'
@@ -96,6 +97,8 @@ describe('personal folio page preservation', () => {
       expect(`${text(entries[i].querySelector('h4'))} · ${entry.company}`).toBe(entry.title)
       expect(text(entries[i])).toContain(entry.detail)
       expect(group.querySelector('img')?.getAttribute('src')).toBe(entry.logo)
+      expect(group.querySelector('img')?.getAttribute('alt')).toBe('')
+      expect(text(entries[i].querySelector('details summary'))).toContain(entry.title)
       expect([...entries[i].querySelectorAll('ul li')].map(text)).toEqual(entry.tech)
     })
     expect(doc.querySelectorAll('#resume [data-timeline-entry]')).toHaveLength(7)
@@ -120,6 +123,7 @@ describe('personal folio page preservation', () => {
       expect(anchor.getAttribute('target')).toBe('_blank')
       expect(anchor.getAttribute('rel')).toContain('noreferrer')
       expect(anchor.querySelector('img')?.getAttribute('src')).toBe(cert.badge)
+      expect(anchor.querySelector('img')?.getAttribute('alt')).toBe('')
     }
     expect(doc.querySelectorAll('#speaking h3')).toHaveLength(5)
     for (const talk of about.speaking) {
@@ -180,24 +184,24 @@ describe('personal folio page preservation', () => {
     expect(html).toContain(`${hike.distanceKm} km`)
   })
 
-  it('preserves all ordered projects, descriptions, emblems, technology lists and schema destinations', () => {
+  it('preserves all ordered projects, subjects, illustrations, emblems and schema destinations', () => {
     const doc = render(ProjectsPage)
     expect(text(doc.querySelector('h1'))).toBe('Projects')
     expect(doc.querySelector('main :is(h1, h2, h3) .hand-underline')).toBeNull()
     const projects = getAllProjects()
     expect(projects.map(p => p.slug)).toEqual([
-      'micropod', 'paprika', 'cuttlefish', 'loom', 'storagesentry', 'shorted',
+      'micropod', 'paprika', 'cuttlefish', 'loom', 'schol', 'storagesentry', 'shorted',
       'flaggr', 'telesis', 'brandbrain', 'nutry', 'this-site',
     ])
     const entries = doc.querySelectorAll('ol[aria-label="Selected projects"] > li')
     expect(entries).toHaveLength(projects.length)
     projects.forEach((project, i) => {
       expect(text(entries[i].querySelector('h2'))).toBe(project.title)
-      expect(text(entries[i])).toContain(project.description)
+      expect(text(entries[i])).toContain(subjects[project.slug])
+      expect(entries[i].querySelector('svg[data-project-print]')?.getAttribute('data-project-print')).toBe(project.slug)
+      expect(text(entries[i].querySelector('button'))).toBe(String(i + 1).padStart(2, '0'))
       expect(entries[i].querySelector('a')?.getAttribute('href')).toBe(`/projects/${project.slug}`)
       expect(entries[i].querySelector('img')?.getAttribute('src')).toBe(project.image)
-      const technologies = entries[i].querySelectorAll('ul[aria-label="Built with"] li')
-      expect([...technologies].map(text)).toEqual(project.technologies.map(tech => tech.text))
     })
     const items = structured(doc).find(item => item['@type'] === 'CollectionPage')?.mainEntity?.itemListElement ?? []
     expect(items.map((item: { url: string }) => item.url)).toEqual(projects.map(project => `${SITE_URL}/projects/${project.slug}/`))
@@ -214,21 +218,27 @@ describe('personal folio page preservation', () => {
       expect(text(doc.querySelector('header'))).toContain(project.description)
       expect(doc.querySelector('header img')?.getAttribute('src')).toBe(project.image)
       expect(doc.querySelector('header img')?.getAttribute('alt')).toBe(`${project.title} emblem`)
-      // The description and technologies precede the emblem in source order, so a phone reads title → copy → plate.
+      // The live project leads with the viewer. Put its implementation details after it.
       const header = doc.querySelector('header')!
       const plate = header.querySelector('img')!
       const intro = [...header.querySelectorAll('p')].find(p => text(p) === project.description)
       expect(intro).toBeDefined()
-      for (const node of [intro!, header.querySelector('ul[aria-label="Built with"]')!]) {
-        expect(node.compareDocumentPosition(plate) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+      expect(intro!.compareDocumentPosition(plate) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+      const stack = doc.querySelector('main ul[aria-label="Built with"]')!
+      if (project.slug === 'schol') {
+        const viewer = doc.querySelector('figure[aria-label="Human anatomy"]')!
+        expect(viewer.compareDocumentPosition(stack) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+        expect(viewer.compareDocumentPosition(doc.querySelector('dl')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+      } else {
+        expect(stack.compareDocumentPosition(plate) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
       }
-      const technologies = [...doc.querySelectorAll('header ul[aria-label="Built with"] li')]
+      const technologies = [...stack.querySelectorAll('li')]
       expect(technologies.map(text)).toEqual(project.technologies.map(tech => tech.text))
       project.technologies.forEach((tech, j) => expect((technologies[j] as HTMLElement).getAttribute('style')).toContain(tech.color))
       expect(doc.querySelector('[data-slot="badge"]')).toBeNull()
       if (project.website) {
         const destination = header.querySelector('a[href="' + project.website + '"]')
-        expect(destination?.textContent).toContain('Visit ' + project.title)
+        expect(destination?.textContent).toContain(project.slug === 'schol' ? 'Open full viewer' : 'Visit ' + project.title)
         expect(destination?.getAttribute('target')).toBe('_blank')
       }
       if (project.slug === 'micropod') {
@@ -257,6 +267,15 @@ describe('personal folio page preservation', () => {
       ])
     })
   }
+
+  it.each([
+    { Page: UsesPage, other: '/now' },
+    { Page: NowPage, other: '/uses' },
+  ])('links to projects and $other in a named profile navigation', ({ Page, other }) => {
+    const doc = render(Page)
+    const links = doc.querySelectorAll('main nav[aria-label="More about Ben"] a')
+    expect([...links].map(anchor => anchor.getAttribute('href')?.replace(/\/$/, ''))).toEqual(['/projects', other])
+  })
 
   it('keeps every Uses group and entry in order, as readable headings and a name → note ledger', () => {
     const doc = render(UsesPage)

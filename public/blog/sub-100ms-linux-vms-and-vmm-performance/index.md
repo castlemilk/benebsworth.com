@@ -5,6 +5,9 @@ description: >-
   Paired Apple M5 Max benchmarks of Micropod's HVF VMM: 154x fewer boot MMIO
   exits, 15.4x fewer idle wakeups, 7.2 GiB/s eth0 downloads, 4.09x fsync-storm
   disk IOPS and the 4-queue VirtioFs bug we caught.
+homepage:
+  title: "Booting Linux in under 100\_ms"
+  description: "Each byte of the boot log triggered a VM exit. Batching console writes and memory-mapping the kernel cut median cold boot time from 127 to 98\_ms on an idle M5\_Max."
 labels: 'software,performance,rust,apple-silicon,linux'
 release: true
 heroImage: /blog/sub-100ms-linux-vms-and-vmm-performance/hero.webp

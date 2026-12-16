@@ -51,6 +51,26 @@ export const coupledOscillators: EffectModule = {
   defaults,
   createRenderer(ctx, dims, theme = { bg: '#0a0a0c', fg: '#ececf0' }) {
     const { w, h } = dims
+    // Keep the simulation in its original units. Even at ±80, a preview
+    // mass travels at most 10% of the card width from its resting position.
+    const compact = w < 480 || h < 240
+    const travel = compact ? Math.min(1, w / 800) : 1
+    const mass = compact ? Math.min(40, w * 0.12, h * 0.3) : 40
+    const inset = compact ? w * 0.07 : 50
+    const wallW = compact ? Math.min(8, w * 0.03) : 8
+    const wallH = compact ? Math.min(160, h * 0.6) : 160
+    const inner = inset + wallW
+    const centerY = h / 2
+    const leftX = w * (compact ? 0.32 : 0.2)
+    const rightX = w * (compact ? 0.68 : 0.6)
+
+    function spring(start: number, end: number, coils: number, amplitude: number, color: string, alpha: number) {
+      if (compact) {
+        coils = Math.min(coils, Math.max(1, Math.floor((end - start) / 4)))
+        amplitude = Math.min(amplitude, mass / 4)
+      }
+      drawSpring(ctx, start, centerY, end, centerY, coils, amplitude, Math.min(2, mass / 8), color, alpha)
+    }
 
     let x1 = 0, v1 = 0  // mass 1 displacement & velocity
     let x2 = 0, v2 = 0  // mass 2
@@ -89,12 +109,8 @@ export const coupledOscillators: EffectModule = {
         x1 = Math.max(-80, Math.min(80, x1))
         x2 = Math.max(-80, Math.min(80, x2))
 
-        // Layout
-        const centerY = h * 0.5
-        const leftX = w * 0.2
-        const rightX = w * 0.6
-        const springLen = 120
-        const massW = 40, massH = 40
+        const left = leftX + x1 * travel
+        const right = rightX + x2 * travel
 
         ctx.fillStyle = theme.bg
         ctx.fillRect(0, 0, w, h)
@@ -103,26 +119,25 @@ export const coupledOscillators: EffectModule = {
         ctx.save()
         ctx.fillStyle = theme.fg
         ctx.globalAlpha = 0.3
-        ctx.fillRect(50, centerY - 80, 8, 160)
-        ctx.fillRect(w - 58, centerY - 80, 8, 160)
+        ctx.fillRect(inset, centerY - wallH / 2, wallW, wallH)
+        ctx.fillRect(w - inner, centerY - wallH / 2, wallW, wallH)
         ctx.restore()
 
         // Coupling spring between the two masses
-        const couplX1 = leftX + x1 + massW / 2
-        const couplX2 = rightX + x2 - massW / 2
-        drawSpring(ctx, couplX1, centerY, couplX2, centerY, 12, 6, 2, '#ff7a59', 0.4)
+        spring(left + mass / 2, right - mass / 2, 12, 6, '#ff7a59', 0.4)
 
         // Spring: wall to mass 1
-        drawSpring(ctx, 58, centerY, leftX + x1 - massW / 2, centerY, 16, 8, 2, theme.fg, 0.3)
+        spring(inner, left - mass / 2, 16, 8, theme.fg, 0.3)
 
         // Spring: mass 2 to wall
-        drawSpring(ctx, rightX + x2 + massW / 2, centerY, w - 58, centerY, 10, 6, 2, theme.fg, 0.3)
+        spring(right + mass / 2, w - inner, 10, 6, theme.fg, 0.3)
 
         // Mass 1
-        drawMass(ctx, leftX + x1, centerY, massW, massH, '#00e0b8', 0.9, 'm₁', theme.fg)
+        drawMass(ctx, left, centerY, mass, mass, '#00e0b8', 0.9, 'm₁', theme.fg)
 
         // Mass 2
-        drawMass(ctx, rightX + x2, centerY, massW, massH, '#7c5cff', 0.9, 'm₂', theme.fg)
+        drawMass(ctx, right, centerY, mass, mass, '#7c5cff', 0.9, 'm₂', theme.fg)
+        if (compact) return
 
         // Labels
         ctx.save()
@@ -130,7 +145,7 @@ export const coupledOscillators: EffectModule = {
         ctx.fillStyle = theme.fg
         ctx.globalAlpha = 0.35
         ctx.fillText('k', 130, centerY + 50)
-        ctx.fillText('k_c', leftX + springLen / 2 - 20, centerY + 50)
+        ctx.fillText('k_c', leftX + 40, centerY + 50)
         ctx.fillText('k', rightX + 60, centerY + 50)
         ctx.restore()
 
@@ -206,6 +221,6 @@ function drawMass(
   ctx.globalAlpha = 0.8
   ctx.font = 'bold 11px monospace'
   ctx.textAlign = 'center'
-  ctx.fillText(label, cx, cy + 5)
+  if (w >= 20) ctx.fillText(label, cx, cy + 5)
   ctx.restore()
 }

@@ -1,3 +1,6 @@
+import { scholStudies } from '@schol/viewer/studies'
+import { ScholLive } from './visuals/schol-live'
+import { subjects } from './subjects'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { getPublishedPosts } from '@/lib/content'
@@ -32,6 +35,7 @@ type ProjectNotes = {
   facts: [Fact, Fact, Fact]
   context: string
   title: string
+  fullWidth?: boolean
   visual: ReactNode
   comparison?: ReactNode
   featureTitle?: string
@@ -41,9 +45,26 @@ type ProjectNotes = {
 }
 
 const notes: Record<string, ProjectNotes> = {
+  schol: {
+    field: subjects['schol'],
+    facts: [
+      [String(scholStudies.length), 'Anatomy studies'],
+      [String(scholStudies.filter(study => study.group === 'Organs').length), 'Organ views'],
+      ['120 Hz', 'Foot pressure sampling'],
+    ],
+    context: 'Live project',
+    title: 'Human anatomy',
+    fullWidth: true,
+    visual: <ScholLive />,
+    featureTitle: 'What to try',
+    features: [
+      ['Follow a smile', 'Choose Head, then Smile. Pause at the widest point and switch to Cutaway to see which muscles lift the cheeks.'],
+      ['Isolate a ventricle', 'Open Heart and choose the right ventricle in Details. Use Export to save a transparent PNG or a 3D model.'],
+    ],
+  },
   micropod: {
-    field: 'Containers on macOS',
-    introduction: 'Run Compose, Testcontainers and local Kubernetes on Apple silicon. One warm Linux VM serves your Docker commands, so each new test container can skip the VM boot.',
+    field: subjects['micropod'],
+    introduction: 'Run Compose, Testcontainers and local Kubernetes in one warm Linux VM. Give each CI job its own Docker socket without booting a new VM for every job.',
     facts: dockerFacts,
     context: 'Three engines · Apple M5 Max',
     title: 'Container performance',
@@ -57,7 +78,7 @@ const notes: Record<string, ProjectNotes> = {
     ],
   },
   paprika: {
-    field: 'Infrastructure orchestration',
+    field: subjects['paprika'],
     facts: [['130 apps', 'Local controller benchmark'], ['≈0.18 ms', 'Median reconciliation after tuning'], ['23 ms', 'Fleet query p95 during a burst']],
     featureTitle: 'From Git to live traffic',
     afterFeatures: <><PaprikaCompute /><PaprikaResults /></>,
@@ -71,7 +92,7 @@ const notes: Record<string, ProjectNotes> = {
     source: <a href="https://github.com/paprikacd/paprika/blob/c41018b298301ea028246e45a8da8d7fb34feaeb/docs/guides/canary.md#how-it-works">Read the canary policy</a>,
   },
   cuttlefish: {
-    field: 'Workflow engine',
+    field: subjects['cuttlefish'],
     facts: [['322 ms', '16 container launches on a Mac rig'], ['1.44 s', '16 cached Go jobs on the same rig'], ['55%', 'Less time for 16 offline npm jobs vs GitHub-hosted Docker']],
     comparison: <CuttlefishDemo />,
     featureTitle: 'How fast is a local rig?',
@@ -86,7 +107,7 @@ const notes: Record<string, ProjectNotes> = {
     source: <a href="https://github.com/castlemilk/micropod/actions/runs/44632524412">Inspect the GitHub Actions run</a>,
   },
   loom: {
-    field: 'Knowledge graphs',
+    field: subjects['loom'],
     facts: [['25,000', 'Positioned nodes'], ['100,000', 'Links in the same graph'], ['4 calls', 'WebGL draws per console frame']],
     comparison: <><LoomLibrary /><LoomResults /></>,
     context: 'Interactive graph · Loom',
@@ -99,7 +120,7 @@ const notes: Record<string, ProjectNotes> = {
     source: <a href="https://castlemilk.github.io/loom/studio/?example=blank">Open Loom Studio</a>,
   },
   storagesentry: {
-    field: 'macOS storage',
+    field: subjects['storagesentry'],
     facts: [['3 views', 'Docker, caches and local models'], ['SHA-256', 'Duplicate file matching'], ['2 totals', 'Bytes selected and space freed']],
     comparison: <StorageResults />,
     context: 'Example · 40 GiB scan',
@@ -111,7 +132,7 @@ const notes: Record<string, ProjectNotes> = {
     ],
   },
   shorted: {
-    field: 'Australian equities',
+    field: subjects['shorted'],
     facts: [['June 2010', 'Start of the market archive'], ['Daily', 'Trading day snapshots'], ['755', 'Securities reported on 4 Dec 2026']],
     comparison: <MarketResults />,
     context: 'Illustration · Two fictional companies',
@@ -124,7 +145,7 @@ const notes: Record<string, ProjectNotes> = {
     source: <a href="https://shorted.com.au/market">Browse market snapshots</a>,
   },
   flaggr: {
-    field: 'Feature flags & browser analytics',
+    field: subjects['flaggr'],
     facts: [['2.60M/s', 'Local Go evaluations · 5% rollout'], ['100 flags', 'Maximum per batch request'], ['5', 'Web Vitals tracked by variant']],
     comparison: <><FlaggrPerformance /><FlaggrAnalytics /></>,
     featureTitle: 'Should the rollout continue?',
@@ -139,7 +160,7 @@ const notes: Record<string, ProjectNotes> = {
     source: <a href="https://flaggr.dev/docs/guides/performance">Explore local and remote evaluation</a>,
   },
   telesis: {
-    field: 'Service monitoring',
+    field: subjects['telesis'],
     facts: [['30 sec', 'Shortest Pro check interval'], ['90 days', 'Pro monitoring history'], ['2 events', 'Job start and finish']],
     comparison: <><TelesisLive /><TelesisChecks /></>,
     featureTitle: 'When the page looks healthy',
@@ -154,7 +175,7 @@ const notes: Record<string, ProjectNotes> = {
     source: <a href="https://telesis.dev/">Try Quick Check on your own URL</a>,
   },
   brandbrain: {
-    field: 'Brand discovery',
+    field: subjects['brandbrain'],
     facts: [['7 variants', 'Logos in the Netflix profile'], ['20 colours', 'Discovered on Patagonia’s site'], ['2 widths', 'Desktop and mobile captures below']],
     featureTitle: 'Start with a name or domain',
     afterFeatures: <><BrandScreens /><BrandResults /></>,
@@ -168,7 +189,7 @@ const notes: Record<string, ProjectNotes> = {
     source: <a href="https://brandbrain.dev/brands">Explore the BrandBrain directory</a>,
   },
   nutry: {
-    field: 'Food data',
+    field: subjects['nutry'],
     facts: [['11,000+', 'Foods in the original index'], ['60+', 'Nutritional values in the profiler'], ['2 foods', 'Side-by-side comparison']],
     comparison: <FoodResults />,
     context: 'Worked example · FDA fruit data',
@@ -185,7 +206,7 @@ const notes: Record<string, ProjectNotes> = {
 export function projectNotes(slug: string, projectCount: number): ProjectNotes | undefined {
   if (slug !== 'this-site') return notes[slug]
   return {
-    field: 'Publishing',
+    field: subjects['this-site'],
     facts: [[String(getPublishedPosts().length), 'Published posts'], [String(LAB_DEMO_EFFECTS.length), 'Interactive lab effects'], [String(projectCount), 'Project pages']],
     context: 'Live layout · Seed 123',
     title: 'How three words fit in 20 cells',
@@ -211,13 +232,18 @@ export function ProjectFigure({ context, title, children }: { context: string; t
 export function ProjectInsights({ report }: { report: ProjectNotes }) {
   return (
     <section aria-label="Project highlights">
+      {report.fullWidth && (
+        <figure className={styles.liveViewer} aria-label={report.title}>
+          {report.visual}
+        </figure>
+      )}
       <dl aria-label="Key figures" className={styles.stats}>
         {report.facts.map(([value, label]) => (
           <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
         ))}
       </dl>
       {report.comparison}
-      <div className={styles.spread}>
+      <div className={report.fullWidth ? styles.liveFeatures : styles.spread}>
         <div className={styles.features}>
           <h2 id="key-features">{report.featureTitle ?? 'Key features'}</h2>
           {report.features.map(([name, explanation]) => (
@@ -225,7 +251,7 @@ export function ProjectInsights({ report }: { report: ProjectNotes }) {
           ))}
           {report.source}
         </div>
-        <ProjectFigure title={report.title} context={report.context}>{report.visual}</ProjectFigure>
+        {!report.fullWidth && <ProjectFigure title={report.title} context={report.context}>{report.visual}</ProjectFigure>}
       </div>
       {report.afterFeatures}
     </section>

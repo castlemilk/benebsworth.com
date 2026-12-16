@@ -101,8 +101,9 @@ export function EffectCanvas({ effect, params, quality = 'full', className, aria
         return
       }
       if (!renderer || w !== dims.w || h !== dims.h || themeChanged) {
+        // The bitmap uses screen pixels. Let the canvas fill its local box in
+        // CSS so a scaled SVG foreignObject doesn't apply its scale twice.
         canvas!.width = w * dpr; canvas!.height = h * dpr
-        canvas!.style.width = `${w}px`; canvas!.style.height = `${h}px`
         ctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
         dims = { w, h, dpr }
         renderer?.destroy?.()

@@ -48,6 +48,13 @@ describe('shared reading entry', () => {
     expect(html).toContain('width="160" height="112"')
   })
 
+  it('uses the thumbnail in compact reading entries when both sizes exist', () => {
+    const summary = { ...post('image'), thumbnail: '/images/small.webp' }
+    const html = renderToStaticMarkup(<ReadingEntry post={summary} headingLevel="h3" showImage />)
+    expect(html).toContain('src="/images/small.webp"')
+    expect(html).not.toContain('/images/example.jpg')
+  })
+
   it('does not invent missing descriptions or thumbnails', () => {
     const html = renderToStaticMarkup(<ReadingEntry post={{ ...post('minimal'), description: '', heroImage: '' }} headingLevel="h3" showImage />)
     expect(html).not.toContain('reading-entry__description')
@@ -57,15 +64,24 @@ describe('shared reading entry', () => {
 })
 
 describe('reading contexts', () => {
-  it('shows the four project use cases with accessible links and original artwork', () => {
-    const home = renderToStaticMarkup(<Home />)
-    for (const project of getAllProjects().slice(0, 4)) {
-      expect(project.homepage).toBeDefined()
-      expect(home).toContain(project.homepage!.category)
-      expect(home).toContain(project.homepage!.description)
-      expect(home).toContain(`aria-labelledby="project-${project.slug}"`)
-      expect(home).toContain(`src="${project.image}"`)
+  it('uses the shorter copy only on the homepage and falls back to the article metadata', () => {
+    const featured = {
+      ...post('featured'),
+      homepage: { title: 'Short headline', description: 'A single finding.' },
     }
+    vi.mocked(getPublishedPosts).mockReturnValue([featured, post('regular')])
+    const home = renderToStaticMarkup(<Home />)
+    expect(home).toContain('aria-label="Short headline"')
+    expect(home).toMatch(/href="\/blog\/featured\/?"/)
+    expect(home).toContain('>Short headline</h3>')
+    expect(home).toContain('A single finding.')
+    expect(home).toContain('>Title for regular</h3>')
+    expect(home).toContain('Summary for regular.')
+
+    const related = renderToStaticMarkup(<RelatedPosts currentSlug="regular" tags={['Kubernetes']} />)
+    expect(related).toContain('>Title for featured</h3>')
+    expect(related).toContain('Summary for featured.')
+    expect(related).not.toContain('Short headline')
   })
 
   it('keeps the homepage latest three in their input order and leaves the other sections intact', () => {
@@ -80,6 +96,22 @@ describe('reading contexts', () => {
     expect(html).toContain('data-testid="grid-nav"')
     expect(html).toContain('data-testid="lab-matrix"')
     expect(html).toContain('From the lab')
+    expect(html).toContain('Selected projects')
+    expect(html).toContain(`All ${getAllProjects().length} projects`)
+    for (const slug of ['micropod', 'paprika', 'cuttlefish', 'loom']) {
+      expect(html).toContain('href="/projects/' + slug)
+    }
+  })
+
+  it('shows the four project use cases with accessible links and original artwork', () => {
+    const home = renderToStaticMarkup(<Home />)
+    for (const project of getAllProjects().slice(0, 4)) {
+      expect(project.homepage).toBeDefined()
+      expect(home).toContain(project.homepage!.category)
+      expect(home).toContain(project.homepage!.description)
+      expect(home).toContain(`aria-labelledby="project-${project.slug}"`)
+      expect(home).toContain(`src="${project.image}"`)
+    }
   })
 
   it('keeps related ranking, exclusion, limits and h2/h3 hierarchy', () => {

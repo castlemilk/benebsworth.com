@@ -1,3 +1,6 @@
+import { BIOLOGY, ANATOMY } from './life'
+import { COLLECTION_STUDIES } from './collections'
+import { INSTRUMENTS } from './instruments'
 import { ADDITIONAL_STUDIES } from './additional-studies'
 import { ORNAMENTAL_STUDIES } from './ornamental-studies'
 import { PATTERN_ATLAS_STUDIES } from './pattern-atlas'
@@ -154,6 +157,10 @@ const DEFINITIONS: readonly Study[] = [
   ...PATTERN_ATLAS_STUDIES,
   ...ARTISTIC_NATURE,
   ...ARTISTIC_PAPER_INK,
+  ...INSTRUMENTS,
+  ...COLLECTION_STUDIES,
+  ...BIOLOGY,
+  ...ANATOMY,
 ]
 
 export const STUDY_REGISTRY = createStudyRegistry(DEFINITIONS)

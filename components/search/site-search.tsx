@@ -6,13 +6,13 @@ import Link from 'next/link'
 import styles from './site-search.module.css'
 
 /**
- * ⌘K command-palette search over the blog, powered by Pagefind.
+ * ⌘K site search, powered by Pagefind.
  *
  * Pagefind builds a tiny WASM-backed search index from the EXPORTED HTML at
  * deploy time (see the `postbuild` script → `scripts/build-search.mts`), writing it
- * to /pagefind/. Blog post <article> elements carry
+ * to /pagefind/. Blog articles and project headers carry
  * `data-pagefind-body`, so nav/footer/TOC chrome is excluded and results are
- * posts plus curated SVG-study and PNG-artwork records from scripts/build-search.mts. The index lives only in the built output, so in `next dev` there
+ * posts, projects and curated artwork records from scripts/build-search.mts. The index lives only in the built output, so in `next dev` there
  * is nothing to load and the dialog says so gracefully.
  *
  * No backend, no third-party service — the index is static files on the CDN.
@@ -155,7 +155,12 @@ export function SiteSearch() {
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={(event) => {
+          // WebKit leaves focus on the page when a button is clicked. Give the
+          // dialog a return target without changing the keyboard shortcut path.
+          event.currentTarget.focus({ preventScroll: true })
+          setOpen(true)
+        }}
         aria-label="Search the site"
         className={styles.trigger}
       >
@@ -178,8 +183,8 @@ export function SiteSearch() {
           <section className={styles.sheet}>
             <header className={styles.heading}>
               <div>
-                <h2>Find a note or asset</h2>
-                <p>Search writing, SVG studies and PNG artwork by name, subject or tag.</p>
+                <h2>Search the site</h2>
+                <p id="search-scope">Find projects, posts and artwork by name or subject.</p>
               </div>
               <button type="button" className={styles.close} aria-label="Close search" onClick={() => setOpen(false)}>×</button>
             </header>
@@ -196,8 +201,9 @@ export function SiteSearch() {
                   setStatus(next.trim() ? 'loading' : 'idle')
                   setQuery(next)
                 }}
-                placeholder="Search posts and assets…"
+                placeholder="Try Schol or a double helix"
                 aria-label="Search posts and assets"
+                aria-describedby="search-scope"
                 autoComplete="off"
                 spellCheck={false}
               />
@@ -213,7 +219,10 @@ export function SiteSearch() {
                     {h.topicMode === 'mask' ? <span style={{ maskImage:`url("${h.topicIcon}")`, WebkitMaskImage:`url("${h.topicIcon}")` }} /> : <img src={h.topicIcon} width={28} height={28} alt=""/>}
                   </span>}
                   <span className={styles.resultCopy}>
-                    <span className={styles.resultTitle}>{h.title}</span>
+                    <span className={styles.resultTitle}>
+                      {h.title}
+                      {h.topicLabel === 'Project' && <span className={styles.kind}>Project</span>}
+                    </span>
                     {h.description ? <span className={styles.excerpt}>{h.description}</span> : <span className={styles.excerpt} dangerouslySetInnerHTML={{ __html: h.excerpt }} />}
                   </span>
                 </a>
@@ -224,7 +233,7 @@ export function SiteSearch() {
                 {status === 'idle' && 'Start with a subject, a title, or a question.'}
                 {status === 'unavailable' && 'Search is unavailable right now. You can still browse the archive and asset library.'}
               </p>
-              {status === 'unavailable' && <><Link className={styles.browse} href="/blog/" onClick={() => setOpen(false)}>Browse the archive</Link><Link className={styles.browse} href="/vectors/" onClick={() => setOpen(false)}>Browse asset library</Link></>}
+              {status === 'unavailable' && <><Link className={styles.browse} href="/projects/" onClick={() => setOpen(false)}>Browse projects</Link><Link className={styles.browse} href="/blog/" onClick={() => setOpen(false)}>Browse the archive</Link><Link className={styles.browse} href="/vectors/" onClick={() => setOpen(false)}>Browse asset library</Link></>}
             </div>
             <footer className={styles.footer}><span>↑ ↓ to choose</span><span>Enter to open</span><span>Esc to close</span></footer>
           </section>

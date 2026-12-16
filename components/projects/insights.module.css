@@ -123,3 +123,7 @@
 @media print {
   .figure, .stats { break-inside: avoid; }
 }
+.liveFeatures { padding-block:2rem }
+.liveFeatures .features { grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)) }
+.stats + .figure { margin-top:1.5rem }
+.liveViewer { margin:0; border-bottom:1px solid var(--border); }

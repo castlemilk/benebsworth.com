@@ -8,6 +8,9 @@ description: >-
   pprof, lock-free per-CPU eBPF), fixed real-world golangci-lint and npm caches,
   cut APFS unpack bloat 96.9%, and used live flamecharts to push bidirectional
   eth0 to 71.5 Gbps at 63% less CPU.
+homepage:
+  title: "Why Micropod copied 4.2\_GiB to download 128\_MiB"
+  description: "My changes sped up two-way traffic but cut single-stream download speed by 56%. I traced the slowdown to a TCP buffer that shifted nearly 2\_MiB with every acknowledgement."
 labels: 'software,performance,rust,apple-silicon,linux,ebpf,profiling'
 release: true
 heroImage: /blog/flamechart-driven-micropod-optimizations/hero.webp

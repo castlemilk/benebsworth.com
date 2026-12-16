@@ -21,7 +21,14 @@ beforeEach(() => {
   history.replaceState({ retained: true }, '', '/')
 })
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals() })
-const settle = async () => { await act(async () => { await new Promise(resolve => setTimeout(resolve, 10)) }) }
+// Deliver heading mutations before queuing a frame behind the shared TOC update.
+// A fixed timeout can elapse first when the test worker is busy.
+async function settle() {
+  await act(async () => {
+    await Promise.resolve()
+    await new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
+  })
+}
 function Article({ replacement = false }: { replacement?: boolean }) {
   return <><header data-site-nav /><nav data-site-breadcrumb /><article>{replacement
     ? <h2 id="new-section">Replacement article</h2>

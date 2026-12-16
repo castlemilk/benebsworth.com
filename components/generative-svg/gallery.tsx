@@ -1,22 +1,46 @@
 'use client'
 
-import Link from 'next/link'
-import { memo, useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { STUDIES, STUDY_REGISTRY, parametersFor, type Study } from '@/lib/generative-svg/model'
-import { DEFAULT_APPEARANCE, renderStudySvg, type Appearance } from '@/lib/generative-svg/render'
+import { DEFAULT_APPEARANCE, appearanceFor, renderStudySvg, type Appearance } from '@/lib/generative-svg/render'
 import { useVectorCopy } from '@/components/vectors/use-vector-copy'
 import styles from './gallery.module.css'
+import { spatialIds } from '@/lib/generative-svg/spatial'
+import { Atlas } from './atlas'
+import {useTheme} from '@/components/theme/use-theme'
+import { atlasInk,specimenInk } from '@/lib/generative-svg/atlas'
 import { StyleLab } from './style-lab'
 import { ArtworkCollection } from '@/components/editorial-artwork/collection'
 import { searchStudies, studyUrl, STUDY_CATEGORIES } from '@/lib/generative-svg/registry'
 
-// Thumbnails use defaults and need not resample when another study is tuned.
+// Filtering unmounts cards. Reuse their default drawings when the filter is
+// cleared. Each style change creates a new appearance object, so discarded
+// presets and intermediate slider positions can be garbage collected.
+const thumbnails = new WeakMap<Appearance, Map<Study, string>>()
+
+function thumbnailFor(study: Study, appearance: Appearance) {
+  let collection = thumbnails.get(appearance)
+  if (!collection) {
+    collection = new Map()
+    thumbnails.set(appearance, collection)
+  }
+  let src = collection.get(study)
+  if (!src) {
+    src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(renderStudySvg(study, {}, appearance))
+    collection.set(study, src)
+  }
+  return src
+}
+
 const Drawing = memo(function Drawing({ study, appearance }: { study: Study; appearance: Appearance }) {
-  const svg = renderStudySvg(study, {}, appearance)
   // Keep the growing collection's thousands of path nodes out of the page DOM.
   // The thumbnail remains vector SVG; only the selected workbench is inline.
   // Eager data-URI images are also available for printing unvisited rows.
-  return <div className={styles.drawing}><img src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`} width={320} height={240} alt="" loading="eager" decoding="async" /></div>
+  return (
+    <div className={styles.drawing}>
+      <img src={thumbnailFor(study, appearance)} width={320} height={240} alt="" loading="eager" decoding="async" />
+    </div>
+  )
 })
 
 function ExportActions({ svg, title, id }: { svg: string; title: string; id: string }) {
@@ -53,7 +77,8 @@ function StudyWorkbench({ study, appearance, values, setValues }: { study: Study
         <p className={styles.kicker}>{kindLabel(study)}</p>
         <h2>{study.title}</h2>
         <p className={styles.tags} aria-label="Study tags">{study.tags.map(tag => <span key={tag}>{tag.replaceAll('-', ' ')}</span>)}</p>
-        <a className={styles.permalink} href={studyUrl(study)}>Link to this study</a>
+        <a className={styles.permalink} href={studyUrl(study)}>Link to this study</a> <a className={styles.permalink} href="#atlas">Back to atlas ↑</a>
+        {spatialIds.some(id=>id===study.id) && <a className={styles.permalink} href={'#3d/'+study.id}>View in 3D ↗</a>}
         <p>{study.description}</p>
         <p className={styles.basis}><strong>{kindLabel(study)}</strong>{study.basis}</p>
         {study.parameters.length > 0 && (
@@ -77,7 +102,9 @@ function StudyWorkbench({ study, appearance, values, setValues }: { study: Study
 
 /** One route-local workbench. No modal, animation loop, network fetch or WebGL dependency. */
 export function GenerativeGallery() {
+  const { resolvedTheme = 'light' } = useTheme()
   const [appearance, setAppearance] = useState<Appearance>(DEFAULT_APPEARANCE)
+  const [lastTheme, setLastTheme] = useState<Appearance['theme']>('light')
   const [studyValues, setStudyValues] = useState<Record<string, Record<string, number>>>({})
   const [selectedId, setSelectedId] = useState(STUDIES[0].id)
   const [query, setQuery] = useState('')
@@ -87,6 +114,13 @@ export function GenerativeGallery() {
   const searchRef = useRef<HTMLInputElement>(null)
   const workbenchRef = useRef<HTMLElement>(null)
   const selected = STUDIES.find(study => study.id === selectedId)!
+  if (resolvedTheme !== lastTheme) {
+    setLastTheme(resolvedTheme)
+    const previous = specimenInk(selected, atlasInk(lastTheme))
+    const next = specimenInk(selected, atlasInk(resolvedTheme))
+    const follow = appearance.palette === 'custom' && appearance.inkColor === previous.inkColor && appearance.accentColor === previous.accentColor
+    setAppearance({ ...appearance, theme: resolvedTheme, ...(follow ? { inkColor: next.inkColor!, accentColor: next.accentColor! } : {}) })
+  }
   const selectedValues = useMemo(() => Object.hasOwn(studyValues, selected.id) ? studyValues[selected.id] : parametersFor(selected), [studyValues, selected])
   const filtered = searchStudies(STUDY_REGISTRY, query, { category: category === 'All studies' ? undefined : category, tag: tag || undefined })
   useEffect(() => {
@@ -97,10 +131,14 @@ export function GenerativeGallery() {
       setLinkWarning(id && !found ? 'That study link was not found. Showing the first study instead.' : '')
     }
     restore()
+    const entry = new URL(window.location.href)
+    if (!entry.hash && STUDY_REGISTRY.get(entry.searchParams.get('study') ?? '')) {
+      workbenchRef.current?.scrollIntoView?.({ block: 'start' })
+    }
     window.addEventListener('popstate', restore)
     return () => window.removeEventListener('popstate', restore)
   }, [])
-  const openStudy = (study: Study) => {
+  const openStudy = useCallback((study: Study) => {
     setSelectedId(study.id)
     setLinkWarning('')
     const url = new URL(window.location.href)
@@ -109,29 +147,36 @@ export function GenerativeGallery() {
       url.hash = ''
       window.history.pushState(null, '', url)
     }
-    workbenchRef.current?.focus()
-  }
+    workbenchRef.current?.focus({ preventScroll: true })
+    workbenchRef.current?.scrollIntoView?.({ block: 'start' })
+  }, [])
+  const editFromAtlas = useCallback((study: Study, values?: Record<string, number>) => {
+    if (values) {
+      setStudyValues(current => ({ ...current, [study.id]: values }))
+    }
+    setAppearance(appearanceFor(specimenInk(study,atlasInk(resolvedTheme))))
+    openStudy(study)
+  }, [openStudy, resolvedTheme])
   const clear = () => { setQuery(''); setCategory('All studies'); setTag(''); searchRef.current?.focus() }
   return (
     <div className={styles.gallery}>
       <header className={styles.opening}>
         <h1>Drawing with <em>rules.</em></h1>
-        <p>Curves from equations. Diagrams from relationships. Illustrations from authored contours. Explore the SVG collection, tune its drawing language, or find transparent editorial PNG artwork alongside it.</p>
+        <p>Pick a drawing, change its geometry or combine it with another. Export the result as an editable SVG.</p>
       </header>
 
-      <nav aria-label="Library collections" className={styles.collectionNav}><a href="#svg-studies">SVG studies</a><a href="#artwork">PNG artwork</a><Link href="/vectors/grounded/" prefetch={false}>Grounded forms · fixed SVG</Link><a href="/vectors/originals/">Original vectors</a></nav>
-
+      <Atlas theme={resolvedTheme} edit={editFromAtlas} />
       {linkWarning && <p role="status">{linkWarning}</p>}
       <StyleLab appearance={appearance} setAppearance={setAppearance} />
 
-      <section ref={workbenchRef} tabIndex={-1} aria-label="Selected study" className={styles.selected}>
+      <section id="study-editor" ref={workbenchRef} tabIndex={-1} aria-label="Selected study" className={styles.selected}>
         <StudyWorkbench study={selected} appearance={appearance} values={selectedValues} setValues={values => setStudyValues(current => ({ ...current, [selected.id]: values }))} />
       </section>
 
       <section id="svg-studies" className={styles.collection} aria-labelledby="collection-title">
         <div className={styles.collectionHeader}>
           <h2 id="collection-title">The collection</h2>
-          <p>{STUDIES.length} working studies. One shared geometry and export framework.</p>
+          <p>{STUDIES.length} studies · <a href="#atlas">Back to the atlas ↑</a></p>
         </div>
         <div className={styles.filters}>
           <label>Find a study<input ref={searchRef} type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Name, tag or alias, such as BST…" /></label>

@@ -16,8 +16,8 @@ export interface Hit {
 }
 export function mapSearchHit(data: PagefindData): Hit {
   const icon = data.meta?.topicIcon
-  // Only our exported, path-safe topic assets may become CSS masks or images.
-  const topicIcon = icon && /^\/topics\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.(?:svg|png|webp)$/.test(icon) ? icon : undefined
+  // Only canonical, local assets can become images or CSS masks.
+  const topicIcon = icon && /^\/(?:topics\/(?:[a-z0-9-]+\/)*|projects\/)[a-z0-9-]+\.(?:svg|png|webp)$/.test(icon) ? icon : undefined
   return {
     url: data.url,
     title: data.meta?.title || data.sub_results?.[0]?.title || data.url,

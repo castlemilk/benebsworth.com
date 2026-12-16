@@ -1,13 +1,14 @@
 import { expect, test } from '@playwright/test'
+import { gotoSettled, waitForSettled } from './settled'
 
 for (const width of [390, 1440]) {
-  test(`archive topic and query survive article navigation at ${width}px`, async ({ page }) => {
+  test(`archive topic and query survive article navigation at ${width}px`, async ({ page, browserName }) => {
     await page.setViewportSize({ width, height: 900 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     const errors: string[] = []
     page.on('pageerror', error => errors.push(error.message))
 
-    await page.goto('/blog/?ref=archive-test#archive-index')
+    await gotoSettled(page, '/blog/?ref=archive-test#archive-index')
     const search = page.getByRole('searchbox', { name: 'Search posts' })
     const topics = page.getByRole('group', { name: 'Filter by topic' })
     const software = topics.getByRole('button', { name: /^Software\b/ })
@@ -46,7 +47,10 @@ for (const width of [390, 1440]) {
     await page.goBack()
     await expect(page).toHaveURL(saved)
     await expect(search).toHaveValue('backpressure')
+    // A forced document reload aborts WebKit's in-flight link prefetches.
+    if (browserName === 'webkit') await page.waitForLoadState('networkidle')
     await page.reload()
+    await waitForSettled(page)
     await expect(search).toHaveValue('backpressure')
     await expect(software).toHaveAttribute('aria-pressed', 'true')
     await page.getByRole('button', { name: 'Clear search' }).click()
@@ -68,7 +72,7 @@ test('an archive link with an unknown topic still applies its search', async ({ 
 })
 
 test('the site-wide SearchAction still opens its separate search dialog', async ({ page }) => {
-  await page.goto('/blog/?q=backpressure')
+  await gotoSettled(page, '/blog/?q=backpressure')
   const dialog = page.getByRole('dialog', { name: 'Search' })
   const globalSearch = dialog.getByLabel('Search posts and assets')
   await expect(globalSearch).toHaveValue('backpressure')

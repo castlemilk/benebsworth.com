@@ -44,7 +44,7 @@ function TimelineGroups({ kind }: { kind: 'work' | 'education' }) {
       const roles = entries.filter(entry => entry.company === company)
       return <article key={company} className={styles.timelineGroup} data-timeline-group={company}>
         <div className={styles.employer}>
-          <img src={roles[0].logo} alt={`${company} logo`} width={40} height={40} className={styles.companyLogo} />
+          <img src={roles[0].logo} alt="" width={40} height={40} className={styles.companyLogo} />
           <h3>{company}</h3>
         </div>
         <ol className={styles.timeline}>
@@ -54,7 +54,10 @@ function TimelineGroups({ kind }: { kind: 'work' | 'education' }) {
               <h4>{entry.title.endsWith(` · ${company}`) ? entry.title.slice(0, -(` · ${company}`).length) : entry.title}</h4>
               <p className={styles.timelineDetail}>{entry.detail}</p>
               {entry.tech.length > 0 && <details className={styles.technologyDetails}>
-                <summary>{kind === 'education' ? 'Areas of study' : 'Technologies used'}</summary>
+                <summary>
+                  {kind === 'education' ? 'Areas of study' : 'Technologies used'}
+                  <span className="sr-only"> for {entry.title}</span>
+                </summary>
                 <ul className={styles.technologies}>
                   {entry.tech.map(tech => <li key={tech} style={{ '--tech-color': techColor(tech) } as CSSProperties}>{tech}</li>)}
                 </ul>
@@ -88,16 +91,16 @@ export default function AboutPage() {
       <header className={`${styles.hero} ${styles.aboutHero}`}>
         <div className={styles.aboutCopy}>
           <h1 className={styles.title}>Ben Ebsworth</h1>
-          <p className={styles.role}>Software, platform &amp; hardware engineer · AI-native · Melbourne, Australia</p>
-          <p className={styles.profileMeta}>10+ years building</p>
-          <nav aria-label="About sections" className={styles.jumpLinks}>
-            <a href="#resume">Career</a>
-            <a href="#skills">Technical practice</a>
-            <a href="#certifications">Education &amp; credentials</a>
-            <a href="#speaking">Talks</a>
-            <a href="#lab">Simulations</a>
-          </nav>
+          <p className={styles.role}>Software, platform &amp; hardware engineer</p>
+          <p className={styles.profileMeta}>Melbourne, Australia · 10+ years building systems</p>
         </div>
+        <nav aria-label="About sections" className={styles.jumpLinks}>
+          <a href="#resume">Career</a>
+          <a href="#skills">Technical practice</a>
+          <a href="#certifications">Education &amp; credentials</a>
+          <a href="#speaking">Talks</a>
+          <a href="#lab">Simulations</a>
+        </nav>
         <div className={styles.portrait}>
           <HalftoneHero accent="var(--fg)" variant="profile" />
         </div>
@@ -122,7 +125,7 @@ export default function AboutPage() {
             <ul className={styles.credentials}>
               {items.map(cert => <li key={cert.title}>
                 <a href={cert.url || '#'} target="_blank" rel="noreferrer" className={styles.credential}>
-                  <img src={cert.badge} alt={`${cert.title} badge`} width={88} height={88} loading="lazy" />
+                  <img src={cert.badge} alt="" width={88} height={88} loading="lazy" />
                   <p className={styles.credentialTitle}>{cert.title} <ArrowUpRight size={14} aria-hidden="true" className={styles.externalArrow} /></p>
                 </a>
               </li>)}
@@ -137,7 +140,7 @@ export default function AboutPage() {
           {recordings.map(({ talk, id }) => <article key={id} className={styles.talk}>
             <YouTube id={id} title={talk.title} accent="var(--profile-action)" />
             <div className={styles.talkCaption}>
-              <img src={talk.image} alt={`${talk.title} logo`} width={32} height={32} loading="lazy" />
+              <img src={talk.image} alt="" width={32} height={32} loading="lazy" />
               <div><h3>{talk.title}</h3><p className={styles.talkDate}>{talk.date} · Recording</p><p className={styles.talkDescription}>{talk.description}</p></div>
             </div>
           </article>)}
@@ -145,14 +148,27 @@ export default function AboutPage() {
         <div className={styles.talkLinks}>
           {otherTalks.map(talk => <a href={talk.url || '#'} key={`${talk.title}-${talk.date}-${talk.url}`} target="_blank" rel="noreferrer" className={`${styles.talk} ${styles.talkLink}`}>
             <div className={styles.talkCaption}>
-              <img src={talk.image} alt={`${talk.title} logo`} width={40} height={40} loading="lazy" />
+              <img src={talk.image} alt="" width={40} height={40} loading="lazy" />
               <div><h3>{talk.title} <ArrowUpRight size={18} aria-hidden="true" className={styles.externalArrow} /></h3><p className={styles.talkDate}>{talk.date}</p><p className={styles.talkDescription}>{talk.description}</p></div>
             </div>
           </a>)}
         </div>
       </section>
       <section id="lab" className={styles.section}>
-        <div className={styles.labContent}><RelatedLabs tags={['electrical', 'engineering', 'physics', 'algorithms', 'signal']} labels={['physics', 'engineering', 'algorithms', 'simulation']} limit={4} intro={<p className={styles.labIntro}>I keep an interactive lab of small visual essays — each effect is a working simulation, parameterised, playable, and shareable. They are the working sketches behind many of my posts: oscillators, attractors, filters, modulation, signal integrity. Drop in, drag the controls, watch what happens.</p>} /></div>
+        <div className={styles.labContent}>
+          <RelatedLabs
+            tags={['electrical', 'engineering', 'physics', 'algorithms', 'signal']}
+            labels={['physics', 'engineering', 'algorithms', 'simulation']}
+            limit={4}
+            intro={
+              <p className={styles.labIntro}>
+                Many of my posts start with a simulation. In the lab you can explore oscillators,
+                attractors, filters, modulation, signal integrity and more. Change a parameter and
+                share the result.
+              </p>
+            }
+          />
+        </div>
       </section>
     </main>
     <SiteFooter />

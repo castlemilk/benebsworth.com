@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import React from 'react'
+vi.mock('@/components/theme/use-theme', () => ({ useTheme: () => ({resolvedTheme:'light'}) }))
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import type * as Models from '@/lib/generative-svg/model'

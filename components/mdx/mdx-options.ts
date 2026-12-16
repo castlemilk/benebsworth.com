@@ -5,6 +5,7 @@ import remarkMath from 'remark-math'
 import rehypeSlug from 'rehype-slug'
 import rehypeKatex from 'rehype-katex'
 import rehypePrettyCode from 'rehype-pretty-code'
+import { codeHighlight } from '@/lib/code-highlight'
 import { visit } from 'unist-util-visit'
 import type { Root } from 'mdast'
 import type { Root as HastRoot } from 'hast'
@@ -35,8 +36,8 @@ function remarkImageBasePath(basePath?: string) {
 // attacher with `basePath`; the attacher returns the transformer.
 
 /**
- * Reads intrinsic pixel dimensions from a PNG / GIF / JPEG / WebP header.
- * Zero-dep and best-effort: returns null on anything it can't parse (SVG,
+ * Reads intrinsic pixel dimensions from a PNG / GIF / JPEG / WebP / SVG header.
+ * Zero-dep and best-effort: returns null on anything it can't parse (relative sizes,
  * missing file) so the build never breaks — the image just ships without
  * explicit dimensions. WebP matters most here: nearly every hero/inline image
  * on the site is `.webp`, so parsing it is what actually reserves layout space
@@ -49,6 +50,13 @@ function imageDimensions(file: string): { width: number; height: number } | null
     const n = fs.readSync(fd, buf, 0, 65536, 0)
     fs.closeSync(fd)
     if (n < 30) return null
+    if (file.endsWith('.svg')) {
+      // Only explicit pixel dimensions on the root reserve a reliable aspect ratio.
+      const root = buf.toString('utf8', 0, n).match(/^\s*<svg\s[^>]*>/)?.[0]
+      const width = Number(root?.match(/\swidth=["'](\d+)(?:px)?["']/)?.[1])
+      const height = Number(root?.match(/\sheight=["'](\d+)(?:px)?["']/)?.[1])
+      return width > 0 && height > 0 ? { width, height } : null
+    }
     if (buf[0] === 0x89 && buf[1] === 0x50) return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) } // PNG
     if (buf[0] === 0x47 && buf[1] === 0x49 && buf[2] === 0x46) return { width: buf.readUInt16LE(6), height: buf.readUInt16LE(8) } // GIF
     // WebP: "RIFF"...."WEBP" then a 4CC chunk header. Three encodings carry the
@@ -129,7 +137,7 @@ export function mdxOptions(basePath?: string): NonNullable<MDXRemoteProps['optio
       remarkPlugins: [remarkGfm, remarkMath, [remarkImageBasePath, basePath]],
       rehypePlugins: [
         rehypeSlug,
-        [rehypePrettyCode, { theme: 'github-dark' }],
+        [rehypePrettyCode, codeHighlight],
         rehypeImageAttrs,
         rehypeBenchmarkTables,
         [rehypeKatex, { strict: false, throwOnError: false }],

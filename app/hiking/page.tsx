@@ -36,16 +36,16 @@ export default function HikingPage() {
       <header className={`${styles.hero} ${styles.hikingHero} ${trail.indexHero}`}>
         <div className={styles.hikingTitle}><h1 className={`${styles.title} ${trail.title}`}>Hiking</h1><img src="/trailkit/emblem.webp" alt="" width={64} height={64} /></div>
         <div>
-          <p className={styles.intro}>The long walks — multi-day traverses across alps, deserts and wilderness. Each one has a journey map, the numbers, and a gallery. A record of where my feet have taken me, and where they’re headed next.</p>
+          <p className={styles.intro}>Trail journals, maps and photos from the Australian desert to the Italian Alps, plus the walks I’m planning next.</p>
           <nav aria-label="Hiking sections" className={`${styles.jumpLinks} ${styles.hikingJumpLinks} ${trail.jumpLinks}`}><a href="#completed">Completed · {completedHikes.length}</a><a href="#planned">On the list · {plannedHikes.length}</a></nav>
         </div>
       </header>
       <section id="completed" className={styles.section}>
-        <div className={styles.sectionHead}><h2>Completed</h2><p>On foot · long-distance trails</p></div>
+        <div className={styles.sectionHead}><h2>Completed</h2></div>
         <div className={trail.completedGrid}>{completedHikes.map((hike, index) => <HikeMediaCard key={hike.slug} hike={hike} variant={index < 2 ? 'feature' : 'standard'} priority={index < 2} />)}</div>
       </section>
       <section id="planned" className={styles.section}>
-        <div className={styles.sectionHead}><h2>On the list</h2><p>Where they’re headed next.</p></div>
+        <div className={styles.sectionHead}><h2>On the list</h2></div>
         <div className={trail.plannedMediaGrid}>{plannedHikes.map(hike => <HikeMediaCard key={hike.slug} hike={hike} variant="compact" />)}</div>
       </section>
     </main>

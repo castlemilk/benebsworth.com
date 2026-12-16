@@ -1,5 +1,6 @@
 @layer ui-sdk;
 @import "tailwindcss" source(none);
+@source "../node_modules/@schol/viewer/src/**/*.js";
 @source "../app/**/*.ts";
 @source "../app/**/*.tsx";
 @source "../app/**/*.mdx";
@@ -227,7 +228,7 @@
   --stage: #0c0c10;
   --diagram-paper: #f4f5f8;
   --blog: #00e0b8;
-  --project: #7c5cff;
+  --project: #a18aff;
   --about: #ff7a59;
   color-scheme: dark;
   --chart-1: oklch(0.585 0.233 277.117);
@@ -267,12 +268,11 @@
     @apply border-border outline-ring/50;
   }
   body {
-    background:
-      radial-gradient(120% 120% at 50% 0%, color-mix(in srgb, var(--fg) 4%, var(--bg)) 0%, var(--bg) 60%);
+    background: var(--bg);
     color: var(--color-fg);
     min-height: 100vh;
-    /* Full-bleed strips (breadcrumb) use 100vw; clip the scrollbar's width
-       without making body a scroll container (sticky still works). */
+    /* Keep decorative overflow from creating a horizontal scroll container.
+       Sticky navigation still tracks the document. */
     overflow-x: clip;
     font-family: var(--font-sans);
     font-size: var(--text-body);
@@ -360,19 +360,13 @@
    serif, so pair them down here rather than at 52 call sites. */
 .font-display:is(.font-semibold, .font-bold, .font-extrabold, .font-black) { font-weight: 480; }
 
-.dark body {
-  background: radial-gradient(120% 120% at 50% 0%, #171a19 0%, var(--bg) 60%);
+/* Topic colours are also used over tinted backgrounds. Pull small text
+   towards the page ink in both themes without changing the artwork. */
+.accent-ink {
+  color: color-mix(in srgb, var(--ink) 31%, var(--fg));
 }
-
-/* ── Theme-safe accent ink ────────────────────────────────────────────────
-   Per-element accent colors that are carried as a raw hex in `--ink` (set
-   inline). In dark the raw neon reads fine, so it is used verbatim. In light,
-   the raw neon (e.g. teal #00e0b8, atlassian #2684ff) is too pale on white, so
-   it is deepened toward --fg to meet WCAG AA (~4.5:1 small text) while keeping
-   the hue identity. Dark is left byte-identical (no .dark override).            */
-.accent-ink { color: var(--ink); }
-:root:not(.dark) .accent-ink {
-  color: color-mix(in srgb, var(--ink) 38%, var(--fg));
+.dark .accent-ink {
+  color: color-mix(in srgb, var(--ink) 73%, var(--fg));
 }
 
 *:focus-visible { outline: 2px solid #7c5cff; outline-offset: 2px; }

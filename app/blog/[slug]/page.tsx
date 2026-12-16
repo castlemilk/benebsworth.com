@@ -8,6 +8,7 @@ import { topicFor } from '@/lib/topics'
 import { seoDescription } from '@/lib/seo'
 import { MdxContent } from '@/components/mdx/mdx-content'
 import { ArticleMasthead } from '@/components/blog/article-masthead'
+import { ArticleScroller } from '@/components/blog/article-scroller'
 import { SiteNav } from '@/components/site/site-nav'
 import { SiteFooter } from '@/components/site/site-footer'
 import { Breadcrumb } from '@/components/site/breadcrumb'
@@ -132,6 +133,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     <>
       <JsonLd data={[blogPostingLd, breadcrumb]} />
       <SiteNav />
+      <ArticleScroller />
       {/* Sticky breadcrumb sits just below the sticky SiteNav. */}
       <Breadcrumb
         className="mb-0"

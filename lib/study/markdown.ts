@@ -6,6 +6,7 @@ import remarkRehype from 'remark-rehype'
 import rehypeSlug from 'rehype-slug'
 import rehypeKatex from 'rehype-katex'
 import rehypePrettyCode from 'rehype-pretty-code'
+import { codeHighlight } from '@/lib/code-highlight'
 import rehypeStringify from 'rehype-stringify'
 import katex from 'katex'
 import type { Element, ElementContent, Root, RootContent, Text } from 'hast'
@@ -523,7 +524,7 @@ const processor = unified()
   .use(rehypeSlug)
   .use(rehypeTidyHeadingIds)
   .use(rehypeKatex, { strict: false, throwOnError: false })
-  .use(rehypePrettyCode, { theme: 'github-dark' })
+  .use(rehypePrettyCode, codeHighlight)
   .use(rehypeStudyCallouts)
   .use(rehypeStudyMarks)
   .use(rehypeBenchmarkTables, { wrap: true })
@@ -548,7 +549,7 @@ export async function renderMarkdown(
     .use(rehypeSlug)
     .use(rehypeTidyHeadingIds)
     .use(rehypeKatex, { strict: false, throwOnError: false })
-    .use(rehypePrettyCode, { theme: 'github-dark' })
+    .use(rehypePrettyCode, codeHighlight)
     .use(rehypeStudyCallouts)
     .use(rehypeStudyMarks)
     .use(rehypeBenchmarkTables, { wrap: true })

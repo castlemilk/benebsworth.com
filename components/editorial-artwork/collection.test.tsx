@@ -1,13 +1,20 @@
 // @vitest-environment jsdom
 import React from 'react'
-import { afterEach, expect, it } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { renderToString } from 'react-dom/server'
 import { ArtworkCollection } from './collection'
 import { ARTWORK } from '@/lib/editorial-artwork/registry'
 import { GenerativeGallery } from '../generative-svg/gallery'
 
-afterEach(() => { cleanup(); window.history.replaceState(null, '', '/vectors/') })
+beforeEach(() => {
+  vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }))
+})
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+  window.history.replaceState(null, '', '/vectors/')
+})
 it('server-renders real images, anchor targets and original PNG download names', () => {
   expect(renderToString(<ArtworkCollection />)).toContain('Editorial artwork')
   render(<ArtworkCollection />)

@@ -2,6 +2,9 @@
 title: "Running Cuttlefish CI rigs on Micropod"
 date: "2026-12-08T00:00:00.000Z"
 description: "How Cuttlefish runs multi-tenant CI on Micropod's shared HVF engine: scoped Docker sockets, 15-ecosystem caches, isolated kind clusters and atomic upgrades."
+homepage:
+  title: "Sharing one Mac across CI jobs"
+  description: "Two Cuttlefish jobs can both tag an image “app:ci” in the same VM. Micropod gives each job a private Docker socket and keeps its tags separate."
 labels: kubernetes,ci,containers,apple-silicon,performance
 release: true
 heroImage: /blog/running-cuttlefish-ci-rigs-on-micropod/hero.webp

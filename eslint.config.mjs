@@ -27,6 +27,10 @@ export default tseslint.config(
       '.agents/skills/**',
       'tmp/**',
       'public/lab-data/**',
+      // Unmodified Three.js decoders. integrations/schol/assets.test.ts
+      // compares these generated files with the locked dependency.
+      'public/schol/draco/draco_decoder.js',
+      'public/schol/draco/draco_wasm_wrapper.js',
       'test-results/**',
       'playwright-report/**',
       // Legacy Gatsby code - too different to lint

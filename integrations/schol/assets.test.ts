@@ -7,6 +7,15 @@ import { AnatomyLayer } from '@schol/viewer/anatomy'
 import { checkFaceAssets, viewerAssets } from '@schol/viewer/verify-assets'
 
 describe('Schol site edition', () => {
+  it.each(['draco_decoder.js', 'draco_decoder.wasm', 'draco_wasm_wrapper.js'])(
+    'ships the exact Three.js decoder asset %s',
+    file => {
+      const bundled = readFileSync(`public/schol/draco/${file}`)
+      const upstream = readFileSync(`node_modules/three/examples/jsm/libs/draco/${file}`)
+      expect(bundled.equals(upstream)).toBe(true)
+    },
+  )
+
   it('starts with just the skeleton and mounts all available viewer layers', () => {
     const { layers, loaded } = viewerAssets()
     expect(layers.filter((l) => l.shown).map((l) => l.layer)).toEqual([AnatomyLayer.SKELETAL])

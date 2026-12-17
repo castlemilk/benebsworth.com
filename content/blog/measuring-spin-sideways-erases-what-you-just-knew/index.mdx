@@ -1,0 +1,141 @@
+---
+title: "Measuring spin sideways erases what you just knew"
+date: "2026-12-17T00:00:00.000Z"
+description: "Blocking the lower branch of a tilted middle Stern-Gerlach magnet restores 25 percent transmission through crossed analysers, while recombining both branches erases the signal back to zero."
+labels: physics,quantum-mechanics,spin,measurement
+draft: true
+release: false
+heroImage: /blog/measuring-spin-sideways-erases-what-you-just-knew/hero.webp
+takeaways:
+  - "A silver beam filtered to |+z⟩ yields 0.0% transmission through a crossed |−z⟩ analyser, yet inserting a 90° middle analyser and blocking |−x⟩ restores 25.0% transmission (12.5% of the oven beam)."
+  - "With Stage 2 tilted by θ in the x-z plane and Stage 3 crossed at 180°, blocked transmission follows P₃(θ) = cos²(θ/2) sin²(θ/2) = ¼ sin² θ, peaking at 25.0% for 90° and falling to 18.75% for 60°."
+  - "Removing the Stage 2 beam stop and recombining both branches restores A₊ + A₋ = +0.500 − 0.500 = 0, returning transmission to 0.0% for every angle θ."
+  - "Coherent recombination keeps unit purity Tr(ρ²) = 1 and zero entropy, whereas an unblocked which-path record drops purity to ½ at 90° and sends 50.0% of the prepared beam to the |−z⟩ detector."
+---
+
+Send a beam of silver atoms through a vertical Stern-Gerlach magnet and block the lower branch. Every surviving atom carries upward spin along the vertical axis, $|+z\rangle$. Now place a second magnet downstream, turned upside down so its detector collects only downward spin, $|-z\rangle$. Zero atoms arrive.
+
+A classical sieve picture treats each magnet as a filter that only ever removes particles from the beam. Under that guess, sliding a third magnet and a solid absorber plate between two crossed magnets could never raise the detector count above zero. Yet when you rotate that middle magnet sideways to $90^\circ$ and block its lower channel, $25.0\%$ of the prepared $|+z\rangle$ beam climbs straight back into the $|-z\rangle$ detector. Pull the absorber plate out so both branches recombine smoothly, and the detector goes dark again.
+
+Assume familiarity with two-component complex vectors, Pauli matrices and projective measurement. Throughout, neutral silver-107 atoms leave a $1000\,\mathrm{K}$ oven at $480.9\,\mathrm{m/s}$ along $+y$ through three Stern-Gerlach stages whose field gradients lie in the transverse $x$-$z$ plane. Stage 1 stays fixed at $\theta_1 = 0^\circ$ and filters the unpolarised oven beam to $50.0\%$ intensity in $|+z\rangle$. The observable is the fractional transmission into Stage 3's detector port $|+\theta_3\rangle$, quoted relative to Stage 1's prepared beam alongside the raw oven fraction.
+
+## Spinors and projective filters
+
+A valence $5s$ electron gives each silver atom spin $\frac{1}{2}$ and magnetic moment magnitude $\mu_B = 9.274 \times 10^{-24}\,\mathrm{J/T}$. Its spin state lives in $\mathbb{C}^2$, spanned by the vertical eigenstates $|+z\rangle = (1, 0)^T$ and $|-z\rangle = (0, 1)^T$ of $\sigma_z$. Rotating a magnet by polar angle $\theta$ from $+z$ toward $+x$ aligns its gradient with $\hat{\mathbf{n}}(\theta) = (\sin\theta, 0, \cos\theta)$ and selects the eigenstates of $\hat{\mathbf{n}}(\theta)\cdot\boldsymbol{\sigma}$.
+
+<Equation id="eqn:stern-gerlach-chain-1" number="1" caption="The SU(2) rotation about the beam axis +y and the spin-1/2 eigenstates along polar angle θ in the transverse x-z plane." latex="U_y(\theta)=e^{-i\frac{\theta}{2}\sigma_y}=\begin{pmatrix}\cos\frac{\theta}{2}&-\sin\frac{\theta}{2}\\\sin\frac{\theta}{2}&\cos\frac{\theta}{2}\end{pmatrix},\qquad |+\theta\rangle=\begin{pmatrix}\cos\frac{\theta}{2}\\\sin\frac{\theta}{2}\end{pmatrix},\qquad |-\theta\rangle=\begin{pmatrix}-\sin\frac{\theta}{2}\\\cos\frac{\theta}{2}\end{pmatrix}">
+
+$$
+U_y(\theta)=e^{-i\frac{\theta}{2}\sigma_y}=\begin{pmatrix}\cos\frac{\theta}{2}&-\sin\frac{\theta}{2}\\\sin\frac{\theta}{2}&\cos\frac{\theta}{2}\end{pmatrix},\qquad |+\theta\rangle=\begin{pmatrix}\cos\frac{\theta}{2}\\\sin\frac{\theta}{2}\end{pmatrix},\qquad |-\theta\rangle=\begin{pmatrix}-\sin\frac{\theta}{2}\\\cos\frac{\theta}{2}\end{pmatrix}
+$$
+
+</Equation>
+
+Notice the half-angle $\theta/2$. A $90^\circ$ magnet rotation turns the spinor by $45^\circ$, making $|+x\rangle = \frac{1}{\sqrt{2}}(|+z\rangle + |-z\rangle)$ an equal superposition of upward and downward spin. A $180^\circ$ inversion reaches the orthogonal state $|-z\rangle$, while a $360^\circ$ turn multiplies every spinor by $-1$.
+
+Splitting a beam along $\hat{\mathbf{n}}(\theta)$ and blocking $|-\theta\rangle$ acts on the spin density matrix $\rho$ through the rank-1 orthogonal projector $\Pi_{+\theta}$.
+
+<Equation id="eqn:stern-gerlach-chain-2" number="2" caption="Projective filtering onto |+θ⟩. The trace gives the transmitted fraction and the renormalised matrix gives the outgoing spin state." latex="\Pi_{+\theta}=|+\theta\rangle\langle+\theta|=\frac{1}{2}\bigl(I+\hat{\mathbf{n}}(\theta)\cdot\boldsymbol{\sigma}\bigr),\qquad P=\mathrm{Tr}(\Pi_{+\theta}\rho),\qquad \rho'=\frac{\Pi_{+\theta}\rho\,\Pi_{+\theta}}{P}">
+
+$$
+\Pi_{+\theta}=|+\theta\rangle\langle+\theta|=\frac{1}{2}\bigl(I+\hat{\mathbf{n}}(\theta)\cdot\boldsymbol{\sigma}\bigr),\qquad P=\mathrm{Tr}(\Pi_{+\theta}\rho),\qquad \rho'=\frac{\Pi_{+\theta}\rho\,\Pi_{+\theta}}{P}
+$$
+
+</Equation>
+
+Thermal atoms leave the oven with random spins, $\rho_0 = \frac{1}{2}I$. Applying $\Pi_{+z}$ transmits $P_1 = \mathrm{Tr}(\Pi_{+z}\rho_0) = \frac{1}{2}$ and prepares a pure beam $\rho_1 = |+z\rangle\langle+z|$ whose Bloch vector $\mathbf{r}_1 = (0, 0, 1)$ points straight up.
+
+## How a sideways block revives a dead beam
+
+Send that prepared $|+z\rangle$ beam into Stage 2, tilted by $\theta$, with a rose absorber plate blocking $|-\theta\rangle$. Survival through Stage 2 has probability $|\langle+\theta|+z\rangle|^2 = \cos^2(\theta/2)$, and every surviving atom emerges in the pure state $|+\theta\rangle$. Because $\sigma_x$ and $\sigma_z$ fail to commute, $[\sigma_x, \sigma_z] = -2i\sigma_y$, fixing spin along $\hat{\mathbf{n}}(\theta)$ erases the prior vertical preparation.
+
+Stage 3 sits at pass axis $\theta_3$ in the $x$-$z$ plane and collects $|+\theta_3\rangle$ ($|-z\rangle$ at the crossed default $\theta_3 = 180^\circ$). Multiplying the two sequential Born probabilities gives the blocked output.
+
+<Equation id="eqn:stern-gerlach-chain-3" number="3" caption="Conditional transmission of the Stage 1 |+z⟩ beam through a blocked middle analyser at θ and a final analyser at θ₃, giving ¼ sin² θ when Stage 3 is crossed at 180°." latex="P_{\mathrm{blocked}}(\theta,\theta_3)=\cos^2\!\frac{\theta}{2}\cos^2\!\frac{\theta_3-\theta}{2},\qquad P_{\mathrm{blocked}}(\theta,180^\circ)=\cos^2\!\frac{\theta}{2}\sin^2\!\frac{\theta}{2}=\frac{1}{4}\sin^2\theta">
+
+$$
+P_{\mathrm{blocked}}(\theta,\theta_3)=\cos^2\!\frac{\theta}{2}\cos^2\!\frac{\theta_3-\theta}{2},\qquad P_{\mathrm{blocked}}(\theta,180^\circ)=\cos^2\!\frac{\theta}{2}\sin^2\!\frac{\theta}{2}=\frac{1}{4}\sin^2\theta
+$$
+
+</Equation>
+
+At $\theta = 90^\circ$ and $\theta_3 = 180^\circ$, Stage 2 passes $\cos^2(45^\circ) = 50.0\%$ into $|+x\rangle$ and Stage 3 passes $\sin^2(45^\circ) = 50.0\%$ of those atoms into $|-z\rangle$, yielding $25.0\%$ of the prepared beam ($12.5\%$ of the oven beam). Tilt Stage 2 to $60^\circ$ instead: $75.0\% \times 25.0\% = 18.75\%$ ($9.375\%$ of the oven). At the commuting limits $\theta = 0^\circ$ and $180^\circ$, transmission falls to zero.
+
+![Three 3D wedge-and-groove Stern-Gerlach magnets in Blocked mode at θ = 90° and θ₃ = 180°. Rose plates block |−z⟩ in Stage 1 and |−x⟩ in Stage 2, stepping the overhead Bloch vectors from +z to +x to −z while 25.0% of the prepared beam reaches the violet Stage 3 detector.](./blocked-quarter-revival.webp)
+
+Open the Lab on **Blocked at 90° (25% peak)** at the **Stage 3 · detector** stop. Confirm Stage 2 reads `50.0% (cos² 45.0°)` and Stage 3 reads `25.0% of |+z⟩ (12.5% of oven)`. Drag the middle magnet slider from $90^\circ$ to $180^\circ$ to watch Magnet 2 invert and extinguish Stage 2 to `0.0%`. Then test **Aligned middle magnet (0°)** (`0.0%` at Stage 3) and **Parallel analysers (θ₃ = 0°)**, where the $90^\circ$ block cuts a $100.0\%$ parallel beam down to `25.0%`. Scrub **Oven · unpolarised**, **Stage 1 · prepare |+z⟩** and **Stage 2 · tilted split** to follow one silver wavepacket through the chain.
+
+<SpatialLab slug="stern-gerlach-chain" />
+
+<Callout type="thinking">
+Optical Malus's law yields the same $25\%$ revival when you place a $45^\circ$ polariser between crossed sheets: $\cos^2(45^\circ)\sin^2(45^\circ) = 0.25$. The factor of two separates spin $\frac{1}{2}$ from spin $1$: orthogonal photon polarisations sit $90^\circ$ apart, while orthogonal spin-$\frac{1}{2}$ states sit $180^\circ$ apart.
+</Callout>
+
+## Removing the block brings back zero
+
+The revival in equation (3) tempts one to blame Stage 2's magnetic field for scrambling the spin. Pulling out the metal absorber refutes that story.
+
+Build Stage 2 as a symmetric four-zone recombiner with gradients $+G, -G, -G, +G$ over $L = 0.08\,\mathrm{m}$ at $G = 500\,\mathrm{T/m}$. The first quarter accelerates $|+\theta\rangle$ and $|-\theta\rangle$ apart at $a = \mu_B G / m = 2.589 \times 10^4\,\mathrm{m/s}^2$, the second brakes them at peak separation $\pm 44.8\,\mu\mathrm{m}$ after $\tau = 41.6\,\mu\mathrm{s}$, and the mirrored exit half brings both paths back to exact axis overlap ($r_\perp = 0, v_\perp = 0$) with zero relative phase ($\Delta\phi = 0$).
+
+With no absorber recording which branch an atom took, quantum mechanics sums the complex path amplitudes $A_+$ and $A_-$ before squaring.
+
+<Equation id="eqn:stern-gerlach-chain-4" number="4" caption="Path amplitudes through Stage 2's two branches and their coherent sum at Stage 3. Destructive interference cancels the incoherent sum identically at θ₃ = 180°." latex="\begin{aligned}A_+&=\langle+\theta_3|+\theta\rangle\langle+\theta|+z\rangle=\cos\frac{\theta_3-\theta}{2}\cos\frac{\theta}{2},\\ A_-&=\langle+\theta_3|-\theta\rangle\langle-\theta|+z\rangle=-\sin\frac{\theta_3-\theta}{2}\sin\frac{\theta}{2},\\ P_{\mathrm{recomb}}&=|A_++A_-|^2=|A_+|^2+|A_-|^2-\frac{1}{2}\sin\theta\sin(\theta_3-\theta)=\cos^2\frac{\theta_3}{2}\end{aligned}">
+
+$$
+\begin{aligned}
+A_+&=\langle+\theta_3|+\theta\rangle\langle+\theta|+z\rangle=\cos\frac{\theta_3-\theta}{2}\cos\frac{\theta}{2},\\
+A_-&=\langle+\theta_3|-\theta\rangle\langle-\theta|+z\rangle=-\sin\frac{\theta_3-\theta}{2}\sin\frac{\theta}{2},\\
+P_{\mathrm{recomb}}&=|A_++A_-|^2=|A_+|^2+|A_-|^2-\frac{1}{2}\sin\theta\sin(\theta_3-\theta)=\cos^2\frac{\theta_3}{2}
+\end{aligned}
+$$
+
+</Equation>
+
+At $\theta = 90^\circ$ and $\theta_3 = 180^\circ$, the upper path gives $A_+ = +0.500$ and the lower path gives $A_- = -0.500$. Their sum vanishes for every angle $\theta$ because $\Pi_{+\theta} + \Pi_{-\theta} = I$ restores pure $|+z\rangle$. Blocking $|-\theta\rangle$ did not create new atoms. Blocking removed a negative amplitude that was cancelling the positive one.
+
+![The same 90° middle magnet switched to Coherent recombine. The Stage 2 stop vanishes, both branches trace a closed diamond loop back into cyan |+z⟩, the Stage 2 Bloch vector returns to the north pole, and the Stage 3 detector goes dark while 100% exits the rejected port.](./coherent-recombine-dark.webp)
+
+Select **Coherent recombine (0%)** in the Lab. The Stage 2 stop disappears, the amplitude readout turns to `A₊ +0.500 · A₋ −0.500 (sum 0.000)`, and Stage 3 drops to `0.0%`. For an even sharper test, return to **Blocked at 90° (25% peak)** and move Stage 3 to $\theta_3 = 120^\circ$. Blocked transmission reaches $46.7\%$ ($A_+ = +0.683$), while switching to **Recombine coherently** cuts the count almost in half to $25.0\%$ because the unblocked lower path adds $A_- = -0.183$.
+
+<PullQuote>
+Blocking the lower branch does not create downward-spin atoms out of thin air. It removes the negative amplitude that was cancelling them.
+</PullQuote>
+
+## Reading the transmission curve and waterfall
+
+The linked plate pairs the angular response with the full beam budget. Above, teal plots $P_2(\theta) = \cos^2(\theta/2)$, violet plots blocked $P_3(\theta) = \frac{1}{4}\sin^2\theta$, and copper traces flat recombined $P_3 = 0\%$. Below, paired bars follow raw oven intensity from `100%` to `50%` at Stage 1, to `25%` (blocked) versus `50%` (recombined) at Stage 2, and finally to `12.5%` versus `0%` at Stage 3.
+
+![Ink-on-paper plate for θ = 90° and crossed Stage 3 (θ₃ = 180°). Top: P₂(θ) falls from 100% to 0% while blocked P₃(θ) peaks at 25.0% above the flat 0% recombined line. Bottom: the oven waterfall steps 100% to 50% to 25% vs 50% to 12.5% vs 0%.](./transmission-waterfall-plate.svg)
+
+A third regime sits between blocking and coherent recombination. Suppose Stage 2 removes the stop yet records which path each atom took, or scrambles the relative branch phase $\Delta\phi$ randomly. Erasing off-diagonal coherence yields the mixed density matrix $\rho_2^{\mathrm{incoh}}$.
+
+<Equation id="eqn:stern-gerlach-chain-5" number="5" caption="Decohered Stage 2 density matrix when both branches pass without coherence, its purity and its Stage 3 transmission. At θ = 90°, purity drops to ½ (1 bit of entropy) and crossed output reaches 50.0%." latex="\rho_2^{\mathrm{incoh}}=\cos^2\!\frac{\theta}{2}\Pi_{+\theta}+\sin^2\!\frac{\theta}{2}\Pi_{-\theta},\qquad \mathrm{Tr}\bigl((\rho_2^{\mathrm{incoh}})^2\bigr)=\frac{1+\cos^2\theta}{2},\qquad P_{\mathrm{incoh}}=|A_+|^2+|A_-|^2">
+
+$$
+\rho_2^{\mathrm{incoh}}=\cos^2\!\frac{\theta}{2}\Pi_{+\theta}+\sin^2\!\frac{\theta}{2}\Pi_{-\theta},\qquad \mathrm{Tr}\bigl((\rho_2^{\mathrm{incoh}})^2\bigr)=\frac{1+\cos^2\theta}{2},\qquad P_{\mathrm{incoh}}=|A_+|^2+|A_-|^2
+$$
+
+</Equation>
+
+At $\theta = 90^\circ, \theta_3 = 180^\circ$, all three regimes separate cleanly. Coherent recombination preserves unit purity, zero entropy and $0.0\%$ output. Blocking $|-\theta\rangle$ also preserves a pure state ($|+x\rangle$), discards half the beam at Stage 2 and gives $25.0\%$ output. An unblocked which-path record drops purity to $\frac{1}{2}$ ($1.000$ bit of von Neumann entropy) and yields $|+0.5|^2 + |-0.5|^2 = 50.0\%$ output. With a fixed relative phase $\Delta\phi$, recombined output oscillates as $\sin^2(\Delta\phi/2)$, reaching $100\%$ at $\Delta\phi = \pi$ and averaging to $50.0\%$ when phase noise washes out.
+
+<Callout type="warning">
+Check the baseline when reading textbooks. Relative to Stage 1's prepared $|+z\rangle$ beam, the blocked peak at $\theta = 90^\circ$ is $25.0\%$. Relative to the unpolarised oven beam, Stage 1 contributes an extra factor of $\frac{1}{2}$, so the waterfall ends at $12.5\%$.
+</Callout>
+
+## What the model leaves out
+
+The spinor algebra, Born probabilities and four-zone trajectory here are exact for a single-velocity beam, while real laboratory Stern-Gerlach interferometry faces four practical constraints.
+
+First is the "Humpty-Dumpty" problem analysed by Wigner, Bohm, Schwinger, Scully and Englert. Coherent recombination requires reuniting both wavepackets in position and momentum within their coherence widths. For thermal silver beams, fractional drift above roughly $10^{-5}$ in the field-gradient integral destroys interference and pushes output toward the $50\%$ incoherent limit. Full-loop Stern-Gerlach interferometry was only realised recently using ultracold $^{87}\mathrm{Rb}$ Bose-Einstein condensates on precision atom chips.
+
+Second, Maxwell's $\nabla\cdot\mathbf{B} = 0$ forbids a pure gradient $\partial B_z/\partial z$ without a matching transverse term $\partial B_x/\partial x = -\partial B_z/\partial z$, so real magnets apply a strong uniform bias field $B_0\hat{\mathbf{z}}$ whose rapid Larmor precession averages out the unwanted component. Third, a $1000\,\mathrm{K}$ oven produces a broad Maxwell-Boltzmann speed distribution rather than one speed. Fourth, the 3D scene magnifies the $44.8\,\mu\mathrm{m}$ midpoint split roughly $5{,}000$ times for visual clarity.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/stern-gerlach-chain/)
+- Walther Gerlach and Otto Stern, "Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld", *Zeitschrift für Physik* 9, 349 to 352 (1922): the silver-beam experiment that revealed spatial quantisation of angular momentum.
+- Richard Feynman, Robert Leighton and Matthew Sands, *The Feynman Lectures on Physics*, Volume III, Chapters 5 and 6 (1965): modified recombining Stern-Gerlach blocks, amplitude addition and spin-$\frac{1}{2}$ rotations.
+- Jun John Sakurai and Jim Napolitano, *Modern Quantum Mechanics*, 3rd edition, Chapter 1 (2020): sequential Stern-Gerlach chains, non-commuting spin observables and the density operator.
+- Berthold-Georg Englert, Julian Schwinger and Marlan Scully, "Is spin coherence like Humpty-Dumpty?", *Foundations of Physics* 18, 1045 to 1056 (1988): the phase-stability bound on recombining split Stern-Gerlach beams.
+- Yair Margalit, Zhifan Zhou, Shimon Machluf, Yonathan Japha, Samuel Moukouri and Ron Folman, "Analysis of a high-stability Stern-Gerlach spatial fringe interferometer", *New Journal of Physics* 21, 073040 (2019): experimental realisation of a full-loop coherent Stern-Gerlach interferometer on an atom chip.

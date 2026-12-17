@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Deterministic selection meets binomial sampling": {
+      "proseOnly": "Equations 1 to 3 define the additive viability shift, the exact Wright-Fisher Markov transition matrix, and neutral heterozygosity decay before plotting the resulting distribution."
+    },
+    "Kimura's diffusion limit and the 96 percent loss": {
+      "figure": "./kimura-haldane-plate.svg",
+      "teaches": "Read how Kimura fixation probability u(p_0) bends with 2 N_e s and see why a single +2% mutant at N = 1000 fixes 3.92% of the time versus Haldane's 4.00% asymptote.",
+      "source": "Equation 5 (Kimura 1962, Genetics 47:713) and Haldane's 2s asymptote (Haldane 1927), rendered from the Lab plate."
+    },
+    "Watch the probability waterfall split": {
+      "figure": "./selection-drift-waterfall.webp",
+      "teaches": "See the interior probability density sweep rightward under 2 N_e s = 4 while 44.9% leaks into the extinction wall and the stochastic mean 0.452 lags behind deterministic 0.858.",
+      "source": "Exact discrete Wright-Fisher Markov powers on 2N = 60 alleles at tau = 1.0, rendered from the Lab entry frame."
+    },
+    "The nearly neutral zone and deleterious escape": {
+      "figure": "./nearly-neutral-comparison.webp",
+      "teaches": "Compare weak selection 2 N_e s = 0.2 directly against neutral drift 2 N_e s = 0 and confirm that extinction walls overlap at 77.2% versus 78.8%.",
+      "source": "Exact discrete Wright-Fisher comparison in Selection vs Drift mode at 2 N_e s = 0.2, p_0 = 0.10, tau = 1.0."
+    },
+    "What the model leaves out": {
+      "proseOnly": "A scope review of dominance, linkage interference, fluctuating population size, and recurrent mutation omitted from the single-locus diffusion model."
+    },
+    "Reading further": {
+      "proseOnly": "A curated bibliography of primary population-genetics papers and a textbook reference."
+    }
+  }
+}

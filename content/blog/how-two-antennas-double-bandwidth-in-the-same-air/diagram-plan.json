@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "A matrix channel turns one airwave into three orthogonal pipes": {
+      "proseOnly": "Equations 1 and 2 define the Kronecker-correlated channel matrix H(ρ) and diagonalise y = Hx + n by SVD precoding and combining."
+    },
+    "The receive ellipsoid and Shannon's noise sphere": {
+      "figure": "./receive-ellipsoid.webp",
+      "teaches": "Compare the three ellipsoid semi-axes (2.763, 1.107, 0.377) against the receiver noise ball (0.316) at 10 dB and ρ = 0.25 to see why mode 3 receives zero power.",
+      "source": "Exact 3×3 SVD of H(0.25) and water-filling power allocation rendered from the Lab model at the entry frame."
+    },
+    "Pouring power into eigenchannels by water-filling": {
+      "figure": "./water-filling-plate.svg",
+      "teaches": "Read the noise floors (0.13, 0.82, 7.02) against the water level μ/N₀ = 5.47 and compare capacity curves for water-filling (8.13 bits/s/Hz), equal power (7.63) and SISO (3.46).",
+      "source": "Equations 3 and 4 evaluated across −5 to 25 dB from the Lab model; Tse and Viswanath (2005), chapter 7."
+    },
+    "When antennas crowd together, the ellipsoid collapses to a needle": {
+      "figure": "./correlated-collapse.webp",
+      "teaches": "See the 3D receive ellipsoid flatten into a line (semi-axes 3.000, 0.029, 0.007) at ρ = 0.98, locking capacity to one spatial beam at 6.51 bits/s/Hz.",
+      "source": "Equation 5 for exponential Kronecker correlation at ρ = 0.98 and 10 dB, rendered from the Lab model; Loyka (2001)."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States physical assumptions omitted by the deterministic narrowband real model: complex fading ensembles, CSIT overhead, wideband OFDM, discrete constellations and mutual coupling."
+    },
+    "Reading further": {
+      "proseOnly": "Classic MIMO information theory references and link to the standalone Lab."
+    }
+  }
+}

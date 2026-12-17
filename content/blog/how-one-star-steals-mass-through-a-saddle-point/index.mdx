@@ -1,0 +1,138 @@
+---
+title: "How one star steals mass through a saddle point"
+date: "2026-12-17T00:00:00.000Z"
+description: "In a close binary, gas spilling through the inner Lagrange saddle misses the companion star because the Coriolis force bends the stream into an accretion ring."
+labels: cosmology,astrophysics,binary-stars,accretion
+draft: true
+release: false
+heroImage: /blog/how-one-star-steals-mass-through-a-saddle-point/hero.webp
+takeaways:
+  - "The inner Lagrange point L1 is a true saddle of the corotating Roche potential with one unstable radial eigenvalue and two confining transverse eigenvalues (at q = 0.50: −16.6, +6.8 and +7.8)."
+  - "Eggleton's formula predicts donor Roche-lobe radii of 0.321a at q = 0.50, 0.379a at q = 1.00 and 0.476a at q = 3.00, matching 3D volume quadrature within 0.5%."
+  - "Coriolis deflection tilts the escaping stream by 19.8° at q = 0.50, carrying gas past M1 at r_min = 0.0656a to self-intersect at 0.1059a and feed a ring at R_circ = 0.1565a."
+  - "Conservative mass transfer widens the orbit when q < 1 (d ln a / d ln M2 = −1 at q = 0.50) and shrinks it into runaway transfer when q > 1 (+4 at q = 3.00)."
+---
+
+Put two stars in a tight orbit and let one swell until its atmosphere touches the gravity balance point between them. A naive guess says gas leaking past that point falls straight down the line joining the stellar centres and strikes the companion head-on. If the stars stood still, that guess would hold.
+
+In an orbiting binary it fails. Because the stars circle their centre of mass, gas leaving the inner balance point carries orbital angular momentum. In the corotating frame, the Coriolis force twists the stream nearly twenty degrees off the line of centres. The gas misses the companion completely, loops around it, shocks against itself and settles into an accretion disc.
+
+This essay assumes classical mechanics in rotating frames, multivariable calculus and ODE integration. Throughout, the binary follows a circular synchronous orbit in dimensionless units with separation $a = 1$, gravitational parameter $G(M_1 + M_2) = 1$ and angular speed $\Omega = 1$ along $+z$. With mass ratio $q = M_2 / M_1 = M_{\mathrm{donor}} / M_{\mathrm{accretor}}$ and $\mu = q / (1 + q)$, the observables are the saddle coordinate $x_{L1}$, its Hessian eigenvalues, the donor Roche radius $R_L / a$, the ballistic closest approach $r_{\min} / a$ and the circularisation radius $R_{\mathrm{circ}} / a$.
+
+## The corotating Roche potential and its saddle
+
+Place the accretor $M_1$ of mass $1 - \mu$ at $x_1 = -\mu$ and the donor $M_2$ of mass $\mu$ at $x_2 = 1 - \mu$, so the centre of mass sits at the origin and $x_2 - x_1 = 1$. In the corotating frame, gravity and centrifugal force combine into the Roche potential.
+
+<Equation id="eqn:roche-lobe-overflow-1" number="1" caption="The exact corotating Roche potential in dimensionless orbital units (a = 1, G(M1 + M2) = 1, Ω = 1), with distances r1 and r2 to M1 at x1 = −μ and M2 at x2 = 1 − μ." latex="\Phi(x,y,z) = -\frac{1-\mu}{r_1} - \frac{\mu}{r_2} - \frac{1}{2}(x^2 + y^2), \qquad \mu = \frac{q}{1+q}">
+
+$$
+\Phi(x,y,z) = -\frac{1-\mu}{r_1} - \frac{\mu}{r_2} - \frac{1}{2}(x^2 + y^2), \qquad \mu = \frac{q}{1+q}
+$$
+
+</Equation>
+
+Hydrostatic stars fill surfaces of constant $\Phi$. Near each stellar centre, equipotentials are nearly spherical. Raising $\Phi$ stretches both wells toward each other until they kiss at the inner Lagrange point $L_1$, forming a closed 3D figure-eight. Along the line of centres ($y = z = 0$), equilibrium satisfies $\partial\Phi/\partial x = 0$, and reflection symmetry makes the Hessian strictly diagonal.
+
+<Equation id="eqn:roche-lobe-overflow-2" number="2" caption="Collinear balance for L1 and its exact Hessian eigenvalues via the positive tidal coefficient A = (1 − μ)/r1³ + μ/r2³ > 1." latex="\begin{aligned} \frac{1-\mu}{(x_{L1}-x_1)^2} - \frac{\mu}{(x_2-x_{L1})^2} - x_{L1} &= 0, \\ \lambda_x = -(2A+1) < 0, \qquad \lambda_y = A - 1 &> 0, \qquad \lambda_z = A > 0 \end{aligned}">
+
+$$
+\begin{aligned}
+\frac{1-\mu}{(x_{L1}-x_1)^2} - \frac{\mu}{(x_2-x_{L1})^2} - x_{L1} &= 0, \\
+\lambda_x = -(2A+1) < 0, \qquad \lambda_y = A - 1 &> 0, \qquad \lambda_z = A > 0
+\end{aligned}
+$$
+
+</Equation>
+
+Because $r_1 = x_{L1} - x_1 < 1$ and $r_2 = x_2 - x_{L1} < 1$, we always have $A > 1$. Since acceleration is $-\nabla\Phi$, the single negative eigenvalue $\lambda_x < 0$ drives fluid radially away from $L_1$, while $\lambda_y > 0$ and $\lambda_z > 0$ confine it toward the binary axis and orbital plane.
+
+That one-unstable, two-confining signature makes $L_1$ a conical nozzle with equatorial half-angle $\tan\alpha_{xy} = \sqrt{(2A + 1)/(A - 1)}$. For equal masses ($q = 1$), exact symmetry gives $x_{L1} = 0$, $\Phi_{L1} = -2$, $A = 8$, exact integer eigenvalues $(-17, +7, +8)$ and $\alpha_{xy} = 57.3^\circ$. At our default $q = 0.50$, Newton-Raphson places $L_1$ at $x_{L1} = +0.2374a$ with $\Phi_{L1} = -1.9728$ and eigenvalues $(-16.6, +6.8, +7.8)$.
+
+<Callout type="thinking">
+Lower the fill factor $f = R_{\mathrm{star}}/R_L$ from $1.00$ to $0.70$ at $q = 0.50$. The donor photosphere pulls $0.196a$ back from $L_1$, leaving a potential barrier $\Delta\Phi = +0.419$. Because stellar sound speeds are tiny compared to orbital speeds, overflow shuts off until stellar expansion closes that gap.
+</Callout>
+
+## Measuring the teardrop: Eggleton's radius against 3D volume
+
+Stellar evolution codes need one radius to test when a star overflows its teardrop lobe. Define the effective Roche radius $R_L = (3V / 4\pi)^{1/3}$ from the lobe's 3D volume $V$. Because each lobe is strictly star-shaped from its host centre, direct spherical quadrature evaluates $V$ by ray-marching to $\Phi = \Phi_{L1}$. Eggleton (1983) fitted this volume radius across all positive $q$ to better than one percent.
+
+<Equation id="eqn:roche-lobe-overflow-3" number="3" caption="Eggleton's (1983) effective volume-equivalent Roche-lobe radius for a donor of mass ratio q = M2 / M1. Replacing q by 1/q gives the accretor lobe." latex="\frac{R_L(q)}{a} = \frac{0.49\,q^{2/3}}{0.6\,q^{2/3} + \ln(1 + q^{1/3})}">
+
+$$
+\frac{R_L(q)}{a} = \frac{0.49\,q^{2/3}}{0.6\,q^{2/3} + \ln(1 + q^{1/3})}
+$$
+
+</Equation>
+
+Direct 3D quadrature matches equation (3) closely across our slider range. At $q = 0.50$, Eggleton gives $0.3208a$ against $0.3207a$ from volume integration ($0.04\%$ difference). At $q = 1.00$, the pair reads $0.3789a$ against $0.3799a$ ($0.25\%$). At $q = 3.00$, Eggleton predicts $0.4761a$ against $0.4785a$ ($0.51\%$), while the accretor lobe drops to $0.2890a$.
+
+![Equatorial Roche contour map for q = 0.50 showing the critical figure-eight, L1, L2 and L3 saddles, donor photosphere, Coriolis-deflected ballistic gas stream and circularisation ring above scaling curves of Eggleton R_L, circularisation radius R_circ and closest approach r_min against log10(q).](./roche-contours-and-scaling.svg)
+
+As $q$ climbs from $0.15$ to $3.00$, $R_L$ swells from $0.232a$ to $0.476a$, while both $R_{\mathrm{circ}}$ and $r_{\min}$ shrink. Under conservative transfer (fixed total mass and orbital angular momentum $J = M_1 M_2\sqrt{Ga/(M_1 + M_2)}$), separation scales as $a \propto (M_1 M_2)^{-2}$, giving $d\ln a / d\ln M_2 = 2(q - 1)$. Losing donor mass ($dM_2 < 0$) widens the binary when $q < 1$ ($-1$ at $q = 0.50$, stabilising transfer) and shrinks it rapidly when $q > 1$ ($+4$ at $q = 3.00$, triggering runaway transfer).
+
+## Why the Coriolis force turns infall into a ring
+
+Once $f = 1.00$, supersonic gas pouring through $L_1$ obeys the corotating ballistic equations of motion.
+
+<Equation id="eqn:roche-lobe-overflow-4" number="4" caption="Corotating equations of motion for a ballistic gas parcel and the exact conserved Jacobi constant C_J." latex="\begin{aligned} \ddot{x} - 2\dot{y} = -\frac{\partial\Phi}{\partial x}, \qquad \ddot{y} + 2\dot{x} &= -\frac{\partial\Phi}{\partial y}, \qquad \ddot{z} = -\frac{\partial\Phi}{\partial z}, \\ C_J &= -2\Phi(x,y,z) - \bigl(\dot{x}^2 + \dot{y}^2 + \dot{z}^2\bigr) \end{aligned}">
+
+$$
+\begin{aligned}
+\ddot{x} - 2\dot{y} = -\frac{\partial\Phi}{\partial x}, \qquad \ddot{y} + 2\dot{x} &= -\frac{\partial\Phi}{\partial y}, \qquad \ddot{z} = -\frac{\partial\Phi}{\partial z}, \\
+C_J &= -2\Phi(x,y,z) - \bigl(\dot{x}^2 + \dot{y}^2 + \dot{z}^2\bigr)
+\end{aligned}
+$$
+
+</Equation>
+
+Linearising equation (4) at $L_1$ gives the unstable growth rate $s$ from $s^4 + (2 - A)s^2 - (2A + 1)(A - 1) = 0$ and slope $dy/dx = -2s / (s^2 + A - 1) < 0$. Moving left toward $M_1$ ($\delta x < 0$) forces $\delta y > 0$, kicking the stream prograde ahead of the line of centres. At $q = 0.50$, the exact Lubow-Shu launch angle is $19.8^\circ$ ($19.6^\circ$ at $q = 1.00$).
+
+![Three-dimensional critical Roche figure-eight lobes at q = 0.50 meeting at the white L1 saddle bead, with the rose donor filling its lobe, the glowing amber Coriolis-deflected gas stream sweeping past M1 at r_min = 0.0656a, and the cyan circularisation ring at R_circ = 0.1565a.](./roche-stream-and-disc.webp)
+
+Adaptive RK4 integration conserves the Jacobi integral $C_J = 3.9456$ to $1.3 \times 10^{-8}$. At $q = 0.50$, the parcel hits $4.14\,a\Omega$ at closest approach $r_{\min} = 0.0656a$, clears $M_1$, swings behind it and self-intersects at $r_{\mathrm{cross}} = 0.1059a$. Because $\lambda_z = A > 0$, small vertical displacements oscillate stably around $z = 0$.
+
+Inspect the **Closest approach** stop below under **Semi-detached (q = 0.50)**. Read $x_{L1} = +0.237a$, $R_L = 0.321a$, $r_{\min} = 0.0656a$, $R_{\mathrm{circ}} = 0.1565a$ and parcel speed $4.14\,a\Omega$. Click **L₁ saddle launch**, press Play to watch parcels curve into the cyan ring, then select **Detached star (f = 0.70)** to raise the $+0.419$ barrier and cut off the flow.
+
+<SpatialLab slug="roche-lobe-overflow" />
+
+<PullQuote>
+Gravity pulls leaking gas toward the companion, yet rotation forbids a head-on landing. Angular momentum turns a saddle nozzle into a spinning ring.
+</PullQuote>
+
+## Circularisation radius and the heavy-donor regime
+
+Where the returning stream hits itself at $r_{\mathrm{cross}} = 0.1059a$, shocks dissipate radial kinetic energy while preserving angular momentum about $M_1$. Equating the Keplerian circular value $\sqrt{GM_1 R_{\mathrm{circ}}}$ to the stationary $L_1$ angular momentum $b_1^2 \Omega$ (where $b_1 = x_{L1} - x_1$) yields $R_{\mathrm{circ}}/a = (1 + q)(b_1/a)^4$. Substituting the Plavec-Kratochvil approximation $b_1/a \approx 0.500 - 0.227\log_{10} q$ produces the textbook circularisation radius.
+
+<Equation id="eqn:roche-lobe-overflow-5" number="5" caption="The Lubow-Shu / Frank-King-Raine circularisation radius for gas settling from L1 into a circular Keplerian ring around M1." latex="\frac{R_{\mathrm{circ}}}{a} = (1 + q)\bigl(0.500 - 0.227\,\log_{10} q\bigr)^4">
+
+$$
+\frac{R_{\mathrm{circ}}}{a} = (1 + q)\bigl(0.500 - 0.227\,\log_{10} q\bigr)^4
+$$
+
+</Equation>
+
+At $q = 0.50$, equation (5) gives $R_{\mathrm{circ}} = 0.1565a$ and exact Newton-Raphson $b_1 = 0.5708a$ gives $(1 + q)b_1^4 = 0.1592a$. Measuring the parcel's actual inertial angular momentum at periastron yields a dynamical ring radius $(1 + q)j_{\mathrm{peri}}^2 = 0.1143a$, smaller because donor tides remove a fraction of angular momentum during infall. Both scales sit between $r_{\min} = 0.0656a$ and the accretor lobe $R_{L,1} = 0.4400a$.
+
+Choose **Heavy donor (q = 3.00)** and switch **Stream view** to **Equipotential shells**. The donor lobe swells to $0.476a$, $L_1$ swings to $-0.361a$, and the lower outer saddle $L_2$ flips behind the lighter accretor. Inside the tight $0.289a$ accretor lobe, closest approach shrinks to $r_{\min} = 0.0339a$ and the ring contracts to $R_{\mathrm{circ}} = 0.0942a$.
+
+![Equipotential shells view for a heavy donor at q = 3.00 showing the swollen 0.476a donor lobe, L1 shifted to −0.361a with its unstable radial and confining transverse curvature arrows, nested inner equipotentials, and compact 0.0942a accretion ring.](./heavy-donor-equipotentials.webp)
+
+<Callout type="info">
+Direct impact versus disc formation. A white dwarf or neutron star has radius $10^{-3}a$ to $10^{-2}a$, far below $r_{\min} = 0.0656a$ at $q = 0.50$, so a disc forms cleanly. If the accretor is a main-sequence star larger than $r_{\min}$, as in many Algol binaries, the ballistic stream strikes its surface directly before forming a ring.
+</Callout>
+
+## What the model leaves out
+
+The Roche potential assumes point masses in a circular, tidally locked orbit. Extended stellar envelopes add quadrupole moments, and eccentric or asynchronous orbits turn the static figure-eight into a pulsing potential.
+
+Hydrodynamics also takes over once gas leaves $L_1$. Real streams cross a sonic nozzle of width $c_s / \Omega$, shock into a bright spot at the outer disc rim, and spread inward and outward to the tidal truncation radius through magnetorotational viscosity. Strong accretor magnetic fields can disrupt the ring into polar funnels, and super-Eddington flows can leak through $L_2$. Even without those effects, the Roche saddle and Coriolis force already fix the geometry, launch angle and ring scale of binary mass transfer.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/roche-lobe-overflow/)
+
+- Juhan Frank, Andrew King and Derek Raine, *Accretion Power in Astrophysics*, 3rd edition (Cambridge University Press, 2002), chapter 4: Roche geometry, ballistic mass transfer and accretion discs.
+- Peter Eggleton, "Approximations to the radii of Roche lobes", *The Astrophysical Journal* 268 (1983), pages 368 to 369: derivation and accuracy bounds of equation (3).
+- Stephen Lubow and Frank Shu, "Gas dynamics of semidetached binaries", *The Astrophysical Journal* 198 (1975), pages 383 to 405: $L_1$ nozzle flow, launch angles and circularisation radii.
+- Bohdan Paczyński, "Evolutionary processes in close binary systems", *Annual Review of Astronomy and Astrophysics* 9 (1971), pages 183 to 208: orbital response and dynamical stability across $q = 1$.
+- Zdeněk Kopal, *Close Binary Systems* (Chapman & Hall, 1959), chapter 3: classical analysis of Roche equipotential surfaces and Lagrange points.

@@ -1,0 +1,32 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Free energy picks a unique point on the simplex": {
+      "figure": "./simplex-boltzmann-geodesic.webp",
+      "teaches": "See the Gibbs optimality geometry at T = 1.0: the sky iso-score chord touches the active cyan iso-entropy contour tangentially at p = (0.696, 0.210, 0.094) while the rose KKT gradient stands perpendicular to the simplex parallel to the violet (1, 1, 1) shift ray.",
+      "source": "Equation 1 rendered from the Lab model at its entry frame (gap1 = 1.2, gap2 = 0.8, shift = 0, T = 1.0)."
+    },
+    "Adding a constant moves the energy, not the probabilities": {
+      "proseOnly": "Equation 2 proves shift invariance algebraically, and the violet (1, 1, 1) shift ray is already visible in the first 3D figure and interactive in the Lab."
+    },
+    "Why the temperature curve hooks toward the runner-up": {
+      "figure": "./near-tie-geodesic-hook.webp",
+      "teaches": "Compare the curved amber e-geodesic against the straight grey median for near-tie logits z = (2.1, 2.0, 0.0): cooling pulls p(T) sharply toward the class 1 and class 2 edge before turning into corner 1.",
+      "source": "Equation 3 rendered from the Lab model on the Near-tie runner-up preset (gap1 = 0.1, gap2 = 2.0, shift = 0, T = 1.0)."
+    },
+    "Entropy, perplexity and the two regimes of the plate": {
+      "figure": "./temperature-entropy-plate.svg",
+      "teaches": "Read how runner-up probability p2 peaks at 0.452 near T = 0.701 while normalised entropy H / ln 3 and perplexity exp(H) climb monotonically across log10(T) from -1 to +1.",
+      "source": "Equation 4 rendered by SoftmaxTemperatureSimplexDiagram for near-tie logits z = (2.1, 2.0, 0.0) at T = 1.0."
+    },
+    "The Jacobian and the Fisher information metric": {
+      "proseOnly": "Equation 5 gives the exact closed-form Jacobian and eigenvalues, and the anisotropic Fisher covariance ellipse is already drawn in both 3D simplex figures."
+    },
+    "What the model leaves out": {
+      "proseOnly": "Scope statement contrasting 3-class scalar temperature scaling with high-dimensional vocabularies, truncated decoding and sparsemax."
+    },
+    "Reading further": {
+      "proseOnly": "Curated list of classic information-theory, information-geometry and calibration references."
+    }
+  }
+}

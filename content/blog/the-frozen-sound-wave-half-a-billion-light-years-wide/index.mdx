@@ -1,0 +1,137 @@
+---
+title: "The frozen sound wave half a billion light-years wide"
+date: "2026-12-17T00:00:00.000Z"
+description: "Baryon inertia slows primordial sound waves from c/√3 to 0.451 c and locks a 147.1 Mpc ring into the clustering of galaxies."
+labels: cosmology,early-universe,bao,observational-cosmology
+draft: true
+release: false
+heroImage: /blog/the-frozen-sound-wave-half-a-billion-light-years-wide/hero.webp
+takeaways:
+  - "A relativistic plasma at c/√3 predicts a 165.4 Mpc sound horizon at z_drag = 1060, overshooting the measured BAO ruler by 18.3 Mpc (12.4%)."
+  - "Baryon inertia lifts R_b = (3 Ω_b)/(4 Ω_γ) a to 0.641 by decoupling, slowing sound to 0.451 c and trimming the horizon to 147.1 Mpc."
+  - "When hydrogen recombines at 389.7 kyr, photons stream away at c while the Silk-broadened baryon shell freezes and seeds a 15.7% secondary dark-matter ring."
+  - "Raising Ω_b h² from 0.0224 to 0.050 at fixed Ω_m h² leaves H(a) unchanged, yet shrinks the ruler to 132.7 Mpc and narrows Silk diffusion to 7.3 Mpc."
+---
+
+Before hydrogen formed, the early universe was an opaque plasma of photons, electrons and protons coupled by Thomson scattering. A reasonable first guess treats that hot fluid as a pure relativistic gas with $P = \rho c^2 / 3$ and sound speed $c_s = c/\sqrt{3} \approx 0.5774\,c$. Integrate $c/\sqrt{3}$ from the Big Bang to baryon decoupling at $z_{\mathrm{drag}} = 1059.9$ in a Planck 2018 flat $\Lambda$CDM cosmology, and a spherical acoustic wave travels a comoving radius of $165.4\text{ Mpc}$ (539.5 million light-years).
+
+That estimate misses the observed cosmic standard ruler by $18.3\text{ Mpc}$, a $12.4\%$ error and over seventy times Planck's $0.26\text{ Mpc}$ uncertainty. Galaxies today show an excess clustering shell at $147.1\text{ Mpc}$ (479.8 million light-years, right at half a billion light-years), not $165.4\text{ Mpc}$. The missing piece is the inertia of ordinary baryons.
+
+Assume familiarity with the Friedmann equation, cosmological scale factor $a = (1+z)^{-1}$ and linear acoustic waves. Throughout, we fix the CMB temperature at $T_{\mathrm{CMB}} = 2.7255\text{ K}$ ($\Omega_\gamma h^2 = 2.469 \times 10^{-5}$), neutrino species at $N_{\mathrm{eff}} = 3.044$ ($\Omega_r h^2 = \Omega_\gamma h^2(1 + 0.2271\,N_{\mathrm{eff}}) = 4.1758 \times 10^{-5}$), flat geometry with $h = 0.6736$, and the baryon drag epoch at $z_{\mathrm{drag}} = 1059.9$. The observables are the comoving sound horizon $r_s(z)$ in megaparsecs and the radial shell mass profiles $r^2\delta_X(r)$ around a central overdensity.
+
+## A plasma slowed by its own weight
+
+Before recombination, thermal baryon velocities are tiny compared to $c$, so photons supply almost all the restoring pressure $P \approx \rho_\gamma c^2 / 3$ while baryons add inertia without pressure. The coupled enthalpy density is $(\rho_\gamma + P_\gamma) + (\rho_b + P_b) \approx \tfrac{4}{3}\rho_\gamma + \rho_b$. Because radiation energy density falls as $a^{-4}$ while baryon mass density falls as $a^{-3}$, the baryon-to-photon momentum ratio grows linearly with $a$.
+
+<Equation id="eqn:baryon-acoustic-oscillations-1" number="1" caption="Baryon-to-photon momentum density ratio as a function of scale factor a = 1/(1 + z). The extra factor of a lifts R_b to 0.641 by z_drag = 1059.9." latex="R_b(a)=\frac{3\,\rho_b(a)}{4\,\rho_\gamma(a)}=\frac{3\,\Omega_b h^2}{4\,\Omega_\gamma h^2}\,a">
+
+$$
+R_b(a)=\frac{3\,\rho_b(a)}{4\,\rho_\gamma(a)}=\frac{3\,\Omega_b h^2}{4\,\Omega_\gamma h^2}\,a
+$$
+
+</Equation>
+
+Evaluating the adiabatic derivative $\partial P / \partial \rho$ of this loaded fluid yields the exact plasma sound speed.
+
+<Equation id="eqn:baryon-acoustic-oscillations-2" number="2" caption="Acoustic sound speed of the tightly coupled baryon-photon fluid. Baryon inertia drags c_s below c/√3 as the universe expands." latex="c_s(a)=\frac{c}{\sqrt{3\,\bigl(1+R_b(a)\bigr)}}">
+
+$$
+c_s(a)=\frac{c}{\sqrt{3\,\bigl(1+R_b(a)\bigr)}}
+$$
+
+</Equation>
+
+Check three epochs for Planck defaults ($\Omega_b h^2 = 0.0224$, $\Omega_m h^2 = 0.1424$). At $z = 10^5$ ($0.1\text{ kyr}$), $R_b = 0.007$ and $c_s = 0.575\,c$, matching $c/\sqrt{3}$ within half a percent. By matter-radiation equality at $z_{\mathrm{eq}} = \Omega_m h^2 / (\Omega_r h^2) - 1 = 3409$ ($50.8\text{ kyr}$), $R_b = 0.200$ and $c_s = 0.527\,c$. By baryon decoupling at $z_{\mathrm{drag}} = 1059.9$ ($389.7\text{ kyr}$), $R_b = 0.641$ and $c_s = 0.451\,c$, nearly a quarter slower than $c/\sqrt{3}$.
+
+<Callout type="thinking">
+Photons outnumber baryons by roughly $1.6$ billion to one, yet baryons still carry $64\%$ of the photon momentum density at decoupling. Rest mass overtakes particle count once the CMB cools to $0.26\text{ eV}$.
+</Callout>
+
+## Integrating the frozen sound horizon
+
+A spherical wave launched at $t = 0$ travels a comoving increment $dr = c_s(a)\,da / (a^2 H(a))$. Integrating to scale factor $a = (1 + z)^{-1}$ gives the comoving sound horizon $r_s(z)$.
+
+<Equation id="eqn:baryon-acoustic-oscillations-3" number="3" caption="Comoving sound horizon integral in flat ΛCDM. Written in physical densities ω_X = Ω_X h², the Hubble factor h cancels inside the early-universe integrand." latex="r_s(z)=\int_0^{1/(1+z)}\frac{c_s(a)}{a^2 H(a)}\,da=\frac{c}{100\;\mathrm{km\,s^{-1}\,Mpc^{-1}}}\int_0^{1/(1+z)}\frac{da}{\sqrt{3\bigl(1+R_b(a)\bigr)}\sqrt{\omega_r+\omega_m a+\omega_\Lambda a^4}}">
+
+$$
+r_s(z)=\int_0^{1/(1+z)}\frac{c_s(a)}{a^2 H(a)}\,da=\frac{c}{100\;\mathrm{km\,s^{-1}\,Mpc^{-1}}}\int_0^{1/(1+z)}\frac{da}{\sqrt{3\bigl(1+R_b(a)\bigr)}\sqrt{\omega_r+\omega_m a+\omega_\Lambda a^4}}
+$$
+
+</Equation>
+
+Substituting $a = u^2$ flattens the matter-dominated integrand and lets composite 16-point Gauss-Legendre quadrature reach machine precision down to $z = 0$. At $z_{\mathrm{drag}} = 1059.9$, dark energy $\omega_\Lambda a^4$ is $10^{-9}$ of $\omega_m a$. Dropping it yields Eisenstein and Hu's exact analytical integral.
+
+<Equation id="eqn:baryon-acoustic-oscillations-4" number="4" caption="Exact analytical sound horizon when dark energy is negligible (Eisenstein & Hu 1998, Eq. 6), with R_1 = 3 ω_b / (4 ω_γ) and R_eq = R_1 ω_r / ω_m." latex="r_s(z)=\frac{2\,c}{100\sqrt{3\,R_1\,\omega_m}}\,\ln\!\left(\frac{\sqrt{1+R_b(a)}+\sqrt{R_b(a)+R_{\mathrm{eq}}}}{1+\sqrt{R_{\mathrm{eq}}}}\right)">
+
+$$
+r_s(z)=\frac{2\,c}{100\sqrt{3\,R_1\,\omega_m}}\,\ln\!\left(\frac{\sqrt{1+R_b(a)}+\sqrt{R_b(a)+R_{\mathrm{eq}}}}{1+\sqrt{R_{\mathrm{eq}}}}\right)
+$$
+
+</Equation>
+
+For exact Planck 2018 values ($\omega_b = 0.02237$, $\omega_c = 0.1200$, $h = 0.6736$), Gauss-Legendre quadrature and equation (4) both give $r_s(z_{\mathrm{drag}}) = 147.15\text{ Mpc}$, agreeing to $1.8 \times 10^{-8}\text{ Mpc}$ and within $0.04\%$ of Planck's $147.09 \pm 0.26\text{ Mpc}$. For the Lab's slider defaults ($\omega_b = 0.0224$, $\omega_m = 0.1424$), $r_s = 147.12\text{ Mpc}$ (shown as $147.1\text{ Mpc}$), whereas $R_b = 0$ gives $165.40\text{ Mpc}$.
+
+![Three-quarter cutaway view of the Planck 2018 acoustic shell at decoupling freeze, redshift 1060. A violet dark-matter peak sits at the centre while the amber baryon shell stalls just inside the 150 Mpc grey ruler ring at 147.1 Mpc and cyan photon rays break outward.](./decoupling-freeze.webp)
+
+The Lab opens paused at **Decoupling freeze (z = 1060)** on **Planck 2018 cosmology**: age $389.7\text{ kyr}$, baryon shell $147.1\text{ Mpc}$, $c_s = 0.451\,c$ ($R_b = 0.641$) and Silk width $\sigma_D = 11.1\text{ Mpc}$. Click **Equality (z = 3409)** and the wavefront contracts inside the $100\text{ Mpc}$ ring to $62.3\text{ Mpc}$ at $c_s = 0.527\,c$. Press play to watch the whole expansion from $z = 10^5$ to today.
+
+<SpatialLab slug="baryon-acoustic-oscillations" />
+
+## Heavier baryons shrink the cosmic ruler
+
+Holding total matter density $\omega_m = \omega_b + \omega_c$ fixed while raising $\omega_b$ keeps $H(a)$, equality ($z_{\mathrm{eq}} = 3409$) and the age at decoupling ($389.7\text{ kyr}$) completely unchanged. Every megaparsec lost from $r_s$ comes purely from baryon inertia inside $c_s(a)$.
+
+Choose **Heavy baryon loading** ($\Omega_b h^2 = 0.050$, $\Omega_m h^2 = 0.1424$). Momentum loading jumps to $R_b = 1.432$, cutting $c_s$ to $0.370\,c$ and pulling the amber shell well inside the $150\text{ Mpc}$ ring to $132.7\text{ Mpc}$ (432.7 million light-years), $32.7\text{ Mpc}$ below the naive $165.4\text{ Mpc}$ curve.
+
+![Linked paper plate for heavy baryon loading at Ω_b h² = 0.050 and redshift 1060. The top panel shows radial baryon and photon peaks shifted inward to 132.7 Mpc with a narrower 7.3 Mpc Silk width, and the bottom panel shows the baryon-loaded sound horizon bending 32.7 Mpc below the dashed 165.4 Mpc c/√3 reference curve.](./baryon-loading-plate.svg)
+
+Denser baryons also sharpen the wavefront. Higher free-electron density shortens the photon mean free path $\ell_\gamma = (a n_e \sigma_T)^{-1}$, shrinking the comoving Silk diffusion length $r_{\mathrm{Silk}} = k_{\mathrm{Silk}}^{-1}$ from $11.1\text{ Mpc}$ to $7.3\text{ Mpc}$. On the plate, the acoustic bump narrows and climbs taller while keeping its integrated shell mass normalised to one.
+
+Compare the opposite lever in **Low-matter universe** ($\Omega_m h^2 = 0.08$): $c_s = 0.451\,c$ is untouched, yet slower expansion pushes equality back to $z_{\mathrm{eq}} = 1915$, grants $460.3\text{ kyr}$ before decoupling and drives the shell past $150\text{ Mpc}$ to $167.2\text{ Mpc}$. Finally, pick **Undamped light baryons** ($\Omega_b h^2 = 0.010$, **Ideal fluid**): faster sound ($0.509\,c$) stretches $r_s$ to $156.1\text{ Mpc}$ while switching off Silk diffusion collapses the wall onto the sharp $4.5\text{ Mpc}$ impulse core.
+
+<PullQuote>
+Hold total matter fixed and double the baryons: the clock to recombination does not budge, yet the cosmic ruler shrinks by 14.5 Mpc purely from the inertia of ordinary atoms.
+</PullQuote>
+
+## Photons break free, gravity finishes the ring
+
+Follow one spherical adiabatic impulse in real space, the Green's-function picture of Eisenstein, Seo and White (2007). Cold dark matter feels only gravity, staying pinned at $r = 0$ as a violet central peak while radiation pressure carries the coupled baryon-photon shell outward to $147.1\text{ Mpc}$.
+
+At $z_{\mathrm{drag}} = 1059.9$, neutral hydrogen forms and photon pressure drops away. The cyan photon sphere detaches and free-streams at $c$, reaching $r_\gamma(z) = r_s(z_{\mathrm{drag}}) + \eta(z) - \eta(z_{\mathrm{drag}})$ where $\eta(z)$ is comoving conformal time. Just $236\text{ kyr}$ later, at $z = 798$, photons have surged past the $200\text{ Mpc}$ ring to $213.2\text{ Mpc}$ while baryons stay frozen at $147.1\text{ Mpc}$.
+
+![Cutaway 3D scene just after decoupling at redshift 798 and age 625.4 kyr. The cyan photon wavefront has streamed outward past the 200 Mpc ring to 213.2 Mpc while the amber baryon shell stays frozen at 147.1 Mpc and a faint secondary violet dark-matter ring forms inside it.](./photon-breakout.webp)
+
+Without radiation pressure, baryons and dark matter evolve as two cold fluids under shared Poisson gravity. With baryon fraction $f_b = \omega_b / \omega_m = 0.157$ and $f_c = 1 - f_b = 0.843$, total matter $\delta_m = f_c \delta_c + f_b \delta_b$ scales with the linear growth factor $D(a)$, while the difference $\delta_b - \delta_c$ stops growing. Normalised by $D(a) / D(a_{\mathrm{drag}})$, radial mass profiles $P_X(r) = 4\pi r^2 \delta_X(r)$ obey an exact two-fluid mix.
+
+<Equation id="eqn:baryon-acoustic-oscillations-5" number="5" caption="Post-decoupling two-fluid gravitational mixing, where α(a) = D(a_drag) / D(a) falls from 1 at decoupling to 0.0014 today. Total matter f_c P_DM + f_b P_b stays strictly conserved." latex="\begin{aligned}\tilde{P}_{\mathrm{DM}}(r,a) &= \bigl(f_c + f_b\,\alpha(a)\bigr)\,P_{\mathrm{DM}}(r,a_{\mathrm{drag}}) + f_b\bigl(1-\alpha(a)\bigr)\,P_b(r,a_{\mathrm{drag}}) \\ \tilde{P}_b(r,a) &= f_c\bigl(1-\alpha(a)\bigr)\,P_{\mathrm{DM}}(r,a_{\mathrm{drag}}) + \bigl(f_b + f_c\,\alpha(a)\bigr)\,P_b(r,a_{\mathrm{drag}})\end{aligned}">
+
+$$
+\begin{aligned}
+\tilde{P}_{\mathrm{DM}}(r,a) &= \bigl(f_c + f_b\,\alpha(a)\bigr)\,P_{\mathrm{DM}}(r,a_{\mathrm{drag}}) + f_b\bigl(1-\alpha(a)\bigr)\,P_b(r,a_{\mathrm{drag}}) \\
+\tilde{P}_b(r,a) &= f_c\bigl(1-\alpha(a)\bigr)\,P_{\mathrm{DM}}(r,a_{\mathrm{drag}}) + \bigl(f_b + f_c\,\alpha(a)\bigr)\,P_b(r,a_{\mathrm{drag}})
+\end{aligned}
+$$
+
+</Equation>
+
+Click **Today (z = 0)** ($13.81\text{ Gyr}$). Our RK4 growth solver yields $D(0) / D(z_{\mathrm{drag}}) = 691.9$, so $\alpha(1) = 0.0014$. Baryons fall into the central well ($84.3\%$ of the mass) while the frozen baryon shell pulls dark matter into a secondary violet ring at $147.1\text{ Mpc}$ ($15.7\%$ of the mass). Photons have raced $14.03\text{ Gpc}$ away to form today's CMB sky.
+
+<Callout type="info">
+Real galaxies do not surround one isolated seed. Space is filled with overlapping Gaussian pulses whose superposition turns this single shell into a peak in the galaxy correlation function $\xi(r)$ at $147.1\text{ Mpc}$ and harmonic wiggles in the matter power spectrum $P(k)$.
+</Callout>
+
+## What the model leaves out
+
+This model holds $z_{\mathrm{drag}} = 1059.9$ fixed so $\Omega_b h^2$ isolates pure sound-speed loading. Full recombination codes (Recfast, HyRec) let the drag redshift shift by a few percent across our wide $\Omega_b h^2$ range and integrate photon diffusion dynamically across a recombination window of width $\Delta z \approx 80$ rather than using Eisenstein and Hu's Silk fit.
+
+We also assume massless neutrinos with $N_{\mathrm{eff}} = 3.044$ without anisotropic stress, which slightly shifts acoustic phases in precision CMB analyses. At low redshift ($z < 2$), nonlinear bulk flows displace galaxies by $5\text{ to }10\text{ Mpc}$ and broaden the BAO peak unless surveys apply density reconstruction. Finally, galaxy surveys observe angular scale $r_d / D_M(z)$ and radial scale $r_d H(z) / c$ rather than direct megaparsecs, turning the frozen $147.1\text{ Mpc}$ shell into a redshift-resolved ruler for dark energy.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/baryon-acoustic-oscillations/)
+
+- Daniel Eisenstein and Wayne Hu, "Baryonic Features in the Matter Transfer Function", *The Astrophysical Journal* 496, 605 to 614 (1998): derives the closed-form sound horizon, Silk damping length and baryon transfer functions.
+- Daniel Eisenstein, Hee-Jong Seo and Martin White, "On the Robustness of the Acoustic Scale in the Low-Redshift Clustering of Matter", *The Astrophysical Journal* 664, 660 to 674 (2007): develops the real-space spherical Green's-function picture behind this Lab.
+- Steven Weinberg, *Cosmology* (Oxford University Press, 2008): chapters 6 and 7 derive tight-coupling acoustic oscillations, Silk damping and linear growth.
+- Planck Collaboration, "Planck 2018 results VI: Cosmological parameters", *Astronomy & Astrophysics* 641, A6 (2020): reports the benchmark $r_{\mathrm{drag}} = 147.09 \pm 0.26\text{ Mpc}$ and baseline densities.
+- Daniel Eisenstein and collaborators, "Detection of the Baryon Acoustic Peak in the Large-Scale Correlation Function of SDSS Luminous Red Galaxies", *The Astrophysical Journal* 633, 560 to 574 (2005): first measurement of the $147\text{ Mpc}$ shell in galaxy surveys.

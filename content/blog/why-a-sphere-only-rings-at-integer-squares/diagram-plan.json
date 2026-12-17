@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "A closed surface has no wall, yet still quantises": {
+      "proseOnly": "Derives the associated Legendre equation by separation of variables and quotes exact pole-divergence values for non-integer degree ν = 3.5."
+    },
+    "Count the nodal circles on a tesseral mode": {
+      "figure": "./tesseral-eigenmode.webp",
+      "teaches": "See the six alternating positive and negative lobes of Y(3, 1) separated by one meridian and two latitude nodal circles at ±26.6 degrees on the unit sphere.",
+      "source": "Equations 1 and 3 rendered from the Lab model at Peak + (l = 3, m = 1, A = 0.60)."
+    },
+    "Same frequency, completely different nodal geometry": {
+      "figure": "./sectoral-eigenmode.webp",
+      "teaches": "Compare sectoral Y(3, 3) against tesseral Y(3, 1) at the same eigenvalue 12: all three nodal circles run pole to pole, pinching six petals onto the equator.",
+      "source": "Equations 3 and 4 rendered from the Lab model at Peak + (l = 3, m = 3, A = 0.60)."
+    },
+    "Checking orthonormality with Gauss-Legendre quadrature": {
+      "figure": "./spectrum-plate.svg",
+      "teaches": "Read the exact nodal latitudes on the polar profile, see the +l eigenvalue gap between l(l + 1) and flat l² across degrees 1 to 6, and verify 8-point Gauss-Legendre orthonormality.",
+      "source": "Equations 3 and 5 evaluated by the Lab model's exact root finder and 8-point Gauss-Legendre rule."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the scope limits of single linearised cosine eigenmodes versus superpositions, completeness and deformed manifolds."
+    },
+    "Reading further": {
+      "proseOnly": "Lists the standalone Lab link and classic references."
+    }
+  }
+}

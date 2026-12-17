@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Spinors and projective filters": {
+      "proseOnly": "Two equations introduce the SU(2) spin-1/2 rotation basis and the rank-1 orthogonal projector on the density matrix before any apparatus geometry is compared."
+    },
+    "How a sideways block revives a dead beam": {
+      "figure": "./blocked-quarter-revival.webp",
+      "teaches": "See the tilted 90° middle magnet and its beam stop step the overhead Bloch vectors from +z to +x to −z, restoring 25.0% transmission at the crossed Stage 3 detector.",
+      "source": "Equation 3 rendered from the Lab model at its default entry state (θ = 90°, blocked mode, θ₃ = 180°, fraction 0.95)."
+    },
+    "Removing the block brings back zero": {
+      "figure": "./coherent-recombine-dark.webp",
+      "teaches": "See the Stage 2 beam stop retract so both branches trace a closed four-zone diamond loop back into |+z⟩, restoring destructive interference and darkening the Stage 3 detector to 0.0%.",
+      "source": "Equation 4 rendered from the Lab model in Coherent recombine mode (θ = 90°, mode = 1, θ₃ = 180°, fraction 0.95)."
+    },
+    "Reading the transmission curve and waterfall": {
+      "figure": "./transmission-waterfall-plate.svg",
+      "teaches": "Compare P₂(θ) = cos²(θ/2), blocked P₃(θ) = ¼ sin² θ peaking at 25.0%, and flat 0% recombined transmission alongside the four-stage oven-beam intensity waterfall.",
+      "source": "Equations 3 and 4 sampled across θ ∈ [0°, 180°] with the oven waterfall (100% → 50% → 25% vs 50% → 12.5% vs 0%), rendered from the linked plate."
+    },
+    "What the model leaves out": {
+      "proseOnly": "Discusses the Humpty-Dumpty field-integral bound, Maxwell divergence constraints, thermal speed spread and geometric magnification limits."
+    },
+    "Reading further": {
+      "proseOnly": "A list of primary papers, textbooks and the standalone Lab link."
+    }
+  }
+}

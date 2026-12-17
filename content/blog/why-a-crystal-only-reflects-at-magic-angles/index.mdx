@@ -1,0 +1,150 @@
+---
+title: "Why a crystal only reflects at magic angles"
+date: "2026-12-17T00:00:00.000Z"
+description: "Bragg's law gives the angles where cubic crystal planes reinforce, yet basis atoms sitting on half-planes erase entire families of reflections."
+labels: physics,solid-state-physics,diffraction,crystallography
+draft: true
+release: false
+heroImage: /blog/why-a-crystal-only-reflects-at-magic-angles/hero.webp
+takeaways:
+  - "Cubic planes (hkl) have spacing d = a/√(h²+k²+l²), placing Bragg peaks at λ/a = 0.50 at 2θ = 28.96° for (100), 41.41° for (110), 51.32° for (111) and 60.00° for (200)."
+  - "The geometric structure factor S(h,k,l) sums basis phases in one conventional cell: SC gives 1 always, BCC gives 2 for even h+k+l else 0, and FCC gives 4 for unmixed parity else 0."
+  - "Direct summation over a 3×3×3 finite crystal verifies A(Δk) = L₃(Δk)·S(Δk): FCC (111) sums all 108 atoms to |A| = 108, while FCC (100) cancels all 108 atoms to 0.00."
+  - "Past the cutoff λ = 2d, peaks vanish beyond 180°: at λ/a = 1.20, SC retains 2 powder lines, BCC retains 1, and FCC loses every line because λ exceeds 2d₁₁₁ = 1.1547a."
+---
+
+Aim a monochromatic X-ray beam with wavelength $\lambda = 0.50\,a$ at a face-centred cubic metal such as copper or aluminium. The cube faces $(100)$ have the widest spacing in the crystal, $d_{100} = a$. A naive reading of Bragg's law predicts the first diffraction peak at scattering angle $2\theta = 28.96°$. Point a detector at $28.96°$ and the count rate stays flat at zero. Point it at $41.41°$, where the $(110)$ diagonal planes satisfy Bragg's law, and the beam is absent again. The crystal stays dark until $2\theta = 51.32°$, where $(111)$ switches on with every atom firing in lockstep.
+
+Two layers of wave interference explain that selective silence. Repeating unit cells enforce a sharp resonance on scattering angle, selecting discrete reciprocal lattice vectors. Inside each conventional cell, the extra basis atoms at the body centre or face centres contribute their own scattered waves, which either add in phase or arrive half a wavelength late and erase the reflection.
+
+Assume familiarity with complex exponentials, 3D dot products and wave superposition. Throughout, lengths are dimensionless ratios to the cubic conventional cell edge $a$, scattering is elastic and kinematic with identical isotropic scatterers ($f = 1$), and the observables are the Bragg angle $2\theta$, the structure factor $S(h,k,l)$ and the complex amplitude $A(\Delta\mathbf{k})$ summed over a $3\times 3\times 3$ crystal.
+
+## Path difference sets the magic angles
+
+Parallel lattice planes $(hkl)$ cut the cubic axes at $a/h$, $a/k$ and $a/l$. Their unit normal is $\hat{\mathbf{n}} = (h,k,l)/\sqrt{h^2+k^2+l^2}$, fixing the perpendicular spacing between adjacent integer planes $hu + kv + lw = m$ and $m + 1$.
+
+<Equation id="eqn:bragg-laue-diffraction-1" number="1" caption="Interplanar spacing of the (hkl) family in a cubic lattice of edge a." latex="d_{hkl} = \frac{a}{\sqrt{h^2 + k^2 + l^2}}">
+
+$$
+d_{hkl} = \frac{a}{\sqrt{h^2 + k^2 + l^2}}
+$$
+
+</Equation>
+
+For the four lowest cubic families, equation (1) yields $d_{100}/a = 1.0000$, $d_{110}/a = 1/\sqrt{2} \approx 0.7071$, $d_{111}/a = 1/\sqrt{3} \approx 0.5774$ and $d_{200}/a = 0.5000$. Send parallel X-rays onto the $(hkl)$ planes at grazing angle $\alpha$ and collect the specular beam deflected through $2\alpha$. A ray scattering off the deeper plane travels an extra distance $2 d_{hkl}\sin\alpha$. Constructive interference between adjacent integer planes requires that extra path to match one wavelength.
+
+<Equation id="eqn:bragg-laue-diffraction-2" number="2" caption="Bragg's law for first-order constructive interference off (hkl), valid only when λ ≤ 2 d_hkl." latex="2\,d_{hkl}\sin\theta = \lambda, \qquad 2\theta = 2\arcsin\!\left(\frac{\lambda}{2\,d_{hkl}}\right) = 2\arcsin\!\left(\frac{\lambda\sqrt{h^2+k^2+l^2}}{2a}\right)">
+
+$$
+2\,d_{hkl}\sin\theta = \lambda, \qquad 2\theta = 2\arcsin\!\left(\frac{\lambda}{2\,d_{hkl}}\right) = 2\arcsin\!\left(\frac{\lambda\sqrt{h^2+k^2+l^2}}{2a}\right)
+$$
+
+</Equation>
+
+At $\lambda/a = 0.50$, equation (2) places $(100)$ at $28.96°$, $(110)$ at $41.41°$, $(111)$ at $51.32°$ and $(200)$ at exactly $60.00°$ (since $\sin\theta_{200} = 0.50$ fixes $\theta = 30°$). Laboratory X-ray diffraction sits in the same ratio band: copper is FCC with $a = 3.6149\text{ Å}$ and Cu K$\alpha_1$ has $\lambda = 1.5406\text{ Å}$, giving $\lambda/a = 0.4262$ and $2\theta_{111} = 43.32°$.
+
+![Two translucent violet (111) planes inside an FCC conventional unit cell at λ/a = 0.50 and Bragg angle 2θ = 51.32°. All six cyan face-centre atoms sit squarely on the integer planes, the rose extra path equals one full wavelength, and outgoing white wavecrests align into a full-amplitude resultant wave.](./fcc-111-bragg-scene.webp)
+
+The inverse sine enforces a strict cutoff: no real Bragg angle exists once $\lambda > 2 d_{hkl}$. Atomic spacings are a few ångströms, so visible light ($\lambda \approx 5000\text{ Å}$) sits a thousand times past the cutoff and cannot resolve crystal planes.
+
+<Callout type="thinking">
+Higher diffraction orders do not need a separate integer $n$ beside $\lambda$. Writing $2 d_{100}\sin\theta = 2\lambda$ is identical to first-order scattering off $(200)$ planes with spacing $d_{200} = d_{100}/2$. Folding $n$ into $(h,k,l)$ pairs every Bragg peak with one reciprocal lattice vector.
+</Callout>
+
+## From Bragg planes to the Laue condition
+
+Max von Laue's wavevector picture sums every atom in the three-dimensional crystal at once. For elastic scattering ($|\mathbf{k}_i| = |\mathbf{k}_f| = 2\pi/\lambda$), define the momentum transfer $\Delta\mathbf{k} = \mathbf{k}_f - \mathbf{k}_i$. Specular reflection off $(hkl)$ at grazing angle $\alpha$ cancels the in-plane component, leaving $\Delta\mathbf{k} = (4\pi\sin\alpha/\lambda)\,\hat{\mathbf{n}}$.
+
+Write the dimensionless path-difference order as $q(\alpha) = 2 d_{hkl}\sin\alpha/\lambda$. Substituting $d_{hkl}$ gives $\Delta\mathbf{k} = (2\pi q/a)(h,k,l)$. At exact Bragg incidence ($q = 1$), $\Delta\mathbf{k}$ hits the reciprocal lattice vector $\mathbf{G}_{hkl} = (2\pi/a)(h,k,l)$, which is the Laue condition.
+
+Place an $N\times N\times N$ finite cubic crystal in that beam. Each atom sits at $\mathbf{r}_{\mathbf{n},j} = a(\mathbf{n}+\mathbf{u}_j)$, where $\mathbf{n}\in\{0,\dots,N-1\}^3$ indexes unit cells and $\mathbf{u}_j$ spans the $N_b$ basis atoms. Summing $\exp(i\,\Delta\mathbf{k}\cdot\mathbf{r}_{\mathbf{n},j})$ over every atom factorises into cell position times basis geometry.
+
+<Equation id="eqn:bragg-laue-diffraction-3" number="3" caption="Exact factorisation of the finite-crystal scattering amplitude into the Laue sum L_N and basis structure factor S." latex="A(\Delta\mathbf{k}) = \sum_{\mathbf{n}\in\{0,\dots,N-1\}^3}\sum_{j=1}^{N_b} e^{i\,\Delta\mathbf{k}\cdot a(\mathbf{n}+\mathbf{u}_j)} = \underbrace{\left(\prod_{\mu=x,y,z}\frac{1 - e^{i N a \Delta k_\mu}}{1 - e^{i a \Delta k_\mu}}\right)}_{L_N(\Delta\mathbf{k})}\underbrace{\left(\sum_{j=1}^{N_b} e^{i\,\Delta\mathbf{k}\cdot a\mathbf{u}_j}\right)}_{S(\Delta\mathbf{k})}">
+
+$$
+A(\Delta\mathbf{k}) = \sum_{\mathbf{n}\in\{0,\dots,N-1\}^3}\sum_{j=1}^{N_b} e^{i\,\Delta\mathbf{k}\cdot a(\mathbf{n}+\mathbf{u}_j)} = \underbrace{\left(\prod_{\mu=x,y,z}\frac{1 - e^{i N a \Delta k_\mu}}{1 - e^{i a \Delta k_\mu}}\right)}_{L_N(\Delta\mathbf{k})}\underbrace{\left(\sum_{j=1}^{N_b} e^{i\,\Delta\mathbf{k}\cdot a\mathbf{u}_j}\right)}_{S(\Delta\mathbf{k})}
+$$
+
+</Equation>
+
+When $\Delta\mathbf{k} = \mathbf{G}_{hkl}$, every $a\Delta k_\mu$ is a multiple of $2\pi$, so each geometric series hits $N$ and $L_N = N^3$ ($27$ for our $3\times 3\times 3$ test block). Detune the angle and the cell phases spin out of step. On $(100)$, $q = 2/3$ triggers the first Laue zero ($1 + e^{4\pi i/3} + e^{8\pi i/3} = 0$). On FCC $(111)$, half-wave detuning ($q = 0.5$) drops $|L_3|$ from $27$ to $1$, cutting the 108-atom sum $|A|$ from $108.00$ to $2.00$, a $2916$-fold drop in intensity $|A|^2$.
+
+## How basis atoms erase entire reflections
+
+Even when $L_N$ peaks at $N^3$, equation (3) multiplies it by the unit-cell geometric structure factor evaluated at $\Delta\mathbf{k} = \mathbf{G}_{hkl}$.
+
+<Equation id="eqn:bragg-laue-diffraction-4" number="4" caption="Geometric structure factor over the conventional cubic cell basis (x_j, y_j, z_j)." latex="S(h,k,l) = \sum_{j=1}^{N_b} \exp\!\bigl(2\pi i\,(h x_j + k y_j + l z_j)\bigr)">
+
+$$
+S(h,k,l) = \sum_{j=1}^{N_b} \exp\!\bigl(2\pi i\,(h x_j + k y_j + l z_j)\bigr)
+$$
+
+</Equation>
+
+Evaluating equation (4) on the three cubic Bravais lattices produces exact selection rules:
+
+- **Simple cubic (SC, 1 atom)**: basis $(0,0,0)$ gives $S = 1$ for every $(h,k,l)$, with no systematic absences.
+
+- **Body-centred cubic (BCC, 2 atoms)**: basis $(0,0,0)$ and $(\tfrac{1}{2},\tfrac{1}{2},\tfrac{1}{2})$ gives $S = 1 + e^{i\pi(h+k+l)}$, equal to $2$ if $h+k+l$ is even and $0$ if odd.
+
+- **Face-centred cubic (FCC, 4 atoms)**: basis $(0,0,0)$, $(0,\tfrac{1}{2},\tfrac{1}{2})$, $(\tfrac{1}{2},0,\tfrac{1}{2})$ and $(\tfrac{1}{2},\tfrac{1}{2},0)$ gives $S = 1 + e^{i\pi(k+l)} + e^{i\pi(h+l)} + e^{i\pi(h+k)}$, equal to $4$ if $h,k,l$ are all even or all odd and $0$ otherwise.
+
+Real-space planes make those zeros immediate. In FCC $(100)$, two basis atoms sit on the integer face $x = 0$ (phase $0$), while the other two sit on the interleaved half-plane $x = \tfrac{1}{2}$. At $2\theta = 28.96°$, the cube faces differ by one wavelength, so the half-plane at $d_{100}/2$ shifts its reflected ray by half a wavelength ($\pi$ radians). Its wavecrests fall directly into the troughs of the corner-plane wave, summing to $S(1,0,0) = 1 + 1 - 1 - 1 = 0$.
+
+![FCC conventional unit cell on the extinct (100) reflection at λ/a = 0.50 and 2θ = 28.96°. Top and bottom violet planes yield aligned white crests, while the cyan half-plane through the four side face centres reflects half a wavelength out of phase and flattens the resultant to zero.](./fcc-100-basis-cancellation.webp)
+
+Open the Lab on **FCC (111) · constructive** at **Bragg condition (1.0λ)**. The readouts report $2\theta = 51.32°$, $d/a = 0.5774$, $|S| = 4.00$ and $|A| = 108.00$ across all $108$ atoms of the $3\times 3\times 3$ crystal. Click **Half-wave detuned (0.5λ)** or press play to scan across the resonance and watch the white crests slip out of alignment as $|A|$ drops to $2.00$.
+
+<SpatialLab slug="bragg-laue-diffraction" />
+
+Next select **FCC (100) · basis extinct** at **Bragg condition (1.0λ)**. At $28.96°$, the white crests lock onto the outgoing wavefronts, yet the cyan half-plane crests sit mid-way between them, the Argand phasors fold back to zero and the 108-atom sum reports $0.00$. Compare **BCC (110) · body-centred** ($41.41°$, $|S| = 2.00$, $|A| = 54.00$), then click $(100)$ in BCC to watch the body-centre atom land on the $x = \tfrac{1}{2}$ half-plane and cancel the 54-atom sum to $0.00$.
+
+<PullQuote>
+Bragg's law decides where the lattice planes can speak. The basis inside the unit cell decides which of those voices cancel to silence.
+</PullQuote>
+
+<Callout type="info">
+Discrete Parseval check. Summing $|S(h,k,l)|^2$ over $(h,k,l)\in\{0,1\}^3$ gives $8$ for SC ($8\times 1^2$), $16$ for BCC ($4\times 2^2$) and $32$ for FCC ($2\times 4^2$), always matching $8 N_b$. Basis interference never destroys total scattering power across reciprocal space. It concentrates power onto fewer, brighter peaks.
+</Callout>
+
+## Reading a lattice from its missing lines
+
+In a powder pattern, randomly oriented crystallites reflect every symmetry-equivalent plane with the same $n^2 = h^2+k^2+l^2$ onto one cone $2\theta$. The kinematic stick weight sums $|S|^2$ across all $m_{hkl}$ equivalent planes ($m = 6$ for $\{100\}$, $12$ for $\{110\}$, $8$ for $\{111\}$ and $24$ for $\{311\}$).
+
+<Equation id="eqn:bragg-laue-diffraction-5" number="5" caption="Kinematic powder stick weight and scattering-angle rule for a cubic shell of square sum n²." latex="I_{\text{stick}}(n^2) = \sum_{h^2+k^2+l^2 = n^2} |S(h,k,l)|^2, \qquad \sin^2\theta(n^2) = \left(\frac{\lambda}{2a}\right)^2 n^2">
+
+$$
+I_{\text{stick}}(n^2) = \sum_{h^2+k^2+l^2 = n^2} |S(h,k,l)|^2, \qquad \sin^2\theta(n^2) = \left(\frac{\lambda}{2a}\right)^2 n^2
+$$
+
+</Equation>
+
+At $\lambda/a = 0.50$, the limiting shell is $n^2_{\max} = (2a/\lambda)^2 = 16$, putting $\{400\}$ at $180.00°$. Legendre's three-square theorem forbids $n^2 = 7$ and $15$, leaving $14$ shells in SC (with $\{300\}$ and $\{221\}$ superposing at $n^2 = 9$ to multiplicity $30$). BCC keeps only even $n^2$ ($8$ allowed, $6$ absent: $2, 4, 6, 8, 10, 12, 14, 16$). FCC keeps only $n^2 \equiv 0$ or $3 \pmod 4$, giving the doublet-gap-doublet fingerprint $3, 4, 8, 11, 12, 16$ ($6$ allowed, $8$ absent) with stick weights $128, 96, 192, 384, 128, 96$, angle ratio $\sin^2\theta_{200}/\sin^2\theta_{111} = 4/3$, and landmark angles $60.00°$, $90.00°$, $120.00°$ and $180.00°$.
+
+![Linked plate for FCC (100) at λ/a = 0.50. Top left: the four basis phasors step right by +1, +1 and return by -1, -1 to a hollow rose ring at 0. Bottom: the FCC powder spectrum keeps 6 allowed lines at n² = 3, 4, 8, 11, 12 and 16, leaving 8 open circles at systematic absences including 100 at 28.96°.](./structure-factor-powder-plate.svg)
+
+Now drag **Wavelength ratio λ/a** from $0.50$ to $1.20$ on default FCC $(111)$. Every stick marches rightward and vanishes past $180°$. At $\lambda/a = 1.20$, $n^2_{\max} = \lfloor (2/1.20)^2 \rfloor = 2$, so FCC keeps zero allowed lines because $\lambda = 1.20\,a > 2 d_{111} = 1.1547\,a$. Choose **SC (100) · long-wave limit** at $\lambda/a = 1.20$ and two lines survive: $(100)$ at $73.74°$ and $(110)$ at $116.10°$, while BCC retains only $(110)$ at $116.10°$.
+
+<Callout type="warning">
+Exact cancellation requires identical basis atoms. Replace the body-centre atom of BCC with a second species, as in CsCl, and odd $h+k+l$ reflections return with amplitude $f_{\text{Cs}} - f_{\text{Cl}} \ne 0$, creating faint superlattice peaks that measure elemental ordering.
+</Callout>
+
+## What the model leaves out
+
+This Lab uses kinematic single scattering off frozen point scatterers ($f = 1$) on a cubic lattice. Real powder intensities fall faster at high angle for three reasons omitted here: the finite electron cloud gives an angle-dependent atomic form factor $f(\sin\theta/\lambda)$, thermal motion multiplies peaks by the Debye-Waller factor $\exp(-2B\sin^2\theta/\lambda^2)$, and beam geometry adds the Lorentz-polarisation factor $(1+\cos^2 2\theta)/(\sin^2\theta\cos\theta)$ plus sample absorption.
+
+In large perfect single crystals, multiple scattering replaces kinematic peaks with a flat-topped dynamical Darwin plateau. The Lab also sums a $3\times 3\times 3$ block ($27$ to $108$ atoms) so Laue fringes stay visible, whereas micrometre crystallites narrow those peaks via the Scherrer inverse-size law.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/bragg-laue-diffraction/)
+
+- William Henry Bragg and William Lawrence Bragg, "The reflection of X-rays by crystals", *Proceedings of the Royal Society of London A* 88 (1913), pages 428 to 438: original derivation of Bragg's law and early cubic structures.
+
+- Walter Friedrich, Paul Knipping and Max von Laue, "Interferenz-Erscheinungen bei Röntgenstrahlen", *Sitzungsberichte der Bayerischen Akademie der Wissenschaften* (1912), pages 303 to 322: discovery of 3D X-ray diffraction and the Laue equations.
+
+- Neil Ashcroft and David Mermin, *Solid State Physics* (Holt, Rinehart and Winston, 1976), Chapter 6: equivalence of Bragg and Laue diffraction and cubic structure factors.
+
+- Charles Kittel, *Introduction to Solid State Physics*, 8th edition (Wiley, 2005), Chapter 2: reciprocal lattices, Brillouin zones and atomic form factors.
+
+- Bertram Warren, *X-Ray Diffraction* (Addison-Wesley, 1969, Dover reprint 1990), Chapters 3 and 4: finite-crystal Laue functions, powder multiplicities and integrated intensity factors.

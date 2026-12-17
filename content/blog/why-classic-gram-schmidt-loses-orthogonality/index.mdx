@@ -1,0 +1,145 @@
+---
+title: "Why classical Gram-Schmidt loses orthogonality"
+date: "2026-12-17T00:00:00.000Z"
+description: "Three nearly collinear vectors in float32 reconstruct A to one part in fifty million under classical Gram-Schmidt, yet its last two basis vectors collapse to 0.9 degrees apart."
+labels: mathematics,numerical-linear-algebra,qr-decomposition,conditioning
+draft: true
+release: false
+heroImage: /blog/why-classic-gram-schmidt-loses-orthogonality/hero.webp
+takeaways:
+  - "On an equilateral cone A(ε) with exact condition number κ₂(A) = √2/ε, classical Gram-Schmidt in IEEE float32 (u = 2⁻²⁴) loses orthogonality as O(κ₂² u), reaching ‖QᵀQ − I‖ = 0.192 at ε = 10⁻³·² and complete rank collapse (1.414, angle 0.9°) at ε = 10⁻⁴·⁵."
+  - "The reconstruction residual ‖A − QR‖/‖A‖ stays below 3 × 10⁻⁸ even during total rank collapse, so checking A − QR hides orthogonality loss completely."
+  - "Subtracting each projection immediately from the working column (modified Gram-Schmidt) reduces the loss to O(κ₂ u), cutting error at ε = 10⁻⁴·⁵ from 1.414 to 4.38 × 10⁻³."
+  - "Householder QR composes rigid orthogonal reflections H = I − 2nnᵀ and holds ‖QᵀQ − I‖ near 2 × 10⁻⁷ across four decades of conditioning. One extra Gram-Schmidt pass (CGS2) matches that floor."
+---
+
+Feed three nearly collinear vectors in $\mathbb{R}^3$ to classical Gram-Schmidt in IEEE single precision, multiply the computed factors $Q$ and $R$ back together, and measure the relative residual $\|A - QR\|_F / \|A\|_F$. At a column spread of $0.0031^\circ$ ($\varepsilon = 10^{-4.5}$), the residual is $1.88 \times 10^{-8}$, better than one part in fifty million. A natural guess is that $Q$ must be a trustworthy orthonormal basis.
+
+That guess fails completely. Measure the angle between the second and third columns of $Q$ and you find $0.9^\circ$ instead of $90^\circ$, with $\|Q^T Q - I\|_F = 1.414 \approx \sqrt{2}$. Classical Gram-Schmidt kept $QR = A$ to single precision while collapsing two basis vectors onto each other and throwing away a spatial dimension.
+
+Assume familiarity with inner products, orthogonal matrices, singular values and floating-point rounding. Throughout, the matrix is $3 \times 3$, single precision uses IEEE 754 binary32 rounding (`Math.fround`, unit roundoff $u = 2^{-24} \approx 5.96 \times 10^{-8}$), every QR factorisation normalises column signs so $R_{jj} \ge 0$, and the observable is the Frobenius orthogonality loss $\|Q^T Q - I\|_F$ evaluated in double precision alongside the angle between $q_2$ and $q_3$.
+
+## A cone whose condition number is exact
+
+To separate genuine floating-point behaviour from coordinate-axis coincidences, we want a three-column matrix whose singular values have an exact closed form and whose entries suffer generic binary rounding in every slot. Take three columns forming a symmetric equilateral cone of half-angle $\arctan(\varepsilon)$ around the first axis, then rotate the cone by the exact Pythagorean orthogonal matrix $U_7$.
+
+<Equation id="eqn:gram-schmidt-qr-1" number="1" caption="The rotated equilateral cone A(ε) = U₇ A₀(ε). Because U₇ is orthogonal with det U₇ = +1, the singular values and condition number match A₀(ε) exactly while every entry has a repeating binary expansion." latex="A(\varepsilon)=U_7\begin{pmatrix}1 & 1 & 1\\\varepsilon & -\tfrac{1}{2}\varepsilon & -\tfrac{1}{2}\varepsilon\\0 & \tfrac{\sqrt{3}}{2}\varepsilon & -\tfrac{\sqrt{3}}{2}\varepsilon\end{pmatrix},\qquad U_7=\frac{1}{7}\begin{pmatrix}6 & -3 & 2\\3 & 2 & -6\\2 & 6 & 3\end{pmatrix},\qquad \kappa_2(A)=\frac{\sqrt{2}}{\varepsilon}">
+
+$$
+A(\varepsilon)=U_7\begin{pmatrix}1 & 1 & 1\\\varepsilon & -\tfrac{1}{2}\varepsilon & -\tfrac{1}{2}\varepsilon\\0 & \tfrac{\sqrt{3}}{2}\varepsilon & -\tfrac{\sqrt{3}}{2}\varepsilon\end{pmatrix},\qquad U_7=\frac{1}{7}\begin{pmatrix}6 & -3 & 2\\3 & 2 & -6\\2 & 6 & 3\end{pmatrix},\qquad \kappa_2(A)=\frac{\sqrt{2}}{\varepsilon}
+$$
+
+</Equation>
+
+The rows of $A_0(\varepsilon)$ are already orthogonal with squared norms $3$, $\tfrac{3}{2}\varepsilon^2$ and $\tfrac{3}{2}\varepsilon^2$, so $A(\varepsilon) A(\varepsilon)^T = U_7 \,\mathrm{diag}(3, \tfrac{3}{2}\varepsilon^2, \tfrac{3}{2}\varepsilon^2)\, U_7^T$. Its exact singular values are $\sigma_1 = \sqrt{3}$ and $\sigma_2 = \sigma_3 = \sqrt{3/2}\,\varepsilon$, giving exact 2-norm condition number $\kappa_2(A) = \sqrt{2}/\varepsilon$ and volume $\det A = \tfrac{3\sqrt{3}}{2}\varepsilon^2$. Every column has length $\sqrt{1+\varepsilon^2}$ and every pair meets at $\arccos\!\bigl((1 - \tfrac{1}{2}\varepsilon^2)/(1 + \varepsilon^2)\bigr) \approx \sqrt{3}\,\varepsilon$. Rotating by $U_7$ avoids the unrotated Läuchli fluke where `1 - 1` cancels to exact zero once $\varepsilon^2 < u/2$.
+
+<Callout type="info">
+Sign convention and precision model. Every algorithm normalises each column of Q and row of R so R_jj ≥ 0. For Householder QR this is an exact sign-bit flip that leaves orthogonality loss and backward residual untouched while aligning the triads in space. Float32 arithmetic rounds every scalar through `Math.fround`, without fused multiply-add.
+</Callout>
+
+## Why one line of algebra squares the rounding error
+
+In exact arithmetic, classical Gram-Schmidt (CGS) and modified Gram-Schmidt (MGS) build the same projector onto the orthogonal complement of $\mathrm{span}(q_1,\dots,q_{j-1})$. For three columns they agree identically on $q_1$ and $q_2$, then diverge on one line in column 3.
+
+<Equation id="eqn:gram-schmidt-qr-2" number="2" caption="Classical versus modified Gram-Schmidt on column a₃. CGS computes both inner products against the unreduced column a₃, whereas MGS projects the reduced residual w onto q₂." latex="\begin{aligned}\text{CGS:}\quad & r_{13}=q_1^T a_3,\quad r_{23}=q_2^T a_3,\quad v_3=a_3-r_{13}q_1-r_{23}q_2\\\text{MGS:}\quad & r_{13}=q_1^T a_3,\quad w=a_3-r_{13}q_1,\quad r_{23}=q_2^T w,\quad v_3=w-r_{23}q_2\end{aligned}">
+
+$$
+\begin{aligned}
+\text{CGS:}\quad & r_{13}=q_1^T a_3,\quad r_{23}=q_2^T a_3,\quad v_3=a_3-r_{13}q_1-r_{23}q_2\\
+\text{MGS:}\quad & r_{13}=q_1^T a_3,\quad w=a_3-r_{13}q_1,\quad r_{23}=q_2^T w,\quad v_3=w-r_{23}q_2
+\end{aligned}
+$$
+
+</Equation>
+
+Trace the rounding error across steps 2 and 3. At step 2, subtracting $r_{12} q_1$ from $a_2$ cancels the $O(1)$ component along $u_1$, leaving a residual $v_2$ of length $r_{22} \approx \sqrt{3}\,\varepsilon$ carrying an $O(u)$ rounding leak along $q_1$. Normalising $q_2 = v_2 / r_{22}$ amplifies that leak by $1/\varepsilon$, so $q_1^T q_2 = O(u/\varepsilon) = O(\kappa_2 u)$.
+
+Now enter step 3 with $a_3 \approx q_1 + O(\varepsilon)$. In CGS, $r_{23} = q_2^T a_3$ multiplies the $O(\kappa_2 u)$ leak in $q_2$ along $q_1$ by the full $O(1)$ length of $a_3$. That injects a spurious $O(\kappa_2 u)$ multiple of $q_2$ into $v_3$, whose true length is only $r_{33} \approx \tfrac{3}{2}\varepsilon = O(\kappa_2^{-1})$. Normalising $v_3$ divides by $\varepsilon$ a second time.
+
+<Equation id="eqn:gram-schmidt-qr-3" number="3" caption="Error amplification on column 3. CGS divides by ε twice (once in q₂ and once in q₃), giving O(κ₂² u). MGS evaluates q₂ᵀw after removing the O(1) component along q₁, leaving O(κ₂ u)." latex="\text{CGS:}\;\; |q_2^T q_3|\sim\frac{|q_1^T q_2|\,\|a_3\|}{r_{33}}=O(\kappa_2^2 u),\qquad \text{MGS:}\;\; |q_1^T q_3|\sim\frac{u}{r_{33}}=O(\kappa_2 u)">
+
+$$
+\text{CGS:}\;\; |q_2^T q_3|\sim\frac{|q_1^T q_2|\,\|a_3\|}{r_{33}}=O(\kappa_2^2 u),\qquad \text{MGS:}\;\; |q_1^T q_3|\sim\frac{u}{r_{33}}=O(\kappa_2 u)
+$$
+
+</Equation>
+
+MGS breaks that chain. Because $w = a_3 - r_{13} q_1$ already stripped the $O(1)$ piece along $q_1$, $q_2^T w$ multiplies the leak in $q_2$ by $O(u)$ instead of $O(1)$, preserving Björck's linear bound $O(\kappa_2 u)$.
+
+![Perspective view of the cone at ε = 10⁻³·⁵ (κ₂ = 4,472). The cyan Householder triad keeps its 90° right-angle cube at the origin, while single-precision CGS pulls the rose vector q₃ forward by 21.7° across the shaded wedge to 68.3° from amber q₂.](./cgs-collapse.webp)
+
+At $\varepsilon = 10^{-3.5}$ ($\kappa_2 = 4,472$), $\kappa_2^2 u \approx 1.19$ puts CGS right at breakdown. Above, CGS pulls rose $q_3$ by $21.7^\circ$ away from the cyan Householder axis, leaving $q_2$ and $q_3$ at $68.3^\circ$ with $\|Q^T Q - I\|_F = 0.522$. On the same matrix, MGS gives $2.74 \times 10^{-4}$ and Householder gives $1.95 \times 10^{-7}$.
+
+## Watch the third vector collapse
+
+The Lab opens at **Completed triads** on **Worked cone (ε = 10⁻³·²)**: $\kappa_2(A) = 2,241$, the sky-blue input columns span $0.063^\circ$, and float32 CGS tilts $q_3$ to $82.2^\circ$ from $q_2$ (loss $0.192$), versus $1.91 \times 10^{-4}$ for MGS and $1.49 \times 10^{-7}$ for Householder. Drag the first slider to `-0.5` (or choose **Well-conditioned cone (ε = 10⁻⁰·⁵)**): the cone opens to $30.27^\circ$ ($\kappa_2 = 4.47$), the rose wedge vanishes, and all three methods agree near $3 \times 10^{-7}$ at $90.0^\circ$.
+
+<SpatialLab slug="gram-schmidt-qr" />
+
+Next choose **Total CGS collapse (ε = 10⁻⁴·⁵)**: $\kappa_2$ reaches $44,721$, rose $q_3$ folds across the equator to $0.9^\circ$ from amber $q_2$, and loss hits $1.414 \approx \sqrt{2}$. Switch to **Modified GS rescue (ε = 10⁻³·⁵)** and watch $q_3$ snap straight back to $90.0^\circ$ ($2.74 \times 10^{-4}$). Step through **Input cone A**, **Reflector H₁ · q₂**, **Reflector H₂ · q₃** and **Completed triads** to watch the violet Householder mirror plane turn from $H_1$ to $H_2$ while $a_2$ and $a_3$ sweep into place.
+
+![Top view down the q₁ axis at ε = 10⁻⁴·⁰ (κ₂ = 14,142) with the mirror plane hidden. The cyan Householder vectors q₂ and q₃ meet at a crisp 90.0° right angle, whereas single-precision CGS collapses rose q₃ across a 64° shaded sector down to 26.0° from amber q₂.](./top-protractor.webp)
+
+Top view turns the equatorial circle into a direct protractor down $q_1$. At $\varepsilon = 10^{-4.0}$ ($\kappa_2 = 14,142$), shown above, CGS loses $64^\circ$ of orthogonality ($\angle(q_2, q_3) = 26.0^\circ$, loss $1.27$) while the cyan square stays locked at $90.0^\circ$.
+
+<PullQuote>
+Classical Gram-Schmidt does not drift slowly off course. Once the condition number crosses one over the square root of machine epsilon, the third vector folds straight onto the second.
+</PullQuote>
+
+## Three slopes on one log-log plate
+
+Plotting $\|Q^T Q - I\|_F$ against $\kappa_2(A)$ on log-log axes turns the three error bounds into three slopes across four decades. Each curve on the plate traces 41 genuine IEEE float32 runs with no smoothing: the small sawtooth jitter is real binary rounding chatter.
+
+![Linked log-log plate of Frobenius orthogonality loss against condition number κ₂(A) in IEEE float32. Measured CGS climbs with slope 2 along κ²u before saturating at √2, MGS climbs with slope 1 along κu, and Householder stays flat near u = 2⁻²⁴.](./orthogonality-scaling.svg)
+
+Least-squares fits to the 41 measured runs match the theory closely. Over $\log_{10}(\varepsilon) \in [-3.2, -0.8]$ before saturation, CGS has slope $2.00$. Across $[-4.5, -0.8]$, MGS has slope $0.94$. Householder QR has slope $0.02$, staying between $1 \times 10^{-7}$ and $7 \times 10^{-7}$ all the way to $\kappa_2 = 44,721$.
+
+<Equation id="eqn:gram-schmidt-qr-4" number="4" caption="Orthogonality bounds for CGS (Giraud, Langou and Rozložník 2005), MGS (Björck 1967) and Householder QR (Wilkinson 1965)." latex="\|Q_{\mathrm{CGS}}^T Q_{\mathrm{CGS}}-I\|_F = O(\kappa_2^2 u),\qquad \|Q_{\mathrm{MGS}}^T Q_{\mathrm{MGS}}-I\|_F = O(\kappa_2 u),\qquad \|Q_{\mathrm{HH}}^T Q_{\mathrm{HH}}-I\|_F = O(u)">
+
+$$
+\|Q_{\mathrm{CGS}}^T Q_{\mathrm{CGS}}-I\|_F = O(\kappa_2^2 u),\qquad \|Q_{\mathrm{MGS}}^T Q_{\mathrm{MGS}}-I\|_F = O(\kappa_2 u),\qquad \|Q_{\mathrm{HH}}^T Q_{\mathrm{HH}}-I\|_F = O(u)
+$$
+
+</Equation>
+
+Once $\kappa_2$ crosses $u^{-1/2} = 2^{12} = 4,096$, CGS saturates near $\sqrt{2} \approx 1.414$, since two unit vectors cannot get more collinear than $0^\circ$ or $180^\circ$. Switching the Lab to **Classical GS (f64)** shows that double precision ($u_{64} = 2^{-53}$) buys headroom, not immunity: float64 CGS reads $6.29 \times 10^{-11}$ at $\varepsilon = 10^{-3.2}$ and climbs to $8.27 \times 10^{-8}$ at $\varepsilon = 10^{-4.5}$, while float64 MGS stays at $4.31 \times 10^{-12}$.
+
+<Callout type="warning">
+Why testing A − QR catches nothing. CGS records every subtracted multiple r_ij q_i in R_ij and adds it straight back in QR. Even at ε = 10⁻⁴·⁵, where q₂ and q₃ lie 0.9° apart, the relative residual ‖A − QR‖/‖A‖ is 1.88 × 10⁻⁸. Small backward error in A − QR never certifies orthogonality of Q.
+</Callout>
+
+## Rigid mirrors and the second pass
+
+Householder QR avoids cancellation by composing rigid orthogonal reflections that fold $A$ column by column into an upper-triangular matrix $R$.
+
+<Equation id="eqn:gram-schmidt-qr-5" number="5" caption="A Householder reflector across the plane with unit normal n = v/‖v‖. Matching the sign of ‖x‖ to x₁ avoids cancellation inside the reflector vector v." latex="H = I - 2\,n n^T,\qquad v = x + \operatorname{sign}(x_1)\|x\|_2\,e_1,\qquad n = \frac{v}{\|v\|_2},\qquad H^T H = I,\quad H^2 = I">
+
+$$
+H = I - 2\,n n^T,\qquad v = x + \operatorname{sign}(x_1)\|x\|_2\,e_1,\qquad n = \frac{v}{\|v\|_2},\qquad H^T H = I,\quad H^2 = I
+$$
+
+</Equation>
+
+In $\mathbb{R}^3$, $H_1$ reflects $a_1$ onto $\pm r_{11} e_1$ and $H_2$ acts inside the $(y, z)$ subspace to zero the bottom entry of column 2. Because every reflector is an exact orthogonal involution with condition number 1, $Q = H_1 H_2 S$ keeps $\|Q^T Q - I\|_F = O(u)$ at every $\kappa_2$.
+
+A second rescue keeps the Gram-Schmidt structure: run classical Gram-Schmidt twice on each residual before normalising (`CGS2`), adding the correction into $R$. Kahan and Parlett proved that "twice is enough". On our float32 cone, `CGS2` holds orthogonality at $1.35 \times 10^{-7}$ for $\varepsilon = 10^{-3.2}$ and $1.54 \times 10^{-7}$ for $\varepsilon = 10^{-4.5}$, matching Householder across all four decades.
+
+<Callout type="thinking">
+Why both Householder and CGS2 survive in modern libraries. Householder QR dominates dense LAPACK factorisation because it needs half the work of CGS2 and guarantees unconditional O(u) orthogonality. On GPUs and clusters, CGS2 stays attractive because its inner products pack cleanly into BLAS-3 matrix blocks with fewer synchronisation barriers than MGS.
+</Callout>
+
+## What the model leaves out
+
+This study tests one symmetric $3 \times 3$ cone with equal minor singular values ($\sigma_2 = \sigma_3$). Rectangular matrices with graded singular values or exact rank deficiency need column pivoting to reveal numerical rank, and CGS2 needs a norm-drop test to catch exact linear dependence.
+
+Our float32 simulator rounds every scalar left to right with `Math.fround`. Hardware with fused multiply-add, tree reductions or mixed-precision tensor cores alters constant factors and rounding chatter without changing the $\kappa_2^2 u$, $\kappa_2 u$ and $u$ exponents. Sparse banded problems favour Givens rotations, and distributed tall-skinny matrices often turn to CholeskyQR2 or communication-avoiding TSQR.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/gram-schmidt-qr/)
+
+- Gene Golub and Charles Van Loan, *Matrix Computations*, 4th edition (Johns Hopkins University Press, 2013): Chapter 5 covers Householder reflectors, Givens rotations, and Gram-Schmidt error bounds.
+- Lloyd Trefethen and David Bau, *Numerical Linear Algebra* (SIAM, 1997): Lectures 7 to 10 derive Householder triangularisation and Gram-Schmidt instability.
+- Nicholas Higham, *Accuracy and Stability of Numerical Algorithms*, 2nd edition (SIAM, 2002): Chapter 19 analyses Householder QR and modified Gram-Schmidt in floating point.
+- Åke Björck, "Solving linear least squares problems by Gram-Schmidt orthogonalization", *BIT Numerical Mathematics* 7 (1967), pages 1 to 21: proves the $O(\kappa_2 u)$ orthogonality bound for MGS.
+- Luc Giraud, Julien Langou and Miroslav Rozložník, "The loss of orthogonality in the Gram-Schmidt orthogonalization process", *Computers & Mathematics with Applications* 50 (2005), pages 1069 to 1075: proves the sharp $O(\kappa_2^2 u)$ bound for CGS and analyses reorthogonalisation.

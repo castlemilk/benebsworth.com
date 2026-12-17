@@ -1,0 +1,11 @@
+## Compare Gram-Schmidt and Householder in 3D
+
+Three sky-blue columns form an equilateral cone around the vertical axis with condition number $\kappa_2(A) = \sqrt{2}/\varepsilon$. Cyan arrows draw the IEEE single-precision Householder triad with $90^\circ$ corner squares at the origin. Amber and rose arrows draw the active Gram-Schmidt triad, while the violet disc shows the Householder mirror plane.
+
+The Lab opens at **Completed triads** on **Worked cone (ε = 10⁻³·²)**, where $\kappa_2 = 2,241$. Single-precision classical Gram-Schmidt already tilts $q_3$ to $82.2^\circ$ from $q_2$ with loss $0.192$. Select **Total CGS collapse (ε = 10⁻⁴·⁵)** to see $q_3$ fold onto $q_2$ at $0.9^\circ$ (loss $1.414$). Switch to **Modified GS rescue (ε = 10⁻³·⁵)** and watch the rose arrow snap back to $90.0^\circ$. Pick **Well-conditioned cone (ε = 10⁻⁰·⁵)** to fan the input cone to $30.27^\circ$, where all three methods agree near $3 \times 10^{-7}$. Press play or click the timeline stops to watch the mirror plane sweep from $H_1$ to $H_2$.
+
+## What the plate shows
+
+The log-log plate plots $\|Q^T Q - I\|_F$ against $\kappa_2(A)$ across 41 single-precision runs ($u = 2^{-24}$). Classical Gram-Schmidt climbs with slope 2 along $\kappa_2^2 u$ until saturation at $\sqrt{2}$. Modified Gram-Schmidt climbs with slope 1 along $\kappa_2 u$, and Householder holds a flat floor near $2 \times 10^{-7}$.
+
+The Lab simulates scalar binary32 rounding without fused multiply-add or column pivoting on one $3 \times 3$ cone family. Source: Trefethen and Bau, *Numerical Linear Algebra* (1997).

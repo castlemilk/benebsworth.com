@@ -1,0 +1,161 @@
+---
+title: "Why most beneficial mutations still die out"
+date: "2026-12-17T00:00:00.000Z"
+description: "In a finite population, random reproductive sampling kills a +2% beneficial mutation 96.08% of the time before selection can carry it to fixation."
+labels: biology,population-genetics,stochastic-processes,evolution
+draft: true
+release: false
+heroImage: /blog/why-most-beneficial-mutations-still-die-out/hero.webp
+takeaways:
+  - "A single new mutant with a +2% selective advantage in a diploid population of N = 1000 fixes 3.92% of the time and dies out 96.08% of the time."
+  - "Kimura's formula u(p0) = (1 - exp(-4 N_e s p0)) / (1 - exp(-4 N_e s)) links the neutral limit u(p0) = p0 to Haldane's 2s asymptote for rare beneficial alleles."
+  - "Drift versus selection depends on 2 N_e s: at 2 N_e s = 0.2, fixation from p0 = 0.10 is 11.9%, barely above the 10.0% neutral baseline."
+  - "Exact discrete Wright-Fisher Markov powers track probability mass draining into the extinction and fixation walls alongside the decay of heterozygosity 2x(1 - x)."
+---
+
+Suppose one beneficial mutation appears in a diploid population of $N = 1000$ individuals, giving each carrier a $+2\%$ reproductive advantage. Deterministic natural selection makes a stark prediction: because the selective advantage $s = +0.02$ is positive, allele frequency climbs a logistic curve to 100% fixation every time.
+
+In a finite population, that prediction fails almost every time. The mutation starts as one copy among $2N = 2000$ alleles, at frequency $p_0 = 0.0005$. Random offspring sampling kills it $96.08\%$ of the time. Only $3.92\%$ of such mutations survive early genetic drift and reach fixation.
+
+Assume familiarity with binomial probability and ordinary differential equations. Throughout, we study one biallelic locus in a diploid, randomly mating population of constant effective size $N_e$, with additive fitnesses $w_{aa} = 1$, $w_{Aa} = 1 + s$ and $w_{AA} = 1 + 2s$, and zero recurrent mutation or migration. The observables are the ultimate fixation probability $u(p_0)$ and the allele-frequency distribution $f(x, \tau)$ in scaled time $\tau = t/(2 N_e)$.
+
+## Deterministic selection meets binomial sampling
+
+In an infinite population, viability selection shifts the focal allele $A$ from frequency $x$ to gamete frequency $p'(x)$ in one generation. Under additive fitnesses $w_{aa} = 1$, $w_{Aa} = 1 + s$ and $w_{AA} = 1 + 2s$, mean fitness is $\bar{w} = 1 + 2 s x$ and the small-$s$ shift is $\Delta x = s x(1 - x) + O(s^2)$. Scaling time by $\tau = t/(2 N_e)$ and selection by $\gamma = 2 N_e s$ gives the deterministic logistic curve.
+
+<Equation id="eqn:wright-fisher-drift-1" number="1" caption="Post-selection gamete frequency under additive diploid selection and the deterministic logistic trajectory in scaled time tau = t/(2 N_e) with gamma = 2 N_e s." latex="p'(x)=\frac{x(1+s+sx)}{1+2sx},\qquad x_{\mathrm{det}}(\tau)=\frac{p_0}{p_0+(1-p_0)e^{-\gamma \tau}}">
+
+$$
+p'(x)=\frac{x(1+s+sx)}{1+2sx},\qquad x_{\mathrm{det}}(\tau)=\frac{p_0}{p_0+(1-p_0)e^{-\gamma \tau}}
+$$
+
+</Equation>
+
+Equation (1) cannot produce extinction whenever $s > 0$ and $p_0 > 0$. From $p_0 = 0.10$ at $\gamma = 4.0$, $x_{\mathrm{det}}$ reaches $0.858$ by $\tau = 1.0$ ($2 N_e$ generations) and $0.997$ by $\tau = 2.0$.
+
+Finite populations break that behaviour. Each generation samples $2N$ alleles with replacement from the post-selection gamete pool, defining the discrete Wright-Fisher Markov chain on allele counts $i, j \in \{0, 1, \dots, 2N\}$ with $x_j = j/(2N)$. States $i = 0$ and $i = 2N$ are absorbing walls: once an allele hits zero copies or $2N$ copies, it stays there forever.
+
+<Equation id="eqn:wright-fisher-drift-2" number="2" caption="Exact discrete diploid Wright-Fisher transition matrix from state j to state i, and the absorbing-chain linear system for exact fixation probabilities." latex="P_{ij}=\binom{2N}{i}\bigl(p'_j\bigr)^i\bigl(1-p'_j\bigr)^{2N-i},\qquad (I-Q^{\mathsf{T}})\mathbf{u}_{\mathrm{WF}}=\mathbf{r}">
+
+$$
+P_{ij}=\binom{2N}{i}\bigl(p'_j\bigr)^i\bigl(1-p'_j\bigr)^{2N-i},\qquad (I-Q^{\mathsf{T}})\mathbf{u}_{\mathrm{WF}}=\mathbf{r}
+$$
+
+</Equation>
+
+Here $Q$ is the $(2N - 1) \times (2N - 1)$ interior block of $P$ and $r_j = P_{2N, j}$ is the one-step probability of jumping to fixation from $j$ copies. Repeated matrix powers $\mathbf{v}^{(t)} = P^t \mathbf{v}^{(0)}$ evolve the full distribution while conserving $P_{\mathrm{ext}}(t) + P_{\mathrm{fix}}(t) + \sum_{i=1}^{2N-1} P(i, t) = 1$ at every generation.
+
+Mean heterozygosity $H(t) = \mathbb{E}[2 X_t(1 - X_t)]$ measures surviving genetic diversity across replicate populations. Absorbed trajectories contribute zero, so $H(t)$ decays as probability drains into both walls. Under neutral drift ($s = 0$), the binomial variance $X_t(1 - X_t)/(2N)$ yields an exact geometric decay at every generation.
+
+<Equation id="eqn:wright-fisher-drift-3" number="3" caption="Mean heterozygosity across replicate populations and its exact neutral decay per generation for 2N diploid allele copies." latex="H(t)=\mathbb{E}\bigl[2X_t(1-X_t)\bigr]=H_0\left(1-\frac{1}{2N}\right)^t\approx H_0 e^{-\tau}\quad(\text{for } s=0)">
+
+$$
+H(t)=\mathbb{E}\bigl[2X_t(1-X_t)\bigr]=H_0\left(1-\frac{1}{2N}\right)^t\approx H_0 e^{-\tau}\quad(\text{for } s=0)
+$$
+
+</Equation>
+
+At $\tau = 1.0$, neutral drift preserves only $e^{-1} \approx 36.8\%$ of initial heterozygosity. By $\tau = 2.0$, only $e^{-2} \approx 13.5\%$ remains.
+
+## Kimura's diffusion limit and the 96 percent loss
+
+For large $N_e$ and small $|s|$ at fixed $2 N_e s$, the Markov chain converges to a diffusion on $[0, 1]$ with drift $M_\delta(x) = s x(1 - x)$ and variance $V_\delta(x) = x(1 - x)/(2 N_e)$. Motoo Kimura solved the stationary Kolmogorov backward equation for the fixation probability $u(p)$ starting from frequency $p$.
+
+<Equation id="eqn:wright-fisher-drift-4" number="4" caption="Kolmogorov backward ordinary differential equation for the fixation probability u(p) after cancelling the common factor p(1 - p)." latex="M_\delta(p)\,u'(p)+\frac{1}{2}V_\delta(p)\,u''(p)=0\;\Longrightarrow\;u''(p)+4N_e s\,u'(p)=0">
+
+$$
+M_\delta(p)\,u'(p)+\frac{1}{2}V_\delta(p)\,u''(p)=0\;\Longrightarrow\;u''(p)+4N_e s\,u'(p)=0
+$$
+
+</Equation>
+
+Integrating equation (4) twice with boundary conditions $u(0) = 0$ and $u(1) = 1$ yields Kimura's 1962 fixation probability.
+
+<Equation id="eqn:wright-fisher-drift-5" number="5" caption="Kimura's fixation probability u(p_0), reducing smoothly to p_0 at neutrality and to Haldane's 2s asymptote for rare beneficial mutants." latex="\begin{aligned} u(p_0)&=\frac{1-e^{-4N_e s\,p_0}}{1-e^{-4N_e s}}\xrightarrow{\,N_e s\to 0\,}p_0,\\ u\!\left(\frac{1}{2N_e}\right)&=\frac{1-e^{-2s}}{1-e^{-4N_e s}}\approx 2s\quad(4N_e s\gg 1,\;0<s\ll 1) \end{aligned}">
+
+$$
+\begin{aligned}
+u(p_0)&=\frac{1-e^{-4N_e s\,p_0}}{1-e^{-4N_e s}}\xrightarrow{\,N_e s\to 0\,}p_0,\\
+u\!\left(\frac{1}{2N_e}\right)&=\frac{1-e^{-2s}}{1-e^{-4N_e s}}\approx 2s\quad(4N_e s\gg 1,\;0<s\ll 1)
+\end{aligned}
+$$
+
+</Equation>
+
+Evaluate our headline mutant: one copy $p_0 = 1/(2N) = 0.0005$ at $N = 1000$ and $s = +0.02$. Here $4 N s = 80$ and $4 N s p_0 = 2s = 0.04$, so $e^{-80} \approx 1.8 \times 10^{-35}$ vanishes and $u = (1 - e^{-0.04})/(1 - e^{-80}) = 0.03921$. That gives $3.92\%$ fixation and $96.08\%$ extinction.
+
+Haldane's 1927 asymptote $2s$ predicts $4.00\%$, slightly high because $1 - e^{-2s} < 2s$. An exact Poisson branching process with mean offspring $1 + s = 1.02$ solves $1 - u = e^{-1.02 u}$ to give $u = 3.90\%$. At $s = 0$, a neutral single mutant fixes with probability $0.0005$ ($0.05\%$). A $+2\%$ selective edge raises the odds by a factor of $78.4$, yet still loses over 24 times in 25.
+
+![Linked analytical plate showing Kimura fixation probability u(p_0) against initial frequency p_0 for scaled selection 2 N_e s = +4, 0 and -2 in the top panel, and single-mutant fixation probability u(1/(2N)) against selection coefficient s at N = 1000 versus Haldane's dashed 2s asymptote in the bottom panel, marking s = +0.02 at 3.92%.](./kimura-haldane-plate.svg)
+
+<Callout type="thinking">
+When only one mutant copy exists, its offspring copy count is roughly Poisson with mean $1 + s = 1.02$. Leaving zero copies in generation 1 alone happens with probability $e^{-1.02} \approx 36.1\%$. Survivors remain trapped at tiny counts for several generations, where binomial luck overrides a $+2\%$ average.
+</Callout>
+
+<Callout type="info">
+Fitness convention. Setting $w_{aa} = 1$, $w_{Aa} = 1 + s$ and $w_{AA} = 1 + 2s$ gives a heterozygote selective advantage $+s$, putting $4 N_e s$ in Kimura's exponent and $2s$ in Haldane's limit. Conventions that define $w_{AA} = 1 + s$ and $w_{Aa} = 1 + s/2$ halve the heterozygote advantage, so their exponent reads $2 N_e s$ and their asymptote reads $s$.
+</Callout>
+
+Direct checks against equation (2) confirm the diffusion limit. At $2 N_e s = 4.0$ and $p_0 = 0.20$, Kimura predicts $0.7984$. Solving $(I - Q^{\mathsf{T}})\mathbf{u}_{\mathrm{WF}} = \mathbf{r}$ yields error $0.0200$ at $2N = 40$, $0.0101$ at $2N = 80$, and $0.0050$ at $2N = 160$, halving cleanly as $O(1/N)$.
+
+## Watch the probability waterfall split
+
+The 3D Lab evaluates exact discrete Wright-Fisher matrix powers on $N_{\mathrm{grid}} = 30$ diploid individuals ($2N = 60$ alleles) for $120$ generations, spanning $\tau \in [0, 2.0]$. The cyan waterfall plots interior density $f(x_i, t) = 2N \cdot P(i, t)$ across $x \in [0, 1]$, while absorbed probability climbs the rose extinction wall at $x = 0$ and the lime fixation wall at $x = 1$.
+
+![Three-dimensional probability-density waterfall for 2 N_e s = 4.0 starting at p_0 = 0.10. At scaled time tau = 1.00, 44.9% of trajectories have leaked into the rose extinction wall, 23.9% have reached the lime fixation wall, and the stochastic mean 0.452 lags far behind the amber deterministic logistic curve at 0.858.](./selection-drift-waterfall.webp)
+
+The Lab opens on **Positive selection (2Nₑs = 4)** from $p_0 = 0.10$, paused at **Mid-diffusion (τ = 1.0)**. Kimura predicts `55.1%` fixation and `44.9%` loss, beside exact discrete `WF 53.8%`. At this slice, `44.9%` sit on the rose extinction wall, `23.9%` sit fixed on the lime wall, and `31.2%` remain active in the cyan wave. The glowing amber deterministic curve reaches `x_det 0.858`, while the violet stochastic mean `E[x]` stalls at `0.452` because nearly half the replicates have already died out.
+
+<SpatialLab slug="wright-fisher-drift" />
+
+Jump to **Early drift (τ = 0.25)**. Already `29.3%` have hit extinction while `0.0%` have fixed, yet heterozygosity `H(τ)` rises transiently to `0.235` (`130.4%` of $H_0 = 0.180$) as selection pushes surviving copies into mid-frequencies where $2x(1 - x)$ peaks.
+
+Now jump to **Near absorption (τ = 2.0)**. The deterministic curve hits `0.997`, yet `46.1%` sit permanently extinct and `49.9%` sit fixed, collapsing heterozygosity to `0.011` (`6.2%` of $H_0$).
+
+Return to **Mid-diffusion (τ = 1.0)** and slide **Scaled selection 2 Nₑ s** up to `12`. Kimura fixation jumps to `90.9%` (`WF 89.0%`), extinction drops to `11.0%`, and `86.1%` have already fixed.
+
+<PullQuote>
+Selection acts on the average of many copies. A brand-new mutation has only one copy, and sampling noise hits it before the average has time to matter.
+</PullQuote>
+
+## The nearly neutral zone and deleterious escape
+
+Equation (5) depends only on the dimensionless product $2 N_e s$. Whenever $|2 N_e s| \ll 1$, random sampling overwhelms selection and alleles behave almost neutrally.
+
+Take $2 N_e s = 0.2$ at $N = 1000$ ($s = 0.0001$). A single mutant fixes with probability $0.000607$ ($0.061\%$), barely above neutral $0.050\%$. Switch the Lab to **Nearly neutral vs drift** ($2 N_e s = 0.2$, $p_0 = 0.10$, View mode **Selection vs Drift**). The violet overlay plots exact neutral drift ($2 N_e s = 0$) from the same $p_0 = 0.10$ directly over the selected cyan waterfall.
+
+![Selection vs Drift comparison at 2 N_e s = 0.2 and p_0 = 0.10. At tau = 1.00, the selected rose extinction wall at 77.2% nearly overlaps the violet neutral drift wall at 78.8%, while fixation stays near the floor at 2.3%.](./nearly-neutral-comparison.webp)
+
+At **Mid-diffusion (τ = 1.0)**, **Nearly neutral vs drift** gives `11.9%` fixation (`WF 11.9%`) versus `10.0%` under **Pure neutral drift**, with `77.2%` extinct against `78.8%` neutral. Under **Pure neutral drift**, the stochastic mean stays locked at `E[x] 0.100`, and heterozygosity decays to `0.066` (`36.5%` of $H_0 = 0.180$), matching $(1 - 1/60)^{60}$ from equation (3) exactly.
+
+By the symmetry $u(p_0; \gamma) + u(1 - p_0; -\gamma) = 1$, harmful mutations can also beat selection. Choose **Deleterious drift escape** ($2 N_e s = -2.0$, $p_0 = 0.50$). Deterministic selection drives the allele down to `0.119` at $\tau = 1.0$ and `0.018` at $\tau = 2.0$, yet Kimura gives `11.9%` fixation (`WF 11.1%`), and `10.1%` of replicates fix by $\tau = 2.0$.
+
+<Callout type="warning">
+Finite-grid modelling. The 3D waterfall uses $2N = 60$ allele copies so exact matrix powers stay interactive at 30 frames per second. At $2 N_e s = 4.0$, $s_{\mathrm{grid}} = 0.0667$ makes the $1 + 2sx$ denominator in equation (1) pull discrete fixation slightly below Kimura's limit (`53.8%` versus `55.1%` at $p_0 = 0.10$). Both values appear in the readout.
+</Callout>
+
+## What the model leaves out
+
+This analysis isolates single-locus drift and additive selection at constant effective size $N_e$. Real populations introduce four major departures.
+
+First, dominance alters rare-allele survival. A completely recessive beneficial allele ($h = 0$, $w_{Aa} = 1$, $w_{AA} = 1 + 2s$) gains no advantage in heterozygotes, so its fixation probability shrinks from $2s$ to $\sqrt{2s / (\pi N_e)}$, an effect called Haldane's sieve.
+
+Second, linked loci interfere with one another. Beneficial mutations arising on deleterious genetic backgrounds, or competing in low-recombination regions (clonal interference and the Hill-Robertson effect), suffer reduced effective size and lower fixation odds.
+
+Third, $N_e$ fluctuates under bottlenecks, population growth and skewed offspring variance, while recurrent mutation and migration keep feeding alleles off the absorbing walls. Fourth, changing environments can flip the sign of $s$ mid-trajectory.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/wright-fisher-drift/)
+
+- J.B.S. Haldane, "A mathematical theory of natural and artificial selection, Part V: Selection and mutation", *Mathematical Proceedings of the Cambridge Philosophical Society* 23, 838 to 844 (1927): the branching-process derivation of the $2s$ survival limit.
+
+- Sewall Wright, "Evolution in Mendelian populations", *Genetics* 16, 97 to 159 (1931): the discrete binomial sampling model of random genetic drift.
+
+- Motoo Kimura, "On the probability of fixation of mutant genes in a population", *Genetics* 47, 713 to 719 (1962): the Kolmogorov backward equation solution $u(p_0) = (1 - e^{-4 N_e s p_0})/(1 - e^{-4 N_e s})$.
+
+- Motoo Kimura and Tomoko Ohta, "The average number of generations until fixation of a mutant gene in a finite population", *Genetics* 61, 763 to 771 (1969): mean absorption times and the $4 N_e$ neutral fixation scale.
+
+- Tomoko Ohta, "Slightly deleterious mutant substitutions in evolution", *Nature* 246, 96 to 98 (1973): the nearly neutral regime around $|2 N_e s| \lesssim 1$.
+
+- John Gillespie, *Population Genetics: A Concise Guide* (2nd ed., Johns Hopkins University Press, 2004): a clear university textbook covering drift, diffusion limits and linked selection.

@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Friction meets Coriolis in one complex equation": {
+      "figure": "./ekman-spiral-column.webp",
+      "teaches": "Trace how twenty stacked horizontal current arrows turn clockwise and decay exponentially beneath a northward wind at 45 degrees north while net transport points 90 degrees east.",
+      "source": "Equations 1 and 2 evaluated at 45°N, A_z = 0.020 m^2/s and tau_y = 0.10 N/m^2, rendered from the Ekman Lab model at one e-folding depth. Ekman (1905)."
+    },
+    "Forty-five degrees at the surface, reversed at depth": {
+      "figure": "./ekman-hodograph-plate.svg",
+      "teaches": "Read the 45-degree surface deflection, logarithmic spiral turning, 90-degree net transport vector and exponential speed decay dropping to 37% at -20 m and 4.3% at -62 m.",
+      "source": "Equation 2 hodograph and speed profile for 45°N and A_z = 0.020 m^2/s, rendered from the linked Ekman SVG plate."
+    },
+    "Why net transport ignores eddy viscosity": {
+      "proseOnly": "Equations 3 and 4 prove eddy-viscosity invariance and the 4.32% reversal-depth overshoot algebraically, and the reader tests both directly in the embedded Lab and plate above."
+    },
+    "Turning sideways transport into coastal upwelling": {
+      "figure": "./peru-upwelling-column.webp",
+      "teaches": "Compare the Southern Hemisphere mirror spiral at 15 degrees south, where currents turn anticlockwise and offshore transport grows nearly threefold to -2649 kg/(m s) westward.",
+      "source": "Equations 2, 3 and 5 evaluated for the Peru upwelling preset (15°S, A_z = 0.020 m^2/s, tau_y = 0.10 N/m^2), rendered from the Lab model."
+    },
+    "What the model leaves out": {
+      "proseOnly": "A scope statement detailing depth-varying stratification, shallow shelves, near-inertial oscillations and wind-stress curl."
+    },
+    "Reading further": {
+      "proseOnly": "A list of primary papers and geophysical fluid dynamics textbooks."
+    }
+  }
+}

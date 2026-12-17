@@ -1,0 +1,143 @@
+---
+title: "Why a sunflower head counts in Fibonacci pairs"
+date: "2026-12-17T00:00:00.000Z"
+description: "Vogel's spiral packing on a domed capitulum shows why 137.508 degrees avoids rational spokes and forces visible spirals into consecutive Fibonacci pairs."
+labels: biology,developmental-biology,biomathematics,phyllotaxis
+draft: true
+release: false
+heroImage: /blog/why-a-sunflower-head-counts-in-fibonacci-pairs/hero.webp
+takeaways:
+  - "Placing floret k at r_k = c sqrt(k) and theta_k = k alpha gives constant projected area per floret, and packing uniformity peaks near 360 / phi^2 = 137.508 degrees."
+  - "Nudging alpha half a degree off 137.50 degrees to 137.00 degrees drops uniformity on a 120-floret dome from 0.8174 to 0.6323, cutting hard-disc area from 60.6% to 36.3%."
+  - "Every Fibonacci convergent satisfies F_j / phi^2 - F_{j-2} = (-1)^j phi^{-j}, forcing consecutive visible spiral families into opposite handedness."
+  - "As a domed head grows from 20 to 120 florets, nearest-neighbour detection climbs from (5, 8) through (8, 13) to (13, 21), while flattening the dome advances the rim to (21, 34)."
+---
+
+Suppose you pack seeds across a round sunflower head, adding one floret at a time from the centre while turning by a fixed divergence angle $\alpha$. A natural first guess is that a tidy rational turn such as $3/8$ of a circle ($135^\circ$) divides space evenly, and that nudging a working angle by half a degree barely disturbs a biological pattern.
+
+Both guesses fail sharply. At $135^\circ$, every eighth floret lands on the exact same ray, collapsing 120 florets onto 8 spokes that cover only $4.0\%$ of the dome in hard-disc area. Even shifting $\alpha$ by half a degree from $137.50^\circ$ to $137.00^\circ$ cuts packing uniformity on our domed head from $0.8174$ to $0.6323$ and wipes out nearly half the usable disc area ($60.6\%$ down to $36.3\%$). Uniform packing demands the irrational turn furthest from small rational fractions: the golden angle $\alpha_g = 360^\circ / \varphi^2 \approx 137.508^\circ$.
+
+Assume familiarity with polar coordinates, surface-area integrals and continued fractions. Throughout, we fix a parabolic sunflower capitulum of equatorial radius $R = 2.2$ carrying up to $N = 120$ florets with Vogel scale $c = R / \sqrt{120}$. Our observables are the 3D packing uniformity $U = d_{\min} / d_{\text{hex}}$ relative to an ideal hexagonal lattice on the same dome area, and the clockwise and anticlockwise parastichy counts detected from nearest-neighbour index offsets.
+
+## Constant area on a domed head
+
+In 1979, Helmut Vogel fixed a classic flaw in sunflower modelling: linear radial spacing starved inner florets or drowned outer ones in empty space. If every floret claims the same projected area $\pi c^2$, then $k$ florets fill a disc $\pi r_k^2 = k \pi c^2$, fixing $r_k = c\sqrt{k}$. Lifting that disc onto a parabolic dome of apex height $h_0$ places floret $k \in \{1, 2, \dots, N\}$, from youngest primordium $k = 1$ at the apex to oldest floret $k = N$ at the rim.
+
+<Equation id="eqn:phyllotaxis-golden-angle-1" number="1" caption="Vogel's polar placement lifted onto a parabolic capitulum of radius R and apex height h₀, with scale c = R / sqrt(N)." latex="r_k = c\sqrt{k}, \qquad \theta_k = k\alpha, \qquad z_k = h_0\!\left(1 - \frac{r_k^2}{R^2}\right) = h_0\!\left(1 - \frac{k}{N}\right)">
+
+$$
+r_k = c\sqrt{k}, \qquad \theta_k = k\alpha, \qquad z_k = h_0\!\left(1 - \frac{r_k^2}{R^2}\right) = h_0\!\left(1 - \frac{k}{N}\right)
+$$
+
+</Equation>
+
+To score how evenly the florets pack, we compare the tightest 3D Euclidean nearest-neighbour separation $d_{\min} = \min_{i \neq j} |\mathbf{r}_i - \mathbf{r}_j|$ against the ideal hexagonal lattice on the same surface. For a parabolic cap out to $r_{\text{vis}} = c\sqrt{n}$ with rim slope $s = 2 h_0 r_{\text{vis}} / R^2$, integrating $2\pi r \sqrt{1 + (dz/dr)^2}\,dr$ yields an exact area $A$. Sharing $A$ among $n$ hexagonal Voronoi cells of area $(\sqrt{3}/2)\,d_{\text{hex}}^2$ gives the ideal spacing $d_{\text{hex}}$, uniformity $U$, and hard-disc packing fraction $\eta$.
+
+<Equation id="eqn:phyllotaxis-golden-angle-2" number="2" caption="Exact paraboloid cap area A, ideal hexagonal spacing d_hex, packing uniformity U and hard-disc area fraction η." latex="\begin{aligned} A(r_{\text{vis}}, h_0) &= \pi r_{\text{vis}}^2\,\frac{(1 + s^2)^{3/2} - 1}{\tfrac{3}{2}s^2}, \qquad d_{\text{hex}} = \sqrt{\frac{2A}{\sqrt{3}\,n}}, \\ U &= \frac{d_{\min}}{d_{\text{hex}}}, \qquad \eta = \frac{n\pi (d_{\min}/2)^2}{A} = \frac{\pi}{2\sqrt{3}}\,U^2 \end{aligned}">
+
+$$
+\begin{aligned}
+A(r_{\text{vis}}, h_0) &= \pi r_{\text{vis}}^2\,\frac{(1 + s^2)^{3/2} - 1}{\tfrac{3}{2}s^2}, \qquad d_{\text{hex}} = \sqrt{\frac{2A}{\sqrt{3}\,n}}, \\
+U &= \frac{d_{\min}}{d_{\text{hex}}}, \qquad \eta = \frac{n\pi (d_{\min}/2)^2}{A} = \frac{\pi}{2\sqrt{3}}\,U^2
+\end{aligned}
+$$
+
+</Equation>
+
+On a flat disc ($h_0 = 0$), $A / A_0 = 1.000$ and $d_{\text{hex}} = c\sqrt{2\pi/\sqrt{3}} \approx 1.905\,c$. At our default dome curvature $h_0 = 0.55$ (rim inclination $26.6^\circ$), the dome holds $6.0\%$ more area ($A / A_0 = 1.060$), raising $d_{\text{hex}}$ to $1.961\,c$.
+
+![Three-dimensional parabolic sunflower capitulum carrying 120 florets at divergence angle 137.50 degrees and dome height 0.55. Beads grade from lime at the young apex through yellow to coral at the outer rim, woven by 13 clockwise amber spirals and 21 anticlockwise cyan spirals.](./golden-capitulum.webp)
+
+<Callout type="info">
+Handedness convention. Polar angle $\theta_k = k\alpha$ turns anticlockwise when viewed from above the apex. Tracing outward from $k$ to $k + q$ turns by $\Delta\theta_q = \operatorname{wrap}(q\alpha) \in (-180^\circ, 180^\circ]$: negative steps wind clockwise (amber), positive steps wind anticlockwise (cyan), and steps within $0.25^\circ$ of zero form radial spokes.
+</Callout>
+
+## Why the golden angle beats every rational
+
+Write the turn as a fraction of a full circle, $d = \alpha / 360^\circ$. Whenever $d$ approaches a small rational $p / q$, advancing $q$ florets brings $\theta_{k+q}$ almost back to $\theta_k$ modulo $2\pi$. Florets $q$ steps apart then line up into $q$ narrow spokes, crushing neighbours along each arm while opening bare wedges between arms.
+
+To evade every small rational resonance as $N$ grows, a head needs the real number hardest to approximate by fractions. By Hurwitz's theorem, the worst approximable numbers have continued fractions ending in all ones. The golden ratio $\varphi = (1 + \sqrt{5})/2 \approx 1.618034$ has continued fraction $[1; 1, 1, 1, \dots]$, so $d_g = 1 - 1/\varphi = 1/\varphi^2 = 2 - \varphi \approx 0.381966$ has continued fraction $[0; 2, 1, 1, 1, \dots]$ and golden angle $\alpha_g = 360^\circ / \varphi^2 \approx 137.507764^\circ$.
+
+Its best rational approximations are the Fibonacci ratios $p / q = F_{j-2} / F_j$: $2/5$, $3/8$, $5/13$, $8/21$, $13/34$, $21/55$, $55/144$. Binet's formula gives the exact angular step along every Fibonacci parastichy with zero approximation.
+
+<Equation id="eqn:phyllotaxis-golden-angle-3" number="3" caption="Exact Binet identity for the angular drift of the j-th Fibonacci parastichy at the golden angle. The factor (-1)^j flips handedness at each step." latex="F_j \cdot \frac{1}{\varphi^2} - F_{j-2} = (-1)^j \varphi^{-j}, \qquad \Delta\theta_{F_j} = (-1)^j \frac{360^\circ}{\varphi^j}">
+
+$$
+F_j \cdot \frac{1}{\varphi^2} - F_{j-2} = (-1)^j \varphi^{-j}, \qquad \Delta\theta_{F_j} = (-1)^j \frac{360^\circ}{\varphi^j}
+$$
+
+</Equation>
+
+Evaluating equation (3) across the five Fibonacci denominators $5, 8, 13, 21$ and $34$ gives angular steps of $-32.461^\circ$, $+20.062^\circ$, $-12.399^\circ$, $+7.663^\circ$ and $-4.736^\circ$, with errors falling geometrically from $1.80 \times 10^{-2}$ down to $3.87 \times 10^{-4}$. Because the sign alternates at every index $j$, consecutive Fibonacci spirals always wind in opposite senses.
+
+![Linked two-panel plate evaluated at 137.00 degrees and dome height 0.55. Top: packing uniformity across 135 to 140 degrees peaks around 137.51 degrees at 0.818 and plunges into rational troughs at 8/21 and 5/13, with the active dot fallen to 0.632. Bottom: log-scale convergent error for Fibonacci denominators 5, 8, 13, 21 and 34 shows the 8/21 error dropping below the dashed golden-angle staircase.](./packing-uniformity-plate.svg)
+
+Our default slider angle $137.50^\circ$ hides an exact arithmetic match: $137.50 / 360 = 55 / 144 = F_{10} / F_{12}$, only $-0.008^\circ$ shy of $\alpha_g$. Since $144$ exceeds our head size $N = 120$, the default setting matches the irrational golden angle ($U = 0.8174$ versus $0.8176$) across every floret.
+
+## How the Fibonacci ladder climbs as florets grow
+
+Why does a growing head shift from $(5, 8)$ to $(8, 13)$ and then $(13, 21)$? In the flat disc, floret $k$ and floret $k + q$ sit radially $\Delta r \approx c q / (2\sqrt{k})$ apart and azimuthally $2\pi c \sqrt{k}\,|qd - p|$ apart. Minimising their squared separation balances the $1/k$ radial term against the linear $k$ azimuthal term.
+
+<Equation id="eqn:phyllotaxis-golden-angle-4" number="4" caption="Approximate squared separation along stride q at index k, and optimal index k_q* where parastichy q is shortest." latex="d_q(k)^2 \approx c^2\!\left(\frac{q^2}{4k} + 4\pi^2 k\,(qd - p)^2\right), \qquad k_q^* = \frac{q}{4\pi\,|qd - p|}">
+
+$$
+d_q(k)^2 \approx c^2\!\left(\frac{q^2}{4k} + 4\pi^2 k\,(qd - p)^2\right), \qquad k_q^* = \frac{q}{4\pi\,|qd - p|}
+$$
+
+</Equation>
+
+Substituting $|F_j d_g - F_{j-2}| = \varphi^{-j}$ gives exact dominance indices $k_5^* = 4.4$, $k_8^* = 11.4$, $k_{13}^* = 30.0$, $k_{21}^* = 78.5$ and $k_{34}^* = 205.7$. As radius grows past each threshold, the shorter-stride spirals fan apart and cede nearest-neighbour links to the next Fibonacci number of the same handedness. Plugging $k_{F_j}^*$ back into equation (4) fixes the asymptotic golden-angle spacing floor.
+
+<Equation id="eqn:phyllotaxis-golden-angle-5" number="5" caption="Asymptotic golden-angle minimum separation in units of c and resulting uniformity ceiling relative to hexagonal packing." latex="d_{\min}^{\text{asymp}} = c\sqrt{2\pi F_j \varphi^{-j}} \;\longrightarrow\; c\sqrt{\frac{2\pi}{\sqrt{5}}} \approx 1.676\,c, \qquad U_{\text{asymp}} = \left(\frac{3}{5}\right)^{1/4} \approx 0.8801">
+
+$$
+d_{\min}^{\text{asymp}} = c\sqrt{2\pi F_j \varphi^{-j}} \;\longrightarrow\; c\sqrt{\frac{2\pi}{\sqrt{5}}} \approx 1.676\,c, \qquad U_{\text{asymp}} = \left(\frac{3}{5}\right)^{1/4} \approx 0.8801
+$$
+
+</Equation>
+
+On our finite 120-floret flat disc ($h_0 = 0$), the global minimum sits slightly lower at $1.602\,c$ ($U = 0.8409$), set by the innermost core pair $(1, 4)$ where $d(1, 4) = c\sqrt{5 - 4\cos(3\alpha_g)}$. Raising dome height $h_0$ stretches meridional arc length near the rim by $\sqrt{1 + 4(h_0/R)^2}$, penalising long radial steps like $\Delta k = 34$. Flattening to $h_0 = 0$ already pushes the rim into $(21, 34)$, whereas $h_0 = 0.55$ keeps all outer florets locked in $(13, 21)$.
+
+<PullQuote>
+Every step up the Fibonacci sequence reverses the sign of the angular slip, so the two tightest spiral families on a healthy head always wind in opposite directions.
+</PullQuote>
+
+<Callout type="thinking">
+Why normalise by $d_{\text{hex}}$ instead of the mean nearest-neighbour distance $\bar{d}$? At $138.00^\circ$, florets crowd tightly along 13 curved spokes, shrinking both $d_{\min}$ ($1.203\,c$) and $\bar{d}$ ($1.297\,c$) together so $d_{\min} / \bar{d} = 0.927$ hides the bare wedges between spokes. Dividing by $d_{\text{hex}} = 1.961\,c$ exposes the collapse immediately ($U = 0.6134$).
+</Callout>
+
+## Half a degree from order to radial spokes
+
+Drift off $137.508^\circ$ toward any small fraction $p/q$ and $|qd - p|$ collapses, pinning outer florets onto $q$ rays whose spacing shrinks like $c q / (2\sqrt{k})$.
+
+![Top view of the 120-floret capitulum at 138.45 degrees, just 0.012 degrees from the 5/13 rational angle. Florets pile into 13 nearly straight amber radial spokes with wide empty sectors between them, cutting uniformity to 0.3464 and hard-disc area to 10.9%.](./radial-spokes-collapse.webp)
+
+Open the Lab at **Mature head (120 florets)** on **Golden angle (137.50°)**: uniformity reads $0.8174$ ($60.6\%$ hard-disc area), detected pair **(13 CW, 21 CCW)**, nearest-neighbour spacing $1.603 / 1.718\,c$ against ideal $1.961\,c$, and dome area ratio $1.060$. Step through **Young bud (20 florets)** and **Mid-growth (45 florets)**, or press **Play**, to watch the pair climb from **(5 CW, 8 CCW)** through **(13 CW, 8 CCW)** to **(13 CW, 21 CCW)**.
+
+Next select **Off by half a degree (137.00°)**. Crossing below $8/21 \times 360^\circ = 137.143^\circ$ flips the 21-spirals clockwise ($-3.00^\circ$/step), drops uniformity to $0.6323$ ($36.3\%$ area), and pulls the $8/21$ dot below the golden staircase on the plate. Try **13 radial spokes (138.45°)** to drop uniformity to $0.3464$ ($10.9\%$ area), push $\alpha$ to $140.00^\circ$ ($7/18$) for $18$ radial spokes ($U = 0.4837$, $21.2\%$ area), or select **Flat Vogel disc (h₀ = 0)** with **Nearest-neighbour links** to reach $U = 0.8409$ and **(34 CW, 21 CCW)**.
+
+<SpatialLab slug="phyllotaxis-golden-angle" />
+
+<Callout type="warning">
+Finite-head peak width. At $N = 120$, the core pair $(1, 4)$ flattens the top of the uniformity curve across roughly $0.2^\circ$ around $137.5^\circ$ before the $8/21$ and $5/13$ troughs bite. By $N = 400$, the $13/34$ notch at $137.647^\circ$ carves the peak sharply onto $137.508^\circ$.
+</Callout>
+
+## What the model leaves out
+
+Vogel's rule describes the geometry of phyllotaxis, not its molecular engine. A plant never computes $\sqrt{5}$ or continued fractions. Instead, young primordia at the shoot apical meristem act as local sinks for the hormone auxin through polarised PIN1 efflux carriers (Reinhardt and coauthors, 2003). Each new primordium depletes auxin nearby, so the next bud forms in the widest open gap on the meristem ring. Douady and Couder showed with repelling ferrofluid droplets and dynamical models that this local inhibition feedback settles onto the golden angle automatically.
+
+Our equations also keep projected disc area $\pi c^2$ constant rather than equalising true tissue area along the curved paraboloid. Mature sunflower heads pack 500 to 2,000 florets into higher pairs such as $(34, 55)$ and $(55, 89)$, and occasional developmental shifts lock onto Lucas pairs like $(7, 11)$ near the noble angle $360^\circ / (3 + 1/\varphi) \approx 99.50^\circ$.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/phyllotaxis-golden-angle/)
+
+- Helmut Vogel, "A better way to construct the sunflower head", *Mathematical Biosciences* 44(3-4), pages 179 to 189 (1979): introduces the exact $r_k = c\sqrt{k}$ packing law analysed here.
+
+- Stéphane Douady and Yves Couder, "Phyllotaxis as a dynamical self organizing process" (Parts I to III), *Journal of Theoretical Biology* 178(3), pages 255 to 312 (1996): links local inhibition dynamics to the golden angle and Fibonacci transitions.
+
+- Roger Jean, *Phyllotaxis: A Systemic Study in Plant Morphogenesis* (Cambridge University Press, 1994): mathematical synthesis of parastichy pairs, continued fractions and cylindrical lattices.
+
+- Frederic Richards, "Phyllotaxis: its quantitative expression and relation to growth in the apex", *Philosophical Transactions of the Royal Society B* 235, pages 509 to 564 (1951): connects plastochrone ratio and dome curvature to visible spiral order.
+
+- Didier Reinhardt and colleagues, "Regulation of phyllotaxis by polar auxin transport", *Nature* 426, pages 255 to 260 (2003): identifies the PIN1 auxin-depletion mechanism behind primordium spacing.

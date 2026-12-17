@@ -1,0 +1,143 @@
+---
+title: "Why iron complexes flip from magnetic to non-magnetic"
+date: "2026-12-17T00:00:00.000Z"
+description: "Six ligands around iron(II) split its five 3d orbitals by electrostatic repulsion, and once that gap beats the spin-pairing cost, four unpaired electrons collapse to zero."
+labels: chemistry,inorganic-chemistry,crystal-field-theory,coordination-chemistry
+draft: true
+release: false
+heroImage: /blog/why-iron-complexes-flip-from-magnetic-to-non-magnetic/hero.webp
+takeaways:
+  - "Six octahedral point charges cancel at L = 2 and split the five 3d orbitals solely at L = 4 into e_g (+0.6 Δ_o) and t_2g (−0.4 Δ_o), keeping barycentre 2(+0.6) + 3(−0.4) = 0."
+  - "In Fe²⁺ (d⁶, P = 17,600 cm⁻¹), [Fe(H2O)6]²⁺ (Δ_o = 10,400 cm⁻¹) stays high-spin with 4 unpaired electrons, μ_s = 4.90 BM and CFSE = −0.4 Δ_o = −4,160 cm⁻¹."
+  - "Strong-field [Fe(CN)6]⁴⁻ (Δ_o = 33,000 cm⁻¹ = 1.875 P) crosses Δ_o / P = 1.0 and flips to diamagnetic low-spin t_2g⁶ (0 unpaired, μ_s = 0.00 BM, CFSE = −2.4 Δ_o + 2P = −44,000 cm⁻¹)."
+  - "Four tetrahedral cube-corner ligands scale the L = 4 field by −4/9, inverting the levels and pushing the crossover to Δ_o / P = 2.25 so tetrahedral 3d complexes remain high-spin."
+---
+
+Place an iron(II) ion in water to form pale-green $[\text{Fe}(\text{H}_2\text{O})_6]^{2+}$, and it pulls strongly toward a magnet with four unpaired electrons. Swap the six water molecules for six cyanide ions to make yellow $[\text{Fe}(\text{CN})_6]^{4-}$, keeping the exact same $3d^6$ metal ion and the exact same octahedron, and its magnetism vanishes completely. A naive electrostatic model misses that switch. Smear six negative ligands uniformly over a sphere and all five $3d$ orbitals shift upward together, stay degenerate, and obey Hund's rule: both complexes would keep four unpaired spins and a spin-only magnetic moment $\mu_s = \sqrt{4(4+2)} = 4.90\text{ BM}$.
+
+Real ligands sit at discrete vertices. Their directional repulsion splits the five $3d$ orbitals by an energy gap $\Delta_o$. Once $\Delta_o$ exceeds the spin-pairing energy $P$, crowding all six electrons into the lower trio beats promoting two into the upper pair, and iron(II) flips from strongly paramagnetic to strictly diamagnetic.
+
+Assume familiarity with atomic $d$ orbitals, first-order perturbation theory and Hund's rules. Throughout, ligands are fixed as identical point charges $-q_L$ at radius $a$ on octahedral axes or alternating cube corners, the iron(II) pairing energy stays fixed at $P = 17{,}600\text{ cm}^{-1}$, and the observables are the splitting $\Delta$, the crystal field stabilisation energy (CFSE) and the spin-only moment $\mu_s = \sqrt{u(u+2)}\text{ BM}$.
+
+## Six point charges split five d orbitals
+
+The five real $3d$ angular wavefunctions on the unit sphere $\hat{\mathbf{r}} = (x, y, z)$ divide into two axial orbitals and three interaxial orbitals. They are orthonormal over $S^2$ and obey Unsöld's closure identity $\sum_{\alpha=1}^5 |Y_{2,\alpha}(\hat{\mathbf{r}})|^2 = 5/(4\pi)$ at every direction.
+
+<Equation id="eqn:crystal-field-splitting-1" number="1" caption="The five orthonormal real 3d angular wavefunctions on the unit sphere. Two (e_g) aim along the Cartesian axes and three (t_2g) aim between them." latex="\begin{aligned} Y_{d_{z^2}} &= \sqrt{\frac{5}{16\pi}}\,(3z^2 - 1), \qquad Y_{d_{x^2-y^2}} = \sqrt{\frac{15}{16\pi}}\,(x^2 - y^2), \\ Y_{d_{xy}} &= \sqrt{\frac{15}{4\pi}}\,xy, \qquad Y_{d_{xz}} = \sqrt{\frac{15}{4\pi}}\,xz, \qquad Y_{d_{yz}} = \sqrt{\frac{15}{4\pi}}\,yz \end{aligned}">
+
+$$
+\begin{aligned}
+Y_{d_{z^2}} &= \sqrt{\frac{5}{16\pi}}\,(3z^2 - 1), \qquad Y_{d_{x^2-y^2}} = \sqrt{\frac{15}{16\pi}}\,(x^2 - y^2), \\
+Y_{d_{xy}} &= \sqrt{\frac{15}{4\pi}}\,xy, \qquad Y_{d_{xz}} = \sqrt{\frac{15}{4\pi}}\,xz, \qquad Y_{d_{yz}} = \sqrt{\frac{15}{4\pi}}\,yz
+\end{aligned}
+$$
+
+</Equation>
+
+Place $N$ point charges $-q_L$ along unit vectors $\hat{\mathbf{R}}_k$ at distance $a$. Inside $r < a$, the Coulomb repulsion $V(\mathbf{r}) = \frac{e q_L}{4\pi\varepsilon_0}\sum_{k=1}^N |\mathbf{r} - a\hat{\mathbf{R}}_k|^{-1}$ expands in Legendre polynomials $P_L(\hat{\mathbf{r}}\cdot\hat{\mathbf{R}}_k)$. For $l = 2$, parity forbids odd $L$ and triangle rules forbid $L > 4$, leaving only $L = 0, 2$ and $4$.
+
+<Equation id="eqn:crystal-field-splitting-2" number="2" caption="Multipole lattice sums for six octahedral point charges. The L = 0 term sets the barycentre, L = 2 vanishes identically, and L = 4 drives the full splitting." latex="\begin{aligned} S_L(\hat{\mathbf{r}}) &= \sum_{k=1}^{N} P_L(\hat{\mathbf{r}}\cdot\hat{\mathbf{R}}_k), \qquad S_0^{O_h} = 6, \qquad S_2^{O_h}(\hat{\mathbf{r}}) = 0, \\ S_4^{O_h}(\hat{\mathbf{r}}) &= \frac{35}{4}\Bigl(x^4 + y^4 + z^4 - \frac{3}{5}\Bigr), \qquad \Delta_o = \frac{5}{3}\frac{e q_L}{4\pi\varepsilon_0}\frac{\langle r^4 \rangle}{a^5} \end{aligned}">
+
+$$
+\begin{aligned}
+S_L(\hat{\mathbf{r}}) &= \sum_{k=1}^{N} P_L(\hat{\mathbf{r}}\cdot\hat{\mathbf{R}}_k), \qquad S_0^{O_h} = 6, \qquad S_2^{O_h}(\hat{\mathbf{r}}) = 0, \\
+S_4^{O_h}(\hat{\mathbf{r}}) &= \frac{35}{4}\Bigl(x^4 + y^4 + z^4 - \frac{3}{5}\Bigr), \qquad \Delta_o = \frac{5}{3}\frac{e q_L}{4\pi\varepsilon_0}\frac{\langle r^4 \rangle}{a^5}
+\end{aligned}
+$$
+
+</Equation>
+
+Integrating $\langle Y_{2,\alpha} | S_4^{O_h} | Y_{2,\beta} \rangle$ over $S^2$ yields an exact diagonal $5 \times 5$ matrix. All off-diagonal terms vanish, so the five real orbitals are already eigenstates of the octahedral field. The two $e_g$ orbitals ($d_{x^2-y^2}$ and $d_{z^2}$) rise to $+0.6\,\Delta_o$, while the three $t_{2g}$ orbitals ($d_{xy}, d_{xz}, d_{yz}$) drop to $-0.4\,\Delta_o$. Because $x^4 + y^4 + z^4$ averages to $3/5$ on the sphere, the barycentre trace is exact zero: $2(+0.6\,\Delta_o) + 3(-0.4\,\Delta_o) = 0$.
+
+![Octahedral high-spin iron(II) complex at Δ_o = 0.60 P showing the dx²−y² orbital clashing head-on with four equatorial amber ligands, beside four lime unpaired-spin beads and a 4.90 BM magnetic-moment arrow.](./octahedral-eg-clash.webp)
+
+<Callout type="thinking">
+Why does $d_{z^2}$ match $d_{x^2-y^2}$ at $+0.6\,\Delta_o$ despite its dumbbell-and-ring shape? Sum $|Y(\hat{\mathbf{R}}_k)|^2$ across the six ligands. For $d_{x^2-y^2}$, four equatorial ligands see $15/(16\pi)$ each and the poles see $0$, totalling $15/(4\pi)$. For $d_{z^2}$, two poles see $5/(4\pi)$ each and four equatorial ligands meet the doughnut at $5/(16\pi)$, also totalling $15/(4\pi)$. Because $3z^2 - 1 = (z^2 - x^2) + (z^2 - y^2)$, $d_{z^2}$ is a symmetric pair of clovers restoring cubic symmetry.
+</Callout>
+
+## Pairing energy and the spin flip in iron(II)
+
+Electrons fill the split levels from the bottom. The first three enter separate $t_{2g}$ orbitals with parallel spins. Across $d^4, d^5, d^6$ and $d^7$, the next electron weighs promoting into $e_g$ (costing $\Delta_o$) against pairing inside $t_{2g}$ (costing mean pairing energy $P$, the sum of intra-orbital Coulomb repulsion and lost exchange energy).
+
+Let $n_t$ and $n_e$ count $t_{2g}$ and $e_g$ electrons, $p$ count doubly occupied orbitals, and $p_{\text{free}} = \max(0, n - 5)$ count pairs already present in the free ion. Relative to the spherical free ion, the stabilisation energy and spin-only magnetic moment take exact closed form.
+
+<Equation id="eqn:crystal-field-splitting-3" number="3" caption="Octahedral crystal field stabilisation energy relative to the free ion, and spin-only magnetic moment in Bohr magnetons for u = n − 2p unpaired electrons." latex="\begin{aligned} \mathrm{CFSE} &= \bigl(-0.4\,n_t + 0.6\,n_e\bigr)\Delta_o + (p - p_{\mathrm{free}})P, \\ \mu_s &= \sqrt{u(u + 2)}\;\mathrm{BM}, \qquad u = n - 2p \end{aligned}">
+
+$$
+\begin{aligned}
+\mathrm{CFSE} &= \bigl(-0.4\,n_t + 0.6\,n_e\bigr)\Delta_o + (p - p_{\mathrm{free}})P, \\
+\mu_s &= \sqrt{u(u + 2)}\;\mathrm{BM}, \qquad u = n - 2p
+\end{aligned}
+$$
+
+</Equation>
+
+For iron(II) ($d^6$, $p_{\text{free}} = 1$, $P = 17{,}600\text{ cm}^{-1}$), high-spin $t_{2g}^4 e_g^2$ has $p = 1$, zero extra pairing cost, $\text{CFSE}_{\text{HS}} = -0.4\,\Delta_o$ and $u = 4$ ($\mu_s = 4.90\text{ BM}$). Low-spin $t_{2g}^6 e_g^0$ has $p = 3$, paying $2P$ for $\text{CFSE}_{\text{LS}} = -2.4\,\Delta_o + 2P$ and $u = 0$ ($\mu_s = 0.00\text{ BM}$). Equating the two gives $-2.4\,\Delta_o + 2P = -0.4\,\Delta_o$, fixing the crossover at $\Delta_o / P = 1.0$. Every $d^4$ to $d^7$ configuration crosses at $\Delta_o / P = 1.0$ because each electron dropped from $e_g$ to $t_{2g}$ trades one $\Delta_o$ for one $P$.
+
+Experimental spectra confirm the switch. Weak-field $[\text{Fe}(\text{H}_2\text{O})_6]^{2+}$ has $\Delta_o = 10{,}400\text{ cm}^{-1}$ ($\Delta_o / P = 0.591 < 1$): high spin gives $\text{CFSE} = -4{,}160\text{ cm}^{-1}$, beating low spin ($+10{,}240\text{ cm}^{-1}$) by $14{,}400\text{ cm}^{-1}$. Strong-field $[\text{Fe}(\text{CN})_6]^{4-}$ has $\Delta_o = 33{,}000\text{ cm}^{-1}$ ($\Delta_o / P = 1.875 > 1$): low-spin $\text{CFSE}$ plunges to $-2.4(33{,}000) + 2(17{,}600) = -44{,}000\text{ cm}^{-1}$ ($-2.500\,P$), beating high spin ($-13{,}200\text{ cm}^{-1}$) by $30{,}800\text{ cm}^{-1}$ and extinguishing every unpaired spin.
+
+![Octahedral low-spin hexacyanoferrate(II) complex at Δ_o = 33,000 cm⁻¹ showing dxy tucked cleanly between all six contracted amber ligands with zero clash halos and zero magnetic moment.](./low-spin-t2g-diamagnetic.webp)
+
+Open the Lab below on **Equilibrium (1.00 a)** with **[Fe(H2O)6]²⁺ high-spin d⁶** active ($\Delta_o / P = 0.60$, $10{,}560\text{ cm}^{-1}$). The $d_{x^2-y^2}$ lobes strike four equatorial ligands (four amber clash rings), while readouts report `High-spin t2g^4 eg^2`, `4 unpaired`, `4.90 BM` and `−4,224 cm⁻¹`. Drag **Field splitting Δ_o / P** to `2.2`, or pick **[Fe(CN)6]⁴⁻ low-spin d⁶** (`1.875`): the octahedron contracts, $d_{xy}$ tucks between the ligands with zero clash rings, CFSE drops to `−44,000 cm⁻¹` (`−57,728 cm⁻¹` at `2.2`), and the lime magnetic arrow collapses to zero. Pick **High-spin d⁵ · zero CFSE** for the spherical half-filled limit: five unpaired spins give `5.92 BM` and exact `0 cm⁻¹` CFSE while $d_{z^2}$ clashes with all six ligands at $+0.60\,\Delta_o$.
+
+<SpatialLab slug="crystal-field-splitting" />
+
+<PullQuote>
+Keep the same iron(II) ion and the same octahedron, push Δ_o past 17,600 cm⁻¹, and four unpaired spins vanish in a single step.
+</PullQuote>
+
+## Reading the crossover and the inverse-fifth-power switch
+
+The linked plate pairs the orbital diagram with the thermodynamic crossover. Across the top, orbitals split about the dashed $E = 0$ barycentre with copper unpaired and teal paired spin arrows, and a rose underline highlights the active 3D orbital. Below, $E_{\text{HS}}/P$ (copper) and $E_{\text{LS}}/P$ (teal) meet on the dashed violet line at $\Delta_o / P = 1.0$. Left of $1.0$, copper lies lower. Right of $1.0$, the steeper teal line dives underneath and captures the ground state.
+
+![Linked ink-on-paper plate for octahedral high-spin d⁶ at Δ_o = 0.60 P (10,560 cm⁻¹). Top: e_g (+0.6 Δ_o) and t_2g (−0.4 Δ_o) holding four unpaired spins (μ_s = 4.90 BM). Bottom: high-spin and low-spin energy lines crossing at Δ_o / P = 1.0.](./splitting-crossover-plate.svg)
+
+Equation (2) also contains a sharp mechanical lever: the hexadecapole field scales as the inverse fifth power of the bond distance $R$.
+
+<Equation id="eqn:crystal-field-splitting-4" number="4" caption="Inverse-fifth-power scaling of crystal field splitting with metal-ligand distance R, and the critical stretch that restores high spin." latex="\Delta(R) = \Delta_{\mathrm{eq}}\left(\frac{a}{R}\right)^5, \qquad \frac{R_{\mathrm{flip}}}{a} = \left(\frac{\Delta_{\mathrm{eq}}}{P}\right)^{1/5}">
+
+$$
+\Delta(R) = \Delta_{\mathrm{eq}}\left(\frac{a}{R}\right)^5, \qquad \frac{R_{\mathrm{flip}}}{a} = \left(\frac{\Delta_{\mathrm{eq}}}{P}\right)^{1/5}
+$$
+
+</Equation>
+
+Because the exponent is $5$, slight bond stretching cuts $\Delta$ rapidly. For $[\text{Fe}(\text{CN})_6]^{4-}$ ($\Delta_o / P = 1.875$), $R_{\text{flip}} / a = 1.875^{1/5} = 1.134$, just a $13.4\%$ elongation. Pick **[Fe(CN)6]⁴⁻ low-spin d⁶** and click **Stretched 15% (1.15 a)**: $(1/1.15)^5 = 0.497$ halves $\Delta_{\text{eff}}$ to $0.932\,P$ ($16{,}407\text{ cm}^{-1}$), pulls the plate dot left across `1.0`, and restores high-spin `4.90 BM`. Press **Play** to watch ligands approach from `1.50 a` to `1.00 a` and trigger the spin flip live. Real iron(II) spin-crossover crystals rely on this same $R^{-5}$ feedback when thermal or optical excitation expands Fe-N bonds by roughly $10\%$.
+
+## Why tetrahedral complexes invert and stay magnetic
+
+Place four identical point charges $-q_L$ at radius $a$ on alternating corners of a cube, $\hat{\mathbf{R}}_k = \frac{1}{\sqrt{3}}\{(1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1)\}$. The Cartesian axes pierce the empty cube faces, so $e$ orbitals ($d_{x^2-y^2}, d_{z^2}$) miss all four ligands completely while $t_2$ orbitals ($d_{xy}, d_{xz}, d_{yz}$) pass closer to the corners. Summing $P_L(\hat{\mathbf{r}}\cdot\hat{\mathbf{R}}_k)$ still cancels at $L = 2$ and multiplies the $L = 4$ octahedral field by $-4/9$.
+
+<Equation id="eqn:crystal-field-splitting-5" number="5" caption="Exact hexadecapole identity linking tetrahedral and octahedral point-charge fields at identical bond length a." latex="S_4^{T_d}(\hat{\mathbf{r}}) = -\frac{4}{9}\,S_4^{O_h}(\hat{\mathbf{r}}), \qquad \Delta_t = \frac{4}{9}\,\Delta_o, \qquad E_{T_d}(e) = -0.6\,\Delta_t, \qquad E_{T_d}(t_2) = +0.4\,\Delta_t">
+
+$$
+S_4^{T_d}(\hat{\mathbf{r}}) = -\frac{4}{9}\,S_4^{O_h}(\hat{\mathbf{r}}), \qquad \Delta_t = \frac{4}{9}\,\Delta_o, \qquad E_{T_d}(e) = -0.6\,\Delta_t, \qquad E_{T_d}(t_2) = +0.4\,\Delta_t
+$$
+
+</Equation>
+
+The minus sign inverts the splitting ($e$ below $t_2$, barycentre $2(-0.6) + 3(+0.4) = 0$). The factor $4/9$ combines $4/6 = 2/3$ fewer ligands with another $2/3$ because $t_2$ lobes never point directly at a cube corner. Reaching $\Delta_t / P = 1.0$ therefore requires $\Delta_o / P = 9/4 = 2.25$. Click **Tetrahedral T_d · stays high-spin** in the Lab: even at cyanide strength $\Delta_o / P = 1.875$, $\Delta_t$ reaches only $0.833\,P$ ($14{,}667\text{ cm}^{-1}$), clash halos vanish on $d_{x^2-y^2}$ (`0/4 ligands`), and iron(II) returns to high-spin $e^3 t_2^3$ with `4.90 BM` and `CFSE = −0.6 Δ_t = −8,800 cm⁻¹`.
+
+<Callout type="info">
+Convention note. CFSE here counts only extra pairing energy $(p - p_{\text{free}})P$ beyond the free ion, so high-spin $d^5$ has exact $\text{CFSE} = 0$ in both geometries by Unsöld's theorem. Because a tetrahedron lacks a centre of inversion, the gerade label $g$ drops from $e$ and $t_2$.
+</Callout>
+
+## What the model leaves out
+
+Point-charge electrostatics predicts the exact symmetries, level inversion and crossover condition, yet reverses the experimental spectrochemical series. Bare negative charges predict that anionic halides ($\text{I}^-, \text{F}^-$) should out-split neutral carbon monoxide ($\text{CO}$) or ammonia ($\text{NH}_3$), contrary to experiment. Accounting for why $\text{CN}^-$ and $\text{CO}$ produce huge $\Delta_o$ requires covalent ligand field (molecular orbital) theory: metal $e_g$ orbitals form strongly antibonding $\sigma^*$ combinations with ligand lone pairs, while empty $\pi^*$ orbitals on $\text{CN}^-$ and $\text{CO}$ stabilise metal $t_{2g}$ orbitals by $\pi$-backbonding.
+
+Three further effects shift measured complexes away from this one-parameter model. Interelectronic repulsion depends on Racah parameters $B$ and $C$, causing $P$ to vary slightly across $d^4$ to $d^7$. Spin-orbit coupling mixes orbital angular momentum into the $^5T_{2g}$ ground term of $[\text{Fe}(\text{H}_2\text{O})_6]^{2+}$, raising its room-temperature magnetic moment to roughly $5.1$ to $5.5\text{ BM}$, above the spin-only $4.90\text{ BM}$. Finally, unevenly filled degenerate levels ($d^9$, high-spin $d^4$, and weakly high-spin $d^6$) distort away from ideal $O_h$ symmetry through the Jahn-Teller effect.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/crystal-field-splitting/)
+
+- Hans Bethe, "Termaufspaltung in Kristallen", *Annalen der Physik* 395, 133 to 208 (1929): the symmetry and perturbation foundation of crystal field splitting.
+
+- John Van Vleck, *The Theory of Electric and Magnetic Susceptibilities* (Oxford University Press, 1932): crystal field splitting, orbital quenching and magnetic moments.
+
+- John Griffith, *The Theory of Transition-Metal Ions* (Cambridge University Press, 1961): the full mathematical theory of $d^n$ matrices, Racah parameters and spin-orbit coupling.
+
+- Brian Figgis and Michael Hitchman, *Ligand Field Theory and Its Applications* (Wiley-VCH, 2000): quantitative passage from point-charge electrostatics to covalent molecular-orbital theory.
+
+- Gary Miessler, Paul Fischer and Donald Tarr, *Inorganic Chemistry*, 5th edition (Pearson, 2014): worked tables of $\Delta_o$, pairing energies $P$, CFSE and magnetic moments across first-row transition metals.

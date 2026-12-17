@@ -1,0 +1,141 @@
+---
+title: "Where the solar wind stops ten Earth radii upwind"
+date: "2026-12-17T00:00:00.000Z"
+description: "Earth's dipole magnetic pressure rises as the inverse sixth power of distance, so a 72-fold jump in solar-wind ram pressure halves the magnetopause standoff and pushes it inside geosynchronous orbit."
+labels: earth science,space-physics,magnetohydrodynamics,magnetosphere
+draft: true
+release: false
+heroImage: /blog/where-the-solar-wind-stops-ten-earth-radii-upwind/hero.webp
+takeaways:
+  - "Chapman-Ferraro pressure balance scales as the inverse sixth root of solar-wind dynamic pressure, placing the quiet dayside magnetopause at 10.25 Earth radii for 5 protons per cubic centimetre at 400 km/s."
+  - "Multiplying ram pressure by 64 halves the standoff distance, so a 72-fold surge during a severe coronal mass ejection (96.34 nPa) compresses the nose only to 5.02 Earth radii."
+  - "That halving is enough to cross geosynchronous orbit at 6.61 Earth radii (threshold 18.56 nPa), exposing spacecraft near noon to shocked interplanetary plasma for 8.9 hours of each 24-hour orbit."
+  - "Coupling the Shue et al. (1997) flared magnetopause to Farris-Russell shock compression places the detached bow shock near 1.30 to 1.34 times the magnetopause radius across quiet and storm conditions."
+---
+
+During a severe coronal mass ejection, the dynamic ram pressure of the solar wind can jump by a factor of 72, from $1.34\,\mathrm{nPa}$ in quiet flow to $96.34\,\mathrm{nPa}$. A naive linear guess says Earth's magnetic shield ought to shrink by a factor of 72 and collapse onto the atmosphere. Even a gentler inverse-square guess predicts an eightfold retreat to roughly one Earth radius.
+
+Both guesses fail. Because a dipole field falls as $r^{-3}$ and magnetic pressure scales as $B^2$, Earth pushes back as $r^{-6}$. That steep magnetic wall turns a 72-fold surge in ram pressure into a compression factor of just $2.04$, moving the dayside boundary from $10.25\,R_E$ to $5.02\,R_E$. The sixth-root law makes the magnetosphere stiff against ordinary gusts, yet geosynchronous orbit sits at $6.61\,R_E$, close enough that an extreme storm pushes the boundary inside the ring of weather and communications satellites.
+
+Assume familiarity with dipole magnetic fields, Ampère's law and fluid momentum flux. Throughout, Earth's dipole is un-tilted with equatorial surface field $B_0 = 3.12 \times 10^{-5}\,\mathrm{T}$ ($31{,}200\,\mathrm{nT}$) at $R_E = 6{,}378\,\mathrm{km}$, and the solar wind is a pure proton plasma of number density $n_p$ and speed $v_{\mathrm{sw}}$. Coordinates are Geocentric Solar Magnetospheric (GSM), with $+X$ sunward, $+Z$ northward along the dipole axis, and $+Y$ duskward. The observables are subsolar magnetopause standoff $r_{\mathrm{mp}}/R_E$, bow shock standoff $r_{\mathrm{bs}}/R_E$, and radial clearance at geosynchronous orbit $r_{\mathrm{GEO}} = 6.61\,R_E$.
+
+## Pressure balance and the image dipole
+
+In 1931 Sydney Chapman and Vincenzo Ferraro modelled solar plasma hitting Earth's dipole as a perfectly conducting sheet advancing from the Sun. Because magnetic flux cannot penetrate a perfect conductor, surface currents arise on the sheet to cancel Earth's field outside the cavity and compress it inside.
+
+By the method of images, cancelling the normal field on a flat conducting plane at $X = r_{\mathrm{mp}}$ places an identical mirror dipole at $X = 2 r_{\mathrm{mp}}$. At the subsolar nose $(r_{\mathrm{mp}}, 0, 0)$, both dipoles point northward with equal magnitude $B_0 / (r_{\mathrm{mp}} / R_E)^3$, doubling the field to $2 B_0 / (r_{\mathrm{mp}} / R_E)^3$ and quadrupling magnetic pressure. The boundary stalls where that magnetic pressure balances solar-wind ram pressure $P_{\mathrm{dyn}} = \rho v_{\mathrm{sw}}^2 = n_p m_p v_{\mathrm{sw}}^2$.
+
+<Equation id="eqn:magnetosphere-bow-shock-1" number="1" caption="Chapman-Ferraro subsolar pressure balance and the exact sixth-root standoff law. Doubling the local dipole field by an image current gives the factor (2 B_0)^2." latex="P_{\mathrm{dyn}} = n_p m_p v_{\mathrm{sw}}^2 = \frac{(2 B_0)^2}{2 \mu_0 (r_{\mathrm{mp}} / R_E)^6}, \qquad \frac{r_{\mathrm{mp}}}{R_E} = \left(\frac{(2 B_0)^2}{2 \mu_0 P_{\mathrm{dyn}}}\right)^{1/6}">
+
+$$
+P_{\mathrm{dyn}} = n_p m_p v_{\mathrm{sw}}^2 = \frac{(2 B_0)^2}{2 \mu_0 (r_{\mathrm{mp}} / R_E)^6}, \qquad \frac{r_{\mathrm{mp}}}{R_E} = \left(\frac{(2 B_0)^2}{2 \mu_0 P_{\mathrm{dyn}}}\right)^{1/6}
+$$
+
+</Equation>
+
+Equation (1) hides two clean logarithmic derivatives: $\partial \ln r_{\mathrm{mp}} / \partial \ln n_p = -1/6$ and $\partial \ln r_{\mathrm{mp}} / \partial \ln v_{\mathrm{sw}} = -1/3$. Speed moves the boundary twice as strongly as density on a log scale because kinetic pressure scales with $v_{\mathrm{sw}}^2$. Still, halving the magnetopause radius requires multiplying $P_{\mathrm{dyn}}$ by $2^6 = 64$.
+
+<Callout type="thinking">
+Across the subsolar boundary, the tangential field jumps from zero outside to $B_{\mathrm{mp}}$ inside, so Ampère's law demands a dawn-to-dusk sheet current $K_{\mathrm{CF}} = B_{\mathrm{mp}} / \mu_0$. The Lorentz force $\mathbf{K}_{\mathrm{CF}} \times \mathbf{B}$ decelerates incoming protons, while the same current produces a measurable northward jump $\Delta B_{\mathrm{surface}}$ on ground magnetometers when a solar shock hits Earth.
+</Callout>
+
+## The sixth-root wall in quiet solar wind
+
+Plug textbook quiet solar wind into equation (1): $n_p = 5\,\mathrm{cm}^{-3}$ and $v_{\mathrm{sw}} = 400\,\mathrm{km/s}$. With proton mass $m_p = 1.6726 \times 10^{-27}\,\mathrm{kg}$, the dynamic ram pressure is $P_{\mathrm{dyn}} = 1.338\,\mathrm{nPa}$, against Earth's equatorial compressed surface pressure $P_{B0} = (2 B_0)^2 / (2\mu_0) = 1.549 \times 10^6\,\mathrm{nPa}$.
+
+Take the ratio $P_{B0} / P_{\mathrm{dyn}} = 1.158 \times 10^6$ and extract the sixth root. The magnetopause stops at $r_{\mathrm{mp}} = 10.25\,R_E$, roughly $65{,}400\,\mathrm{km}$ upwind of Earth's centre. At the brisker entry state of the Lab ($v_{\mathrm{sw}} = 450\,\mathrm{km/s}$, $n_p = 6\,\mathrm{cm}^{-3}$), ram pressure rises to $2.03\,\mathrm{nPa}$ and the nose settles at $r_{\mathrm{mp}} = 9.56\,R_E$, shielding geosynchronous orbit at $6.61\,R_E$ by $+2.95\,R_E$.
+
+![Quiet-sun 3D magnetosphere at 450 km/s and 6 cm^-3: cyan Shue magnetopause at 9.56 R_E shielding the amber GEO ring at 6.61 R_E inside the violet bow shock at 12.53 R_E.](./quiet-magnetosphere.webp)
+
+Three physical diagnostics follow directly from $r_{\mathrm{mp}}$: the compressed field at the nose, the Chapman-Ferraro sheet current per metre of north-south height, and the ground-level perturbation from the image dipole at $2 r_{\mathrm{mp}}$.
+
+<Equation id="eqn:magnetosphere-bow-shock-2" number="2" caption="Compressed subsolar field, Chapman-Ferraro sheet current density and ground-level sudden-commencement field jump from the image dipole at 2 r_mp." latex="B_{\mathrm{mp}} = \frac{2 B_0}{(r_{\mathrm{mp}} / R_E)^3}, \qquad K_{\mathrm{CF}} = \frac{B_{\mathrm{mp}}}{\mu_0}, \qquad \Delta B_{\mathrm{surface}} = \frac{B_0}{(2 r_{\mathrm{mp}} / R_E)^3}">
+
+$$
+B_{\mathrm{mp}} = \frac{2 B_0}{(r_{\mathrm{mp}} / R_E)^3}, \qquad K_{\mathrm{CF}} = \frac{B_{\mathrm{mp}}}{\mu_0}, \qquad \Delta B_{\mathrm{surface}} = \frac{B_0}{(2 r_{\mathrm{mp}} / R_E)^3}
+$$
+
+</Equation>
+
+In quiet wind ($r_{\mathrm{mp}} = 10.25\,R_E$), the nose field is $B_{\mathrm{mp}} = 58.0\,\mathrm{nT}$, supported by $K_{\mathrm{CF}} = 46.1\,\mathrm{mA/m}$, and the image dipole adds $3.6\,\mathrm{nT}$ at ground level. At the Lab entry state ($9.56\,R_E$), those rise to $71.5\,\mathrm{nT}$ and $56.9\,\mathrm{mA/m}$. Notice that $\Delta B_{\mathrm{surface}} = B_{\mathrm{mp}} / 16$ holds at every standoff because the image sits twice as far away and carries half the nose field.
+
+## Shaping the bullet and standing off the bow shock
+
+A flat sheet describes only the subsolar nose. Off the Earth-Sun line, normal momentum flux drops with solar zenith angle $\theta$ from $+X_{\mathrm{GSM}}$, flaring the cavity into an open magnetotail. Shue et al. (1997) fit spacecraft crossings with an axisymmetric surface whose flaring exponent $\alpha$ grows slightly with $P_{\mathrm{dyn}}$ and jumps under southward interplanetary field ($B_z < 0$).
+
+<Equation id="eqn:magnetosphere-bow-shock-3" number="3" caption="Shue et al. (1997) magnetopause surface, flaring exponent α (with P_dyn in nPa and B_z in nT) and exact subsolar radius of curvature R_c." latex="r(\theta) = r_{\mathrm{mp}} \left(\frac{2}{1 + \cos\theta}\right)^{\alpha}, \qquad \alpha = (0.58 - 0.007\,B_z)\bigl(1 + 0.024 \ln P_{\mathrm{dyn}}\bigr), \qquad R_c = \frac{r_{\mathrm{mp}}}{1 - \alpha / 2}">
+
+$$
+r(\theta) = r_{\mathrm{mp}} \left(\frac{2}{1 + \cos\theta}\right)^{\alpha}, \qquad \alpha = (0.58 - 0.007\,B_z)\bigl(1 + 0.024 \ln P_{\mathrm{dyn}}\bigr), \qquad R_c = \frac{r_{\mathrm{mp}}}{1 - \alpha / 2}
+$$
+
+</Equation>
+
+Check the limiting cases of equation (3). Setting $\alpha = 0$ gives a sphere of radius $r_{\mathrm{mp}}$, $\alpha = 0.5$ approaches a downstream cylinder of radius $2 r_{\mathrm{mp}}$, and $\alpha = 1$ gives a parabola focused on Earth. At quiet sun ($2.03\,\mathrm{nPa}$, $B_z = 0$), $\alpha = 0.590$ widens the terminator ($\theta = 90^\circ$) to $r_{\mathrm{mp}} 2^{\alpha} = 14.39\,R_E$. Turning the interplanetary field southward ($B_z = -15\,\mathrm{nT}$) pushes $\alpha$ above $0.72$, inflating the tail lobes even as the dayside nose retreats.
+
+Because solar wind arrives faster than the local fast magnetosonic speed $\sqrt{c_s^2 + v_A^2}$, a detached bow shock stands upstream, heating and deflecting plasma into the magnetosheath. Farris and Russell (1994) linked the subsolar sheath thickness $\Delta = r_{\mathrm{bs}} - r_{\mathrm{mp}}$ to the Shue nose radius of curvature $R_c$ and the fast magnetosonic Mach number $M_f$.
+
+<Equation id="eqn:magnetosphere-bow-shock-4" number="4" caption="Farris-Russell (1994) bow shock standoff distance in terms of the Shue subsolar curvature R_c and fast magnetosonic Mach number M_f, with γ = 5/3." latex="\frac{r_{\mathrm{bs}} - r_{\mathrm{mp}}}{R_c} = 0.80\,\frac{(\gamma - 1) M_f^2 + 2}{(\gamma + 1)(M_f^2 - 1)}, \qquad M_f = \frac{v_{\mathrm{sw}}}{\sqrt{c_s^2 + v_A^2}}">
+
+$$
+\frac{r_{\mathrm{bs}} - r_{\mathrm{mp}}}{R_c} = 0.80\,\frac{(\gamma - 1) M_f^2 + 2}{(\gamma + 1)(M_f^2 - 1)}, \qquad M_f = \frac{v_{\mathrm{sw}}}{\sqrt{c_s^2 + v_A^2}}
+$$
+
+</Equation>
+
+In the strong-shock limit ($M_f \gg 1$) for a monatomic plasma ($\gamma = 5/3$), the Rankine-Hugoniot density ratio $\rho_1 / \rho_2$ approaches $(\gamma - 1) / (\gamma + 1) = 1/4$. With $\alpha \approx 0.6$, the nose curvature is $R_c \approx 1.43\,r_{\mathrm{mp}}$, so $\Delta \approx 0.80 \times 0.25 \times 1.43\,r_{\mathrm{mp}} \approx 0.29\,r_{\mathrm{mp}}$, yielding $r_{\mathrm{bs}} \approx 1.30\,r_{\mathrm{mp}}$ without any arbitrary multiplier. For the exact quiet entry state ($M_f = 6.5$), equation (4) places the bow shock at $r_{\mathrm{bs}} = 12.53\,R_E$, a ratio of $1.31$.
+
+![Linked pressure-balance plate for the severe CME state at 1200 km/s and 40 cm^-3: log-log intersection at 96.34 nPa and 5.02 R_E left of GEO at 6.61 R_E, and standoff versus speed crossing GEO at 527 km/s.](./pressure-balance-plate.svg)
+
+Look at the top panel of the paper plate. On log-log axes, magnetic pressure $P_B(r) \propto r^{-6}$ is a fixed line of slope $-6$ set by Earth's dynamo. Changing speed or density slides the horizontal rose line $P_{\mathrm{dyn}}$ vertically, and the intersection marks $r_{\mathrm{mp}}$. Below it, $r_{\mathrm{mp}}$ against $v_{\mathrm{sw}}$ highlights the role of density: at $n_p = 5\,\mathrm{cm}^{-3}$ the boundary stays outside $6.61\,R_E$ until $1{,}490\,\mathrm{km/s}$, whereas at $n_p = 40\,\mathrm{cm}^{-3}$ it enters the shaded breach zone at $527\,\mathrm{km/s}$.
+
+## Pushing the boundary inside geosynchronous orbit
+
+A geosynchronous satellite circles in the equatorial plane at $r_{\mathrm{GEO}} = (G M_E / \omega_E^2)^{1/3} / R_E = 6.61\,R_E$. Evaluating Earth's compressed dipole pressure at that exact radius sets the universal dynamic-pressure threshold required to push the subsolar nose onto the ring. Once $r_{\mathrm{mp}} < r_{\mathrm{GEO}}$, the Shue surface slices across the circular orbit at a critical dayside half-angle $\theta_c$, exposing the spacecraft to the magnetosheath for a fraction $\theta_c / \pi$ of its 24-hour day.
+
+<Equation id="eqn:magnetosphere-bow-shock-5" number="5" caption="Dynamic pressure required to compress the magnetopause to geosynchronous orbit (6.61 R_E) and the dayside exposure half-angle θ_c on the Shue surface." latex="P_{\mathrm{GEO}} = \frac{(2 B_0)^2}{2 \mu_0 (r_{\mathrm{GEO}} / R_E)^6} = 18.56\,\mathrm{nPa}, \qquad \cos\theta_c = 2\left(\frac{r_{\mathrm{mp}}}{r_{\mathrm{GEO}}}\right)^{1/\alpha} - 1">
+
+$$
+P_{\mathrm{GEO}} = \frac{(2 B_0)^2}{2 \mu_0 (r_{\mathrm{GEO}} / R_E)^6} = 18.56\,\mathrm{nPa}, \qquad \cos\theta_c = 2\left(\frac{r_{\mathrm{mp}}}{r_{\mathrm{GEO}}}\right)^{1/\alpha} - 1
+$$
+
+</Equation>
+
+Open the Lab below on the stop **Subsolar noon (12:00 LT)** with the **Quiet sun (entry)** preset. Read the first and fourth readouts: $r_{\mathrm{mp}} = 9.56\,R_E$, $r_{\mathrm{bs}} = 12.53\,R_E$, and the white spacecraft sits shielded $+2.95\,R_E$ inside the cyan bullet. Now drag **Solar-wind speed $v_{\mathrm{sw}}$** all the way to $1{,}400\,\mathrm{km/s}$ while leaving density at $6\,\mathrm{cm}^{-3}$. Past $1{,}360\,\mathrm{km/s}$ ($18.56\,\mathrm{nPa}$), the cyan nose crosses the amber ring. At $1{,}400\,\mathrm{km/s}$ ram pressure hits $19.67\,\mathrm{nPa}$, $r_{\mathrm{mp}}$ drops to $6.55\,R_E$, and the spacecraft spends $1.9\,\mathrm{h/orbit}$ exposed outside the magnetopause.
+
+<SpatialLab slug="magnetosphere-bow-shock" />
+
+Next test the remaining presets. **Slow rarefied wind** ($300\,\mathrm{km/s}$, $2\,\mathrm{cm}^{-3}$, $0.30\,\mathrm{nPa}$) inflates the cavity to $r_{\mathrm{mp}} = 13.14\,R_E$ and the bow shock to $18.36\,R_E$. **Moderate geomagnetic storm** ($750\,\mathrm{km/s}$, $15\,\mathrm{cm}^{-3}$, $B_z = -15\,\mathrm{nT}$, $14.11\,\mathrm{nPa}$) compresses the nose to $6.92\,R_E$ ($+0.31\,R_E$ margin at noon) while flaring the tail to $\alpha = 0.729$. Choose **Severe CME (inside GEO)** ($1{,}200\,\mathrm{km/s}$, $40\,\mathrm{cm}^{-3}$, $B_z = -15\,\mathrm{nT}$) to push ram pressure to $96.34\,\mathrm{nPa}$, crushing $r_{\mathrm{mp}}$ to $5.02\,R_E$, driving $B_{\mathrm{mp}}$ to $492.1\,\mathrm{nT}$ and $K_{\mathrm{CF}}$ to $391.6\,\mathrm{mA/m}$, and pulling the violet bow shock down to $6.67\,R_E$, barely $0.06\,R_E$ outside GEO at noon.
+
+![Severe CME 3D magnetosphere at 1200 km/s, 40 cm^-3 and B_z = -15 nT: cyan magnetopause crushed to 5.02 R_E with the rose dayside GEO breach arc exposed for 8.9 h/orbit and the violet bow shock at 6.67 R_E.](./cme-geo-breach.webp)
+
+Scrub the timeline from **Subsolar noon (12:00 LT)** backward to **Dawn (06:00 LT)** and **Midnight (00:00 LT)** while keeping **Severe CME (inside GEO)** active. At noon the spacecraft sits $-1.59\,R_E$ outside the magnetopause on the glowing rose breach arc, yet by dawn the flared Shue flank widens to $8.51\,R_E$ and wraps back around the satellite. Geosynchronous magnetopause crossings are strictly a dayside hazard, spanning roughly 07:33 LT to 16:27 LT ($8.9\,\mathrm{h/orbit}$) in this extreme storm.
+
+<PullQuote>
+Earth's inverse-sixth-power field makes the magnetopause hard to move by half. Moving it by half is still enough to leave geosynchronous satellites outside the shield for nearly nine hours a day.
+</PullQuote>
+
+<Callout type="warning">
+Operational hazard at GEO. Spacecraft crossing the dayside magnetopause lose the predictable northward geomagnetic field used by magnetic torquers and enter dense, turbulent magnetosheath plasma carrying southward interplanetary field. Strong differential surface charging and energetic-particle upsets peak during these crossings, as recorded during the March 1989 and October 2003 Halloween storms.
+</Callout>
+
+## What the model leaves out
+
+Ideal Chapman-Ferraro balance assumes a flat conducting wall ($2 B_0$) and specular normal reflection ($k = 1$). A self-consistent curved three-dimensional cavity raises the subsolar compression factor from $2.0$ to $2.44$ (Mead and Beard, 1964), while hypersonic gas-dynamic flow around a blunt obstacle reduces the stagnation pressure factor from $1.0$ to $K \approx 0.88$ for $\gamma = 5/3$. Put both corrections into the sixth root: $(2.44 / 2)^{1/3} \times 0.88^{-1/6} = 1.0915$, shifting $r_{\mathrm{mp}}$ upward by only $9.1\%$. The same sixth root that resists solar gusts also forgives simplified nose coefficients.
+
+What ideal pressure balance misses is magnetic reconnection. Under sustained southward $B_z$, interplanetary field lines merge with dayside flux and peel magnetic shells into the tail. The Shue et al. (1998) empirical fit includes dayside erosion directly: quiet standoff matches closely ($10.89\,R_E$ at $1.34\,\mathrm{nPa}$), while storm fields ($B_z = -15\,\mathrm{nT}$) erode the nose an extra $0.5$ to $1\,R_E$ inward. The Lab's $B_z$ toggle drives Shue's flaring $\alpha(P_{\mathrm{dyn}}, B_z)$ and fast Mach shift while keeping pure sixth-root balance visible at the nose.
+
+Several smaller approximations remain. Roughly $4\%$ solar-wind helium by number adds $16\%$ to mass density, shifting $r_{\mathrm{mp}}$ inward by $2.5\%$, and Earth's $11^\circ$ dipole tilt rocks the polar cusps across the day and year. The three-dimensional field lines in the Lab trace a divergence-free Earth dipole, image dipole and six-filament tail ribbon clipped to the Shue surface, rather than a full resistive MHD simulation, and kinetic foreshock waves upstream of the shock are omitted.
+
+<Callout type="info">
+Sign conventions. All vectors live in right-handed GSM coordinates ($+X$ sunward, $+Y$ duskward, $+Z$ northward) with Earth's dipole moment along $-Z$ so the equatorial surface field points along $+Z$. The Lab maps GSM to world space by a proper rotation of determinant $+1$, preserving anticlockwise prograde GEO motion viewed from above the North Pole.
+</Callout>
+
+## Reading further
+
+- [Open the standalone Lab](/lab/magnetosphere-bow-shock/)
+- Sydney Chapman and Vincenzo Ferraro, "A new theory of magnetic storms", *Terrestrial Magnetism and Atmospheric Electricity* 36 (1931), pages 77 to 97 and 171 to 186: the original image-dipole cavity calculation.
+- Jih-Hong Shue, Jih-Kwin Chao, Hsieh-Chuan Fu, Christopher Russell, Paul Song, Krishan Khurana and Howard Singer, "A new functional form to study the solar wind control of the magnetopause size and shape", *Journal of Geophysical Research* 102(A5) (1997), pages 9497 to 9511: derivation of the axisymmetric surface and flaring exponent $\alpha(P_{\mathrm{dyn}}, B_z)$.
+- Michael Farris and Christopher Russell, "Determining the standoff distance of the bow shock: Mach number dependence and use of models", *Journal of Geophysical Research* 99(A9) (1994), pages 17681 to 17689: Mach-dependent shock standoff using magnetopause nose curvature.
+- Gilbert Mead and David Beard, "Shape of the geomagnetic field solar wind boundary", *Journal of Geophysical Research* 69(7) (1964), pages 1169 to 1179: self-consistent three-dimensional surface calculation yielding the $2.44\,B_0$ compression factor.
+- Margaret Kivelson and Christopher Russell (editors), *Introduction to Space Physics* (Cambridge University Press, 1995): chapters 6 and 9 on solar-wind shocks, magnetopause balance and magnetospheric dynamics.

@@ -1,0 +1,149 @@
+---
+title: "The floor turns under a pendulum slower than the Earth"
+date: "2026-12-17T00:00:00.000Z"
+description: "A Foucault pendulum precesses at the sine of its latitude, turning 271.1 degrees per sidereal day in Paris and matching the solid angle enclosed by its latitude ring."
+labels: physics,classical-mechanics,coriolis-force,holonomy
+draft: true
+release: false
+heroImage: /blog/the-floor-turns-under-a-pendulum-slower-than-the-earth/hero.webp
+takeaways:
+  - "Only the vertical component of Earth's spin, Omega_E sin(lambda), twists a horizontal pendulum plane, giving a precession period of 23.9345 / |sin(lambda)| hours."
+  - "Paris at 48.85 degrees north turns clockwise through 271.1 degrees per sidereal day (period 31.79 h), Sydney at 33.87 degrees south turns anticlockwise (period 42.95 h), and the equator does not precess."
+  - "Releasing the bob from rest at the rim stamps sharp zero-velocity cusps that miss the centre by 0.431 mm on a 67 metre, 3 metre amplitude Panthéon swing, while a central impulse crosses the origin."
+  - "The daily shortfall from a full 360 degree turn equals the solid angle 2 pi (1 - sin lambda) of the polar cap north of the latitude ring: 1.552 sr (88.9 degrees) for Paris."
+---
+
+A pendulum hangs from a frictionless pivot, so no torque twists its swing plane about the vertical. A tempting guess follows at once: the swing plane stays fixed among the distant stars while the Earth turns beneath it, so the floor should rotate 360° under the bob every 23.93 hours anywhere on Earth. At the North Pole that guess is exact.
+
+Everywhere else it fails. Under the Paris Panthéon dome at 48.85°N, one complete sidereal turn of Earth (23.9345 h) rotates the swing plane only 271.1° clockwise, falling 88.9° short and needing 31.79 h for a full circle. At the equator the drift stops. In Sydney at 33.87°S it flips anticlockwise with period 42.95 h.
+
+Assume rotating-frame mechanics, complex numbers and basic surface geometry. Throughout, a small-angle pendulum swings at fixed latitude $\lambda \in [-90°, +90°]$ on a spherical Earth turning once per sidereal day $T_{\text{sid}} = 86\,164.09\text{ s} = 23.9345\text{ h}$ ($\Omega_E = 7.2921 \times 10^{-5}\text{ rad/s}$) under $g = 9.80665\text{ m/s}^2$. The observable is the floor azimuth $\psi(t)$ measured anticlockwise from local East in right-handed East-North-Up coordinates.
+
+## Only the vertical spin deflects the bob
+
+The naive picture breaks because the pivot rides on a curved Earth. Away from the poles, the local plumb line sweeps out a cone each sidereal day, and gravity pulls the bob back toward that moving vertical so the swing plane must turn with the local tangent plane.
+
+In East-North-Up axes at latitude $\lambda$, Earth's spin $\boldsymbol{\Omega}_E$ has northward component $\Omega_E \cos\lambda$ and vertical component $\Omega_z = \Omega_E \sin\lambda$. Centrifugal acceleration folds into effective plumb-line gravity $\mathbf{g}$, while vertical bob speed $\dot{u}$ is $O(r/L)$ smaller than horizontal speed and drops out at leading order. That leaves horizontal Coriolis acceleration $(2\Omega_z \dot{y},\, -2\Omega_z \dot{x})$ beside $-\omega_0^2(x, y)$ with $\omega_0 = \sqrt{g/L}$. Writing $z(t) = x(t) + i y(t)$ packs both axes into one equation.
+
+<Equation id="eqn:foucault-pendulum-1" number="1" caption="Small-angle complex equation of motion on the horizontal floor z = x + i y, driven by the vertical spin component Ω_z = Ω_E sin λ." latex="\ddot{z} + 2 i \Omega_z \dot{z} + \omega_0^2 z = 0, \qquad \Omega_z = \Omega_E \sin\lambda">
+
+$$
+\ddot{z} + 2 i \Omega_z \dot{z} + \omega_0^2 z = 0, \qquad \Omega_z = \Omega_E \sin\lambda
+$$
+
+</Equation>
+
+Equation (1) solves exactly without dropping $\Omega_z^2$. Substitute $z(t) = e^{-i\Omega_z t}\,w(t)$ to enter a frame turning at $-\Omega_z$ relative to the floor. The first-derivative term cancels identically, leaving an undamped harmonic oscillator $\ddot{w} + \omega^2 w = 0$ at frequency $\omega = \sqrt{\omega_0^2 + \Omega_z^2}$. Matching initial position $z_0$ and velocity $v_0$ yields the exact trajectory.
+
+<Equation id="eqn:foucault-pendulum-2" number="2" caption="Exact analytical solution of equation (1) separating fast oscillation ω from uniform precession −Ω_z." latex="z(t) = e^{-i\Omega_z t}\left[z_0 \cos(\omega t) + \frac{v_0 + i\Omega_z z_0}{\omega}\sin(\omega t)\right], \qquad \omega = \sqrt{\omega_0^2 + \Omega_z^2}">
+
+$$
+z(t) = e^{-i\Omega_z t}\left[z_0 \cos(\omega t) + \frac{v_0 + i\Omega_z z_0}{\omega}\sin(\omega t)\right], \qquad \omega = \sqrt{\omega_0^2 + \Omega_z^2}
+$$
+
+</Equation>
+
+The factor $e^{-i\Omega_z t}$ turns every orbit uniformly at angular velocity $-\Omega_E \sin\lambda$. An independent fourth-order Runge-Kutta integration of the real system matches equation (2) to better than $10^{-8}$ over tens of swings across both hemispheres and both release modes.
+
+![Foucault pendulum at Paris (48.85°N) half a sidereal day after release from rest at the East rim. The violet rosette turns 135.5° clockwise, knocking down 20 of 24 compass pegs while four rose pegs stay upright. On the inset Earth sphere at left, the cyan cap marks the northern solid angle 1.552 sr and the amber arrow tracks parallel transport.](./paris-rosette-and-globe.webp)
+
+<Callout type="info">
+Sign convention and clocks. In East-North-Up coordinates, increasing $\arg(z)$ turns anticlockwise from above, so $e^{-i\Omega_E \sin\lambda\,t}$ rotates clockwise in the north ($\lambda > 0$) and anticlockwise in the south ($\lambda < 0$). One full rotation against the stars is a sidereal day of 23.9345 h, nearly four minutes shorter than a 24.0000 h solar day.
+</Callout>
+
+## Sine of latitude sets the clock
+
+The hourly clockwise drift rate, the sidereal-day turn and the full 360° Foucault period all scale directly with $\sin\lambda$.
+
+<Equation id="eqn:foucault-pendulum-3" number="3" caption="Clockwise precession rate, sidereal-day azimuth turn and full Foucault period T_p at latitude λ." latex="\Omega_{\mathrm{cw}} = \frac{360°}{T_{\mathrm{sid}}}\sin\lambda \approx 15.041°/\mathrm{h}\cdot\sin\lambda, \qquad \Delta\psi_{\mathrm{day}} = -360°\sin\lambda, \qquad T_p = \frac{23.9345\text{ h}}{|\sin\lambda|}">
+
+$$
+\Omega_{\mathrm{cw}} = \frac{360°}{T_{\mathrm{sid}}}\sin\lambda \approx 15.041°/\mathrm{h}\cdot\sin\lambda, \qquad \Delta\psi_{\mathrm{day}} = -360°\sin\lambda, \qquad T_p = \frac{23.9345\text{ h}}{|\sin\lambda|}
+$$
+
+</Equation>
+
+Four latitudes span equation (3). At the North Pole ($\lambda = 90°$), $\sin\lambda = 1$, giving $15.04°/\text{h}$ clockwise, $-360.0°$ per day and $T_p = 23.93\text{ h}$. At Paris ($48.85°\text{N}$), $\sin\lambda = 0.7530$, giving $11.33°/\text{h}$ clockwise, $271.1°$ per day and $T_p = 31.79\text{ h}$. At $30°\text{N}$, $\sin\lambda = 1/2$, stretching $T_p$ to two sidereal days ($47.87\text{ h}$).
+
+At the equator ($\lambda = 0°$), Earth's spin lies flat on the floor and $T_p$ diverges with zero drift. In Sydney ($-33.87°$), $\sin\lambda = -0.5573$: the drift flips anticlockwise at $8.38°/\text{h}$, sweeping $+200.6°$ per day with period $42.95\text{ h}$ (signed $-42.95\text{ h}$).
+
+![Linked plate comparing clockwise precession rate 15.04 sin λ (teal) and period T_p (dashed blue) across latitude, marking Sydney (42.9 h), Equator (infinite), Paris (31.8 h) and Pole (23.9 h), above a 12-hour Paris rosette contrasting copper cusps against teal loops.](./latitude-rate-and-rosette.svg)
+
+Open the Lab on **Half sidereal day (12.0 h)** under **Paris Panthéon (48.85°N)**. The readouts report `31.79 h clockwise (+11.33°/h)` and `135.5° CW at 11.97 h (271.1°/day)`, with 20 of 24 compass pegs knocked flat. Drag latitude to `90°` to drop the period from `31.79 h` to `23.93 h` as every peg falls. Test **Sydney (33.87°S, anticlockwise)** (`42.95 h anticlockwise`, `100.3° CCW`) and **Equator (0°, no precession)** (`unbounded`, `0.00°/h`), where only the East and West pegs fall.
+
+<SpatialLab slug="foucault-pendulum" />
+
+## Cusps at the rim or loops through the centre
+
+Does a Foucault pendulum actually cross the exact centre of the dial on every swing? The answer depends on how you start it, and two conserved quantities explain why. Because the Coriolis force stays orthogonal to velocity, it does zero work and the rotating-frame energy $E = \frac{1}{2}|\dot{z}|^2 + \frac{1}{2}\omega_0^2 |z|^2$ stays constant. In the co-precessing frame $w = e^{i\Omega_z t}z$, the restoring force is central, so the inertial vertical angular momentum $L_{\text{in}} = (x\dot{y} - y\dot{x}) + \Omega_z |z|^2$ is conserved too.
+
+Compare two starts reaching the same outer radius $A_0$: releasing from rest at the East rim ($z_0 = A_0$, $v_0 = 0$) versus kicking eastward from the centre ($z_0 = 0$, $v_0 = \omega A_0$).
+
+<Equation id="eqn:foucault-pendulum-4" number="4" caption="Exact trajectories for Rest at rim (zero-velocity outer cusps that miss the centre) and Impulse at centre (smooth outer loops that cross the origin every half-swing)." latex="\begin{aligned} z_{\mathrm{cusp}}(t) &= A_0\,e^{-i\Omega_z t}\!\left(\cos\omega t + i\frac{\Omega_z}{\omega}\sin\omega t\right), & L_{\mathrm{in}} &= +\Omega_z A_0^2 \\ z_{\mathrm{loop}}(t) &= A_0\,e^{-i\Omega_z t}\sin\omega t, & L_{\mathrm{in}} &= 0 \end{aligned}">
+
+$$
+\begin{aligned}
+z_{\mathrm{cusp}}(t) &= A_0\,e^{-i\Omega_z t}\!\left(\cos\omega t + i\frac{\Omega_z}{\omega}\sin\omega t\right), & L_{\mathrm{in}} &= +\Omega_z A_0^2 \\
+z_{\mathrm{loop}}(t) &= A_0\,e^{-i\Omega_z t}\sin\omega t, & L_{\mathrm{in}} &= 0
+\end{aligned}
+$$
+
+</Equation>
+
+When released from rest in the room, the bob inherits a sideways velocity from the turning floor, fixing $L_{\text{in}} = +\Omega_z A_0^2 \neq 0$. It can never reach $z = 0$: at each midpoint $\omega t = (k + \tfrac{1}{2})\pi$ it misses the centre by $b = A_0 |\Omega_z|/\omega$, while at every outer turn $\omega t = k\pi$ its velocity $\dot{z}_{\text{cusp}} = -A_0 (\omega_0^2/\omega) e^{-i\Omega_z t}\sin(\omega t)$ drops to zero, stamping a sharp cusp. On Foucault's 67 metre Panthéon pendulum ($\omega_0 = 0.3826\text{ rad/s}$, period $16.42\text{ s}$) at amplitude $3\text{ metres}$, that miss is $b = 0.431\text{ mm}$.
+
+A kick from the centre sets $L_{\text{in}} = 0$, so $w(t) = A_0 \sin(\omega t)$ traces a straight diameter through the exact origin every half-swing. Conservation of $L_{\text{in}} = 0$ then forces $L_{\text{lab}} = -\Omega_z |z|^2$. At the outer rim $|z| = A_0$, the bob retains tangential speed $A_0 |\Omega_z|$, rounding each turning point into a smooth elliptical loop.
+
+![Top-down view of the Paris pendulum under the Impulse at centre preset at 11.97 h. Every violet petal threads through the white centre dot and rounds the rim smoothly, while the inset Earth view shows the amber parallel-transported arrow turning clockwise around the latitude ring.](./impulse-loops-top.webp)
+
+Switch between **Paris Panthéon (48.85°N)** and **Impulse at centre (Paris)** in the Lab. At visual spin ratio $\Omega_{\text{vis}}/\omega_0 = 0.14$, the fourth readout flips from `cusps · miss 0.105 A · rim speed 0.000 v₀` to `loops · miss 0.000 A · rim speed 0.105 v₀`, and the plate inset overlays both trajectories directly.
+
+<Callout type="warning">
+Why Foucault burned a cotton thread. A finite-amplitude spherical pendulum also suffers Airy precession: an elliptical orbit of semi-axes $a$ and $b$ rotates its own major axis at $\Omega_{\text{Airy}} = \frac{3}{8}\omega_0 a b / L^2$. On a 67 metre wire ($a = 3\text{ metres}$), a release nudge giving $b = 2.5\text{ mm}$ creates an Airy drift comparable to Earth's entire Coriolis rate ($5.49 \times 10^{-5}\text{ rad/s}$). Burning a cotton thread once the bob settled kept initial sideways speed close enough to zero that Earth's spin stood alone.
+</Callout>
+
+## Why the missing angle is a solid angle
+
+Over one sidereal day the pivot rides once eastward around the circle of latitude $\lambda$ on Earth's surface. Because gravity stays aligned with the local normal and exerts no vertical twist, the swing unit vector $\mathbf{u}(\phi) = \cos\psi\,\hat{\mathbf{e}}_E + \sin\psi\,\hat{\mathbf{e}}_N$ undergoes Levi-Civita parallel transport around that ring. Differentiating the local East-North basis along longitude $\phi$ and projecting onto the tangent plane gives $d\psi/d\phi = -\sin\lambda$, recovering $-\Omega_E \sin\lambda$ without writing a Coriolis force.
+
+Apply the Gauss-Bonnet theorem to the northern spherical cap $D_\lambda$ bounded by the latitude circle on the unit sphere (Gaussian curvature $K = 1$). Its boundary has total geodesic curvature $\oint \kappa_g\,ds = 2\pi\sin\lambda$, and its area is the solid angle $\Omega_N(\lambda) = 2\pi(1 - \sin\lambda)$. They add to $2\pi$.
+
+<Equation id="eqn:foucault-pendulum-5" number="5" caption="Gauss-Bonnet holonomy connecting the sidereal-day swing turn Δψ_day to the solid angle Ω_N enclosed north of latitude λ." latex="\Delta\psi_{\mathrm{day}} = -2\pi\sin\lambda = \Omega_N(\lambda) - 2\pi \equiv \Omega_N(\lambda) \pmod{2\pi}, \qquad \Omega_N(\lambda) = 2\pi(1 - \sin\lambda)">
+
+$$
+\Delta\psi_{\mathrm{day}} = -2\pi\sin\lambda = \Omega_N(\lambda) - 2\pi \equiv \Omega_N(\lambda) \pmod{2\pi}, \qquad \Omega_N(\lambda) = 2\pi(1 - \sin\lambda)
+$$
+
+</Equation>
+
+Rest a paper cone tangent to the globe along latitude $\lambda$. It shares the sphere's tangent planes around that circle and unrolls flat into a sector of angular width $2\pi\sin\lambda$, missing a wedge of angle $2\pi(1 - \sin\lambda)$. Slide an arrow around the flat paper without turning it, then glue the seam back together: relative to local East, the arrow comes home short of 360° by that exact missing wedge.
+
+<PullQuote>
+After one sidereal turn of the Earth, a pendulum in Paris falls 88.9° short of a full rotation because the spherical cap north of Paris subtends 1.552 steradians.
+</PullQuote>
+
+Check the Lab stop **One sidereal day (23.9 h)**. At the North Pole, $\Omega_N = 0\text{ sr}$ ($0.0°$ gap) and the plane turns a full $360.0°$. At Paris ($48.85°\text{N}$), the cyan cap on the inset Earth covers $1.552\text{ sr}$ ($88.9°$), leaving $360.0° - 88.9° = 271.1°$ clockwise. At the equator, the cap is a full hemisphere ($2\pi = 6.283\text{ sr}$): the equator is a geodesic, so parallel transport leaves the arrow unchanged. In Sydney ($-33.87°$), $\Omega_N = 9.785\text{ sr}$ ($560.6° \equiv +200.6° \bmod 360°$), and the southern cap subtends $2.782\text{ sr}$ ($159.4°$), matching Sydney's $159.4°$ shortfall from a full anticlockwise turn.
+
+<Callout type="thinking">
+Same holonomy, different loop. In [a loop on a sphere can turn an arrow](/blog/a-loop-on-a-sphere-turns-an-arrow/), an arrow carried around a spherical triangle turns by the triangle's solid angle. A Foucault pendulum runs that exact parallel-transport experiment continuously along a latitude circle, giving a classical prototype of Hannay's geometric angle.
+</Callout>
+
+## What the model leaves out
+
+The Lab plots equation (1) exactly with an exaggerated visual rotation ratio $\Omega_{\text{vis}}/\omega_0$ (0.04 to 0.24, default 0.14) so petals, cusps and central misses stay legible inside one sidereal day. Scaling pendulum time as $\tau = 2\pi u / \varepsilon$ keeps the cumulative turn $-360°\,u\sin\lambda$ and all Earth periods exact, whereas the real Panthéon ratio $1.435 \times 10^{-4}$ packs over 5,200 swings into one day.
+
+Real installations also face Airy finite-amplitude drift (tamed with long wires and Charron rings), air drag, electromagnetic drive collars, clamp anisotropy that splits the normal modes, and the vertical Coriolis term $-2\Omega_E \cos\lambda\,\dot{x}$ that shifts east-west swing times by parts in $10^9$ without changing precession.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/foucault-pendulum/)
+
+- Léon Foucault, "Démonstration physique du mouvement de rotation de la Terre au moyen du pendule", *Comptes rendus de l'Académie des sciences* 32 (1851), pages 135 to 138.
+
+- John Taylor, *Classical Mechanics* (University Science Books, 2005), section 9.9.
+
+- Herbert Goldstein, Charles Poole and John Safko, *Classical Mechanics* (3rd edition, Addison-Wesley, 2002), section 4.10.
+
+- John Hart, Raymond Miller and Robert Mills, "A simple geometric model for visualizing the motion of a Foucault pendulum", *American Journal of Physics* 55 (1987), pages 67 to 70.
+
+- John Oprea, "Geometry and the Foucault Pendulum", *The American Mathematical Monthly* 102 (1995), pages 515 to 522.

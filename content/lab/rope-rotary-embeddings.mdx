@@ -1,0 +1,11 @@
+## Spin pairs, lock relative angles
+
+Three coaxial cylinders trace bands $i = 0$ (amber), $i = 10$ (cyan) and $i = 24$ (violet) in a 64-dimensional head. The white slice marks the rotated query $R_m q$ at token $m$, and the rose slice marks the key $R_n k$ at $n = m + \Delta$. At **Shifted +16 tok** with **Standard RoPE (b = 10k)**, the kernel reads $+0.6054$ with shift drift below $10^{-13}$. Press play or move **Global token shift s** up to 64 tokens. Every vector spins around its cylinder, while the coaxial end-cap keeps all three relative wedges locked and $K(16)$ stays fixed.
+
+Switch to **Coincident tokens (Δ = 0)** to check the limiting case where $K(0)$ reaches $+1.0000$. Select **Long-context ABF (b = 500k)** at $\Delta = 128$ to lift $K(128)$ from $+0.2839$ to $+0.5934$ and stretch $\lambda_{31}$ to 2.08 million tokens. Try **Small-base aliasing (b = 316)** to see the slow band wrap early and push $K(128)$ down to $+0.1728$.
+
+## What the plate shows
+
+The top chart plots $K(\Delta)$ and the Abel decay envelope across 0 to 128 tokens against a dashed $b = 10{,}000$ reference. Below it, three phase clocks show exact relative angles $\Delta\theta_i$ for bands $i = 0$, $10$ and $24$. Their hands spin together under global shift while each coloured wedge keeps its width.
+
+The Lab models one aligned 64-dimensional head without learned content phases, causal masking, softmax or YaRN temperature scaling. Source: Su et al., *RoFormer: Enhanced Transformer with Rotary Position Embedding* (2021).

@@ -1,0 +1,11 @@
+## Bend a catenoid into a helicoid
+
+This Lab bends a cut catenoid patch into a right-handed helicoid through the Bonnet isometric family. At **Mid-bend Bonnet (45°)** and **Waist (v = 0)**, Gaussian curvature reads $K = -1.0000$ with $H = 0.0000$. Principal curvatures stay at $\pm 1.0000$ while the amber and rose axes turn $22.5^\circ$ off the blue coordinate grid.
+
+Drag **Bonnet bending angle α** from $0^\circ$ (**Pure catenoid (0°)**) to $90^\circ$ (**Pure helicoid (90°)**). The white waist unwinds from a unit circle into the vertical axis. The violet meridian flattens into a straight spoke. Coordinate curvatures $k_u, k_v$ drop to $0.0000$ while twist climbs to $+1.0000$ and the principal axes turn $45.0^\circ$. Meanwhile $K$ holds at $-1.0000$ and the lime geodesic keeps exact length $3.7205$. Click **Mid-flank** ($v = 0.65$, $K = -0.4539$) or **Upper rim** ($v = 1.20$, $K = -0.0930$) to watch curvature decay away from the waist.
+
+## What the plate measures
+
+The top graph plots principal curvatures $\pm\operatorname{sech}^2 v$ and Gaussian curvature $K = -\operatorname{sech}^4 v$ across $v$. Neither curve depends on $\alpha$, so changing the bend angle leaves the top curves untouched while moving the lower marker.
+
+The bottom graph tracks relative geodesic arc-length error across $\alpha$ from $0^\circ$ to $90^\circ$. Direct 3D speed quadrature holds drift below $10^{-12}$, whereas 32-chord polygons drift up to $2.65 \times 10^{-4}$ as extrinsic bending shifts. Choose **Waist circle to axis (ψ₀ = 0°)** to watch the 32-chord error fall from $1.61 \times 10^{-3}$ to machine precision at $90^\circ$. The model covers one cut patch ($u \in [-\pi, \pi]$, $v_{\max} \le 1.4$) and omits soap-film stability or self-intersection beyond $90^\circ$.

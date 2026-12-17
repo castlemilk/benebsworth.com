@@ -1,0 +1,11 @@
+## Follow the score backward through time
+
+Vertical height tracks diffusion time $t$, from isotropic noise at the top ($t = 1$) to sharp data modes at the bottom ($t = 0$). Eighteen deterministic RK4 paths start evenly around the median radius $\sqrt{2 \ln 2} \approx 1.177$ of $\mathcal{N}(0, I_2)$. Alternating amber and cyan strands straddle each dashed Voronoi ray and peel into separate rose modes of width $\sigma_0 = 0.25$.
+
+The Lab opens at **Active score split (t = 0.30)** under **Exact probability flow (default)**. At this slice, $\log\text{SNR}$ reads $+0.496$ nats and the mean score norm reads $1.187$. Terminal $t = 0$ samples land within mean distance $0.216$ with zero density error ($\Delta \log p = 0.0000$). Drag **Mode separation radius R₀** to `2.2` to lift the split time $t^*$ from $0.372$ to $0.485$ and boost the score norm to $1.329$. Pick **Naive reverse drift (w = 2.0)** to see the doubled score choke the cloud to radius $0.264$ ($\Delta \log p = 4.06$ nats). Compare **Tight modes, late split (R₀ = 0.5)** and **Four-mode ring (K = 4)** to test unimodal delay and universal $t^*$.
+
+## What the plate shows
+
+The upper plot tracks schedule $\log\text{SNR}$ (teal) and mean score norm $\overline{\|s_t\|}$ (copper) across $t \in [0, 1]$. A rose dashed line marks the exact split time $t^*$, and a violet line marks the active slice. Below it, the square cross-section plots $1\sigma(t)$ rings, mode centres, exact violet score vectors $s_t(x)$ and all 18 active beads.
+
+This model solves a 2D symmetric mixture with an exact score and fixed linear VP schedule ($\beta_{\min} = 0.1$, $\beta_{\max} = 10.0$). Real neural diffusion models learn approximate scores in high dimensions and often add stochastic corrector steps. Source: Song et al., "Score-Based Generative Modeling through Stochastic Differential Equations" (ICLR 2021).

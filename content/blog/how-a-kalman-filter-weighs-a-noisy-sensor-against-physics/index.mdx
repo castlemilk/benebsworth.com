@@ -1,0 +1,145 @@
+---
+title: "How a Kalman filter weighs a noisy sensor against physics"
+date: "2026-12-17T00:00:00.000Z"
+description: "A position-only sensor tracks velocity too, because kinematic shear tilts the covariance ellipse before every measurement pinches it toward the Riccati fixed point."
+labels: electrical engineering,estimation-theory,kalman-filter,control-theory
+draft: true
+release: false
+heroImage: /blog/how-a-kalman-filter-weighs-a-noisy-sensor-against-physics/hero.webp
+takeaways:
+  - "At Δt = 1 s, σ_z = 0.8 m and q = 0.2 m²/s³, the Kalman filter reaches steady-state σ_p = 0.646 m and σ_v = 0.544 m/s, less than half the 1.160 m/s error of two-point differencing."
+  - "A position-only sensor corrects velocity solely through the off-diagonal covariance P_pv created when constant-velocity kinematics shear the 2-sigma ellipse diagonally."
+  - "Every update satisfies P_{11} = R K_p and converges to an exact closed-form discrete algebraic Riccati fixed point set solely by q Δt³/R."
+  - "Across a 5-step blackout, position spread balloons cubically from 0.646 m to 4.274 m, then one reading at K_p = 0.978 collapses it back to 0.791 m."
+---
+
+Suppose you track an object along a line with a position sensor that reports one noisy metre-scale reading every second ($\sigma_z = 0.8\text{ m}$, $\Delta t = 1\text{ s}$) and no speedometer. A natural first guess is to take raw readings for position and difference consecutive readings for velocity, $(z_k - z_{k-1})/\Delta t$. Two independent measurement errors add in quadrature, and random acceleration during the step adds a lag variance $q\Delta t/3$. At acceleration spectral density $q = 0.2\text{ m}^2/\text{s}^3$, that two-point difference carries an RMS velocity error of $\sqrt{2\sigma_z^2/\Delta t^2 + q\Delta t/3} = 1.160\text{ m/s}$.
+
+A second naive shortcut fails even worse: track position variance and velocity variance separately while ignoring their cross-covariance $P_{pv}$. Because the sensor measures only position, zeroing $P_{pv}$ fixes the velocity gain at zero forever. Velocity spread then climbs like a random walk to $2.408\text{ m/s}$ by step 24 and diverges without bound. Using the same position-only stream, the exact constant-velocity Kalman filter locks onto $\sigma_p = 0.646\text{ m}$ (strictly beating the $0.8\text{ m}$ sensor) and $\sigma_v = 0.544\text{ m/s}$, under half the finite-difference error.
+
+Assume familiarity with $2\times 2$ matrices, covariances and Gaussian distributions. Throughout, $\Delta t = 1\text{ s}$ across 24 steps from prior $\hat{x}_{0|0} = [0, 0]^T$ and $P_{0|0} = \operatorname{diag}(2.0\text{ m}^2, 1.0\text{ m}^2/\text{s}^2)$, driven by one fixed deterministic noise sequence as controls vary. The observables are the $2\sigma$ covariance ellipse in $(p, v)$ space, its marginal spreads $\sigma_p$ and $\sigma_v$, and the Kalman gains $K_p$ and $K_v$.
+
+## Kinematics shears the uncertainty ellipse
+
+Write the state at step $k$ as $x_k = [p_k, v_k]^T$, with position $p_k$ in metres and velocity $v_k$ in $\text{m/s}$. Between samples, constant-velocity motion is perturbed by continuous white-noise acceleration of spectral density $q$ in $\text{m}^2/\text{s}^3$. Integrating $\dot{p} = v$ and $\dot{v} = a(t)$ over $\Delta t$ yields the exact discrete-time linear Gaussian model.
+
+<Equation id="eqn:kalman-covariance-1" number="1" caption="Discrete-time constant-velocity dynamics and position-only measurement model with white-acceleration covariance Q." latex="\begin{aligned} x_k &= F x_{k-1} + w_k, \qquad F = \begin{bmatrix} 1 & \Delta t \\ 0 & 1 \end{bmatrix}, \qquad Q = q \begin{bmatrix} \Delta t^3/3 & \Delta t^2/2 \\ \Delta t^2/2 & \Delta t \end{bmatrix}, \\ z_k &= H x_k + \nu_k, \qquad H = \begin{bmatrix} 1 & 0 \end{bmatrix}, \qquad \nu_k \sim \mathcal{N}(0, R), \quad R = \sigma_z^2 \end{aligned}">
+
+$$
+\begin{aligned}
+x_k &= F x_{k-1} + w_k, \qquad F = \begin{bmatrix} 1 & \Delta t \\ 0 & 1 \end{bmatrix}, \qquad Q = q \begin{bmatrix} \Delta t^3/3 & \Delta t^2/2 \\ \Delta t^2/2 & \Delta t \end{bmatrix}, \\
+z_k &= H x_k + \nu_k, \qquad H = \begin{bmatrix} 1 & 0 \end{bmatrix}, \qquad \nu_k \sim \mathcal{N}(0, R), \quad R = \sigma_z^2
+\end{aligned}
+$$
+
+</Equation>
+
+Because the same acceleration kick shifts velocity by $\Delta v$ and integrates into position by roughly $\frac{1}{2}\Delta t\,\Delta v$, the process covariance $Q$ is correlated and strictly positive definite ($\det Q = q^2\Delta t^4/12 > 0$). During prediction, the mean advances by $\hat{x}_{k|k-1} = F\hat{x}_{k-1|k-1}$ and the covariance evolves by the Lyapunov step.
+
+<Equation id="eqn:kalman-covariance-2" number="2" caption="Exact covariance prediction. Since det(F) = 1, F P F^T shears the (p, v) ellipse at constant area before Q inflates it." latex="P_{k|k-1} = F P_{k-1|k-1} F^T + Q = \begin{bmatrix} P_{11} + 2\Delta t\, P_{12} + \Delta t^2 P_{22} & P_{12} + \Delta t\, P_{22} \\ P_{12} + \Delta t\, P_{22} & P_{22} \end{bmatrix} + Q">
+
+$$
+P_{k|k-1} = F P_{k-1|k-1} F^T + Q = \begin{bmatrix} P_{11} + 2\Delta t\, P_{12} + \Delta t^2 P_{22} & P_{12} + \Delta t\, P_{22} \\ P_{12} + \Delta t\, P_{22} & P_{22} \end{bmatrix} + Q
+$$
+
+</Equation>
+
+Equation (2) holds the geometric engine of the filter. Even from a diagonal prior $P_{0|0}$, unit determinant $\det F = 1$ means $F P F^T$ preserves ellipse area while shearing it horizontally toward $+p$ for positive $v$ and $-p$ for negative $v$. Faster trajectories reach larger positions, creating positive correlation $P^-_{12} = P_{12} + \Delta t\,P_{22} + q\Delta t^2/2 > 0$. At default settings ($q = 0.2\text{ m}^2/\text{s}^3$, $\sigma_z = 0.8\text{ m}$), that shear drives steady-state predicted correlation to $\rho^-_{pv} = +0.786$.
+
+<Callout type="thinking">
+Why a diagonal approximation fails. In equation (3), the velocity gain is $K_v = P^-_{12}/(P^-_{11} + R)$. Discard $P_{12}$ and $K_v$ stays zero at every step. Velocity then receives zero feedback, so $P_{22}$ grows by $q\Delta t$ per second: $\sigma_v$ reaches $2.408\text{ m/s}$ by step 24 and exceeds $4.5\text{ m/s}$ by step 100. Ellipse tilt is how a position sensor observes velocity.
+</Callout>
+
+## Slicing a tilted ellipse pinches both axes
+
+When reading $z_k$ arrives, the innovation $y_k = z_k - \hat{p}_{k|k-1}$ has total variance $S_k = P^-_{11} + R$. Choosing $K_k$ to minimise the posterior mean-squared error $\operatorname{tr}(P_{k|k})$ gives the exact Kalman update.
+
+<Equation id="eqn:kalman-covariance-3" number="3" caption="Optimal gain, Joseph stabilised posterior covariance, and equivalent information update showing precision grows solely in position." latex="\begin{aligned} K_k &= \frac{1}{P^-_{11} + R}\begin{bmatrix} P^-_{11} \\ P^-_{12} \end{bmatrix}, \qquad \hat{x}_{k|k} = \hat{x}_{k|k-1} + K_k(z_k - \hat{p}_{k|k-1}), \\ P_{k|k} &= (I - K_k H) P_{k|k-1} (I - K_k H)^T + K_k R K_k^T, \qquad P_{k|k}^{-1} = P_{k|k-1}^{-1} + \begin{bmatrix} 1/R & 0 \\ 0 & 0 \end{bmatrix} \end{aligned}">
+
+$$
+\begin{aligned}
+K_k &= \frac{1}{P^-_{11} + R}\begin{bmatrix} P^-_{11} \\ P^-_{12} \end{bmatrix}, \qquad \hat{x}_{k|k} = \hat{x}_{k|k-1} + K_k(z_k - \hat{p}_{k|k-1}), \\
+P_{k|k} &= (I - K_k H) P_{k|k-1} (I - K_k H)^T + K_k R K_k^T, \qquad P_{k|k}^{-1} = P_{k|k-1}^{-1} + \begin{bmatrix} 1/R & 0 \\ 0 & 0 \end{bmatrix}
+\end{aligned}
+$$
+
+</Equation>
+
+The information form on the right makes the geometry unmistakable. Measurement $z_k$ adds precision $1/R$ solely to the $(1, 1)$ entry, defining a constraint line $p = z_k$ parallel to the velocity axis. Because $F$ already tilted the predicted $2\sigma$ ellipse diagonally, cutting a slab around $p = z_k$ clips both ends of the blade and pinches $\sigma_p$ and $\sigma_v$ together.
+
+![Three-dimensional spacetime covariance tube across 24 one-second steps at sensor noise 0.8 m and process noise 0.2 m²/s³. Translucent amber ellipses shear diagonally and widen during each predict step, then cyan collars pinch inward around every rose position reading while tracking the white true path.](./spacetime-covariance-tube.webp)
+
+Two exact identities follow from equation (3) on every update: $P_{k|k,11} = R K_{p,k}$ and $P_{k|k,12} = R K_{v,k}$. Since $0 < K_{p,k} < 1$, posterior position spread $\sigma_p = \sigma_z\sqrt{K_p}$ stays strictly below raw sensor noise $\sigma_z$. At default settings, every steady-state cycle flares to $\sigma_p^- = 1.096\text{ m}$ and pinches by $41\%$ down to $\sigma_p = 0.646\text{ m}$, with $K_p = 0.653$ and $K_v = 0.329\text{ s}^{-1}$.
+
+Open the Lab below on **Riccati steady state (k = 24)** with **Balanced filter (default)** active. Check the readouts: $K_p = 0.653$, $K_v = 0.329\text{ s}^{-1}$, $\sigma_p$ pinching from $1.096$ to $0.646\text{ m}$, $\sigma_v = 0.544\text{ m/s}$ with $\rho_{pv} = +0.600$, and run RMS error $0.586\text{ m}$ against raw RMS $0.753\text{ m}$. Press **Play** to watch the active slice shear amber and pinch cyan against each rose constraint line, then toggle **Front view** for the $\pm 2\sigma_p$ sawtooth and **Top view** for the velocity jumps.
+
+<SpatialLab slug="kalman-covariance" />
+
+## One dimensionless ratio fixes the Riccati steady state
+
+Iterating predict and update drives $P_{k|k-1}$ to the unique positive-definite fixed point $P^-_\infty$ of the discrete algebraic Riccati equation (DARE). Scaling $P^-_\infty$ by $R$ and $\Delta t$ collapses $(q, \sigma_z, \Delta t)$ onto one dimensionless noise ratio $\rho = q\Delta t^3 / R$. Setting $s = \sqrt{P^-_{\infty,11}/R + 1} > 1$ reduces the matrix DARE to a palindromic quartic solvable in closed form.
+
+<Equation id="eqn:kalman-covariance-4" number="4" caption="Discrete algebraic Riccati equation and its exact radical solution for the constant-velocity tracker in terms of ρ = q Δt³ / R." latex="\begin{aligned} P^-_\infty &= F P^-_\infty F^T - F P^-_\infty H^T (H P^-_\infty H^T + R)^{-1} H P^-_\infty F^T + Q, \\ s^4 - \sqrt{\rho}\,s^3 &+ \Bigl(\frac{\rho}{6} - 2\Bigr) s^2 - \sqrt{\rho}\,s + 1 = 0, \qquad u = s + \frac{1}{s} = \frac{\sqrt{\rho} + \sqrt{\rho/3 + 16}}{2}, \\ K_{p,\infty} &= 1 - \frac{1}{s^2}, \qquad K_{v,\infty} = \frac{\sqrt{\rho}}{\Delta t\, s}, \qquad \sigma_{p,\infty} = \sigma_z \sqrt{K_{p,\infty}} \end{aligned}">
+
+$$
+\begin{aligned}
+P^-_\infty &= F P^-_\infty F^T - F P^-_\infty H^T (H P^-_\infty H^T + R)^{-1} H P^-_\infty F^T + Q, \\
+s^4 - \sqrt{\rho}\,s^3 &+ \Bigl(\frac{\rho}{6} - 2\Bigr) s^2 - \sqrt{\rho}\,s + 1 = 0, \qquad u = s + \frac{1}{s} = \frac{\sqrt{\rho} + \sqrt{\rho/3 + 16}}{2}, \\
+K_{p,\infty} &= 1 - \frac{1}{s^2}, \qquad K_{v,\infty} = \frac{\sqrt{\rho}}{\Delta t\, s}, \qquad \sigma_{p,\infty} = \sigma_z \sqrt{K_{p,\infty}}
+\end{aligned}
+$$
+
+</Equation>
+
+This closed form matches 4,000 Riccati iterations to $10^{-12}$ across five decades of $\rho$, and by step $k = 10$ the finite-horizon filter already agrees to four digits. The linked plate places the error trace directly above the exact DARE curves so you can read the trade-off immediately.
+
+![Linked ink-on-paper plate for the default 24-step filter. Top: position error stays inside the teal ±2σ envelope on all 24 steps while copper sawtooth peaks mark predicted uncertainty before each pinch. Bottom: exact DARE curves for K_p (left axis) and σ_∞ (right axis) against log10(q/R), marking the default operating point at q/R = 0.312.](./error-envelope-riccati-plate.svg)
+
+Drag the **Sensor noise** slider to $2.5\text{ m}$ (or pick **Noisy sensor ($\sigma_z = 2.5\text{ m}$)**) to test the physics-dominated regime. Raising $\sigma_z$ by $3.125\times$ drops $q/R$ tenfold to $0.032$, so the Riccati fixed point lowers $K_{p,\infty}$ from $0.653$ to $0.450$ and $K_{v,\infty}$ to $0.133\text{ s}^{-1}$. Posterior spread rises only $2.60\times$ to $\sigma_{p,\infty} = 1.677\text{ m}$, and the 24-step RMS error is $1.233\text{ m}$ against $2.354\text{ m}$ raw scatter, nearly halving sensor noise.
+
+Test the opposite limits to map both ends of the bottom curve. Under **Sharp sensor ($\sigma_z = 0.1\text{ m}$)**, $q/R = 20.0$ pushes $K_{p,\infty} = 0.948$ and $K_{v,\infty} = 1.019\text{ s}^{-1}$, giving $\sigma_{p,\infty} = 0.097\text{ m}$ and $\sigma_{v,\infty} = 0.293\text{ m/s}$. Lowering **Process noise** to $q = 0.01\text{ m}^2/\text{s}^3$ at $\sigma_z = 0.8\text{ m}$ gives $q/R = 0.016$, pulling $K_{p,\infty}$ to $0.394$, $\sigma_{p,\infty}$ to $0.502\text{ m}$ and $\sigma_{v,\infty}$ to $0.188\text{ m/s}$, following the small-$\rho$ scaling $K_{p,\infty} \sim \sqrt{2}\,\rho^{1/4}$.
+
+<PullQuote>
+Raise the sensor noise three times over and the filter refuses to pay the full price: it dials down its gain, leans harder on inertia, and holds steady-state error well below the raw sensor floor.
+</PullQuote>
+
+## Watching uncertainty balloon through a sensor blackout
+
+During $m$ consecutive dropped readings ($K_k = 0$), the filter runs open-loop under equation (2). Because $Q(\Delta t)$ integrates continuous white acceleration, iterating $m$ steps sums exactly to the continuous-time integral over duration $T_b = m\Delta t$.
+
+<Equation id="eqn:kalman-covariance-5" number="5" caption="Exact covariance after m consecutive dropped measurements (T_b = m Δt): position variance grows quadratically from velocity spread and cubically from acceleration noise." latex="P_{k+m} = F^m P_k (F^m)^T + \sum_{j=0}^{m-1} F^j Q(\Delta t) (F^j)^T = F(T_b) P_k F(T_b)^T + q \begin{bmatrix} T_b^3/3 & T_b^2/2 \\ T_b^2/2 & T_b \end{bmatrix}">
+
+$$
+P_{k+m} = F^m P_k (F^m)^T + \sum_{j=0}^{m-1} F^j Q(\Delta t) (F^j)^T = F(T_b) P_k F(T_b)^T + q \begin{bmatrix} T_b^3/3 & T_b^2/2 \\ T_b^2/2 & T_b \end{bmatrix}
+$$
+
+</Equation>
+
+Choose **5-step sensor blackout** (dropping $k = 11$ to $15$) and jump to **End of blackout (k = 15)**. Starting from steady state at $k = 10$ ($\sigma_p = 0.646\text{ m}$, $\sigma_v = 0.544\text{ m/s}$), five blind seconds stretch the tube into a diagonal amber horn. Position spread swells $6.6\times$ to $\sigma_p = 4.274\text{ m}$ ($\pm 2\sigma = 8.55\text{ m}$), velocity spread climbs to $1.138\text{ m/s}$, and correlation reaches $\rho_{pv} = +0.862$. The true track turns during the gap, drifting the estimate to $-6.86\text{ m}$ of error, yet the $\pm 8.55\text{ m}$ envelope still brackets it honestly.
+
+![Three-dimensional spacetime tube under the 5-step blackout preset paused at first recovery (k = 16). Across steps 11 to 15 the amber covariance horn swells to ±8.55 m and tilts steeply, then a single rose measurement at k = 16 slams the cyan ellipse shut with gain K_p = 0.978.](./blackout-balloon-recovery.webp)
+
+Now click **First recovery (k = 16)**. After one last blind predict step, prior spread peaks at $\sigma_p^- = 5.292\text{ m}$ ($P^-_{11} = 28.01\text{ m}^2$ versus $R = 0.64\text{ m}^2$). When $z_{16}$ arrives, gain spikes to $K_p = 0.978$ and $K_v = 0.195\text{ s}^{-1}$. That single reading slashes $\sigma_p$ by $85\%$ down to $0.791\text{ m}$, snaps position error from $-6.86\text{ m}$ to $+0.07\text{ m}$, and cuts $\sigma_v$ nearly in half to $0.637\text{ m/s}$ through the strong blackout shear. By step $k = 24$, the tube returns cleanly to the DARE fixed point.
+
+<Callout type="info">
+A nuance on "2-sigma ellipses". The contour $(x - \hat{x})^T P^{-1}(x - \hat{x}) = 4$ drawn in 3D has a bounding box matching the marginal intervals $\hat{p} \pm 2\sigma_p$ and $\hat{v} \pm 2\sigma_v$ on the plate. In 1D, $\pm 2\sigma_p$ holds $95.45\%$ of Gaussian mass. In 2D, Mahalanobis radius $2$ holds $1 - e^{-2} = 86.47\%$ of joint mass because chi-squared with two degrees of freedom is exponential.
+</Callout>
+
+<Callout type="warning">
+These guarantees rely on knowing the true $q$ and $R$. Set $q$ too low for a manoeuvring target and $P_{k|k}$ shrinks optimistically, dragging $K_p$ too small. The filter then discounts real observations and diverges even while its nominal $2\sigma$ tube stays narrow.
+</Callout>
+
+## What the model leaves out
+
+This model solves the exact 1D linear Gaussian tracker with known $q$, known $R = \sigma_z^2$, constant $\Delta t = 1\text{ s}$ and independent zero-mean Gaussian noise. Real navigation breaks those assumptions often: nonlinear range-bearing sensors or turning dynamics warp ellipses into curved bananas needing extended, unscented or particle filters, and multipath glitches require Mahalanobis innovation gating ($y_k^2 / S_k$).
+
+The filter here is also causal, using readings up to step $k$ only. Offline processing with a Rauch-Tung-Striebel backward smoother folds post-blackout readings backward, shrinking the $k = 11$ to $15$ horn from both sides. Finally, the 24-step trace shows one deterministic noise draw, while optimality holds in expectation across the full ensemble of realisations.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/kalman-covariance/)
+- Rudolf Kalman, "A New Approach to Linear Filtering and Prediction Problems", *Journal of Basic Engineering*, 82(1), 35 to 45 (1960): foundational discrete-time derivation of the optimal recursive estimator and Riccati recursion.
+- Yaakov Bar-Shalom, Rong Li and Thiagalingam Kirubarajan, *Estimation with Applications to Tracking and Navigation* (Wiley, 2001): Chapter 6 derives white-noise acceleration covariance $Q$, tracking-index scaling and steady-state constant-velocity gains.
+- Peter Maybeck, *Stochastic Models, Estimation, and Control*, Volume 1 (Academic Press, 1979): geometric view of covariance propagation, information updates and Joseph stabilisation.
+- Dan Simon, *Optimal State Estimation: Kalman, H-infinity, and Nonlinear Approaches* (Wiley, 2006): Chapters 5 and 7 analyse discrete algebraic Riccati convergence, observability and divergence fixes.
+- Herbert Rauch, Frank Tung and Charlotte Striebel, "Maximum Likelihood Estimates of Linear Dynamic Systems", *AIAA Journal*, 3(8), 1445 to 1450 (1965): the backward fixed-interval smoother that narrows blackout uncertainty from both ends.

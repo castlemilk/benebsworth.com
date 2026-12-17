@@ -1,0 +1,141 @@
+---
+title: "Why you cannot stand still outside a spinning black hole"
+date: "2026-12-17T00:00:00.000Z"
+description: "Outside a rotating Kerr black hole, the static limit detaches from the event horizon, forcing every observer inside the ergosphere to corotate while exposing up to 29.29% of the hole's mass to Penrose extraction."
+labels: cosmology,general-relativity,black-holes,kerr-metric
+draft: true
+release: false
+heroImage: /blog/why-you-cannot-stand-still-outside-a-spinning-black-hole/hero.webp
+takeaways:
+  - "A Kerr black hole of spin a/M separates its outer event horizon r_+ = M + √(M² − a²) from its static limit r_erg(θ) = M + √(M² − a² cos²θ), leaving an equatorial ergosphere from r_+ out to 2M."
+  - "Across r = r_erg(θ) the metric component g_tt flips sign from negative to positive, tipping every local future light cone completely past the static worldline φ = const."
+  - "At a/M = 0.90, r_+ sits at 1.436M and the prograde ISCO at 2.32M sits outside the ergosphere. At a/M = 0.995 the prograde ISCO shrinks to 1.34M inside the ergosphere while the retrograde ISCO grows to 8.99M."
+  - "Christodoulou's irreducible mass M_irr = √(r_+ / 2) caps reversible Penrose extraction at 15.27% for a/M = 0.90, 25.84% for a/M = 0.995, and 1 − 1/√2 = 29.29% as a/M approaches 1."
+---
+
+Around a non-rotating Schwarzschild black hole, one sphere marks two boundaries at once. At $r = 2M$, no rocket can hover motionless against gravity, and at the same radius lies the event horizon of no return. A tempting first guess for a rotating black hole is that angular momentum merely flattens that single surface into an oblate horizon, leaving you free to hover fixed against distant stars anywhere outside it.
+
+That guess fails completely. At dimensionless spin $a/M = 0.90$, the outer event horizon retreats inward to $r_+ = 1.436M$, yet the equatorial surface where standing still fails stays pinned at $r = 2.000M$. Between them opens a $0.564M$ shell outside the horizon from which you can still escape to infinity, while no engine can keep you stationary. Spacetime itself sweeps every physical observer forward with the hole's rotation.
+
+Assume familiarity with general relativity at the level of metrics, light cones, Killing vectors and equatorial geodesics. We work in stationary vacuum Kerr spacetime using Boyer-Lindquist coordinates $(t, r, \theta, \phi)$, geometrised units $G = c = M = 1$, metric signature $(-, +, +, +)$, and spin $a = J/M^2 \in [0, 1)$. Our observables are $g_{tt}$, the zero-angular-momentum observer (ZAMO) frame-dragging speed $\omega$, the allowed angular-velocity interval $[\Omega_{\min}, \Omega_{\max}]$, equatorial ISCO radii, and the reversible Penrose fraction $\eta_{\mathrm{Penrose}}$.
+
+## Two surfaces that separate with spin
+
+Roy Kerr's 1963 vacuum solution depends on mass $M$ and angular momentum $J = aM$. In Boyer-Lindquist coordinates with polar colatitude $\theta$ from the spin axis, three functions control the geometry: $\Sigma = r^2 + a^2\cos^2\theta$, $\Delta = r^2 - 2r + a^2$, and $A = (r^2 + a^2)^2 - a^2\Delta\sin^2\theta$. Rotation couples time and azimuth through the cross term $g_{t\phi} = -2ar\sin^2\theta / \Sigma$.
+
+<Equation id="eqn:kerr-ergosphere-1" number="1" caption="Outer and inner horizons solve Δ(r) = 0, while the static limit (ergosphere outer boundary) solves g_tt(r, θ) = 0 in Boyer-Lindquist units G = c = M = 1." latex="\begin{aligned} r_{\pm} &= 1 \pm \sqrt{1 - a^2}, \\ g_{tt}(r, \theta) &= -\left(1 - \frac{2r}{\Sigma}\right) = -\frac{\Delta - a^2 \sin^2\theta}{\Sigma}, \\ r_{\mathrm{erg}}(\theta) &= 1 + \sqrt{1 - a^2 \cos^2\theta} \end{aligned}">
+
+$$
+\begin{aligned}
+r_{\pm} &= 1 \pm \sqrt{1 - a^2}, \\
+g_{tt}(r, \theta) &= -\left(1 - \frac{2r}{\Sigma}\right) = -\frac{\Delta - a^2 \sin^2\theta}{\Sigma}, \\
+r_{\mathrm{erg}}(\theta) &= 1 + \sqrt{1 - a^2 \cos^2\theta}
+\end{aligned}
+$$
+
+</Equation>
+
+Check the sign of $g_{tt}$ in equation (1). Outside the static limit $r > r_{\mathrm{erg}}(\theta)$, we have $g_{tt} < 0$, so the stationary Killing vector $\partial_t$ is timelike. Right on $r = r_{\mathrm{erg}}(\theta)$, $g_{tt}$ vanishes identically. Inside $r_+ < r < r_{\mathrm{erg}}(\theta)$, $g_{tt}$ turns strictly positive and $\partial_t$ becomes spacelike. Holding $(r, \theta, \phi)$ fixed would give $ds^2 = g_{tt}\,dt^2 > 0$, a superluminal path.
+
+The $\cos^2\theta$ factor shapes this ergosphere. At both poles ($\theta = 0, \pi$), $r_{\mathrm{erg}}$ equals $r_+$ and the two shells touch. On the equator ($\theta = \pi/2$), $r_{\mathrm{erg}}(\pi/2) = 2M$ for every spin. In Boyer-Lindquist oblate spheroidal coordinates $(X, Y, Z) = (\sqrt{r^2 + a^2}\sin\theta\cos\phi, \sqrt{r^2 + a^2}\sin\theta\sin\phi, r\cos\theta)$, the horizon forms an oblate spheroid of equatorial radius $\sqrt{2r_+}$ and polar height $r_+$, while the ergosphere bulges into a pumpkin silhouette with a $0.206M$ polar dimple at $a/M = 0.995$.
+
+<Callout type="thinking">
+Why did both boundaries coincide in Schwarzschild spacetime? Setting $a = 0$ collapses both $\Delta = 0$ and $g_{tt} = 0$ to $r_+ = r_{\mathrm{erg}} = 2M$. Any non-zero spin splits the infinite-redshift static limit ($g_{tt} = 0$) from the causal horizon ($\Delta = 0$) everywhere off the spin axis.
+</Callout>
+
+## Frame dragging and the tipped light cone
+
+Because $g_{t\phi} \neq 0$, a particle dropped radially from rest at infinity gains a positive coordinate angular velocity $\Omega = d\phi/dt$ even with conserved angular momentum $L = p_\phi = 0$. Such a zero-angular-momentum observer (ZAMO) rides the local inertial rotation of space. Requiring $ds^2 = (g_{tt} + 2g_{t\phi}\Omega + g_{\phi\phi}\Omega^2)\,dt^2 < 0$ bounds the angular speed of every physical observer held at fixed $(r, \theta)$ outside $r_+$.
+
+<Equation id="eqn:kerr-ergosphere-2" number="2" caption="ZAMO frame-dragging angular speed ω(r, θ), rigid horizon speed Ω_H, and the azimuthal edges Ω_± of the local future light cone." latex="\begin{aligned} \omega(r, \theta) &= -\frac{g_{t\phi}}{g_{\phi\phi}} = \frac{2ar}{(r^2 + a^2)^2 - a^2 \Delta \sin^2\theta}, \qquad \Omega_H = \omega(r_+, \theta) = \frac{a}{2r_+}, \\ \Omega_{\pm}(r, \theta) &= \omega(r, \theta) \pm \frac{\Sigma \sqrt{\Delta}}{A \sin\theta}, \qquad \Omega_{\min}\,\Omega_{\max} = \frac{g_{tt}}{g_{\phi\phi}} \end{aligned}">
+
+$$
+\begin{aligned}
+\omega(r, \theta) &= -\frac{g_{t\phi}}{g_{\phi\phi}} = \frac{2ar}{(r^2 + a^2)^2 - a^2 \Delta \sin^2\theta}, \qquad \Omega_H = \omega(r_+, \theta) = \frac{a}{2r_+}, \\
+\Omega_{\pm}(r, \theta) &= \omega(r, \theta) \pm \frac{\Sigma \sqrt{\Delta}}{A \sin\theta}, \qquad \Omega_{\min}\,\Omega_{\max} = \frac{g_{tt}}{g_{\phi\phi}}
+\end{aligned}
+$$
+
+</Equation>
+
+The identity $\Omega_{\min}\Omega_{\max} = g_{tt}/g_{\phi\phi}$ translates the sign of $g_{tt}$ directly into light-cone geometry. Outside the ergosphere, $g_{tt} < 0$, so $\Omega_{\min} < 0 < \Omega_{\max}$ and rest ($\Omega = 0$) sits inside the cone. On the static limit, $\Omega_{\min} = 0$: hovering fixed demands speed $c$ backward relative to the ZAMO. Inside the ergosphere, $g_{tt} > 0$, forcing $0 < \Omega_{\min} < \omega < \Omega_{\max}$ so even a backward-aimed photon is dragged forward in $\phi$. At $r = r_+$, $\Delta = 0$ pinches the cone onto the rigid horizon speed $\Omega_H = a / (2r_+)$ at every latitude.
+
+![Three-dimensional Kerr black hole at spin a/M = 0.90 showing the oblate violet event horizon at 1.436M, translucent amber ergosphere bulging to 2.000M, prograde cyan and retrograde rose ISCO rings, sheared frame-dragging spokes, and an equatorial ZAMO probe at 1.75M whose white future light cone tips completely past the sky-blue static worldline.](./kerr-ergosphere-entry.webp)
+
+Check the entry numbers of the Lab. At $a/M = 0.90$ and $r = 1.75M$ (inside the equatorial ergosphere between $r_+ = 1.436M$ and $2.000M$), we get $g_{tt} = +0.143$, $\omega = 0.214\,M^{-1}$, and allowed speeds from $\Omega_{\min} = +0.087\,M^{-1}$ to $\Omega_{\max} = +0.342\,M^{-1}$. Staying fixed in $\phi$ would take $1.685c$ relative to the local ZAMO. Moving outward to $r = 3.50M$ flips $g_{tt}$ to $-0.429$ and drops $\Omega_{\min}$ to $-0.143\,M^{-1}$, putting the static line back inside the cone.
+
+Open the Lab on **Quarter cycle (t = 7.5 M)** with **Fast spin inside ergosphere**. Notice the clear gap between the sky-blue vertical static worldline ($\phi = \text{const}$) and the forward-tilted white light cone. Scrub from **Start (t = 0 M)** through **Half cycle (t = 15 M)** to **Full cycle (t = 30 M)** to watch the probe sweep $369^\circ$ while the horizon turns rigidly at $\Omega_H = 0.313\,M^{-1}$ and the sky-blue equatorial spokes shear into a spiral. Drag probe radius to $2.00M$ to make the cone's trailing edge touch the static line at $g_{tt} = 0$, or choose **Schwarzschild limit (a = 0)** to merge both surfaces and stand the cone upright at $\omega = 0$.
+
+<SpatialLab slug="kerr-ergosphere" />
+
+<PullQuote>
+Inside the ergosphere, standing still is not merely difficult. The future light cone tips past constant longitude, turning rest itself into a spacelike direction.
+</PullQuote>
+
+## Prograde and retrograde orbits split apart
+
+Frame dragging breaks the symmetry between orbits travelling with the spin and orbits fighting it. Around a Schwarzschild hole, both senses share the innermost stable circular orbit at $r_{\mathrm{ISCO}} = 6.00M$. Around a Kerr hole, corotating matter rides the inertial swirl stably much closer to $r_+$, while counter-rotating matter must stay far outside. Bardeen, Press and Teukolsky (1972) solved the radial stability condition $R(r) = R'(r) = R''(r) = 0$ in closed form.
+
+<Equation id="eqn:kerr-ergosphere-3" number="3" caption="Exact Bardeen-Press-Teukolsky (1972) equatorial ISCO radii for prograde (s = +1) and retrograde (s = −1) circular orbits, solving the radial stability polynomial." latex="\begin{aligned} Z_1 &= 1 + (1 - a^2)^{1/3}\bigl[(1 + a)^{1/3} + (1 - a)^{1/3}\bigr], \qquad Z_2 = \sqrt{3a^2 + Z_1^2}, \\ r_{\mathrm{ISCO}}(a, s) &= 3 + Z_2 - s\sqrt{(3 - Z_1)(3 + Z_1 + 2Z_2)}, \\ r^2 - 6r &+ 8 s a \sqrt{r} - 3a^2 = 0 \end{aligned}">
+
+$$
+\begin{aligned}
+Z_1 &= 1 + (1 - a^2)^{1/3}\bigl[(1 + a)^{1/3} + (1 - a)^{1/3}\bigr], \qquad Z_2 = \sqrt{3a^2 + Z_1^2}, \\
+r_{\mathrm{ISCO}}(a, s) &= 3 + Z_2 - s\sqrt{(3 - Z_1)(3 + Z_1 + 2Z_2)}, \\
+r^2 - 6r &+ 8 s a \sqrt{r} - 3a^2 = 0
+\end{aligned}
+$$
+
+</Equation>
+
+At $a/M = 0.90$, the prograde ISCO shrinks to $2.32M$ (just outside the $2.00M$ static limit) while the retrograde ISCO widens to $8.72M$. Choose **Retrograde outside ergosphere** to highlight the wide rose circle at $8.72M$, where the counter-rotating marker creeps backward at $\Omega_{\mathrm{circ}} = -0.040\,M^{-1}$ against $+0.225\,M^{-1}$ on the tight cyan ring.
+
+Raise the spin past $a/M = 2\sqrt{2}/3 \approx 0.943$ (setting $r = 2$ in the polynomial of equation (3)), and the prograde ISCO dives inside the equatorial ergosphere. Choose **Near-extremal (ISCO inside ergosphere)** at $a/M = 0.995$: $r_+$ contracts to $1.100M$, the prograde ISCO plunges to $1.34M$ inside the amber shell, and the retrograde ISCO reaches $8.99M$. As $a/M \to 1$, the two orbits separate by a factor of nine, approaching $1M$ and $9M$.
+
+![Near-extremal Kerr black hole at spin a/M = 0.995. The violet event horizon shrinks to 1.100M, the amber ergosphere develops a polar dimple, and the cyan prograde ISCO plunges to 1.34M inside the ergosphere while the rose retrograde ISCO expands to 8.99M.](./near-extremal-isco-inside.webp)
+
+<Callout type="info">
+Coordinate caveat near extremal spin. In Boyer-Lindquist coordinates, $r_+$, the prograde photon orbit, and $r_{\mathrm{ISCO, pro}}$ all converge toward $1M$ as $a/M \to 1$. Proper radial distance $\int \sqrt{g_{rr}}\,dr$ between them stays strictly finite and non-zero because $g_{rr} = \Sigma/\Delta$ diverges at the horizon.
+</Callout>
+
+## Mining rotational energy from the ergosphere
+
+The sign flip of $g_{tt}$ also opens a remarkable energy loophole. Every freely falling particle conserves its Killing energy at infinity, $E = -p_\mu \xi_{(t)}^\mu$, where $\xi_{(t)} = \partial_t$. Outside the ergosphere, $\xi_{(t)}$ is timelike and every physical particle has $E > 0$. Inside the ergosphere, $\xi_{(t)}$ is spacelike, so a locally valid future-directed trajectory can carry negative energy $E < 0$ relative to infinity when its angular momentum is strongly negative ($E < \Omega_H L$).
+
+Roger Penrose showed in 1969 that if a body with energy $E_0 > 0$ splits inside the ergosphere so one fragment falls across $r_+$ with $E_1 < 0$, conservation of energy sends the escaping fragment out with $E_2 = E_0 - E_1 > E_0$. The black hole pays by losing mass $\delta M = E_1 < 0$ and angular momentum $\delta J = L_1 < E_1 / \Omega_H < 0$. Demetrios Christodoulou bounded the total harvest in 1970 using the horizon area $A_H = \iint \sqrt{g_{\theta\theta} g_{\phi\phi}}\,d\theta\,d\phi = 8\pi r_+$, which classical processes cannot decrease.
+
+<Equation id="eqn:kerr-ergosphere-4" number="4" caption="Christodoulou's irreducible mass M_irr, the Christodoulou-Ruffini mass-spin relation, and the reversible Penrose extraction limit η_Penrose." latex="\begin{aligned} M_{\mathrm{irr}} &= \sqrt{\frac{A_H}{16\pi}} = \sqrt{\frac{r_+}{2}} = \sqrt{\frac{1 + \sqrt{1 - a^2}}{2}}, \qquad M^2 = M_{\mathrm{irr}}^2 + \frac{J^2}{4 M_{\mathrm{irr}}^2}, \\ \eta_{\mathrm{Penrose}}(a) &= 1 - \frac{M_{\mathrm{irr}}}{M} = 1 - \sqrt{\frac{r_+}{2}} \xrightarrow{\,a \to 1\,} 1 - \frac{1}{\sqrt{2}} \approx 29.29\% \end{aligned}">
+
+$$
+\begin{aligned}
+M_{\mathrm{irr}} &= \sqrt{\frac{A_H}{16\pi}} = \sqrt{\frac{r_+}{2}} = \sqrt{\frac{1 + \sqrt{1 - a^2}}{2}}, \qquad M^2 = M_{\mathrm{irr}}^2 + \frac{J^2}{4 M_{\mathrm{irr}}^2}, \\
+\eta_{\mathrm{Penrose}}(a) &= 1 - \frac{M_{\mathrm{irr}}}{M} = 1 - \sqrt{\frac{r_+}{2}} \xrightarrow{\,a \to 1\,} 1 - \frac{1}{\sqrt{2}} \approx 29.29\%
+\end{aligned}
+$$
+
+</Equation>
+
+Holding $M_{\mathrm{irr}}$ fixed in equation (4) yields the reversible first law $(\partial M / \partial J)_{M_{\mathrm{irr}}} = \Omega_H$, matching equation (2). Reversible extraction down to $a = 0$ leaves a Schwarzschild hole of mass $M_{\mathrm{irr}}$, liberating $\eta_{\mathrm{Penrose}} = 1 - M_{\mathrm{irr}}/M$. At $a/M = 0.90$, $M_{\mathrm{irr}} = 0.847M$ and $\eta_{\mathrm{Penrose}} = 15.27\%$. Because of the square root inside $r_+$, moving from $0.90$ to $0.995$ drops $M_{\mathrm{irr}}$ to $0.742M$ and lifts $\eta_{\mathrm{Penrose}}$ to $25.84\%$, still $3.45$ percentage points below the $29.29\%$ ceiling at $a/M = 1$.
+
+![Linked plate for a/M = 0.90 and probe radius 1.75M. The top meridian slice shows the oblate violet horizon at 1.436M touching the copper ergosphere at both poles while the probe sits inside the equatorial bulge at 1.75M. The bottom curves trace prograde ISCO falling from 6M to 1M, retrograde ISCO rising from 6M to 9M, and Penrose efficiency climbing to 29.29%.](./meridian-penrose-plate.svg)
+
+Watch the linked plate as you drag spin from $0$ to $0.995$. The teal prograde ISCO curve crosses the dashed copper $2M$ static-limit line at $a/M = 0.943$, while the dashed copper Penrose curve turns sharply upward near $a/M = 1$. Nearly half of a black hole's extractable rotational mass resides in the final $10\%$ of spin between $0.90$ and $1$.
+
+<Callout type="warning">
+Keep two efficiencies distinct. Penrose extraction mines up to $29.29\%$ of the black hole's own mass by slowing its spin. Thin-disc accretion radiates gravitational binding energy from infalling gas instead, reaching $1 - \tilde{E}(r_{\mathrm{ISCO, pro}}) = 1 - 1/\sqrt{3} \approx 42.26\%$ of accreted rest mass as $a/M \to 1$. Mechanical particle splitting demands breakup speeds above $0.5c$ (Bardeen, Press and Teukolsky 1972), so astrophysical jets normally harvest the same ergospheric spin reservoir electromagnetically via the Blandford-Znajek mechanism.
+</Callout>
+
+## What the model leaves out
+
+This Lab models an exact, isolated vacuum Kerr black hole. Real astrophysical holes sit inside magnetised plasma discs and radiation fields. Kip Thorne showed in 1974 that preferential capture of retrograde disc photons caps astrophysical spin near $a/M \approx 0.998$, short of the extremal limit $a/M = 1$.
+
+The 3D view also separates Boyer-Lindquist geometry from optical appearance. Plotting horizons, ergospheres and ISCO circles in oblate spheroidal coordinates makes polar tangency, polar dimpling and orbit radii readable, omitting the strong gravitational lensing and Doppler beaming that warp telescope images. The white future light cone displays exact equatorial coordinate null speeds $(dr/dt, r\,d\phi/dt)$ over a fixed visual time step rather than a globally ray-traced null surface.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/kerr-ergosphere/)
+- Roy Kerr, "Gravitational field of a spinning mass as an example of algebraically special metrics", *Physical Review Letters* 11, 237 to 238 (1963): exact vacuum metric for a rotating black hole
+- Roger Penrose, "Gravitational collapse: the role of general relativity", *Rivista del Nuovo Cimento* 1, 252 to 276 (1969): introduces the ergosphere and mechanical rotational extraction
+- Demetrios Christodoulou, "Reversible and irreversible transformations in black-hole physics", *Physical Review Letters* 25, 1596 to 1597 (1970): defines irreducible mass and proves the $1 - 1/\sqrt{2}$ bound
+- James Bardeen, William Press and Saul Teukolsky, "Rotating black holes: locally nonrotating frames, energy extraction, and scalar synchrotron radiation", *The Astrophysical Journal* 178, 347 to 370 (1972): ZAMO frames, exact ISCO radii and limits on collisional Penrose extraction
+- Charles Misner, Kip Thorne and John Wheeler, *Gravitation* (Freeman, 1973), Chapter 33: Boyer-Lindquist geometry, horizons and black-hole thermodynamics

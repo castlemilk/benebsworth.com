@@ -1,0 +1,147 @@
+---
+title: "Why a neuron cannot fire half a spike"
+date: "2026-12-17T00:00:00.000Z"
+description: "Four coupled conductance equations explain why a squid axon leaps 92 mV across a 0.1 µA/cm² cliff, peaks near +39 mV regardless of drive, and blocks a second pulse."
+labels: biology,neuroscience,dynamical-systems,electrophysiology
+draft: true
+release: false
+heroImage: /blog/why-a-neuron-cannot-fire-half-a-spike/hero.webp
+takeaways:
+  - "A 1 ms pulse across a squid giant axon fails at 6.9 µA/cm² (−56.7 mV) and fires a full +34.9 mV spike at 7.0 µA/cm², crossing a sharp cliff at 6.92 µA/cm²."
+  - "Doubling the stimulus from 10 to 20 µA/cm² shortens peak latency from 3.52 ms to 2.54 ms yet shifts the summit by only 1.4 mV, from +39.1 mV to +40.5 mV."
+  - "Fast sodium activation (τ_m ≈ 0.24 ms at rest) outruns slow inactivation (τ_h ≈ 8.52 ms) and potassium opening (τ_n ≈ 5.46 ms), launching orbits past the V-nullcline fold."
+  - "Six milliseconds after a 10 µA/cm² pulse, sodium availability drops to h = 0.213 while potassium stays open (n = 0.629), blocking even a 150 µA/cm² second pulse."
+---
+
+An electrical engineer inspecting a nerve membrane at rest sees a leaky RC circuit: a $1\ \mu\text{F/cm}^2$ capacitor wired in parallel with a small leak conductance. Inject a brief $1\text{ ms}$ current pulse into any linear RC circuit and its peak voltage scales in proportion to injected charge. Double the pulse and you double the peak. Halve the pulse and you get half the peak.
+
+A squid giant axon follows that linear guess up to a cliff, then breaks it completely. Drive it with a $1\text{ ms}$ pulse at $6.9\ \mu\text{A/cm}^2$ and the membrane warms from $-65.0\text{ mV}$ to $-56.7\text{ mV}$ before sinking back to rest. Nudge the pulse by $0.1\ \mu\text{A/cm}^2$ to $7.0\ \mu\text{A/cm}^2$, and the peak leaps by $91.6\text{ mV}$ to $+34.9\text{ mV}$. Double the drive from $10.0$ to $20.0\ \mu\text{A/cm}^2$ and the summit rises only $1.4\text{ mV}$, from $+39.1\text{ mV}$ to $+40.5\text{ mV}$. No ordinary pulse produces a clean half-height spike near $-15\text{ mV}$.
+
+Assume familiarity with ordinary differential equations, RC circuits and the Nernst potential. Throughout, we hold fixed the 1952 space-clamped squid giant axon at $6.3^\circ\text{C}$: $C_m = 1\ \mu\text{F/cm}^2$, $\bar{g}_{\text{Na}} = 120$, $\bar{g}_{\text{K}} = 36$ and $g_{\text{L}} = 0.3\text{ mS/cm}^2$, with reversal potentials $E_{\text{Na}} = +50\text{ mV}$, $E_{\text{K}} = -77\text{ mV}$ and $E_{\text{L}} = -54.387\text{ mV}$. The observables are peak voltage, latency to peak, peak conductances $g_{\text{Na}}$ and $g_{\text{K}}$, and the response to a second pulse $6\text{ ms}$ later.
+
+## Four equations and two clocks
+
+Hodgkin and Huxley explained the all-or-nothing spike in 1952 by replacing fixed resistors with voltage-gated ion channels. Sodium ions push membrane voltage up toward $+50\text{ mV}$, while potassium ions pull it down toward $-77\text{ mV}$. Current balance across the capacitive membrane sets the voltage derivative.
+
+<Equation id="eqn:hodgkin-huxley-spike-1" number="1" caption="Membrane current balance for the space-clamped Hodgkin-Huxley axon. Positive injected current I_ext depolarises the cell, and s_Na scales maximal sodium conductance." latex="C_m \frac{dV}{dt} = I_{\text{ext}}(t) - s_{\text{Na}}\bar{g}_{\text{Na}} m^3 h (V - E_{\text{Na}}) - \bar{g}_{\text{K}} n^4 (V - E_{\text{K}}) - g_{\text{L}}(V - E_{\text{L}})">
+
+$$
+C_m \frac{dV}{dt} = I_{\text{ext}}(t) - s_{\text{Na}}\bar{g}_{\text{Na}} m^3 h (V - E_{\text{Na}}) - \bar{g}_{\text{K}} n^4 (V - E_{\text{K}}) - g_{\text{L}}(V - E_{\text{L}})
+$$
+
+</Equation>
+
+Three gating probabilities in $(0, 1)$ govern pore opening: $m$ activates sodium channels, $h$ keeps them unblocked (so $1 - h$ is inactivation), and $n$ opens delayed-rectifier potassium channels. Each gate relaxes toward $x_\infty(V) = \alpha_x / (\alpha_x + \beta_x)$ with time constant $\tau_x(V) = 1 / (\alpha_x + \beta_x)$.
+
+<Equation id="eqn:hodgkin-huxley-spike-2" number="2" caption="First-order gate kinetics for x in {m, h, n}, with the analytic Taylor series of φ(u) = u / (1 − e^{−u}) removing the 0/0 singularities of α_m at −40 mV and α_n at −55 mV." latex="\begin{aligned}\frac{dx}{dt} &= \alpha_x(V)(1 - x) - \beta_x(V)x = \frac{x_\infty(V) - x}{\tau_x(V)}, \qquad x \in \{m, h, n\} \\ \phi(u) &= \frac{u}{1 - e^{-u}} = 1 + \frac{u}{2} + \frac{u^2}{12} - \frac{u^4}{720} + \mathcal{O}(u^6)\end{aligned}">
+
+$$
+\begin{aligned}
+\frac{dx}{dt} &= \alpha_x(V)(1 - x) - \beta_x(V)x = \frac{x_\infty(V) - x}{\tau_x(V)}, \qquad x \in \{m, h, n\} \\
+\phi(u) &= \frac{u}{1 - e^{-u}} = 1 + \frac{u}{2} + \frac{u^2}{12} - \frac{u^4}{720} + \mathcal{O}(u^6)
+\end{aligned}
+$$
+
+</Equation>
+
+In modern voltage polarity, $\alpha_m(V) = \phi((V + 40)/10)$ and $\alpha_n(V) = 0.1\,\phi((V + 55)/10)$, so both pass smoothly through $-40\text{ mV}$ ($\alpha_m = 1\text{ ms}^{-1}$) and $-55\text{ mV}$ ($\alpha_n = 0.1\text{ ms}^{-1}$). The other four rates are $\beta_m = 4 e^{-(V+65)/18}$, $\alpha_h = 0.07 e^{-(V+65)/20}$, $\beta_h = (1 + e^{-(V+35)/10})^{-1}$ and $\beta_n = 0.125 e^{-(V+65)/80}$.
+
+The whole spike rests on a clock mismatch. At rest ($V^* = -65.0\text{ mV}$), sodium activation ticks at $\tau_m = 0.237\text{ ms}$, while potassium activation lags at $\tau_n = 5.46\text{ ms}$ and sodium inactivation lags at $\tau_h = 8.52\text{ ms}$. Because $m$ runs over twenty times faster than $n$ and thirty-five times faster than $h$, voltage and $m$ form a fast explosive pair while $n$ and $h$ form a slow recovery pair.
+
+<Callout type="info">
+Exact resting balance. Solving $I_{\text{ion}}(V^*) = 0$ gives $V^* = -64.996\text{ mV}$ with $m^* = 0.0530$, $h^* = 0.5960$ and $n^* = 0.3177$. Even at rest, a small inward sodium conductance ($0.011\text{ mS/cm}^2$) balances outward potassium conductance ($0.367\text{ mS/cm}^2$) and the $0.3\text{ mS/cm}^2$ leak.
+</Callout>
+
+## Why the cliff sits at 6.92 µA/cm²
+
+Integrate equations (1) and (2) with fourth-order Runge-Kutta at $\Delta t = 0.02\text{ ms}$ over $25\text{ ms}$, injecting a $1\text{ ms}$ square pulse from $t = 1.0$ to $2.0\text{ ms}$. Halving $\Delta t$ to $0.01\text{ ms}$ shifts the summit at $3.52\text{ ms}$ by less than $0.0012\text{ mV}$, and Kirchhoff charge balance holds across the entire run.
+
+Below the exact $1\text{ ms}$ threshold of $6.919\ \mu\text{A/cm}^2$, outward leak and potassium currents overpower the small sodium trickle once the pulse stops. At $6.9\ \mu\text{A/cm}^2$, voltage pauses near $-56.7\text{ mV}$ at $5.32\text{ ms}$ ($g_{\text{Na}} = 0.13\text{ mS/cm}^2$) and falls back to rest. Cross to $7.0\ \mu\text{A/cm}^2$ and positive feedback wins: rising $V$ opens $m^3$, inward sodium current accelerates $dV/dt$, and the membrane hesitates briefly before exploding to $+34.9\text{ mV}$ at $6.28\text{ ms}$ ($g_{\text{Na}} = 26.57\text{ mS/cm}^2$).
+
+![Linked plate for the default 10.0 µA/cm² pulse showing membrane voltage V(t) crossing the −55 mV threshold to peak at +39.1 mV and drop to the −76.2 mV refractory trough, above sequential sodium (31.4 mS/cm²) and potassium (12.5 mS/cm²) conductance waves.](./spike-and-conductances.svg)
+
+At the default $10.0\ \mu\text{A/cm}^2$, the spike summits at $+39.1\text{ mV}$ ($3.52\text{ ms}$), sodium conductance peaks at $31.44\text{ mS/cm}^2$ ($3.62\text{ ms}$), and potassium conductance rises late to $12.53\text{ mS/cm}^2$ ($5.06\text{ ms}$). That lag between inward sodium and outward potassium carves the stereotyped spike and pulls $V$ to a hyperpolarised trough of $-76.2\text{ mV}$ at $6.34\text{ ms}$.
+
+<Equation id="eqn:hodgkin-huxley-spike-3" number="3" caption="Instantaneous channel conductances and the strict Nernst bounds that cap spike amplitude once the stimulus ends." latex="g_{\text{Na}}(t) = s_{\text{Na}}\bar{g}_{\text{Na}}\,m^3 h, \qquad g_{\text{K}}(t) = \bar{g}_{\text{K}}\,n^4, \qquad E_{\text{K}} < V(t) < E_{\text{Na}}">
+
+$$
+g_{\text{Na}}(t) = s_{\text{Na}}\bar{g}_{\text{Na}}\,m^3 h, \qquad g_{\text{K}}(t) = \bar{g}_{\text{K}}\,n^4, \qquad E_{\text{K}} < V(t) < E_{\text{Na}}
+$$
+
+</Equation>
+
+Equation (3) shows why harder driving cannot build a taller spike. Once $m$ nears $1$, the sodium driving force $(E_{\text{Na}} - V)$ shrinks toward zero near $+50\text{ mV}$ while rising $n^4$ opens the potassium shunt. Doubling $I_{\text{stim}}$ from $10.0$ to $20.0\ \mu\text{A/cm}^2$ cuts peak latency by $0.98\text{ ms}$ (from $3.52$ to $2.54\text{ ms}$) yet adds only $1.4\text{ mV}$ to the summit ($+40.5\text{ mV}$). Holding a sustained current step permanently on triggers one transient spike above $2.24\ \mu\text{A/cm}^2$ and continuous periodic spiking above $6.21\ \mu\text{A/cm}^2$.
+
+## An arch in phase space and the sodium fold
+
+Phase space shows why no middle amplitude survives. Because $\tau_m$ is twenty times shorter than $\tau_n$ and $\tau_h$, sodium activation tracks $m \approx m_\infty(V)$ almost instantly. Setting $m = m_\infty(V)$, $I_{\text{ext}} = 0$ and $dV/dt = 0$ in equation (1) yields a closed-form surface linear in $h$.
+
+<Equation id="eqn:hodgkin-huxley-spike-4" number="4" caption="Closed-form fast-subsystem V-nullcline h_null(V, n). Orbits with h > h_null accelerate upward in voltage, while orbits with h < h_null fall." latex="h_{\text{null}}(V, n) = \frac{\bar{g}_{\text{K}}\,n^4(V - E_{\text{K}}) + g_{\text{L}}(V - E_{\text{L}})}{s_{\text{Na}}\bar{g}_{\text{Na}}\,m_\infty(V)^3\,(E_{\text{Na}} - V)}">
+
+$$
+h_{\text{null}}(V, n) = \frac{\bar{g}_{\text{K}}\,n^4(V - E_{\text{K}}) + g_{\text{L}}(V - E_{\text{L}})}{s_{\text{Na}}\bar{g}_{\text{Na}}\,m_\infty(V)^3\,(E_{\text{Na}} - V)}
+$$
+
+</Equation>
+
+At fixed $n$, $h_{\text{null}}(V, n)$ bends into a U-shaped trough with a fold knee near $V \approx -20\text{ mV}$. States in front of that translucent cyan sail ($h > h_{\text{null}}$) feel inward sodium current ($\dot{V} > 0$), while states behind it feel outward current ($\dot{V} < 0$). Any orbit pushed past the unstable lower wall cannot halt halfway because $\dot{V}$ stays positive all the way to the upper branch near $+40\text{ mV}$.
+
+![Three-dimensional (V, n, h) phase space at t = 3.50 ms. The glowing amber action potential vaults from the white resting bead over the translucent cyan V-nullcline sail to the lime state bead at +39.0 mV, then loops back through high-n, low-h refractory space, while a tight grey subthreshold loop curls beside rest.](./phase-space-manifold.webp)
+
+Open the Lab on **Action potential peak** with **Clean action potential**. At $t = 3.50\text{ ms}$, the lime bead sits at $+39.0\text{ mV}$ ($n = 0.509$, $h = 0.337$) atop the amber arch while the grey ghost loop curls beside the white resting bead. Drag $I_{\text{stim}}$ to $20.0\ \mu\text{A/cm}^2$: peak voltage moves only to $+40.5\text{ mV}$, yet faster upstroke ($2.54\text{ ms}$) sends the lime bead at $3.50\text{ ms}$ well down the repolarising flank to $-1.3\text{ mV}$.
+
+Now try both failure presets. **Subthreshold cliff (6.8 µA/cm²)** traps the amber loop beside the grey ghost at $-58.0\text{ mV}$, short of the cyan threshold wall. **TTX sodium block (0.2× ḡ_Na)** models pufferfish tetrodotoxin blocking 80% of sodium pores. By equation (4), dividing $s_{\text{Na}}$ by five multiplies $h_{\text{null}}$ fivefold (at $n = 0.65$, the fold jumps from $h = 0.067$ to $0.334$), lifting the $1\text{ ms}$ threshold to $33.29\ \mu\text{A/cm}^2$, hyperpolarising rest to $-65.7\text{ mV}$, and trapping a $10.0\ \mu\text{A/cm}^2$ pulse at $-58.2\text{ mV}$.
+
+<SpatialLab slug="hodgkin-huxley-spike" />
+
+<PullQuote>
+A tenth of a microamp across the threshold cliff leaps 92 millivolts. Double the drive past it and the summit moves by less than two.
+</PullQuote>
+
+<Callout type="thinking">
+This folded slow manifold reaches far beyond squid axons. FitzHugh and Nagumo distilled the same cubic-shaped $V$-nullcline into two variables in 1961, and the same fast-activation, slow-recovery geometry governs cardiac pacemakers and excitable chemical waves.
+</Callout>
+
+## Why a second pulse hits a wall
+
+Scrub forward to **Refractory trough** ($t = 6.40\text{ ms}$). High voltage along the spike top has inactivated sodium channels ($h$ falls from $0.596$ to $0.155$) and opened potassium channels ($n$ climbs from $0.318$ to $0.680$). Once the orbit crosses the cyan fold knee near $-20\text{ mV}$, the upper branch disappears and $V$ plunges to $-76.2\text{ mV}$, nearly touching $E_{\text{K}}$.
+
+Crawling back along the high-$n$, low-$h$ floor, the axon resists re-excitation for two reasons. Low $h$ starves inward sodium feedback, while open potassium pores shunt injected current straight across the membrane, shrinking its effective time constant.
+
+<Equation id="eqn:hodgkin-huxley-spike-5" number="5" caption="Total membrane conductance g_tot(t) and effective time constant τ_eff(t). At the refractory trough (t = 6.40 ms), g_tot hits 7.98 mS/cm², over eleven times its resting 0.68 mS/cm²." latex="g_{\text{tot}}(t) = g_{\text{Na}}(t) + g_{\text{K}}(t) + g_{\text{L}}, \qquad \tau_{\text{eff}}(t) = \frac{C_m}{g_{\text{tot}}(t)}">
+
+$$
+g_{\text{tot}}(t) = g_{\text{Na}}(t) + g_{\text{K}}(t) + g_{\text{L}}, \qquad \tau_{\text{eff}}(t) = \frac{C_m}{g_{\text{tot}}(t)}
+$$
+
+</Equation>
+
+Choose **Paired refractory pulse (+6 ms)**. Pulse 1 at $1.0\text{ ms}$ fires $+39.1\text{ mV}$. Pulse 2 lands $6.0\text{ ms}$ later at $t = 7.0\text{ ms}$, where $h = 0.213$ and $n = 0.629$ ($g_{\text{K}} = 5.65\text{ mS/cm}^2$). The identical $10.0\ \mu\text{A/cm}^2$ pulse produces only a $+2.9\text{ mV}$ bump peaking at $-73.0\text{ mV}$, with $g_{\text{Na}} = 0.00\text{ mS/cm}^2$.
+
+![Linked plate for the Paired refractory pulse preset at t = 8.00 ms. Pulse 1 at 1 ms fires a +39.1 mV spike, while an identical 10.0 µA/cm² pulse at 7 ms hits the shaded hyperpolarisation zone with elevated gK (3.54 mS/cm²) and produces only a blocked −73.0 mV bump.](./paired-refractory-block.svg)
+
+Even raising $I_{\text{stim}}$ to $20.0\ \mu\text{A/cm}^2$ lifts pulse 2 only to $-68.3\text{ mV}$. At a $6\text{ ms}$ delay, even $150\ \mu\text{A/cm}^2$ fails (the absolute refractory period). Past $7\text{ ms}$ the axon enters the relative refractory period, where the second-pulse threshold falls from $101.3\ \mu\text{A/cm}^2$ at $7\text{ ms}$ to $30.6\ \mu\text{A/cm}^2$ at $10\text{ ms}$, $17.7\ \mu\text{A/cm}^2$ at $12\text{ ms}$ and $9.1\ \mu\text{A/cm}^2$ at $15\text{ ms}$ on its way back to $6.92\ \mu\text{A/cm}^2$.
+
+<Callout type="warning">
+One-way conduction. Along a spatially extended nerve fibre, the absolute refractory wake trails behind a moving spike. Local axial current can ignite only fresh membrane ahead, preventing backward reflection.
+</Callout>
+
+## What the model leaves out
+
+This Lab integrates a space-clamped patch with uniform voltage, leaving out the cable diffusion term $(a / 2 R_i)\,\partial_{xx} V$ behind propagation speed and myelinated saltatory jumps. It also uses Hodgkin and Huxley's $6.3^\circ\text{C}$ squid parameters rather than $37^\circ\text{C}$ mammalian cortical neurons, which fire sub-millisecond spikes shaped by calcium, A-type potassium and HCN channels.
+
+Two mathematical subtleties also matter. Macroscopic gates $m$, $h$ and $n$ average over large channel populations, whereas fine dendrites with few channels experience single-channel thermal noise that blurs the cliff into a firing probability. The 4D system also has no true codimension-1 mathematical separatrix: the threshold is actually a continuous canard transition narrower than $10^{-3}\ \mu\text{A/cm}^2$, steep enough that real axons act as all-or-nothing switches.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/hodgkin-huxley-spike/)
+
+- Alan Hodgkin and Andrew Huxley, "A quantitative description of membrane current and its application to conduction and excitation in nerve", *Journal of Physiology* 117(4), pages 500 to 544 (1952): the paper fitting these exact equations to squid giant axon data.
+
+- Richard FitzHugh, "Thresholds and plateaus in the Hodgkin-Huxley nerve equations", *Journal of General Physiology* 43(5), pages 867 to 896 (1960): the phase-plane reduction revealing the slow-fast manifold and continuous quasi-threshold.
+
+- John Rinzel, "Excitation dynamics: insights from simplified membrane models", *Federation Proceedings* 44(15), pages 2944 to 2946 (1985): geometric derivation of the reduced $(V, n, h)$ phase space.
+
+- Eugene Izhikevich, *Dynamical Systems in Neuroscience: The Geometry of Excitability and Bursting*, MIT Press (2007): modern bifurcation analysis of excitability, canards and refractory boundaries.
+
+- Peter Dayan and Laurence Abbott, *Theoretical Neuroscience: Computational and Mathematical Modeling of Neural Systems*, MIT Press (2001): chapter 5 derives the Hodgkin-Huxley model and cable conduction.

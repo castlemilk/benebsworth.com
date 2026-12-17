@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Only the vertical spin deflects the bob": {
+      "figure": "./paris-rosette-and-globe.webp",
+      "teaches": "See the suspended Paris pendulum trace a clockwise cusp rosette that knocks down 20 of 24 pegs in 11.97 h beside the inset Earth sphere showing the northern cap and parallel-transported swing arrow.",
+      "source": "Equations 1 and 2 rendered from the Foucault pendulum Lab model at 48.85°N, Rest at rim, half a sidereal day."
+    },
+    "Sine of latitude sets the clock": {
+      "figure": "./latitude-rate-and-rosette.svg",
+      "teaches": "Read the clockwise precession rate 15.04 sin λ and Foucault period 23.9345 / |sin λ| across latitude (Sydney 42.95 h CCW, Equator infinite, Paris 31.79 h CW, Pole 23.93 h CW) alongside the magnified floor rosette.",
+      "source": "Equation 3 and exact analytical trajectories rendered from the linked Foucault pendulum SVG plate."
+    },
+    "Cusps at the rim or loops through the centre": {
+      "figure": "./impulse-loops-top.webp",
+      "teaches": "Compare Impulse-at-centre smooth loops that thread straight through the exact centre dot against Rest-at-rim cusps that miss the origin due to conserved inertial angular momentum.",
+      "source": "Equation 4 rendered from the Lab model top camera at 48.85°N under the Impulse at centre preset."
+    },
+    "Why the missing angle is a solid angle": {
+      "proseOnly": "The Gauss-Bonnet holonomy derivation and unrolled tangent-cone argument refer directly to the cyan northern cap and amber transported arrow already depicted on the inset Earth sphere in the first figure."
+    },
+    "What the model leaves out": {
+      "proseOnly": "A concise scope statement covering visual spin exaggeration, Airy finite-amplitude elliptical drift, damping, suspension anisotropy and vertical Coriolis coupling."
+    },
+    "Reading further": {
+      "proseOnly": "A list of classic references and a link to the standalone Lab."
+    }
+  }
+}

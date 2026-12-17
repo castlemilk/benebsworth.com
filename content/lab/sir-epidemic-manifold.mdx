@@ -1,0 +1,11 @@
+## Read the conservation simplex
+
+Every orbit of the Kermack-McKendrick SIR system moves across the triangle $S + I + R = 1$. Infected share $I$ rises vertically above the $(S, R)$ floor, and the rose line marks $S = 1/R_0$. The Lab opens on **Unmitigated, R₀ = 3** at **Peak at S = 1/R₀**. Read the first and fourth readouts: $I_{\max}$ reaches 30.1% at $S = 33.3\%$, yet final size reaches $R_\infty = 94.06\%$. That overshoots the 66.7% herd-immunity threshold by 27.4 percentage points.
+
+Scrub to **Outbreak start** and press play. The white bead climbs the amber arc to the rose line. It then plunges down the lime overshoot to **Outbreak end, R∞**. Choose **High R₀ = 6** to push $I_{\max}$ to 53.5% and $R_\infty$ to 99.75%. Choose **Near threshold, R₀ = 1.2** to see $R_\infty = 31.75\%$ almost double $h = 16.7\%$. Choose **Vaccinated to herd immunity (67%)** to place $S_0 = 32.9\%$ past the rose line with zero growth.
+
+## What the plate shows
+
+The top plot tracks $S$, $I$, and $R$ against time $t = \tau/\gamma$ and marks peak $I$ where $S$ crosses $1/R_0$. The bottom plot sweeps final size $R_\infty$ against $R_0$ above the dashed herd-immunity curve $h = 1 - 1/R_0$. Olive shading shows the overshoot gap between $h$ and $R_\infty$.
+
+This deterministic model assumes a closed, homogeneously mixed population with constant transmission $\beta$, exponential recovery $\gamma$, and permanent immunity. It leaves out contact-network structure, latency, waning immunity, behavioural shifts, and stochastic extinction. Source: Kermack and McKendrick, *Proceedings of the Royal Society A* 115 (1927), pages 700 to 721.

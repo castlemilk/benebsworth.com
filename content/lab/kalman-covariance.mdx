@@ -1,0 +1,11 @@
+## Watch the covariance tube shear and pinch
+
+Time runs left to right across 24 one-second steps, position rises vertically, and velocity extends into depth. Each predict step shears the amber 2-sigma ellipse diagonally and inflates it with process noise $Q$. Every rose position reading then slices across that tilted ellipse, pinching cyan posterior uncertainty in both position and velocity.
+
+Open at **Riccati steady state (k = 24)** with **Balanced filter (default)** to read $K_p = 0.653$, $K_v = 0.329\text{ s}^{-1}$ and $\sigma_p = 0.646\text{ m}$. Drag **Sensor noise** to $2.5\text{ m}$: the tube widens to $\sigma_p = 1.677\text{ m}$ while $K_p$ drops to $0.450$. Pick **5-step sensor blackout** and inspect **End of blackout (k = 15)** ($\sigma_p = 4.274\text{ m}$), then **First recovery (k = 16)** ($K_p = 0.978$, $\sigma_p = 0.791\text{ m}$).
+
+## What the linked plate shows
+
+The top plot tracks Kalman position error inside its teal $\pm 2\sigma_p$ envelope alongside copper predicted peaks and rose sensor errors. The bottom plot graphs exact Riccati steady-state gain $K_{p,\infty}$ and uncertainty $\sigma_{p,\infty}$ against the dimensionless noise ratio $q\Delta t^3/R$.
+
+This model assumes linear constant-velocity dynamics, Gaussian noise, fixed $\Delta t = 1\text{ s}$ and known $q$ and $R$. Source: R. E. Kalman (1960), *Journal of Basic Engineering*, and Bar-Shalom, Li and Kirubarajan (2001).

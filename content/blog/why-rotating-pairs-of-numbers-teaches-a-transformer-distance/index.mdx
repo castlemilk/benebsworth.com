@@ -1,0 +1,147 @@
+---
+title: "Why rotating pairs of numbers teaches a transformer distance"
+date: "2026-12-17T00:00:00.000Z"
+description: "Rotating query and key feature pairs at geometric frequencies turns absolute token positions into exact relative distance inside every attention dot product."
+labels: ai,machine-learning,transformers,positional-encoding
+draft: true
+release: false
+heroImage: /blog/why-rotating-pairs-of-numbers-teaches-a-transformer-distance/hero.webp
+takeaways:
+  - "Additive sinusoidal encodings break shift invariance through content-position cross terms: moving two coincident aligned tokens from 0 to 16 shifts the normalised score from 2.0000 to 2.3091."
+  - "Block-diagonal 2x2 rotations at frequencies theta_i = b^(-2i/d) cancel any global shift identically, holding the rotated inner product constant to better than 1e-13."
+  - "At base 10,000 in a 64-dimensional head, the aligned kernel K(Delta) drops from +1.0000 at Delta = 0 to +0.6054 at Delta = 16 and +0.2839 at Delta = 128, bounded by an Abel-summation decay envelope."
+  - "Raising the base to 500,000 keeps the fastest wavelength fixed at 6.28 tokens while stretching the slowest wavelength 44.25 times to 2.08 million tokens and lifting K(128) to +0.5934."
+---
+
+Self-attention is blind to word order on its own. Swap two tokens and every query-key dot product stays identical. Vaswani and colleagues fixed this by adding a sinusoidal vector $p_m$ to each token at position $m$. Since $\langle p_m, p_n \rangle$ is a sum of cosines in $n - m$, a natural first guess is that adding $p_m$ to queries and keys makes attention depend only on relative distance.
+
+That guess breaks as soon as content enters the dot product. Place two identical aligned unit vectors $q = k = (1, 0, 1, 0, \dots, 1, 0)$ in a 64-dimensional head at position 0, where $\Delta = 0$. Their normalised additive score $\frac{1}{32}\langle q + p_0, k + p_0 \rangle$ equals $2.0000$. Slide both tokens together to position $m = n = 16$, keeping $\Delta = 0$, and the score jumps to $2.3091$. Move a pair separated by 16 tokens from $(0, 16)$ to $(64, 80)$ and the score drifts from $1.7599$ to $2.0155$. Translating a phrase down a document alters its own attention logits.
+
+Assume familiarity with inner products, $2 \times 2$ rotation matrices, complex numbers and scaled dot-product attention. Throughout, we hold one attention head fixed at dimension $d = 64$ ($M = d / 2 = 32$ feature pairs), with query at position $m$, key at $n = m + \Delta$ and separation $\Delta \ge 0$ in tokens. Our observables are the normalised rotated inner product $\frac{1}{M}\langle R_m q, R_n k \rangle$, the aligned kernel $K(\Delta)$ and the Abel-summation decay envelope across bases from $316$ to $1{,}000{,}000$.
+
+## Adding waves leaks absolute position
+
+Expand the inner product of vectors shifted by additive sinusoidal encodings $p_m$ and $p_n$, where pair $i$ holds $(\sin(m\theta_i), \cos(m\theta_i))$. Four terms emerge.
+
+<Equation id="eqn:rope-rotary-embeddings-1" number="1" caption="Inner product under additive sinusoidal positional encoding. Only the fourth term depends purely on relative distance n - m; the middle cross terms leak absolute positions m and n." latex="\langle q + p_m,\; k + p_n \rangle = \langle q, k \rangle + \langle q, p_n \rangle + \langle p_m, k \rangle + \sum_{i=0}^{d/2-1} \cos\bigl((n - m)\theta_i\bigr)">
+
+$$
+\langle q + p_m,\; k + p_n \rangle = \langle q, k \rangle + \langle q, p_n \rangle + \langle p_m, k \rangle + \sum_{i=0}^{d/2-1} \cos\bigl((n - m)\theta_i\bigr)
+$$
+
+</Equation>
+
+The final term $\langle p_m, p_n \rangle$ is truly shift invariant: replacing $(m, n)$ by $(m + s, n + s)$ cancels $s$. Yet $\langle q, p_n \rangle$ and $\langle p_m, k \rangle$ couple token content directly to absolute position. For aligned unit vectors, those cross terms add $\frac{1}{M}\sum_i (\sin(m\theta_i) + \sin(n\theta_i))$, which vanishes at $m = n = 0$ and climbs to $+0.3091$ at $m = n = 16$. Learned projections can partly damp this behaviour on seen lengths, yet the raw geometry has no translation symmetry.
+
+## Rotating pairs cancels global shift
+
+Rotary Position Embeddings (RoPE), introduced by Jianlin Su and colleagues in 2021, replace addition with orthogonal rotation. Split each $d$-dimensional vector into $M = d / 2$ pairs $(x_{2i}, x_{2i+1})$ and turn pair $i$ anticlockwise by $m\theta_i$ at token position $m$.
+
+<Equation id="eqn:rope-rotary-embeddings-2" number="2" caption="Block-diagonal RoPE matrix R_m in SO(d) and geometric inverse frequencies theta_i. Each 2x2 block rotates one feature pair at its own angular velocity." latex="\begin{aligned} R_m &= \mathrm{diag}\bigl(R_{m,0},\, R_{m,1},\, \dots,\, R_{m,d/2-1}\bigr), \qquad \theta_i = b^{-2i/d} \\ R_{m,i} &= \begin{pmatrix} \cos(m\theta_i) & -\sin(m\theta_i) \\ \sin(m\theta_i) & \cos(m\theta_i) \end{pmatrix}, \qquad i \in \{0, 1, \dots, d/2 - 1\} \end{aligned}">
+
+$$
+\begin{aligned}
+R_m &= \mathrm{diag}\bigl(R_{m,0},\, R_{m,1},\, \dots,\, R_{m,d/2-1}\bigr), \qquad \theta_i = b^{-2i/d} \\
+R_{m,i} &= \begin{pmatrix} \cos(m\theta_i) & -\sin(m\theta_i) \\ \sin(m\theta_i) & \cos(m\theta_i) \end{pmatrix}, \qquad i \in \{0, 1, \dots, d/2 - 1\}
+\end{aligned}
+$$
+
+</Equation>
+
+Each $2 \times 2$ block is orthogonal, so $R_m \in \mathrm{SO}(d)$ preserves Euclidean norm $\|R_m v\|_2 = \|v\|_2$, satisfies $R_m^\top = R_{-m}$ and composes as $R_m R_n = R_{m+n}$. Shift both query and key by any global offset $s$ and take their inner product.
+
+<Equation id="eqn:rope-rotary-embeddings-3" number="3" caption="Exact translation invariance of RoPE. Because R_{m+s}^T R_{n+s} = R_{n-m}, the global shift s cancels identically for any query q and key k." latex="\langle R_{m+s} q,\; R_{n+s} k \rangle = q^\top R_{m+s}^\top R_{n+s} k = q^\top R_{(n+s)-(m+s)} k = \langle q,\; R_{n-m} k \rangle">
+
+$$
+\langle R_{m+s} q,\; R_{n+s} k \rangle = q^\top R_{m+s}^\top R_{n+s} k = q^\top R_{(n+s)-(m+s)} k = \langle q,\; R_{n-m} k \rangle
+$$
+
+</Equation>
+
+Position acts multiplicatively on the vector, leaving zero cross terms. Across 100 random 64-dimensional pairs tested over shifts from $-2{,}000$ to $+2{,}000$ tokens, the per-pair residual stays below $10^{-13}$, set solely by floating-point rounding.
+
+![Three coaxial RoPE frequency cylinders along the token axis at base 10,000 and separation 16 tokens, with fast amber, mid cyan and slow violet helices and a coaxial end-cap locking the relative angles between the white query and rose key vectors.](./multi-frequency-helices.webp)
+
+Each pair behaves like a clock hand turning at $\theta_i$ radians per token, with wavelength $\lambda_i = 2\pi / \theta_i$. At base $b = 10{,}000$, the fastest band $i = 0$ has $\theta_0 = 1$ rad/token and $\lambda_0 = 2\pi \approx 6.28$ tokens. Band $i = 10$ turns at $0.0562$ rad/token ($\lambda_{10} = 111.73$ tokens), band $i = 24$ turns at $10^{-3}$ rad/token ($\lambda_{24} = 6{,}283$ tokens), and the slowest band $i = 31$ spans $47{,}117$ tokens per turn.
+
+<Callout type="thinking">
+Read pair $(x_{2i}, x_{2i+1})$ as a complex number $z_i = x_{2i} + \mathrm{i} x_{2i+1}$. Then $R_m$ multiplies $z_i$ by $e^{\mathrm{i} m \theta_i}$, and the real inner product becomes $\mathrm{Re}\sum_i (e^{\mathrm{i} m \theta_i} q_i)^* (e^{\mathrm{i} n \theta_i} k_i) = \mathrm{Re}\sum_i q_i^* k_i e^{\mathrm{i}(n-m)\theta_i}$. Unit phases cancel under conjugation.
+</Callout>
+
+## Relative decay and the Abel envelope
+
+Align every complex pair to $(1, 0)$ so content phase offsets vanish. The normalised RoPE dot product reduces to the relative kernel $K(\Delta; b)$, averaging $M = 32$ cosines over four decades of frequency.
+
+<Equation id="eqn:rope-rotary-embeddings-4" number="4" caption="Exact aligned RoPE kernel K(Delta; b) and its continuum large-d limit via the cosine integral Ci. Between 1 and b tokens, the kernel decays logarithmically with slope -1 / ln b." latex="\begin{aligned} K(\Delta; b) &= \frac{1}{d/2}\sum_{i=0}^{d/2-1} \cos(\Delta \theta_i) \\ K_\infty(\Delta; b) &= \frac{1}{\ln b}\int_{\Delta/b}^{\Delta}\frac{\cos t}{t}\,dt = \frac{\mathrm{Ci}(\Delta) - \mathrm{Ci}(\Delta/b)}{\ln b} \approx 1 - \frac{\ln \Delta + \gamma}{\ln b} \end{aligned}">
+
+$$
+\begin{aligned}
+K(\Delta; b) &= \frac{1}{d/2}\sum_{i=0}^{d/2-1} \cos(\Delta \theta_i) \\
+K_\infty(\Delta; b) &= \frac{1}{\ln b}\int_{\Delta/b}^{\Delta}\frac{\cos t}{t}\,dt = \frac{\mathrm{Ci}(\Delta) - \mathrm{Ci}(\Delta/b)}{\ln b} \approx 1 - \frac{\ln \Delta + \gamma}{\ln b}
+\end{aligned}
+$$
+
+</Equation>
+
+Here $\gamma \approx 0.5772$ is the Euler-Mascheroni constant. At base $10{,}000$, $K(\Delta)$ falls from $+1.0000$ at $\Delta = 0$ to $+0.6054$ at $\Delta = 16$, $+0.4346$ at $\Delta = 64$ and $+0.2839$ at $\Delta = 128$, oscillating around the logarithmic line $1 - (\ln 128 + \gamma) / \ln 10{,}000 = 0.4105$ because 32 bands are discrete.
+
+For arbitrary learned pairs $h_i = q_i^* k_i \in \mathbb{C}$, Su and colleagues bound the inner product using Abel summation by parts on the partial sums $S_j(\Delta) = \sum_{i=0}^{j} e^{\mathrm{i}\Delta\theta_i}$.
+
+<Equation id="eqn:rope-rotary-embeddings-5" number="5" caption="Abel summation-by-parts bound (with h_M = 0) and normalised decay envelope E_Abel(Delta; b), starting at 1 for Delta = 0 and decaying as fast bands cancel." latex="\begin{aligned} \left|\mathrm{Re}\sum_{i=0}^{M-1} h_i e^{\mathrm{i}\Delta\theta_i}\right| &= \left|\mathrm{Re}\sum_{j=0}^{M-1} (h_j - h_{j+1}) S_j(\Delta)\right| \le \Bigl(\max_{0 \le j < M} |h_j - h_{j+1}|\Bigr)\sum_{j=0}^{M-1} |S_j(\Delta)| \\ E_{\mathrm{Abel}}(\Delta; b) &= \frac{2}{M(M+1)}\sum_{j=0}^{M-1} \left|\sum_{i=0}^{j} e^{\mathrm{i}\Delta\theta_i}\right| \end{aligned}">
+
+$$
+\begin{aligned}
+\left|\mathrm{Re}\sum_{i=0}^{M-1} h_i e^{\mathrm{i}\Delta\theta_i}\right| &= \left|\mathrm{Re}\sum_{j=0}^{M-1} (h_j - h_{j+1}) S_j(\Delta)\right| \le \Bigl(\max_{0 \le j < M} |h_j - h_{j+1}|\Bigr)\sum_{j=0}^{M-1} |S_j(\Delta)| \\
+E_{\mathrm{Abel}}(\Delta; b) &= \frac{2}{M(M+1)}\sum_{j=0}^{M-1} \left|\sum_{i=0}^{j} e^{\mathrm{i}\Delta\theta_i}\right|
+\end{aligned}
+$$
+
+</Equation>
+
+Dividing by $M(M+1)/2 = 528$ normalises the envelope to $1.0000$ at $\Delta = 0$. At base $10{,}000$, $E_{\mathrm{Abel}}$ drops to $0.4636$ at $\Delta = 16$ and $0.2878$ at $\Delta = 128$.
+
+![Linked plate comparing RoPE at base 500,000 against base 10,000 over 0 to 128 tokens, plus three phase clocks for bands i = 0, 10 and 24 showing K(128) rising from +0.2839 to +0.5934 and Abel envelope rising from 0.2878 to 0.4013.](./kernel-and-phase-clocks.svg)
+
+Inspect the Lab at its entry stop **Shifted +16 tok** under **Standard RoPE (b = 10k)**: $K(16)$ reads $+0.6054$ (drift below $10^{-13}$), Abel reads $0.4636$, positions read $16 \to 32$ and additive-PE drift reads $+0.152$. Press Play, jump between **Origin (m = s)** and **Shifted +64 tok**, or scrub **Global token shift s**. Every hand on the coaxial end-cap and paper clocks spins continuously, yet all three coloured wedges keep their exact widths and $K(16)$ stays frozen at $+0.6054$ while additive drift wanders to $+0.256$.
+
+<SpatialLab slug="rope-rotary-embeddings" />
+
+Choose **Coincident tokens (Δ = 0)** for the limiting case: both slices merge, every wedge closes and $K(0)$ hits $+1.0000$. Then return to **Standard RoPE (b = 10k)** and drag **Relative distance Δ = n − m** to $128$. The fast amber band winds through $20.4$ turns ($128$ radians), the mid cyan band wraps past one full turn ($7.20$ radians), $K(128)$ drops to $+0.2839$ and the Abel envelope falls to $0.2878$.
+
+<PullQuote>
+Shift both tokens together and every feature pair spins around its cylinder at a different speed. Because query and key share the same angular velocity in every pair, their separation angle stays welded shut.
+</PullQuote>
+
+## Stretching the base for long context
+
+Equation (4) shows why $b = 10{,}000$ decays too steeply on long documents: its slope is $-1 / \ln b$ and its slowest band runs out of half-turn phase near $\lambda_{31} / 2 \approx 23{,}559$ tokens. Uniform linear interpolation shrinks every frequency equally, rescuing slow bands at the cost of blurring the fast local band $i = 0$.
+
+Adjusted Base Frequency (ABF), linked to NTK-aware scaling, instead lifts the base from $10{,}000$ to $b' = 500{,}000$. Band $i$ scales by $(b / b')^{2i/d}$, leaving $\lambda_0 = 2\pi = 6.28$ tokens untouched while stretching the slowest band by $(500{,}000 / 10{,}000)^{62/64} = 44.25$, from $47{,}117$ tokens to $2.08$ million tokens.
+
+![Concentric RoPE helices at separation 128 tokens under base 500,000, showing the fast amber band still wound 20.4 times while the cyan mid band relaxes to 2.12 radians and the violet outer band stays nearly straight at 0.007 radians.](./long-context-abf.webp)
+
+Select **Long-context ABF (b = 500k)** ($\log_{10} b = 5.699$, $\Delta = 128$). The amber inner helix keeps its $20.4$ coils, while the cyan relative angle relaxes from $7.20$ to $2.12$ radians ($\lambda_{10} = 379.42$ tokens) and the violet band tightens from $0.128$ to $0.007$ radians ($\lambda_{24} = 118{,}149$ tokens). Across all 32 pairs, $K(128)$ climbs from $+0.2839$ to $+0.5934$ and $E_{\mathrm{Abel}}$ rises from $0.2878$ to $0.4013$.
+
+<Callout type="warning">
+Test the failure preset **Small-base aliasing (b = 316)** at $\Delta = 128$ and $s = 32$. Dropping $b$ to $10^{2.5} \approx 316.2$ compresses $\lambda_{31}$ to $1{,}660$ tokens and $\lambda_{10}$ to $37.97$ tokens. Even the slow violet band turns $1.71$ radians over $128$ tokens, collapsing $K(128)$ to $+0.1728$ as far tokens alias onto near ones.
+</Callout>
+
+<Callout type="info">
+Sign convention. Equation (2) rotates $(x_{2i}, x_{2i+1})$ anticlockwise by $+m\theta_i$. Flipping the sign leaves the even cosine kernel $K(\Delta)$ unchanged while reversing the skew-symmetric sine term in general query-key dot products.
+</Callout>
+
+## What the model leaves out
+
+This Lab isolates exact rotary geometry for one 64-dimensional head with aligned unit vectors. Trained transformers learn content pairs whose magnitudes and phase offsets vary by token, letting a head attend sharply to a distant key whenever $q_i^* k_i$ counters $e^{\mathrm{i}\Delta\theta_i}$. Softmax normalisation, causal masking, $1/\sqrt{d}$ scaling and multi-head mixing sit downstream of this dot product.
+
+Context extension also demands more than raising $b$ at inference. Changing $10{,}000$ to $500{,}000$ shifts mid-band phases away from pretrained weights, so practical systems pair ABF with long-context fine-tuning or with YaRN, which blends frequency ramps and rescales attention temperature. In 3D we render three representative bands ($i = 0, 10, 24$), whereas $K(\Delta)$, the Abel envelope and the invariance check sum all 32 pairs.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/rope-rotary-embeddings/)
+
+- Jianlin Su, Yu Lu, Shengfeng Pan, Ahmed Murtadha, Bo Wen and Yunfeng Liu, *RoFormer: Enhanced Transformer with Rotary Position Embedding* (2021, *Neurocomputing* 2024): defines RoPE, proves relative inner products and derives the Abel decay bound.
+- Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan Gomez, Lukasz Kaiser and Illia Polosukhin, *Attention Is All You Need* (NeurIPS 2017): introduces scaled dot-product attention and additive sinusoidal positional encodings.
+- Wenhan Xiong, Jingyu Liu, Igor Molybog and colleagues, *Effective Long-Context Scaling of Foundation Models* (NAACL 2024): introduces Adjusted Base Frequency (ABF), raising the RoPE base from 10,000 to 500,000.
+- Bowen Peng, Jeffrey Quesnelle, Honglu Fan and Enrico Shippole, *YaRN: Efficient Context Window Extension of Large Language Models* (ICLR 2024): analyses wavelength bands under NTK-aware scaling and adds temperature rescaling.
+- Ofir Press, Noah Smith and Mike Lewis, *Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation* (ICLR 2022): compares rotary encodings with linear attention biases (ALiBi).

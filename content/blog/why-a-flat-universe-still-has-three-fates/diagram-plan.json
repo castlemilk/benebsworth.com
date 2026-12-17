@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "One-dimensional mechanics of the cosmos": {
+      "figure": "./planck-potential-landscape.webp",
+      "teaches": "Read spatial curvature as the horizontal energy line E = Omega_k / 2 and watch how Planck flat LambdaCDM clears the rose dark-energy barrier peak V_max = -0.386 while Einstein-de Sitter climbs toward rest.",
+      "source": "Equations 1 and 2 rendered from the Friedmann phase-space Lab model at Planck 2018 parameters (Omega_m = 0.315, Omega_Lambda = 0.685)."
+    },
+    "Three fates on the flat line": {
+      "figure": "./cosmic-destiny-phase-plate.svg",
+      "teaches": "See that Planck LambdaCDM (13.80 Gyr runaway) and the flat Big Crunch (Omega_m = 1.4, Omega_Lambda = -0.4, 48.0 Gyr recollapse at a_max = 1.518) both lie on the dashed k = 0 flatness line.",
+      "source": "Equations 1 and 3 with exact RK4 scale-factor trajectories and Carroll, Press and Turner (1992) phase-space boundaries."
+    },
+    "Clearing or bouncing off the barrier": {
+      "figure": "./bounce-barrier-reflection.webp",
+      "teaches": "Observe the rose potential barrier peak V_max = -0.551 rising above the amber energy line E = -0.658 at Omega_m = 0.315, Omega_Lambda = 2.0, producing a turnaround at a_min = 0.642 with no Big Bang.",
+      "source": "Equations 2 and 4 rendered from the Lab model at Omega_m = 0.315, Omega_Lambda = 2.000."
+    },
+    "Explore the phase plane in the Lab": {
+      "proseOnly": "Hosts the interactive SpatialLab widget alongside the regularised conformal-time RK4 equation and step-by-step preset experiments."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the physical scope and assumptions omitted from the dust-plus-Lambda model (radiation, evolving w(a), inflation, and visual clipping)."
+    },
+    "Reading further": {
+      "proseOnly": "Provides the standalone Lab link and primary cosmology references."
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "The algebraic ceiling of a single binding site": {
+      "proseOnly": "Equation 1 derives the exact hyperbolic optimum K* = sqrt(2000) mmHg and its 38.2% delivery ceiling algebraically in one paragraph."
+    },
+    "Concerted switching across four identical sites": {
+      "figure": "./tetramer-lungs-r-state.webp",
+      "teaches": "See the open R-state haemoglobin tetramer at 100 mmHg alveolar pressure with all six salt bridges ruptured, dimers rotated 14.6 degrees, and 95.7% oxygen saturation.",
+      "source": "Equations 2 and 3 evaluated at pO2 = 100 mmHg (log10 L = 3.95, c = 0.014, K_R = 2.8 mmHg), rendered from the Lab model."
+    },
+    "Watch the dimers turn and the salt bridges snap": {
+      "figure": "./tetramer-muscle-t-state.webp",
+      "teaches": "Compare the working-muscle conformation at 20 mmHg against the lung state: dimers pull back to 3.8 degrees, four of six salt bridges re-form, and saturation drops to 28.9%.",
+      "source": "MWC n = 4 model evaluated at pO2 = 20 mmHg (R_bar = 25.2%, Y = 28.9%), rendered from the Lab model following Baldwin and Chothia (1979)."
+    },
+    "Why the Hill slope measures occupancy variance": {
+      "figure": "./sigmoid-and-hill-plate.svg",
+      "teaches": "Read the 66.8% versus 9.6% oxygen delivery gap between 100 and 20 mmHg alongside the Hill plot tangent slope n_H = 2.85 at P50 = 27.6 mmHg.",
+      "source": "Equations 2 to 5 evaluated from the Lab model at the entry frame (30 mmHg, log10 L = 3.95, c = 0.014, K_R = 2.8 mmHg)."
+    },
+    "What the model leaves out": {
+      "proseOnly": "Scope statement contrasting concerted MWC with KNF sequential models, alpha/beta chain differences, and explicit effector chemistry."
+    },
+    "Reading further": {
+      "proseOnly": "Bibliographic references and link to the standalone Lab."
+    }
+  }
+}

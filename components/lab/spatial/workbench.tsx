@@ -9,7 +9,7 @@ import { SpatialScene } from './scene'
 import { CurveDiagram, curveDiagramStills } from './curve-diagram'
 
 const TAU = 2 * Math.PI
-const SPATIAL_DESK_LABEL: Record<string, string> = { engineering: 'electrical engineering', biology: 'life sciences', earth: 'earth & space' }
+const SPATIAL_DESK_LABEL: Record<string, string> = { engineering: 'electrical engineering', biology: 'life sciences', earth: 'earth & space', ai: 'ai & machine learning', cosmology: 'cosmology' }
 const buttonClass = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-[var(--color-border)] px-3 py-2 text-xs font-medium text-fg transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-project'
 
 export function SpatialWorkbench({ lesson }: { lesson: SpatialLesson }) {

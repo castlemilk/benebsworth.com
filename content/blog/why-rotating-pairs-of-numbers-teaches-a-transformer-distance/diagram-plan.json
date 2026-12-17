@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Adding waves leaks absolute position": {
+      "proseOnly": "Equation 1 expands the additive sinusoidal inner product algebraically to expose the two absolute-position cross terms."
+    },
+    "Rotating pairs cancels global shift": {
+      "figure": "./multi-frequency-helices.webp",
+      "teaches": "See the three coaxial RoPE frequency bands spiralling along the token axis and read how the coaxial end-cap locks relative query-key angles under global shift.",
+      "source": "Equations 2 and 3 rendered from the Lab model at standard base 10,000, relative distance 16 tokens, query position 16 and key position 32. Su et al. (2021)."
+    },
+    "Relative decay and the Abel envelope": {
+      "figure": "./kernel-and-phase-clocks.svg",
+      "teaches": "Compare K(Delta) and the Abel-summation decay envelope for base 500,000 against base 10,000 across 0 to 128 tokens, and read exact phase-clock angles for bands i = 0, 10 and 24.",
+      "source": "Equations 4 and 5 evaluated in the Lab model at Delta = 128 and log10(b) = 5.699 versus reference base 10,000. Su et al. (2021), Section 3.4.3."
+    },
+    "Stretching the base for long context": {
+      "figure": "./long-context-abf.webp",
+      "teaches": "Contrast how raising the base to 500,000 keeps the inner fast band tightly coiled over 128 tokens while unwinding the cyan mid band and violet slow band to hold K(128) at +0.5934.",
+      "source": "Lab model rendered at Delta = 128 and log10(b) = 5.699 (b = 500,035). Xiong et al. (2024) Adjusted Base Frequency."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the scope boundary: single aligned 64-dimensional head without learned content phases, softmax normalisation or YaRN temperature rescaling."
+    },
+    "Reading further": {
+      "proseOnly": "A list of primary papers."
+    }
+  }
+}

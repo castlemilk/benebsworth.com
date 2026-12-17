@@ -1,0 +1,11 @@
+## Excite standing eigenmodes on the unit sphere
+
+This Lab draws one real orthonormal spherical harmonic $Y_l^m(\theta, \phi)$ as a standing wave $r = 1 + A\cos(\Phi)\,Y_l^m$. Blue lobes bulge outside the unit cage and amber lobes dimple inside it. White nodal circles stay fixed on $r = 1$ through the whole cycle. At entry ($l = 3, m = 1$, **Peak +**), read $\lambda = 12$ ($3$ above $3^2 = 9$), $3$ nodal circles ($1$ meridian and $2$ latitudes at $\pm 26.57^\circ$), $6$ lobes, and peak excursion $+0.378 R$.
+
+Scrub to **Zero crossing** to flatten the surface onto the unit sphere, then to **Peak −** ($-0.378 R$) to invert the lobes. Drag **Angular degree l** to $6$ to watch $\lambda$ jump to $42$ and total nodal circles reach $6$. Choose **Sectoral (l=3, m=3)** to keep $\lambda = 12$ while shifting all $3$ nodal circles onto meridians. Pick **Zonal (l=4, m=0)** for $4$ axisymmetric nodal parallels at $\lambda = 20$. Push $m$ above $l$ to watch the model clamp $m$ cleanly to $l$.
+
+## What the plate shows
+
+The top plot traces the normalised polar profile across latitude and marks each exact nodal latitude with an open ring. Below it, the discrete eigenvalue ladder $l(l + 1)$ rises above the dashed flat squares $l^2$ from $l = 1$ to $6$. At the foot, an $8$-point Gauss-Legendre rule verifies $\lVert Y_l^m\rVert^2 = 1.00000$ and $\langle Y_l^m, Y_{l+2}^m\rangle = 0.00000$ to machine precision.
+
+The Lab draws one linear cosine eigenmode ($m \ge 0$, $l = 1$ to $6$) at exaggerated radial amplitude $A$. Negative $m$ rotates the same shape around the polar axis. General superpositions inside one eigenspace break the circular nodal mesh while keeping $\lambda = l(l + 1)$.

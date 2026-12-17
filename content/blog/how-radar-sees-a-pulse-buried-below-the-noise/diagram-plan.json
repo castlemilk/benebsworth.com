@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Why pulse energy beats peak height": {
+      "proseOnly": "Two equations define the baseband LFM chirp and derive the Cauchy-Schwarz matched-filter SNR gain 10 log10(BT), verified numerically with Monte Carlo white-noise trials."
+    },
+    "The Woodward ambiguity surface and its sheared ridge": {
+      "figure": "./ambiguity-knife-ridge.webp",
+      "teaches": "See how linear FM chirping shears the broad violet unmodulated pulse envelope into a razor-thin amber diagonal knife ridge of width 1/B while conserving total ambiguity volume.",
+      "source": "Equations 3 and 4 evaluated at BT = 32, f_d T = 0, Rectangular window, rendered from the Lab entry frame. Woodward (1953) and Klauder et al. (1960)."
+    },
+    "Range-Doppler coupling along the knife blade": {
+      "figure": "./doppler-coupled-slice.webp",
+      "teaches": "See how a positive Doppler shift f_d T = +2.5 moves the cyan slice plane and slides the compressed peak to tau = -0.078 T along the sheared ridge while the true-delay probe falls into the sidelobes.",
+      "source": "Equation 3 evaluated at BT = 32, f_d T = +2.5, Rectangular window, rendered from the Lab model."
+    },
+    "Taming the sidelobes with a Hamming taper": {
+      "figure": "./chirp-compression-plate.svg",
+      "teaches": "Compare a -6 dB noise-buried chirp against its matched-filter output in dB, showing how a Hamming receiver taper drops sidelobes to -32.7 dB well below the -13.3 dB rectangular reference for both zero and shifted Doppler.",
+      "source": "Equation 5 evaluated at BT = 32, f_d T = +2.5, Hamming receiver window, with deterministic -6 dB band-limited Gaussian noise trace. Harris (1978)."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States scope limits including wideband Doppler dilation, ADC quantisation, nonlinear FM waveforms, and coloured clutter."
+    },
+    "Reading further": {
+      "proseOnly": "A list of primary radar signal-processing references and the standalone Lab link."
+    }
+  }
+}

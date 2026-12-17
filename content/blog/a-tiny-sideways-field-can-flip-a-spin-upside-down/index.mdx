@@ -1,0 +1,147 @@
+---
+title: "A tiny sideways field can flip a spin upside down"
+date: "2026-12-17T00:00:00.000Z"
+description: "Drive a two-level spin with a weak transverse RF field near Larmor resonance, and a tight lab-frame spiral collapses into one circle in the rotating frame."
+labels: physics,quantum-mechanics,nmr,rabi-oscillations
+draft: true
+release: false
+heroImage: /blog/a-tiny-sideways-field-can-flip-a-spin-upside-down/hero.webp
+takeaways:
+  - "A static sideways field of 0.08 B₀ tilts the net field by 4.57° and flips at most 0.64% of the spin population, yet rotating that same field at Larmor resonance flips 100.0% at t = π/Ω₁."
+  - "In the frame rotating at the drive frequency ω, the oscillating field becomes one static vector Ω_eff = (Ω₁, 0, Δ) tilted by α = atan2(Ω₁, Δ) from +z."
+  - "Detuning by Δ = Ω₁ tilts Ω_eff to 45.0°, halves peak inversion to 50.0% on the Lorentzian P_max(Δ) = 1/(1 + (Δ/Ω₁)²) with FWHM = 2Ω₁, and speeds oscillation by √2 to 1.414 Ω₁."
+  - "Direct lab-frame RK4 integration of dS/dt = S × B(t) matches the rotating-frame analytical curve to 1.5 × 10⁻⁶ over two resonant Rabi cycles."
+---
+
+Put a proton in a strong vertical magnetic field $B_0 \hat{z}$, aligned at the north pole $|\uparrow\rangle$, and add a weak sideways field $B_1 = 0.08\,B_0$. If that sideways field stays still, vector addition suggests almost nothing happens. The net field tilts by $\arctan(0.08) = 4.57^\circ$ from vertical, so the spin precesses in a narrow cone and never drops past $9.15^\circ$ of latitude. Its probability of flipping to the south pole $|\downarrow\rangle$ stays below $0.08^2 / (1 + 0.08^2) = 0.64\%$.
+
+Now rotate that exact same $0.08\,B_0$ sideways field in the horizontal plane at the spin's Larmor frequency $\Omega_0 = \gamma B_0$. Instead of wobbling near the north pole, the spin spirals down the Bloch sphere and lands squarely at the south pole after $6.25$ Larmor turns, reaching $100.0\%$ inversion. Synchrony turns a $0.64\%$ tremor into a complete reversal.
+
+Assume familiarity with two-level quantum states, cross products and rotating frames. Throughout, we track an isolated spin-1/2 particle with positive gyromagnetic ratio $\gamma > 0$, prepared in $|\uparrow\rangle$ at $t = 0$ so its Bloch vector starts at $\mathbf{S}(0) = (0, 0, +1)$ on the unit sphere. Fields sit in angular-frequency units $\Omega_0 = \gamma B_0$ and $\Omega_1 = \gamma B_1$, time runs in $\Omega_1 t$, and the observable is the inversion probability $P_\downarrow(t) = (1 - S_z(t)) / 2$ against detuning $\Delta = \Omega_0 - \omega$.
+
+## Precession in the laboratory frame
+
+A pure two-level state $|\psi(t)\rangle = c_\uparrow(t)|\uparrow\rangle + c_\downarrow(t)|\downarrow\rangle$ corresponds to the unit Bloch vector $\mathbf{S}(t) = \langle\psi(t)|\boldsymbol{\sigma}|\psi(t)\rangle$, with $S_z = +1$ at $|\uparrow\rangle$ and $S_z = -1$ at $|\downarrow\rangle$. Under $H(t) = -\frac{\hbar}{2}\gamma\mathbf{B}(t)\cdot\boldsymbol{\sigma}$, Heisenberg's equation reduces to the classical magnetic torque law.
+
+<Equation id="eqn:larmor-rabi-resonance-1" number="1" caption="The lab-frame Bloch equation in frequency units γ = 1, driven by a static field Ω₀ along +z and a co-rotating circularly polarised RF field Ω₁ at angular frequency ω." latex="\frac{d\mathbf{S}}{dt}=\mathbf{S}\times\mathbf{B}(t),\qquad \mathbf{B}_{\mathrm{RWA}}(t)=\bigl(\Omega_1\cos\omega t,\;-\Omega_1\sin\omega t,\;\Omega_0\bigr)">
+
+$$
+\frac{d\mathbf{S}}{dt}=\mathbf{S}\times\mathbf{B}(t),\qquad \mathbf{B}_{\mathrm{RWA}}(t)=\bigl(\Omega_1\cos\omega t,\;-\Omega_1\sin\omega t,\;\Omega_0\bigr)
+$$
+
+</Equation>
+
+Check the handedness at $\Omega_1 = 0$: from $\mathbf{S} = (1, 0, 0)$, the cross product $\mathbf{S}\times\Omega_0\hat{z} = (0, -\Omega_0, 0)$ turns clockwise viewed from above, with angular velocity $-\Omega_0\hat{z}$. The minus sign on $\sin\omega t$ in equation (1) keeps the transverse drive locked to that free precession.
+
+When the sideways field does not rotate ($\omega = 0$), the total field points along $(\Omega_1, 0, \Omega_0)$ at angle $\theta_{\mathrm{static}} = \arctan(\Omega_1 / \Omega_0)$ from vertical. Starting at $(0, 0, +1)$, the Bloch vector circles that axis down to $S_{z,\min} = \cos(2\theta_{\mathrm{static}})$, capping inversion at $P_{\max,\mathrm{static}} = r^2 / (1 + r^2)$ for $r = \Omega_1/\Omega_0$. That ceiling is $0.64\%$ at $r = 0.08$ and $0.16\%$ at $r = 0.04$: a static sideways torque nudges the spin southward for half a Larmor turn and undoes its work on the next half turn.
+
+## Stepping into the rotating frame
+
+To freeze the fast drive, step into a frame $(\hat{x}', \hat{y}', \hat{z}')$ rotating at $\boldsymbol{\omega}_f = -\omega\hat{z}$, where $\hat{x}'(t) = \cos(\omega t)\hat{x} - \sin(\omega t)\hat{y}$ and $\hat{y}'(t) = \sin(\omega t)\hat{x} + \cos(\omega t)\hat{y}$. The derivative shifts by $(d\mathbf{S}/dt)_{\mathrm{lab}} = (d\mathbf{S}/dt)_{\mathrm{rot}} + \boldsymbol{\omega}_f \times \mathbf{S}$. Substituting equation (1) cancels every factor of $\omega t$ and leaves a static precession equation $d\mathbf{S}'/dt = \mathbf{S}' \times \boldsymbol{\Omega}_{\mathrm{eff}}$.
+
+<Equation id="eqn:larmor-rabi-resonance-2" number="2" caption="Effective field in the rotating frame, its generalised Rabi frequency Ω_R and its tilt angle α from +z." latex="\boldsymbol{\Omega}_{\mathrm{eff}}=\bigl(\Omega_1,\;0,\;\Delta\bigr),\qquad \Delta=\Omega_0-\omega,\qquad \Omega_R=\sqrt{\Omega_1^2+\Delta^2},\qquad \tan\alpha=\frac{\Omega_1}{\Delta}">
+
+$$
+\boldsymbol{\Omega}_{\mathrm{eff}}=\bigl(\Omega_1,\;0,\;\Delta\bigr),\qquad \Delta=\Omega_0-\omega,\qquad \Omega_R=\sqrt{\Omega_1^2+\Delta^2},\qquad \tan\alpha=\frac{\Omega_1}{\Delta}
+$$
+
+</Equation>
+
+The rotating frame subtracts $\omega$ from the vertical field $\Omega_0$, leaving only the detuning $\Delta = \Omega_0 - \omega$ along $\hat{z}'$. Right on resonance ($\omega = \Omega_0$), the vertical component disappears ($\Delta = 0$) and the effective field lies flat along the equator as $\boldsymbol{\Omega}_{\mathrm{eff}} = (\Omega_1, 0, 0)$ with $\alpha = 90.0^\circ$. No matter how small $\Omega_1$ is against $\Omega_0$, it is now the sole field in the rotating frame.
+
+Because $\boldsymbol{\Omega}_{\mathrm{eff}}$ is constant, $\mathbf{S}'(t)$ turns around $\hat{n} = (\sin\alpha, 0, \cos\alpha)$ at rate $\Omega_R$ while holding $\mathbf{S}'(t)\cdot\hat{n} = \cos\alpha$ fixed. Starting from $(0, 0, +1)$, Rodrigues' formula gives the exact trajectory and Rabi's 1937 inversion probability.
+
+<Equation id="eqn:larmor-rabi-resonance-3" number="3" caption="Exact rotating-frame Bloch trajectory from |↑⟩ and the Rabi inversion probability P↓(t) = (1 − Sz(t))/2." latex="\begin{aligned}\mathbf{S}'(t)&=\Bigl(\frac{\Omega_1\Delta}{\Omega_R^2}\bigl(1-\cos\Omega_R t\bigr),\;\frac{\Omega_1}{\Omega_R}\sin\Omega_R t,\;\frac{\Delta^2+\Omega_1^2\cos\Omega_R t}{\Omega_R^2}\Bigr)\\[6pt]P_\downarrow(t)&=\frac{1-S_z'(t)}{2}=\frac{\Omega_1^2}{\Omega_R^2}\sin^2\!\left(\frac{\Omega_R t}{2}\right)\end{aligned}">
+
+$$
+\begin{aligned}
+\mathbf{S}'(t)&=\Bigl(\frac{\Omega_1\Delta}{\Omega_R^2}\bigl(1-\cos\Omega_R t\bigr),\;\frac{\Omega_1}{\Omega_R}\sin\Omega_R t,\;\frac{\Delta^2+\Omega_1^2\cos\Omega_R t}{\Omega_R^2}\Bigr)\\[6pt]
+P_\downarrow(t)&=\frac{1-S_z'(t)}{2}=\frac{\Omega_1^2}{\Omega_R^2}\sin^2\!\left(\frac{\Omega_R t}{2}\right)
+\end{aligned}
+$$
+
+</Equation>
+
+Rotating $\mathbf{S}'(t)$ back to the lab frame turns only around $\hat{z}$, leaving $S_z(t) = S_z'(t)$ unchanged. Both frames share the same latitude ring at every instant, so the vertical plunge is identical on the cyan circle and the amber spiral.
+
+![Unit Bloch sphere on resonance at the π pulse for Ω₁/Ω₀ = 0.08. The horizontal violet effective field drives a cyan vertical great circle from north pole to south pole while the amber lab-frame RK4 spiral winds 6.25 coils to the same inverted state.](./resonant-flip-both-frames.webp)
+
+<Callout type="thinking">
+Single-qubit gates in nuclear magnetic resonance, trapped ions and superconducting circuits all calibrate pulse length on this rotating-frame circle. Stop at $t = \pi / (2\Omega_1)$ for a $\pi/2$ pulse to the equator, or double the pulse to $t = \pi/\Omega_1$ for a full NOT flip from $|\uparrow\rangle$ to $|\downarrow\rangle$.
+</Callout>
+
+## Resonance, pulses and the Lab
+
+The Lab opens paused at **π pulse (full flip)** ($\Omega_1 t = \pi$) on **On resonance (full flip)** ($\Delta/\Omega_1 = 0$, $\Omega_1/\Omega_0 = 0.08$, **Both frames**). Inversion reads `100.0% (peak 100.0%, Sz = −1.000)` and the effective field reads `1.000 Ω₁ · 90.0° from +z`. Below them, the third readout sets the two regimes side by side: `6.25 turns (static B₁ max 0.64%)`.
+
+Click **π/2 pulse (equator)** to park the spin on the white equatorial ring (`50.0%`, `Sz = 0.000`), where the cyan and amber arrows share one latitude separated only by the drive phase $\omega t$. Click **2π return (1 cycle)** to finish the full cyan meridian back to $|\uparrow\rangle$ (`0.0%`, `Sz = +1.000`), and toggle **Reference frame** between **Rotating frame** and **Lab frame** while playing the timeline.
+
+<SpatialLab slug="larmor-rabi-resonance" />
+
+Next, pick the limiting preset **Very weak drive (Ω₁ = 0.04Ω₀)**. Halving the sideways field cuts the static ceiling fourfold to `0.16%` and doubles the spiral count to `12.50 turns` per $\pi$ pulse, yet resonant inversion still reaches `100.0%`. A weaker drive takes twice as long to finish the flip, and never stops it from finishing.
+
+Now pick **Half-max detuning (Δ = Ω₁)** and scrub just past the first stop to $\Omega_1 t \approx 2.22$. The violet effective field tilts to $45.0^\circ$ and grows to $1.414\,\Omega_1$. The cyan precession cone folds around that $45.0^\circ$ axis and kisses the white equatorial ring at $S_z = 0.000$, forcing the amber spiral to reverse north at `50.0%`.
+
+![Bloch sphere at half-maximum detuning Δ = Ω₁ at its first peak t = π/(√2 Ω₁). The violet effective field tilts 45.0° with dashed component legs, the cyan precession cone touches the white equator at 50.0% inversion, and the amber lab spiral bounces north from that exact latitude.](./detuned-tilted-cone.webp)
+
+<PullQuote>
+A weaker sideways field does not fail to invert the spin. On resonance it merely winds more Larmor coils around the Bloch sphere before arriving at the south pole.
+</PullQuote>
+
+## Detuning, the Lorentzian width and RK4 verification
+
+Setting $\sin^2(\Omega_R t / 2) = 1$ in equation (3) isolates the maximum inversion reachable at detuning $\Delta$. That ceiling forms an exact Lorentzian in $\Delta/\Omega_1$, while the oscillation speed grows as $\Omega_R = \sqrt{\Omega_1^2 + \Delta^2}$.
+
+<Equation id="eqn:larmor-rabi-resonance-4" number="4" caption="Lorentzian peak inversion envelope versus detuning Δ. Half-maximum P_max = 0.5 occurs at Δ = ±Ω₁, fixing the full width at half maximum at FWHM = 2Ω₁." latex="P_{\max}(\Delta)=\frac{\Omega_1^2}{\Omega_1^2+\Delta^2}=\frac{1}{1+(\Delta/\Omega_1)^2},\qquad \mathrm{FWHM}=2\Omega_1">
+
+$$
+P_{\max}(\Delta)=\frac{\Omega_1^2}{\Omega_1^2+\Delta^2}=\frac{1}{1+(\Delta/\Omega_1)^2},\qquad \mathrm{FWHM}=2\Omega_1
+$$
+
+</Equation>
+
+Moving off resonance triggers two opposing changes at once. The narrower cone cuts peak reach from $100.0\%$ at $\Delta = 0$ to $50.0\%$ at $\Delta = \pm\Omega_1$, and down to $10.0\%$ at the right end of **Detuning Δ / Ω₁** (**Far detuned (Δ = 3Ω₁)**, where $\alpha = 18.4^\circ$ and $S_{z,\min} = +0.800$). Meanwhile the stronger effective field speeds the cycle up to $1.414\,\Omega_1$ at $\Delta = \Omega_1$ and $3.162\,\Omega_1$ at $\Delta = 3\Omega_1$. At $\Delta = \Omega_1$, the first peak arrives early at $t = \pi/(\sqrt{2}\Omega_1) \approx 0.707\,t_\pi$, so by $t = \pi/\Omega_1$ the spin has already climbed back to $31.7\%$.
+
+![Linked plate at half-maximum detuning Δ = Ω₁. Top panel compares the teal detuned curve oscillating √2 times faster with a 0.50 cap against the dashed resonant curve, with hollow copper RK4 dots sitting on the exact line. Bottom panel marks FWHM = 2Ω₁ across Δ/Ω₁ = −1 to +1 on the violet Lorentzian with active marker at +1 and max RK4 error 4.5e−6.](./rabi-lorentzian-plate.svg)
+
+Those hollow copper dots are not evaluated from equation (3). The Lab integrates the raw lab-frame ODE $d\mathbf{S}/dt = \mathbf{S}\times\mathbf{B}_{\mathrm{RWA}}(t)$ directly with classical fourth-order Runge-Kutta (128 steps per Larmor period) across two resonant cycles, and records the worst discrepancy $|\mathbf{S}_{\mathrm{RK4}} - \mathbf{S}_{\mathrm{exact}}|$. On resonance at $\Omega_1/\Omega_0 = 0.08$, the peak error across $25$ Larmor turns is $1.5 \times 10^{-6}$, staying below $10^{-5}$ across every preset while holding $|\mathbf{S}| = 1$ within $10^{-6}$.
+
+<Callout type="info">
+Sign convention. With $\gamma > 0$ and $d\mathbf{S}/dt = \mathbf{S}\times\mathbf{B}$, free Larmor precession runs clockwise viewed from $+z$, so the co-rotating frame turns at $-\omega\hat{z}$ and $\Delta = \Omega_0 - \omega$. Reversing the sign to $\gamma < 0$ (as for an electron) flips the precession handedness while leaving $P_\downarrow(t)$ and the Lorentzian unchanged. The 3D scene applies a proper rotation of determinant $+1$ so handedness matches the formula.
+</Callout>
+
+## What the model leaves out
+
+Equation (1) uses a pure circularly polarised RF drive $\mathbf{B}_{\mathrm{RWA}}(t)$, which is the rotating-wave approximation. A single solenoid coil along $\hat{x}$ produces a linearly polarised field $\mathbf{B}_{\mathrm{lin}}(t) = 2\Omega_1\cos(\omega t)\hat{x} + \Omega_0\hat{z}$, splitting into our co-rotating wave plus an equal counter-rotating wave spinning at $+2\omega$ in the rotating frame.
+
+In 1940, Felix Bloch and Arnold Siegert calculated how that counter-rotating component adds $2\omega$ ripples and shifts the resonance frequency upward.
+
+<Equation id="eqn:larmor-rabi-resonance-5" number="5" caption="Leading Bloch-Siegert upward shift of the resonance frequency for a linearly polarised drive 2Ω₁ cos(ωt) along x, quadratic in Ω₁/Ω₀." latex="\omega_{\mathrm{res}}\approx\Omega_0+\frac{\Omega_1^2}{4\Omega_0},\qquad \frac{\delta\omega_{\mathrm{BS}}}{\Omega_1}\approx\frac{\Omega_1}{4\Omega_0}">
+
+$$
+\omega_{\mathrm{res}}\approx\Omega_0+\frac{\Omega_1^2}{4\Omega_0},\qquad \frac{\delta\omega_{\mathrm{BS}}}{\Omega_1}\approx\frac{\Omega_1}{4\Omega_0}
+$$
+
+</Equation>
+
+Integrating $\mathbf{B}_{\mathrm{lin}}(t)$ with our RK4 solver checks this directly. At $\Omega_1/\Omega_0 = 0.08$, the shift is only $0.02\,\Omega_1$ ($0.0016\,\Omega_0$) and bare resonance still exceeds $99.9\%$ inversion. At strong drive $\Omega_1/\Omega_0 = 0.40$, phase-averaged inversion over five Rabi cycles peaks at $\Delta/\Omega_1 = -0.10$ rather than $0$, matching equation (5).
+
+<Callout type="warning">
+Power broadening forces a trade-off. Raising $\Omega_1$ shortens the $\pi$ pulse ($t_\pi = \pi/\Omega_1$) to outrun decoherence, yet equation (4) widens the linewidth $\mathrm{FWHM} = 2\Omega_1$ in step. Hard pulses in crowded spectra or multi-qubit chips spill excitation onto neighbouring transitions.
+</Callout>
+
+Real experiments also leave the unit sphere. Thermal relaxation ($T_1$) pulls $S_z$ toward equilibrium while transverse dephasing ($T_2$) shrinks the equatorial radius inside the Bloch ball. Static field inhomogeneity spreads $\Omega_0$ across a sample until a spin echo refocuses it, and weakly anharmonic qubits such as transmons can leak into higher levels under very short pulses.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/larmor-rabi-resonance/)
+
+- Isidor Isaac Rabi, "Space Quantization in a Gyrating Magnetic Field", *Physical Review* 51, 652 to 654 (1937): original rotating-frame derivation of the two-level flip probability.
+
+- Felix Bloch and Arnold Siegert, "Magnetic Resonance for Nonrotating Fields", *Physical Review* 57, 522 to 527 (1940): counter-rotating calculation giving the $\Omega_1^2 / (4\Omega_0)$ resonance shift.
+
+- Isidor Rabi, Norman Ramsey and Julian Schwinger, "Use of Rotating Coordinates in Magnetic Resonance Problems", *Reviews of Modern Physics* 26, 167 to 171 (1954): geometric exposition of $\boldsymbol{\Omega}_{\mathrm{eff}}$ and rotating coordinates.
+
+- Malcolm Levitt, *Spin Dynamics: Basics of Nuclear Magnetic Resonance*, 2nd edition (Wiley, 2008): Bloch-sphere geometry of RF pulses, rotating frames and relaxation.
+
+- Jun John Sakurai and Jim Napolitano, *Modern Quantum Mechanics*, 3rd edition (Cambridge University Press, 2020): chapter 5 derives Rabi's formula from both the Schrödinger equation and the rotating frame.

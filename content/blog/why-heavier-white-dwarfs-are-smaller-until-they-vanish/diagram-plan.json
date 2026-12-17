@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Pressure without heat": {
+      "proseOnly": "Derives the exact zero-temperature Fermi-Dirac equation of state P(x) = A f(x), density rho(x) = B x^3, and effective adiabatic index Gamma_eff(x) algebraically in Equations 1 and 2."
+    },
+    "The relativistic Lane-Emden equation": {
+      "figure": "./mid-mass-cutaway.webp",
+      "teaches": "See the layered interior of the x_c = 1.50 solution (M = 0.7356 solar masses, R = 7,700 km = 1.209 R_Earth) where relativistic electrons (x > 1) occupy half the radius beside Earth's wireframe and the larger 9,835 km non-relativistic sphere.",
+      "source": "Equation 3 integrated via RK4 with CODATA 2018 constants for mu_e = 2.0, rendered from the Lab model at the entry stop r/R = 0.35."
+    },
+    "Why adding mass shrinks the star": {
+      "figure": "./mass-radius-curve.svg",
+      "teaches": "Compare the exact Chandrasekhar mass-radius curve against the dashed n = 3/2 polytrope R proportional to M^(-1/3) and trace Gamma_eff(x) dropping from 5/3 toward 4/3 as x increases.",
+      "source": "Equations 2, 3, and 4 evaluated across x_c in [0.08, 80] for mu_e = 2.0, rendered directly from the linked Lab plate."
+    },
+    "Hitting the 4/3 cliff and the Chandrasekhar limit": {
+      "figure": "./near-chandrasekhar-collapse.webp",
+      "teaches": "See how approaching M_Ch at x_c = 10.0 crushes a 1.3947 solar-mass star down to 2,073 km (0.325 R_Earth) inside Earth's wireframe while the non-relativistic n = 3/2 sphere still sits outside Earth at 7,947 km.",
+      "source": "Equations 3 and 5 integrated at x_c = 10.0 and mu_e = 2.0, rendered from the Lab model at r/R = 0.35."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the physical boundaries of the ideal Newtonian zero-temperature model: Coulomb lattice corrections, general relativity, inverse beta decay, carbon ignition, and rotation."
+    },
+    "Reading further": {
+      "proseOnly": "Bibliographic references to Chandrasekhar (1935, 1939), Fowler (1926), Shapiro and Teukolsky (1983), and Kippenhahn, Weigert, and Weiss (2012)."
+    }
+  }
+}

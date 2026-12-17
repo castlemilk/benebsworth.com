@@ -1,0 +1,145 @@
+---
+title: "Why a sphere only rings at integer squares"
+date: "2026-12-17T00:00:00.000Z"
+description: "Pole regularity quantises waves on a sphere to integer degree l, and curvature shifts every eigenvalue from l squared to l(l + 1)."
+labels: mathematics,partial-differential-equations,spectral-geometry,spherical-harmonics
+draft: true
+release: false
+heroImage: /blog/why-a-sphere-only-rings-at-integer-squares/hero.webp
+takeaways:
+  - "Smooth standing waves on the unit sphere exist only at discrete eigenvalues l(l + 1) = 2, 6, 12, 20, 30, 42, shifted by +l above the flat integer squares l²."
+  - "Non-integer degree ν diverges at the south pole: P_{3.5}(cos θ) equals 1 at the north pole, reaches 1.153 at x = −0.999 and 1.899 at x = −0.9999, and grows logarithmically."
+  - "Every real harmonic Y_l^m divides the unit sphere along exactly l nodal circles (|m| meridians and l − |m| parallels), with 2l + 1 modes sharing eigenvalue l(l + 1)."
+  - "An 8-point Gauss-Legendre rule verifies ‖Y_l^m‖² = 1 and ⟨Y_l^m, Y_{l+2}^m⟩ = 0 to machine precision up to l = 6, whereas 3 points misread Y_3^1 as 7/4 = 1.75."
+---
+
+Wrap a vibrating wire into a unit circle and its standing waves must join smoothly after one full turn. Periodicity locks the wavenumber to an integer $l$, so the one-dimensional Laplacian rings only at the integer squares $l^2 = 1, 4, 9, 16, 25, 36$. Extend that picture to the surface of a unit sphere and two naive guesses compete. Having no boundary wall to reflect a wave, the sphere might seem free to ring across a continuous band of frequencies. Or, since every great circle has circumference $2\pi$, it might ring at those same integer squares $l^2$.
+
+Both guesses fail. A sphere rings only at discrete integers, yet never at $l^2$. Every smooth standing mode satisfies $-\Delta_{S^2} Y_l^m = l(l+1) Y_l^m$, producing $2, 6, 12, 20, 30, 42$ for $l = 1$ to $6$. Each rung sits $+l$ above the flat square, or equivalently $(l + \tfrac{1}{2})^2 - \tfrac{1}{4}$. For $l = 3$ the eigenvalue is $12$ instead of $9$, a third higher than a great-circle ring.
+
+Assume familiarity with spherical coordinates, ordinary differential equations and $L^2$ inner products. Throughout, the sphere has fixed unit radius $R = 1$, colatitude $\theta \in [0, \pi]$ from the north pole, longitude $\phi \in [0, 2\pi)$ and area element $d\Omega = \sin\theta\,d\theta\,d\phi$. The observables are the eigenvalue $\lambda_l$, the nodal circles where $Y_l^m = 0$, and the $L^2(S^2)$ inner product by Gauss-Legendre quadrature.
+
+## A closed surface has no wall, yet still quantises
+
+A linear standing wave $u(\theta, \phi, t) = \cos(\omega t)\,Y(\theta, \phi)$ on $S^2$ obeys $\partial_t^2 u = c^2 \Delta_{S^2} u$, reducing the spatial profile to an eigenfunction of the Laplace-Beltrami operator.
+
+<Equation id="eqn:spherical-harmonics-spectrum-1" number="1" caption="Eigenvalue problem for the Laplace-Beltrami operator on the unit 2-sphere in colatitude θ and longitude ϕ." latex="-\Delta_{S^2} Y = -\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\!\left(\sin\theta\frac{\partial Y}{\partial\theta}\right) - \frac{1}{\sin^2\theta}\frac{\partial^2 Y}{\partial\phi^2} = \lambda\, Y">
+
+$$
+-\Delta_{S^2} Y = -\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\!\left(\sin\theta\frac{\partial Y}{\partial\theta}\right) - \frac{1}{\sin^2\theta}\frac{\partial^2 Y}{\partial\phi^2} = \lambda\, Y
+$$
+
+</Equation>
+
+Separate variables as $Y(\theta, \phi) = \Theta(\theta)\Phi(\phi)$. Single-valuedness around each parallel demands $\Phi(\phi + 2\pi) = \Phi(\phi)$, locking $\Phi'' + m^2 \Phi = 0$ to integer order $m$. Setting $x = \cos\theta \in [-1, 1]$ and $\lambda = \nu(\nu + 1)$ yields the associated Legendre equation.
+
+<Equation id="eqn:spherical-harmonics-spectrum-2" number="2" caption="Associated Legendre equation in x = cos θ, with regular singular points at the north and south poles x = ±1." latex="(1 - x^2)\frac{d^2 P}{dx^2} - 2x\frac{dP}{dx} + \left[\nu(\nu+1) - \frac{m^2}{1 - x^2}\right] P = 0">
+
+$$
+(1 - x^2)\frac{d^2 P}{dx^2} - 2x\frac{dP}{dx} + \left[\nu(\nu+1) - \frac{m^2}{1 - x^2}\right] P = 0
+$$
+
+</Equation>
+
+Because $(1 - x^2)$ vanishes at both poles, the poles act as invisible boundary walls on a closed surface. For $m = 0$, the unique solution regular at the north pole with $P_\nu(1) = 1$ is the hypergeometric series $\sum_{k=0}^\infty \frac{(-\nu)_k(\nu+1)_k}{(k!)^2}(\frac{1-x}{2})^k$. When $\nu = l$ is a non-negative integer, the factor $(-l)_k$ hits zero at $k = l + 1$ and the series truncates to the Legendre polynomial $P_l(x)$, landing at $P_l(-1) = (-1)^l$.
+
+Pick any non-integer $\nu$ instead and the series never terminates. Halfway between $\lambda_3 = 12$ and $\lambda_4 = 20$ lies $\nu = 3.5$, giving $\lambda = 15.75$. Starting from $P_{3.5}(1) = 1$, the curve stays smooth across the equator, then diverges near the south pole: $1.153$ at $x = -0.999$ ($2.6^\circ$ from the pole) and $1.899$ at $x = -0.9999$ ($0.8^\circ$ away). Every factor of ten closer to $x = -1$ adds $(\ln 10)/\pi \approx 0.733$ without bound. Only integer degrees $\nu = l$ survive globally, forcing $\lambda_l = l(l+1)$.
+
+<Callout type="thinking">
+Multiply $Y_l^m(\theta, \phi)$ by $r^l$ and take the flat Laplacian in $\mathbb{R}^3$. The radial derivative supplies $+l(l+1) r^{l-2} Y_l^m$, cancelling $\Delta_{S^2} Y_l^m$ identically. Spherical harmonics of degree $l$ are the restrictions of harmonic homogeneous polynomials of degree $l$ to the unit sphere.
+</Callout>
+
+## Count the nodal circles on a tesseral mode
+
+For integer $l \ge 0$ and $0 \le m \le l$, the associated Legendre polynomials $P_l^m(x) = (-1)^m (1 - x^2)^{m/2} \frac{d^m}{dx^m} P_l(x)$ include the Condon-Shortley phase $(-1)^m$. Dropping that phase and scaling by $\sqrt{(2 - \delta_{m0})(l-m)!/(l+m)!}$ gives the Schmidt semi-normalised functions $S_l^m(x)$ used in geomagnetism, while normalising to unit $L^2(S^2)$ norm yields the real basis below.
+
+<Equation id="eqn:spherical-harmonics-spectrum-3" number="3" caption="Real L²(S²)-orthonormal spherical harmonics for m ≥ 0 with Condon-Shortley phase. Replacing cos(mϕ) by sin(|m|ϕ) gives the m < 0 partners." latex="\begin{aligned} Y_l^0(\theta,\phi) &= \sqrt{\frac{2l+1}{4\pi}}\,P_l(\cos\theta), \\ Y_l^m(\theta,\phi) &= \sqrt{\frac{2l+1}{2\pi}\frac{(l-m)!}{(l+m)!}}\,P_l^m(\cos\theta)\cos(m\phi) \qquad (m > 0). \end{aligned}">
+
+$$
+\begin{aligned}
+Y_l^0(\theta,\phi) &= \sqrt{\frac{2l+1}{4\pi}}\,P_l(\cos\theta), \\
+Y_l^m(\theta,\phi) &= \sqrt{\frac{2l+1}{2\pi}\frac{(l-m)!}{(l+m)!}}\,P_l^m(\cos\theta)\cos(m\phi) \qquad (m > 0).
+\end{aligned}
+$$
+
+</Equation>
+
+Since $P_l(x)$ has $l$ simple zeros in $(-1, 1)$, Rolle's theorem applied $m$ times leaves $\frac{d^m}{dx^m} P_l(x)$ with exactly $l - m$ simple interior roots, giving $l - m$ horizontal latitude nodal circles. Meanwhile $\cos(m\phi)$ vanishes along $2m$ half-meridians $\phi_k = (2k+1)\pi/(2m)$ that pair into $m$ complete great circles through the poles. Together, every real mode $Y_l^m$ divides $S^2$ along $|m| + (l - |m|) = l$ nodal circles.
+
+![Standing-wave deformation of the default tesseral eigenmode Y(3, 1) at Peak +, showing blue outward lobes, amber inward lobes, one meridian nodal circle and two latitude nodal circles at ±26.6 degrees on the unit sphere.](./tesseral-eigenmode.webp)
+
+The Lab opens on the tesseral mode $l = 3, m = 1$ at **Peak +** with $A = 0.60$, plotting $r = 1 + A\cos(\Phi)\,Y_l^m(\theta, \phi)$. Because $P_3^1(x) = -\frac{3}{2}(5x^2 - 1)\sqrt{1 - x^2}$, its two interior roots sit at $x = \pm 1/\sqrt{5} \approx \pm 0.447$, placing latitude nodal circles at $\pm 26.57^\circ$. One meridian great circle at $\phi = 90^\circ$ and $270^\circ$ crosses them, carving $3$ nodal circles and $6$ lobes. The harmonic peaks at $\sqrt{56/(45\pi)} \approx 0.629$ (latitude $\pm 58.91^\circ$), so the excursion reads $+0.378 R$ at **Peak +**, flattens to $+0.000 R$ at **Zero crossing**, and inverts to $-0.378 R$ at **Peak −** while every white nodal ring stays fixed on $r = 1$.
+
+<SpatialLab slug="spherical-harmonics-spectrum" />
+
+Drag **Angular degree l** from $3$ to $6$ with $m = 1$: the eigenvalue jumps from $12$ to $42$, the degeneracy $2l + 1$ rises from $7$ to $13$, and the nodal count climbs from $3$ circles ($1$ meridian plus $2$ latitudes) to $6$ circles ($1$ meridian plus $5$ latitudes) bounding $12$ lobes. Then pick **Zonal (l=4, m=0)** for the axisymmetric limit: meridian nodes vanish, $\lambda_4 = 20$, and all $4$ nodal circles lie at latitudes $\pm 59.44^\circ$ and $\pm 19.88^\circ$ (the exact $4$-point Gauss-Legendre roots of $P_4$), while both poles peak at $|Y_4^0(0)| = 0.846$.
+
+## Same frequency, completely different nodal geometry
+
+Switch to **Sectoral (l=3, m=3)** and compare it against **Tesseral (l=3, m=1)**. Both ring at $\lambda_3 = 12$ and count $3$ nodal circles, yet the pattern shifts completely. Every latitude circle disappears, replaced by $3$ meridian great circles at $30^\circ$, $90^\circ$ and $150^\circ$ that divide the equator into $6$ petals.
+
+![Standing-wave deformation of the sectoral eigenmode Y(3, 3) at Peak +, sharing eigenvalue 12 and three total nodal circles with Y(3, 1) but placing all three circles along meridians so six lobes crowd the equator.](./sectoral-eigenmode.webp)
+
+This sectoral limit exposes why a sphere never rings at $l^2$. Because $Y_l^l \propto \sin^l\theta \cos(l\phi)$ wraps $l$ wavelengths around the equator, a flat-ring estimate predicts $\lambda = l^2$. Apply $-\Delta_{S^2}$ directly to $\sin^l\theta \cos(l\phi)$ to see the missing term.
+
+<Equation id="eqn:spherical-harmonics-spectrum-4" number="4" caption="Exact action of −Δ_{S²} on the sectoral harmonic sin^l θ cos(lϕ). The polar pinching term cancels sin⁻²θ and leaves a curvature shift of +l above l²." latex="-\frac{1}{\sin\theta}\frac{d}{d\theta}\!\left(\sin\theta\frac{d(\sin^l\theta)}{d\theta}\right) + \frac{l^2}{\sin^2\theta}\sin^l\theta = \left(l(l+1) - \frac{l^2}{\sin^2\theta} + \frac{l^2}{\sin^2\theta}\right)\sin^l\theta = (l^2 + l)\,\sin^l\theta">
+
+$$
+-\frac{1}{\sin\theta}\frac{d}{d\theta}\!\left(\sin\theta\frac{d(\sin^l\theta)}{d\theta}\right) + \frac{l^2}{\sin^2\theta}\sin^l\theta = \left(l(l+1) - \frac{l^2}{\sin^2\theta} + \frac{l^2}{\sin^2\theta}\right)\sin^l\theta = (l^2 + l)\,\sin^l\theta
+$$
+
+</Equation>
+
+Great circles converge at the poles, so a mode oscillating $l$ times in longitude must pinch down as $\sin^l\theta$ away from the equator to remain smooth. That latitudinal bending costs exactly $+l$, pushing $9$ to $12$ at $l = 3$ and $36$ to $42$ at $l = 6$.
+
+<PullQuote>
+Great circles converge at the poles, so even an equatorial wave must bend in latitude. That polar pinch adds exactly +l to the eigenvalue, shifting every l² to l(l + 1).
+</PullQuote>
+
+Two structural limits follow directly. Differentiating a degree-$l$ polynomial $P_l(x)$ more than $l$ times gives zero, so no non-trivial mode exists for $|m| > l$. Push **Azimuthal order m** above **Angular degree l** (for example $l = 2, m = 5$) and the model clamps $m$ to $2$ while reporting the clamp on the readout and plate. Inside each eigenspace, the addition theorem gives $\sum_{m=-l}^{l} [Y_l^m(\theta, \phi)]^2 = (2l+1)/(4\pi)$, constant across the sphere by rotational symmetry, and every basis mode obeys Courant's bound: $l + 1$ nodal domains for $m = 0$ and $2|m|(l - |m| + 1)$ for $m \neq 0$, never above $l^2 + 1$.
+
+<Callout type="info">
+Sign convention. The model places the Condon-Shortley phase $(-1)^m$ inside $P_l^m(x)$ and maps the north pole $+Z$ to vertical $+Y$ by a proper rotation of determinant $+1$. Geodesy often omits $(-1)^m$ via Schmidt semi-normalisation, reversing the sign of odd-$m$ modes without moving any nodal circle or changing any eigenvalue.
+</Callout>
+
+## Checking orthonormality with Gauss-Legendre quadrature
+
+Self-adjointness of $-\Delta_{S^2}$ forces distinct modes of equation (3) to be orthonormal on the unit sphere.
+
+<Equation id="eqn:spherical-harmonics-spectrum-5" number="5" caption="L²(S²) orthonormality of the real spherical harmonics over the unit sphere." latex="\int_0^{2\pi}\int_0^\pi Y_l^m(\theta,\phi)\,Y_{l'}^{m'}(\theta,\phi)\,\sin\theta\,d\theta\,d\phi = \delta_{ll'}\,\delta_{mm'}">
+
+$$
+\int_0^{2\pi}\int_0^\pi Y_l^m(\theta,\phi)\,Y_{l'}^{m'}(\theta,\phi)\,\sin\theta\,d\theta\,d\phi = \delta_{ll'}\,\delta_{mm'}
+$$
+
+</Equation>
+
+Longitude integration vanishes automatically for $m \neq m'$. The non-trivial Sturm-Liouville check lives in the polar integral $\int_{-1}^1 \bar{P}_l^m(x)\bar{P}_{l'}^m(x)\,dx = \delta_{ll'}$, where $\bar{P}_l^m$ is the $L^2([-1,1])$-normalised polar factor. Testing $l$ against $l + 1$ can fool a numerical check because the integrand is odd in $x$ and cancels by symmetry even at one point. Comparing $l$ against $l + 2$ preserves equatorial parity $(-1)^{l-m}$, so the integrand is even and vanishes only through genuine orthogonal cancellation.
+
+![Linked ink-on-paper plate for Y(3, 1) showing the normalised polar profile across latitude with open rings at the exact nodal latitudes ±26.6 degrees, the eigenvalue ladder l(l + 1) rising above flat l² from 2 to 42, and the 8-point Gauss-Legendre checks 1.00000 and 0.00000.](./spectrum-plate.svg)
+
+For equal $m$, $\bar{P}_l^m(x)\bar{P}_{l'}^m(x)$ carries $(1 - x^2)^m$ with integer exponent, forming an exact polynomial of degree $l + l'$. An $N$-point Gauss-Legendre rule integrates polynomials up to degree $2N - 1$ exactly. On $Y_3^1$, the squared integrand has degree $6$: $3$ points (exact only to degree $5$) miss completely and give $7/4 = 1.75$, while $4$ points snap to $1.00000$. The plate evaluates both $\langle Y_l^m, Y_l^m \rangle$ and $\langle Y_l^m, Y_{l+2}^m \rangle$ with an $8$-point rule (exact to degree $15$). Even at **High degree (l=6, m=2)**, where $\lambda_6 = 42$, $20$ lobes fill the sphere and $\bar{P}_6^2\bar{P}_8^2$ hits degree $14$, both integrals read $1.00000$ and $0.00000$.
+
+<Callout type="warning">
+Radial exaggeration. Plotting $r = 1 + A\cos(\Phi)\,Y_l^m$ magnifies displacements so lobes read clearly against the unit cage. Even at $A = 0.75$ and $l = 6, m = 0$ (where $|Y_6^0(0)| = 1.017$), $r_{\min} = 0.237 > 0$ avoids self-intersection, yet the linearised Laplace-Beltrami operator strictly models infinitesimal displacements ($A \ll 1$).
+</Callout>
+
+## What the model leaves out
+
+The Lab renders one real cosine mode $Y_l^m$ ($m \ge 0$) at a time for $l = 1$ to $6$. Negative orders $m < 0$ use $\sin(|m|\phi)$ and rotate the same surface by $\pi/(2|m|)$. Arbitrary linear combinations inside one $(2l + 1)$-dimensional eigenspace still share eigenvalue $l(l+1)$, yet their nodal curves need not be circles and can leave as few as $2$ or $3$ connected domains (Lewy's theorem).
+
+Two theorems lie behind these calculations without proof: completeness of spherical harmonics in $L^2(S^2)$ (expanding cosmic microwave background maps or planetary gravity fields) and Weyl's asymptotic law linking eigenvalue growth to surface area $4\pi$. Deforming the sphere breaks $SO(3)$ symmetry, splits each $(2l + 1)$-fold degenerate level into separate frequencies, and demands numerical eigensolvers rather than closed-form polynomials.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/spherical-harmonics-spectrum/)
+
+- Richard Courant and David Hilbert, *Methods of Mathematical Physics*, Volume 1 (1953): chapter 7 develops spherical harmonics and Courant's nodal domain theorem
+
+- Kendall Atkinson and Weimin Han, *Spherical Harmonics and Approximations on the Unit Sphere* (2012): harmonic homogeneous polynomials, the addition theorem and quadrature on $S^2$
+
+- Elias M. Stein and Guido Weiss, *Introduction to Fourier Analysis on Euclidean Spaces* (1971): chapter 4 builds spherical harmonics from homogeneous harmonic polynomials in $\mathbb{R}^n$
+
+- Frank W. J. Olver et al., *NIST Handbook of Mathematical Functions* (2010): chapter 14 collects identities, recurrences and polar asymptotics for associated Legendre functions
+
+- George B. Arfken, Hans J. Weber and Frank E. Harris, *Mathematical Methods for Physicists* (7th edition, 2013): standard derivations of Condon-Shortley phase, orthogonality and Gauss-Legendre rules

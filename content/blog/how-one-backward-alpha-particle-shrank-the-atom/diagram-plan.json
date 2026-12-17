@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "The closest approach sets the scale": {
+      "proseOnly": "Defines the head-on energy balance d₀ = zZe²/(4πε₀E) = 41.37 fm and contrasts it with the 1.44e5 fm atomic radius before introducing the hyperbolic orbit geometry."
+    },
+    "Every orbit is a repulsive hyperbola": {
+      "figure": "./single-hyperbola-geometry.webp",
+      "teaches": "See the exact repulsive hyperbola in the scattering plane at b/d₀ = 0.45, its asymptotes meeting at (−d₀/2, b) with θ = 96.0°, and its periapsis r_min = 48.51 fm outside the d₀ circle.",
+      "source": "Equations 2 and 3 rendered from the Rutherford Lab model in front orthographic view at E = 5.5 MeV, b/d₀ = 0.45, fraction 0.78."
+    },
+    "Inside half a radius, the beam folds back": {
+      "figure": "./backscatter-cones.webp",
+      "teaches": "See how a cylindrical incoming beam splits across the critical b = d₀/2 = 20.68 fm disc into backscattered rose cones past the 90° equator and forward-scattered violet cones.",
+      "source": "Equations 2 and 4 rendered from the Rutherford Lab model in 3D perspective at the default entry frame (E = 5.5 MeV, b/d₀ = 0.45, closest approach)."
+    },
+    "Why the cross-section drops four decades": {
+      "figure": "./cross-section-plate.svg",
+      "teaches": "Read the four-decade drop in dσ/dΩ from 18,535 b/sr at 10° to 1.07 b/sr at 180° alongside b/d₀ = ½ cot(θ/2) crossing the 90° backscatter boundary at b = d₀/2.",
+      "source": "Equations 2 and 5 rendered from the linked Rutherford SVG plate at E = 5.5 MeV and b/d₀ = 0.45."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the four physical limits of the fixed point-Coulomb model: finite gold recoil, electron screening below 1°, foil thickness, and strong-force nuclear contact above ~25 MeV."
+    },
+    "Reading further": {
+      "proseOnly": "A list of primary historical papers and classical-mechanics textbook references."
+    }
+  }
+}

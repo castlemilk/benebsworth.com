@@ -1,0 +1,145 @@
+---
+title: "Why an unstable plant can still be stabilised by feedback"
+date: "2026-12-17T00:00:00.000Z"
+description: "Feedback stabilises an open-loop unstable plant when its frequency contour winds counter-clockwise around minus one, cancelling every right-half-plane pole."
+labels: electrical engineering,control-theory,nyquist-criterion,feedback
+draft: true
+release: false
+heroImage: /blog/why-an-unstable-plant-can-still-be-stabilised-by-feedback/hero.webp
+takeaways:
+  - "Cauchy's argument principle links closed-loop right-half-plane poles to open-loop frequency geometry via Z = P + N, with N clockwise encirclements of −1 + 0j."
+  - "K(s+1)/((s−1)(s+4)) stays unstable at K = 2 even with |L(jω)| ≤ 0.5 everywhere, then stabilises above K = 4 when one counter-clockwise turn (N = −1) cancels P = 1."
+  - "Conditionally stable plants with P = 0 fail at both low and high gain: 3K(s+1)²/((s+0.1)³(s²+2s+16)) stays stable only inside 1.321 < K < 8.609."
+  - "Closest approach r_min = min |1 + L(jω)| equals 1/M_s, measuring stability distance even when gain or phase margin misleads."
+---
+
+Take a plant with an open-loop unstable pole, $L_0(s) = K(s+1)/((s-1)(s+4))$, and close unity negative feedback around it. Cautious intuition says to keep loop gain small so feedback cannot feed the instability. Set $K = 2$: the open-loop magnitude $|L_0(j\omega)|$ stays at or below $0.5$ ($-6.0\text{ dB}$) at every frequency. Yet closing the loop leaves an unstable closed-loop pole at $s = +0.372\text{ rad/s}$, and perturbations grow like $e^{+0.372 t}$.
+
+Now raise the gain past $K = 4$ to $K = 6$. The DC magnitude climbs past unity to $1.5$ ($+3.52\text{ dB}$) at phase $-180^\circ$, a pattern naive Bode rules reject as unstable. Instead, the closed-loop poles land in the left half-plane at $s = -0.228\text{ rad/s}$ and $-8.772\text{ rad/s}$, stabilising the system.
+
+Assume familiarity with Laplace transforms, transfer functions and complex integrals. Throughout, the loop uses unity negative feedback $T(s) = L(s)/(1 + L(s))$ with strictly proper rational plants $L(s) = K\,N(s)/D(s)$, no poles on $j\mathbb{R}$, and positive gain $K$. The observable is the closed-loop right-half-plane pole count $Z$, verified two independent ways: by integrating the winding of $1 + L(j\omega)$ around the origin, and by finding the roots of $D(s) + K\,N(s) = 0$ via Durand-Kerner iteration.
+
+## Cauchy's argument principle on the D-contour
+
+Closed-loop poles are the zeros of the return difference $F(s) = 1 + L(s) = (D(s) + K\,N(s))/D(s)$. Notice $F(s)$ shares its poles with $L(s)$, while its zeros are the closed-loop poles we must keep out of $\mathrm{Re}(s) > 0$.
+
+Trace the clockwise Nyquist D-contour $\Gamma_D$ around the open right half-plane: up the imaginary axis $s = j\omega$ from $\omega = -\infty$ to $+\infty$ (keeping the right half-plane to its right), then down an infinite right-hand semicircle $s = R e^{j\theta}$ from $\theta = +\pi/2$ to $-\pi/2$. By Cauchy's argument principle, a counter-clockwise loop counts $Z - P$. Tracing $\Gamma_D$ clockwise flips the sign.
+
+<Equation id="eqn:nyquist-contour-1" number="1" caption="Cauchy's argument principle on the clockwise Nyquist D-contour: P counts open-loop RHP poles, Z counts closed-loop RHP poles, and N counts clockwise encirclements of zero by 1 + L(s)." latex="\frac{1}{2\pi}\,\Delta_{\Gamma_D}\arg\bigl(1 + L(s)\bigr) = P - Z, \qquad N = -\frac{1}{2\pi}\,\Delta_{\Gamma_D}\arg\bigl(1 + L(s)\bigr)">
+
+$$
+\frac{1}{2\pi}\,\Delta_{\Gamma_D}\arg\bigl(1 + L(s)\bigr) = P - Z, \qquad N = -\frac{1}{2\pi}\,\Delta_{\Gamma_D}\arg\bigl(1 + L(s)\bigr)
+$$
+
+</Equation>
+
+Since every plant here is strictly proper ($\deg D > \deg N$), $L(s) \to 0$ uniformly along the infinite semicircle as $R \to \infty$. The semicircle maps to the single point $1 + L(s) = 1$ and adds zero phase. Only the imaginary axis $\omega \in (-\infty, +\infty)$ turns the vector $1 + L(j\omega)$ from $-1 + 0j$ to $L(j\omega)$, yielding Nyquist's criterion.
+
+<Equation id="eqn:nyquist-contour-2" number="2" caption="Nyquist stability criterion. Stability (Z = 0) demands N = −P: each unstable open-loop pole requires one counter-clockwise encirclement of −1 + 0j." latex="Z = P + N, \qquad N = -\frac{1}{2\pi}\int_{-\infty}^{+\infty} d\arg\bigl(1 + L(j\omega)\bigr)">
+
+$$
+Z = P + N, \qquad N = -\frac{1}{2\pi}\int_{-\infty}^{+\infty} d\arg\bigl(1 + L(j\omega)\bigr)
+$$
+
+</Equation>
+
+<Callout type="info">
+Sign convention. With $\Gamma_D$ clockwise and $N$ counting clockwise encirclements of $-1 + 0j$, the rule is $Z = P + N$. Negative $N = -1$ records one counter-clockwise turn around $-1 + 0j$, a net phase advance $\Delta\arg(1 + L) = +360^\circ$.
+</Callout>
+
+## One counter-clockwise turn cancels an unstable pole
+
+Apply equation (2) to $L_0(s) = K(s+1)/((s-1)(s+4))$. Its open-loop poles sit at $s = +1$ and $-4$, so $P = 1$. Because the zero at $-1$ and unstable pole at $+1$ sit symmetrically across the imaginary axis, $|j\omega + 1| = |j\omega - 1| = \sqrt{\omega^2 + 1}$. Their magnitudes cancel at every frequency, leaving a first-order magnitude paired with an all-pass phase shift.
+
+<Equation id="eqn:nyquist-contour-3" number="3" caption="Closed-loop characteristic polynomial and exact frequency response of L₀(s). Magnitude depends only on s = −4, while phase rises from −180° at DC to −90° at high frequency." latex="\begin{aligned} D_0(s) + K N_0(s) &= s^2 + (3 + K)s + (K - 4) = 0, \\ |L_0(j\omega)| &= \frac{K}{\sqrt{\omega^2 + 16}}, \qquad \angle L_0(j\omega) = -\pi + 2\arctan\omega - \arctan\frac{\omega}{4} \end{aligned}">
+
+$$
+\begin{aligned}
+D_0(s) + K N_0(s) &= s^2 + (3 + K)s + (K - 4) = 0, \\
+|L_0(j\omega)| &= \frac{K}{\sqrt{\omega^2 + 16}}, \qquad \angle L_0(j\omega) = -\pi + 2\arctan\omega - \arctan\frac{\omega}{4}
+\end{aligned}
+$$
+
+</Equation>
+
+At DC ($\omega = 0$), the curve meets the negative real axis at $L_0(0) = -K/4$. For $\omega > 0$, $\mathrm{Im}\,L_0(j\omega) = -K\omega(\omega^2 + 7)/((\omega^2 + 1)(\omega^2 + 16))$ stays negative, arcing beneath the real axis into the origin. The conjugate branch ($\omega < 0$) mirrors it through the upper half-plane back to $-K/4$.
+
+At $K = 2$, the DC point sits at $-0.500$, right of $-1 + 0j$. The entire contour stays inside $|L| \le 0.5$, giving $N = 0$ and $Z = 1 + 0 = 1$, confirmed by the root $s = (-5 + \sqrt{33})/2 = +0.372\text{ rad/s}$. At $K = 4$, the DC point hits $-1 + 0j$ directly, putting a marginal pole at $s = 0$ beside $s = -7$. At $K = 6$, the DC point reaches $-1.500$, left of $-1 + 0j$. As $\omega$ climbs from $-\infty$ through $0$ to $+\infty$, the contour arcs above $-1 + 0j$, passes left of it at DC ($+180^\circ$), and swings underneath back to the origin ($+360^\circ$). That counter-clockwise loop gives $N = -1$ and $Z = 1 + (-1) = 0$, verified by $s = (-9 \pm \sqrt{73})/2 = -0.228$ and $-8.772\text{ rad/s}$.
+
+![3D complex-frequency helix for K(s+1)/((s−1)(s+4)) at K = 6. The violet winding ribbon connects the crimson critical pillar at −1 + 0j to the amber positive-frequency helix and cyan mirror, wrapping one full counter-clockwise turn (N = −1) that cancels P = 1 and projects onto the 2D Nyquist floor.](./unstable-plant-stabilised.webp)
+
+The Lab lifts $L(j\omega)$ vertically by compressed signed frequency $\operatorname{asinh}(\omega / 0.35)$ above the Nyquist floor. Open **Stabilised unstable plant (K = 6)** at **Active sweep (ω = +2.87 rad/s)**: readouts confirm $P = 1, N = -1 \Rightarrow Z = 0$, root count `0`, phase margin $+106.6^\circ$ at $\omega_{gc} = 2\sqrt{5} = 4.47\text{ rad/s}$, and $r_{\min} = 0.500$. Scrub from **DC axis crossing (ω = 0)** ($+180.0^\circ$) to **High frequency (ω = +522 rad/s)** to watch the full $+360^\circ$ wrap. Switch to **Low gain stays unstable (K = 2)** to see the ribbon collapse to one side ($N = 0, Z = 1$). Then drag **Loop gain K** to `14`: phase margin moves to $+98.1^\circ$ at $13.42\text{ rad/s}$, the dominant pole shifts to $-0.610\text{ rad/s}$, and peak sensitivity drops to $M_s = 1.00$.
+
+<SpatialLab slug="nyquist-contour" />
+
+<Callout type="thinking">
+Naive Bode rules trip on this plant. At $K = 6$, $|L_0(0)| = 1.5$ at $-180^\circ$, giving a textbook gain margin of $1/1.5 = 0.667$ ($-3.52\text{ dB}$). For $P = 0$, negative decibels signal instability. For $P = 1$, they measure downward headroom: you can cut $K$ by $1.50\times$ (to $K = 4$) before losing the stabilising turn, while higher gain stays stable indefinitely.
+</Callout>
+
+## When too little gain destabilises a stable plant
+
+An open-loop stable plant ($P = 0$) can still fail when gain drops. Combine a slow triple lag, double lead compensation, and an underdamped high-frequency actuator mode.
+
+<Equation id="eqn:nyquist-contour-4" number="4" caption="Conditionally stable plant L₁(s) with P = 0. All five open-loop poles sit in the left half-plane at −0.1 (triple) and −1 ± j√15, yet closed-loop stability holds only inside a bounded gain window." latex="L_1(s) = \frac{3K(s + 1)^2}{(s + 0.1)^3(s^2 + 2s + 16)}">
+
+$$
+L_1(s) = \frac{3K(s + 1)^2}{(s + 0.1)^3(s^2 + 2s + 16)}
+$$
+
+</Equation>
+
+Past the triple pole at $0.1\text{ rad/s}$, phase plunges below $-180^\circ$, crossing the negative real axis upward at $\omega_{pc,1} = 0.263\text{ rad/s}$ ($K_1 = 0.111$). Near $1\text{ rad/s}$, the double zero lifts phase back above $-180^\circ$, crossing downward at $\omega_{pc,2} = 0.722\text{ rad/s}$ ($K_2 = 1.321$). Above $3\text{ rad/s}$, the actuator resonance drags phase back below $-180^\circ$ at $\omega_{pc,3} = 3.527\text{ rad/s}$ ($K_3 = 8.609$).
+
+Inside the bounded window $1.321 < K < 8.609$, $-1 + 0j$ rests in the pocket between the second and third crossings, so upward and downward turns cancel ($N = 0, Z = 0$). Choose **Conditionally stable window (K = 6)**: the plate shows $P = 0, N = 0 \Rightarrow Z = 0$, phase margin $+25.4^\circ$ at $1.77\text{ rad/s}$, upper gain margin $+3.14\text{ dB}$ ($1.43\times$ below $K_3$), downward factor $4.54\times$ above $K_2$, and dominant pole real part $-0.389\text{ rad/s}$.
+
+![Linked 2D Nyquist plate for 3K(s+1)²/((s+0.1)³(s²+2s+16)) at K = 6. The teal positive branch and dashed blue mirror leave −1 + 0j unenclosed, with sensitivity radius 0.300, phase margin +25.4° at 1.77 rad/s, and upper gain margin +3.1 dB.](./conditional-window-plate.svg)
+
+Drag **Loop gain K** up to `14` and the high-frequency lobe traps $-1 + 0j$ with $N = +2, Z = 2$ ($\max\mathrm{Re}(s) = +0.583\text{ rad/s}$). Drag **Loop gain K** down to `0.5` (below $K_2 = 1.321$) and the low-frequency crossing slides right of $-1 + 0j$, trapping it again with $N = +2, Z = 2$ (poles at $+0.024 \pm 0.479 j\text{ rad/s}$).
+
+<Callout type="warning">
+Conditional stability poses a classic actuator-saturation hazard. A large gust or step command can rail an amplifier or control valve, temporarily lowering effective loop gain $K$. Dropping below $K_2 = 1.321$ throws the loop into the $Z = 2$ unstable band, locking hardware into growing oscillations.
+</Callout>
+
+<PullQuote>
+Stability is not a property of loop magnitude alone. It is a topological count of how 1 + L(jω) winds around zero.
+</PullQuote>
+
+## Gain margin, phase margin, and the sensitivity circle
+
+For a classical benchmark, inspect the third-order lag $L_2(s) = K/(s+1)^3$ ($P = 0$). Its phase $-3\arctan\omega$ hits $-180^\circ$ at $\omega_{pc} = \sqrt{3} \approx 1.732\text{ rad/s}$, where $L_2(j\sqrt{3}) = -K/8$. Gain margin is exactly $8/K$, and at $K = 8$ the characteristic roots sit on $j\mathbb{R}$ at $s = \pm j\sqrt{3}$ beside $s = -3$.
+
+This plant also yields a closed form for the **vector margin** $r_{\min} = \min_{\omega \ge 0} |1 + L(j\omega)|$, the radius of the largest circle around $-1 + 0j$ untouched by the Nyquist curve. Its reciprocal $M_s = \|S\|_\infty = 1/r_{\min}$ bounds worst-case disturbance amplification.
+
+<Equation id="eqn:nyquist-contour-5" number="5" caption="Exact gain margin, phase crossover, vector margin, and sensitivity peak for L₂(s) = K/(s + 1)³." latex="\mathrm{GM} = \frac{8}{K}, \qquad \omega_{pc} = \sqrt{3}, \qquad r_{\min} = \min_{\omega \ge 0}|1 + L_2(j\omega)| = \frac{|K - 8|}{K + 8}, \qquad M_s = \frac{1}{r_{\min}}">
+
+$$
+\mathrm{GM} = \frac{8}{K}, \qquad \omega_{pc} = \sqrt{3}, \qquad r_{\min} = \min_{\omega \ge 0}|1 + L_2(j\omega)| = \frac{|K - 8|}{K + 8}, \qquad M_s = \frac{1}{r_{\min}}
+$$
+
+</Equation>
+
+At $K = 6$: $\mathrm{GM} = 4/3 = 1.333$ ($+2.50\text{ dB}$), $\mathrm{PM} = +10.2^\circ$ at $1.52\text{ rad/s}$, $r_{\min} = 1/7 = 0.143$, and $M_s = 7.00$. Choose **3rd-order lag overrun (K = 12)**: the real-axis crossing hits $-1.500$ ($\mathrm{GM} = 0.667$, $-3.52\text{ dB}$), phase margin turns negative at $-12.3^\circ$ ($2.06\text{ rad/s}$), and the contour wraps twice clockwise ($N = +2, Z = 2$), driving poles to $+0.145 \pm 1.983 j\text{ rad/s}$. On the plate, keeping the dashed sensitivity circle at $r_{\min} \ge 0.5$ ($M_s \le 2.0$) simultaneously guarantees gain margin at least $2$ and phase margin at least $29^\circ$.
+
+![3D complex-frequency helix for K/(s+1)³ at K = 12. The violet ribbon corkscrews twice clockwise around the crimson pillar (N = +2), confirming Z = 2 unstable poles at +0.145 ± 1.983j rad/s with gain margin −3.52 dB.](./third-order-overrun.webp)
+
+## What the model leaves out
+
+All three plants stay strictly proper with no poles on $j\mathbb{R}$. Loops with pure integrators $1/s$ or undamped oscillators require indenting $\Gamma_D$ around each imaginary-axis pole by a semicircle of radius $\varepsilon \to 0$, sending $L(s)$ along an infinite arc of angle $\pi$ per simple pole.
+
+Physical plants also include transport delays $e^{-s\tau}$. Delay adds phase lag $-\omega\tau$ at constant magnitude, spiralling $L(j\omega)$ infinitely around the origin. Nyquist's integral handles $L(j\omega)e^{-j\omega\tau}$ directly, whereas polynomial root-finders like Durand-Kerner cannot solve $D(s) + K\,N(s)e^{-s\tau} = 0$.
+
+Two wider limits lie outside this single-loop linear view. Non-minimum-phase zeros impose Bode's sensitivity integral waterbed trade-off on $M_s$ even when $Z = 0$, and multi-input multi-output loops require characteristic loci or structured singular values. In the 3D scene, radii past $|L| = 2.0$ are compressed smoothly toward $3.0$ by an orientation-preserving radial map, keeping the unit circle, $-1 + 0j$, and winding count $N$ exact while framing large DC tails.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/nyquist-contour/)
+
+- Harry Nyquist, "Regeneration Theory", *Bell System Technical Journal* 11(1), pages 126 to 147 (1932): original Bell Labs paper tying encirclements of $-1 + 0j$ to feedback stability.
+
+- Hendrik Bode, *Network Analysis and Feedback Amplifier Design*, Van Nostrand (1945): gain-phase relations, conditional stability, and the sensitivity integral.
+
+- Karl Johan Åström and Richard Murray, *Feedback Systems: An Introduction for Scientists and Engineers*, 2nd edition, Princeton University Press (2021): chapter 10 covers Nyquist plots and the sensitivity circle $r_{\min} = 1/M_s$.
+
+- Gene Franklin, David Powell and Abbas Emami-Naeini, *Feedback Control of Dynamic Systems*, 8th edition, Pearson (2019): chapter 6 develops the Nyquist criterion, indented contours, and conditional stability.
+
+- Katsuhiko Ogata, *Modern Control Engineering*, 5th edition, Prentice Hall (2010): chapter 7 covers third-order lag and classical frequency margins.

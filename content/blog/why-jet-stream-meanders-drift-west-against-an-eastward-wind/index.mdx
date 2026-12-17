@@ -1,0 +1,131 @@
+---
+title: "Why jet-stream meanders drift west against an eastward wind"
+date: "2026-12-17T00:00:00.000Z"
+description: "Potential vorticity conservation drives planetary Rossby crests west against an eastward jet, splits wave energy east and west, and locks wavenumber-4 and wavenumber-5 trains into stationary blocking."
+labels: earth science,geophysical-fluid-dynamics,atmospheric-physics,rossby-waves
+draft: true
+release: false
+heroImage: /blog/why-jet-stream-meanders-drift-west-against-an-eastward-wind/hero.webp
+takeaways:
+  - "On a 45° N beta-plane (β = 1.619×10⁻¹¹ m⁻¹ s⁻¹), potential vorticity conservation gives phase speed c_x = U − β/(k² + l²), always westward of the wind U."
+  - "In a 20 m/s eastward jet, a wavenumber-3 wave with l/k₀ = 1 (wavelength 9,435 km) drifts west at −12.85 m/s while wave energy races east at +46.28 m/s."
+  - "Group speed c_gx = U + β(k² − l²)/(k² + l²)² changes sign relative to U at k = l: short waves (k > l) send energy east while long confined waves (k < l) send energy west."
+  - "Stationary blocking occurs at m_s = √(β/(U k₀²) − (l/k₀)²): m_s = 3.93 at U = 20 m/s (stalling m = 4 at +0.68 m/s) and m_s = 5.14 at U = 12 m/s (stalling m = 5 at −0.63 m/s)."
+---
+
+High above the mid-latitudes, the jet stream blows steadily from west to east at 20 m/s or faster. A naive advection guess treats every meander in that river of air like a dye streak swept downstream at 20 m/s, crossing a continent in three days. For planetary-scale loops, that guess fails.
+
+A three-wave meander around $45^\circ\text{ N}$ drifts *westward* at $12.85\text{ m/s}$ straight into a $20\text{ m/s}$ eastward wind, while a four-wave meander barely moves and parks heatwaves or freezes over one continent for weeks. Both behaviours follow from a single conservation law on a spinning planet.
+
+Assume familiarity with partial derivatives, two-dimensional vorticity and plane-wave dispersion. Throughout, the flow is barotropic and inviscid on a beta-plane centred at $\lambda_0 = 45^\circ\text{ N}$ ($R_E = 6.371 \times 10^6\text{ m}$, $\Omega = 7.2921 \times 10^{-5}\text{ rad s}^{-1}$), with uniform eastward wind $U$ and meander amplitude $8^\circ$ of latitude ($890\text{ km}$). The observables are zonal phase speed $c_x$, zonal group speed $c_{gx}$, stationary wavenumber $m_s$ and the 1.50-day longitude shift $\Delta\phi$.
+
+## Potential vorticity and the beta-plane
+
+An air column at latitude $\lambda$ shares the vertical component of Earth's spin, planetary vorticity $f = 2\Omega \sin\lambda$. Expanding $f$ to first order around $\lambda_0 = 45^\circ\text{ N}$ with northward distance $y = R_E(\lambda - \lambda_0)$ gives $f(y) = f_0 + \beta y$, where $f_0 = 2\Omega\sin 45^\circ = 1.031 \times 10^{-4}\text{ s}^{-1}$ and $\beta = 2\Omega\cos 45^\circ / R_E = 1.619 \times 10^{-11}\text{ m}^{-1}\text{ s}^{-1}$.
+
+Along $45^\circ\text{ N}$, the latitude circle has radius $a_0 = R_E\cos 45^\circ = 4,505\text{ km}$ and circumference $L_0 = 2\pi a_0 = 28,306\text{ km}$. One full wave around that parallel has fundamental wavenumber $k_0 = 1/a_0 = 2.220 \times 10^{-7}\text{ m}^{-1}$, so integer mode $m$ has zonal wavenumber $k = m k_0$ and wavelength $L_0 / m$.
+
+For horizontal, non-divergent flow $(u, v) = (U - \partial_y\psi',\,\partial_x\psi')$ with relative vorticity $\zeta = \nabla^2\psi'$, every parcel conserves absolute vorticity $\zeta + f$. Linearising around the uniform eastward wind $U$ gives the barotropic Rossby wave equation.
+
+<Equation id="eqn:coriolis-rossby-waves-1" number="1" caption="Barotropic potential vorticity conservation on a beta-plane and its linearisation about uniform eastward wind U." latex="\frac{D}{Dt}(\zeta + f) = 0 \qquad \Longrightarrow \qquad \left(\frac{\partial}{\partial t} + U\frac{\partial}{\partial x}\right)\nabla^2\psi' + \beta\frac{\partial\psi'}{\partial x} = 0">
+
+$$
+\frac{D}{Dt}(\zeta + f) = 0 \qquad \Longrightarrow \qquad \left(\frac{\partial}{\partial t} + U\frac{\partial}{\partial x}\right)\nabla^2\psi' + \beta\frac{\partial\psi'}{\partial x} = 0
+$$
+
+</Equation>
+
+Equation (1) explains westward propagation directly. Displace mid-latitude air north by $\eta = +890\text{ km}$ ($+8^\circ$) into a ridge: planetary vorticity climbs by $\Delta f = +\beta\eta = +1.44 \times 10^{-5}\text{ s}^{-1}$, forcing clockwise (anticyclonic) relative vorticity $\zeta = -1.44 \times 10^{-5}\text{ s}^{-1}$ so $\zeta + \Delta f = 0$. Dip air south by $-890\text{ km}$ into a trough and $\Delta f = -1.44 \times 10^{-5}\text{ s}^{-1}$, giving anticlockwise (cyclonic) spin $\zeta = +1.44 \times 10^{-5}\text{ s}^{-1}$.
+
+![Three-wave retrograde Rossby meander on Earth at 45° N after 1.50 days in a 20 m/s eastward jet. From the white Day 0 launch meridian, the sky-blue parcel blows +33.0° east and the violet energy pulse races +76.3° east, while the white ridge crest retreats −21.2° west between rose clockwise ridge rings and cyan anticlockwise trough rings.](./retrograde-meander.webp)
+
+Now stand on the western flank of a ridge, midway between a cyan cyclonic trough on your west and a rose anticyclonic ridge on your east. The anticlockwise trough pushes air north along its eastern side, and the clockwise ridge pushes air north along its western side. Both spins reinforce each other, driving northward wind (peaking at $19.46\text{ m/s}$ in the default state) west of the ridge and southward wind east of it. The bulge grows to the west and shrinks to the east, shifting the crest westward through an eastward wind.
+
+<Callout type="info">
+Sign convention. With $x$ east, $y$ north and $z$ outward, positive vorticity $\zeta > 0$ turns anticlockwise viewed from above the North Pole. At $45^\circ\text{ S}$, $f_0$ flips sign and swaps ridge and trough spin senses, yet $\beta = 2\Omega\cos\lambda_0 / R_E$ stays positive, so Rossby crests still propagate west relative to the wind in the Southern Hemisphere.
+</Callout>
+
+## Exact dispersion and westward phase drift
+
+Try a channel wave $\psi'(x, y, t) = \hat\psi \cos(kx - \omega t)\cos(ly)$ with $k = m k_0$ and $l = (l/k_0)k_0$. Substituting into equation (1) replaces $\nabla^2$ by $-(k^2 + l^2)$ and gives the exact dispersion relation.
+
+<Equation id="eqn:coriolis-rossby-waves-2" number="2" caption="Exact angular frequency ω and zonal phase speed c_x = ω/k of a barotropic Rossby wave in uniform eastward wind U." latex="\omega = U k - \frac{\beta k}{k^2 + l^2}, \qquad c_x = \frac{\omega}{k} = U - \frac{\beta}{k^2 + l^2}">
+
+$$
+\omega = U k - \frac{\beta k}{k^2 + l^2}, \qquad c_x = \frac{\omega}{k} = U - \frac{\beta}{k^2 + l^2}
+$$
+
+</Equation>
+
+Because $\beta/(k^2 + l^2) > 0$, intrinsic phase speed $c_x - U$ is strictly westward for every finite wavenumber. At $45^\circ\text{ N}$, the planetary speed scale is $\beta/k_0^2 = 2\Omega R_E\cos^3 45^\circ = 328.51\text{ m/s}$, so the westward lag is simply $328.51 / (m^2 + (l/k_0)^2)\text{ m/s}$.
+
+Work the entry state of the Lab: $U = 20\text{ m/s}$, $m = 3$ (wavelength $9,435\text{ km}$) and $l/k_0 = 1$. Since $m^2 + (l/k_0)^2 = 10$, the planetary lag is $-32.85\text{ m/s}$, leaving net phase speed $c_x = -12.85\text{ m/s}$ (period $8.5\text{ d}$). Over 1.50 days the jet sweeps the sky-blue parcel $+33.0^\circ$ east while the white crest retreats $-21.2^\circ$ west.
+
+Hold the stop **Day 1.5 (retrograde split)** and check those readouts: $c_x = -12.85\text{ m/s}$, $c_{gx} = +46.28\text{ m/s}$, $m_s = 3.93$ and shifts of $-21.2^\circ$, $+33.0^\circ$ and $+76.3^\circ$. Drag **Mean eastward jet speed U** to its maximum at $50\text{ m/s}$: advection overwhelms the $-32.85\text{ m/s}$ planetary lag, flipping $c_x$ to $+17.15\text{ m/s}$ east and moving the Day 1.50 crest shift to $+28.3^\circ$ east. Then pick **Zero-wind beta drift** ($U = 0\text{ m/s}$): the wind parcel stays at $0.0^\circ$, yet crests still march west at $-32.85\text{ m/s}$ ($-54.1^\circ$ in 1.50 days). Scrub between **Day 0 (launch)** and **Day 3 (full run)** to track all three markers.
+
+<SpatialLab slug="coriolis-rossby-waves" />
+
+<PullQuote>
+Every Rossby crest lags west of the wind that blows through it. Make the wave long enough, and the pattern marches upstream against a 20 m/s jet.
+</PullQuote>
+
+## Energy splits two ways: group velocity
+
+Individual crests move at $c_x$, but a localized packet carries wave energy at the group velocity $\mathbf{c}_g = (\partial\omega/\partial k,\,\partial\omega/\partial l)$. Differentiating equation (2) reveals a sign split that phase speed never shows.
+
+<Equation id="eqn:coriolis-rossby-waves-3" number="3" caption="Exact zonal and meridional group velocities. Intrinsic zonal energy propagation reverses sign across k = l." latex="c_{gx} = \frac{\partial\omega}{\partial k} = U + \frac{\beta(k^2 - l^2)}{(k^2 + l^2)^2}, \qquad c_{gy} = \frac{\partial\omega}{\partial l} = \frac{2\beta k l}{(k^2 + l^2)^2}">
+
+$$
+c_{gx} = \frac{\partial\omega}{\partial k} = U + \frac{\beta(k^2 - l^2)}{(k^2 + l^2)^2}, \qquad c_{gy} = \frac{\partial\omega}{\partial l} = \frac{2\beta k l}{(k^2 + l^2)^2}
+$$
+
+</Equation>
+
+Look at $k^2 - l^2$ in the numerator of $c_{gx}$. Short waves ($k > l$) send wave energy *eastward* faster than the background wind, peaking for fixed $l > 0$ at $k = \sqrt{3}\,l$ with intrinsic boost $\beta/(8l^2)$. At the default state ($U = 20\text{ m/s}$, $m = 3$, $l/k_0 = 1$), $c_{gx} = +46.28\text{ m/s}$ ($+76.3^\circ$ in 1.50 days). Even in **Zero-wind beta drift** ($U = 0\text{ m/s}$), energy travels east at $+26.28\text{ m/s}$ while individual ridges drift west at $-32.85\text{ m/s}$, forming at the leading edge of a packet and decaying at its tail.
+
+Invert the aspect ratio so $k < l$, squeezing the wave into a narrow north-south channel. Select **Westward energy (k < l)** ($U = 5\text{ m/s}$, $m = 2$, $l/k_0 = 3$): now $k^2 - l^2 < 0$, giving an intrinsic group velocity of $-9.72\text{ m/s}$. Net energy propagation turns west at $c_{gx} = -4.72\text{ m/s}$ ($-7.8^\circ$ in 1.50 days) alongside westward crests at $-20.27\text{ m/s}$. Right at $k = l$, energy moves strictly with the wind ($c_{gx} = U$).
+
+![Linked dispersion and potential-vorticity plate at U = 20 m/s, m = 3 and l/k₀ = 1. Top: phase speed c_x (blue) stays below wind U and crosses zero at m_s = 3.93, while group speed c_gx (teal) lies above U for k > l. Bottom: planetary Δf and relative ζ cancel identically at ±1.44×10⁻⁵ s⁻¹ across ridge and trough.](./dispersion-and-pv-plate.svg)
+
+An independent pseudospectral fourth-order Runge-Kutta solver of the linearised potential-vorticity PDE confirms these closed forms around the periodic $45^\circ\text{ N}$ channel. Single modes match equation (2) to $10^{-8}$ while conserving $\zeta + \beta\eta = 0$, enstrophy and kinetic energy, and localized packets move their energy centroid at $c_{gx}$ both east ($k > l$, including $U = 0$) and west ($k < l$).
+
+<Callout type="thinking">
+Downstream development in weather forecasting relies on $c_{gx} > U > c_x$ for synoptic waves ($k > l$). A deepening cyclone over the western Pacific sends wave energy eastward at 40 to 50 m/s, triggering fresh troughs over North America days before the original storm could cross the ocean.
+</Callout>
+
+## Stationary blocking waves
+
+When the westward planetary lag cancels the eastward jet exactly ($c_x = 0$), meanders stall over fixed longitudes. Solving equation (2) for $c_x = 0$ gives the stationary wavenumber $m_s$ and the stall wind $U_s$.
+
+<Equation id="eqn:coriolis-rossby-waves-4" number="4" caption="Stationary blocking wavenumber m_s where c_x = 0, and stall wind speed U_s that freezes a given mode (m, l/k₀)." latex="m_s = \sqrt{\frac{\beta}{U k_0^2} - \left(\frac{l}{k_0}\right)^2}, \qquad U_s = \frac{\beta}{k^2 + l^2}">
+
+$$
+m_s = \sqrt{\frac{\beta}{U k_0^2} - \left(\frac{l}{k_0}\right)^2}, \qquad U_s = \frac{\beta}{k^2 + l^2}
+$$
+
+</Equation>
+
+At $U = 20\text{ m/s}$ and $l/k_0 = 1$, $\beta/(U k_0^2) = 16.43$, yielding $m_s = 3.93$, almost on top of integer mode $m = 4$ (wavelength $7,076\text{ km}$). Select **Stationary blocking wave**: phase speed stalls to $+0.68\text{ m/s}$ (period $121.2\text{ d}$), leaving the white ridge crest pinned at $+1.1^\circ$ after 1.50 days while the jet sweeps $+33.0^\circ$ past it and energy streams $+61.1^\circ$ downstream.
+
+![Polar top-down view of the four-wave stationary blocking pattern at U = 20 m/s, m = 4 and l/k₀ = 1 after 1.50 days. Four amber ridges and four troughs lock around the North Pole with the white crest nearly pinned at +1.1° while the sky-blue parcel (+33.0°) and violet energy pulse (+61.1°) advance anticlockwise ahead of it.](./polar-blocking-wave.webp)
+
+Slow the jet to a summer-like $U = 12\text{ m/s}$ ($l/k_0 = 1$) and $m_s$ climbs to $5.14$, nearly freezing wavenumber 5 ($5,661\text{ km}$ wavelength) at $c_x = -0.63\text{ m/s}$. Mountain ranges such as the Rockies and Tibetan Plateau push air meridionally at fixed longitudes, so whenever $m_s$ sits near 4 or 5, forced waves lock over terrain as persistent blocking highs. Push the jet above $\beta/l^2$ (such as $U = 50\text{ m/s}$ at $l/k_0 = 4$) and the radicand turns negative: no stationary mode exists and every wave washes east.
+
+<Callout type="warning">
+Watch the parallel-radius factor $\cos\lambda_0$. Using Earth's full radius $R_E$ instead of $a_0 = R_E\cos 45^\circ$ doubles $\beta/k_0^2$ to $657.0\text{ m/s}$ and overstates $m_s$ at $U = 25\text{ m/s}$ as about $5.0$ instead of the exact beta-plane zonal mode $3.48$. On a sphere, $K_s = R_E\sqrt{\beta/U} \approx 5.13$ measures total spherical harmonic degree rather than zonal count $m$ around $45^\circ\text{ N}$.
+</Callout>
+
+## What the model leaves out
+
+This Lab integrates linearised, unforced barotropic flow in a uniform wind $U$. Real jets shear both vertically and horizontally: vertical temperature gradients drive baroclinic instability that feeds growing cyclones, while meridional shear traps wave rays along natural jet waveguides and absorbs them at critical latitudes where $U(y) = c_x$.
+
+Finite amplitude also enters quickly. At the drawn $8^\circ$ meander ($\mathrm{Ro} = \zeta_0/f_0 \approx 0.14$), the linear beta-plane term $\beta\eta$ already differs from the exact spherical change $2\Omega(\sin\lambda - \sin\lambda_0)$ by $7.3\%$ at the ridge ($53^\circ\text{ N}$) and $6.7\%$ at the trough ($37^\circ\text{ N}$). Real blocking highs overturn potential vorticity contours nonlinearly into omega blocks and cut-off lows, yet the westward phase lag, the $k = l$ energy split and the stationary blocking wavenumber all survive from this linear core.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/coriolis-rossby-waves/)
+- Carl-Gustaf Rossby and collaborators, "Relation between variations in the intensity of the zonal circulation of the atmosphere and the displacements of the semi-permanent centers of action", *Journal of Marine Research* 2 (1939), pages 38 to 55: original barotropic phase-speed derivation
+- Bernhard Haurwitz, "The motion of atmospheric disturbances on the spherical earth", *Journal of Marine Research* 3 (1940), pages 254 to 267: spherical-harmonic extension
+- Geoffrey Vallis, *Atmospheric and Oceanic Fluid Dynamics* (2nd edition, Cambridge University Press, 2017): chapter 6 on barotropic Rossby dispersion, group velocity and stationary waves
+- James Holton and Gregory Hakim, *An Introduction to Dynamic Meteorology* (5th edition, Academic Press, 2013): chapter 7 on mid-latitude beta-plane scaling and synoptic waves
+- Brian Hoskins and David Karoly, "The steady linear response of a spherical atmosphere to thermal and orographic forcing", *Journal of the Atmospheric Sciences* 38 (1981), pages 1179 to 1196: stationary Rossby wave rays and teleconnections

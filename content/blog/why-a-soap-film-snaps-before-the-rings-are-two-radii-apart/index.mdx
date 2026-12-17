@@ -1,0 +1,145 @@
+---
+title: "Why a soap film snaps before two rings are 1.33 radii apart"
+date: "2026-12-17T00:00:00.000Z"
+description: "Between two coaxial rings, a soap catenoid outlives its equal-area crossover at 1.055 radii and vanishes in a fold catastrophe at 1.325 radii."
+labels: mathematics,calculus-of-variations,minimal-surfaces,bifurcation
+draft: true
+release: false
+heroImage: /blog/why-a-soap-film-snaps-before-the-rings-are-two-radii-apart/hero.webp
+takeaways:
+  - "Between equal rings of radius R at z = ±h, every smooth minimal surface of revolution is a catenoid r(z) = c cosh(z/c) with c cosh(h/c) = R."
+  - "No smooth catenoid exists above half-separation h_c/R = 1/sinh(z₀) ≈ 0.6627, where coth(z₀) = z₀ ≈ 1.1997, so the film snaps before full separation 2h/R reaches 1.3255."
+  - "Beyond Goldschmidt's crossover h_g/R ≈ 0.5277 (2h_g/R ≈ 1.0554), the outer catenoid has more area than two flat discs yet survives metastably up to h_c behind the inner unstable catenoid."
+  - "At the fold bifurcation, the catenoid has normalised area A_c/(2πR²) = z₀ ≈ 1.1997 (almost 20% above two flat discs) and its ring tangents meet on the symmetry axis."
+---
+
+Dip two circular wire rings of radius $R$ into soapy water, hold them face to face, and draw them apart. A naive estimate treats the soap film as a straight cylinder of height $2h$, whose area $4\pi R h$ equals the combined area $2\pi R^2$ of two flat discs at full separation $2h/R = 1.00$ ($h/R = 0.50$). A second naive guess goes the other way, expecting a pinched waist to stretch smoothly until the rings sit two radii apart ($2h/R = 2.00$).
+
+Both guesses fail. Curving inward lowers the film's area below the cylinder and delays the equal-area switch to $2h_g/R \approx 1.0554$ ($h_g/R \approx 0.5277$). Even there, the film stays intact. It carries steadily more area than two flat discs until full separation reaches $2h_c/R \approx 1.3255$ ($h_c/R \approx 0.6627$), where every smooth bridge disappears and the film snaps into two flat discs.
+
+Assume familiarity with multivariable calculus, the Euler-Lagrange equation, and hyperbolic functions. Throughout, the film is weightless, axisymmetric, and open to equal pressure on both sides, spanning a lower ring of radius $R_1 = R$ at $z = -h$ and an upper ring of radius $R_2 = \rho R$ at $z = +h$ (equal rings have $\rho = 1$). Lengths are in units of $R_1 = R$, and the main observables are normalised area $a = A/(2\pi R^2)$ and waist radius $c/R$.
+
+## Beltrami's first integral picks a catenary
+
+Surface tension tries to minimise surface area. For an axisymmetric profile $r(z) > 0$ on $z \in [-h, h]$, the integrand $L(r, r') = r\sqrt{1 + r'^2}$ has no explicit $z$-dependence, so Beltrami's identity cuts the Euler-Lagrange equation straight down to one conserved constant along the axis.
+
+<Equation id="eqn:minimal-soap-film-1" number="1" caption="Area functional and Beltrami first integral for a minimal surface of revolution. The constant c fixes the catenary waist radius." latex="A[r]=2\pi\int_{-h}^{h} r(z)\sqrt{1+r'(z)^2}\,dz,\qquad L-r'\frac{\partial L}{\partial r'}=\frac{r}{\sqrt{1+r'^2}}=c">
+
+$$
+A[r]=2\pi\int_{-h}^{h} r(z)\sqrt{1+r'(z)^2}\,dz,\qquad L-r'\frac{\partial L}{\partial r'}=\frac{r}{\sqrt{1+r'^2}}=c
+$$
+
+</Equation>
+
+Solving equation (1) for $r'(z) = \pm\sqrt{r^2/c^2 - 1}$ gives a rotated catenary: the catenoid. For equal unit rings, symmetry puts the waist at $z_m = 0$, leaving one transcendental boundary condition for $c$ as a function of $h$.
+
+<Equation id="eqn:minimal-soap-film-2" number="2" caption="General catenoid profile and equal-ring boundary condition. Every point has zero mean curvature and negative Gaussian curvature." latex="r(z)=c\cosh\!\left(\frac{z-z_m}{c}\right),\qquad c\cosh\!\left(\frac{h}{c}\right)=1\quad(\rho=1)">
+
+$$
+r(z)=c\cosh\!\left(\frac{z-z_m}{c}\right),\qquad c\cosh\!\left(\frac{h}{c}\right)=1\quad(\rho=1)
+$$
+
+</Equation>
+
+At $u = (z - z_m)/c$, the meridian curvature $\kappa_1 = -1/(c\cosh^2 u)$ cancels the circumferential curvature $\kappa_2 = +1/(c\cosh^2 u)$, giving mean curvature $H = 0$ everywhere and Gaussian curvature $K = -1/(c^2\cosh^4 u) < 0$. Every point is a local saddle.
+
+## Two catenoids, one fold at 1.325 radii
+
+Setting $u = h/c$ rewrites $c\cosh(h/c) = 1$ as $h(u) = u/\cosh u$. Because $h(u)$ starts at $0$, peaks once where $dh/du = 0$, and decays back to $0$ as $u \to \infty$, it sets a hard ceiling on ring separation.
+
+<Equation id="eqn:minimal-soap-film-3" number="3" caption="Exact fold bifurcation for equal rings (top) and Lindelöf's general conjugate-point condition for unequal rings (bottom), with u₁ = (h + z_m)/c and u₂ = (h − z_m)/c." latex="\begin{aligned} \coth z_0 &= z_0 \approx 1.199679,\qquad h_c = \frac{1}{\sinh z_0} \approx 0.662743,\qquad c^* = \frac{1}{\cosh z_0} \approx 0.552434 \\ u_1 + u_2 &= \coth u_1 + \coth u_2 \qquad (\text{general ratio } \rho = R_2/R_1) \end{aligned}">
+
+$$
+\begin{aligned}
+\coth z_0 &= z_0 \approx 1.199679,\qquad h_c = \frac{1}{\sinh z_0} \approx 0.662743,\qquad c^* = \frac{1}{\cosh z_0} \approx 0.552434 \\
+u_1 + u_2 &= \coth u_1 + \coth u_2 \qquad (\text{general ratio } \rho = R_2/R_1)
+\end{aligned}
+$$
+
+</Equation>
+
+Full separation at the fold is $2h_c/R = 2/\sinh z_0 \approx 1.3255$, strictly under 1.33 radii. Below $h_c$, the equation $h(u) = h$ has two roots: a wide outer catenoid ($c_+ > c^*$) and a pinched inner catenoid ($c_- < c^*$).
+
+![Metastable soap catenoid between two coaxial rings at h/R = 0.58. The glowing blue outer catenoid (waist 0.772 R) encloses the amber inner unstable catenoid (waist 0.323 R), while rose ring tangents intersect outside the vertical axis at r = 0.522 R.](./metastable-catenoid.webp)
+
+At $h/R = 0.58$, bisection and Newton polishing return an outer waist $c_+ = 0.772\,R$ and an inner waist $c_- = 0.323\,R$. As $h$ climbs toward $h_c = 0.6627$, the two necks converge on $c^* = 0.552\,R$ and annihilate in a fold bifurcation.
+
+<Callout type="thinking">
+Beltrami's constant $c$ is also a force. Pulling both rings outward by $dh$ changes normalised area at the exact variational rate $da/dh = 2c$, so the axial force between the rings is $2\pi c$ times the film tension. Since $c_+ > c_-$ below $h_c$, the stable branch always climbs steeper in area than the unstable branch.
+</Callout>
+
+## Goldschmidt's crossover and the metastable window
+
+Integrating $\cosh^2 u$ over $[-h, h]$ yields the exact normalised surface area $a = A/(2\pi R^2)$, to be weighed against two flat Goldschmidt discs of combined normalised area $a_G(\rho) = (1 + \rho^2)/2$.
+
+<Equation id="eqn:minimal-soap-film-4" number="4" caption="Exact normalised area of a symmetric catenoid, its Goldschmidt equal-area crossover h_g, and the fold area identity a_c = z₀." latex="\begin{aligned} a(h,c) &= \frac{A}{2\pi R^2} = c\bigl(h + c\sinh(h/c)\cosh(h/c)\bigr) \\ a(h_g, c_+) &= 1 \implies h_g \approx 0.527697,\qquad a(h_c, c^*) = z_0 \approx 1.199679 \end{aligned}">
+
+$$
+\begin{aligned}
+a(h,c) &= \frac{A}{2\pi R^2} = c\bigl(h + c\sinh(h/c)\cosh(h/c)\bigr) \\
+a(h_g, c_+) &= 1 \implies h_g \approx 0.527697,\qquad a(h_c, c^*) = z_0 \approx 1.199679
+\end{aligned}
+$$
+
+</Equation>
+
+At $h/R = 0.40$, the outer catenoid has area $a_+ = 0.7773$ (well below two discs at $1.0000$) and is the global minimum. At Goldschmidt's crossover $h_g \approx 0.5277$ ($2h_g/R \approx 1.0554$, $c_+ = 0.826\,R$), the outer area equals $1.0000$. Yet the inner unstable catenoid sits higher at $a_- = 1.1033$, blocking collapse behind an area barrier $\Delta a = 0.1033$.
+
+![Normalised surface area A/(2πR²) plotted against half-separation h/R. The blue stable branch crosses the olive Goldschmidt two-disc line at h_g = 0.528 and meets the dashed copper unstable branch at the rose fold cusp (0.663, 1.200), shading the metastable window [0.528, 0.663].](./area-fold-catastrophe.svg)
+
+Across the shaded band $h/R \in [0.528, 0.663]$, the film is metastable. At $h/R = 0.58$, the outer catenoid carries area $1.0837$ (8.37% above two flat discs), while the inner branch at $1.1337$ holds a barrier of $0.0500$. At $h/R = 0.66$, the waists narrow to $c_+ = 0.594\,R$ and $c_- = 0.510\,R$ and the barrier shrinks to $0.0003$. At $h_c = 0.6627$, the exact identity $a_c = z_0 \approx 1.1997$ shows the film still carries nearly 20% excess area when the cusp closes.
+
+<PullQuote>
+A soap film does not snap when two flat discs become cheaper. It snaps when the mountain pass separating them vanishes.
+</PullQuote>
+
+## Climbing the saddle and snapping to two discs
+
+The Lab opens paused at **Equilibrium film** on **Metastable film (h = 0.58)**. Read the readouts first: metastable regime at $2h = 1.160\,R$, active area $1.0837$ ($+0.0837$ over two discs), waists $c_+ = 0.772\,R$ and $c_- = 0.323\,R$, and barrier $\Delta A = 0.0500$ with Lindelöf tangents meeting at $r = 0.522\,R$.
+
+<SpatialLab slug="minimal-soap-film" />
+
+Press play or step through the stops to trace collapse. At **Saddle neck (barrier)** the blue film coincides with the amber inner wireframe and lifts the plate's teal dot to $1.1337$. Beyond that ridge, surface tension pulls inward: at **Neck pinch-off** the waist hits $0.000\,R$, and at **Goldschmidt discs** both separated films flatten onto the rings at $1.0000$.
+
+![Axisymmetric neck pinch-off at h/R = 0.58. After crossing the amber unstable saddle wireframe, the blue soap film collapses to a single cyan pinch point on the symmetry axis before retracting into two flat Goldschmidt discs.](./neck-pinch-collapse.webp)
+
+Test the presets at **Equilibrium film**. **Globally stable (h = 0.40)** lowers area to $0.7773$ with barrier $0.2734$. **Brink of fold (h = 0.66)** pulls the rose tangents in to $r = 0.106\,R$ with barrier $0.0003$. **Snapped to discs (h = 0.75)** (or sliding $h/R$ to its maximum) steps past $h_c = 0.663\,R$ into two flat discs at $1.0000$. Back at $h = 0.58$, set top ring ratio $R_2/R_1 = 0.80$: the fold drops to $0.591\,R$, the waist shifts up to $z_m = +0.082\,R$, and the barrier falls to $0.0023$. At $R_2/R_1 = 0.60$, $h_c$ drops to $0.506\,R$ and the film snaps at once.
+
+## Why the inner branch is a mountain pass
+
+To test local stability, displace the catenoid along its normal by $\delta n(u) = \psi(u)$ with $\psi(-u_1) = \psi(u_2) = 0$. In the coordinate $u = (z - z_m)/c$, the second variation reduces to the reflectionless Pöschl-Teller Sturm-Liouville operator.
+
+<Equation id="eqn:minimal-soap-film-5" number="5" caption="Second variation of surface area for an axisymmetric normal perturbation ψ(u) fixed at both rings, and its exact even zero mode at the equal-ring fold." latex="\delta^2 A = 2\pi \int_{-u_1}^{u_2} \left( \psi'(u)^2 - \frac{2}{\cosh^2 u}\,\psi(u)^2 \right) du,\qquad \psi_{\mathrm{even}}(u) = u\tanh u - 1">
+
+$$
+\delta^2 A = 2\pi \int_{-u_1}^{u_2} \left( \psi'(u)^2 - \frac{2}{\cosh^2 u}\,\psi(u)^2 \right) du,\qquad \psi_{\mathrm{even}}(u) = u\tanh u - 1
+$$
+
+</Equation>
+
+Non-axisymmetric ripples ($m \ge 1$) add $+m^2\psi^2$ inside the integral, so axisymmetric perturbations control stability. Because $\psi_{\mathrm{even}}(u) = u\tanh u - 1$ solves $-\psi'' - 2\operatorname{sech}^2 u\,\psi = 0$ and vanishes at $\pm z_0$, the ground-state eigenvalue $\lambda_0$ crosses zero right at $h = h_c$.
+
+<Callout type="info">
+Sturm-Liouville shooting checks the spectrum directly. Every outer catenoid ($u_2 < u_2^*$) has $\lambda_0 > 0$, so small perturbations always raise area. Every inner catenoid ($u_2 > u_2^*$) has one negative eigenvalue $\lambda_0 < 0$: Morse index 1, a genuine saddle point.
+</Callout>
+
+Lorenz Lindelöf gave this eigenvalue crossing a geometric rule in 1870. Extend the meridian tangents inward from both rings. For equal rings they cross at radius $r_{\mathrm{int}} = 1 - u\tanh u$, equal to $-\psi_{\mathrm{even}}(u)$. When those rose tangents meet outside the axis ($r_{\mathrm{int}} > 0$), the catenoid is locally stable. Once they meet on the axis ($r_{\mathrm{int}} = 0$), the boundary hits a conjugate point and stability ends.
+
+## What the model leaves out
+
+Real soap films carry weight, liquid drainage, and thickened Plateau borders along the wires. Gravity sags a horizontal catenoid downward and nudges the experimental collapse slightly below $1.3255\,R$, while drafts and table vibrations knock metastable films over the barrier well before $h/R = 0.66$.
+
+<Callout type="warning">
+The pinch-and-recoil animation uses a smooth one-parameter meridian family passing through the exact unstable saddle and exact Goldschmidt discs. It reproduces the static area barrier, not fluid inertia, viscosity, or capillary wave trains during breakup.
+</Callout>
+
+Past $h_c$, real capillary collapse follows a self-similar inertial pinch-off that often sheds a tiny central satellite bubble as the ruptured sheets snap flat. Adding a trapped pressure difference $\Delta p \neq 0$ replaces catenoids with constant-mean-curvature Delaunay surfaces, and warping the rings out of parallel planes opens the broader Plateau problem.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/minimal-soap-film/)
+- Leonhard Euler, *Methodus inveniendi lineas curvas maximi minimive proprietate gaudentes* (1744): first derivation of the catenoid as the minimal surface of revolution.
+- Benjamin Goldschmidt, *Determinatio superficiei minimae rotatione curvae data duo puncta jungentis circa datum axem ortae* (Göttingen prize essay, 1831): introduces the two-disc competitor and the equal-area crossover.
+- Lorenz Lindelöf, "Sur les limites entre lesquelles le caténoïde est une surface minima", *Mathematische Annalen* 2 (1870): proves the ring-tangent conjugate-point test for equal and unequal rings.
+- Cyril Isenberg, *The Science of Soap Films and Soap Bubbles* (Dover, 1992): analytical and experimental account of catenoids, metastability, and ring apparatus.
+- Michael Giaquinta and Stefan Hildebrandt, *Calculus of Variations I* (Springer, 1996): second variation, Jacobi operators, and conjugate points for minimal surfaces.

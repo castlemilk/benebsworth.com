@@ -1,0 +1,32 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Bending without stretching": {
+      "figure": "./mid-bend-bonnet.webp",
+      "teaches": "See the catenoid torn open at α = 45° into an intermediate Bonnet minimal surface while the waist, meridian and 45° geodesic keep fixed intrinsic lengths and the principal crosses turn 22.5° off the coordinate grid.",
+      "source": "Equations 1 and 2, rendered from the Lab model at α = 45°, v_max = 1.2, ψ₀ = 45° and probe v = 0."
+    },
+    "Two straight lines, one sharp saddle": {
+      "figure": "./helicoid-diagonals.webp",
+      "teaches": "Observe that at α = 90° both the white waist axis and violet horizontal ruling are straight Euclidean lines (k_u = k_v = 0), while the amber and rose principal curvature crosses stand at 45° diagonals with full saddle curvature K = −1.",
+      "source": "Equations 3 and 4, rendered from the Lab model at α = 90°, v_max = 1.2 and probe v = 0."
+    },
+    "Watch the axes turn in the Lab": {
+      "proseOnly": "Guides the reader interactively through the embedded SpatialLab workbench, presets, stops and live readouts."
+    },
+    "Why the intrinsic metric alone decides K": {
+      "proseOnly": "Derives K = −sech⁴v algebraically from the isothermal Laplacian of ln(cosh²v) in equation 5 and summarises the independent Brioschi determinant check."
+    },
+    "Geodesics keep their length and test the mesh": {
+      "figure": "./curvature-and-conservation.svg",
+      "teaches": "Read exact principal curvatures ±sech²v and Gaussian curvature K = −sech⁴v against v (with K = −0.454 and κ = ±0.674 at v = 0.65), and compare O(N⁻²) polygonal chord drift (32 chords vs 256 chords) against 3D speed quadrature (≤ 10⁻¹²) across α from 0° to 90°.",
+      "source": "Equations 2, 3 and 5 with RK4 geodesic integration and 3D Simpson speed quadrature, rendered from the linked plate at α = 45°, v_max = 1.2, ψ₀ = 45° and fraction 0.75."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States scope limits: local versus global isometry across the slit, soap-film stability versus minimality, and osculating circle arcs versus global lines of curvature."
+    },
+    "Reading further": {
+      "proseOnly": "Lists the standalone Lab link and five primary differential-geometry references."
+    }
+  }
+}

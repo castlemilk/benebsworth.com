@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "From travel time to the cycloid": {
+      "figure": "./profile-times-snell.svg",
+      "teaches": "Verify that Snell's law invariant v/sin phi stays flat at 4.654 m/s along the cycloid at X/Y = 2.4 while the ramp, parabola and circular arc all drift, and compare the four travel times from 0.893 s to 1.174 s.",
+      "source": "Equations 1 to 3, rendered from the Lab model at X/Y = 2.4 with Y = 1 m and g = 9.81 m/s^2. Bernoulli, Acta Eruditorum (1697)."
+    },
+    "Why the fastest path drops past the finish": {
+      "figure": "./four-rails-race.webp",
+      "teaches": "See the cycloid rail plunge 0.104 m below the translucent horizontal finish deck at X/Y = 2.4 and climb back up to cross the finish gate first in 0.893 s ahead of the circular arc, parabola and ramp.",
+      "source": "Equation 4 solved by safeguarded Newton-Raphson at X/Y = 2.4, rendered from the 3D Lab entry frame at t = 0.893 s."
+    },
+    "Racing four rails side by side": {
+      "proseOnly": "Embeds the interactive 3D SpatialLab and walks the reader through presets and stops comparing the straight ramp, flat-finishing parabola, Galileo's vertical-start circular arc and the cycloid."
+    },
+    "Huygens's tautochrone: equal times from any height": {
+      "figure": "./tautochrone-bottom-meet.webp",
+      "teaches": "Observe the lead bead dropped from (0, 0) and the tautochrone bead released from height fraction 0.45 arrive together at the lowest point 0.104 m below the finish at t = 0.745 s.",
+      "source": "Equation 5 for exact harmonic arc-length motion on the cycloid, rendered in front elevation at X/Y = 2.4 and t = 0.745 s. Huygens, Horologium Oscillatorium (1673)."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States physical scope and limits: rolling rotational inertia, Coulomb sliding friction, air drag and non-uniform gravitational fields."
+    },
+    "Reading further": {
+      "proseOnly": "Lists the standalone Lab and primary classical mechanics and calculus of variations references."
+    }
+  }
+}

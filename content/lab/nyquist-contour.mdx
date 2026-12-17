@@ -1,0 +1,11 @@
+## Follow the contour around minus one
+
+The 3D tower lifts $L(j\omega)$ vertically by compressed signed frequency $\operatorname{asinh}(\omega / 0.35)$ above the Nyquist floor plane. A violet ribbon spans horizontally from the crimson critical pillar at $-1 + 0j$ to the amber ($\omega \ge 0$) and cyan ($\omega < 0$) helix. The entry preset **Stabilised unstable plant (K = 6)** shows one counter-clockwise wrap ($N = -1$) cancelling the open-loop pole ($P = 1$) so $Z = 0$.
+
+Scrub from **DC axis crossing (ω = 0)** ($+180.0^\circ$) to **High frequency (ω = +522 rad/s)** to watch $\Delta\arg(1+L)$ finish a full $+360^\circ$ turn. Switch to **Low gain stays unstable (K = 2)** to see $N = 0$ and $Z = 1$ with dominant pole $+0.372\text{ rad/s}$. Pick **Conditionally stable window (K = 6)** ($Z = 0$, $\mathrm{PM} = +25.4^\circ$), then drag **Loop gain K** to `0.5` or `14` to trigger $Z = 2$ at either extreme. Try **3rd-order lag overrun (K = 12)** for a double clockwise corkscrew ($N = +2$, $\mathrm{GM} = 0.667$).
+
+## What the linked plate shows
+
+The ink-on-paper plate plots exact linear coordinates around $-1 + 0j$ with the unit circle, gain margin, and phase margin. A dashed circle marks the closest approach $r_{\min} = 1/M_s$. Its footer cross-checks $Z = P + N$ against Durand-Kerner roots of $D(s) + K\,N(s) = 0$ at every gain.
+
+All three plants stay strictly proper with no poles on $j\mathbb{R}$. The infinite semicircle therefore collapses to the origin without indentation. The 3D view compresses radii beyond $|L| = 2.0$ toward $3.0$ while keeping the unit circle, $-1 + 0j$, and winding count $N$ exact. Sources: Nyquist (1932) and Åström & Murray, *Feedback Systems* (2021).

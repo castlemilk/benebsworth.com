@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "The cyclic Hamiltonian and its standing waves": {
+      "figure": "./benzene-homo-lobes.webp",
+      "teaches": "See the real Hückel eigenvector amplitudes (+0.577 and +0.289) as vertical 2p_z dumbbell lobes around the benzene hexagon, split by one amber nodal plane and threaded by a continuous standing wave.",
+      "source": "Equations 1 and 2 evaluated at benzene HOMO (n = 6, k = 1, φ = 0°), rendered from the Lab model."
+    },
+    "Why four electrons lose to an open chain": {
+      "figure": "./cyclobutadiene-somo.webp",
+      "teaches": "See why square cyclobutadiene's nonbonding SOMO sits at E = α: two carbons lie dead on the nodal plane with zero amplitude, eliminating nearest-neighbour bonding overlap.",
+      "source": "Equations 2 and 3 evaluated at square cyclobutadiene SOMO (n = 4, k = 1, φ = 0°), rendered from the Lab model."
+    },
+    "Reading aromaticity off the Frost circle": {
+      "figure": "./frost-circle-stability.svg",
+      "teaches": "Read benzene's closed-shell filling directly off the point-down inscribed Frost hexagon (E_π = 6α + 8.000β, gap 2.000|β|) alongside the ΔE_lin peak at n = 6 (+1.012β) and trough at n = 4 (−0.472β).",
+      "source": "Equations 2, 3 and 4 via the Frost and Musulin (1953) construction, rendered from the linked plate at entry state."
+    },
+    "Rescuing odd rings with charge and why planar cyclooctatetraene fails": {
+      "proseOnly": "Compares charged 4k + 2 rings (C₅H₅⁻, C₃H₃⁺, C₇H₇⁺) and planar C₈H₈ directly against the Frost circle and stability curve already shown in the previous figure and live Lab."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the physical limits of nearest-neighbour Hückel theory, including σ strain, electron correlation, and non-planar relaxation."
+    },
+    "Reading further": {
+      "proseOnly": "A list of primary papers, textbooks, and the standalone Lab link."
+    }
+  }
+}

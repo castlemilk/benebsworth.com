@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Two surfaces that separate with spin": {
+      "proseOnly": "Equation 1 defines the outer horizon r_+ and static limit r_erg(θ) algebraically from Δ = 0 and g_tt = 0; both surfaces are drawn together in the entry scene and meridian plate in the sections that follow."
+    },
+    "Frame dragging and the tipped light cone": {
+      "figure": "./kerr-ergosphere-entry.webp",
+      "teaches": "See the oblate horizon at 1.436M inside the 2.000M amber ergosphere at a/M = 0.90, and verify that the probe's white future light cone at 1.75M tips completely past the sky-blue vertical static worldline.",
+      "source": "Equations 1 and 2 rendered from the Kerr spatial model at a/M = 0.90, r = 1.75M, t = 7.5M (Bardeen, Press & Teukolsky 1972)."
+    },
+    "Prograde and retrograde orbits split apart": {
+      "figure": "./near-extremal-isco-inside.webp",
+      "teaches": "Compare the cyan prograde ISCO (1.34M) plunging inside the dimpled amber ergosphere against the wide rose retrograde ISCO (8.99M) at near-extremal spin a/M = 0.995.",
+      "source": "Equation 3 (Bardeen, Press & Teukolsky 1972) rendered from the Kerr spatial model at a/M = 0.995."
+    },
+    "Mining rotational energy from the ergosphere": {
+      "figure": "./meridian-penrose-plate.svg",
+      "teaches": "Read the Boyer-Lindquist meridian cross-section of r_+ and r_erg(θ) alongside the full spin dependence of prograde/retrograde ISCO radii and Penrose maximum extractable fraction η_Penrose up to 29.29%.",
+      "source": "Equations 1, 3 and 4 plotted by the linked Kerr plate at a/M = 0.90, r = 1.75M (Christodoulou 1970; Bardeen, Press & Teukolsky 1972)."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States vacuum Kerr assumptions, Thorne's spin limit near 0.998, absence of gravitational lensing, and Blandford-Znajek electromagnetic extraction."
+    },
+    "Reading further": {
+      "proseOnly": "Lists the standalone Lab link and primary general-relativity references."
+    }
+  }
+}

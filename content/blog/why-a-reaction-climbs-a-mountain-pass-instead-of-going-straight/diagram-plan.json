@@ -1,0 +1,32 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Two Morse valleys and a Sato pass": {
+      "figure": "./symmetric-saddle-pass.webp",
+      "teaches": "See how the collinear LEPS surface connects reactant and product Morse valleys across a 0.422 eV mountain pass at (0.931, 0.931) A rather than climbing the 4.75 eV dissociation plateau.",
+      "source": "Equations 1 and 2 rendered from the arrhenius-saddle-pes Lab model at its entry frame (E_col = 0.55 eV, t = 24.0 fs). Sato, J. Chem. Phys. 23 (1955)."
+    },
+    "One negative eigenvalue defines the pass": {
+      "proseOnly": "Defines the analytical Hessian and Wilson GF eigenvalue problem algebraically; the saddle cross and minimum-energy path are already shown in the preceding 3D surface figure."
+    },
+    "Classical collisions, bounces and the bobsled effect": {
+      "figure": "./sub-barrier-bounce.webp",
+      "teaches": "Contrast a non-reactive sub-barrier bounce at 0.30 eV stalling at 23.7 fs short of the 0.422 eV saddle against reactive crossing and bobsled vibrational excitation in the embedded Lab.",
+      "source": "Equation 4 integrated by RK4 with Wilson G-matrix coupling at E_col = 0.30 eV, rendered from the arrhenius-saddle-pes Lab model at fraction 0.75."
+    },
+    "Early passes, late passes and Polanyi's rule": {
+      "proseOnly": "Compares the exothermic early-barrier and endothermic late-barrier presets interactively through the embedded Lab readouts and Polanyi's dynamical rule."
+    },
+    "From one pass to thermal rates": {
+      "figure": "./pes-contour-eyring-plate.svg",
+      "teaches": "Read the 2D iso-energy contour map alongside the V(s) versus D_e = 4.75 eV energy profile and the Arrhenius Eyring rate plot showing a 10^73 speedup at 300 K.",
+      "source": "Equations 2 and 5 rendered from the linked ArrheniusSaddlePesDiagram plate at the entry frame (E_col = 0.55 eV, symmetric H + H2)."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the physical scope limits of the collinear classical LEPS model: bending modes, zero-point energy, quantum tunnelling, and ab initio surfaces."
+    },
+    "Reading further": {
+      "proseOnly": "Bibliography of classic reaction-dynamics papers and textbooks plus the standalone Lab link."
+    }
+  }
+}

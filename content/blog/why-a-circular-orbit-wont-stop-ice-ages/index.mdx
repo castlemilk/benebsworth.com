@@ -1,0 +1,147 @@
+---
+title: "Why a circular orbit will not stop an ice age"
+date: "2026-12-17T00:00:00.000Z"
+description: "Eccentricity shifts global annual sunlight by only 0.125%, yet orbital forcing swings 65°N summer by 140 W/m², and tilt alone still drives a 40.5 W/m² ice-age beat on a circular orbit."
+labels: earth science,palaeoclimatology,orbital-mechanics,insolation
+draft: true
+release: false
+heroImage: /blog/why-a-circular-orbit-wont-stop-ice-ages/hero.webp
+takeaways:
+  - "Annual global-mean insolation scales as (S₀/4)(1 − e²)^(−1/2): eccentricity e = 0.05 adds only +0.125% (340.68 vs 340.25 W/m²)."
+  - "At 65°N on the June solstice, obliquity, eccentricity and precession swing daily insolation by 139.7 W/m² at e = 0.05 (427.7 to 567.4 W/m²) and 155.8 W/m² at e = 0.058."
+  - "Kepler's second law eliminates perihelion longitude from annual means and total summer energy: at e = 0.05, aphelion summer lasts 194.2 days against 171.0 at perihelion for the same total joules."
+  - "On a circular orbit (e = 0), precession vanishes, yet the 41 kyr obliquity cycle (22.1° to 24.5°) still swings 65°N June insolation by 40.5 W/m² and integrated summer energy by 0.43 GJ/m²."
+---
+
+A stretched orbit sounds like a neat pacemaker for ice ages. Pull Earth farther from the Sun and the planet should freeze. Check the planetary energy budget first, though, and that intuition breaks. Stretching Earth's orbit from a circle ($e = 0$) to $e = 0.05$ changes annual global-mean sunlight by only $+0.125\%$, rising $0.43\text{ W/m}^2$ from $340.25$ to $340.68\text{ W/m}^2$. Today Earth even passes farthest from the Sun in early July, during northern summer.
+
+Ice sheets grow at northern high latitudes when cool summers let winter snow survive into autumn. At $65^\circ\text{N}$ on the June solstice, eccentricity, axial tilt (obliquity) and axial precession combine to swing daily sunlight by $139.7\text{ W/m}^2$ at $e = 0.05$, from $427.7$ to $567.4\text{ W/m}^2$. Flatten the orbit into a perfect circle ($e = 0$) so precession disappears, and the $41\text{ kyr}$ tilt cycle alone still drives a $40.5\text{ W/m}^2$ summer swing that cools a low-tilt June below today's level.
+
+Assume familiarity with spherical trigonometry, Kepler's laws and calculus. Throughout, the solar constant is fixed at $S_0 = 1361\text{ W/m}^2$, atmosphere and albedo feedbacks are excluded, and the observables are daily-mean top-of-atmosphere insolation $Q(\phi, \lambda_s)$ at $65^\circ\text{N}$, the global annual mean, and northern summer duration and integrated energy.
+
+## The geometry of a summer day
+
+At latitude $\phi$ and local hour angle $H$ (zero at noon), instantaneous top-of-atmosphere flux is $S_0 (a/r)^2 \max(0, \cos Z)$, where $\cos Z = \sin\phi\sin\delta + \cos\phi\cos\delta\cos H$. Sunlight reaches the patch between sunrise ($-H_0$) and sunset ($+H_0$), where $\cos Z = 0$. Averaging $\cos Z$ over one $2\pi$ rotation yields Milankovitch's exact daily-mean insolation equation.
+
+<Equation id="eqn:milankovitch-insolation-1" number="1" caption="Exact daily-mean top-of-atmosphere insolation at latitude φ and solar longitude λ_s, with S₀ = 1361 W/m²." latex="Q(\phi,\lambda_s;e,\varepsilon,\varpi)=\frac{S_0}{\pi}\left(\frac{a}{r}\right)^2\bigl(H_0\sin\phi\sin\delta+\cos\phi\cos\delta\sin H_0\bigr)">
+
+$$
+Q(\phi,\lambda_s;e,\varepsilon,\varpi)=\frac{S_0}{\pi}\left(\frac{a}{r}\right)^2\bigl(H_0\sin\phi\sin\delta+\cos\phi\cos\delta\sin H_0\bigr)
+$$
+
+</Equation>
+
+Solar longitude $\lambda_s$ runs eastward from the March equinox ($0^\circ$ March, $90^\circ$ June solstice, $180^\circ$ September, $270^\circ$ December solstice). Obliquity $\varepsilon$ governs solar declination $\delta$ and daylight length $H_0$, while eccentricity $e$ and perihelion longitude $\varpi$ set orbital distance $r/a$.
+
+<Equation id="eqn:milankovitch-insolation-2" number="2" caption="Solar declination δ, half-daylight hour angle H₀ (clamped for polar day π and polar night 0) and Keplerian distance r/a." latex="\begin{aligned}\sin\delta &= \sin\varepsilon\sin\lambda_s, \qquad \cos H_0 = \mathrm{clamp}(-\tan\phi\tan\delta,-1,1), \\ \frac{r}{a} &= \frac{1-e^2}{1+e\cos\nu} = \frac{1-e^2}{1-e\cos(\lambda_s-\varpi)}, \qquad \nu=\lambda_s-\varpi+\pi\end{aligned}">
+
+$$
+\begin{aligned}
+\sin\delta &= \sin\varepsilon\sin\lambda_s, \qquad \cos H_0 = \mathrm{clamp}(-\tan\phi\tan\delta,-1,1), \\
+\frac{r}{a} &= \frac{1-e^2}{1+e\cos\nu} = \frac{1-e^2}{1-e\cos(\lambda_s-\varpi)}, \qquad \nu=\lambda_s-\varpi+\pi
+\end{aligned}
+$$
+
+</Equation>
+
+<Callout type="info">
+Sign convention for $\varpi$. Following Berger (1978), $\varpi$ is Earth's heliocentric longitude at perihelion from the moving March equinox ($102.9^\circ$ today). True anomaly from perihelion is $\nu = \lambda_s - \varpi + \pi$, so $1 + e\cos\nu = 1 - e\cos(\lambda_s - \varpi)$, placing perihelion in early January ($\lambda_s = 282.9^\circ$, $r/a = 0.9837\text{ AU}$) and aphelion in early July ($\lambda_s = 102.9^\circ$, $r/a = 1.0163\text{ AU}$).
+</Callout>
+
+Insert today's orbit ($\varepsilon = 23.44^\circ$, $e = 0.0167$, $\varpi = 102.9^\circ$) at $65^\circ\text{N}$. On the June solstice ($\lambda_s = 90^\circ$), $\delta = +23.44^\circ$, daylight spans $21.12\text{ hours}$ and $r/a = 1.0163\text{ AU}$, giving $477.9\text{ W/m}^2$. On the December solstice ($\lambda_s = 270^\circ$), the noon Sun sits only $1.56^\circ$ above the horizon for $2.88\text{ hours}$, dropping insolation to $3.1\text{ W/m}^2$ despite Earth being $3.2\%$ closer.
+
+![Present-day Earth at the June solstice, tilted 23.44 degrees toward the Sun near aphelion at 1.0163 AU, with the sunlit arc of the 65 degrees north circle spanning 21.12 hours.](./present-solstice-orbit.webp)
+
+## Why eccentricity barely moves the global mean
+
+At any instant, Earth intercepts flux over disc area $\pi R_\oplus^2$ and spreads it over sphere area $4\pi R_\oplus^2$, giving instantaneous global mean $(S_0/4)(a/r)^2$. Integrating equation (1) with weight $\cos\phi\,d\phi/2$ confirms that exact result at every point of the orbit.
+
+To time-average over one tropical year $T$, invoke Kepler's second law. Constant angular momentum $r^2\,d\lambda_s/dt = (2\pi a^2/T)\sqrt{1 - e^2}$ makes $(a/r)^2\,dt$ strictly proportional to $d\lambda_s$, turning the time average into an exact closed form.
+
+<Equation id="eqn:milankovitch-insolation-3" number="3" caption="Kepler's second law removes orbital distance from time integrals, yielding the exact annual global mean." latex="\left(\frac{a}{r}\right)^2 dt = \frac{T}{2\pi\sqrt{1-e^2}}\,d\lambda_s \quad\Longrightarrow\quad \overline{Q}_{\mathrm{glob}} = \frac{S_0}{4\sqrt{1-e^2}}">
+
+$$
+\left(\frac{a}{r}\right)^2 dt = \frac{T}{2\pi\sqrt{1-e^2}}\,d\lambda_s \quad\Longrightarrow\quad \overline{Q}_{\mathrm{glob}} = \frac{S_0}{4\sqrt{1-e^2}}
+$$
+
+</Equation>
+
+The eccentricity gain is tiny. On a circle, $\overline{Q}_{\mathrm{glob}} = 340.25\text{ W/m}^2$. Today's $e = 0.0167$ adds $+0.014\%$ ($340.30\text{ W/m}^2$). At $e = 0.05$, the global mean rises by only $+0.125\%$ to $340.68\text{ W/m}^2$, and at the Quaternary peak $e = 0.058$ by $+0.169\%$ ($340.82\text{ W/m}^2$). Neither $\varepsilon$ nor $\varpi$ appears in equation (3).
+
+Kepler's second law hides a sharper theorem. Multiply equation (1) by $dt$ and substitute equation (3): $(a/r)^2$ cancels completely against orbital speed, removing $\varpi$ from the integrand. Precession therefore leaves both the **annual mean at every latitude** and the **total energy over the astronomical summer half-year** ($\lambda_s = 0^\circ$ to $180^\circ$) strictly invariant. At $e = 0.05$ and $\varepsilon = 22.1^\circ$, aphelion summer ($\varpi = 90^\circ$) lasts $194.2\text{ days}$ against $171.0\text{ days}$ for perihelion summer ($\varpi = 270^\circ$), a $23.2\text{ day}$ gap, yet both deliver the exact same total joules and the same $65^\circ\text{N}$ annual mean of $210.1\text{ W/m}^2$.
+
+## How three slow clocks swing 65°N by 140 W/m²
+
+Continental ice sheets care about summer survival, not the annual mean. Winter at $65^\circ\text{N}$ always snows whether December insolation is $3$ or $8\text{ W/m}^2$, whereas weak peak summer sunlight lets winter snow survive into autumn and accumulate.
+
+At the June solstice ($\lambda_s = 90^\circ$), daily intensity feels the full $(a/r)^2$ factor with no time cancellation. Setting $\lambda_s = 90^\circ$ in equation (2) turns $\cos(\lambda_s - \varpi)$ into $\sin\varpi$, exposing the climatic precession index $e\sin\varpi$.
+
+<Equation id="eqn:milankovitch-insolation-4" number="4" caption="Ratio of eccentric to circular June solstice insolation, revealing first-order leverage from climatic precession e sin ϖ." latex="\frac{Q(\phi,90^\circ;e,\varepsilon,\varpi)}{Q(\phi,90^\circ;0,\varepsilon,\varpi)} = \left(\frac{1-e\sin\varpi}{1-e^2}\right)^2 \approx 1 - 2e\sin\varpi">
+
+$$
+\frac{Q(\phi,90^\circ;e,\varepsilon,\varpi)}{Q(\phi,90^\circ;0,\varepsilon,\varpi)} = \left(\frac{1-e\sin\varpi}{1-e^2}\right)^2 \approx 1 - 2e\sin\varpi
+$$
+
+</Equation>
+
+Where the global mean moves at order $e^2/2$ ($+0.125\%$ at $e = 0.05$), solstice flux moves at order $2e$ ($\pm 10\%$ at $e = 0.05$). Planetary perturbations pace these elements on three bands: eccentricity near $100\text{ kyr}$, obliquity near $41\text{ kyr}$ ($22.1^\circ$ to $24.5^\circ$), and precession near $23\text{ kyr}$.
+
+![Glacial-trigger orbit with eccentricity 0.05, obliquity 22.1 degrees and perihelion longitude 90 degrees at the June solstice. Earth sits at aphelion at 1.050 AU while the Sun shifts left toward perihelion, cutting 65 degrees north insolation to 427.7 W/m^2.](./glacial-trigger-orbit.webp)
+
+Test the coupling in the Lab below. It opens on **June solstice** for **Present day** ($477.9\text{ W/m}^2$, $21.12\text{ h}$ at $1.0163\text{ AU}$). Drag **Axial tilt (obliquity), $\varepsilon$** to $24.5^\circ$: $65^\circ\text{N}$ June insolation jumps $+17.8\text{ W/m}^2$ to $495.8\text{ W/m}^2$ ($22.37\text{ h}$) and the $65^\circ\text{N}$ annual mean rises from $213.7$ to $217.0\text{ W/m}^2$, while the global mean stays locked at $340.30\text{ W/m}^2$. Next compare **Glacial trigger (cold summer)** ($427.7\text{ W/m}^2$, $-50.2\text{ W/m}^2$, $194.2\text{ days}$) against **Warm interglacial (hot summer)** ($567.4\text{ W/m}^2$, $+89.4\text{ W/m}^2$, $171.0\text{ days}$). That $139.7\text{ W/m}^2$ swing widens to $155.8\text{ W/m}^2$ ($421.3$ to $577.1\text{ W/m}^2$) at $e = 0.058$. Click **December solstice** to watch $65^\circ\text{N}$ drop to $3.1\text{ W/m}^2$.
+
+<SpatialLab slug="milankovitch-insolation" />
+
+<PullQuote>
+Kepler's second law makes precession spend its extra distance in extra days. Obliquity does not play fair: it moves energy straight from the tropics to the poles.
+</PullQuote>
+
+## Why a circular orbit still drives ice ages
+
+Choose **Circular, low tilt (e = 0)** in the Lab. The blue ellipse snaps onto the grey reference circle, perihelion and aphelion disappear, and precession $e\sin\varpi$ falls to zero. Both halves of the year last $182.6\text{ days}$, and the global annual mean sits at $340.25\text{ W/m}^2$.
+
+Summer forcing still swings hard. At $\varepsilon = 22.1^\circ$ on a circular orbit, $65^\circ\text{N}$ June insolation is $471.5\text{ W/m}^2$, which is $6.4\text{ W/m}^2$ colder than today despite Earth sitting $1.6\%$ closer in June. Sweeping tilt to $24.5^\circ$ at $e = 0$ lifts June insolation to $512.1\text{ W/m}^2$, a $40.5\text{ W/m}^2$ beat every $41\text{ kyr}$.
+
+Measure integrated summer melting rather than one solstice day and tilt overtakes precession outright. Peter Huybers (2006) summed daily insolation across every day exceeding a melt threshold $Q_0 = 275\text{ W/m}^2$.
+
+<Equation id="eqn:milankovitch-insolation-5" number="5" caption="Huybers (2006) integrated summer insolation J above melt threshold Q₀ = 275 W/m², with Heaviside step H." latex="J(\phi,Q_0)=\int_0^T Q(\phi,t)\,H\bigl(Q(\phi,t)-Q_0\bigr)\,dt">
+
+$$
+J(\phi,Q_0)=\int_0^T Q(\phi,t)\,H\bigl(Q(\phi,t)-Q_0\bigr)\,dt
+$$
+
+</Equation>
+
+Hold tilt fixed at $23.44^\circ$ with $e = 0.05$, and flip precession from aphelion summer ($\varpi = 90^\circ$) to perihelion summer ($\varpi = 270^\circ$). Solstice intensity jumps $99.2\text{ W/m}^2$ ($447.7$ to $547.0\text{ W/m}^2$), yet because hot summers are $23.2\text{ days}$ shorter, $J$ moves by only $0.18\text{ GJ/m}^2$ ($4.93$ to $5.11\text{ GJ/m}^2$) and the $65^\circ\text{N}$ annual mean moves by $0.00\text{ W/m}^2$. Now set $e = 0$ and sweep tilt from $22.1^\circ$ to $24.5^\circ$. Even on a circle, $J$ climbs $0.43\text{ GJ/m}^2$ ($4.76$ to $5.19\text{ GJ/m}^2$), more than double full $e = 0.05$ precession, while the $65^\circ\text{N}$ annual mean rises $+7.16\text{ W/m}^2$ ($209.8$ to $217.0\text{ W/m}^2$).
+
+![Linked paper plate for a circular orbit at low obliquity (22.1 degrees). Top: 65 degrees north daily insolation peaks at 471.5 W/m^2, 6.4 W/m^2 below present day. Bottom: the 200 kyr synthetic cycle swings from 439 to 557 W/m^2 while the dashed circular 41 kyr tilt wave reaches the active cold level with zero global-mean shift.](./circular-vs-full-plate.svg)
+
+The bottom panel compares both histories across a synthetic $200\text{ kyr}$ Berger-style cycle. The full curve (blue) swings from $439$ to $557\text{ W/m}^2$ as $23\text{ kyr}$ precession rides inside the $100\text{ kyr}$ eccentricity envelope. Zeroing eccentricity leaves the dashed olive $41\text{ kyr}$ tilt wave marching cleanly across the cold-summer line at $471.5\text{ W/m}^2$.
+
+<Callout type="thinking">
+Deep-sea oxygen-isotope cores match this physics. From $2.6$ to $1.2\text{ Ma}$ in the Early Pleistocene, global ice volume pulsed mainly on the $41\text{ kyr}$ obliquity beat rather than at $23\text{ kyr}$, consistent with the integrated-summer filter in equation (5).
+</Callout>
+
+## What the model leaves out
+
+Equations (1) through (5) solve exact top-of-atmosphere geometry, not climate dynamics. Real glaciation depends on snow-albedo amplification, ocean carbon uptake, bedrock depression and ice-sheet calving. Without those feedbacks, a $50\text{ W/m}^2$ summer dip at $65^\circ\text{N}$ cannot build kilometre-thick ice sheets on its own.
+
+The geometry also leaves open the Mid-Pleistocene Transition ($1.2$ to $0.8\text{ Ma}$), when ice ages shifted from $41\text{ kyr}$ to roughly $100\text{ kyr}$ cycles with no change in orbital forcing. Finally, the plate's $200\text{ kyr}$ curve uses a clean synthetic Berger-style superposition anchored to today rather than a full planetary N-body integration, and the 3D scene exaggerates eccentricity $8.0\times$ (capped at $0.48$) and Earth's radius for visual clarity while every readout and plate curve uses exact orbital values.
+
+<Callout type="warning">
+Do not confuse orbital distance with the cause of seasons. Earth reaches aphelion ($1.0163\text{ AU}$) in July and perihelion ($0.9837\text{ AU}$) in January. Obliquity creates the $475\text{ W/m}^2$ seasonal cycle at $65^\circ\text{N}$, while eccentricity and precession modulate each summer peak.
+</Callout>
+
+## Reading further
+
+- [Open the standalone Lab](/lab/milankovitch-insolation/)
+
+- Milutin Milankovitch, *Kanon der Erdbestrahlung und seine Anwendung auf das Eiszeitenproblem* (Royal Serbian Academy, 1941): foundational treatise linking northern summer insolation to glaciations.
+
+- Hays, Imbrie and Shackleton, "Variations in the Earth's Orbit: Pacemaker of the Ice Ages", *Science* 194, 1121 to 1132 (1976): deep-sea core spectra isolating the 23, 41 and 100 kyr orbital bands.
+
+- André Berger, "Long-Term Variations of Daily Insolation and Quaternary Climatic Changes", *Journal of the Atmospheric Sciences* 35, 2362 to 2367 (1978): trigonometric orbital series and daily insolation equations.
+
+- Laskar et al., "A long-term numerical solution for the insolation quantities of the Earth", *Astronomy & Astrophysics* 428, 261 to 285 (2004): the modern La2004 secular planetary solution.
+
+- Peter Huybers, "Early Pleistocene Glacial Cycles and the Integrated Summer Insolation Forcing", *Science* 313, 508 to 511 (2006): integrated summer insolation above a melt threshold and the 41 kyr Early Pleistocene world.

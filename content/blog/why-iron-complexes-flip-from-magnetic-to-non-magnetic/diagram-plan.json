@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Six point charges split five d orbitals": {
+      "figure": "./octahedral-eg-clash.webp",
+      "teaches": "See why e_g orbitals (dx²−y² here) strike four octahedral ligands head-on while the L = 4 field splits e_g (+0.6 Δ_o) above t_2g (−0.4 Δ_o) around an exact zero barycentre.",
+      "source": "Equations 1 and 2 rendered from the crystal-field Lab model at its default high-spin O_h entry frame (Δ_o / P = 0.60, d⁶, dx²−y²)."
+    },
+    "Pairing energy and the spin flip in iron(II)": {
+      "figure": "./low-spin-t2g-diamagnetic.webp",
+      "teaches": "Compare strong-field [Fe(CN)6]⁴⁻ (Δ_o = 33,000 cm⁻¹) against weak-field [Fe(H2O)6]²⁺: dxy tucks between the contracted ligands with zero clash rings and the lime magnetic moment collapses to 0.00 BM.",
+      "source": "Equation 3 rendered from the crystal-field Lab model at the [Fe(CN)6]⁴⁻ low-spin preset (Δ_o / P = 1.875, d⁶, dxy)."
+    },
+    "Reading the crossover and the inverse-fifth-power switch": {
+      "figure": "./splitting-crossover-plate.svg",
+      "teaches": "Read exact spin occupancy about the E = 0 barycentre and locate the exact high-spin to low-spin energy crossing at Δ_o / P = 1.0.",
+      "source": "Equations 3 and 4 rendered from the linked ink-on-paper plate at the default O_h high-spin d⁶ state (Δ_o = 0.60 P = 10,560 cm⁻¹)."
+    },
+    "Why tetrahedral complexes invert and stay magnetic": {
+      "proseOnly": "Equation 5 derives S_4^(Td) = −(4/9) S_4^(Oh) directly from the four alternating cube corners, and the reader tests the live inversion and 0/4 clash directly via the Tetrahedral preset in the embedded Lab."
+    },
+    "What the model leaves out": {
+      "proseOnly": "A concise scope statement covering covalent ligand-field bonding, Racah parameters B and C, spin-orbit coupling and Jahn-Teller distortion."
+    },
+    "Reading further": {
+      "proseOnly": "A list of classic references and the standalone Lab link."
+    }
+  }
+}

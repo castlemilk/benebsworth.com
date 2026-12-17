@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Kinematics shears the uncertainty ellipse": {
+      "proseOnly": "Equations 1 and 2 define the linear state transition, white-acceleration noise matrix Q and area-preserving shear algebraically before the 3D geometry enters."
+    },
+    "Slicing a tilted ellipse pinches both axes": {
+      "figure": "./spacetime-covariance-tube.webp",
+      "teaches": "See how each predict step shears the amber 2-sigma ellipse diagonally and each rose position reading pinches both position and velocity inward to a tighter cyan ellipse.",
+      "source": "Equations 1 to 3 rendered from the kalman-covariance model at default σ_z = 0.8 m, q = 0.2 m²/s³, k = 24."
+    },
+    "One dimensionless ratio fixes the Riccati steady state": {
+      "figure": "./error-envelope-riccati-plate.svg",
+      "teaches": "Compare the 24-step position error against its sawtooth ±2σ envelope and read steady-state K_{p,∞} = 0.653 and σ_{p,∞} = 0.646 m directly from the DARE curve at q/R = 0.312.",
+      "source": "Equation 4 closed-form DARE solution and 24-step simulation at σ_z = 0.8 m, q = 0.2 m²/s³."
+    },
+    "Watching uncertainty balloon through a sensor blackout": {
+      "figure": "./blackout-balloon-recovery.webp",
+      "teaches": "Trace the cubic variance ballooning across steps 11 to 15 to ±8.55 m and the single-step collapse at k = 16 when Kalman gain spikes to 0.978.",
+      "source": "Equation 5 multi-step prediction and step-16 Joseph update rendered from the kalman-covariance model with dropout enabled."
+    },
+    "What the model leaves out": {
+      "proseOnly": "Scope statement covering linear Gaussian assumptions, known noise covariances, offline smoothing and outlier gating."
+    },
+    "Reading further": {
+      "proseOnly": "Annotated bibliography of foundational estimation-theory references and standalone Lab link."
+    }
+  }
+}

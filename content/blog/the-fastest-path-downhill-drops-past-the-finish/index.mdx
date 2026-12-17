@@ -1,0 +1,149 @@
+---
+title: "The fastest path downhill can dip below the finish"
+date: "2026-12-17T00:00:00.000Z"
+description: "An inverted cycloid minimises frictionless descent time under gravity, dips below the finish whenever X/Y exceeds pi/2, and turns descent to its lowest point into a height-independent clock."
+labels: mathematics,calculus-of-variations,classical-mechanics,cycloid
+draft: true
+release: false
+heroImage: /blog/the-fastest-path-downhill-drops-past-the-finish/hero.webp
+takeaways:
+  - "Across a 2.4 m span and 1.0 m drop, the straight ramp is shortest at 2.600 m yet takes 1.174 s, losing by 0.281 s to a 2.885 m cycloid finishing in 0.893 s."
+  - "Whenever X/Y exceeds pi/2 (about 1.571), the winning cycloid dips below the finish and climbs back up: by 0.104 m at X/Y = 2.4 and 0.289 m at X/Y = 3.2."
+  - "Beltrami's identity gives Snell's law v / sin phi = sqrt(4gR), fixed at 4.654 m/s along the cycloid at X/Y = 2.4 while every competitor drifts."
+  - "On the same cycloid, Huygens's tautochrone sends every frictionless bead to the lowest point in pi sqrt(R/g), equal to 0.745 s at X/Y = 2.4."
+---
+
+Fix two pins on a vertical wall: a start at $(0, 0)$ and a finish $2.40\text{ m}$ to the right and $1.00\text{ m}$ lower. Release a frictionless bead from rest under gravity. A straight ramp is the shortest path at $2.600\text{ m}$ by the 5-12-13 triangle, so a hasty guess expects it to win or finish close. Even after admitting that a steep launch builds speed, common sense still insists a fast rail should never sink *below* the finish and waste energy climbing back up.
+
+Both guesses fail. The straight ramp takes $1.174\text{ s}$. A curved rail that plunges vertically at launch, dips $0.104\text{ m}$ beneath the finish line and climbs back up to $(2.40, 1.00)\text{ m}$ runs $2.885\text{ m}$ yet finishes in $0.893\text{ s}$, beating the straight line by $23.9\%$.
+
+Assume familiarity with multivariable calculus, the Euler-Lagrange equation and energy conservation. Throughout, the drop stays fixed at $Y = 1.00\text{ m}$ under uniform gravity $g = 9.81\text{ m s}^{-2}$, with $x$ right and $y$ downward from $(0, 0)$. The observables are travel time $T$ to $(X, Y)$, dip depth below $y = Y$, and arrival time at the lowest point.
+
+## From travel time to the cycloid
+
+Energy conservation gives a bead starting from rest at $y = 0$ the speed $v(y) = \sqrt{2gy}$ after falling a depth $y$. With arc length $ds = \sqrt{1 + (y')^2}\,dx$, the travel time between $(0, 0)$ and $(X, Y)$ is an integral functional of $y(x)$.
+
+<Equation id="eqn:brachistochrone-cycloid-1" number="1" caption="Travel time functional for a frictionless bead sliding from rest at (0, 0) to (X, Y) with y measured downward." latex="T[y] = \int_0^X \frac{\sqrt{1 + (y')^2}}{\sqrt{2 g y}}\,dx">
+
+$$
+T[y] = \int_0^X \frac{\sqrt{1 + (y')^2}}{\sqrt{2 g y}}\,dx
+$$
+
+</Equation>
+
+The integrand $L(y, y') = \sqrt{(1 + (y')^2)/(2gy)}$ has no explicit $x$ dependence. By the Beltrami identity, $L - y'\,\partial L/\partial y' = C$ stays constant along any stationary curve, linking local speed to the tangent angle $\phi$ measured from the downward vertical ($\sin\phi = dx/ds = 1/\sqrt{1 + (y')^2}$).
+
+<Equation id="eqn:brachistochrone-cycloid-2" number="2" caption="Beltrami's first integral rewritten as Snell's law, with rolling radius R setting the constant." latex="\frac{1}{\sqrt{2 g y}\,\sqrt{1 + (y')^2}} = \frac{1}{\sqrt{4 g R}} \quad \Longleftrightarrow \quad \frac{v}{\sin\phi} = \sqrt{2 g (2 R)}">
+
+$$
+\frac{1}{\sqrt{2 g y}\,\sqrt{1 + (y')^2}} = \frac{1}{\sqrt{4 g R}} \quad \Longleftrightarrow \quad \frac{v}{\sin\phi} = \sqrt{2 g (2 R)}
+$$
+
+</Equation>
+
+At $y = 0$ the speed vanishes, so $\sin\phi$ vanishes too: every brachistochrone leaves the start vertically. Setting $y = 2R\sin^2(\theta/2) = R(1 - \cos\theta)$ gives $\phi = \theta/2$ and $dx/d\theta = R(1 - \cos\theta)$, integrating directly to an inverted cycloid traced by a wheel of radius $R$ rolling under $y = 0$.
+
+<Equation id="eqn:brachistochrone-cycloid-3" number="3" caption="Parametric cycloid and its exact elapsed time as a linear function of the rolling angle theta." latex="\begin{aligned} x(\theta) &= R(\theta - \sin\theta), \qquad y(\theta) = R(1 - \cos\theta), \\ t(\theta) &= \int_0^\theta \frac{2 R \sin(u/2)}{2 \sqrt{g R}\sin(u/2)}\,du = \theta \sqrt{\frac{R}{g}} \end{aligned}">
+
+$$
+\begin{aligned}
+x(\theta) &= R(\theta - \sin\theta), \qquad y(\theta) = R(1 - \cos\theta), \\
+t(\theta) &= \int_0^\theta \frac{2 R \sin(u/2)}{2 \sqrt{g R}\sin(u/2)}\,du = \theta \sqrt{\frac{R}{g}}
+\end{aligned}
+$$
+
+</Equation>
+
+Both $ds = 2R\sin(\theta/2)\,d\theta$ and $v = 2\sqrt{gR}\sin(\theta/2)$ share the exact factor $\sin(\theta/2)$. They cancel identically, so the wheel turns at constant angular speed $\theta(t) = t\sqrt{g/R}$.
+
+![Ink-on-paper plate for X/Y = 2.4 showing the four profiles with the 0.104 m shaded dip below 1 m, the travel times from 0.893 s to 1.174 s, and Snell's flat ratio v/sin phi = 4.654 m/s.](./profile-times-snell.svg)
+
+The bottom-right panel checks equation (2) numerically at $X/Y = 2.4$. On the cycloid, $v/\sin\phi$ sits on a flat horizontal line at $\sqrt{4gR} = 4.654\text{ m/s}$, verified by central finite differences to $10^{-8}$. On the ramp and parabola it rises from zero, while on the vertical-start circular arc it drops from infinity to a trough and rises again.
+
+<Callout type="thinking">
+Johann Bernoulli posed the brachistochrone challenge in June 1696 and solved it in May 1697 without Euler-Lagrange calculus. Treating gravity as a layered optical medium with refractive index $n(y) \propto y^{-1/2}$, he applied Fermat's principle and Snell's law layer by layer to read off the cycloid directly.
+</Callout>
+
+## Why the fastest path drops past the finish
+
+Dividing $x(\theta_{\text{end}}) = X$ by $y(\theta_{\text{end}}) = Y$ eliminates $R$ and pins down the terminal angle $\theta_{\text{end}} \in (0, 2\pi)$ from the span-to-drop ratio alone.
+
+<Equation id="eqn:brachistochrone-cycloid-4" number="4" caption="Transcendental endpoint condition fixing theta_end from X/Y and the generating wheel radius R." latex="\frac{\theta_{\text{end}} - \sin\theta_{\text{end}}}{1 - \cos\theta_{\text{end}}} = \frac{X}{Y}, \qquad R = \frac{Y}{1 - \cos\theta_{\text{end}}}">
+
+$$
+\frac{\theta_{\text{end}} - \sin\theta_{\text{end}}}{1 - \cos\theta_{\text{end}}} = \frac{X}{Y}, \qquad R = \frac{Y}{1 - \cos\theta_{\text{end}}}
+$$
+
+</Equation>
+
+The function $G(\theta) = (\theta - \sin\theta) - (X/Y)(1 - \cos\theta)$ has strictly positive derivative on $(2\arctan(X/Y), 2\pi)$, so safeguarded Newton-Raphson finds $\theta_{\text{end}}$ to machine precision in six iterations for any positive $X/Y$. Putting $\theta_{\text{end}} = \pi$ into equation (4) yields the exact critical ratio $X/Y = \pi/2 \approx 1.571$, where $R = 0.500\text{ m}$, dip is $0.000\text{ m}$, length is $2.000\text{ m}$, and the bead glides horizontally into the finish in $0.709\text{ s}$ (against $0.841\text{ s}$ on the ramp).
+
+Whenever $X/Y > \pi/2$, $\theta_{\text{end}}$ exceeds $\pi$. The cycloid passes through its lowest point $(\pi R, 2R)$ beneath the finish deck and climbs back up by $2R - Y$. Trading a short climb for higher cruising speed across the middle saves net time.
+
+At $X/Y = 2.4$, equation (4) yields $\theta_{\text{end}} = 215.7^\circ$ ($3.765\text{ rad}$), $R = 0.552\text{ m}$, dip $0.104\text{ m}$, and finish time $0.893\text{ s}$ against $1.174\text{ s}$ on the ramp. At $X/Y = 3.2$, $\theta_{\text{end}}$ reaches $236.6^\circ$ with $R = 0.645\text{ m}$ and a $0.289\text{ m}$ dip, cutting travel time to $1.058\text{ s}$ against $1.514\text{ s}$ ($30.1\%$ faster). At steep $X/Y = 0.8$, $\theta_{\text{end}} = 117.9^\circ < 180^\circ$, dip vanishes, and the cycloid ($0.542\text{ s}$) beats the ramp ($0.578\text{ s}$) by $6.2\%$.
+
+![Four parallel 3D rails at X/Y = 2.4 paused at 0.893 s as the blue cycloid bead reaches the finish gate first after dipping 0.104 m below the grey finish deck, ahead of the circular arc, parabola and ramp.](./four-rails-race.webp)
+
+Because Euler-Lagrange finds stationary curves rather than guaranteed minima, I tested the second variation numerically with endpoint-fixing sine perturbations at $X/Y = 1.0$ and $2.4$. Every nonzero perturbation raises travel time strictly.
+
+## Racing four rails side by side
+
+Dipping below the finish does not automatically win. The Lab races four parallel rails from $(0, 0)$ to $(X, Y)$ to contrast dropping too timidly with dipping too deeply.
+
+The **straight ramp** (amber, back lane) has shortest length $2.600\text{ m}$ at $X/Y = 2.4$ and finishes last in $1.174\text{ s}$. The **parabola** (teal, $y = Y(2x/X - (x/X)^2)$) launches twice as steeply and arrives horizontally without dipping below $Y$, covering $2.654\text{ m}$ in $0.984\text{ s}$.
+
+Galileo's vertical-start **circular arc** (violet, front lane, centre $(R_c, 0)$ with $R_c = (X^2 + Y^2)/(2X)$) shows the opposite error. At $X/Y = 1$ it forms an exact quarter circle finishing in $\sqrt{R_c/g}\,K(1/\sqrt{2}) = 0.592\text{ s}$, only $9\text{ ms}$ behind the cycloid ($0.583\text{ s}$). At $X/Y = 2.4$, however, $R_c = 1.408\text{ m}$ plunges $0.408\text{ m}$ below the finish and stretches the path to $3.312\text{ m}$, costing $31\text{ ms}$ against the **cycloid** ($0.924\text{ s}$ versus $0.893\text{ s}$).
+
+<SpatialLab slug="brachistochrone-cycloid" />
+
+Open the Lab on **Dips below finish (X/Y = 2.4)** at **Cycloid finishes**. Press play from **Released at rest** through **Ramp finishes** to watch the blue bead dive under the grey finish deck and climb back to win. Then test **Critical flat finish (X/Y = 1.57)** where the dip disappears at $180.0^\circ$, **Steep drop, no dip (X/Y = 0.8)** ($0.542\text{ s}$ versus $0.578\text{ s}$), and **Wide span, deep dip (X/Y = 3.2)** where the dip reaches $0.289\text{ m}$ and Snell's invariant climbs to $5.030\text{ m/s}$.
+
+<PullQuote>
+The straight ramp saves distance and loses speed. Galileo's circular arc buys too much depth and pays in length. The cycloid holds v / sin phi flat and splits the trade-off exactly.
+</PullQuote>
+
+## Huygens's tautochrone: equal times from any height
+
+In 1659 Christiaan Huygens found a second property of the same inverted cycloid. Release a frictionless bead from rest at any height fraction $f = h_0/(2R)$ above the lowest point $(\pi R, 2R)$, and it reaches the bottom at the exact same instant as the bead dropped from $(0, 0)$.
+
+Measure arc length $s$ along the cycloid from $\theta = \pi$. Integrating $ds = 2R\sin(\theta/2)\,d\theta$ yields $s(\theta) = -4R\cos(\theta/2)$, while height above the bottom is $h = 2R\cos^2(\theta/2)$. Eliminating $\cos(\theta/2)$ turns gravity along the rail into an exact linear oscillator in arc length, with no small-angle approximation.
+
+<Equation id="eqn:brachistochrone-cycloid-5" number="5" caption="Exact harmonic potential in arc length s, closed-form trajectory, and height-independent arrival time T_taut." latex="\begin{aligned} h(s) &= \frac{s^2}{8 R} \implies \ddot{s} + \frac{g}{4 R}\,s = 0, \\ \cos\frac{\theta(t)}{2} &= \sqrt{f}\,\cos\!\left(\frac{t}{2}\sqrt{\frac{g}{R}}\right), \qquad T_{\text{taut}} = \pi\sqrt{\frac{R}{g}} \end{aligned}">
+
+$$
+\begin{aligned}
+h(s) &= \frac{s^2}{8 R} \implies \ddot{s} + \frac{g}{4 R}\,s = 0, \\
+\cos\frac{\theta(t)}{2} &= \sqrt{f}\,\cos\!\left(\frac{t}{2}\sqrt{\frac{g}{R}}\right), \qquad T_{\text{taut}} = \pi\sqrt{\frac{R}{g}}
+\end{aligned}
+$$
+
+</Equation>
+
+A circular pendulum obeys $\ddot{\alpha} + (g/L)\sin\alpha = 0$, so wide swings fall behind narrow ones. On the cycloid, curvature steepens away from the bottom at the exact rate needed to keep restoring acceleration proportional to $s$, which led Huygens to mount cycloidal cheeks beside marine clock pendulums.
+
+![Front elevation at X/Y = 2.4 and t = 0.745 s showing the blue lead bead and rose tautochrone bead meeting at the lowest point 0.104 m below the horizontal finish line while the other three beads stay separated.](./tautochrone-bottom-meet.webp)
+
+Select **Lowest point (tautochrone)** at $X/Y = 2.4$ and switch to front view. At $t = 0.745\text{ s}$, the blue bead from $(0, 0)$ ($1.104\text{ m}$ above the bottom) and the rose bead from height fraction $0.45$ ($0.497\text{ m}$ above the bottom) meet dead-centre at $(\pi R, 2R)$. Slide **Tautochrone release height fraction** across $0.15$ to $0.85$: the starting height shifts from $0.166\text{ m}$ to $0.938\text{ m}$ while the arrival time stays fixed at $0.745\text{ s}$. Direct RK4 integration of $\ddot{s} = -(g/4R)s$ matches equation (5) to $10^{-7}$ and holds energy to $10^{-8}$.
+
+<Callout type="info">
+Sign convention. In the equations and plate, $y$ runs downward from $(0, 0)$ to $(X, Y)$ so $v = \sqrt{2gy}$ and $\phi$ is measured from the downward vertical. The 3D Lab keeps gravity pointing down with $Y = 1\text{ m}$ fixed and $g = 9.81\text{ m s}^{-2}$, preserving true aspect ratios across all $X/Y$.
+</Callout>
+
+## What the model leaves out
+
+The model assumes frictionless sliding point masses under uniform gravity in vacuum. Rolling a solid sphere without slipping splits kinetic energy between translation and rotation, $mgy = \frac{7}{10}mv^2$, which scales every travel time by $\sqrt{7/5} \approx 1.183$ without altering the winning cycloid or the $X/Y = \pi/2$ threshold.
+
+Dry sliding friction breaks the symmetry. Normal force grows with centripetal acceleration $mv^2/\rho$ along curved troughs, penalising the cycloid's sharp plunge and shifting the optimal curve away from a cycloid. Air drag likewise slows the high-speed belly, while a gravity tunnel through a uniform sphere replaces uniform gravity with a central spring force and turns the brachistochrone into a hypocycloid.
+
+<Callout type="warning">
+Coulomb sliding friction breaks both Snell's law and tautochronism. As Ashby, Brittin, Love and Wyss analysed in 1975, the fastest rough track flattens away from a cycloid, and strong friction can stall a bead on the upward climb out of a deep dip.
+</Callout>
+
+## Reading further
+
+- [Open the standalone Lab](/lab/brachistochrone-cycloid/)
+- Johann Bernoulli, "Curvatura radii in diaphanis non uniformibus", *Acta Eruditorum* (May 1697): optical refraction solution to the 1696 brachistochrone challenge
+- Christiaan Huygens, *Horologium Oscillatorium* (1673): geometric proof of the cycloid's isochronism for pendulum clocks
+- Galileo Galilei, *Two New Sciences* (1638): Day Three, Proposition 36, comparing circular arcs against polygonal chords
+- Herbert Goldstein, Charles Poole and John Safko, *Classical Mechanics* (3rd edition, 2002): Chapter 2 derives the Euler-Lagrange equation, Beltrami identity and brachistochrone
+- I. M. Gelfand and S. V. Fomin, *Calculus of Variations* (1963): Chapters 1 and 5 treat first and second variations and strict minima

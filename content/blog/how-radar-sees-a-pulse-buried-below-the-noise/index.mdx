@@ -1,0 +1,144 @@
+---
+title: "How radar sees a pulse buried below the noise"
+date: "2026-12-17T00:00:00.000Z"
+description: "A long linear FM chirp carries high energy at constant amplitude, yet a matched filter compresses it into a sharp spike of width 1/B along a sheared range-Doppler ridge."
+labels: electrical engineering,signal-processing,radar,matched-filter
+draft: true
+release: false
+heroImage: /blog/how-radar-sees-a-pulse-buried-below-the-noise/hero.webp
+takeaways:
+  - "A matched filter lifts peak SNR to E/N_0 regardless of pulse shape, giving 10 log10(BT) dB of processing gain and pulling a -6 dB echo at BT = 40 up to +10.02 dB."
+  - "Sweeping frequency linearly across bandwidth B over duration T narrows the compressed pulse from T to 1/B, giving 0.0313 T at BT = 32 and 0.0156 T at BT = 64."
+  - "Woodward's ambiguity volume stays fixed at 1, so pulse compression shears the wide unmodulated lobe into a diagonal knife ridge along tau_peak = -(T/B) f_d."
+  - "A Hamming taper on the receiver filter drops peak sidelobes from -13.68 dB to -32.69 dB at BT = 32 (and -38.62 dB at BT = 64), costing 1.34 dB of SNR loss and a 1.48x wider mainlobe."
+---
+
+Detecting a faint radar target seems to clash head-on with resolving its range. With a transmitter pinned at peak power, sending more energy demands a longer pulse of duration $T$. Telling two nearby targets apart seems to demand a short pulse, because an unmodulated pulse of length $T$ smears every echo across delay $T$ (range $cT/2$). Under that naive view, a pulse four times weaker than the receiver noise ($-6\text{ dB}$ SNR) cannot both rise cleanly into view and pinpoint range to a few percent of $T$.
+
+Phase modulation breaks that deadlock. Sweep the carrier frequency linearly across bandwidth $B$ during the pulse, then correlate the noisy return against a time-reversed conjugate replica. The long flat-topped chirp collapses into a spike of width $1/B$, narrower than $T$ by the time-bandwidth product $BT$, while gaining $10\log_{10}(BT)\text{ dB}$ in SNR. At $BT = 40$, an echo buried $6\text{ dB}$ below the noise floor climbs to $+10.02\text{ dB}$.
+
+Assume familiarity with Fourier transforms, complex baseband envelopes, and the Cauchy-Schwarz inequality. Here pulse duration is fixed at $T = 1$, the transmitted pulse has constant amplitude and unit energy, white complex Gaussian noise fills passband $B$ at $-6.0\text{ dB}$ reference input SNR, and the observables are the ambiguity magnitude $|\chi(\tau, f_d)|$, SNR gain, mainlobe width, peak sidelobe level, and shifted peak delay $\tau_{\mathrm{peak}}$.
+
+## Why pulse energy beats peak height
+
+Write the transmitted complex baseband linear FM (LFM) up-chirp over $t \in [-T/2, T/2]$ as a constant-modulus pulse carrying a quadratic phase.
+
+<Equation id="eqn:matched-filter-chirp-1" number="1" caption="Unit-energy complex baseband LFM up-chirp. Its instantaneous frequency sweeps linearly from -B/2 to +B/2 across duration T." latex="s(t)=\frac{1}{\sqrt{T}}\,\mathrm{rect}\!\left(\frac{t}{T}\right)\exp\!\left(j\pi\frac{B}{T}t^2\right),\qquad f_{\mathrm{inst}}(t)=\frac{B}{T}t">
+
+$$
+s(t)=\frac{1}{\sqrt{T}}\,\mathrm{rect}\!\left(\frac{t}{T}\right)\exp\!\left(j\pi\frac{B}{T}t^2\right),\qquad f_{\mathrm{inst}}(t)=\frac{B}{T}t
+$$
+
+</Equation>
+
+A flat amplitude lets a high-power transmitter run in full saturation. Suppose an echo of amplitude $A$ arrives in complex white Gaussian noise of spectral density $N_0$. Inside the receiver passband $B$, noise power is $N_0 B$, so input SNR is $\mathrm{SNR}_{\mathrm{in}} = A^2 / (N_0 B)$.
+
+Pass the echo through a linear filter $h(t)$. At $\tau = 0$, the Cauchy-Schwarz inequality caps output SNR at $E / N_0$, achieved if and only if $h(t) = c\, s^*(-t)$, the matched filter.
+
+<Equation id="eqn:matched-filter-chirp-2" number="2" caption="Matched-filter output SNR and processing gain. Peak detectability depends only on total energy E = A^2 T." latex="\mathrm{SNR}_{\mathrm{out}}=\frac{E}{N_0}=\frac{A^2 T}{N_0}=BT\,\mathrm{SNR}_{\mathrm{in}},\qquad G_{\mathrm{dB}}=10\log_{10}(BT)">
+
+$$
+\mathrm{SNR}_{\mathrm{out}}=\frac{E}{N_0}=\frac{A^2 T}{N_0}=BT\,\mathrm{SNR}_{\mathrm{in}},\qquad G_{\mathrm{dB}}=10\log_{10}(BT)
+$$
+
+</Equation>
+
+At fixed energy $E$, a long quiet chirp matches a blindingly short spike after compression. Relative to passband input SNR, the filter adds $10\log_{10}(BT)\text{ dB}$: $+6.02\text{ dB}$ at $BT = 4$ ($+0.02\text{ dB}$ output), $+15.05\text{ dB}$ at $BT = 32$ ($+9.05\text{ dB}$ output), $+16.02\text{ dB}$ at $BT = 40$ ($+10.02\text{ dB}$ output), and $+18.06\text{ dB}$ at $BT = 64$ ($+12.06\text{ dB}$ output). Across 400 discrete white-noise Monte Carlo trials at $-6\text{ dB}$ input SNR, the empirical output SNR matches equation (2) within $0.45\text{ dB}$.
+
+<Callout type="thinking">
+Echolocating bats evolved the same trick millions of years before radar. A bat emits a multi-millisecond downward frequency sweep at modest vocal pressure, then compresses the returning echo inside its auditory system to resolve insect wings millimetres apart.
+</Callout>
+
+## The Woodward ambiguity surface and its sheared ridge
+
+To evaluate the matched-filter response at any delay $\tau$ and target Doppler shift $f_d$, correlate the shifted echo $s(t) e^{j 2\pi f_d t}$ with $s(t - \tau)$. That integral is P. M. Woodward's ambiguity function $\chi(\tau, f_d)$. Inside $s(t) s^*(t - \tau)$, the $t^2$ phase terms cancel cleanly, leaving a linear phase slope $f_d + (B/T)\tau$ over the overlap length $T - |\tau|$.
+
+<Equation id="eqn:matched-filter-chirp-3" number="3" caption="Exact Woodward ambiguity magnitude for an unweighted LFM chirp, with normalised sinc(x) = sin(pi x)/(pi x)." latex="\left|\chi(\tau,f_d)\right|=\left(1-\frac{|\tau|}{T}\right)\left|\mathrm{sinc}\!\left(\left(f_d+\frac{B}{T}\tau\right)(T-|\tau|)\right)\right|,\qquad |\tau|\le T">
+
+$$
+\left|\chi(\tau,f_d)\right|=\left(1-\frac{|\tau|}{T}\right)\left|\mathrm{sinc}\!\left(\left(f_d+\frac{B}{T}\tau\right)(T-|\tau|)\right)\right|,\qquad |\tau|\le T
+$$
+
+</Equation>
+
+Direct discrete cross-correlation on $M = 512$ midpoint samples matches equation (3) to better than $2 \times 10^{-4}$ across delays, Doppler shifts, and $BT$ from $4$ to $64$, with midpoint error falling by a factor of $4$ each time $M$ doubles.
+
+![Woodward ambiguity surface for a BT = 32 LFM chirp at zero Doppler. The amber surface forms a sharp sheared knife ridge cutting across the broad violet triangle and -3 dB oval of an unmodulated pulse, sliced by the cyan plane at f_d T = 0.](./ambiguity-knife-ridge.webp)
+
+Setting $B = 0$ recovers the unmodulated pulse: along $f_d = 0$, $|\chi|$ is the broad violet triangle $1 - |\tau|/T$, barely dropping from $1$ to $0.68$ at $\tau = \pm 0.32\,T$. Turning on the chirp at $BT = 32$ collapses the first null to $\Delta\tau = 1/B = 0.0313\,T$ (exact $-3\text{ dB}$ width $0.0275\,T$), thirty-two times sharper than $T$.
+
+Why does the surface form a tilted blade rather than a lone spike? Parseval's theorem forces the total squared volume of $|\chi(\tau, f_d)|^2$ to stay constant.
+
+<Equation id="eqn:matched-filter-chirp-4" number="4" caption="Woodward volume conservation (Moyal's identity). Every unit-energy pulse and unit-energy filter encloses total volume 1." latex="\iint_{-\infty}^{\infty}\left|\chi(\tau,f_d)\right|^2\,d\tau\,df_d=\|s\|_2^2\,\|r_{\mathrm{ref}}\|_2^2=1">
+
+$$
+\iint_{-\infty}^{\infty}\left|\chi(\tau,f_d)\right|^2\,d\tau\,df_d=\|s\|_2^2\,\|r_{\mathrm{ref}}\|_2^2=1
+$$
+
+</Equation>
+
+The unmodulated pulse packs unit volume into a fat horizontal loaf of width $T$ and Doppler height $1/T$, traced by the violet $-3\text{ dB}$ oval on the floor. Chirping shears that exact same volume into a thin diagonal blade of width $1/B$ and Doppler length $B$. Two-dimensional quadrature verifies volume $1.00$ within $0.3\%$ for the unmodulated pulse, the chirp, and the Hamming filter alike.
+
+## Range-Doppler coupling along the knife blade
+
+The sinc argument in equation (3) vanishes along the tilted crest $\tau_{\mathrm{ridge}} = -(T/B) f_d$. An approaching target creates a positive Doppler shift $f_d > 0$, pushing echo frequencies upward. Because an up-chirp climbs in frequency with time, an upward-shifted return matches a later piece of the transmitted pulse, so the correlator locks onto it early at $\tau_{\mathrm{peak}} < 0$ while losing a small overlap fraction $1 - |\tau_{\mathrm{ridge}}|/T$.
+
+![Woodward ambiguity surface for BT = 32 sliced by the cyan Doppler plane at f_d T = +2.5. The compressed peak slides along the sheared amber ridge to tau = -0.078 T while the coral probe at tau = 0 falls into the sidelobes.](./doppler-coupled-slice.webp)
+
+The Lab opens paused at **Zero lag (τ = 0)** with $BT = 32$ and Rectangular weighting, reading $+15.05\text{ dB}$ gain ($+9.05\text{ dB}$ output SNR), $0.0313\,T$ Rayleigh width, and probe level $0.0\text{ dB}$. Drag **Time-bandwidth product BT** to `64`: gain climbs to $+18.06\text{ dB}$ ($+12.06\text{ dB}$ out), width halves to $0.0156\,T$, and the ridge sharpens visibly.
+
+Test the presets to inspect the limits:
+
+- **Buried echo rescue (BT = 40)** lifts the $-6\text{ dB}$ echo by $+16.02\text{ dB}$ to $+10.02\text{ dB}$, with Rayleigh width $0.0250\,T$.
+- **Weak compression (BT = 4)** drops gain to $+6.02\text{ dB}$ ($+0.02\text{ dB}$ out) and stretches a wide ridge steeply across the floor.
+- **Approaching target (f_d·T = +2.5)** slides the cyan plane forward, moving the compressed peak to $-0.0777\,T$ ($-0.70\text{ dB}$ overlap loss) while dropping the coral probe at $\tau = 0$ into the sidelobes. Scrub between **Early lag (−0.25 T)** and **Late lag (+0.25 T)** or press Play to sweep the probe across that shifted spike.
+
+<SpatialLab slug="matched-filter-chirp" />
+
+<PullQuote>
+A linear FM chirp never drops an approaching target to Doppler mismatch. Instead, it converts unknown velocity into a predictable range bias along the sheared ridge.
+</PullQuote>
+
+<Callout type="warning">
+That range bias adds up fast. On a $100\,\mu\text{s}$ chirp sweeping $B = 10\text{ MHz}$ ($BT = 1000$), a $50\text{ kHz}$ Doppler shift offsets the peak by $-0.5\,\mu\text{s}$, an apparent range error of $75\text{ m}$. Operational radars separate range from velocity by alternating up-chirps and down-chirps, whose ridges tilt in opposite senses.
+</Callout>
+
+## Taming the sidelobes with a Hamming taper
+
+Unweighted compression leaves high sidelobes. At large $BT$, the first peak of $|\mathrm{sinc}(x)|$ sits at $x = 1.4303$, giving $-13.26\text{ dB}$. At finite $BT$, the $(1 - |\tau|/T)$ overlap trims it slightly to $-13.68\text{ dB}$ at $BT = 32$ and $-13.46\text{ dB}$ at $BT = 64$. A strong hillside or vessel casts $-13.3\text{ dB}$ sidelobe ghosts across neighbouring range bins, masking smaller targets nearby.
+
+Because saturated radar transmitters keep constant amplitude on transmit, engineers apply a Hamming taper $w(t) = a_0 + a_1\cos(2\pi t/T)$ ($a_0 = 0.54$, $a_1 = 0.46$) strictly to the unit-energy receiver filter $r_{\mathrm{ref}}(t) = w(t)s(t)/\|ws\|_2$. Splitting the cosine into two exponentials gives an exact three-sinc cross-ambiguity function.
+
+<Equation id="eqn:matched-filter-chirp-5" number="5" caption="Exact cross-ambiguity function for a constant-modulus LFM chirp with a unit-energy Hamming receiver filter, where u_k = (f_d T + BT tau/T + k)(1 - |tau|/T)." latex="\chi_w(\tau,f_d)=\frac{e^{j\pi f_d\tau}(1-|\tau|/T)}{\sqrt{a_0^2+a_1^2/2}}\left[a_0\,\mathrm{sinc}(u_0)+\frac{a_1}{2}e^{-j\pi\tau/T}\mathrm{sinc}(u_{+1})+\frac{a_1}{2}e^{j\pi\tau/T}\mathrm{sinc}(u_{-1})\right]">
+
+$$
+\chi_w(\tau,f_d)=\frac{e^{j\pi f_d\tau}(1-|\tau|/T)}{\sqrt{a_0^2+a_1^2/2}}\left[a_0\,\mathrm{sinc}(u_0)+\frac{a_1}{2}e^{-j\pi\tau/T}\mathrm{sinc}(u_{+1})+\frac{a_1}{2}e^{j\pi\tau/T}\mathrm{sinc}(u_{-1})\right]
+$$
+
+</Equation>
+
+The shifted lobes cancel the central sinc's alternating sidelobes, at a strict physical price. At the origin, peak height drops to $a_0 / \sqrt{a_0^2 + a_1^2/2} = 0.8566$, a permanent $-1.34\text{ dB}$ mismatch SNR loss. At $BT = 32$, net gain drops from $+15.05\text{ dB}$ to $+13.71\text{ dB}$ and the $-3\text{ dB}$ mainlobe widens by $1.48\times$, from $0.0275\,T$ to $0.0408\,T$.
+
+![Linked plate at BT = 32, Doppler f_d T = +2.5, Hamming window. The upper panel shows the copper chirp buried beneath grey -6 dB noise. The lower panel plots zero-Doppler (violet dashed) and shifted-Doppler (teal solid) compressed slices dropping to -32.7 dB below the rose -13.3 dB rectangular sidelobe line.](./chirp-compression-plate.svg)
+
+Select **Hamming taper (BT = 64)** in the Lab to compare. At $BT = 32$, Hamming cuts peak sidelobes by $19\text{ dB}$ to $-32.69\text{ dB}$. At $BT = 64$, sidelobes drop to $-38.62\text{ dB}$ while net gain still holds at $+16.72\text{ dB}$ ($+10.72\text{ dB}$ output SNR). Finite $BT$ stops slightly short of the $-42.68\text{ dB}$ asymptotic Hamming floor because the $e^{\mp j\pi\tau/T}$ phase terms in equation (5) slightly dephase cancellation across partial pulse overlap until $BT$ reaches several hundred ($-42.39\text{ dB}$ at $BT = 256$).
+
+<Callout type="info">
+Unit-energy normalisation keeps both windows on the same noise scale. Because $\|s\|_2 = \|r_{\mathrm{ref}}\|_2 = 1$, white noise produces identical variance at the output for Rectangular and Hamming filters, so the $1.34\text{ dB}$ dip at the Hamming peak is genuine SNR loss.
+</Callout>
+
+## What the model leaves out
+
+This model solves the narrowband baseband equations in continuous time. Real pulse-compression receivers meet four effects omitted here.
+
+First, modelling Doppler as a pure frequency shift $e^{j 2\pi f_d t}$ requires $B \ll f_c$ and target speed $v \ll c / (BT)$. Wideband sonar and ultra-wideband radar dilate the time axis itself, skewing the chirp slope. Second, digital receivers sample at finite ADC precision and discrete range bins, causing range-straddling loss between samples. Third, operational systems often replace Hamming with Taylor or Dolph-Chebyshev windows, or shape the sweep nonlinearly to lower sidelobes with zero mismatch SNR loss. Fourth, ground and sea clutter act as coloured interference, where adaptive whitening filters beat a plain matched filter.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/matched-filter-chirp/)
+
+- Philip Woodward, *Probability and Information Theory, with Applications to Radar* (Pergamon Press, 1953): defines the ambiguity function and proves volume conservation.
+- John Klauder, Alan Price, Sidney Darlington, and Walter Albersheim, "The Theory and Design of Chirp Radars", *Bell System Technical Journal* 39(4), pages 745 to 808 (1960): foundational Bell Labs analysis of LFM pulse compression and weighting.
+- Fredric Harris, "On the Use of Windows for Harmonic Analysis with the Discrete Fourier Transform", *Proceedings of the IEEE* 66(1), pages 51 to 83 (1978): reference table of window mismatch loss, mainlobe width, and sidelobes.
+- Mark Richards, *Fundamentals of Radar Signal Processing*, 2nd edition (McGraw-Hill, 2014): chapters 4 and 5 cover matched filtering, ambiguity surfaces, and digital pulse compression.
+- Nadav Levanon and Eli Mozeson, *Radar Signals* (Wiley-IEEE Press, 2004): detailed treatment of LFM chirps, phase codes, and mismatched sidelobe filters.

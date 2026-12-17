@@ -1,0 +1,32 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Beltrami's first integral picks a catenary": {
+      "proseOnly": "Two equations derive the catenoid profile and zero mean curvature directly from the area functional and Beltrami's first integral."
+    },
+    "Two catenoids, one fold at 1.325 radii": {
+      "figure": "./metastable-catenoid.webp",
+      "teaches": "See both catenoid branches spanning the same coaxial rings at h/R = 0.58 (waists 0.772 R and 0.323 R) together with the Lindelöf ring tangents meeting at r = 0.522 R.",
+      "source": "Equations 2 and 3 rendered from the Lab model at its entry frame (h/R = 0.58, equal rings). Lorenz Lindelöf, Mathematische Annalen 2 (1870)."
+    },
+    "Goldschmidt's crossover and the metastable window": {
+      "figure": "./area-fold-catastrophe.svg",
+      "teaches": "Read the normalised area A/(2πR²) across h/R: Goldschmidt equal-area crossover at 0.528, metastable window [0.528, 0.663], fold cusp at (0.663, 1.200), and barrier 0.0500 at h/R = 0.58.",
+      "source": "Equation 4 evaluated numerically for both catenoid branches and compared against two flat Goldschmidt discs (Goldschmidt, 1831)."
+    },
+    "Climbing the saddle and snapping to two discs": {
+      "figure": "./neck-pinch-collapse.webp",
+      "teaches": "Follow the axisymmetric neck pinch-off to zero radius on the symmetry axis once the soap film crosses inside the amber unstable saddle wireframe.",
+      "source": "Rendered from the Lab pinch-and-snap timeline at stop Neck pinch-off (fraction 0.72, h/R = 0.58)."
+    },
+    "Why the inner branch is a mountain pass": {
+      "proseOnly": "The spectral stability argument analyses the second variation (equation 5) and relates its zero mode directly to the Lindelöf ring tangents already drawn in the first scene."
+    },
+    "What the model leaves out": {
+      "proseOnly": "Scope statement covering gravity, Plateau borders, fluid pinch-off inertia, and constant-mean-curvature Delaunay surfaces."
+    },
+    "Reading further": {
+      "proseOnly": "A list of primary papers and textbooks."
+    }
+  }
+}

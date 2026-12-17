@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Packing overlapping subcarriers without crosstalk": {
+      "proseOnly": "Equations 1 and 2 define the unitary IDFT modulation and periodic Dirichlet orthogonality; the linked plate in the fourth section renders these exact subcarrier spectra alongside the EVM cliff."
+    },
+    "Why silence still shatters the constellation": {
+      "figure": "./prefix-one-short.webp",
+      "teaches": "See that a 2-sample cyclic prefix against a 4-tap multipath channel leaves the fourth channel tap poking past the amber prefix into the previous symbol at n = 0, scattering the QPSK constellation to 18.20% RMS EVM.",
+      "source": "Exact 16-subcarrier discrete-time OFDM simulation at L_cp = 2, L_ch = 4, alpha = 0.8, rendered from the Lab model at FFT window entry (n = 0)."
+    },
+    "Copying the tail diagonalises the channel": {
+      "figure": "./exact-circular-lock.webp",
+      "teaches": "See that extending the amber cyclic prefix by one sample to L_cp = 3 = L_ch - 1 swallows all multipath taps, turning linear convolution into exact circular convolution and snapping all 64 equalised QPSK points onto the four exact corners at 0.000% EVM.",
+      "source": "Exact 16-subcarrier OFDM model at L_cp = 3, L_ch = 4, alpha = 0.8 (equation 4, circulant diagonalisation by the unitary DFT), rendered from the Lab."
+    },
+    "The vertical cliff and the efficiency tax": {
+      "figure": "./spectra-and-evm-cliff.svg",
+      "teaches": "Compare the overlapping Dirichlet subcarrier spectra peaking over neighbour zeros with the sharp RMS EVM cliff from 18.20% at L_cp = 2 to 0.000% at L_cp = 3 against the stubborn 25.55% silent-guard ICI floor.",
+      "source": "Equations 2 and 5 evaluated across L_cp = 0 to 6 for the 4-tap multipath channel (alpha = 0.8), rendered from the linked plate component."
+    },
+    "What the model leaves out": {
+      "proseOnly": "Explicit scope boundaries covering thermal noise, carrier frequency offset, channel estimation, and peak-to-average power ratio."
+    },
+    "Reading further": {
+      "proseOnly": "Annotated list of classic OFDM references and link to the standalone Lab."
+    }
+  }
+}

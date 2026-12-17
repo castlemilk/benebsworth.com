@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Two exponents set the bond": {
+      "proseOnly": "Two equations define the Lennard-Jones 12-6 potential, its radial pair force and the isolated pair minimum at 1.1225 σ."
+    },
+    "Distant shells squeeze the crystal inward": {
+      "figure": "./fcc-equilibrium-force-balance.webp",
+      "teaches": "See all twelve first-shell neighbours pulled inside the violet r₀ = 1.122 σ sphere at FCC equilibrium (1.090 σ), turning their bonds repulsive rose against the attractive teal outer shells.",
+      "source": "Equation 3 and exact FCC lattice sums (A₁₂ = 12.1319, A₆ = 14.4539), rendered from the Lab model at its default entry frame. Jones and Ingham, Proc. R. Soc. Lond. A 107 (1925)."
+    },
+    "Stretch the lattice and feel the cage soften": {
+      "figure": "./stretched-tensile-crystal.webp",
+      "teaches": "Compare the stretched crystal at r = 1.450 σ against equilibrium: every first-shell atom leaves the violet r₀ sphere, flipping all forty-two bonds to attractive teal while the thermal orbit widens.",
+      "source": "Equations 2 and 4 evaluated at r/σ = 1.450 and T* = 1.20, rendered from the Lab model."
+    },
+    "From a frozen crystal to the Boyle gas": {
+      "figure": "./contraction-and-boyle-plate.svg",
+      "teaches": "Read the 2.88% contraction from 1.122 σ (−1.00 ε) to 1.090 σ (−8.61 ε) alongside the second virial curve B₂*(T*) crossing zero at the Boyle temperature T_B* = 3.42.",
+      "source": "Equations 1, 3 and 5 evaluated by composite 16-point Gauss-Legendre quadrature, rendered from the linked plate at r/σ = 1.090 and T* = 3.42."
+    },
+    "What the model leaves out": {
+      "proseOnly": "Quantifies the zero-point, three-body and exponential-wall corrections against measured solid argon."
+    },
+    "Reading further": {
+      "proseOnly": "A list of classic references and the standalone Lab link."
+    }
+  }
+}

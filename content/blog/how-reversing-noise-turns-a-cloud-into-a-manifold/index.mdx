@@ -1,0 +1,146 @@
+---
+title: "How reversing noise turns a cloud into a manifold"
+date: "2026-12-17T00:00:00.000Z"
+description: "Halving the score drift in Anderson's reverse SDE turns stochastic denoising into an exact deterministic ODE that maps isotropic noise onto sharp data modes."
+labels: ai,machine-learning,generative-models,diffusion
+draft: true
+release: false
+heroImage: /blog/how-reversing-noise-turns-a-cloud-into-a-manifold/hero.webp
+takeaways:
+  - "Under the linear VP schedule (beta_min = 0.1, beta_max = 10.0), a symmetric Gaussian mixture with R_0 = 1.5 and sigma_0 = 0.25 washes out to alpha_bar(1) = 0.0064 (log-SNR -5.044 nats) at t = 1."
+  - "Dropping noise from Anderson's reverse SDE leaves score factor w = 2, choking the ring inward to radius 0.264 at t = 0.30 and breaking log-density by 4.06 nats."
+  - "Halving the score factor to w = 1 gives Song et al.'s Probability Flow ODE: 18 RK4 paths conserve log-density to under 2e-7 and land within mean distance 0.216 of the modes."
+  - "The marginal splits from one bell into K peaks at an exact threshold t* = 0.372 shared by both the 3-mode triangle and 4-mode ring."
+---
+
+Corrupt three tight Gaussian clusters with Brownian noise until only one round Gaussian cloud remains, then try to run the process backward. Anderson proved in 1982 that the reverse stochastic differential equation adds a score drift $-\beta(t)\nabla_x \log p_t(x)$ alongside backward noise. A natural first guess for deterministic sampling keeps that reverse drift and sets the noise to zero.
+
+That guess fails. Dropping Brownian noise from Anderson's reverse SDE leaves double the score pull needed for deterministic transport. At $t = 0.30$, the ring of 18 samples chokes inward from radius $1.177$ down to $0.264$, misses the true mode spread at $t = 0$, and breaks exact log-density conservation by $4.06$ nats. Halving the score coefficient fixes the drift completely: a deterministic ODE then maps isotropic noise onto sharp modes with the exact marginal density $p_t(x)$ at every instant.
+
+Assume familiarity with multivariable calculus, Gaussian mixtures and first-order ODEs. State space is $\mathbb{R}^2$, the variance-preserving schedule fixes $\beta_{\min} = 0.1$ and $\beta_{\max} = 10.0$ over $t \in [0, 1]$, and each mode has base width $\sigma_0 = 0.25$. Eighteen noise samples start around the median radius $\sqrt{2\ln 2} \approx 1.177$ of $\mathcal{N}(0, I_2)$. The observables are mean score norm $\overline{\|s_t\|}$, split time $t^*$, terminal distance to the nearest mode at $t = 0$, and log-density error $\Delta \log p$.
+
+## From sharp modes to an isotropic cloud
+
+Place $K$ equal-weight isotropic Gaussians at radius $R_0$ on the $K$-th roots of unity: $\mu_k(0) = R_0(\cos(2\pi k/K), \sin(2\pi k/K))$ for $k = 0, \dots, K - 1$. The default 3-mode triangle sets $R_0 = 1.5$, placing neighbouring centres $2.598$ units apart, over ten times $\sigma_0 = 0.25$.
+
+The variance-preserving (VP) Ornstein-Uhlenbeck forward SDE of Song et al. (2021) is $dx = -\frac{1}{2}\beta(t)\,x\,dt + \sqrt{\beta(t)}\,dW_t$, with $\beta(t) = \beta_{\min} + t(\beta_{\max} - \beta_{\min})$. Its linear drift gives an exact Gaussian transition kernel from $0$ to $t$:
+
+<Equation id="eqn:diffusion-score-flow-1" number="1" caption="VP Ornstein-Uhlenbeck transition kernel and exact marginal parameters of the noised K-mode mixture." latex="\bar{\alpha}(t) = \exp\!\left(-\int_0^t \beta(s)\,ds\right),\qquad \mu_k(t) = \sqrt{\bar{\alpha}(t)}\,\mu_k(0),\qquad v(t) = \bar{\alpha}(t)\sigma_0^2 + 1 - \bar{\alpha}(t)">
+
+$$
+\bar{\alpha}(t) = \exp\!\left(-\int_0^t \beta(s)\,ds\right),\qquad \mu_k(t) = \sqrt{\bar{\alpha}(t)}\,\mu_k(0),\qquad v(t) = \bar{\alpha}(t)\sigma_0^2 + 1 - \bar{\alpha}(t)
+$$
+
+</Equation>
+
+Here $\int_0^t \beta(s)\,ds = 0.1 t + 4.95 t^2$. Each mode shrinks radially by $\sqrt{\bar{\alpha}(t)}$ while its variance grows from $0.0625$ toward $1$. By $t = 1$, $\bar{\alpha}(1) = e^{-5.05} \approx 0.0064$ and $\log\text{SNR} = \ln(\bar{\alpha}/(1 - \bar{\alpha})) = -5.044$ nats. The marginal $p_1(x)$ sits within $0.003$ of $\mathcal{N}(0, I_2)$, erasing the triangle into an isotropic cloud.
+
+## The exact Stein score and Tweedie denoising
+
+Reversing noise requires the Stein score $s_t(x) = \nabla_x \log p_t(x)$, the gradient pointing uphill in log-density. Differentiating the log-sum-exp marginal yields a closed posterior average:
+
+<Equation id="eqn:diffusion-score-flow-2" number="2" caption="Exact Stein score of the noised mixture weighted by posterior mode responsibilities w_k(x, t)." latex="s_t(x) = \nabla_x \log p_t(x) = \sum_{k=0}^{K-1} w_k(x, t)\,\frac{\mu_k(t) - x}{v(t)} = \frac{\hat{\mu}(x, t) - x}{v(t)},\qquad w_k(x, t) \propto \exp\!\left(-\frac{\|x - \mu_k(t)\|^2}{2 v(t)}\right)">
+
+$$
+s_t(x) = \nabla_x \log p_t(x) = \sum_{k=0}^{K-1} w_k(x, t)\,\frac{\mu_k(t) - x}{v(t)} = \frac{\hat{\mu}(x, t) - x}{v(t)},\qquad w_k(x, t) \propto \exp\!\left(-\frac{\|x - \mu_k(t)\|^2}{2 v(t)}\right)
+$$
+
+</Equation>
+
+Near $t = 1$, $v(t) \approx 1$ and $\mu_k(t) \approx 0$, so $s_1(x) \approx -x$ pulls softly toward the origin. Near $t = 0$, $v(t) \to 0.0625$, the weights $w_k(x, t)$ snap onto the nearest Voronoi sector, and $s_t(x)$ turns into steep funnels centred on each mode. Through Tweedie's formula, the same score gives the Bayes-optimal single-step denoiser:
+
+<Equation id="eqn:diffusion-score-flow-3" number="3" caption="Tweedie's identity linking the Stein score to the posterior mean denoiser E[x_0 | x_t = x]." latex="\hat{x}_0(x, t) = \mathbb{E}[x_0 \mid x_t = x] = \frac{x + \bigl(1 - \bar{\alpha}(t)\bigr)\,s_t(x)}{\sqrt{\bar{\alpha}(t)}}">
+
+$$
+\hat{x}_0(x, t) = \mathbb{E}[x_0 \mid x_t = x] = \frac{x + \bigl(1 - \bar{\alpha}(t)\bigr)\,s_t(x)}{\sqrt{\bar{\alpha}(t)}}
+$$
+
+</Equation>
+
+Finite-difference gradients of $\log p_t(x)$ match equation (2) to under $10^{-8}$ across every Lab state, and equation (3) matches the exact Bayesian posterior mean to $10^{-12}$.
+
+![Linked plate at R_0 = 1.50, w = 1.00 and active time t = 0.30. The upper plot tracks log-SNR falling from +6 to -5.04 nats alongside the mean score norm dipping near t* = 0.372 and rising to 3.462 at t = 0. The lower-left cross-section shows the three 1-sigma(t) density rings, Voronoi boundaries, violet score arrows and 18 active beads.](./log-snr-and-score-slice.svg)
+
+Look at the copper trace on the plate. Moving backward from $t = 1$ to $t = 0$, the trajectory mean score norm does not rise monotonically. It starts at $1.176$, dips to $1.015$ near the split time $t^* = 0.372$ as the density plateau flattens, then climbs to $1.187$ at $t = 0.30$ and $3.462$ at $t = 0$.
+
+## Why halving the score makes noise deterministic
+
+The forward VP-SDE obeys the Fokker-Planck equation $\partial_t p_t = -\nabla \cdot (-\frac{1}{2}\beta(t)\,x\,p_t) + \frac{1}{2}\beta(t)\,\Delta p_t$. Rewriting the Laplacian as $\Delta p_t = \nabla \cdot (p_t \nabla \log p_t) = \nabla \cdot (p_t s_t)$ folds Brownian spreading into a pure advection velocity with half the score weight of Anderson's reverse SDE:
+
+<Equation id="eqn:diffusion-score-flow-4" number="4" caption="Scaled Probability Flow ODE. Exact Fokker-Planck transport holds uniquely at w = 1, whereas w = 2 is Anderson's noise-dropped reverse-SDE drift." latex="\frac{dx}{dt} = f_w(x, t) = -\frac{1}{2}\beta(t)\bigl(x + w\,s_t(x)\bigr)">
+
+$$
+\frac{dx}{dt} = f_w(x, t) = -\frac{1}{2}\beta(t)\bigl(x + w\,s_t(x)\bigr)
+$$
+
+</Equation>
+
+At $w = 1$, the continuity residual $\partial_t p_t + \nabla \cdot (f_1 p_t)$ vanishes identically. Near $t = 1$, $s_t(x) \approx -x$ cancels the linear term $x$, so the noise ring hovers gently until the hidden modes break symmetry.
+
+![3D spacetime funnel for the default 3-mode triangle at R_0 = 1.50 and w = 1.00, sliced at t = 0.30. Eighteen alternating amber and cyan RK4 trajectories descend from the white noise ring at t = 1, peel apart across the Voronoi rays through violet score arrows, and settle inside the three rose modes at t = 0.](./spacetime-score-funnel.webp)
+
+Open the Lab below at **Active score split (t = 0.30)** under **Exact probability flow (default)**. The readouts report $\bar{\alpha} = 0.622$, $\log\text{SNR} = +0.496$ nats, mean score norm $1.187$, $95.2\%$ top-mode weight and terminal mean error $0.216$ against $\sigma_0 = 0.25$. Press Play or step from **Isotropic noise (t = 1.00)** through **Symmetry breaking (t = 0.37)** to **Sharp data modes (t = 0.00)** to watch adjacent amber and cyan strands split across each Voronoi ray, sending six paths into each mode. Drag **Mode separation radius R₀** to `2.2`: $t^*$ rises from $0.372$ to $0.485$, confidence hits $99.9\%$, and the score norm climbs from $1.187$ to $1.329$.
+
+<SpatialLab slug="diffusion-score-flow" />
+
+<Callout type="info">
+Time-reversibility and sign convention. Equation (4) runs in forward time $t$, so sampling integrates backward ($dt < 0$) from $t = 1$ to $t = 0$. Unlike a reverse SDE, the $w = 1$ ODE is invertible: running the 18 terminal points forward from $t = 0$ to $t = 1$ recovers the initial noise ring to within $10^{-6}$.
+</Callout>
+
+## When the naive reverse drift fails
+
+Along any exact $w = 1$ path, log-density obeys the instantaneous change-of-variables ODE driven by the analytical divergence of the score:
+
+<Equation id="eqn:diffusion-score-flow-5" number="5" caption="Exact score divergence and instantaneous log-density ODE along a Probability Flow trajectory, with R(t) = sqrt(alpha_bar(t)) R_0." latex="\nabla \cdot s_t(x) = \frac{R(t)^2 - \|\hat{\mu}(x, t)\|^2}{v(t)^2} - \frac{2}{v(t)},\qquad \frac{d}{dt}\log p_t\bigl(x(t)\bigr) = \frac{1}{2}\beta(t)\bigl(2 + \nabla \cdot s_t(x(t))\bigr)">
+
+$$
+\nabla \cdot s_t(x) = \frac{R(t)^2 - \|\hat{\mu}(x, t)\|^2}{v(t)^2} - \frac{2}{v(t)},\qquad \frac{d}{dt}\log p_t\bigl(x(t)\bigr) = \frac{1}{2}\beta(t)\bigl(2 + \nabla \cdot s_t(x(t))\bigr)
+$$
+
+</Equation>
+
+Integrating equation (5) alongside the 18 RK4 paths at $w = 1$ matches closed-form $\log p_0(x(0))$ to under $2 \times 10^{-7}$ across every $R_0$.
+
+Now select **Naive reverse drift (w = 2.0)**. Because $f_2 - f_1 = -\frac{1}{2}\beta(t)s_t$, dropping noise from Anderson's reverse SDE leaves an uncancelled continuity mismatch of $-\frac{1}{2}\beta(t)\Delta p_t$. At high noise, $x + 2 s_t(x) \approx -x$ acts as a strong inward sink. The funnel pinches to radius $0.264$ at $t = 0.30$ before flinging samples into over-tight clusters (spread $0.161$, mean radius $1.341$, $\Delta \log p = 4.06$ nats).
+
+![3D spacetime funnel for the naive reverse-SDE drift without noise (w = 2.0) at R_0 = 1.50 and t = 0.30. The doubled score pull chokes all 18 trajectories into a narrow waist of radius 0.264 before flaring into over-compressed spots at t = 0.](./naive-reverse-collapse.webp)
+
+<PullQuote>
+Dropping Brownian noise from Anderson's reverse SDE leaves double the score pull, pinching the cloud into a narrow hourglass before the modes can form.
+</PullQuote>
+
+Drag **Score scale w** down to `0.5` for the opposite failure. At high noise, $x + 0.5 s_t(x) \approx +0.5 x$ pushes every sample outward. The ring blows out to radius $3.492$ at $t = 0.30$, finishes at mean radius $3.044$ (terminal error $1.779$, seven mode widths off target), and violates log-density by $24.5$ nats.
+
+<Callout type="thinking">
+Classifier-free guidance (CFG) in image models scales the conditional difference $s_t(x \mid y) - s_t(x)$, preserving the unconditional balance $x + s_t(x) \approx 0$ at high noise. Scaling the unconditional score directly by $w > 1$ breaks that balance, producing both mode compression and an inward radial pinch.
+</Callout>
+
+## Symmetry breaking and a universal split time
+
+At the origin $x = 0$, every mode sits at distance $R(t) = \sqrt{\bar{\alpha}(t)} R_0$, so $s_t(0) = 0$ for all $t$. Whether the origin is a single peak or a valley separating $K$ modes is decided by the Hessian $\nabla_x^2 \log p_t(0)$.
+
+For any regular $K$-gon with $K \ge 3$, the second-moment matrix is isotropic and independent of $K$: $\frac{1}{K}\sum_{k=0}^{K-1}\mu_k(t)\mu_k(t)^\top = \frac{1}{2}R(t)^2 I_2$. Differentiating equation (2) yields $\nabla_x^2 \log p_t(0) = \frac{1}{v(t)}\bigl(\frac{R(t)^2}{2 v(t)} - 1\bigr) I_2$. That eigenvalue crosses zero at $R(t^*)^2 = 2 v(t^*)$, giving $\bar{\alpha}(t^*) = 2 / \bigl(R_0^2 + 2(1 - \sigma_0^2)\bigr)$.
+
+At $R_0 = 1.5$, $\bar{\alpha}^* = 16/33 \approx 0.485$ and $t^* = 0.372$, right beside $\log\text{SNR} = 0$ at $t = 0.364$. Above $t^*$, $p_t(x)$ has one central peak. Below $t^*$, the origin turns into a repeller and $K$ peaks split apart. Verify both limits in the Lab:
+
+- **Tight modes, late split (R₀ = 0.5)**: $t^*$ drops to $0.101$, so at $t = 0.30$ the slice is still `unimodal`, confidence sits at $55.7\%$, and the ring contracts to radius $0.834$ before splitting near $t = 0$.
+- **Four-mode ring (K = 4)**: $t^*$ stays fixed at $0.372$ because the second-moment matrix is unchanged, while closer neighbours ($2.121$ apart) soften the $t = 0.30$ score norm to $0.936$ and confidence to $85.6\%$.
+
+<Callout type="warning">
+Trajectories start separating before $t = t^*$. Even at $t = 0.50$ where $p_t(x)$ is unimodal, skewness of the noised mixture tilts the score weakly toward each Voronoi sector, so streamlines are already fanning apart before the origin changes sign.
+</Callout>
+
+## What the model leaves out
+
+This Lab uses a 2D mixture with an exact closed-form score and 100 fourth-order Runge-Kutta steps. Practical image and audio models live in thousands of dimensions where neural networks estimate $s_t(x)$ by denoising score matching. Learned scores carry error in low-density voids far from the data manifold, where Langevin corrector steps often repair drift that a pure ODE misses.
+
+Production samplers also rarely afford 100 RK4 steps. Exponential integrators such as DDIM and DPM-Solver exploit the semi-linear form of equation (4) in log-SNR coordinates to finish in 10 to 25 steps. Finally, our $K$-mode mixture uses finite balls of width $\sigma_0 = 0.25$ rather than a lower-dimensional data manifold, where the score diverges as $1/(1 - \bar{\alpha}(t))$ near $t = 0$.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/diffusion-score-flow/)
+- Brian Anderson, "Reverse-time diffusion equation models", *Stochastic Processes and their Applications* 12(3), 313 to 326 (1982): derives the reverse-time SDE and its score drift.
+- Yang Song, Jascha Sohl-Dickstein, Diederik Kingma, Abhishek Kumar, Stefano Ermon and Ben Poole, "Score-Based Generative Modeling through Stochastic Differential Equations", ICLR (2021): introduces the Probability Flow ODE and exact likelihood integration.
+- Jonathan Ho, Ajay Jain and Pieter Abbeel, "Denoising Diffusion Probabilistic Models", NeurIPS (2020): discrete-time VP diffusion models.
+- Diederik Kingma, Tim Salimans, Ben Poole and Jonathan Ho, "Variational Diffusion Models", NeurIPS (2021): continuous-time log-SNR formulation.
+- Giulio Biroli, Tony Bonnaire, Valentin de Bortoli and Marc Mézard, "Dynamical regimes of diffusion models", *Nature Communications* 15, 9957 (2024): analyses the speciation symmetry-breaking transition $t^*$.

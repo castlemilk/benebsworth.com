@@ -1,0 +1,138 @@
+---
+title: "Why 4+2 cycloaddition works in the dark and 2+2 does not"
+date: "2026-12-17T00:00:00.000Z"
+description: "Exact Huckel polyene orbitals and Slater terminal overlap show why thermal 4+2 cycloaddition reinforces at both forming bonds while thermal 2+2 cancels identically until ultraviolet light flips the parity."
+labels: chemistry,organic-chemistry,frontier-orbitals,woodward-hoffmann
+draft: true
+release: false
+heroImage: /blog/why-four-plus-two-cycloaddition-works-in-the-dark-and-two-plus-two-does-not/hero.webp
+takeaways:
+  - "Linear polyene Huckel orbitals alternate mirror parity across their central plane, with symmetric odd modes and antisymmetric even modes."
+  - "In thermal 4+2 cycloaddition, butadiene HOMO and ethylene LUMO are both antisymmetric, giving net overlap +0.1205 at 2.40 A and +0.1539 at 2.20 A."
+  - "In thermal 2+2 cycloaddition, ethylene HOMO (symmetric) meets ethylene LUMO (antisymmetric), so left (+0.0904) and right (-0.0904) overlaps cancel to 0.0000 at every separation."
+  - "Ultraviolet promotion places one electron into the antisymmetric antibonding orbital, restoring matching phase at both ends and switching on first-order stabilisation (-0.3165 |beta| at 2.20 A)."
+---
+
+Counting bond energies predicts the wrong chemistry. Two ethylene molecules combining face to face into cyclobutane trade two $\pi$ bonds (about $264\text{ kJ mol}^{-1}$ each) for two $\sigma$ bonds (about $347\text{ kJ mol}^{-1}$ each). Even after paying roughly $110\text{ kJ mol}^{-1}$ of four-membered ring strain, dimerisation stays exothermic by about $60$ to $75\text{ kJ mol}^{-1}$. Thermodynamics alone expects warm ethylene gas to dimerise in the dark.
+
+It stays inert. Heat 1,3-butadiene with ethylene in the dark instead, and the $[4+2]$ Diels-Alder cycloaddition closes smoothly into cyclohexene. Switch on deep ultraviolet light, and the stubborn $[2+2]$ dimerisation of alkenes suddenly proceeds. The barrier is not energy balance. It is the relative phase sign of the approaching frontier wavefunctions at the two ends where new carbon-carbon bonds must form.
+
+Assume familiarity with Hückel molecular orbitals, matrix eigenvalues and perturbation theory. Here, two unsubstituted linear $\pi$ systems (s-cis 1,3-butadiene over ethylene, or two parallel ethylenes) approach symmetrically in parallel horizontal planes separated vertically by $z$ in Angstroms, with flat $sp^2$ skeletons held rigid. The observable is the signed frontier overlap $S_{\text{total}}(z) = S_{\text{left}}(z) + S_{\text{right}}(z)$ across the two forming terminal bonds and the resulting interaction energy $\Delta E_{\text{FMO}}$ in reduced Hückel $|\beta|$ units.
+
+## Standing waves along a carbon chain
+
+In Hückel theory, a chain of $N$ carbon $2p_z$ orbitals forms a tridiagonal Hamiltonian with Coulomb energy $\alpha$ on the diagonal and resonance integral $\beta < 0$ between adjacent carbons. Solving that discrete standing-wave equation gives exact closed-form energies and normalised atomic coefficients for every $\pi$ orbital $m = 1, \dots, N$ across carbons $j = 1, \dots, N$.
+
+<Equation id="eqn:diels-alder-fmo-1" number="1" caption="Exact Huckel eigenvalues and normalised atomic 2p coefficients for an N-carbon linear polyene, with reduced energy x_m in units of |beta| relative to alpha." latex="x_m=\frac{\varepsilon_m-\alpha}{|\beta|}=-2\cos\!\left(\frac{\pi m}{N+1}\right),\qquad c_{m,j}=\sqrt{\frac{2}{N+1}}\sin\!\left(\frac{\pi m j}{N+1}\right)">
+
+$$
+x_m=\frac{\varepsilon_m-\alpha}{|\beta|}=-2\cos\!\left(\frac{\pi m}{N+1}\right),\qquad c_{m,j}=\sqrt{\frac{2}{N+1}}\sin\!\left(\frac{\pi m j}{N+1}\right)
+$$
+
+</Equation>
+
+Direct Jacobi diagonalisation of the tridiagonal Hückel matrix agrees with equation (1) to machine precision. For ethylene ($N=2$), the two levels sit at $x_1 = -1.000$ ($\psi_1$, two electrons) and $x_2 = +1.000$ ($\psi_2^*$, empty), with coefficients $(+0.7071, +0.7071)$ and $(+0.7071, -0.7071)$. For 1,3-butadiene ($N=4$), the golden ratio $\varphi = (1+\sqrt{5})/2 \approx 1.6180$ sets all four energies: $-\varphi, -\varphi^{-1}, +\varphi^{-1}, +\varphi$ ($-1.618, -0.618, +0.618, +1.618$). Its four $\pi$ electrons fill $\psi_1$ and $\psi_2$, placing the HOMO at $x_2 = -0.618$ with coefficients $(+0.6015, +0.3717, -0.3717, -0.6015)$.
+
+One trigonometric identity controls every concerted cycloaddition. Reflecting the chain across the central mirror plane $\sigma_v$ swaps site $j$ with $N + 1 - j$ and multiplies the sine by $(-1)^{m-1}$.
+
+<Equation id="eqn:diels-alder-fmo-2" number="2" caption="Reflection parity of linear polyene Huckel orbitals across the bisecting mirror plane. Odd modes are symmetric (S) at the ends, and even modes are antisymmetric (A)." latex="c_{m,\,N+1-j}=\sqrt{\frac{2}{N+1}}\sin\!\left(\pi m-\frac{\pi m j}{N+1}\right)=(-1)^{m-1}c_{m,j}">
+
+$$
+c_{m,\,N+1-j}=\sqrt{\frac{2}{N+1}}\sin\!\left(\pi m-\frac{\pi m j}{N+1}\right)=(-1)^{m-1}c_{m,j}
+$$
+
+</Equation>
+
+Odd orbitals ($m = 1, 3, \dots$) carry matching signs at both ends (parity $S$), whereas even orbitals ($m = 2, 4, \dots$) carry opposite signs (parity $A$). In ground-state 1,3-butadiene, the HOMO $\psi_2$ ($m = 2$, parity $A$) has large terminal coefficients $+0.6015$ at C1 and $-0.6015$ at C4. In ethylene, the HOMO $\psi_1$ has parity $S$ while the LUMO $\psi_2^*$ has parity $A$.
+
+## Why 4+2 reinforces at both ends
+
+Bring the two parallel $\pi$ planes together along separation $z$, with inward-facing $2p$ lobes carrying the signed coefficients $c_{m,j}$ directly so matching lobe colours give constructive overlap. Along $z$ from $4.00\text{ \AA}$ down to the covalent bond length $1.54\text{ \AA}$, we model the atomic terminal overlap with a smooth Slater radial envelope calibrated to the exact Roothaan carbon $2p_\sigma$ integral ($\zeta_C = 1.625\,a_0^{-1}$) across the $2.0$ to $2.6\text{ \AA}$ transition-state window.
+
+<Equation id="eqn:diels-alder-fmo-3" number="3" caption="Slater radial overlap envelope with effective exponent zeta = 1.85 inverse Angstroms, and the net signed terminal frontier overlap across both forming bonds." latex="S(z)=\left(1+\zeta z+\frac{(\zeta z)^2}{3}\right)e^{-\zeta z},\qquad S_{\text{total}}(z)=\bigl(c_{\text{up},1}c_{\text{low},1}+c_{\text{up},N_u}c_{\text{low},N_l}\bigr)S(z)">
+
+$$
+S(z)=\left(1+\zeta z+\frac{(\zeta z)^2}{3}\right)e^{-\zeta z},\qquad S_{\text{total}}(z)=\bigl(c_{\text{up},1}c_{\text{low},1}+c_{\text{up},N_u}c_{\text{low},N_l}\bigr)S(z)
+$$
+
+</Equation>
+
+With $\zeta = 1.85\text{ \AA}^{-1}$, $S(z)$ equals $0.1417$ at $z = 2.40\text{ \AA}$ (against $0.1454$ from the exact Roothaan $2p_\sigma$ integral) and $0.1809$ at the synchronous Diels-Alder transition state $z = 2.20\text{ \AA}$ (against $0.1899$). Pairing butadiene HOMO $\psi_2$ ($+0.6015, -0.6015$) with ethylene LUMO $\psi_2^*$ ($+0.7071, -0.7071$) aligns two antisymmetric ($A$) orbitals across one shared nodal plane. Left overlap gives $(+0.6015)(+0.7071)S(z) = +0.4253\,S(z)$, right overlap gives $(-0.6015)(-0.7071)S(z) = +0.4253\,S(z)$, and the two reinforce to $S_{\text{total}}(z) = +2 S_{\text{end}}(z) = +0.8507\,S(z)$.
+
+![3D perspective view of s-cis 1,3-butadiene HOMO over ethylene LUMO at 2.40 Angstroms. Violet positive lobes face violet on the left and amber negative lobes face amber on the right across the rose nodal plane, forming two teal constructive bridges.](./diels-alder-allowed.webp)
+
+Open the Lab below on **Thermal 4+2 (2.4 Å)** at **Inspected separation**. The third readout reports $S_{\text{left}} = +0.0603$, $S_{\text{right}} = +0.0603$ and $S_{\text{total}} = +0.1205$. Slide **Inter-molecular separation z** to `4.00 Å` and watch the teal bridges thin as $S_{\text{total}}$ drops nearly ninefold to `+0.0139`. Click **Diels-Alder TS (2.2 Å)** or press play from **Separated (4.0 Å)** to **C-C bond (1.54 Å)**: at `2.20 Å`, net overlap climbs to `+0.1539` with stabilisation `-0.0873 |β|`.
+
+<SpatialLab slug="diels-alder-fmo" />
+
+<Callout type="thinking">
+Switch **Orbital pair view** to **Inverse FMO** inside **Thermal 4+2**. Diene LUMO ($\psi_3^*$) and ethylene HOMO ($\psi_1$) are both symmetric ($S$), replacing the central nodal plane with two side nodes on the diene. Yet the Coulson-Rushbrooke pairing theorem fixes the frontier gap at $\varphi|\beta| = 1.618\,|\beta|$ and keeps net overlap identical at $+0.1205$.
+</Callout>
+
+## Exact cancellation in thermal 2+2
+
+Replace 1,3-butadiene with a second ethylene. Ground-state Alkene A offers HOMO $\psi_1$ (parity $S$, coefficients $+0.7071, +0.7071$) to Alkene B's LUMO $\psi_2^*$ (parity $A$, coefficients $+0.7071, -0.7071$). On the left end, violet meets violet constructively: $S_{\text{left}}(z) = +0.5000\,S(z)$. On the right end, violet clashes against amber destructively: $S_{\text{right}}(z) = -0.5000\,S(z)$.
+
+Sum the two ends and the result vanishes at every separation $z$. Even at $z = 2.20\text{ \AA}$, where each terminus has magnitude $0.0904$, net overlap is $+0.0904 - 0.0904 = 0.0000$. Using Hoffmann's Wolfsberg-Helmholz coupling $H_{ab} = -K\,S_{\text{total}}(z)\,|\beta|$ with $K = 1.75$, the exact two-orbital secular lowering across frontier gap $\Delta\varepsilon = |x_B - x_A|$ collapses straight to zero.
+
+<Equation id="eqn:diels-alder-fmo-4" number="4" caption="Exact two-orbital secular stabilisation for two electrons across gap Delta epsilon, with its second-order perturbation limit. Both vanish identically when S_total is zero." latex="\Delta E_{\text{FMO}}^{(2e)}=\Delta\varepsilon-\sqrt{\Delta\varepsilon^2+4H_{ab}^2}\;\approx\;-\frac{2H_{ab}^2}{\Delta\varepsilon},\qquad H_{ab}=-K\,S_{\text{total}}(z)\,|\beta|">
+
+$$
+\Delta E_{\text{FMO}}^{(2e)}=\Delta\varepsilon-\sqrt{\Delta\varepsilon^2+4H_{ab}^2}\;\approx\;-\frac{2H_{ab}^2}{\Delta\varepsilon},\qquad H_{ab}=-K\,S_{\text{total}}(z)\,|\beta|
+$$
+
+</Equation>
+
+![3D view of two parallel ethylenes in thermal 2+2 approach at 2.20 Angstroms. On the left, violet lobes form a teal bonding bridge (+0.0904). On the right, violet and amber lobes clash across a rose cancellation disc (-0.0904), giving net overlap 0.0000.](./thermal-2plus2-cancellation.webp)
+
+Select **Thermal 2+2 forbidden** in the Lab. The left bond glows teal (`+0.0904`) while the right bond flares outward around a rose cancellation disc (`-0.0904`). On the plate, the blue $S_L(z)$ curve rises above zero, the rose $S_R(z)$ curve mirrors it below zero, and bold $S_{\text{tot}}(z)$ stays flat on zero from $1.54\text{ \AA}$ to $4.00\text{ \AA}$.
+
+<PullQuote>
+You cannot form one bond with matching phases and ignore the other: in symmetric suprafacial 2+2 approach, every unit of bonding gained on the left is destroyed identically on the right.
+</PullQuote>
+
+This cancellation holds beyond perturbation theory. Diagonalise the full $4 \times 4$ coupled Hückel supermolecule matrix for two ethylenes joined at both ends by atomic coupling $h = K\,S(z)$. Its four exact eigenvalues are $-(1+h)$, $-(1-h)$, $+(1-h)$ and $+(1+h)$. Whenever $h < 1$ (including $1.54\text{ \AA}$, where $h = 0.664$), the four ground-state electrons fill the lowest two levels and sum to $2(-1-h) + 2(-1+h) = -4.000$ identically: stabilisation of $\psi_1 + \psi_1$ cancels destabilisation of $\psi_1 - \psi_1$ as the levels climb toward a symmetry-enforced crossing at $h = 1$.
+
+## One ultraviolet photon flips the parity
+
+Ultraviolet light ($h\nu = 2|\beta|$) promotes one electron on Alkene A from $\psi_1$ to $\psi_2^*$, turning the antisymmetric antibonding orbital into a singly occupied frontier orbital (SOMO) of parity $A$. When excited Alkene A* meets ground-state Alkene B, SOMO $\psi_2^*$ pairs with empty LUMO $\psi_2^*$ in matching antisymmetry ($A + A$) at both termini.
+
+Two advantages switch on together. First, the right-hand sign flips from destructive to constructive, turning $S_{\text{total}}(z)$ from $0.0000$ into $+S(z) = +0.1809$ at $z = 2.20\text{ \AA}$. Second, both orbitals share exact Hückel energy $x = +1.000$, collapsing the gap $\Delta\varepsilon$ from $2.000\,|\beta|$ to $0.000\,|\beta|$. Degenerate perturbation theory jumps to first order, lowering the promoted electron linearly by $-|H_{ab}| = -K\,S(z)\,|\beta| = -0.3165\,|\beta|$ at $2.20\text{ \AA}$.
+
+![Ink-on-paper plate for photochemical 2+2 cycloaddition at 2.20 Angstroms. The MO ladder shows a copper h-nu arrow promoting one electron to psi-2* for degenerate A+A pairing. Below, S_L (+0.0904) and S_R (+0.0904) add to S_tot (+0.1809) with stabilisation -0.317 |beta|.](./uv-2plus2-fmo-plate.svg)
+
+Pick **UV 2+2\* allowed** in the Lab to see both forming bonds turn glowing teal and the plate display the copper $h\nu$ arrow beside the horizontal `A + A` bridge. Switching **Orbital pair view** to **Inverse FMO** reveals the matching lower SOMO-HOMO pair ($\psi_1^1$ meeting $\psi_1^2$), contributing a second identical $-0.3165\,|\beta|$ lowering. In the exact $4 \times 4$ supermolecule matrix, excited-state energy sums to $2(-1-h) + (-1+h) + (1-h) = -2 - 2h$, descending linearly with zero crossing barrier.
+
+The same parity identity classifies every suprafacial cycloaddition between neutral linear polyenes of even lengths $N_A$ and $N_B$. Equating ground-state $\text{HOMO}_A$ parity $(-1)^{N_A/2 - 1}$ with $\text{LUMO}_B$ parity $(-1)^{N_B/2}$ yields the Woodward-Hoffmann selection rule.
+
+<Equation id="eqn:diels-alder-fmo-5" number="5" caption="General Woodward-Hoffmann selection rule for suprafacial-suprafacial concerted cycloadditions of two neutral even polyenes with N_A and N_B pi electrons." latex="\text{Thermal allowed:}\;\;(-1)^{\frac{N_A}{2}-1}=(-1)^{\frac{N_B}{2}}\iff N_A+N_B=4q+2,\qquad \text{UV allowed:}\;\;N_A+N_B=4q">
+
+$$
+\text{Thermal allowed:}\;\;(-1)^{\frac{N_A}{2}-1}=(-1)^{\frac{N_B}{2}}\iff N_A+N_B=4q+2,\qquad \text{UV allowed:}\;\;N_A+N_B=4q
+$$
+
+</Equation>
+
+<Callout type="info">
+Sign convention and full rule check. Facing $2p$ lobes are oriented inward across the gap so matching colours yield $+S(z) > 0$, and reflecting the complex leaves every overlap unchanged. Checking equation (5) across $[2+2]$, $[4+2]$, $[4+4]$, $[6+2]$ and $[6+4]$ confirms constructive reinforcement for every $4q+2$ thermal and $4q$ UV pair, and exact zero net overlap for every forbidden pair.
+</Callout>
+
+## What the model leaves out
+
+This model holds both carbon skeletons in rigid flat $sp^2$ planes and tracks only unsubstituted Hückel $\pi$ orbitals. Real concerted cycloadditions bend hydrogens backward as carbons rehybridise from $sp^2$ toward tetrahedral $sp^3$, tilting lobes into nascent $\sigma$ bonds. Nor does pure frontier perturbation include closed-shell four-electron Pauli repulsion from filled $\pi$ and $\sigma$ frameworks, which produces the real activation barrier near $100\text{ kJ mol}^{-1}$ for parent 1,3-butadiene plus ethylene.
+
+The overlap formula $S(z) = (1 + \zeta z + (\zeta z)^2/3)e^{-\zeta z}$ with $\zeta = 1.85\text{ \AA}^{-1}$ is a smooth radial Slater envelope calibrated to the Roothaan carbon $2p_\sigma$-$2p_\sigma$ integral across $2.0$ to $2.6\text{ \AA}$ (true head-on $2p$ orbitals reverse sign below $0.7\text{ \AA}$ inside nuclear repulsion). Finally, orbital symmetry forbids only the concerted *suprafacial-suprafacial* thermal $[2+2]$ path. Real molecules can bypass it by twisting one alkene into an antarafacial $[\pi 2_s + \pi 2_a]$ approach (classic in ketenes) or by reacting stepwise through diradical or zwitterionic intermediates when substituents strongly polarise the double bonds.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/diels-alder-fmo/)
+
+- Robert Woodward and Roald Hoffmann, "The Conservation of Orbital Symmetry", *Angewandte Chemie International Edition* 8, 781 to 853 (1969): the landmark synthesis of orbital correlation diagrams and pericyclic selection rules.
+
+- Kenichi Fukui, "Recognition of Stereochemical Paths by Orbital Interaction", *Accounts of Chemical Research* 4, 57 to 64 (1971): the concise frontier orbital formulation linking HOMO-LUMO terminal phases directly to reactivity.
+
+- Roald Hoffmann, "An Extended Hückel Theory. I. Hydrocarbons", *Journal of Chemical Physics* 39, 1397 to 1412 (1963): introduces the Wolfsberg-Helmholz constant $K = 1.75$ and overlap-weighted off-diagonal Hamiltonian elements.
+
+- Ian Fleming, *Molecular Orbitals and Organic Chemical Reactions* (Wiley, 2010): textbook treatment of Diels-Alder regioselectivity, normal versus inverse electron demand and photochemical cycloadditions.
+
+- Charles Coulson and George Rushbrooke, "Note on the method of molecular orbitals", *Mathematical Proceedings of the Cambridge Philosophical Society* 36, 193 to 200 (1940): proves the pairing theorem equating normal and inverse frontier gaps in alternant hydrocarbons.

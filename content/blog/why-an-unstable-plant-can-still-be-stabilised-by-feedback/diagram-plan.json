@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Cauchy's argument principle on the D-contour": {
+      "proseOnly": "Derives Z = P + N from Cauchy's argument principle on the clockwise D-contour and fixes the encirclement sign convention algebraically."
+    },
+    "One counter-clockwise turn cancels an unstable pole": {
+      "figure": "./unstable-plant-stabilised.webp",
+      "teaches": "See the 3D helix and winding ribbon wrap one full counter-clockwise turn (N = −1) around the critical pillar −1 + 0j at K = 6, cancelling P = 1 so Z = 0.",
+      "source": "Equation 3 for L₀(s) = K(s+1)/((s−1)(s+4)) at K = 6, rendered from the Lab model at the entry frame."
+    },
+    "When too little gain destabilises a stable plant": {
+      "figure": "./conditional-window-plate.svg",
+      "teaches": "Inspect the 2D Nyquist pocket around −1 + 0j for the conditionally stable plant at K = 6 (N = 0, Z = 0, PM +25.4°, upper GM +3.1 dB, r_min = 0.300) and see why both lower and higher gain trap −1.",
+      "source": "Equation 4 for L₁(s) = 3K(s+1)²/((s+0.1)³(s²+2s+16)) at K = 6, rendered by the linked Nyquist plate."
+    },
+    "Gain margin, phase margin, and the sensitivity circle": {
+      "figure": "./third-order-overrun.webp",
+      "teaches": "Compare a classical third-order lag overrun at K = 12 (GM = 8/12 = 0.667, −3.52 dB) where the ribbon corkscrews twice clockwise (N = +2) around −1 + 0j to produce Z = 2 unstable poles.",
+      "source": "Equation 5 for L₂(s) = K/(s+1)³ at K = 12, rendered from the Lab model."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States scope boundaries: imaginary-axis indentations, pure time delays, non-minimum-phase trade-offs, MIMO loops, and radial outer compression."
+    },
+    "Reading further": {
+      "proseOnly": "List of classic control-theory references and standalone Lab link."
+    }
+  }
+}

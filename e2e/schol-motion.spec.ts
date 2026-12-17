@@ -955,6 +955,7 @@ test('playback speed preserves the pose, load and fascia readings at the same pr
   await ready(page)
   const load = page.getByRole('slider', { name: 'Scrub foot loads with strain' })
   await expect(load).toBeVisible({ timeout: 90000 })
+  const expectFrame = expect.configure({ timeout: 30_000 })
   const snapshot = () =>
     page.evaluate(() => {
       const body = window.__scholBody!
@@ -969,9 +970,14 @@ test('playback speed preserves the pose, load and fascia readings at the same pr
       }
     })
   const seek = async () => {
+    // Scrubbing changes phase within the current repetition. At 2×, playback
+    // can wrap before Pause lands. Rewind first so the bit-for-bit comparison
+    // uses the same absolute solver time for both speeds.
+    await page.evaluate(() => window.__scholStore!.setTimeSec(0))
+    await expectFrame.poll(async () => (await snapshot()).time).toBe(0)
     await load.fill('179')
-    await expect.poll(() => time(page)).toBeCloseTo(179 / 480, 5)
-    await expect.poll(async () => (await snapshot()).time).toBeCloseTo(179 / 120, 5)
+    await expectFrame.poll(() => time(page)).toBeCloseTo(179 / 480, 5)
+    await expectFrame.poll(async () => (await snapshot()).time).toBeCloseTo(179 / 120, 5)
   }
   await seek()
   const base = await snapshot()
@@ -982,13 +988,15 @@ test('playback speed preserves the pose, load and fascia readings at the same pr
   for (const rate of ['0.25', '2']) {
     await page.getByTestId('sim-speed').selectOption(rate)
     await page.getByTestId('sim-play').click()
-    await expect.poll(async () => (await snapshot()).time).not.toBe(base.time)
+    await expectFrame.poll(async () => (await snapshot()).time).not.toBe(base.time)
     const samples = await page.evaluate(async () => {
       const body = window.__scholBody!
       const samples: number[] = []
       let version = body.getFrameVersion()
-      const start = performance.now()
-      while (samples.length < 12 && performance.now() - start < 10000) {
+      // Measure clock agreement on 12 distinct rendered frames. The CPU
+      // renderer can take more than a second to finish each one.
+      const deadline = performance.now() + 60_000
+      while (samples.length < 12 && performance.now() < deadline) {
         await new Promise<void>((r) => requestAnimationFrame(() => r()))
         if (body.getFrameVersion() === version) continue
         version = body.getFrameVersion()
@@ -1001,7 +1009,7 @@ test('playback speed preserves the pose, load and fascia readings at the same pr
     expect(Math.max(...samples)).toBeLessThanOrEqual(1 / 240 + 1e-6)
     await page.getByTestId('sim-play').click()
     await seek()
-    await expect.poll(snapshot).toEqual(base)
+    await expectFrame.poll(snapshot).toEqual(base)
     await expect(load).toHaveAttribute('aria-valuetext', readout!)
   }
 })

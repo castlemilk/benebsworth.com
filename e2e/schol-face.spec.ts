@@ -140,9 +140,14 @@ test('facial contact stays active while the jaw moves over a walk and settles ac
     }
     s.getState().setSpeed(0.5)
     s.getState().playExpression('mouth-stretch')
-    const start = performance.now()
-    while (performance.now() - start < 20000) {
+    // The simulation caps each tick at 100 ms, even when CPU rendering takes
+    // seconds. Sample distinct solved frames across the expression.
+    const deadline = performance.now() + 120_000
+    let version = b.getFrameVersion()
+    while (performance.now() < deadline) {
       await new Promise(requestAnimationFrame)
+      if (b.getFrameVersion() === version) continue
+      version = b.getFrameVersion()
       const f = b.getFace()
       if (!f || f.expressionId !== 'mouth-stretch') continue
       const p = b.getFaceStats().projection
@@ -160,7 +165,7 @@ test('facial contact stays active while the jaw moves over a walk and settles ac
         }
         shots++
       }
-      if (f.tNorm > 0.68 && f.tNorm < 0.9 && p.path === 'motion') break
+      if (shots === 4 && f.tNorm > 0.68 && f.tNorm < 0.9 && p.path === 'motion') break
     }
     s.setPlaying(false)
     return { results, shots, mismatch, lipGap, neckGap, extent, source: b.getSource().id }
@@ -287,7 +292,9 @@ test('a damaged optional motion track still allows the precise solver to finish 
 })
 
 test('the warmed skin keeps the back and pelvis joined during arm raises and squats', async ({ page }) => {
-  test.setTimeout(210000)
+  // The same warmed mesh goes through five movements and 40 synchronous
+  // pixel readbacks. Keep it mounted for the entire sequence on SwiftShader.
+  test.setTimeout(420000)
   await openFace(page)
   await page.evaluate(() => window.__scholStore!.getState().setExpression(null))
   for (const movement of ['overhead-press', 'overhead-reach', 'squat', 'lunge', 'walking']) {

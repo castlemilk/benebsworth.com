@@ -116,8 +116,18 @@ test('changes individual vertebrae, preserves planted feet and restores a saved 
   await button(page, 'Model').click()
   await expectPose.poll(async () => (await matrix(page, 'foot_r'))[13]).toBeGreaterThan(0.023)
   await radio(page, 'C curve').click()
+  await expectPose.poll(async () => Math.abs((await matrix(page, 'T6'))[8])).toBeGreaterThan(0.095)
   await button(page, 'Play curve transition').click()
-  await expectPose.poll(async () => Math.abs((await matrix(page, 'T6'))[8])).toBeLessThan(0.095)
+  // Check the transition on each animation frame. The condition clock
+  // advances at most 80 ms per draw, even on a software renderer.
+  await page.waitForFunction(
+    () => {
+      const t6 = window.__scholScene?.getObjectByName('study-T6')
+      return t6 && Math.abs(t6.matrixWorld.elements[8]) < 0.095
+    },
+    null,
+    { timeout: 120_000 },
+  )
   await button(page, 'Pause curve transition').click()
   await button(page, 'Model').click()
   await expect.poll(() => new URL(page.url()).searchParams.get('femurShare')).toBe('100')

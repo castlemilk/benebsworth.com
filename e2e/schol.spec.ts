@@ -1125,6 +1125,8 @@ test('every expression and movement study drives the shared scene without reload
 })
 
 test('choosing an expression from Motion reveals the face and returns to the paused walk', async ({ page }) => {
+  // Two camera fits and a cold facial mesh can exceed the default 30 s on SwiftShader.
+  test.setTimeout(150000)
   await page.goto('/schol/?movement=walking&time=0.42&preset=skeleton', { waitUntil: 'domcontentloaded' })
   await page.getByRole('tab', { name: 'Motion' }).click()
   await page.waitForFunction(() => window.__scholBody?.ready && window.__scholBody.getSource().id === 'walking')
@@ -1154,6 +1156,7 @@ test('choosing an expression from Motion reveals the face and returns to the pau
 })
 
 test('a close-up tracks the corner of the mouth through a smile and a wide jaw movement', async ({ page }) => {
+  test.setTimeout(150000)
   await page.goto('/schol/?mode=head&camera=front&expression=smile&time=0.5', { waitUntil: 'domcontentloaded' })
   await page.waitForFunction(
     () =>

@@ -515,6 +515,7 @@ async function checkCoverage(
 }
 
 test('a neck component exports the animated jaw fold during a walk', async ({ page }) => {
+  test.setTimeout(150000)
   await page.setViewportSize({ width: 1370, height: 877 })
   await page.goto(
     '/schol/?mode=head&camera=front&playing=0&expression=mouth-stretch&time=0.42&movement=walking&cycle=1',
@@ -578,6 +579,7 @@ test('a neck component exports the animated jaw fold during a walk', async ({ pa
 
 
 test('both nostrils stay shaded as the head turns during a smile', async ({ page }) => {
+  test.setTimeout(150000)
   await openFace(page, 'smile')
   for (const seconds of [0.8, 1.6]) {
     await page.evaluate((t) => window.__scholStore!.getState().setTimeSec(t), seconds)

@@ -1,0 +1,144 @@
+---
+title: "Bending paper never changes its curvature"
+date: "2026-12-17T00:00:00.000Z"
+description: "Bend a catenoid into a helicoid without stretching and the coordinate curves straighten into lines, yet Gaussian curvature stays locked at −sech⁴v."
+labels: mathematics,differential-geometry,minimal-surfaces,curvature
+draft: true
+release: false
+heroImage: /blog/bending-paper-never-changes-its-curvature/hero.webp
+takeaways:
+  - "The Bonnet family bends a catenoid (α = 0°) continuously into a helicoid (α = 90°) while keeping the first fundamental form E = G = cosh²v, F = 0 fixed."
+  - "Gaussian curvature stays locked at K = −sech⁴v (−1 at the waist, −0.4539 at v = 0.65, −0.0930 at v = 1.2) even when both coordinate curves through the waist become straight lines."
+  - "Every surface in the family is minimal (H = 0) with principal curvatures ±sech²v, while the principal directions turn by α/2 against the coordinate grid."
+  - "A 45° geodesic through the waist holds length L = 3.7205 with 3D integral drift below 10⁻¹², whereas 32-chord polygons drift by up to 2.65 × 10⁻⁴."
+---
+
+Slit a catenoid along one meridian and bend the sheet smoothly, without stretching, until it forms a right-handed helicoid. Follow the two coordinate curves crossing at the front of the waist: the circular throat of radius 1 and the curved catenary profile. At the end of the bend, both curves have straightened into Euclidean lines. The throat circle becomes the vertical screw axis, and the catenary becomes a horizontal spoke.
+
+A naive eye looking at two perpendicular straight lines on a surface predicts zero curvature where they meet. That prediction fails completely. At the waist of the helicoid, Gaussian curvature is still $K = -1$, identical to the tightest point of the catenoid's neck. Straightening the grid lines strips away their normal curvature, yet the sheet twists around them so the saddle stays equally deep along the $45^\circ$ diagonals.
+
+Assume familiarity with multivariable calculus, partial derivatives, and eigenvalues of symmetric $2\times 2$ matrices. Lengths use the catenoid throat radius $a = 1$, curvatures use $a^{-1}$, and Gaussian curvature uses $a^{-2}$. Holding the patch $u \in [-\pi, \pi]$, $v \in [-v_{\max}, v_{\max}]$ inextensible, we measure $(E, F, G)$, $K$, $\kappa_1, \kappa_2$, the principal-axis turn $\alpha/2$, and geodesic arc length $L$.
+
+## Bending without stretching
+
+The catenoid and helicoid are conjugate minimal surfaces linked by the Cauchy-Riemann equations $\partial_u \mathbf{r}_{\mathrm{hel}} = \partial_v \mathbf{r}_{\mathrm{cat}}$ and $\partial_v \mathbf{r}_{\mathrm{hel}} = -\partial_u \mathbf{r}_{\mathrm{cat}}$. Ossian Bonnet showed in 1853 that any trigonometric blend of a conjugate pair remains minimal and isometric to both endpoints.
+
+<Equation id="eqn:gauss-bonnet-saddle-1" number="1" caption="The Bonnet associate family from the catenoid (α = 0°) to the right-handed helicoid (α = 90°) for u in [−π, π] and v in [−v_max, v_max]." latex="\begin{aligned}\mathbf{r}_{\mathrm{cat}}(u,v) &= (\cosh v\cos u,\;\cosh v\sin u,\;v),\\ \mathbf{r}_{\mathrm{hel}}(u,v) &= (\sinh v\sin u,\;-\sinh v\cos u,\;u),\\ \mathbf{r}(u,v;\alpha) &= \cos\alpha\,\mathbf{r}_{\mathrm{cat}}(u,v)+\sin\alpha\,\mathbf{r}_{\mathrm{hel}}(u,v).\end{aligned}">
+
+$$
+\begin{aligned}
+\mathbf{r}_{\mathrm{cat}}(u,v) &= (\cosh v\cos u,\;\cosh v\sin u,\;v),\\
+\mathbf{r}_{\mathrm{hel}}(u,v) &= (\sinh v\sin u,\;-\sinh v\cos u,\;u),\\
+\mathbf{r}(u,v;\alpha) &= \cos\alpha\,\mathbf{r}_{\mathrm{cat}}(u,v)+\sin\alpha\,\mathbf{r}_{\mathrm{hel}}(u,v).
+\end{aligned}
+$$
+
+</Equation>
+
+Differentiate equation (1). Because of the Cauchy-Riemann pairing, the tangent basis $(\mathbf{r}_u, \mathbf{r}_v)$ at angle $\alpha$ is a pure planar rotation by $\alpha$ of the catenoid's tangent basis inside the same tangent plane. All dot products and cross products drop $\alpha$ at once.
+
+<Equation id="eqn:gauss-bonnet-saddle-2" number="2" caption="The first fundamental form and unit Gauss normal are strictly independent of α." latex="E = G = \cosh^2 v,\qquad F = 0,\qquad \mathbf{N}(u,v) = (\operatorname{sech} v\cos u,\;\operatorname{sech} v\sin u,\;-\tanh v)">
+
+$$
+E = G = \cosh^2 v,\qquad F = 0,\qquad \mathbf{N}(u,v) = (\operatorname{sech} v\cos u,\;\operatorname{sech} v\sin u,\;-\tanh v)
+$$
+
+</Equation>
+
+Every curve $(u(t), v(t))$ on the patch keeps line element $ds = \cosh v\,\sqrt{du^2 + dv^2}$. The waist $v = 0$ holds length $2\pi \approx 6.2832$, and the central meridian $u = 0$ holds length $2\sinh v_{\max}$ ($3.0189$ at $v_{\max} = 1.2$). Even the unit normal $\mathbf{N}(u,v)$ stays fixed in space as the sheet moves past it.
+
+![Mid-bend Bonnet surface at α = 45° and v_max = 1.2. The white waist opens from a circle into a half-spiral, the lime 45° geodesic climbs diagonally, and the amber and rose principal crosses sit 22.5° off the coordinate grid.](./mid-bend-bonnet.webp)
+
+<Callout type="thinking">
+A sheet of paper obeys the flat case $K = 0$. Roll it into a cylinder or cone and one principal curvature grows while the other stays $0$, keeping $K = 0$. Wrap it over a sphere ($K = +1/R^2$) and it must crease. The Bonnet family is the negatively curved counterpart: every point keeps its exact saddle curvature $K = -\operatorname{sech}^4 v$.
+</Callout>
+
+## Two straight lines, one sharp saddle
+
+Intrinsic distances never move, yet the second fundamental form shifts steadily. Dot the second derivatives of equation (1) with $\mathbf{N}(u,v)$ from equation (2): $e = -\cos\alpha$, $f = \sin\alpha$, and $g = \cos\alpha$. Dividing by $\cosh^2 v$ produces the shape operator $S(\alpha)$ in the orthonormal coordinate frame $(\hat{\mathbf{e}}_u, \hat{\mathbf{e}}_v)$.
+
+<Equation id="eqn:gauss-bonnet-saddle-3" number="3" caption="The Weingarten shape operator in the orthonormal tangent frame (e_u, e_v). Its trace vanishes and its determinant ignores α." latex="S(\alpha) = \operatorname{sech}^2 v \begin{pmatrix} -\cos\alpha & \sin\alpha \\ \sin\alpha & \cos\alpha \end{pmatrix},\qquad H = \tfrac{1}{2}\operatorname{tr} S = 0,\qquad K = \det S = -\operatorname{sech}^4 v">
+
+$$
+S(\alpha) = \operatorname{sech}^2 v \begin{pmatrix} -\cos\alpha & \sin\alpha \\ \sin\alpha & \cos\alpha \end{pmatrix},\qquad H = \tfrac{1}{2}\operatorname{tr} S = 0,\qquad K = \det S = -\operatorname{sech}^4 v
+$$
+
+</Equation>
+
+The diagonal entries are the coordinate normal curvatures $k_u = -\cos\alpha\,\operatorname{sech}^2 v$ and $k_v = +\cos\alpha\,\operatorname{sech}^2 v$. The off-diagonal entry $\tau_g = +\sin\alpha\,\operatorname{sech}^2 v$ is the geodesic torsion, measuring how rapidly the surface twists about a grid curve. Across the whole family, $K = k_u k_v - \tau_g^2 = -\operatorname{sech}^4 v$.
+
+At $\alpha = 90^\circ$ on the waist ($v = 0$), both normal curvatures drop to zero while twist climbs to $\tau_g = +1$. Diagonalise $S(\alpha)$ to locate the steepest upward and downward bending directions.
+
+<Equation id="eqn:gauss-bonnet-saddle-4" number="4" caption="Principal curvatures and unit principal directions in the (e_u, e_v) frame. The principal axes rotate by α/2 from the coordinate grid." latex="\begin{aligned}\kappa_1 &= +\operatorname{sech}^2 v, & \mathbf{w}_1 &= \sin\tfrac{\alpha}{2}\,\hat{\mathbf{e}}_u + \cos\tfrac{\alpha}{2}\,\hat{\mathbf{e}}_v,\\ \kappa_2 &= -\operatorname{sech}^2 v, & \mathbf{w}_2 &= \cos\tfrac{\alpha}{2}\,\hat{\mathbf{e}}_u - \sin\tfrac{\alpha}{2}\,\hat{\mathbf{e}}_v.\end{aligned}">
+
+$$
+\begin{aligned}
+\kappa_1 &= +\operatorname{sech}^2 v, & \mathbf{w}_1 &= \sin\tfrac{\alpha}{2}\,\hat{\mathbf{e}}_u + \cos\tfrac{\alpha}{2}\,\hat{\mathbf{e}}_v,\\
+\kappa_2 &= -\operatorname{sech}^2 v, & \mathbf{w}_2 &= \cos\tfrac{\alpha}{2}\,\hat{\mathbf{e}}_u - \sin\tfrac{\alpha}{2}\,\hat{\mathbf{e}}_v.
+\end{aligned}
+$$
+
+</Equation>
+
+On the catenoid ($\alpha = 0^\circ$), the principal directions align with the grid. At $\alpha = 45^\circ$, they have turned $22.5^\circ$. On the helicoid ($\alpha = 90^\circ$), they sit at exact $45^\circ$ diagonals between the straight vertical axis and the horizontal rulings, keeping full principal curvatures $\pm 1$ at the waist.
+
+![Pure helicoid at α = 90° and v_max = 1.2. Both the white waist axis and violet horizontal ruling are straight Euclidean lines, while every amber and rose principal cross sits on the 45° diagonals with K = −1 at the waist.](./helicoid-diagonals.webp)
+
+## Watch the axes turn in the Lab
+
+The Lab opens on **Mid-bend Bonnet (45°)** at **Waist (v = 0)** with $v_{\max} = 1.2$ and geodesic heading $\psi_0 = 45^\circ$. On entry, the readouts give $K = -1.0000$, $H = 0.0000$, principal curvatures $\pm 1.0000$ turned $22.5^\circ$, grid curvatures $k_u = -0.7071$, $k_v = +0.7071$ with twist $\tau_g = +0.7071$, and geodesic length $L = 3.7205$.
+
+Drag **Bonnet bending angle α** from $0^\circ$ (**Pure catenoid (0°)**) to $90^\circ$ (**Pure helicoid (90°)**). Both $K = -1.0000$ and $L = 3.7205$ stay fixed while $k_u, k_v$ fall from $\mp 1.0000$ to $0.0000$, twist climbs to $+1.0000$, and the amber and rose osculating saddle arcs rotate from $0.0^\circ$ through $22.5^\circ$ to $45.0^\circ$. Meanwhile the cyan normal arrow translates without turning in space.
+
+<SpatialLab slug="gauss-bonnet-saddle" />
+
+Click **Mid-flank** ($v = 0.65$, $K = -0.4539$, $\kappa = \pm 0.6737$) and **Upper rim** ($v = 1.20$, $K = -0.0930$, $\kappa = \pm 0.3050$), or press Play, to watch the osculating arcs flatten as the probe climbs toward the rim. Switch to **Waist circle to axis (ψ₀ = 0°)** to see the waist curve itself hold length $2\pi = 6.2832$ as it unwinds into the straight vertical axis.
+
+<PullQuote>
+Straighten both coordinate curves into Euclidean lines and the saddle does not vanish. Its curvature simply rotates 45 degrees into the diagonals.
+</PullQuote>
+
+## Why the intrinsic metric alone decides K
+
+Gauss proved in 1827 that the cancellation of $\alpha$ in equation (3) is no accident. His Theorema Egregium shows that $K$ depends strictly on $(E, F, G)$ and their coordinate derivatives, never on the ambient embedding. For an isothermal metric $ds^2 = \lambda(u,v)\,(du^2 + dv^2)$, Gauss's formula simplifies to a single Laplacian of $\ln\lambda$. Putting $\lambda = \cosh^2 v$ recovers $K$ without ever touching $\mathbf{N}$ or $\mathrm{II}$.
+
+<Equation id="eqn:gauss-bonnet-saddle-5" number="5" caption="Gauss's intrinsic curvature formula in isothermal coordinates recovers K = −sech⁴v solely from λ = cosh²v." latex="K = -\frac{1}{2\lambda}\left(\frac{\partial^2}{\partial u^2}+\frac{\partial^2}{\partial v^2}\right)\ln\lambda = -\frac{1}{\cosh^2 v}\frac{d^2}{dv^2}(\ln\cosh v) = -\operatorname{sech}^4 v">
+
+$$
+K = -\frac{1}{2\lambda}\left(\frac{\partial^2}{\partial u^2}+\frac{\partial^2}{\partial v^2}\right)\ln\lambda = -\frac{1}{\cosh^2 v}\frac{d^2}{dv^2}(\ln\cosh v) = -\operatorname{sech}^4 v
+$$
+
+</Equation>
+
+The fourth power drops sharply off the waist: $K = -0.25$ at $v = \operatorname{arsinh}(1) \approx 0.8814$, $-0.1764$ at $v = 1.0$, and $-0.0467$ at $v = 1.4$. Our model tests also evaluate Brioschi's general determinant formula from finite-difference $(E, F, G)$ alone and recover $-\operatorname{sech}^4 v$ to seven decimals across every $\alpha$.
+
+## Geodesics keep their length and test the mesh
+
+Since the Christoffel symbols depend only on $(E, F, G)$, the geodesic equations $\ddot{u} + 2\tanh(v)\,\dot{u}\dot{v} = 0$ and $\ddot{v} + \tanh(v)\,(\dot{v}^2 - \dot{u}^2) = 0$ are independent of $\alpha$, conserving Clairaut's invariant $c = \cosh^2(v)\,\dot{u} = \cos\psi_0$. The Lab integrates this system with fourth-order Runge-Kutta (RK4) to the patch boundary, holding unit speed and $c$ within $10^{-12}$.
+
+In $\mathbb{R}^3$, geodesic curvature stays zero ($\kappa_g = 0$) while normal curvature changes as $\kappa_n = -\operatorname{sech}^2 v\,\cos(\alpha + 2\psi)$. For $\psi_0 = 45^\circ$ ($L = 3.7205$), $\kappa_n$ at the waist grows from $0.0000$ on the catenoid to $+0.7071$ at $45^\circ$ and $+1.0000$ on the helicoid.
+
+![Linked plate at α = 45°, v_max = 1.2, and Mid-flank probe v = 0.65. Top: ±sech²v and K = −sech⁴v, marking K = −0.454 and κ = ±0.674. Bottom: arc-length error across α from 0° to 90°, comparing 32 chords (1.9 × 10⁻⁴), 256 chords (3.0 × 10⁻⁶), and 3D speed quadrature (≤ 10⁻¹²).](./curvature-and-conservation.svg)
+
+That shifting space curvature exposes a neat numerical trap in the plate's lower panel. Summing 32 Euclidean chords shortens curved arcs by $O(\kappa_n^2 h^2)$, so for $\psi_0 = 45^\circ$ the 32-chord error rises from $2.00 \times 10^{-5}$ at $\alpha = 0^\circ$ to $2.65 \times 10^{-4}$ at $\alpha = 90^\circ$. Refining to 256 chords ($8\times$ finer) cuts the error by 64 ($2.98 \times 10^{-6}$ at $45^\circ$). Choose **Waist circle to axis (ψ₀ = 0°)** and the trend reverses: 32-chord error starts at $1.61 \times 10^{-3}$ on the circular neck and plunges to machine precision once the waist straightens into the helicoid axis. Integrating the 3D speed $\|\dot{\mathbf{r}}(s;\alpha)\|$ by Simpson's rule removes polygonal corner-cutting and confirms exact length conservation across all $\alpha$ to below $10^{-12}$ (drift $1.19 \times 10^{-16}$).
+
+<Callout type="info">
+Sign conventions. Equation (2) uses the outward normal on the catenoid, so the circular waist curves opposite $\mathbf{N}$ ($k_u = -1$) and the catenary curves with $\mathbf{N}$ ($k_v = +1$). With $\mathbf{r}_{\mathrm{hel}} = (\sinh v\sin u, -\sinh v\cos u, u)$, increasing $u$ climbs $+z$ anticlockwise as a right-handed helicoid. The Lab maps model coordinates into 3D via a proper rotation ($\det = +1$).
+</Callout>
+
+## What the model leaves out
+
+First, this is a local isometry of a cut patch, not a global deformation of a closed tube. A complete catenoid is topologically a cylinder while a helicoid is simply connected, so we slit the sheet along $u = \pm\pi$. Bending beyond $\alpha = 90^\circ$ inverts the catenoid by $180^\circ$, and wider $u$-ranges self-intersect at intermediate angles.
+
+Second, minimality ($H = 0$) does not guarantee soap-film stability. A soap film between coaxial rings of radius $\cosh v_{\max}$ snaps to two flat Goldschmidt discs past the root of $v\tanh v = 1$ ($v_{\max} \approx 1.1997$, right beside our default $1.2$). The Lab ignores surface tension and Plateau stability.
+
+Third, the amber and rose arcs at the probe are circular osculating sections of curvature $\pm\operatorname{sech}^2 v$ in the normal planes spanned by $(\mathbf{w}_1, \mathbf{N})$ and $(\mathbf{w}_2, \mathbf{N})$, matching the surface to second order rather than tracing global lines of curvature.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/gauss-bonnet-saddle/)
+- Carl Friedrich Gauss, *Disquisitiones generales circa superficies curvas* (1827): the memoir defining Gaussian curvature and proving Theorema Egregium.
+- Ossian Bonnet, "Note sur la théorie générale des surfaces", *Comptes rendus de l'Académie des sciences* 37 (1853): the isometric family linking conjugate minimal surfaces.
+- Manfredo P. do Carmo, *Differential Geometry of Curves and Surfaces* (1976): chapters 3 and 4 cover the Gauss map, shape operator, Brioschi's formula, and Clairaut's relation.
+- Tristan Needham, *Visual Differential Geometry and Forms* (2021): geometric proofs of Theorema Egregium, minimal saddles, and intrinsic curvature.
+- Ulrich Dierkes, Stefan Hildebrandt, and Friedrich Sauvigny, *Minimal Surfaces* (2010): conjugate minimal surfaces, Weierstrass representation, and catenoid stability.

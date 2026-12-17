@@ -1,0 +1,13 @@
+## Flatten a weight update onto a subspace
+
+A full $3 \times 3$ weight update $\Delta W$ maps the grey unit sphere $S^2$ onto a sky-blue ellipsoid with semi-axes $\sigma_k = k^{-\alpha}$. Factoring $\Delta W$ into a rank-$r$ LoRA product $B A$ projects that shell onto the glowing violet subspace: a line for rank $1$, a flat disc for rank $2$, or the full shell for rank $3$.
+
+The Lab opens on **Task update (α = 1.1, r = 8)** at **Equal-mix RMS probe**. Cyan arrows mark retained singular axes, and the amber arrow marks the discarded axis $\sigma_3 = 0.299$. Each orbiting sample drops a perpendicular rose residual onto the disc, with probe residual $0.172$ and $93.2\%$ 3D energy. Scrub to **Worst-case input v₃ (σ₃ gap)** to hit $0.299$ directly. Choose **Rank 1 (line)** at **Input along v₂ (rank-1 gap)** to measure $\sigma_2 = 0.467$ and Frobenius error $0.554$.
+
+Choose **Steep narrow task (α = 2.0, r = 2)** to flatten the ellipsoid tightly into the subspace. Switch to **Flat spectrum failure (α = 0.3, r = 8)** to swell the shell nearly to a sphere and stretch the gap to $0.719$.
+
+## What the plate shows
+
+The plate scales $\sigma_k = k^{-\alpha}$ to a $4096 \times 4096$ transformer layer across all $4{,}096$ modes. A log-log scree curve splits kept violet modes from the rose tail above cumulative Frobenius energy $E(r)$. At $\alpha = 1.1$, rank $8$ trains $65{,}536$ weights ($0.391\%$, $256\times$ fewer than $16.78\text{M}$) and captures $95.72\%$ of energy, clearing $95\%$ at $r_{95} = 7$. At $\alpha = 0.3$, rank $8$ captures $5.81\%$, and reaching $95\%$ demands $r_{95} = 3{,}617$.
+
+This model assumes a pure power-law spectrum and isotropic inputs. It omits noise bulks, activation covariance and gradient-descent dynamics. Sources: Eckart and Young (1936), Mirsky (1960) and Hu et al. (2021).

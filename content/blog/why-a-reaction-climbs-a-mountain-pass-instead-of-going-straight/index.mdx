@@ -1,0 +1,147 @@
+---
+title: "Why a reaction climbs a mountain pass instead of going straight"
+date: "2026-12-17T00:00:00.000Z"
+description: "An exchange reaction avoids breaking a 4.75 eV bond by crossing a 0.422 eV saddle pass where old and new bonds share one electron pair."
+labels: chemistry,chemical-kinetics,reaction-dynamics,transition-state-theory
+draft: true
+release: false
+heroImage: /blog/why-a-reaction-climbs-a-mountain-pass-instead-of-going-straight/hero.webp
+takeaways:
+  - "Breaking H-H first costs 4.75 eV (300 K Eyring rate 1.00×10^-67 s^-1), whereas the concerted LEPS pass costs 0.422 eV (8.9% of D_e) and runs 10^72.7 times faster."
+  - "The collinear H3 saddle at (0.931, 0.931) A has zero gradient, one negative eigenvalue (-5.06 eV/A^2, 2025i cm^-1) along the reaction axis, and one positive symmetric stretch (+16.55 eV/A^2, 2113 cm^-1)."
+  - "Wilson G-matrix RK4 trajectories rebound below 0.422 eV, cross at 18.3 fs for 0.55 eV (0.002 eV product vibration), and lock 0.351 eV into vibration at 1.00 eV via corner-cutting."
+  - "On an endothermic late barrier (E_a = 0.723 eV), 0.85 eV pure translation rebounds off the repulsive wall, whereas 0.55 eV translation plus 0.35 eV reactant vibration crosses cleanly."
+---
+
+To swap one hydrogen atom for another in $\mathrm{H} + \mathrm{H}_2 \to \mathrm{H}_2 + \mathrm{H}$, a naive estimate breaks the existing $\mathrm{H}-\mathrm{H}$ bond first and lets the new pair recombine. That direct route climbs onto the three-atom dissociation plateau at $D_e = 4.75\text{ eV}$ ($109.5\text{ kcal/mol}$). Evaluated in the Eyring thermal rate $(k_B T / h)\exp(-D_e / k_B T)$ at $300\text{ K}$, that barrier yields $1.00 \times 10^{-67}\text{ s}^{-1}$, over $10^{50}$ ages of the universe per swap.
+
+Real exchange reactions never pay full dissociation price. The incoming atom forms a partial bond while the old bond stretches by only $0.19\text{ \AA}$. On the collinear London-Eyring-Polanyi-Sato (LEPS) surface, that concerted route climbs a mountain pass $0.422\text{ eV}$ high ($9.73\text{ kcal/mol}$, $8.9\%$ of $D_e$), lifting the $300\text{ K}$ Eyring rate to $5.10 \times 10^5\text{ s}^{-1}$, a speedup of $10^{72.7}$.
+
+Assume familiarity with multivariable calculus, Lagrangian mechanics, and Morse bond curves. Throughout, atoms $\mathrm{A}$, $\mathrm{B}$, and $\mathrm{C}$ stay collinear ($\angle \mathrm{ABC} = 180^\circ$) on one electronic surface with mass $m_{\mathrm{H}} = 1.007825\text{ u}$ and $\mathrm{H}_2$ Morse parameters $D_e = 4.75\text{ eV}$, $r_e = 0.741\text{ \AA}$, and $\beta = 1.94\text{ \AA}^{-1}$. Zero energy sits at the reactant minimum $\mathrm{A} + \mathrm{BC}(r_{e,\mathrm{BC}})$. Our observables are the saddle coordinates $(r_{\mathrm{AB}}^\ddagger, r_{\mathrm{BC}}^\ddagger)$, barrier $E_a$, Wilson $\mathbf{G}\mathbf{F}$ wavenumbers, trajectory outcome, and Eyring rate $k(T)$.
+
+## Two Morse valleys and a Sato pass
+
+A collinear triatomic has two bond lengths, $r_1 = r_{\mathrm{AB}}$ and $r_2 = r_{\mathrm{BC}}$, with $r_3 = r_{\mathrm{AC}} = r_1 + r_2$. Each pair $i \in \{1, 2, 3\}$ carries a bonding Morse singlet curve $E_{S,i}(r_i)$ and a repulsive anti-Morse triplet curve $E_{T,i}(r_i)$, weighted by a Sato overlap parameter $S_i$ into pair Coulomb ($q_i$) and exchange ($j_i$) terms.
+
+<Equation id="eqn:arrhenius-saddle-pes-1" number="1" caption="Morse singlet curve, anti-Morse triplet curve, and Sato splitting into pair Coulomb and exchange terms, with x_i = exp(-beta_i (r_i - r_{e,i}))." latex="\begin{aligned} E_{S,i}(r_i) &= D_i\bigl(x_i^2 - 2x_i\bigr), \qquad E_{T,i}(r_i) = \tfrac{1}{2}D_i\bigl(x_i^2 + 2x_i\bigr), \\ q_i &= \tfrac{1}{2}\Bigl(E_{S,i} + \frac{1 - S_i}{1 + S_i}E_{T,i}\Bigr), \qquad j_i = \tfrac{1}{2}\Bigl(E_{S,i} - \frac{1 - S_i}{1 + S_i}E_{T,i}\Bigr) \end{aligned}">
+
+$$
+\begin{aligned}
+E_{S,i}(r_i) &= D_i\bigl(x_i^2 - 2x_i\bigr), \qquad E_{T,i}(r_i) = \tfrac{1}{2}D_i\bigl(x_i^2 + 2x_i\bigr), \\
+q_i &= \tfrac{1}{2}\Bigl(E_{S,i} + \frac{1 - S_i}{1 + S_i}E_{T,i}\Bigr), \qquad j_i = \tfrac{1}{2}\Bigl(E_{S,i} - \frac{1 - S_i}{1 + S_i}E_{T,i}\Bigr)
+\end{aligned}
+$$
+
+</Equation>
+
+London's valence-bond eigenvalue combines the three pairs into one smooth ground surface. Adding $D_2$ places the reactant floor at zero.
+
+<Equation id="eqn:arrhenius-saddle-pes-2" number="2" caption="Collinear extended LEPS potential energy surface relative to the reactant valley minimum." latex="V(r_1, r_2) = q_1 + q_2 + q_3 - \sqrt{\tfrac{1}{2}\Bigl[(j_1 - j_2)^2 + (j_2 - j_3)^2 + (j_3 - j_1)^2\Bigr]} + D_2">
+
+$$
+V(r_1, r_2) = q_1 + q_2 + q_3 - \sqrt{\tfrac{1}{2}\Bigl[(j_1 - j_2)^2 + (j_2 - j_3)^2 + (j_3 - j_1)^2\Bigr]} + D_2
+$$
+
+</Equation>
+
+Check the three asymptotes of equation (2). As $r_1 \to \infty$, $q_1, j_1, q_3, j_3$ vanish and $j_2 < 0$, leaving $q_2 + j_2 = E_{S,2}(r_2)$, the exact $\mathrm{BC}$ valley at minimum $0$. As $r_2 \to \infty$, we recover the $\mathrm{AB}$ product valley at $\Delta E = D_2 - D_1$. Sending both $r_1$ and $r_2$ to infinity climbs onto the flat dissociation plateau at $D_2 = 4.75\text{ eV}$.
+
+![Perspective 3D view of the symmetric H + H2 LEPS potential surface clipped at 2.15 eV, showing reactant and product valleys, the amber minimum-energy path through the rose saddle beacon at (0.931, 0.931) A, and the cyan 0.55 eV trajectory crossing into products.](./symmetric-saddle-pass.webp)
+
+Setting $S_1 = S_2 = S_3 = 0.135$ gives symmetric $\mathrm{H} + \mathrm{H}_2$ a pass height $E_a = 0.4220\text{ eV}$ ($9.73\text{ kcal/mol}$, $8.88\%$ of $D_e$) at $r_1^\ddagger = r_2^\ddagger = 0.9307\text{ \AA}$, close to the ab initio LSTH benchmark ($0.417\text{ eV}$ at $0.930\text{ \AA}$). Clipping the 3D surface at $2.15\text{ eV}$ removes the steep inner wall and high dissociation plateau so both valleys stay open.
+
+## One negative eigenvalue defines the pass
+
+A transition state is a first-order saddle where $\nabla V(r_1^\ddagger, r_2^\ddagger) = \mathbf{0}$ and the Hessian $\mathbf{F} = \nabla^2 V$ has one negative eigenvalue and one positive eigenvalue. Moving along the unstable eigenvector descends into reactants on one side and products on the other. Moving orthogonally climbs the canyon walls on both sides.
+
+Because atom $\mathrm{B}$ belongs to both bonds, kinetic energy couples $\dot{r}_1$ and $\dot{r}_2$. Eliminating centre-of-mass translation leaves the constant collinear Wilson $\mathbf{G}$-matrix, which diagonalises saddle curvatures into mass-weighted normal modes.
+
+<Equation id="eqn:arrhenius-saddle-pes-3" number="3" caption="Collinear Wilson G-matrix and saddle normal-mode eigenvalue problem." latex="\mathbf{G} = \begin{pmatrix} m_A^{-1} + m_B^{-1} & -m_B^{-1} \\ -m_B^{-1} & m_B^{-1} + m_C^{-1} \end{pmatrix}, \qquad \mathbf{G}\mathbf{F}\,\mathbf{v}_k = \omega_k^2\,\mathbf{v}_k">
+
+$$
+\mathbf{G} = \begin{pmatrix} m_A^{-1} + m_B^{-1} & -m_B^{-1} \\ -m_B^{-1} & m_B^{-1} + m_C^{-1} \end{pmatrix}, \qquad \mathbf{G}\mathbf{F}\,\mathbf{v}_k = \omega_k^2\,\mathbf{v}_k
+$$
+
+</Equation>
+
+Newton iteration on the analytical gradient converges $\mathrm{H}_3^\ddagger$ to $|\nabla V| < 10^{-14}\text{ eV/\AA}$. Its geometric Hessian eigenvalues are $\lambda_- = -5.06\text{ eV/\AA}^2$ along $(-1, +1)/\sqrt{2}$ and $\lambda_+ = +16.55\text{ eV/\AA}^2$ along $(+1, +1)/\sqrt{2}$. Equation (3) turns those curvatures into an imaginary reaction wavenumber $\tilde{\nu}^\ddagger = 2025i\text{ cm}^{-1}$ and a real symmetric stretch $\tilde{\nu}_s^\ddagger = 2113\text{ cm}^{-1}$, under half the $4393\text{ cm}^{-1}$ frequency of free $\mathrm{H}_2$ because both stretched bonds are softer at the pass.
+
+<Callout type="thinking">
+Why does naive steepest-descent Euler wobble down a reaction valley? Transverse wall curvature ($\approx 36\text{ eV/\AA}^2$) is thousands of times stiffer than the valley slope. The Lab traces the amber minimum-energy path with the Gonzalez-Schlegel constrained-circle method, staying centred in both valleys to $10^{-9}\text{ \AA}$.
+</Callout>
+
+## Classical collisions, bounces and the bobsled effect
+
+Real atoms carry inertia through $\mathbf{G}$ instead of crawling along the static valley floor. Because $\mathbf{G}$ is constant, the exact collinear equations of motion stay compact.
+
+<Equation id="eqn:arrhenius-saddle-pes-4" number="4" caption="Exact collinear Newtonian dynamics in internal bond coordinates and conserved total energy." latex="\ddot{\mathbf{r}} = -\mathbf{G}\,\nabla V(\mathbf{r}), \qquad E_{\mathrm{tot}} = \tfrac{1}{2}\dot{\mathbf{r}}^{\mathsf{T}}\mathbf{G}^{-1}\dot{\mathbf{r}} + V(\mathbf{r}) = E_{\mathrm{col}} + E_{\mathrm{vib}}">
+
+$$
+\ddot{\mathbf{r}} = -\mathbf{G}\,\nabla V(\mathbf{r}), \qquad E_{\mathrm{tot}} = \tfrac{1}{2}\dot{\mathbf{r}}^{\mathsf{T}}\mathbf{G}^{-1}\dot{\mathbf{r}} + V(\mathbf{r}) = E_{\mathrm{col}} + E_{\mathrm{vib}}
+$$
+
+</Equation>
+
+The Lab integrates equation (4) by fourth-order Runge-Kutta ($dt = 0.05\text{ fs}$), conserving $E_{\mathrm{tot}}$ to better than $10^{-7}\text{ eV}$. Open **Symmetric H + H₂ pass** ($E_{\mathrm{col}} = 0.55\text{ eV}$, $E_{\mathrm{vib}} = 0$) at **Mid-collision** ($24.0\text{ fs}$). The readout reports a crossing at $18.3\text{ fs}$ with $+0.128\text{ eV}$ excess over $E_a$, bond lengths $(0.75, 1.31)\text{ \AA}$, potential $0.217\text{ eV}$, and only $0.002\text{ eV}$ product vibration. Scrub to **Over the pass** ($18.2\text{ fs}$) to see all three atoms stretched together at $(0.88, 0.87)\text{ \AA}$, then press play to watch atom $\mathrm{C}$ exit right.
+
+<SpatialLab slug="arrhenius-saddle-pes" />
+
+Drag **Collision energy E_col** to $1.00\text{ eV}$ at **Mid-collision**. Crossing accelerates from $18.3\text{ fs}$ to $12.4\text{ fs}$, excess energy rises to $+0.578\text{ eV}$, and product vibration jumps from $0.002\text{ eV}$ to $0.351\text{ eV}$. Fast trajectories cannot hug the tight bend: inertia flings them up the outer exit wall (the bobsled effect), turning translational excess into product bond ringing.
+
+![Perspective 3D view of the sub-barrier bounce at 0.30 eV on symmetric H + H2, showing the cyan trajectory stalling short of the 0.422 eV saddle and rebounding down the reactant canyon while atom A retreats from intact BC.](./sub-barrier-bounce.webp)
+
+Select **Sub-barrier bounce** ($E_{\mathrm{col}} = 0.30\text{ eV}$, $0.122\text{ eV}$ below $E_a$). The trajectory climbs to $r_{\mathrm{AB}} = 1.16\text{ \AA}$ ($V = 0.299\text{ eV}$), stalls at $23.7\text{ fs}$, and rolls straight back out the reactant canyon while the white inset shows $\mathrm{B}-\mathrm{C}$ still intact.
+
+<PullQuote>
+Clearing the energy threshold suffices on a symmetric pass, yet rushing far above it flings the trajectory up the exit wall and leaves the product molecule ringing.
+</PullQuote>
+
+## Early passes, late passes and Polanyi's rule
+
+Raising product bond strength to $D_{\mathrm{AB}} = 5.35\text{ eV}$ ($\Delta E = -0.60\text{ eV}$) shifts the saddle into the entrance valley. Choose **Exothermic early pass**: $E_a$ falls to $0.201\text{ eV}$ ($4.2\%$ of $D_e$) at $(1.085, 0.831)\text{ \AA}$, a reactant-like transition state matching Hammond's postulate. At $0.55\text{ eV}$, the trajectory crosses at $14.5\text{ fs}$ and drops into the deep product valley with $0.345\text{ eV}$ in product vibration.
+
+Weakening the product bond to $D_{\mathrm{AB}} = 4.25\text{ eV}$ ($\Delta E = +0.50\text{ eV}$) pushes the saddle into the exit valley at $(0.857, 1.041)\text{ \AA}$ with $E_a = 0.723\text{ eV}$ ($16.67\text{ kcal/mol}$). Now test an energy-only failure. Switch **Surface asymmetry** to **Endothermic · late**, hold **Reactant bond vibration E_vib** at $0\text{ eV}$, and raise **Collision energy E_col** to $0.85\text{ eV}$ ($+0.127\text{ eV}$ above $E_a$). The readout still reports **Non-reactive bounce**, turning at $16.0\text{ fs}$: pure translational momentum slams into the inner repulsive cliff instead of turning the corner into the late exit pass.
+
+Select **Vibration climbs late pass** ($E_{\mathrm{col}} = 0.55\text{ eV}$, $E_{\mathrm{vib}} = 0.35\text{ eV}$, phase $0^\circ$, total $0.90\text{ eV}$). Vibrating $\mathrm{BC}$ injects momentum along the exit channel, guiding the trajectory cleanly over the pass at $17.4\text{ fs}$. Rotating **Initial vibration phase** to $90^\circ$ at the same energy arrives compressed at the corner and rebounds. This contrast between translation on early barriers and vibration on late barriers is Polanyi's rule, produced directly by RK4 mechanics.
+
+<Callout type="info">
+Sign convention. Potential energy $V$ is zero at the classical reactant minimum $\mathrm{A} + \mathrm{BC}(r_{e,\mathrm{BC}})$. Exothermic product valleys lie at negative $\Delta E = D_{\mathrm{BC}} - D_{\mathrm{AB}}$ and endothermic valleys lie positive.
+</Callout>
+
+## From one pass to thermal rates
+
+Averaging over thermal energies gives the classical Eyring rate constant: the universal attempt frequency $k_B T / h$ ($6.25 \times 10^{12}\text{ s}^{-1}$ at $300\text{ K}$) times the Boltzmann pass factor.
+
+<Equation id="eqn:arrhenius-saddle-pes-5" number="5" caption="Classical Eyring rate across barrier E_a and its logarithmic speedup over breaking the bond first at D_e." latex="k(T) = \frac{k_B T}{h}\exp\!\left(-\frac{E_a}{k_B T}\right), \qquad \log_{10}\!\frac{k_{\mathrm{pass}}(T)}{k_{\mathrm{dissoc}}(T)} = \frac{D_e - E_a}{k_B T \ln 10}">
+
+$$
+k(T) = \frac{k_B T}{h}\exp\!\left(-\frac{E_a}{k_B T}\right), \qquad \log_{10}\!\frac{k_{\mathrm{pass}}(T)}{k_{\mathrm{dissoc}}(T)} = \frac{D_e - E_a}{k_B T \ln 10}
+$$
+
+</Equation>
+
+The linked plate pairs all three diagnostics. On the left, the 2D contour map places the $4.75\text{ eV}$ dissociation plateau in the upper-right corner while the dashed $V = E_a$ separatrix pinches through the rose saddle cross. Upper right plots $V(s)$ on the same scale as $D_e = 4.75\text{ eV}$, visually dwarfing the $0.422\text{ eV}$ pass.
+
+![Linked paper plate for symmetric H + H2 at 0.55 eV. Left: 2D LEPS contours, MEP, saddle cross at (0.931, 0.931) A, and reactive trajectory. Upper right: V(s) profile compared with bond dissociation D_e = 4.75 eV. Lower right: Arrhenius log10 k(T) versus 1000/T showing the 10^73 speedup at 300 K.](./pes-contour-eyring-plate.svg)
+
+Lower right plots $\log_{10} k(T)$ against $1000/T$ from $2000\text{ K}$ to $300\text{ K}$. Direct dissociation drops to $-67.0$ at $300\text{ K}$, while the pass finishes at $+5.7$ ($5.10 \times 10^5\text{ s}^{-1}$). Even at $1000\text{ K}$, the saddle wins by $10^{21.8}$. On the endothermic late barrier ($E_a = 0.723\text{ eV}$), $k(300\text{ K})$ drops to $4.5\text{ s}^{-1}$, still $10^{67.7}$ times faster than full atomisation.
+
+<Callout type="warning">
+Equation (5) sets transmission coefficient $\kappa = 1$ and omits vibrational partition-function ratios and zero-point shifts. It isolates the exponential contrast between $E_a$ and $D_e$ rather than absolute bimolecular rate constants.
+</Callout>
+
+## What the model leaves out
+
+Four physical effects sit outside this collinear classical Lab. Real 3D collisions hit at arbitrary angles, adding two degenerate bending modes at linear $\mathrm{H}_3^\ddagger$ (near $900\text{ cm}^{-1}$) and steric opacity away from $180^\circ$. Quantum nuclei also carry zero-point energy: free $\mathrm{H}_2$ holds $0.272\text{ eV}$ ($\frac{1}{2} h c \times 4393\text{ cm}^{-1}$), while the saddle's symmetric stretch holds $0.131\text{ eV}$ plus bending zero-point energy.
+
+Light hydrogen nuclei also tunnel straight through the thin $2025i\text{ cm}^{-1}$ pass below $0.422\text{ eV}$, raising low-temperature rates above classical transition-state theory. Finally, LEPS is a semi-empirical valence-bond model tuned with one Sato parameter $S$, whereas quantitative scattering uses ab initio surfaces such as LSTH or BKMP2 and multi-state dynamics near conical intersections.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/arrhenius-saddle-pes/)
+
+- Henry Eyring and Michael Polanyi, "Über einfache Gasreaktionen", *Zeitschrift für Physikalische Chemie B* 12 (1931), 279 to 311: original valence-bond surface for $\mathrm{H} + \mathrm{H}_2$.
+- Shin Sato, "On a new method of drawing the potential energy surface", *Journal of Chemical Physics* 23 (1955), 592 to 593 and 2465 to 2469: anti-Morse triplet curve and overlap parameter $S$.
+- John Polanyi, "Some concepts in reaction dynamics", *Accounts of Chemical Research* 5 (1972), 161 to 168: early versus late barriers and energy disposal rules.
+- Carlos Gonzalez and Bernhard Schlegel, "An improved algorithm for reaction path following", *Journal of Chemical Physics* 90 (1989), 2154 to 2161: constrained-sphere reaction-path algorithm.
+- Raphael Levine, *Molecular Reaction Dynamics* (Cambridge University Press, 2005): chapters 5 and 6 on LEPS surfaces, skewed coordinates, trajectories, and transition-state theory.

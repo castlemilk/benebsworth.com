@@ -1,0 +1,135 @@
+---
+title: "How one backward alpha particle shrank the atom"
+date: "2026-12-17T00:00:00.000Z"
+description: "One alpha particle rebounding from gold foil killed the diffuse atom, because exact Coulomb hyperbolas turn past 90 degrees only inside half a closest-approach radius."
+labels: physics,classical-mechanics,scattering-theory,nuclear-physics
+draft: true
+release: false
+heroImage: /blog/how-one-backward-alpha-particle-shrank-the-atom/hero.webp
+takeaways:
+  - "For a 5.5 MeV alpha particle on gold (Z = 79), the closest head-on approach is d₀ = 41.37 fm, more than three thousand times smaller than an atomic radius."
+  - "Every orbit at fixed energy is a repulsive hyperbola of semi-major axis d₀/2 with b = (d₀/2) cot(θ/2), eccentricity e = csc(θ/2), and periapsis r_min = (d₀/2)(1 + e)."
+  - "Backscattering past 90° occurs strictly inside b < d₀/2 = 20.68 fm, giving a total backscatter cross-section of π(d₀/2)² = 13.44 barns."
+  - "Because the 1/r² force yields |dθ/db| proportional to 1/b² at large b, the cross-section (d₀/4)² csc⁴(θ/2) drops by 17,331 times from 10° to 180°."
+---
+
+Aim a beam of $5.5\text{ MeV}$ alpha particles at gold foil roughly a thousand atoms thick. Under Thomson's diffuse plum-pudding atom, gold's positive charge spreads smoothly across a sphere of radius $R_{\mathrm{atom}} \approx 1.4 \times 10^5\text{ fm}$, so each atomic crossing delivers a tiny deflection of at most a few hundredths of a degree. Across a thousand layers those random kicks add in quadrature to a Gaussian fan roughly $1°$ wide. That model makes a stark prediction: the chance of any alpha particle turning back past $90°$ is roughly $\exp(-(90/1)^2) \approx 10^{-3500}$, effectively zero over the age of the universe.
+
+In 1909 Hans Geiger and Ernest Marsden placed a zinc-sulphide screen on the entrance side of thin gold foil and saw roughly one alpha particle in 8,000 bounce straight back past $90°$. Ernest Rutherford compared the result to firing a fifteen-inch shell at tissue paper and having it rebound at the gunner. Reversing a $5.5\text{ MeV}$ projectile in a single electrostatic encounter forces gold's entire $+79e$ charge inside a core tens of femtometres across, shrinking the positively charged centre of the atom by more than three orders of magnitude in radius.
+
+Assume familiarity with Newtonian central-force motion, conservation of energy and angular momentum, and solid angle. Throughout, the projectile is an alpha particle ($z = 2$), the target is a gold nucleus ($Z = 79$) held fixed at the origin, lengths are in femtometres ($1\text{ fm} = 10^{-15}\text{ m}$), and cross-sections use barns ($1\text{ b} = 100\text{ fm}^2 = 10^{-28}\text{ m}^2$). The observable is the differential cross-section $d\sigma/d\Omega$ as a function of deflection angle $\theta$ and kinetic energy $E$.
+
+## The closest approach sets the scale
+
+Start with a head-on encounter, where impact parameter $b = 0$ and angular momentum vanishes. As the alpha particle climbs the repulsive Coulomb potential $V(r) = zZe^2/(4\pi\varepsilon_0 r)$, its kinetic energy converts completely into electrostatic potential energy at the turnaround radius $d_0$. Setting $E = V(d_0)$ fixes the single length scale governing every orbit at that energy.
+
+<Equation id="eqn:rutherford-scattering-1" number="1" caption="Closest head-on approach d₀ for an alpha particle of charge ze and kinetic energy E striking a fixed nucleus of charge Ze. Putting z = 2 gives the alpha form with 2πε₀." latex="d_0 = \frac{z Z e^2}{4\pi\varepsilon_0 E} = \frac{Z e^2}{2\pi\varepsilon_0 E}\quad (z=2)">
+
+$$
+d_0 = \frac{z Z e^2}{4\pi\varepsilon_0 E} = \frac{Z e^2}{2\pi\varepsilon_0 E}\quad (z=2)
+$$
+
+</Equation>
+
+With $e^2/(4\pi\varepsilon_0) = 1.440\text{ MeV}\cdot\text{fm}$ and $zZ = 158$, a $5.5\text{ MeV}$ alpha particle aimed at gold turns around at $d_0 = 227.51/5.5 = 41.37\text{ fm}$. That turning point sits more than 3,400 times inside the $1.44 \times 10^5\text{ fm}$ atomic radius. Spread gold's charge over the full atom and its surface potential drops to $1.6\text{ keV}$, powerless to reverse a $5.5\text{ MeV}$ projectile.
+
+Because $d_0$ scales as $1/E$, faster particles probe closer to the nucleus. At $3.0\text{ MeV}$ the head-on distance expands to $75.84\text{ fm}$. At $12.0\text{ MeV}$ it shrinks fourfold to $18.96\text{ fm}$, still well outside the $9\text{ fm}$ nuclear touching radius.
+
+## Every orbit is a repulsive hyperbola
+
+Shift the incoming ray sideways by impact parameter $b > 0$ along $+x$ at height $y = b$ with asymptotic speed $v_\infty$. Conservation of energy $E = \frac{1}{2}m v_\infty^2$ and angular momentum $L = m v_\infty b$ traces the far branch of a hyperbola with the gold nucleus at the outer focus. Every trajectory at energy $E$ shares the exact semi-major axis $a = d_0/2$ and carries semi-minor axis $b$.
+
+In polar coordinates $(r,\phi)$ measured from the symmetry axis $\hat{\mathbf{s}}$ pointing from nucleus to periapsis, the orbit satisfies $r(\phi) = (2b^2/d_0)/(e\cos\phi - 1)$. Its asymptotes sit where $e\cos\phi_\infty = 1$, leaving deflection angle $\theta = \pi - 2\phi_\infty$ so that $\sin(\theta/2) = 1/e$.
+
+<Equation id="eqn:rutherford-scattering-2" number="2" caption="Exact mapping between impact parameter b, deflection angle θ, eccentricity e, and closest approach r_min in units of d₀." latex="b = \frac{d_0}{2}\cot\frac{\theta}{2}, \qquad e = \csc\frac{\theta}{2} = \sqrt{1 + \left(\frac{2b}{d_0}\right)^2}, \qquad r_{\min} = \frac{d_0}{2}(1 + e)">
+
+$$
+b = \frac{d_0}{2}\cot\frac{\theta}{2}, \qquad e = \csc\frac{\theta}{2} = \sqrt{1 + \left(\frac{2b}{d_0}\right)^2}, \qquad r_{\min} = \frac{d_0}{2}(1 + e)
+$$
+
+</Equation>
+
+Check equation (2) at the Lab's entry state: $E = 5.5\text{ MeV}$ ($d_0 = 41.37\text{ fm}$) and $b/d_0 = 0.45$, giving $b = 18.61\text{ fm}$ and $2b/d_0 = 0.90$. Eccentricity is $e = \sqrt{1.81} = 1.345$, deflection angle is $\theta = 2\operatorname{arccot}(0.90) = 96.0°$, and closest approach is $r_{\min} = 20.68 \times 2.345 = 48.51\text{ fm}$. At periapsis the particle stores $85.3\%$ of its energy in the electric field, slowing to $v_{\min} = v_\infty\sqrt{(e-1)/(e+1)} = 0.384\,v_\infty$.
+
+![Front view of the scattering plane for a 5.5 MeV alpha particle at b/d₀ = 0.45. The amber hyperbola rounds its gold periapsis at r_min = 48.51 fm outside the d₀ = 41.37 fm circle, while its cyan asymptotes meet at (−d₀/2, b) with deflection angle 96.0° past the vertical rose 90° line.](./single-hyperbola-geometry.webp)
+
+Notice where the cyan asymptotes cross: for every $b$ at fixed energy, the incoming line $y = b$ and the outgoing ray along $(\cos\theta,\sin\theta)$ intersect at $\mathbf{C} = (-d_0/2, b)$. The gold closest-approach segment from the nucleus to the periapsis passes directly through $\mathbf{C}$.
+
+To advance the alpha particle at its true physical speed, parametrise the hyperbola by hyperbolic anomaly $H$ with $H = 0$ at closest approach. Angular momentum conservation gives the repulsive hyperbolic Kepler equation.
+
+<Equation id="eqn:rutherford-scattering-3" number="3" caption="Repulsive hyperbolic Kepler equation linking elapsed time t to hyperbolic anomaly H. Because dM/dH = e cosh H + 1 is at least 2 everywhere, Newton iteration stays smooth down to e = 1." latex="M(H) = \frac{2 v_\infty t}{d_0} = e\sinh H + H, \qquad r(H) = \frac{d_0}{2}(e\cosh H + 1)">
+
+$$
+M(H) = \frac{2 v_\infty t}{d_0} = e\sinh H + H, \qquad r(H) = \frac{d_0}{2}(e\cosh H + 1)
+$$
+
+</Equation>
+
+Our test suite checks equation (3) against an independent fourth-order Runge-Kutta integration of $\ddot{\mathbf{r}} = +(k/m)\mathbf{r}/r^3$ across the $240\text{ fm}$ detector sphere, matching position and velocity to seven digits while conserving energy, angular momentum, and the repulsive Laplace-Runge-Lenz vector.
+
+## Inside half a radius, the beam folds back
+
+Now fire an axisymmetric cylindrical beam at the nucleus. Equation (2) puts a crisp boundary at $\theta = 90°$: because $\cot(45°) = 1$, right-angle scattering occurs at $b = d_0/2$. Every ray inside the target disc $b < d_0/2$ folds past $90°$ into the rear hemisphere, while every ray outside stays forward.
+
+<Equation id="eqn:rutherford-scattering-4" number="4" caption="Integrated cross-section for deflections past θ₀, specialising to a target disc of radius d₀/2 for backscattering past 90°." latex="\sigma(\theta > \theta_0) = \pi b(\theta_0)^2 = \pi\left(\frac{d_0}{2}\right)^2\cot^2\frac{\theta_0}{2}, \qquad \sigma(\theta > 90^\circ) = \frac{\pi d_0^2}{4}">
+
+$$
+\sigma(\theta > \theta_0) = \pi b(\theta_0)^2 = \pi\left(\frac{d_0}{2}\right)^2\cot^2\frac{\theta_0}{2}, \qquad \sigma(\theta > 90^\circ) = \frac{\pi d_0^2}{4}
+$$
+
+</Equation>
+
+At $5.5\text{ MeV}$ on gold, that backscattering disc has radius $20.68\text{ fm}$ and area $\sigma(\theta > 90°) = 13.44\text{ b}$.
+
+![Perspective view of the gold nucleus, incoming cylindrical alpha beam, and 240 fm spherical detector shell at 5.5 MeV. Rose cones inside b = d₀/2 = 20.68 fm peel back past the 90° equator, violet cones fan forward, and the amber ray at b/d₀ = 0.45 pauses at r_min = 48.51 fm.](./backscatter-cones.webp)
+
+Open the Lab below on **Backscatter (b/d₀ = 0.45)** at **Closest approach**. The readouts report $\theta = 96.0°$, $e = 1.345$, $r_{\min} = 48.51\text{ fm}$, and $v = 0.384\,v_\infty$. Scrub from **Incoming beam** through **Exiting to detector** to **Detector hit**: outer violet alphas cruise straight past while inner rose particles stall near the nucleus and peel backward across the $90°$ equator.
+
+<SpatialLab slug="rutherford-scattering" />
+
+Test the remaining presets. Choose **90° boundary (b = d₀/2)** and the amber ray rides the threshold at $\theta = 90.0°$, $e = 1.414$, and $r_{\min} = 49.93\text{ fm}$. Switch to **Near head-on (b/d₀ = 0.1)** for a single-ray limiting rebound: speed drops to $0.099\,v_\infty$ at $r_{\min} = 41.78\text{ fm}$ before returning at $157.4°$. Select **Fast forward (12 MeV, 2.5)** to shrink $d_0$ to $18.96\text{ fm}$ and cut $\sigma(\theta > 90°)$ to $2.82\text{ b}$: every fixed beam ring punches forward while the amber ray skims out at $22.6°$.
+
+<Callout type="thinking">
+A $0.5\text{ }\mu\text{m}$ gold foil packs roughly $3 \times 10^{18}$ nuclei per square centimetre. Multiplying by the $13.44\text{ b}$ ($1.344 \times 10^{-23}\text{ cm}^2$) backscatter disc predicts roughly one single-scatter rebound per 25,000 alphas at $5.5\text{ MeV}$, matching Geiger and Marsden's 1-in-8,000 rate once foil thickness and slower sources are included.
+</Callout>
+
+<PullQuote>
+Every alpha particle that enters inside half a closest-approach radius turns back past ninety degrees. All the rest of the atom is open space.
+</PullQuote>
+
+## Why the cross-section drops four decades
+
+Flux conservation maps an incoming annulus $d\sigma = 2\pi b\,|db|$ onto a detector solid-angle ring $d\Omega = 2\pi\sin\theta\,d\theta$, giving the Jacobian $d\sigma/d\Omega = (b/\sin\theta)|db/d\theta|$. Differentiating $b = (d_0/2)\cot(\theta/2)$ yields $|db/d\theta| = (d_0/4)\csc^2(\theta/2)$, and combining with $\sin\theta = 2\sin(\theta/2)\cos(\theta/2)$ produces Rutherford's law.
+
+<Equation id="eqn:rutherford-scattering-5" number="5" caption="Rutherford differential scattering cross-section in angle θ and equivalently in impact ratio b/d₀." latex="\frac{d\sigma}{d\Omega} = \frac{b}{\sin\theta}\left|\frac{db}{d\theta}\right| = \left(\frac{d_0}{4}\right)^2 \csc^4\frac{\theta}{2} = \left(\frac{d_0}{4}\right)^2 \left[1 + \left(\frac{2b}{d_0}\right)^2\right]^2">
+
+$$
+\frac{d\sigma}{d\Omega} = \frac{b}{\sin\theta}\left|\frac{db}{d\theta}\right| = \left(\frac{d_0}{4}\right)^2 \csc^4\frac{\theta}{2} = \left(\frac{d_0}{4}\right)^2 \left[1 + \left(\frac{2b}{d_0}\right)^2\right]^2
+$$
+
+</Equation>
+
+The four-decade dynamic range comes directly from the $1/b^2$ Jacobian slope of an inverse-square force. A distant ray at impact parameter $b$ feels peak force $\propto 1/b^2$ for flyby time $\propto b/v_\infty$, giving small deflection $\theta \approx d_0/b$ and slope $|d\theta/db| \approx d_0/b^2$. Dividing the ring ratio $b/\sin\theta \approx b^2/d_0$ by $|d\theta/db| \propto 1/b^2$ multiplies two quadratic factors into $b^4/d_0^2 \approx d_0^2/\theta^4$, crowding huge outer annuli into small forward angles.
+
+![Linked ink-on-paper plate for 5.5 MeV alphas on gold at b/d₀ = 0.45. Top panel: log-scale dσ/dΩ plunging from 18,535 b/sr at 10° to 4.28 b/sr at 90° and 1.07 b/sr at 180°. Bottom panel: b/d₀ = ½ cot(θ/2) crossing the rose 90° backscatter boundary at b = d₀/2.](./cross-section-plate.svg)
+
+Read the plate at $5.5\text{ MeV}$. Intensity plunges from $18{,}535\text{ b/sr}$ at $10°$ to $4.28\text{ b/sr}$ at $90°$ and $1.07\text{ b/sr}$ at $180°$, a factor of $\csc^4(5°) = 17{,}331$ (4.24 decades), while the entire rear hemisphere varies by only a factor of four. Slide $b/d_0$ from $0.45$ ($3.50\text{ b/sr}$) to $2.50$ ($22.6°$) and the copper marker jumps 206-fold to $723\text{ b/sr}$. Raising energy to $12\text{ MeV}$ shifts the whole violet curve down by $(12/5.5)^2 = 4.76$, dropping that $2.50$ value to $152\text{ b/sr}$.
+
+<Callout type="info">
+Quantum mechanics hides a famous coincidence here. Solving the Schrödinger equation for a pure repulsive $1/r$ Coulomb potential yields a scattering cross-section identical to equation (5), with every factor of $\hbar$ cancelling out for distinguishable point charges.
+</Callout>
+
+## What the model leaves out
+
+This Lab models a non-relativistic alpha particle scattering off a bare, immovable point nucleus. Real gold nuclei ($A = 197$) recoil slightly when struck by an alpha ($A = 4$), shifting laboratory energies and angles by roughly $2\%$. Orbital electrons also screen the nuclear charge near $10^5\text{ fm}$, cutting off the unphysical $\theta \to 0$ divergence below roughly $1°$ at $5.5\text{ MeV}$.
+
+Most tellingly, the nucleus has finite size. At $5.5\text{ MeV}$, $d_0 = 41.37\text{ fm}$ stays far outside the $9\text{ fm}$ touching radius of gold and helium. Raise the beam energy past $25\text{ MeV}$ and head-on alphas reach the nuclear surface, where the attractive strong force pulls large-angle counts below the $\csc^4(\theta/2)$ curve and directly measures the nuclear radius.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/rutherford-scattering/)
+- Hans Geiger and Ernest Marsden, "On a Diffuse Reflection of the $\alpha$-Particles", *Proceedings of the Royal Society of London A* 82 (1909), 495 to 500: the original 1-in-8,000 backscattering discovery.
+- Ernest Rutherford, "The Scattering of $\alpha$ and $\beta$ Particles by Matter and the Structure of the Atom", *Philosophical Magazine* 21 (1911), 669 to 688: the founding hyperbolic orbit and $\csc^4(\theta/2)$ derivation.
+- Hans Geiger and Ernest Marsden, "The Laws of Deflexion of $\alpha$ Particles through Large Angles", *Philosophical Magazine* 25 (1913), 604 to 623: precision experimental verification across angle, thickness, charge $Z$, and energy $E$.
+- Herbert Goldstein, Charles Poole, and John Safko, *Classical Mechanics* (3rd ed., 2002), Chapter 3: central-force hyperbolas, the Laplace-Runge-Lenz vector, and scattering cross-sections.
+- John R. Taylor, *Classical Mechanics* (2005), Chapter 14: undergraduate derivation of Rutherford scattering, recoil kinematics, and screening.

@@ -1,0 +1,142 @@
+---
+title: "Why a flat universe still has three fates"
+date: "2026-12-17T00:00:00.000Z"
+description: "Once dark energy enters the Friedmann equations, spatial curvature no longer sets the ultimate fate of the cosmos."
+labels: cosmology,general-relativity,friedmann-equations,dark-energy
+draft: true
+release: false
+heroImage: /blog/why-a-flat-universe-still-has-three-fates/hero.webp
+takeaways:
+  - "Rewriting the Friedmann equation as 1D particle mechanics turns spatial curvature into total energy E = Omega_k / 2 and dark energy into an inverted quadratic potential."
+  - "Along the flat line Omega_k = 0, a universe can accelerate forever (Planck Omega_Lambda = 0.685, age 13.80 Gyr), coast to rest (Einstein-de Sitter, 9.67 Gyr), or hit a Big Crunch (Omega_Lambda = -0.4, lifetime 48.0 Gyr)."
+  - "Positive dark energy creates a barrier at a_peak = (Omega_m / (2 Omega_Lambda))^(1/3), giving Planck 2018 q_0 = -0.5275 and transition redshift z_acc = 0.632."
+  - "Closed models with E below the barrier top split into two disconnected families: recollapsing universes on the left and No-Big-Bang bounce universes on the right."
+---
+
+An old textbook rule ties geometry straight to destiny: a closed universe collapses, an open universe expands forever, and a flat universe coasts to rest at infinity. Fill the cosmos solely with pressureless matter and that rule is exact.
+
+Add a cosmological constant and geometry decouples from fate. A spatially flat universe has three distinct futures: exponential runaway, marginal coasting, or a finite Big Crunch. Meanwhile, a closed universe can expand forever, hesitate for tens of billions of years near a static radius, or bounce from a nonzero minimum without a Big Bang.
+
+Assume familiarity with ordinary differential equations and 1D classical mechanics. Throughout, spacetime is homogeneous and isotropic, radiation is neglected ($\Omega_r = 0$), dark energy has constant equation of state $w_\Lambda = -1$, scale factor is normalised to $a(t_0) = 1$ today, and $H_0 = 67.4\text{ km s}^{-1}\text{ Mpc}^{-1}$ fixes the Hubble time $t_H = 1/H_0 = 14.507\text{ Gyr}$. The observables are the deceleration parameter $q_0$, transition redshift $z_{\text{acc}}$, cosmic age $t_0$, and scale factor trajectory $a(\tau)$.
+
+## One-dimensional mechanics of the cosmos
+
+In a Friedmann-Lemaître-Robertson-Walker (FLRW) universe with matter density $\Omega_m$ and dark energy density $\Omega_\Lambda$, measure time in dimensionless units $\tau = H_0(t - t_0)$ so today sits at $\tau = 0$ with $a(0) = 1$ and $da/d\tau|_{0} = +1$. Spatial curvature satisfies $\Omega_k = 1 - \Omega_m - \Omega_\Lambda$, where $\Omega_k = 0$ is flat ($k = 0$), $\Omega_k < 0$ is closed ($k = +1$), and $\Omega_k > 0$ is open ($k = -1$).
+
+<Equation id="eqn:friedmann-phase-plane-1" number="1" caption="First Friedmann equation in dimensionless Hubble time tau = H_0 (t - t_0), with Omega_k = 1 - Omega_m - Omega_Lambda." latex="\left(\frac{da}{d\tau}\right)^2 = \frac{\Omega_m}{a} + \Omega_\Lambda a^2 + \Omega_k, \qquad \Omega_k = 1 - \Omega_m - \Omega_\Lambda">
+
+$$
+\left(\frac{da}{d\tau}\right)^2 = \frac{\Omega_m}{a} + \Omega_\Lambda a^2 + \Omega_k, \qquad \Omega_k = 1 - \Omega_m - \Omega_\Lambda
+$$
+
+</Equation>
+
+Divide equation (1) by two and rearrange. What emerges is exact energy conservation for a unit-mass particle on coordinate $a > 0$, with spatial curvature acting as total mechanical energy $E$.
+
+<Equation id="eqn:friedmann-phase-plane-2" number="2" caption="Exact 1D classical-mechanics reformulation of FLRW dynamics. Differentiating yields the second Friedmann acceleration equation." latex="\begin{aligned} \frac{1}{2}\left(\frac{da}{d\tau}\right)^2 + V_{\mathrm{eff}}(a) &= E, \qquad V_{\mathrm{eff}}(a) = -\frac{1}{2}\left(\frac{\Omega_m}{a} + \Omega_\Lambda a^2\right), \qquad E = \frac{1}{2}\Omega_k \\ \frac{d^2 a}{d\tau^2} &= -\frac{dV_{\mathrm{eff}}}{da} = -\frac{\Omega_m}{2 a^2} + \Omega_\Lambda a \end{aligned}">
+
+$$
+\begin{aligned}
+\frac{1}{2}\left(\frac{da}{d\tau}\right)^2 + V_{\mathrm{eff}}(a) &= E, \qquad V_{\mathrm{eff}}(a) = -\frac{1}{2}\left(\frac{\Omega_m}{a} + \Omega_\Lambda a^2\right), \qquad E = \frac{1}{2}\Omega_k \\
+\frac{d^2 a}{d\tau^2} &= -\frac{dV_{\mathrm{eff}}}{da} = -\frac{\Omega_m}{2 a^2} + \Omega_\Lambda a
+\end{aligned}
+$$
+
+</Equation>
+
+Matter pulls the particle inward through an attractive well $-\Omega_m/(2a)$. Dark energy adds $-\frac{1}{2}\Omega_\Lambda a^2$: an inverted cliff driving runaway expansion when $\Omega_\Lambda > 0$, or a rising harmonic wall trapping expansion when $\Omega_\Lambda < 0$. Motion is allowed only where $E \ge V_{\text{eff}}(a)$, and every intersection $E = V_{\text{eff}}(a)$ is a turnaround where $\dot{a} = 0$.
+
+![Three-dimensional Friedmann effective potential surface V_eff(a, Omega_Lambda) at Planck matter density Omega_m = 0.315, showing the cyan Planck flat LambdaCDM curve, the amber flat energy line E = 0 clearing the rose barrier peak V_max = -0.386 at a_peak = 0.613, and the sky-blue Einstein-de Sitter reference slice.](./planck-potential-landscape.webp)
+
+<Callout type="thinking">
+At $a = 1$, $V_{\text{eff}}(1) = -\frac{1}{2}(\Omega_m + \Omega_\Lambda)$ while $E = \frac{1}{2}(1 - \Omega_m - \Omega_\Lambda)$, so $E - V_{\text{eff}}(1) = \frac{1}{2}$ holds for every cosmology. Varying $(\Omega_m, \Omega_\Lambda)$ shifts the curve and the energy line in lockstep at $a = 1$ so today's kinetic energy stays fixed at one half.
+</Callout>
+
+## Three fates on the flat line
+
+For $\Omega_\Lambda > 0$, the attractive $1/a$ well and repulsive $a^2$ cliff meet at one barrier maximum where $dV_{\text{eff}}/da = 0$. Left of the peak, matter gravity decelerates expansion ($\ddot{a} < 0$). Right of it, dark energy accelerates expansion ($\ddot{a} > 0$).
+
+<Equation id="eqn:friedmann-phase-plane-3" number="3" caption="Present deceleration parameter q_0, barrier peak a_peak, transition redshift z_acc, and barrier height V_max for Omega_Lambda > 0." latex="q_0 = \frac{\Omega_m}{2} - \Omega_\Lambda, \qquad a_{\mathrm{peak}} = \left(\frac{\Omega_m}{2\Omega_\Lambda}\right)^{1/3}, \qquad z_{\mathrm{acc}} = \left(\frac{2\Omega_\Lambda}{\Omega_m}\right)^{1/3} - 1, \qquad V_{\mathrm{max}} = -\frac{3}{2}\left(\frac{\Omega_m^2 \Omega_\Lambda}{4}\right)^{1/3}">
+
+$$
+q_0 = \frac{\Omega_m}{2} - \Omega_\Lambda, \qquad a_{\mathrm{peak}} = \left(\frac{\Omega_m}{2\Omega_\Lambda}\right)^{1/3}, \qquad z_{\mathrm{acc}} = \left(\frac{2\Omega_\Lambda}{\Omega_m}\right)^{1/3} - 1, \qquad V_{\mathrm{max}} = -\frac{3}{2}\left(\frac{\Omega_m^2 \Omega_\Lambda}{4}\right)^{1/3}
+$$
+
+</Equation>
+
+Walk along the spatially flat line $\Omega_m + \Omega_\Lambda = 1$, where $\Omega_k = 0$ and $E = 0$. Three distinct fates live on this single line.
+
+First, take Planck 2018 flat $\Lambda$CDM ($\Omega_m = 0.315, \Omega_\Lambda = 0.685$). Equation (3) gives $q_0 = -0.5275$, $a_{\text{peak}} = 0.613$ ($z_{\text{acc}} = 0.632$), and $V_{\text{max}} = -0.386$. Because $E = 0$ clears $V_{\text{max}}$, expansion crested the hill at $t_{\text{acc}} = 7.70\text{ Gyr}$ ($6.10\text{ Gyr}$ ago) and now accelerates exponentially. Exact integration yields $H_0 t_0 = \frac{2}{3\sqrt{\Omega_\Lambda}}\operatorname{arsinh}\sqrt{\Omega_\Lambda / \Omega_m} = 0.951$, or $t_0 = 13.80\text{ Gyr}$.
+
+Second, set $\Omega_\Lambda = 0$ and $\Omega_m = 1.0$, the Einstein-de Sitter universe. Here $q_0 = +0.5000$ and $V_{\text{eff}}(a) = -1/(2a)$ climbs asymptotically to $E = 0$. The exact solution $a(\tau) = (1 + \frac{3}{2}\tau)^{2/3}$ gives $H_0 t_0 = 2/3 = 0.667$, or $t_0 = 9.67\text{ Gyr}$, younger than $12\text{ Gyr}$ globular clusters.
+
+Third, make dark energy negative while keeping geometry strictly flat: $\Omega_m = 1.4$ and $\Omega_\Lambda = -0.4$ ($\Omega_k = 0, E = 0$). Now $V_{\text{eff}}(a) = -\frac{1}{2}(1.4/a - 0.4 a^2)$ crosses zero at $a_{\text{max}} = (1.4/0.4)^{1/3} = 1.518$. Equation (1) integrates to $a(t) = a_{\text{max}}\sin^{2/3}(\frac{3}{2}\sqrt{|\Omega_\Lambda|}H_0 t)$, giving current age $8.62\text{ Gyr}$ ($H_0 t_0 = 0.594$), turnaround in $15.40\text{ Gyr}$, and a Big Crunch at total lifetime $48.0\text{ Gyr}$.
+
+![Linked phase-space plate for the flat Big Crunch model at Omega_m = 1.400, Omega_Lambda = -0.400 alongside Planck 2018. Both points sit on the dashed k = 0 flatness line, yet their trajectories split from a 13.80 Gyr accelerating expansion to a 48.0 Gyr recollapsing arch peaking at a_max = 1.518.](./cosmic-destiny-phase-plate.svg)
+
+<PullQuote>
+A spatially flat universe is not balanced on one fate. Flip the sign of dark energy while holding curvature strictly at zero, and eternal runaway turns into a 48 billion year Big Crunch.
+</PullQuote>
+
+## Clearing or bouncing off the barrier
+
+When a universe is closed ($\Omega_k < 0$) with $\Omega_\Lambda > 0$, the energy line $E = \frac{1}{2}\Omega_k$ drops below zero and can hit the barrier peak $V_{\text{max}}$. Setting $E = V_{\text{max}}$ with $x = (2\Omega_\Lambda / \Omega_m)^{1/3} = 1 / a_{\text{peak}}$ yields a factored cubic.
+
+<Equation id="eqn:friedmann-phase-plane-4" number="4" caption="Exact critical separatrix E = V_max in the (Omega_m, Omega_Lambda) plane, where x = 1 / a_peak. Roots with x > 1 trace the No-Big-Bang bounce curve, and roots with 0 < x < 1 trace the positive-Lambda Big Crunch curve." latex="\Omega_m (x - 1)^2 (x + 2) = 2, \qquad x = \left(\frac{2\Omega_\Lambda}{\Omega_m}\right)^{1/3} = \frac{1}{a_{\mathrm{peak}}}">
+
+$$
+\Omega_m (x - 1)^2 (x + 2) = 2, \qquad x = \left(\frac{2\Omega_\Lambda}{\Omega_m}\right)^{1/3} = \frac{1}{a_{\mathrm{peak}}}
+$$
+
+</Equation>
+
+Because today's kinetic energy is positive, $x = 1$ ($a_{\text{peak}} = 1$) never touches the barrier, splitting equation (4) into two disjoint separatrices derived by Carroll, Press and Turner (1992).
+
+On $0 < x < 1$ ($a_{\text{peak}} > 1$), solutions exist only for $\Omega_m > 1$, tracing a rising Big Crunch boundary above $\Omega_\Lambda = 0$. At $\Omega_m = 2.5$, that boundary reaches $\Omega_\Lambda = 0.0964$. Even with positive dark energy $\Omega_\Lambda = +0.05$, the closed cosmos has $E = -0.775 < V_{\text{max}} = -0.641$, stalls on the left flank at $a_{\text{max}} = 1.802$, and recollapses in $76.3\text{ Gyr}$.
+
+On $x > 1$ ($a_{\text{peak}} < 1$), a unique bounce threshold $\Omega_{\Lambda,\text{bounce}}(\Omega_m)$ rises from $1.000$ at $\Omega_m = 0$ through $1.737$ at $\Omega_m = 0.315$ and $2.000$ at $\Omega_m = 0.500$. At $\Omega_m = 0.315$ and $\Omega_\Lambda = 2.0$, $E = -0.658$ sinks below $V_{\text{max}} = -0.551$. Because today ($a = 1$) sits right of $a_{\text{peak}} = 0.429$, tracing backward hits the barrier at $a_{\text{min}} = 0.642$ ($11.92\text{ Gyr}$ ago) and reflects back to large $a$ with no Big Bang.
+
+![Three-dimensional potential landscape for the closed No-Big-Bang bounce model at Omega_m = 0.315, Omega_Lambda = 2.000. The rose barrier crest at V_max = -0.551 arches above the amber energy line E = -0.658, placing an amber turning point at a_min = 0.642 and blocking access to a = 0.](./bounce-barrier-reflection.webp)
+
+Just below the bounce threshold lies Lemaître loitering. At $\Omega_m = 0.315$ and $\Omega_\Lambda = 1.70$, $E = -0.508$ barely clears $V_{\text{max}} = -0.522$, stalling expansion near $a_{\text{peak}} = 0.453$ and stretching cosmic age to $H_0 t_0 = 2.215$ ($32.1\text{ Gyr}$). Farther down, closed models such as $\Omega_m = 0.5, \Omega_\Lambda = 1.0$ ($\Omega_k = -0.5$) clear $V_{\text{max}} = -0.595$ easily and expand forever despite positive spatial curvature.
+
+## Explore the phase plane in the Lab
+
+Direct integration of $(da/d\tau)^2$ hits square-root singularities at turning points and blows up at $a = 0$. Passing to conformal time $d\tau = a\,d\eta$ converts equation (1) into a smooth polynomial system.
+
+<Equation id="eqn:friedmann-phase-plane-5" number="5" caption="Regularised conformal-time FLRW system integrated by fourth-order Runge-Kutta in the Lab. Both turning points (w = 0, a > 0) and Big Bang or Crunch singularities (a = 0) are completely smooth." latex="\frac{da}{d\eta} = w, \qquad \frac{dw}{d\eta} = \frac{\Omega_m}{2} + \Omega_k a + 2\Omega_\Lambda a^3, \qquad \frac{d\tau}{d\eta} = a">
+
+$$
+\frac{da}{d\eta} = w, \qquad \frac{dw}{d\eta} = \frac{\Omega_m}{2} + \Omega_k a + 2\Omega_\Lambda a^3, \qquad \frac{d\tau}{d\eta} = a
+$$
+
+</Equation>
+
+The Lab integrates equation (5) forward and backward from today by fourth-order Runge-Kutta (energy drift below $5 \times 10^{-8}$) and checks ages with 16-point Gauss-Legendre quadrature in $x = \sqrt{a}$.
+
+<SpatialLab slug="friedmann-phase-plane" />
+
+Start on **Planck flat ΛCDM** at stop **Today (a = 1)**. Verify $q_0 = -0.5275$, $z_{\text{acc}} = 0.632$, and $t_0 = 13.80\text{ Gyr}$ ($H_0 t_0 = 0.951$) against the sky-blue **Einstein-de Sitter** slice at $9.67\text{ Gyr}$. Jump to **Barrier transition** to see the cyan ball cross the rose peak near $a = 0.61$, then play to **Far future** as the cyan kinetic stem outpaces Einstein-de Sitter.
+
+Next, pick **Flat Big Crunch** ($\Omega_m = 1.4, \Omega_\Lambda = -0.4$). Geometry stays **Flat (k = 0)** ($\Omega_k = 0.000$), yet the rising wall halts expansion at $a_{\text{max}} = 1.518$ and drives a $48.0\text{ Gyr}$ collapse. Press play to watch the kinetic stem vanish at the amber turnaround dot before reversing toward $a = 0$.
+
+Finally, select **No-Big-Bang bounce** ($\Omega_\Lambda = 2.0$), or return to Planck and drag **Dark energy density Ω_Λ** to `2.2`. The amber energy line drops below the rose crest, forcing a bounce at $a_{\text{min}} = 0.642$ (or $0.695$ at $\Omega_\Lambda = 2.2$). Pull **Dark energy density Ω_Λ** back to `1.70` to enter **Loitering / Hesitation** just under the `1.737` boundary, stretching age past $32\text{ Gyr}$.
+
+<Callout type="warning">
+Observational cutoff. Every bounce cosmology enforces a maximum redshift $z_{\text{max}} = 1/a_{\text{min}} - 1$. At $\Omega_m = 0.315$ and $\Omega_\Lambda = 2.0$, $z_{\text{max}} = 0.56$ ($0.44$ at $\Omega_\Lambda = 2.2$). Galaxies beyond $z = 10$ and the cosmic microwave background at $z \approx 1089$ rule out the bounce wedge decisively.
+</Callout>
+
+## What the model leaves out
+
+This dust-plus-$\Lambda$ model sets $\Omega_r = 0$ and fixes $w_\Lambda = -1$. Photons and relativistic neutrinos ($\Omega_r \approx 9 \times 10^{-5}$) add an attractive $-\Omega_r/(2a^2)$ term that dominates before $z_{\text{eq}} \approx 3400$, shifting Planck's present age by under $0.1\%$ while steepening the early potential well.
+
+Dynamical dark energy $w(a) = w_0 + w_a(1 - a)$ relaxes the rigid $a^2$ cliff: decaying quintessence can end acceleration, while phantom energy ($w < -1$) leads to a finite-time Big Rip. Early-universe inflation, cosmic structure perturbations, and the potential surface below $V_{\text{eff}} = -2.40$ near $a \to 0$ are also omitted.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/friedmann-phase-plane/)
+- Alexander Friedmann (1922), "Über die Krümmung des Raumes", *Zeitschrift für Physik* 10, 377 to 386, and Georges Lemaître (1927), "Un Univers homogène de masse constante et de rayon croissant", *Annales de la Société Scientifique de Bruxelles* 47, 49 to 59: founding expanding and hesitating solutions
+- Sean Carroll, William Press and Edwin Turner (1992), "The Cosmological Constant", *Annual Review of Astronomy and Astrophysics* 30, 499 to 542: exact phase boundaries, turning points, and cosmic ages
+- James Felten and Richard Isaacman (1986), "Scale factors $R(t)$ and critical values of the cosmological constant $\Lambda$ in Friedmann universes", *Reviews of Modern Physics* 58, 689 to 698: detailed classification of crunch, coasting, loitering, and bounce regimes
+- Barbara Ryden (2017), *Introduction to Cosmology* (2nd edition, Cambridge University Press): clear derivation of Friedmann dynamics and benchmark $\Lambda$CDM ages
+- Planck Collaboration (2020), "Planck 2018 results VI: Cosmological parameters", *Astronomy & Astrophysics* 641, A6: benchmark values $H_0 = 67.4\text{ km s}^{-1}\text{ Mpc}^{-1}$ and $\Omega_m = 0.315$

@@ -1,0 +1,135 @@
+---
+title: "Why haemoglobin holds tight in the lungs and lets go in muscle"
+date: "2026-12-17T00:00:00.000Z"
+description: "Coupling four identical haem sites to a single tense-to-relaxed quaternary switch turns a hyperbolic trap into a cooperative oxygen shuttle."
+labels: biology,biochemistry,allostery,structural-biology
+draft: true
+release: false
+heroImage: /blog/why-haemoglobin-holds-tight-in-the-lungs-and-lets-go-in-muscle/hero.webp
+takeaways:
+  - "Myoglobin (P50 = 2.8 mmHg) loads to 97.3% in the lungs (100 mmHg) yet clings to 87.7% in working muscle (20 mmHg), delivering only 9.6% of its load."
+  - "Even the optimal hyperbolic monomer (P50 = 44.7 mmHg) hits an algebraic ceiling of 38.2% delivery between 100 and 20 mmHg."
+  - "The n = 4 Monod-Wyman-Changeux model (L = 8,913, c = 0.014, K_R = 2.8 mmHg) switches at P50 = 27.6 mmHg with Hill slope n_H = 2.85, delivering 66.8% (7.0 times myoglobin)."
+  - "At half-saturation (27.6 mmHg), only 5.6% of tetramers hold two oxygens while 63.6% are either empty T0 (30.9%) or full R4 (32.7%)."
+---
+
+A single haem pocket bound to oxygen looks like an obvious blueprint for blood transport. Give the pocket a tight affinity so every molecule fills in the lungs, pump it to the limbs, and let the lower oxygen pressure pull the gas back off. Myoglobin has almost the exact same globin fold as a haemoglobin subunit, with a half-saturation pressure of $P_{50} = 2.8\text{ mmHg}$. In alveolar lungs at $100\text{ mmHg}$, myoglobin loads to $97.3\%$.
+
+That blueprint fails in working muscle. At $20\text{ mmHg}$, myoglobin stays $87.7\%$ saturated and releases just $9.6\%$ of the oxygen it picked up. Loosening the binding site cannot fix the design: even the optimal non-cooperative monomer hits a hard ceiling of $38.2\%$ delivery between $100$ and $20\text{ mmHg}$. Haemoglobin breaks that ceiling by coupling four identical haem sites to a single quaternary switch between a low-affinity tense state and a high-affinity relaxed state, delivering $66.8\%$ across the same drop ($7.0$ times myoglobin).
+
+Assume familiarity with chemical equilibrium, dissociation constants, and statistical weights. Throughout, the tetramer has $n = 4$ identical sites, the relaxed dissociation constant is $K_R = 2.8\text{ mmHg}$ (matching myoglobin's $P_{50}$), body temperature is $37\,^\circ\mathrm{C}$ ($RT = 2.58\text{ kJ mol}^{-1}$), and physiological pressures are $100\text{ mmHg}$ in lungs and $20\text{ mmHg}$ in working muscle. The observables are saturation $Y(p\mathrm{O}_2)$, relaxed fraction $\bar{R}(p\mathrm{O}_2)$, delivery $\Delta Y = Y(100) - Y(20)$, and Hill slope $n_H$.
+
+## The algebraic ceiling of a single binding site
+
+Mass action locks any independent site with dissociation constant $K$ onto a rectangular hyperbola. Tuning $K$ trades loading against unloading between $p_L = 100\text{ mmHg}$ and $p_M = 20\text{ mmHg}$. Small $K$ fills the carrier in the lungs but traps oxygen in muscle, while large $K$ empties in muscle yet leaves the lungs half-filled.
+
+<Equation id="eqn:enzyme-allostery-mwc-1" number="1" caption="Hyperbolic saturation for an independent site, and the maximum delivery achievable between loading pressure p_L and unloading pressure p_M." latex="Y_{\mathrm{hyp}}(p) = \frac{p}{p + K}, \qquad \max_{K > 0}\,\bigl[Y_{\mathrm{hyp}}(p_L) - Y_{\mathrm{hyp}}(p_M)\bigr] = \frac{\sqrt{p_L} - \sqrt{p_M}}{\sqrt{p_L} + \sqrt{p_M}} \quad \text{at } K^* = \sqrt{p_L p_M}">
+
+$$
+Y_{\mathrm{hyp}}(p) = \frac{p}{p + K}, \qquad \max_{K > 0}\,\bigl[Y_{\mathrm{hyp}}(p_L) - Y_{\mathrm{hyp}}(p_M)\bigr] = \frac{\sqrt{p_L} - \sqrt{p_M}}{\sqrt{p_L} + \sqrt{p_M}} \quad \text{at } K^* = \sqrt{p_L p_M}
+$$
+
+</Equation>
+
+Differentiating $p_L/(p_L+K) - p_M/(p_M+K)$ sets the unique optimum at the geometric mean $K^* = \sqrt{2000} \approx 44.72\text{ mmHg}$. At $K^*$, the monomer loads to $69.1\%$ and unloads to $30.9\%$, capping delivery at $(3 - \sqrt{5})/2 \approx 38.2\%$. Matching haemoglobin's midpoint $K = 27.59\text{ mmHg}$ yields only $78.4\% - 42.0\% = 36.4\%$. Any carrier that beats $38.2\%$ must switch affinity between lungs and tissues.
+
+<Callout type="thinking">
+Myoglobin's tight affinity ($P_{50} = 2.8\text{ mmHg}$) is an asset inside muscle fibres. At $20\text{ mmHg}$ it sits at $87.7\%$ against haemoglobin's $28.9\%$, pulling oxygen downhill out of capillaries and holding an intracellular reserve until tissue pressure falls below $5\text{ mmHg}$.
+</Callout>
+
+## Concerted switching across four identical sites
+
+In 1965 Monod, Wyman, and Changeux showed how quaternary symmetry creates an affinity switch without direct contact between distant haems. All four subunits share one global conformation at any instant: tense $T$ with weak dissociation constant $K_T$, or relaxed $R$ with tight constant $K_R$. Without oxygen, inter-subunit salt bridges stabilise $T$ with allosteric constant $L = [T_0]/[R_0] = 8{,}913$ ($\log_{10} L = 3.95$, or $\Delta G_0 = RT \ln L = 23.45\text{ kJ mol}^{-1}$ at $37\,^\circ\mathrm{C}$).
+
+Write $\alpha = p\mathrm{O}_2 / K_R$ and affinity ratio $c = K_R / K_T = 0.014$, giving $K_T = 200.0\text{ mmHg}$ ($71.4$ times weaker than $K_R$). Within either fixed state the four sites bind independently, so the binomial theorem collapses the grand partition function into two fourth powers.
+
+<Equation id="eqn:enzyme-allostery-mwc-2" number="2" caption="Grand partition function Z and relaxed-state fraction R_bar for an n = 4 concerted MWC tetramer as a function of dimensionless pressure alpha = pO2 / K_R." latex="Z(\alpha) = L(1 + c\alpha)^4 + (1 + \alpha)^4, \qquad \bar{R}(\alpha) = \frac{(1 + \alpha)^4}{L(1 + c\alpha)^4 + (1 + \alpha)^4}">
+
+$$
+Z(\alpha) = L(1 + c\alpha)^4 + (1 + \alpha)^4, \qquad \bar{R}(\alpha) = \frac{(1 + \alpha)^4}{L(1 + c\alpha)^4 + (1 + \alpha)^4}
+$$
+
+</Equation>
+
+Expected occupancy follows from $\langle k \rangle = \partial \ln Z / \partial \ln \alpha$, and dividing by $4$ gives the exact MWC saturation curve.
+
+<Equation id="eqn:enzyme-allostery-mwc-3" number="3" caption="Exact fractional saturation Y(alpha) for the n = 4 MWC tetramer, weighting tense and relaxed binding by their equilibrium populations." latex="Y(\alpha) = \frac{1}{4}\frac{\partial \ln Z}{\partial \ln \alpha} = \frac{L c \alpha (1 + c\alpha)^3 + \alpha (1 + \alpha)^3}{L(1 + c\alpha)^4 + (1 + \alpha)^4}">
+
+$$
+Y(\alpha) = \frac{1}{4}\frac{\partial \ln Z}{\partial \ln \alpha} = \frac{L c \alpha (1 + c\alpha)^3 + \alpha (1 + \alpha)^3}{L(1 + c\alpha)^4 + (1 + \alpha)^4}
+$$
+
+</Equation>
+
+With $k$ ligands bound, the conformational ratio is $T_k / R_k = L c^k$. Each oxygen pays $-RT \ln c = 11.01\text{ kJ mol}^{-1}$ toward the T-to-R barrier. After two oxygens, $T_2 / R_2 = 1.75$ still leans tense (exact crossover $k^* = -\ln L / \ln c = 2.13$). A third ligand drops $T_3 / R_3$ to $0.0245$, flipping $97.6\%$ of triply bound tetramers into $R$ so the fourth site fills rapidly.
+
+![Relaxed R-state tetramer at 100 mmHg alveolar pressure: lime and sky dimers rotated 14.6 degrees, six amber salt bridges ruptured, and four cyan oxygen molecules docked at 95.7% saturation.](./tetramer-lungs-r-state.webp)
+
+At $100\text{ mmHg}$ ($\alpha = 35.71$), $(1+\alpha)^4 = 1.82 \times 10^6$ dwarfs $L(1+c\alpha)^4 = 4.51 \times 10^4$, setting $\bar{R}(100) = 97.58\%$ and $Y(100) = 95.73\%$. In the lungs, haemoglobin behaves like high-affinity myoglobin.
+
+## Watch the dimers turn and the salt bridges snap
+
+Perutz's 1970 X-ray structures and Baldwin and Chothia's 1979 analysis revealed the physical mechanism. Haemoglobin pairs two rigid dimers, $\alpha_1\beta_1$ and $\alpha_2\beta_2$, about a two-fold ($C_2$) axis. In the deoxygenated T-state, electrostatic salt bridges across the $\alpha_1\beta_2$, $\alpha_2\beta_1$, and lower $\beta_1\beta_2$ interfaces clamp the dimers together, while each high-spin $\mathrm{Fe}^{2+}$ ion sits domed out of its porphyrin ring toward the proximal F-helix.
+
+Oxygen binding contracts $\mathrm{Fe}^{2+}$ into its low-spin radius, snaps iron flat into the ring, and tugs the F-helix until the salt bridges rupture. Released from those clamps, the $\alpha_2\beta_2$ dimer rotates rigidly by $15^\circ$ relative to $\alpha_1\beta_1$ into the open R-state. In working muscle at $20\text{ mmHg}$ ($\alpha = 7.14$), $(1+\alpha)^4 = 4{,}394$ falls below $L(1+c\alpha)^4 = 1.30 \times 10^4$, pulling $\bar{R}$ back to $25.20\%$, returning the dimer twist to $3.8^\circ$, re-forming four of six salt bridges, and unloading to $Y(20) = 28.91\%$.
+
+![Working-muscle tetramer at 20 mmHg: relaxed fraction falls to 25.2%, dimer rotation pulls back to 3.8 degrees, four amber salt bridges re-form, and saturation drops to 28.9%.](./tetramer-muscle-t-state.webp)
+
+The Lab opens at **Mid-transition (30 mmHg)** under **Physiological HbA** ($\log_{10} L = 3.95$, $c = 0.014$, $K_R = 2.8\text{ mmHg}$). Saturation reads $55.9\%$ ($2.24/4\text{ O}_2$), $\bar{R} = 54.7\%$, dimer twist sits at $8.2^\circ$ of $15.0^\circ$, and two of six amber bridges hold. Jump to **Alveolar lungs (100 mmHg)** ($95.7\%$, $14.6^\circ$, $0/6$ bridges), then **Working muscle (20 mmHg)** ($28.9\%$ against myoglobin's $87.7\%$), or press **Play** from **Deoxy T-state (0 mmHg)**.
+
+<SpatialLab slug="enzyme-allostery-mwc" />
+
+Two failure cases isolate the two MWC parameters. Choose **Uncoupled sites (c = 1)**: with $K_T = K_R = 2.8\text{ mmHg}$, oxygen cannot bias the conformational switch, so $\bar{R}$ stays frozen at $0.01\%$, $n_H$ drops to $1.00$, $P_{50}$ collapses to $2.8\text{ mmHg}$, and delivery falls from $66.8\%$ to $9.6\%$. Choose **R-locked mutant (L = 1)**: erasing the T-state salt-bridge bias locks $100.0\%$ of tetramers at $15.0^\circ$ in muscle ($P_{50} = 3.1\text{ mmHg}$, $n_H = 1.15$), mimicking high-affinity mutants like Hb Kempsey that starve tissue at $9.6\%$ delivery.
+
+<PullQuote>
+At half-saturation, haemoglobin is almost never half-filled: only 5.6% of tetramers carry two oxygen molecules, while 63.6% are either empty or full.
+</PullQuote>
+
+## Why the Hill slope measures occupancy variance
+
+Steepness on the binding curve is measured by the Hill slope $n_H$, the log-odds derivative against $\ln p\mathrm{O}_2$. A direct statistical-mechanics identity links $n_H$ to the occupancy distribution $P(k) = T_k + R_k$ ($k = 0, 1, 2, 3, 4$). Because $\langle k \rangle = 4Y = \partial \ln Z / \partial \ln \alpha$, a second derivative gives $\mathrm{Var}(k) = \langle k^2 \rangle - \langle k \rangle^2 = 4\,\partial Y / \partial \ln \alpha$, producing an exact identity at every pressure.
+
+<Equation id="eqn:enzyme-allostery-mwc-4" number="4" caption="Exact statistical-mechanics identity linking local Hill slope n_H to the variance of bound ligand number k across the four sites." latex="n_H(p\mathrm{O}_2) = \frac{d\ln\!\left(\dfrac{Y}{1 - Y}\right)}{d\ln p\mathrm{O}_2} = \frac{\mathrm{Var}(k)}{4\,Y(1 - Y)}">
+
+$$
+n_H(p\mathrm{O}_2) = \frac{d\ln\!\left(\dfrac{Y}{1 - Y}\right)}{d\ln p\mathrm{O}_2} = \frac{\mathrm{Var}(k)}{4\,Y(1 - Y)}
+$$
+
+</Equation>
+
+Independent sites ($c = 1$) follow a binomial distribution with variance $4Y(1-Y)$, forcing $n_H \equiv 1$. At $P_{50} = 27.59\text{ mmHg}$, MWC splits into a bimodal mixture of empty T and full R tetramers: $P(0) = 30.9\%$, $P(1) = 17.2\%$, $P(2) = 5.6\%$, $P(3) = 13.6\%$, and $P(4) = 32.7\%$. That hollow middle inflates $\mathrm{Var}(k)$ to $2.854$, giving $n_H(P_{50}) = 2.85$ in exact agreement with finite differences. At extreme pressures one state dominates, statistics return to binomial, and the Hill plot approaches unit-slope asymptotes.
+
+![Ink-on-paper plate at 30 mmHg contrasting sigmoid haemoglobin and relaxed fraction against dashed myoglobin over the 66.8% versus 9.6% delivery gap, above a Hill plot with slope n_H = 2.85 at P50 = 27.6 mmHg.](./sigmoid-and-hill-plate.svg)
+
+Jeffries Wyman showed that the spacing between those low-pressure and high-pressure unit-slope asymptotes equals the total interaction free energy between the first and fourth binding steps.
+
+<Equation id="eqn:enzyme-allostery-mwc-5" number="5" caption="Wyman interaction free energy separating the low-pressure and high-pressure unit-slope asymptotes of the Hill plot (10.93 kJ/mol at 37 °C)." latex="\Delta G_{\mathrm{int}} = RT \ln\!\left[\frac{(1 + L)(1 + L c^4)}{(1 + L c)(1 + L c^3)}\right]">
+
+$$
+\Delta G_{\mathrm{int}} = RT \ln\!\left[\frac{(1 + L)(1 + L c^4)}{(1 + L c)(1 + L c^3)}\right]
+$$
+
+</Equation>
+
+Physiology tunes $L$ dynamically without changing haem chemistry. Working muscle releases protons and $\mathrm{CO}_2$ (the Bohr effect), while red cells pack 2,3-bisphosphoglycerate (2,3-BPG) into the lower $\beta_1\beta_2$ cleft to stabilise T-state bridges and raise $L$. Select **Bohr shift + 2,3-BPG** ($\log_{10} L = 4.5$, $L = 31{,}623$): $P_{50}$ moves to $39.1\text{ mmHg}$ ($n_H = 2.75$), muscle saturation drops to $15.9\%$, and static delivery climbs to $76.2\%$ ($8.0\times$ myoglobin).
+
+Loading in the lungs at $\log_{10} L = 3.95$ ($95.7\%$) and unloading in acidic muscle at $\log_{10} L = 4.5$ ($15.9\%$) boosts dynamic delivery to $79.8\%$ ($8.3\times$ myoglobin). Pushing T-stabilisation too far reverses the gain: drag $\log_{10} L$ to its maximum of $5.5$ ($L = 316{,}228$) and $P_{50}$ jumps to $73.5\text{ mmHg}$, cutting lung loading to $67.3\%$ and lowering delivery back to $57.5\%$.
+
+<Callout type="info">
+Drag the $K_R$ slider while watching $n_H$. Because $Y$ depends on pressure only through $\alpha = p\mathrm{O}_2 / K_R$, doubling $K_R$ doubles $P_{50}$ linearly while leaving $n_H(P_{50})$ invariant. Cooperativity depends strictly on $L$ and $c$.
+</Callout>
+
+## What the model leaves out
+
+Real adult haemoglobin is an $\alpha_2\beta_2$ heterotetramer whose $\alpha$ and $\beta$ haems differ modestly in affinity and kinetics, whereas equation (3) treats all four pockets as identical. Structural studies have also resolved multiple relaxed states ($R$, $R2$, $RR2$) and local tertiary strain inside partially bound T-state intermediates.
+
+Pure MWC allows only positive cooperativity ($n_H \ge 1$), since equation (4) adds non-negative between-state variance to binomial variance. Negative cooperativity ($n_H < 1$) requires sequential models such as Koshland, Nemethy, and Filmer (1966), which permit hybrid $T_k R_{4-k}$ states. Here, pH, $\mathrm{CO}_2$, chloride, and 2,3-BPG are compressed into one effective $L$, and the 3D view uses schematic globin shells and progressive ligand docking rather than atomic coordinates.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/enzyme-allostery-mwc/)
+- Jacques Monod, Jeffries Wyman, and Jean-Pierre Changeux, "On the nature of allosteric transitions: a plausible model", *Journal of Molecular Biology* 12 (1965), pages 88 to 118.
+- Max Perutz, "Stereochemistry of cooperative effects in haemoglobin", *Nature* 228 (1970), pages 726 to 739.
+- Joyce Baldwin and Cyrus Chothia, "Haemoglobin: the structural changes related to ligand binding and its allosteric mechanism", *Journal of Molecular Biology* 129 (1979), pages 175 to 220.
+- Daniel Koshland Jr, George Nemethy, and David Filmer, "Comparison of experimental binding data and theoretical models in proteins containing subunits", *Biochemistry* 5 (1966), pages 365 to 385.
+- Rob Phillips, Jane Kondev, Julie Theriot, and Hernan Garcia, *Physical Biology of the Cell* (2nd edition, 2012), chapter 7.

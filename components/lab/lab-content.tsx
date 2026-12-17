@@ -24,6 +24,8 @@ const CATEGORY_ACCENT: Record<string, string> = {
   biology: '#a3e635',
   earth: '#38bdf8',
   engineering: '#00b4d8',
+  ai: '#7c5cff',
+  cosmology: '#6366f1',
 }
 
 function catMeta(key: string) {

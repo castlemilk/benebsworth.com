@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Four equations and two clocks": {
+      "proseOnly": "Defines the four coupled Hodgkin-Huxley differential equations, the Taylor removal of the rate singularities, and the 20x time-scale gap between fast sodium activation and slow recovery gates."
+    },
+    "Why the cliff sits at 6.92 µA/cm²": {
+      "figure": "./spike-and-conductances.svg",
+      "teaches": "Read the 1 ms pulse voltage response peaking at +39.1 mV and diving to −76.2 mV alongside the sequential gNa (31.4 mS/cm²) and gK (12.5 mS/cm²) conductance waves.",
+      "source": "RK4 integration (dt = 0.02 ms) of the 1952 Hodgkin-Huxley equations at I_stim = 10.0 µA/cm² and gNa = 1.00x, rendered from the linked plate."
+    },
+    "An arch in phase space and the sodium fold": {
+      "figure": "./phase-space-manifold.webp",
+      "teaches": "See how a suprathreshold orbit vaults over the folded cyan V-nullcline sail in (V, n, h) space while a grey subthreshold loop stays trapped beside the white resting bead.",
+      "source": "Closed-form fast-subsystem V-nullcline h_null(V, n) and 4D RK4 trajectory at t = 3.50 ms, rendered from the Lab scene."
+    },
+    "Why a second pulse hits a wall": {
+      "figure": "./paired-refractory-block.svg",
+      "teaches": "Compare a +39.1 mV first spike against an identical 10.0 µA/cm² second pulse at +6 ms that stalls at −73.0 mV because gK stays elevated (3.54 mS/cm²) and sodium channels remain inactivated.",
+      "source": "RK4 paired-pulse simulation (pulses at 1 ms and 7 ms, I_stim = 10.0 µA/cm²), rendered from the linked plate at t = 8.00 ms."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the physical and mathematical limits: space-clamped geometry, 6.3 °C squid constants, single-channel noise, and the continuous canard quasi-threshold."
+    },
+    "Reading further": {
+      "proseOnly": "References to the standalone Lab and classic electrophysiology and dynamical-systems sources."
+    }
+  }
+}

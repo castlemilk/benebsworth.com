@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Standing waves along a carbon chain": {
+      "proseOnly": "Two equations derive the exact linear-polyene Huckel eigenvalues, atomic coefficients, and mirror-plane parity identity directly from the tridiagonal Hamiltonian."
+    },
+    "Why 4+2 reinforces at both ends": {
+      "figure": "./diels-alder-allowed.webp",
+      "teaches": "See both terminal 2p lobes of butadiene HOMO and ethylene LUMO match in phase across the central nodal plane to build two constructive teal bridges (+0.0603 each, +0.1205 total at 2.40 A).",
+      "source": "Equations 1 to 3 rendered from the Lab model at the default Thermal 4+2 entry state (z = 2.40 A, zeta = 1.85 A^-1)."
+    },
+    "Exact cancellation in thermal 2+2": {
+      "figure": "./thermal-2plus2-cancellation.webp",
+      "teaches": "Compare the constructive teal left bond (+0.0904) against the destructive rose cancellation node on the right (-0.0904) at 2.20 A, proving exact zero net overlap in thermal 2+2.",
+      "source": "Equations 2 to 4 rendered from the Lab model at the Thermal 2+2 forbidden preset (z = 2.20 A)."
+    },
+    "One ultraviolet photon flips the parity": {
+      "figure": "./uv-2plus2-fmo-plate.svg",
+      "teaches": "Read how UV promotion moves one electron to the antisymmetric orbital so degenerate A+A pairing restores constructive overlap (+0.1809) and switches on first-order stabilisation (-0.317 |beta| at 2.20 A).",
+      "source": "Linked FMO ladder and Slater overlap plate rendered from the Lab model at the UV 2+2* allowed preset (z = 2.20 A)."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the physical scope of frozen planar Huckel orbitals, Slater radial overlap calibration, and the antarafacial or stepwise alternatives to concerted suprafacial paths."
+    },
+    "Reading further": {
+      "proseOnly": "A list of classic primary papers and textbooks."
+    }
+  }
+}

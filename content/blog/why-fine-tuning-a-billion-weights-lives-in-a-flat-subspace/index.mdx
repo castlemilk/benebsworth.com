@@ -1,0 +1,143 @@
+---
+title: "Why fine-tuning a billion weights lives in a flat subspace"
+date: "2026-12-17T00:00:00.000Z"
+description: "Factoring a 4096 by 4096 weight update into rank-8 matrices cuts trainable weights 256-fold, and the Eckart-Young-Mirsky theorem sets the exact error."
+labels: ai,machine-learning,lora,linear-algebra
+draft: true
+release: false
+heroImage: /blog/why-fine-tuning-a-billion-weights-lives-in-a-flat-subspace/hero.webp
+takeaways:
+  - "A rank-8 LoRA update BA on a 4096 by 4096 layer stores 65,536 weights, or 0.391% of the 16,777,216 dense matrix (256x fewer)."
+  - "Truncated SVD minimises rank-r error in both spectral norm (exact gap σ_{r+1}) and Frobenius norm (exact tail √∑_{k>r} σ_k²)."
+  - "Above the critical decay exponent α = 1/2, the energy tail converges: at α = 1.1, rank 8 holds 95.72% of energy and 95% needs rank 7 at any width."
+  - "Below α = 1/2 the tail diverges with width d: at α = 0.3, rank 8 holds 5.81% and 95% demands rank 3,617, costing 1.77x more weights than a dense update."
+---
+
+A single linear projection in a transformer holds $4096 \times 4096 = 16{,}777{,}216$ weights. Low-Rank Adaptation (LoRA) freezes that matrix and replaces its fine-tuning update $\Delta W$ with two thin factors, $B \in \mathbb{R}^{4096 \times 8}$ and $A \in \mathbb{R}^{8 \times 4096}$. Together they train $65{,}536$ numbers, or $0.391\%$ of the layer. A natural guess is that discarding $99.6\%$ of the free entries must discard nearly all of the update's capacity. If every singular direction carried equal weight, that guess would be right.
+
+Under a decaying singular spectrum $\sigma_k = k^{-\alpha}$ with $\alpha = 1.1$, the guess fails. Rank $8$ captures $95.72\%$ of the squared Frobenius norm, and $95\%$ capture needs only $r_{95} = 7$ even as the layer grows infinitely wide. Flatten the spectrum below $\alpha = 1/2$ and the result flips: at $\alpha = 0.3$, rank $8$ keeps just $5.81\%$, and reaching $95\%$ demands rank $3{,}617$, more weights than the dense layer itself.
+
+Assume familiarity with matrix multiplication, inner products and the singular value decomposition (SVD). Throughout, updates are normalised to $\sigma_1 = 1$, singular values follow $\sigma_k = k^{-\alpha}$ for $k = 1$ to $d$, and the observables are the spectral error $\|\Delta W - W_r\|_2$, the Frobenius error $\|\Delta W - W_r\|_F$, the captured energy $E(r)$ and the parameter fraction $2r/d$.
+
+## Factoring an update into two thin matrices
+
+Full fine-tuning shifts a pretrained matrix $W_0 \in \mathbb{R}^{d \times d}$ to $W_0 + \Delta W$ and tracks optimiser states for all $d^2$ entries. Hu et al. (2021) restrict the update to rank at most $r \ll d$ by writing $\Delta W = B A$ with $B \in \mathbb{R}^{d \times r}$ and $A \in \mathbb{R}^{r \times d}$.
+
+<Equation id="eqn:lora-low-rank-subspace-1" number="1" caption="LoRA factors the update into two rank-r matrices B and A, reducing trainable weights on a square d by d layer by d/(2r)." latex="W = W_0 + \Delta W = W_0 + B A, \qquad f_{\mathrm{params}} = \frac{2 r d}{d^2} = \frac{2r}{d}">
+
+$$
+W = W_0 + \Delta W = W_0 + B A, \qquad f_{\mathrm{params}} = \frac{2 r d}{d^2} = \frac{2r}{d}
+$$
+
+</Equation>
+
+For $d = 4096$ ($16{,}777{,}216$ entries), rank $r = 8$ uses $65{,}536$ weights ($0.391\%$, a $256\times$ reduction). Rank $r = 2$ uses $16{,}384$ ($0.098\%$, $1{,}024\times$ fewer), and rank $r = 64$ uses $524{,}288$ ($3.125\%$, $32\times$ fewer). Break-even sits at $r = d/2 = 2{,}048$, beyond which $B$ and $A$ store more entries than $\Delta W$.
+
+Setting $B = 0$ and drawing $A$ from a Gaussian starts training at $\Delta W = 0$ with nonzero gradients on $B$, and after training $B A$ folds back into $W_0$ with zero inference overhead. For any invertible $r \times r$ matrix $G$, $(B G)(G^{-1} A) = B A$, so only the $r$-dimensional column space of $B$ and row space of $A$ carry geometric meaning.
+
+<Callout type="thinking">
+Aghajanyan, Gupta and Zettlemoyer (2021) showed that larger pretrained language models have lower intrinsic dimension during fine-tuning. Hu et al. (2021) turned that finding into a matrix constraint: if the task update already sits inside a flat subspace, factorising it avoids tracking millions of redundant coordinates.
+</Callout>
+
+## An ellipsoid flattened onto a subspace
+
+Take a non-symmetric $3 \times 3$ update $\Delta W = U \Sigma V^T$ with $\Sigma = \mathrm{diag}(1, 2^{-\alpha}, 3^{-\alpha})$ and fixed orthogonal bases $U, V \in SO(3)$ ($U \neq V$, like attention projections). Applying $\Delta W$ to the unit input sphere $S^2$ rotates each input $\mathbf{x}$ into right singular coordinates $c_k = \mathbf{v}_k^T \mathbf{x}$, scales each by $\sigma_k$, and places it along the output axes $\mathbf{u}_k$.
+
+<Equation id="eqn:lora-low-rank-subspace-2" number="2" caption="Exact singular value decomposition of ΔW and its rank-r truncation in balanced LoRA factor form." latex="\Delta W = \sum_{k=1}^{d} \sigma_k \mathbf{u}_k \mathbf{v}_k^T, \qquad W_r = \sum_{k=1}^{r} \sigma_k \mathbf{u}_k \mathbf{v}_k^T = \bigl(U_r \Sigma_r^{1/2}\bigr)\bigl(\Sigma_r^{1/2} V_r^T\bigr)">
+
+$$
+\Delta W = \sum_{k=1}^{d} \sigma_k \mathbf{u}_k \mathbf{v}_k^T, \qquad W_r = \sum_{k=1}^{r} \sigma_k \mathbf{u}_k \mathbf{v}_k^T = \bigl(U_r \Sigma_r^{1/2}\bigr)\bigl(\Sigma_r^{1/2} V_r^T\bigr)
+$$
+
+</Equation>
+
+The full image $\Delta W(S^2)$ is an ellipsoid touching $S^2$ at $\pm \mathbf{u}_1$ with semi-axes $(1, 2^{-\alpha}, 3^{-\alpha})$. Taking $B_r = U_r \Sigma_r^{1/2}$ and $A_r = \Sigma_r^{1/2} V_r^T$ flattens that ellipsoid onto $W_r(S^2)$: a 1D line along $\mathbf{u}_1$ for $r = 1$, a filled 2D elliptical disc in $\mathrm{span}(\mathbf{u}_1, \mathbf{u}_2)$ for $r = 2$, or the full shell for $r = 3$.
+
+![Three-dimensional weight update ellipsoid at alpha = 1.1 sliced by the glowing violet rank-2 elliptical disc, showing retained cyan axes u1 and u2, discarded amber axis u3 of length 0.299, and short rose orthogonal residual drop-lines.](./lora-flat-subspace.webp)
+
+At $\alpha = 1.1$, the semi-axes are $\sigma_1 = 1.000$, $\sigma_2 = 0.4665$ and $\sigma_3 = 0.2987$. Because the left singular vectors are orthogonal, every output splits cleanly into $W_r \mathbf{x}$ and a perpendicular residual $\mathbf{e}(\mathbf{x}) = (\Delta W - W_r)\mathbf{x}$ satisfying $\langle W_r \mathbf{x}, \mathbf{e}(\mathbf{x}) \rangle = 0$ and $\|\Delta W \mathbf{x}\|_2^2 = \|W_r \mathbf{x}\|_2^2 + \|\mathbf{e}(\mathbf{x})\|_2^2$. Every rose drop-line meets the violet disc at a right angle.
+
+## Exact error from Eckart-Young-Mirsky
+
+The Eckart-Young-Mirsky theorem (Eckart and Young 1936 for Frobenius norm, and Mirsky 1960 for all unitarily invariant norms) proves that no rank-$r$ matrix $M = B A$ beats $W_r$ in either the worst-case spectral norm or the Frobenius norm.
+
+<Equation id="eqn:lora-low-rank-subspace-3" number="3" caption="Eckart-Young-Mirsky exact lower bounds over all matrices of rank at most r, attained by truncated SVD." latex="\min_{\mathrm{rank}(M) \le r} \|\Delta W - M\|_2 = \sigma_{r+1}, \qquad \min_{\mathrm{rank}(M) \le r} \|\Delta W - M\|_F = \sqrt{\sum_{k=r+1}^{d} \sigma_k^2}">
+
+$$
+\min_{\mathrm{rank}(M) \le r} \|\Delta W - M\|_2 = \sigma_{r+1}, \qquad \min_{\mathrm{rank}(M) \le r} \|\Delta W - M\|_F = \sqrt{\sum_{k=r+1}^{d} \sigma_k^2}
+$$
+
+</Equation>
+
+The spectral-norm proof is three lines. Any rank-$r$ matrix $M \in \mathbb{R}^{d \times d}$ has a null space of dimension at least $d - r$, which must meet the $(r + 1)$-dimensional span of $(\mathbf{v}_1, \dots, \mathbf{v}_{r+1})$ in a unit vector $\mathbf{z}$. There $M \mathbf{z} = \mathbf{0}$, so $\|(\Delta W - M)\mathbf{z}\|_2^2 = \sum_{k=1}^{r+1} \sigma_k^2 (\mathbf{v}_k^T \mathbf{z})^2 \ge \sigma_{r+1}^2$, forcing $\|\Delta W - M\|_2 \ge \sigma_{r+1}$.
+
+<SpatialLab slug="lora-low-rank-subspace" />
+
+Open **Task update (α = 1.1, r = 8)** and step through the four timeline stops. At **Input along v₁ (zero gap)**, the residual is $0.000$. At **Input along v₂ (rank-1 gap)**, switching to **Rank 1 (line)** raises the probe residual to $0.467$ (matching $\sigma_2$), with Frobenius error $\sqrt{0.4665^2 + 0.2987^2} = 0.554$ and $76.5\%$ 3D energy. Return to **Rank 2 (disc)** at **Equal-mix RMS probe**, where $\mathbf{x} = (\mathbf{v}_1 + \mathbf{v}_2 + \mathbf{v}_3)/\sqrt{3}$: the residual reads $0.172 = 0.2987/\sqrt{3}$, equal to the sphere-averaged RMS error $\|\Delta W - W_2\|_F / \sqrt{3}$. Advance to **Worst-case input v₃ (σ₃ gap)** to hit $0.299$, or choose **Full rank 3 (zero 3D error)** to zero every residual.
+
+<PullQuote>
+No low-rank product BA can shorten the longest perpendicular drop-line below the first discarded singular value, or cut the sphere-averaged squared residual below the discarded spectral tail.
+</PullQuote>
+
+## The spectral energy curve for a 4096 by 4096 layer
+
+The same Pythagorean split scales to a $4096 \times 4096$ transformer layer with $d = 4096$ modes. Define the cumulative Frobenius energy $E(r)$ as the fraction of squared Frobenius norm kept inside $W_r$.
+
+<Equation id="eqn:lora-low-rank-subspace-4" number="4" caption="Cumulative Frobenius energy captured at rank r, complementary to the squared relative Frobenius error." latex="E(r) = \frac{\sum_{k=1}^{r} \sigma_k^2}{\sum_{k=1}^{d} \sigma_k^2} = 1 - \frac{\|\Delta W - W_r\|_F^2}{\|\Delta W\|_F^2}">
+
+$$
+E(r) = \frac{\sum_{k=1}^{r} \sigma_k^2}{\sum_{k=1}^{d} \sigma_k^2} = 1 - \frac{\|\Delta W - W_r\|_F^2}{\|\Delta W\|_F^2}
+$$
+
+</Equation>
+
+The linked plate plots both panels over a shared logarithmic rank axis from $1$ to $64$. On the upper log-log scree curve, $\sigma_k = k^{-\alpha}$ is a straight line of slope $-\alpha$, split into kept violet modes and the rose Eckart-Young tail. Below it, $E(r)$ climbs past the teal $95\%$ target.
+
+![Linked spectral plate for a 4096 by 4096 layer at alpha = 1.1 and rank 8: log-log scree curve separating kept violet modes from the rose tail above cumulative Frobenius energy crossing 95% at rank 7 and reaching 95.72% at rank 8 with 65,536 trainable weights (0.391%, 256x fewer).](./spectral-energy-plate.svg)
+
+At $\alpha = 1.1$, the full sum $\sum_{k=1}^{4096} k^{-2.2} = 1.4905$ is within $0.003\%$ of $\zeta(2.2)$. Rank $8$ captures $95.72\%$ of that energy with $65{,}536$ weights ($0.391\%$, $256\times$ fewer), clearing $95\%$ at $r_{95} = 7$ with spectral error $\sigma_9 = 0.0892$. Choose **Steep narrow task (α = 2.0, r = 2)**: total energy converges to $\zeta(4) = \pi^4/90 = 1.0823$, rank $1$ captures $92.39\%$, rank $2$ captures $98.17\%$ with $16{,}384$ weights ($0.098\%$, $1{,}024\times$ fewer), and rank $8$ reaches $99.95\%$.
+
+<Callout type="info">
+Mind the square root between energy capture and matrix error. At $\alpha = 1.1$, keeping $95.72\%$ of squared Frobenius energy still leaves $4.28\%$ uncaptured, which is a $\sqrt{0.0428} = 20.68\%$ relative Frobenius norm error. Pushing that matrix error down to $6.1\%$ takes rank $64$, where $E(64) = 99.63\%$ and trainable weights stay at $3.125\%$.
+</Callout>
+
+## Where low rank fails: the alpha = 1/2 phase boundary
+
+A fixed tiny rank survives billion-weight scaling only above the $p$-series convergence threshold of $\sum_{k=1}^d k^{-2\alpha}$ at $2\alpha = 1$, or $\alpha = 1/2$.
+
+<Equation id="eqn:lora-low-rank-subspace-5" number="5" caption="Tail asymptotics across α = 1/2: width-independent capture above 1/2 versus width-proportional rank below 1/2." latex="\begin{aligned} \alpha > \tfrac{1}{2}:\quad & 1 - E(r) \lesssim \frac{r^{1-2\alpha}}{(2\alpha - 1)\,\zeta(2\alpha)} \quad (\text{independent of } d) \\ \alpha < \tfrac{1}{2}:\quad & E(r) \approx \left(\frac{r}{d}\right)^{1-2\alpha}, \qquad \frac{r_{95}}{d} \approx 0.95^{\frac{1}{1-2\alpha}} \end{aligned}">
+
+$$
+\begin{aligned}
+\alpha > \tfrac{1}{2}:\quad & 1 - E(r) \lesssim \frac{r^{1-2\alpha}}{(2\alpha - 1)\,\zeta(2\alpha)} \quad (\text{independent of } d) \\
+\alpha < \tfrac{1}{2}:\quad & E(r) \approx \left(\frac{r}{d}\right)^{1-2\alpha}, \qquad \frac{r_{95}}{d} \approx 0.95^{\frac{1}{1-2\alpha}}
+\end{aligned}
+$$
+
+</Equation>
+
+Above $\alpha = 1/2$, the infinite tail converges, so widening a layer tenfold adds almost no energy beyond $r$: $r_{95}$ stays fixed ($7$ at $\alpha = 1.1$, $2$ at $\alpha = 2.0$) while $2r/d \to 0$. Right at $\alpha = 0.5$, the sum grows logarithmically as $H_{4096} = \ln(4096) + \gamma + O(d^{-1}) \approx 8.895$: rank $8$ captures only $30.55\%$, and $r_{95} = 2{,}626$ already crosses the $2{,}048$ break-even rank.
+
+Select **Flat spectrum failure (α = 0.3, r = 8)** to watch low rank break. In 3D the ellipsoid swells to $(1.000, 0.812, 0.719)$ and the rose residuals tower up to $0.719$. On the $4096 \times 4096$ layer, rank $8$ captures $5.81\%$ ($97.05\%$ relative Frobenius error), rank $64$ reaches $16.67\%$, and $95\%$ energy needs $r_{95} = 3{,}617$ (matching $4096 \times 0.95^{2.5} \approx 3{,}603$). That costs $29.63\text{M}$ weights in $B A$, or $1.77\times$ more than the dense layer.
+
+![Three-dimensional weight update ellipsoid at alpha = 0.3: the sky-blue shell swells nearly out to the grey unit sphere with semi-axes 1.000, 0.812, and 0.719, and tall rose residual drop-lines tower up to 0.719 off the flat violet disc.](./flat-spectrum-failure.webp)
+
+<Callout type="warning">
+Real training runs follow this split. Narrow instruction tuning induces steep update spectra where $r = 4$ to $16$ matches full fine-tuning. Broad continual pretraining spreads gradient energy across hundreds of modes, flattening the effective exponent toward $1/2$: as Biderman et al. (2024) measured, low-rank adapters then underfit the new domain even while forgetting less of the base model.
+</Callout>
+
+## What the model leaves out
+
+This model assumes one pure power law $\sigma_k = k^{-\alpha}$ on a single square layer. Real weight updates often mix a steep leading head with a flat Marchenko-Pastur noise bulk, and attention projections ($W_Q, W_K, W_V, W_O$) can differ in effective rank from MLP layers.
+
+Frobenius and spectral norms also weight every unit input direction equally. Transformer hidden states occupy an anisotropic covariance cone $\Sigma_x$, so preserving activations minimises $\|(\Delta W - W_r)\Sigma_x^{1/2}\|_F$ rather than $\|\Delta W - W_r\|_F$. Finally, Eckart-Young-Mirsky scores static approximation of a fixed target $\Delta W$, whereas LoRA optimises $B$ and $A$ by stochastic gradient descent using Hu et al.'s $\alpha_{\text{LoRA}}/r$ scaling, Adam moments and memory budgets that also include quantised base weights and embeddings.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/lora-low-rank-subspace/)
+- Carl Eckart and Gale Young, "The approximation of one matrix by another of lower rank", *Psychometrika* 1 (1936), pages 211 to 218: Frobenius-norm optimality of truncated SVD
+- Leon Mirsky, "Symmetric gauge functions and unitarily invariant norms", *Quarterly Journal of Mathematics* 11 (1960), pages 50 to 59: extension to all unitarily invariant norms including the spectral norm
+- Edward Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang and Weizhu Chen, "LoRA: Low-Rank Adaptation of Large Language Models" (2021, ICLR 2022): introduces $W_0 + BA$ and rank-4 to rank-8 adaptation on GPT-3 175B
+- Armen Aghajanyan, Sonal Gupta and Luke Zettlemoyer, "Intrinsic Dimensionality Explains the Effectiveness of Language Model Fine-Tuning" (ACL 2021): measures the low intrinsic dimension of language-model adaptation
+- Dan Biderman et al., "LoRA Learns Less and Forgets Less" (TMLR 2024): compares low-rank fine-tuning against full fine-tuning on narrow tasks and broad continual pretraining
+- Gene Golub and Charles Van Loan, *Matrix Computations* (4th edition, Johns Hopkins University Press, 2013): SVD, Eckart-Young-Mirsky bounds and optimal subspace projections

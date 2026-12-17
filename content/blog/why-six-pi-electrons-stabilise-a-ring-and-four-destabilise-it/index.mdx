@@ -1,0 +1,128 @@
+---
+title: "Why six pi electrons stabilise a ring and four destabilise it"
+date: "2026-12-17T00:00:00.000Z"
+description: "Diagonalise the Hückel matrix of a regular carbon ring, read its eigenvalues off an inscribed Frost circle, and measure why 6 pi electrons stabilise while 4 lose to an open chain."
+labels: chemistry,quantum-chemistry,molecular-orbitals,aromaticity
+draft: true
+release: false
+heroImage: /blog/why-six-pi-electrons-stabilise-a-ring-and-four-destabilise-it/hero.webp
+takeaways:
+  - "A regular ring of n carbon 2p_z orbitals has exact Hückel eigenvalues α + 2β cos(2πm/n), lying on the vertices of an n-gon inscribed point-down in a Frost circle of radius 2|β|."
+  - "Benzene (n = 6, 6 π electrons) fills every bonding shell to E_π = 6α + 8.000β: +2.000β below three ethylenes and +1.012β below linear hexatriene."
+  - "Square cyclobutadiene (n = 4, 4 π electrons) places two parallel-spin electrons at E = α, giving 4α + 4.000β: 0.000β over two ethylenes and −0.472β worse than linear 1,3-butadiene."
+  - "Because the bottom vertex holds 2 electrons and each higher ring shell holds 4, closed-shell stability peaks at 4k + 2 π electrons, rescuing ionic odd rings such as C₅H₅⁻ (+1.008β over linear pentadienyl anion)."
+---
+
+Close a conjugated carbon chain into a ring and you gain one extra nearest-neighbour bond. A natural first guess is that ring closure should always lower the $\pi$-electron energy, beating both isolated double bonds and the open chain of the same length by a margin that scales smoothly with ring size $n$.
+
+That guess fails at $n = 4$. Benzene ($\mathrm{C}_6\mathrm{H}_6$, 6 $\pi$ electrons) drops $2.000|\beta|$ below three isolated ethylenes and $1.012|\beta|$ below linear 1,3,5-hexatriene. Square cyclobutadiene ($\mathrm{C}_4\mathrm{H}_4$, 4 $\pi$ electrons) gains $0.000|\beta|$ over two ethylenes and lands $0.472|\beta|$ *higher* in energy than open-chain 1,3-butadiene, even with an extra carbon-carbon bond. Closing a ring can either bind electrons tighter or destabilise them.
+
+Assume familiarity with symmetric matrices, molecular orbitals, and Hund's rule. Three choices stay fixed throughout: the ring is a planar regular $n$-gon with one $2p_z$ orbital per carbon, adjacent carbons share one negative resonance integral $\beta < 0$ with zero overlap between sites, and the observables are the eigenvalues $(E_k - \alpha)/\beta$, total $\pi$ energy $E_\pi$, and delocalisation energy against localised double bonds and the open linear chain.
+
+## The cyclic Hamiltonian and its standing waves
+
+Label the $n$ carbons $j = 0, 1, \dots, n - 1$ around the polygon at azimuth $\theta_j = 2\pi j / n$. Each carbon contributes one $2p_z$ orbital $\chi_j$ perpendicular to the ring plane. In Erich Hückel's 1931 approximation, every diagonal element equals the carbon Coulomb integral $\alpha$, every bonded neighbour pair carries $\beta < 0$, and non-adjacent entries vanish.
+
+<Equation id="eqn:huckel-benzene-1" number="1" caption="The cyclic Hückel Hamiltonian H = αI + βA_n reduces Hc = Ec to the eigenvalue problem of the ring adjacency matrix A_n." latex="H = \alpha I + \beta A_n, \qquad (A_n \mathbf{c})_j = c_{j-1 \bmod n} + c_{j+1 \bmod n} = x_k c_j, \qquad x_k = \frac{E_k - \alpha}{\beta}">
+
+$$
+H = \alpha I + \beta A_n, \qquad (A_n \mathbf{c})_j = c_{j-1 \bmod n} + c_{j+1 \bmod n} = x_k c_j, \qquad x_k = \frac{E_k - \alpha}{\beta}
+$$
+
+</Equation>
+
+Because the ring closes after $n$ steps, $A_n$ commutes with cyclic vertex shifts. Discrete waves $e^{i 2\pi m j / n}$ are exact eigenstates for integer angular quantum numbers $m \in \{0, 1, \dots, \lfloor n/2 \rfloor\}$, matching $c_{j+n} = c_j$. Real combinations yield an orthonormal standing-wave basis.
+
+<Equation id="eqn:huckel-benzene-2" number="2" caption="Exact cyclic eigenvalues and real orthonormal eigenvectors. Every shell with 0 < m < n/2 is doubly degenerate, and any phase angle φ rotates smoothly inside that 2D eigenspace." latex="\begin{aligned} E_m &= \alpha + 2\beta \cos\!\left(\frac{2\pi m}{n}\right), \qquad m \in \{0, 1, \dots, \lfloor n/2 \rfloor\} \\ c_j(\phi) &= \sqrt{\frac{2}{n}} \cos\!\left(\frac{2\pi m j}{n} - \phi\right) \quad (0 < m < n/2), \qquad c_j^{(0)} = \frac{1}{\sqrt{n}}, \qquad c_j^{(n/2)} = \frac{(-1)^j}{\sqrt{n}} \end{aligned}">
+
+$$
+\begin{aligned}
+E_m &= \alpha + 2\beta \cos\!\left(\frac{2\pi m}{n}\right), \qquad m \in \{0, 1, \dots, \lfloor n/2 \rfloor\} \\
+c_j(\phi) &= \sqrt{\frac{2}{n}} \cos\!\left(\frac{2\pi m j}{n} - \phi\right) \quad (0 < m < n/2), \qquad c_j^{(0)} = \frac{1}{\sqrt{n}}, \qquad c_j^{(n/2)} = \frac{(-1)^j}{\sqrt{n}}
+\end{aligned}
+$$
+
+</Equation>
+
+Test equation (2) on benzene ($n = 6$). At $m = 0$, every carbon carries $c_j = +1/\sqrt{6} \approx +0.408$ with zero vertical nodal planes and energy $\alpha + 2\beta$. At $m = 1$, the doubly degenerate HOMO ($e_{1g}$) sits at $E = \alpha + 1.000\beta$ with one vertical nodal plane. At $\phi = 0^\circ$, carbons C1 and C4 hold peak amplitudes $\pm 1/\sqrt{3} \approx \pm 0.577$, the four intermediate carbons hold $\pm 0.289$, and the nodal plane bisects two opposite C-C bonds.
+
+![Benzene HOMO (n = 6, k = 1, m = 1) at φ = 0°: teal and rose 2p_z dumbbell lobes scale with exact eigenvector amplitudes (+0.577 and +0.289 on the right, −0.577 and −0.289 on the left), split by an amber vertical nodal plane while the sky-blue standing wave threads every teal tip.](./benzene-homo-lobes.webp)
+
+Advance $\phi$ to $90^\circ$ and the cosine mode turns into its orthogonal sine partner: the nodal plane slices straight through C1 and C4 ($c_0 = c_3 = 0$) while the remaining four carbons take $\pm 0.500$. Direct matrix multiplication verifies $\|A_n \mathbf{c}(\phi) - x_k \mathbf{c}(\phi)\|_2 < 10^{-14}$ at every angle. Above the HOMO sit the degenerate LUMO pair at $m = 2$ ($E = \alpha - \beta$, two nodal planes) and the highest antibonding state at $m = 3$ ($E = \alpha - 2\beta$, three nodal planes).
+
+## Why four electrons lose to an open chain
+
+Measure ring stabilisation against two baselines sharing the same carbon count $n$ and electron count $N_e$. The first is a localised Kekulé structure of $\lfloor n/2 \rfloor$ isolated ethylenes ($\alpha \pm \beta$) plus one isolated $2p_z$ orbital at $\alpha$ when $n$ is odd, giving $n\alpha + n\beta$ for neutral even rings. The stricter baseline is the open linear polyene chain $P_n$, which breaks just one ring bond and removes all orbital degeneracies.
+
+<Equation id="eqn:huckel-benzene-3" number="3" caption="Open linear polyene eigenvalues and ring-closure stabilisation. Since β < 0, a positive ΔB_lin means cyclic stabilisation below the open chain." latex="E_r^{\mathrm{lin}} = \alpha + 2\beta \cos\!\left(\frac{r\pi}{n+1}\right) \quad (r = 1, \dots, n), \qquad \Delta E_{\mathrm{lin}} = \left(B_{\mathrm{cyc}} - B_{\mathrm{lin}}\right)\beta">
+
+$$
+E_r^{\mathrm{lin}} = \alpha + 2\beta \cos\!\left(\frac{r\pi}{n+1}\right) \quad (r = 1, \dots, n), \qquad \Delta E_{\mathrm{lin}} = \left(B_{\mathrm{cyc}} - B_{\mathrm{lin}}\right)\beta
+$$
+
+</Equation>
+
+Filling 6 electrons into benzene puts 2 into $\alpha + 2\beta$ and 4 into the degenerate $\alpha + \beta$ pair. Total energy reaches $E_\pi = 6\alpha + 8.000\beta$, $+2.000\beta$ below three ethylenes and $+1.012\beta$ below linear hexatriene ($6\alpha + 6.988\beta$), with a closed-shell HOMO-LUMO gap of $2.000|\beta|$.
+
+Square cyclobutadiene ($n = 4$, 4 electrons) fills 2 electrons into $\alpha + 2\beta$, then encounters a doubly degenerate nonbonding shell at $E = \alpha$. By Hund's rule, the last 2 electrons occupy separate orbitals with parallel spins, creating a triplet diradical with zero gap. Total energy is $E_\pi = 4\alpha + 4.000\beta$: $0.000\beta$ over two ethylenes and $-0.472\beta$ worse than linear 1,3-butadiene ($4\alpha + 2\sqrt{5}\beta = 4\alpha + 4.472\beta$).
+
+![Square cyclobutadiene nonbonding SOMO (n = 4, k = 1, m = 1) at φ = 0°: opposite carbons carry ±0.707 lobes while the other two carbons sit dead on the amber nodal plane with zero amplitude, leaving zero nearest-neighbour overlap and E = α.](./cyclobutadiene-somo.webp)
+
+The 3D SOMO explains $E = \alpha$ at a glance. At $\phi = 0^\circ$, the amber nodal plane passes directly through carbons C2 and C4 ($c_1 = c_3 = 0$). The remaining lobes sit on opposite corners C1 and C3 with no direct bond between them, so every neighbour product $c_j c_{j+1}$ is zero.
+
+Open the Lab on **Benzene HOMO (6π, aromatic)** at stop **Cosine basis (0°)** and read $E_\pi = 6\alpha + 8.000\beta$, $+2.000\beta$ vs ethylenes, $+1.012\beta$ vs linear chain, and $c_0 = +0.577$. Click **Sine partner (90°)** to rotate the nodal plane onto C1 and C4 ($c_0 = 0.000$) while $\|A\mathbf{c} - x\mathbf{c}\|$ stays $0.0 \times 10^0$. Switch to **Cyclobutadiene SOMO (4π, antiaromatic)** to watch the linear energy swing to $-0.472\beta$ with two unpaired spins at $\alpha$.
+
+<SpatialLab slug="huckel-benzene" />
+
+<PullQuote>
+Closing 1,3-butadiene into a square ring adds a fourth carbon-carbon bond and still raises the π energy by 0.472|β|.
+</PullQuote>
+
+## Reading aromaticity off the Frost circle
+
+Arthur Frost and Boris Musulin spotted in 1953 that equation (2) is a geometric projection. Draw a circle of radius $2|\beta|$ centred at $\alpha$ and inscribe a regular $n$-gon standing on one bottom vertex at $-\pi/2$. Vertex $r \in \{0, \dots, n - 1\}$ lands at height $\alpha - 2|\beta|\cos(2\pi r / n) = \alpha + 2\beta\cos(2\pi r / n)$, reading off the whole Hückel spectrum directly.
+
+Because one vertex always points down, the lowest shell holds 2 electrons while every higher ring shell pairs left-right vertices holding 4 electrons (up to a lone top vertex for even $n$). Filling every occupied shell cleanly therefore demands $4k + 2$ $\pi$ electrons.
+
+<Equation id="eqn:huckel-benzene-4" number="4" caption="Hückel's closed-shell count and the uniform Coulson π bond order shared by every C-C bond in symmetrically filled rings." latex="N_e^{\mathrm{aromatic}} = 4k + 2 \quad (k = 0, 1, 2, \dots), \qquad p_\pi = \sum_{r=0}^{n-1} \nu_r \, c_{r,j} c_{r,j+1} = \frac{B_{\mathrm{cyc}}}{2n}">
+
+$$
+N_e^{\mathrm{aromatic}} = 4k + 2 \quad (k = 0, 1, 2, \dots), \qquad p_\pi = \sum_{r=0}^{n-1} \nu_r \, c_{r,j} c_{r,j+1} = \frac{B_{\mathrm{cyc}}}{2n}
+$$
+
+</Equation>
+
+Equation (4) gives benzene a uniform Coulson $\pi$ bond order of $p_\pi = 8 / 12 = 0.667$ (total bond order $1.667$, matching its equal 1.39 Å C-C bonds). Square cyclobutadiene falls to $p_\pi = 4 / 8 = 0.500$, no higher than two isolated double bonds plus two single bonds.
+
+![Linked Frost-circle and stability plate for benzene (C₆H₆): the inscribed hexagon places all 6 paired electrons below α with a 2.000|β| gap, while ΔE against open linear chains across n = 3 to 8 peaks at n = 6 (+1.012β) and plunges to −0.472β at n = 4.](./frost-circle-stability.svg)
+
+<Callout type="info">
+Sign convention. The resonance integral β is negative because in-phase overlap between adjacent 2p_z orbitals lowers energy. Vertical axes climb from α + 2β (most bonding, bottom vertex) through α (centre) to α − 2β (top), so positive coefficients in E_π = N_e α + Bβ or ΔE = +1.012β represent net stabilisation.
+</Callout>
+
+## Rescuing odd rings with charge and why planar cyclooctatetraene fails
+
+Aromaticity follows electron count, not ring size. Neutral cyclopentadienyl ($\mathrm{C}_5\mathrm{H}_5^\bullet$, 5 electrons) is an open-shell radical with one vacancy at $\alpha + 0.618\beta$. Choose **Cyclopentadienyl anion (6π, aromatic)** ($n = 5, q = -1$): adding one electron completes the $4k + 2$ closed shell at $E_\pi = 6\alpha + 6.472\beta$, $+2.472\beta$ below localised bonds and $+1.008\beta$ below linear pentadienyl anion, with a $2.236|\beta|$ gap wider than benzene's. That extra binding explains why cyclopentadiene ($\mathrm{p}K_a \approx 16$) deprotonates far more readily than ordinary hydrocarbons.
+
+Switch the charge selector to `+1 cation (−1 e⁻)` and watch the $4k + 2$ peaks jump to $n = 3$ and $n = 7$. Cyclopropenyl cation ($\mathrm{C}_3\mathrm{H}_3^+$, $2\pi$) gains $+1.172\beta$ over allyl cation with a $3.000|\beta|$ gap, while tropylium cation ($\mathrm{C}_7\mathrm{H}_7^+$, $6\pi$) gains $+0.933\beta$ over linear heptatrienyl cation with a $1.692|\beta|$ gap. Between them, cyclopentadienyl cation ($\mathrm{C}_5\mathrm{H}_5^+$, $4\pi$) drops to $-0.228\beta$ as an antiaromatic triplet.
+
+Drag the ring-size slider to its maximum $n = 8$ (neutral) or choose **Cyclooctatetraene SOMO (8π, planar)**. The Frost octagon fills 6 electrons into bonding levels ($\alpha + 2\beta$, $\alpha + \sqrt{2}\beta$) and dumps the last 2 into the degenerate $m = 2$ pair at $E = \alpha$, yielding a zero-gap triplet with $E_\pi = 8\alpha + 9.657\beta$. Its raw difference against linear octatetraene stays slightly positive ($+0.139\beta$) only because ring closure adds an eighth $\pi$ bond over seven chain bonds, yet the stability curve plunges to a clear $4k$ trough far below benzene.
+
+<Callout type="thinking">
+A symmetric molecule caught in a half-filled degenerate shell can split that degeneracy by distorting its nuclei. Real cyclobutadiene stretches into a rectangle with alternating single and double bonds via a pseudo-Jahn-Teller distortion, and cyclooctatetraene folds out of the plane into a D_2d tub so its four double bonds behave like isolated alkenes.
+</Callout>
+
+## What the model leaves out
+
+Hückel theory reduces $\pi$ chemistry to nearest-neighbour graph topology. It sets overlap $S_{ij} = \delta_{ij}$, holds $\beta$ constant across all bonds regardless of length, and ignores $\sigma$-frame angle strain, which heavily penalises small rings such as $\mathrm{C}_3\mathrm{H}_3^+$ and $\mathrm{C}_4\mathrm{H}_4$.
+
+It also omits electron-electron repulsion. Correlation splits the degenerate configurations of square cyclobutadiene so a low-spin singlet sits below the Hund triplet, and coupling to the $\sigma$ bonds drives it into a rectangular singlet with alternating 1.35 Å and 1.56 Å edges. Raw cyclic-minus-linear differences also mix cyclic resonance with the extra closing bond, which motivated Hess and Schaad's bond-additive reference scheme to recover negative resonance energies for large $4k$ rings. Quantitative thermochemistry and spectroscopy require self-consistent field, multireference CASSCF, or density functional methods that relax geometry and electron correlation together.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/huckel-benzene/)
+- Erich Hückel, "Quantentheoretische Beiträge zum Benzolproblem", *Zeitschrift für Physik* 70, 204 to 286 (1931): original cyclic $\pi$-orbital derivation and closed-shell stability rule
+- Arthur Frost and Boris Musulin, "A Mnemonic Device for Molecular Orbital Energies", *Journal of Chemical Physics* 21, 572 to 573 (1953): point-down inscribed polygon construction for cyclic polyenes
+- Andrew Streitwieser, *Molecular Orbital Theory for Organic Chemists* (Wiley, 1961): Hückel spectra, Coulson bond orders, and delocalisation energies across rings and chains
+- Keith Yates, *Hückel Molecular Orbital Theory* (Academic Press, 1978): worked cyclic and linear polyene derivations, Frost diagrams, and ionic aromatics
+- B A Hess and L J Schaad, "Hückel Molecular Orbital $\pi$ Resonance Energies: A New Approach", *Journal of the American Chemical Society* 93, 305 to 310 (1971): bond-additive reference energies isolating antiaromaticity in larger $4k$ rings

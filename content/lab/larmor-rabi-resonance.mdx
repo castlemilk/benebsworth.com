@@ -1,0 +1,11 @@
+## Watch a spiral collapse into one circle
+
+A spin starts at the north pole $|\uparrow\rangle$ in a strong vertical field $\Omega_0$. A weak transverse RF field $\Omega_1$ rotates near Larmor resonance. The Lab opens at **π pulse (full flip)** with $\Delta = 0$ and $\Omega_1/\Omega_0 = 0.08$. In the lab frame (amber), direct RK4 integration winds $6.25$ coils to reach $100.0\%$ inversion. In the rotating frame (cyan), one vertical circle around horizontal $\boldsymbol{\Omega}_{\mathrm{eff}}$ (violet) carries that exact same flip.
+
+Choose **Half-max detuning (Δ = Ω₁)** to tilt $\boldsymbol{\Omega}_{\mathrm{eff}}$ to $45.0^\circ$. Peak inversion drops to $50.0\%$ on the equator while oscillation speeds up to $1.414\,\Omega_1$. Choose **Far detuned (Δ = 3Ω₁)** to shrink the peak to $10.0\%$ at $18.4^\circ$. Switch **Reference frame** to isolate either trajectory, or try **Very weak drive (Ω₁ = 0.04Ω₀)** for $12.50$ turns and full inversion.
+
+## What the plate shows
+
+The upper plot traces inversion $P_\downarrow(t)$ across two resonant Rabi cycles, with hollow copper RK4 checkpoints on the exact curve. The lower plot draws the Lorentzian envelope $P_{\max}(\Delta) = 1 / (1 + (\Delta/\Omega_1)^2)$ and marks $\mathrm{FWHM} = 2\Omega_1$.
+
+The Lab uses the exact rotating-wave approximation without $T_1$ or $T_2$ relaxation. A linearly polarised coil adds a counter-rotating Bloch-Siegert shift of $\Omega_1^2 / (4\Omega_0)$, or $0.02\,\Omega_1$ at $\Omega_1/\Omega_0 = 0.08$. Source: Rabi, Ramsey and Schwinger, *Reviews of Modern Physics* 26, 167 (1954).

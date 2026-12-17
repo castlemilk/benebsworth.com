@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "The geometry of a summer day": {
+      "figure": "./present-solstice-orbit.webp",
+      "teaches": "See Earth tilted 23.44° toward the Sun near aphelion (1.0163 AU) on the June solstice, lighting 21.12 hours of the 65°N latitude ring for 477.9 W/m².",
+      "source": "Equations 1 and 2 evaluated for the J2000 present-day orbit (ε = 23.44°, e = 0.0167, ϖ = 102.9°, S₀ = 1361 W/m²), rendered from the Lab model."
+    },
+    "Why eccentricity barely moves the global mean": {
+      "proseOnly": "An exact algebraic derivation from Kepler's second law (equation 3) showing that annual global mean scales as (1 − e²)^(−1/2) and that perihelion longitude cancels identically from annual and half-year energy integrals."
+    },
+    "How three slow clocks swing 65°N by 140 W/m²": {
+      "figure": "./glacial-trigger-orbit.webp",
+      "teaches": "Compare the glacial-trigger orbit (e = 0.05, ε = 22.1°, ϖ = 90°) against present day: Earth moves out to 1.050 AU aphelion with smaller tilt, dropping 65°N June insolation to 427.7 W/m² (−50.2 W/m²).",
+      "source": "Equations 1, 2 and 4 rendered from the Lab model at the Glacial trigger preset (June solstice, λ_s = 90°)."
+    },
+    "Why a circular orbit still drives ice ages": {
+      "figure": "./circular-vs-full-plate.svg",
+      "teaches": "Read why setting e = 0 removes the 23 kyr precession beat yet leaves a 40.5 W/m² 41 kyr obliquity swing (471.5 to 512.1 W/m²) that dips 6.4 W/m² below present-day June insolation with zero global-mean change.",
+      "source": "Equations 1, 2 and 5 alongside the synthetic 200 kyr Berger-style cycle, rendered from the linked plate at Circular, low tilt (e = 0, ε = 22.1°)."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States physical and numerical model boundaries: missing climate feedbacks, the Mid-Pleistocene 100 kyr transition, synthetic vs N-body orbital series, and 3D visual eccentricity scaling."
+    },
+    "Reading further": {
+      "proseOnly": "Link to the standalone Lab and five foundational palaeoclimatology and celestial-mechanics references."
+    }
+  }
+}

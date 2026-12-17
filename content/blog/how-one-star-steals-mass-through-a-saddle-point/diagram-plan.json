@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "The corotating Roche potential and its saddle": {
+      "proseOnly": "Equations 1 and 2 define the corotating Roche potential and prove the (1 unstable, 2 confining) Hessian signature at L1 directly from algebra."
+    },
+    "Measuring the teardrop: Eggleton's radius against 3D volume": {
+      "figure": "./roche-contours-and-scaling.svg",
+      "teaches": "Read the equatorial Roche figure-eight, L1/L2/L3 saddles and donor fill surface alongside how Eggleton R_L, circularisation radius R_circ and closest approach r_min scale against log10(q).",
+      "source": "Equations 1, 3 and 5 plus adaptive RK4 stream integration, rendered from the linked Lab plate at q = 0.50, f = 1.00. Eggleton (1983), ApJ 268, 368."
+    },
+    "Why the Coriolis force turns infall into a ring": {
+      "figure": "./roche-stream-and-disc.webp",
+      "teaches": "See the 3D critical Roche teardrop lobes meeting at L1 and the Coriolis-deflected amber ballistic stream clearing M1 at r_min = 0.0656a to feed the cyan circularisation ring at R_circ = 0.1565a.",
+      "source": "Equation 4 integrated by adaptive RK4 from the linearised L1 unstable mode at q = 0.50, rendered from the Lab entry frame. Lubow & Shu (1975), ApJ 198, 383."
+    },
+    "Circularisation radius and the heavy-donor regime": {
+      "figure": "./heavy-donor-equipotentials.webp",
+      "teaches": "Compare how raising q to 3.00 swells the donor lobe to 0.476a, swings L1 to -0.361a with its unstable radial and confining transverse curvature arrows, and shrinks the accretion ring to 0.0942a.",
+      "source": "Equations 1, 2 and 5 in Equipotential shells view at q = 3.00, f = 1.00, rendered from the Lab model."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the physical boundaries of the synchronous circular point-mass potential and pressureless ballistic stream."
+    },
+    "Reading further": {
+      "proseOnly": "Annotated list of primary references and textbooks."
+    }
+  }
+}

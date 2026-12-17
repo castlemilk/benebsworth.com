@@ -18,7 +18,7 @@ export type SpatialLesson = {
   slug: string
   title: string
   description: string
-  category: 'maths' | 'physics' | 'chemistry' | 'biology' | 'earth' | 'engineering'
+  category: 'maths' | 'physics' | 'chemistry' | 'biology' | 'earth' | 'engineering' | 'ai' | 'cosmology'
   blogSlug: string
   accent: string
   /** Default camera distance at a square or wider aspect ratio. */

@@ -1,0 +1,11 @@
+## Copy the tail to erase multipath echoes
+
+On the left, four orthogonal subcarrier helices wind 1, 2, 3, and 4 full turns across the 16-sample FFT box. Overhead amber arcs copy the symbol tail to the front as the cyclic prefix. On the right, a 3D plane displays all 64 equalised QPSK points from four consecutive symbols. The Lab opens on **One sample short** at **FFT window entry (n = 0)**. The 2-sample prefix misses the 4-tap delay spread by one sample. The fourth tap glows rose in the previous symbol (0.165 leakage) and scatters the cloud to 18.20% RMS EVM.
+
+Drag **Cyclic prefix length L_cp** from 2 to 3, or choose **Exact guard cover**. The amber prefix swallows the fourth tap, leakage drops to 0.000, and RMS EVM collapses to 0.000% (error under $10^{-14}$). All 64 points snap onto the four white corners while payload efficiency shifts from 88.9% to 84.2%. Try **No cyclic prefix** (31.29% EVM and one QPSK symbol error) and **Echo-free channel** (0.000% EVM even at $L_{\text{cp}} = 0$). Scrub to **Mid-symbol payload (n = 7)** to see clean local samples coexist with global FFT interference.
+
+## What the plate shows
+
+The top panel plots exact discrete-time Dirichlet spectra $|W_k(f)|$ for subcarriers 1 to 4. Every peak sits directly above each neighbour's open-circle zero crossing. Below it, the solid teal RMS EVM curve drops off a cliff to 0.000% at $L_{\text{cp}} = L_{\text{ch}} - 1$. The dashed copper silent-guard curve stalls at a 25.55% inter-carrier interference floor.
+
+The model assumes noiseless baseband QPSK with exact timing, exact carrier lock, and known channel taps $H[k]$. Sources: Peled and Ruiz (IEEE ICASSP, 1980) and Tse and Viswanath, *Fundamentals of Wireless Communication* (2005).

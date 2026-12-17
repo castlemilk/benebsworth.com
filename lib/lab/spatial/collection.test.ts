@@ -9,7 +9,7 @@ import { getEffect } from '../registry'
 import { labPosterFor } from '../posters'
 import { topicFor } from '@/lib/topics'
 
-const DESK_LABEL: Record<string, RegExp> = { maths: /Math/, physics: /Physics/, engineering: /Electrical/, chemistry: /Chemistry/, biology: /Life Sciences/, earth: /Earth/ }
+const DESK_LABEL: Record<string, RegExp> = { maths: /Math/, physics: /Physics/, engineering: /Electrical/, chemistry: /Chemistry/, biology: /Life Sciences/, earth: /Earth/, ai: /^AI$/, cosmology: /Cosmology/ }
 
 describe('spatial science publishing contract', () => {
   it('publishes every catalogued essay with a distinct, discoverable experiment', async () => {

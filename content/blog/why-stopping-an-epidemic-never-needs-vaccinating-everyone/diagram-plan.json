@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Three compartments on a triangle": {
+      "proseOnly": "Equations 1 and 2 define the Kermack-McKendrick ODE system, simplex conservation, and the herd-immunity line before the geometry is rendered in the next section."
+    },
+    "One conserved curve fixes the peak": {
+      "figure": "./simplex-peak-overshoot.webp",
+      "teaches": "See the amber SIR orbit climb the conservation simplex to exact peak I_max = 30.1% right on the rose herd-immunity line S = 1/R₀, with the lime overshoot segment plunging beyond it to R∞ = 94.06%.",
+      "source": "Equations 1 and 3 rendered from the Lab model at R₀ = 3.0, v₀ = 0%, paused at the exact peak S = 1/R₀."
+    },
+    "Why the outbreak overshoots herd immunity": {
+      "figure": "./time-series-and-overshoot.svg",
+      "teaches": "Compare the time series S, I, R against the final-size curve R∞(R₀) and dashed herd-immunity curve 1 − 1/R₀, reading the 27.4 percentage point overshoot at R₀ = 3.0.",
+      "source": "RK4 integration of equation 1 and Newton solution of equation 4 across R₀ from 1 to 6 at v₀ = 0%."
+    },
+    "Pre-emptive vaccination moves the starting point": {
+      "figure": "./vaccinated-below-threshold.webp",
+      "teaches": "Verify that pre-immunising 67% places the initial state past the rose line S = 1/R₀ = 33.3% so the trajectory stays flat along the I = 0 edge with zero growth and zero overshoot.",
+      "source": "Equations 1 and 4 rendered from the Lab model at R₀ = 3.0 and pre-existing immunity v₀ = 67%."
+    },
+    "What the model leaves out": {
+      "proseOnly": "A statement of scope covering contact-network heterogeneity, latency, waning immunity, behavioural feedback, and stochastic fade-out."
+    },
+    "Reading further": {
+      "proseOnly": "A list of classic references and the link to the standalone Lab."
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Potential vorticity and the beta-plane": {
+      "figure": "./retrograde-meander.webp",
+      "teaches": "See how anticyclonic (rose, clockwise) ridge rings and cyclonic (cyan, anticlockwise) trough rings drive a wavenumber-3 crest −21.2° west while a 20 m/s jet blows +33.0° east over 1.50 days.",
+      "source": "Equations 1 and 2 evaluated at 45° N (U = 20 m/s, m = 3, l/k_0 = 1, Day 1.50), rendered from the Lab model."
+    },
+    "Exact dispersion and westward phase drift": {
+      "proseOnly": "The interactive SpatialLab lets the reader drag U from 20 to 50 m/s, compare the zero-wind limit and verify equation (2) directly against live readouts."
+    },
+    "Energy splits two ways: group velocity": {
+      "figure": "./dispersion-and-pv-plate.svg",
+      "teaches": "Compare zonal phase speed c_x(m) below U against group speed c_gx(m) above U for k > l, locate the zero crossing m_s = 3.93, and confirm ζ + Δf = 0 at ±1.44×10⁻⁵ s⁻¹.",
+      "source": "Equations 2, 3 and 4 at 45° N (U = 20 m/s, m = 3, l/k_0 = 1), rendered as the linked SVG plate."
+    },
+    "Stationary blocking waves": {
+      "figure": "./polar-blocking-wave.webp",
+      "teaches": "Read a polar-stereographic view of the four-wave blocking state (m = 4 near m_s = 3.93 at U = 20 m/s), where the white crest stays almost pinned at +1.1° while wind (+33.0°) and energy (+61.1°) advance downstream.",
+      "source": "Equation 4 for U = 20 m/s, m = 4, l/k_0 = 1 at Day 1.50, rendered from the Lab model in top view."
+    },
+    "What the model leaves out": {
+      "proseOnly": "Scope statement covering baroclinic instability, jet shear, finite amplitude and the 7% spherical curvature difference at ±8°."
+    },
+    "Reading further": {
+      "proseOnly": "Standalone Lab link and primary textbook and journal references."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "From least squares to minimum-norm interpolation": {
+      "proseOnly": "Equation 1 defines the ridge estimator and exact finite-sample bias-variance decomposition algebraically before moving to the asymptotic spectral limit."
+    },
+    "Exact risk from the Marchenko-Pastur Stieltjes transform": {
+      "figure": "./risk-landscape-volcano.webp",
+      "teaches": "See the 3D excess test-risk surface R(γ, log₁₀ λ) erupt along the γ = 1 wall at tiny λ, trace the amber slice reading 3.081 r² at γ = 1.05, and locate the smooth cyan optimal-ridge valley below.",
+      "source": "Equations 2 and 3 rendered from the Lab model at defaults (γ = 1.05, log₁₀ λ = −3.0, σ²/r² = 0.25). Hastie, Montanari, Rosset and Tibshirani, Annals of Statistics 50(2) (2022)."
+    },
+    "Why the smallest singular value blows up at p = n": {
+      "figure": "./bias-variance-and-spectrum.svg",
+      "teaches": "Compare exact Bias², Variance and Total Risk against dashed optimal ridge across γ = 0.2 to 3.5 directly above the Marchenko-Pastur singular-value support |1 − √γ| to 1 + √γ pinching to zero at γ = 1.",
+      "source": "Equations 3 and 4 plus Marchenko-Pastur support bounds rendered from the linked Lab plate at defaults (γ = 1.05, λ = 10⁻³, σ²/r² = 0.25)."
+    },
+    "Optimal ridge kills the peak monotonically": {
+      "figure": "./optimal-ridge-flattening.webp",
+      "teaches": "Observe the amber ridge slice slide forward onto the cyan optimal-ridge path λ* = γσ²/r² at γ = 1.00, collapsing threshold test risk from 3.845 r² down to 0.390 r² with zero peak.",
+      "source": "Equation 5 rendered from the Lab model at preset Optimal ridge at threshold (γ = 1.00, log₁₀ λ = −0.60, σ²/r² = 0.25). Dobriban and Wager, Annals of Statistics 46(1) (2018)."
+    },
+    "When overparameterisation beats the null model, and when it fails": {
+      "proseOnly": "Compares the exact interior valley minimum γ_min = 2.00 (0.749 r² < 1) against the SNR = 1 failure preset (1.496 r² > 1) using the interactive Lab controls and equation 4 already plotted above."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States asymptotic, isotropic-covariance, finite-sample and nonlinear-feature boundaries of the closed-form model."
+    },
+    "Reading further": {
+      "proseOnly": "Links to the standalone Lab and primary statistical learning and random-matrix literature."
+    }
+  }
+}

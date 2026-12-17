@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Path difference sets the magic angles": {
+      "figure": "./fcc-111-bragg-scene.webp",
+      "teaches": "See that all six FCC face-centre atoms sit squarely on the integer (111) planes separated by d = 0.5774a, so at 2θ = 51.32° the rose extra path equals 1.0λ and outgoing white wavecrests lock in phase.",
+      "source": "Equations 1 and 2 rendered from the Bragg diffraction 3D model at default FCC (111), λ/a = 0.50."
+    },
+    "From Bragg planes to the Laue condition": {
+      "proseOnly": "Derives the algebraic equivalence between Bragg's specular path difference and the Laue vector condition Δk = G_hkl, and factorises the 3×3×3 finite-crystal sum into L₃(Δk)·S(Δk)."
+    },
+    "How basis atoms erase entire reflections": {
+      "figure": "./fcc-100-basis-cancellation.webp",
+      "teaches": "See how the cyan interleaved half-plane of face-centre atoms at x = 0.5 reflects a wave shifted by λ/2 at the Bragg angle 28.96°, erasing the FCC (100) reflection to S = 0 and |A| = 0.00.",
+      "source": "Equations 3 and 4 rendered from the Lab model for FCC (100) at λ/a = 0.50 and order 1.0λ."
+    },
+    "Reading a lattice from its missing lines": {
+      "figure": "./structure-factor-powder-plate.svg",
+      "teaches": "Read the Argand basis-phasor cancellation (1 + 1 - 1 - 1 = 0) alongside the full FCC powder stick pattern |S|²·m against 2θ showing 6 allowed lines and 8 systematic absences up to 180°.",
+      "source": "Equations 4 and 5 rendered from the linked SVG plate for FCC (100) at λ/a = 0.50."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the kinematic single-scattering approximations omitted from the Lab: atomic form factors, Debye-Waller thermal damping, Lorentz-polarisation and dynamical diffraction."
+    },
+    "Reading further": {
+      "proseOnly": "Standalone Lab link and primary crystallography textbooks and original papers."
+    }
+  }
+}

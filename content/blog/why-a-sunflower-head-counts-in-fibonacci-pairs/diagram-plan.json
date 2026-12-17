@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Constant area on a domed head": {
+      "figure": "./golden-capitulum.webp",
+      "teaches": "See 120 age-coloured Vogel florets seated on the parabolic capitulum dome at 137.50 degrees, woven by 13 clockwise amber and 21 anticlockwise cyan parastichy spirals.",
+      "source": "Equations 1 and 2 rendered from the Vogel phyllotaxis model at alpha = 137.50 degrees, dome height h_0 = 0.55 and N = 120 florets. Vogel (1979)."
+    },
+    "Why the golden angle beats every rational": {
+      "figure": "./packing-uniformity-plate.svg",
+      "teaches": "Compare packing uniformity across 135 to 140 degrees against Fibonacci convergent errors, seeing how nudging alpha to 137.00 degrees pulls the 8/21 error below the golden staircase and drops uniformity from 0.818 to 0.632.",
+      "source": "Exact 120-floret uniformity scan and Equation 3 Binet convergent staircase rendered from the linked plate at alpha = 137.00 degrees and h_0 = 0.55."
+    },
+    "How the Fibonacci ladder climbs as florets grow": {
+      "proseOnly": "Derives the parastichy crossover index k_q* and asymptotic golden-angle packing limit analytically from Equations 4 and 5, referencing the spirals already shown on the capitulum figure."
+    },
+    "Half a degree from order to radial spokes": {
+      "figure": "./radial-spokes-collapse.webp",
+      "teaches": "Observe the collapse of uniform Fibonacci packing into 13 nearly straight radial spokes at 138.45 degrees, cutting hard-disc area coverage from 60.6% down to 10.9%.",
+      "source": "Top-down projection of Equation 1 at alpha = 138.45 degrees (0.012 degrees from 5/13 of a turn), h_0 = 0.55 and N = 120 florets."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the biological mechanisms and geometric assumptions outside Vogel's kinematic formula, including PIN1 auxin depletion and constant-surface-area meristems."
+    },
+    "Reading further": {
+      "proseOnly": "Curated list of primary papers and textbooks on Vogel packing, phyllotaxis dynamics and auxin transport."
+    }
+  }
+}

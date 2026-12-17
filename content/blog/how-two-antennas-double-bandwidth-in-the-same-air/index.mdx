@@ -1,0 +1,146 @@
+---
+title: "How two antennas double bandwidth in the same air"
+date: "2026-12-17T00:00:00.000Z"
+description: "The singular value decomposition splits a noisy 3×3 MIMO radio link into parallel spatial pipes, letting water-filling more than double single-antenna capacity at 10 dB in the same spectrum."
+labels: electrical engineering,wireless-communications,information-theory,mimo
+draft: true
+release: false
+heroImage: /blog/how-two-antennas-double-bandwidth-in-the-same-air/hero.webp
+takeaways:
+  - "Factoring H = U Σ Vᵀ converts coupled 3×3 radio interference into three independent scalar AWGN subchannels with gains σ₁ ≥ σ₂ ≥ σ₃."
+  - "At 10 dB SNR and ρ = 0.25, water-filling leaves mode 3 dry (53.4%, 46.6%, 0.0%) and reaches 8.13 bits/s/Hz, 2.35 times the 3.46 bits/s/Hz SISO limit and 0.50 bits/s/Hz ahead of equal power."
+  - "At −5 dB, water-filling puts 100% power into mode 1 (beamforming) for 1.77 bits/s/Hz versus 1.05 for equal power. At 25 dB all three modes open for 20.68 bits/s/Hz."
+  - "At ρ = 0.98, σ₂ and σ₃ collapse to 0.029 and 0.007, flattening the receive ellipsoid to a line and cutting 25 dB capacity to 11.48 bits/s/Hz."
+---
+
+Suppose you own a fixed slice of radio spectrum and a fixed transmit power budget. A natural guess is that adding extra antennas at both ends can only collect more signal power, like enlarging a dish to raise SNR. Under that single-beam picture, even a ninefold array power boost raises capacity only inside the logarithm: from $3.46$ bits/s/Hz at $10$ dB to $6.51$ bits/s/Hz, and every extra $3$ dB still buys one extra bit per second per hertz.
+
+In rich multipath scattering, that guess fails. Multiple antennas split the same frequency band into parallel, non-interfering spatial channels whose capacities add outside the logarithm. At $10$ dB and moderate antenna correlation ($\rho = 0.25$), a $3 \times 3$ array reaches $8.13$ bits/s/Hz, $2.35$ times single-antenna SISO in the same air. At $25$ dB it hits $20.68$ bits/s/Hz ($22.25$ bits/s/Hz when uncorrelated), tripling the high-SNR slope.
+
+Assume familiarity with singular value decomposition, orthogonal projections, Lagrange multipliers and Shannon's $\log_2(1 + \mathrm{SNR})$. Throughout, $\mathbf{y} = H(\rho)\mathbf{x} + \mathbf{n}$ uses deterministic real $H(\rho) \in \mathbb{R}^{3\times 3}$ normalised to $\|H(\rho)\|_F^2 = 9$, circularly symmetric complex white Gaussian noise $\mathbf{n} \sim \mathcal{CN}(\mathbf{0}, N_0 I_3)$, fixed power $P_{\mathrm{tot}} = 1$ ($\mathrm{SNR} = 1/N_0$), and exact channel knowledge at both ends. The observables are spectral efficiency in bits/s/Hz, singular values $\sigma_1 \ge \sigma_2 \ge \sigma_3$, and optimal shares $P_i$.
+
+## A matrix channel turns one airwave into three orthogonal pipes
+
+Reflections off walls and buildings mix every transmit port into every receive port. To model both rich scattering and spatial crowding cleanly, we shape one fixed well-conditioned matrix $H_0$ at both ends with a symmetric exponential Kronecker correlation matrix $R(\rho)$ for a three-element linear array.
+
+<Equation id="eqn:mimo-spatial-multiplexing-1" number="1" caption="The 3×3 Kronecker-correlated channel H(ρ), Frobenius-normalised so ‖H(ρ)‖_F² = 9, giving each antenna pair unit mean squared gain." latex="\begin{aligned}H_0 &= \begin{pmatrix}1.3 & 0.4 & -0.2\\ 0.4 & 1.1 & -0.3\\ -0.1 & 0.6 & 0.3\end{pmatrix},\qquad R(\rho)=\begin{pmatrix}1 & \rho & \rho^2\\ \rho & 1 & \rho\\ \rho^2 & \rho & 1\end{pmatrix}\\H(\rho) &= \frac{3}{\|R(\rho)^{1/2} H_0 R(\rho)^{1/2}\|_F}\,R(\rho)^{1/2} H_0 R(\rho)^{1/2}\end{aligned}">
+
+$$
+\begin{aligned}
+H_0 &= \begin{pmatrix}1.3 & 0.4 & -0.2\\ 0.4 & 1.1 & -0.3\\ -0.1 & 0.6 & 0.3\end{pmatrix},\qquad R(\rho)=\begin{pmatrix}1 & \rho & \rho^2\\ \rho & 1 & \rho\\ \rho^2 & \rho & 1\end{pmatrix}\\
+H(\rho) &= \frac{3}{\|R(\rho)^{1/2} H_0 R(\rho)^{1/2}\|_F}\,R(\rho)^{1/2} H_0 R(\rho)^{1/2}
+\end{aligned}
+$$
+
+</Equation>
+
+Because $\det H_0 = 0.557 > 0$ and $R(\rho)$ is symmetric positive definite for every $\rho \in [0, 0.99]$, we always have $\det H(\rho) > 0$. Its SVD $H = U \Sigma V^T$ factors the channel into two proper rotations $U, V \in SO(3)$ and $\Sigma = \mathrm{diag}(\sigma_1, \sigma_2, \sigma_3)$. Precoding $\mathbf{x} = V\tilde{\mathbf{x}}$ at the transmitter and combining $\tilde{\mathbf{y}} = U^T\mathbf{y}$ at the receiver eliminates every off-diagonal cross-term.
+
+<Equation id="eqn:mimo-spatial-multiplexing-2" number="2" caption="SVD precoding and combining diagonalise the coupled 3×3 channel into three parallel scalar AWGN pipes with gains σ₁, σ₂, σ₃." latex="\mathbf{y}=H\mathbf{x}+\mathbf{n}=U\Sigma V^T(V\tilde{\mathbf{x}})+\mathbf{n}\;\implies\; \tilde{\mathbf{y}}=U^T\mathbf{y}=\Sigma\tilde{\mathbf{x}}+\tilde{\mathbf{n}},\qquad \tilde{y}_i=\sigma_i\tilde{x}_i+\tilde{n}_i">
+
+$$
+\mathbf{y}=H\mathbf{x}+\mathbf{n}=U\Sigma V^T(V\tilde{\mathbf{x}})+\mathbf{n}\;\implies\; \tilde{\mathbf{y}}=U^T\mathbf{y}=\Sigma\tilde{\mathbf{x}}+\tilde{\mathbf{n}},\qquad \tilde{y}_i=\sigma_i\tilde{x}_i+\tilde{n}_i
+$$
+
+</Equation>
+
+Multiplying by $V$ preserves transmit power ($\|\mathbf{x}\|_2^2 = \|\tilde{\mathbf{x}}\|_2^2$), and multiplying isotropic Gaussian noise by $U^T$ leaves $\tilde{\mathbf{n}} \sim \mathcal{CN}(\mathbf{0}, N_0 I_3)$ unchanged. With $\|H\|_F^2 = \sigma_1^2 + \sigma_2^2 + \sigma_3^2 = 9$, an ideal orthogonal channel has $\sigma_i = \sqrt{3}$. Equal power ($P_i = 1/3$) gives per-pipe SNR equal to $(1/3)\cdot 3\,\mathrm{SNR} = \mathrm{SNR}$, yielding $3\log_2(1 + \mathrm{SNR})$: triple the SISO rate at every SNR.
+
+<Callout type="info">
+Normalisation and units. Fixing ‖H(ρ)‖_F² = 9 keeps the mean squared gain per antenna pair at 1, matching the single-antenna reference |h|² = 1. Complex baseband signalling over this real channel matrix carries two real quadrature dimensions per complex symbol, so capacity takes the standard wireless form log₂(1 + SNR_i) in bits/s/Hz.
+</Callout>
+
+## The receive ellipsoid and Shannon's noise sphere
+
+Geometrically, $H(\rho)$ maps the unit transmit sphere $S^2 = \{\|\mathbf{x}\|_2 = 1\}$ onto a triaxial receive ellipsoid with orthogonal semi-axes $\sigma_1, \sigma_2, \sigma_3$ along $\mathbf{u}_1, \mathbf{u}_2, \mathbf{u}_3$. Additive receiver noise blurs every received symbol into an isotropic sphere of radius $\sqrt{N_0} = 1/\sqrt{\mathrm{SNR}}$.
+
+![Perspective view of the 3×3 receive ellipsoid at 10 dB and ρ = 0.25. Inside the sky-blue ellipsoid (semi-axes 2.763, 1.107, 0.377) and grey unit sphere, water-filling powers amber mode 1 and cyan mode 2 into a flat white 2D signal ellipse while leaving violet mode 3 dry just outside the rose noise sphere (radius 0.316).](./receive-ellipsoid.webp)
+
+Shannon's sphere-packing geometry counts how many non-overlapping noise spheres fit inside the received-signal volume. At the worked entry point ($\mathrm{SNR} = 10$ dB, $\rho = 0.25$), Jacobi eigendecomposition of $H^T H$ yields $\sigma_1 = 2.763$, $\sigma_2 = 1.107$ and $\sigma_3 = 0.377$ ($\kappa_2 = 7.32$), against a rose noise ball of radius $1/\sqrt{10} = 0.316$. Modes 1 and 2 tower above the noise ball, while violet mode 3 clears it by only $0.061$.
+
+<SpatialLab slug="mimo-spatial-multiplexing" />
+
+Open the Lab paused at **Receive ellipsoid H·S²** on **Worked channel (10 dB, ρ = 0.25)**. The readouts show $8.13$ bits/s/Hz for water-filling ($7.63$ equal power, $3.46$ SISO), singular values $2.763, 1.107, 0.377$, and power split $53.4\%, 46.6\%, 0.0\%$ ($2/3$ active). The white received-signal shell is a flat 2D ellipse in the $(\mathbf{u}_1, \mathbf{u}_2)$ plane because mode 3 stays off.
+
+Drag **Transmit SNR** to its upper end at `25 dB`. The noise ball shrinks to radius $0.056$, violet mode 3 turns on, the white shell inflates into a full 3D ellipsoid, active modes jump from `2/3` to `3/3` ($34.1\%, 33.9\%, 32.0\%$), and capacity climbs to $20.68$ bits/s/Hz. Click through **Transmit sphere S²**, **Align input Vᵀ**, **Stretch by Σ** and **Receive ellipsoid H·S²** (or press play) to watch the SVD factorisation unfold as an input rotation, an axial stretch and an output rotation.
+
+## Pouring power into eigenchannels by water-filling
+
+To divide unit transmit power $P_1 + P_2 + P_3 = 1$ ($P_i \ge 0$) across the three pipes of equation (2), maximise $\sum_{i=1}^3 \log_2(1 + P_i \sigma_i^2 / N_0)$ using a Lagrange multiplier $\lambda = (\mu \ln 2)^{-1}$. The Karush-Kuhn-Tucker conditions give the exact water-filling rule.
+
+<Equation id="eqn:mimo-spatial-multiplexing-3" number="3" caption="Water-filling optimality. Every active eigenchannel shares the marginal rate slope 1/(μ ln 2), while any mode whose floor N₀/σ_i² exceeds μ receives zero power." latex="\frac{\partial C}{\partial P_i}=\frac{\sigma_i^2 / N_0}{\ln 2\,(1 + P_i\sigma_i^2/N_0)}=\frac{1}{\mu\ln 2}\quad\text{for }P_i>0\;\implies\; P_i = \max\!\left(0,\;\mu - \frac{N_0}{\sigma_i^2}\right),\qquad \sum_{i=1}^3 P_i = 1">
+
+$$
+\frac{\partial C}{\partial P_i}=\frac{\sigma_i^2 / N_0}{\ln 2\,(1 + P_i\sigma_i^2/N_0)}=\frac{1}{\mu\ln 2}\quad\text{for }P_i>0\;\implies\; P_i = \max\!\left(0,\;\mu - \frac{N_0}{\sigma_i^2}\right),\qquad \sum_{i=1}^3 P_i = 1
+$$
+
+</Equation>
+
+Dividing by $N_0 = 1/\mathrm{SNR}$ exposes the physical vessel: chamber $i$ has a fixed bottom height $1/\sigma_i^2$, and pouring water of volume $\mathrm{SNR}$ fills all active chambers to a common level $\mu/N_0$. At $\rho = 0.25$, the floors are $0.131$, $0.817$ and $7.024$. Mode 2 switches on above $\mathrm{SNR} = 1/\sigma_2^2 - 1/\sigma_1^2 = 0.686$ ($-1.64$ dB). Mode 3 switches on above $2/\sigma_3^2 - 1/\sigma_1^2 - 1/\sigma_2^2 = 13.10$ ($+11.17$ dB).
+
+![Linked plate at 10 dB and ρ = 0.25. Top: water-filling vessel with floors 0.13, 0.82 and 7.02 flooded to μ/N₀ = 5.47, giving modes 1 and 2 shares of 53% and 47% while mode 3 remains dry. Bottom: capacity versus SNR from −5 to 25 dB for water-filling (8.13 bits/s/Hz), equal power (7.63) and SISO (3.46).](./water-filling-plate.svg)
+
+At $10$ dB ($\mathrm{SNR} = 10 < 13.10$), the surface settles at $\mu/N_0 = (10 + 0.131 + 0.817)/2 = 5.474$, visibly below mode 3's floor of $7.024$. Modes 1 and 2 take $53.4\%$ and $46.6\%$, producing $5.385 + 2.745 = 8.130$ bits/s/Hz. Switching **Power allocation** to **Equal power** forces $33.3\%$ onto mode 3 (spilling above the dashed waterline on the plate) and drops capacity to $7.630$ bits/s/Hz.
+
+<Equation id="eqn:mimo-spatial-multiplexing-4" number="4" caption="Exact spectral efficiencies for water-filling (covariance Q_WF = V diag(P) Vᵀ), uninformed equal power and SISO, verified against Telatar's log-determinant identity." latex="\begin{aligned}C_{\mathrm{WF}} &= \sum_{i=1}^{3}\log_2\!\left(1 + \frac{P_i \sigma_i^2}{N_0}\right) = \log_2\det\!\left(I_3 + \mathrm{SNR}\, H Q_{\mathrm{WF}} H^T\right)\\C_{\mathrm{eq}} &= \sum_{i=1}^{3}\log_2\!\left(1 + \frac{\mathrm{SNR}\,\sigma_i^2}{3}\right) = \log_2\det\!\left(I_3 + \frac{\mathrm{SNR}}{3}\, H H^T\right),\qquad C_{\mathrm{SISO}} = \log_2(1 + \mathrm{SNR})\end{aligned}">
+
+$$
+\begin{aligned}
+C_{\mathrm{WF}} &= \sum_{i=1}^{3}\log_2\!\left(1 + \frac{P_i \sigma_i^2}{N_0}\right) = \log_2\det\!\left(I_3 + \mathrm{SNR}\, H Q_{\mathrm{WF}} H^T\right)\\
+C_{\mathrm{eq}} &= \sum_{i=1}^{3}\log_2\!\left(1 + \frac{\mathrm{SNR}\,\sigma_i^2}{3}\right) = \log_2\det\!\left(I_3 + \frac{\mathrm{SNR}}{3}\, H H^T\right),\qquad C_{\mathrm{SISO}} = \log_2(1 + \mathrm{SNR})
+\end{aligned}
+$$
+
+</Equation>
+
+The two SNR extremes reveal opposite operating regimes. Choose **Low-SNR beamforming (−5 dB, ρ = 0.25)**: $\mathrm{SNR} = 0.316$ falls below $-1.64$ dB, so water-filling pours $100.0\%$ into $\mathbf{v}_1$. The noise ball swells to radius $1.78$ while a single beam delivers $1.77$ bits/s/Hz, beating equal power ($1.05$ bits/s/Hz) by $69\%$ and SISO ($0.40$) by $4.47\times$. Choose **High-SNR multiplexing (25 dB, ρ = 0)**: the floors $0.152, 0.466, 3.443$ shrink beneath $\mu/N_0 = 106.8$, shares approach equal thirds ($33.7\%, 33.6\%, 32.7\%$), and both water-filling and equal power reach $22.25$ bits/s/Hz versus SISO's $8.31$.
+
+<PullQuote>
+At low SNR, every watt belongs in the single strongest direction. At high SNR, equal power across all open spatial modes nearly matches the optimum, and multiplexing triples the slope.
+</PullQuote>
+
+<Callout type="thinking">
+Why does equal power catch up at high SNR? Once μ/N₀ towers above every floor 1/σ_i², each active share P_i = (μ/N₀ − 1/σ_i²)/SNR converges to 1/r, where r = rank(H). Blind equal power still loses heavily whenever a channel loses rank or sits near a noise threshold.
+</Callout>
+
+## When antennas crowd together, the ellipsoid collapses to a needle
+
+Spatial multiplexing relies on independent multipath phases across antenna ports. Crowd the elements together or strip away scatterers, and $\rho$ rises toward $1$. Because $R(\rho)$ is symmetric Toeplitz, its eigenvalues have a closed form.
+
+<Equation id="eqn:mimo-spatial-multiplexing-5" number="5" caption="Exact eigenvalues of R(ρ) and the rank-1 collapse limits as ρ → 1 under ‖H‖_F² = 9." latex="\begin{aligned}\lambda_{\mathrm{odd}}(\rho) &= 1 - \rho^2,\qquad \lambda_{\pm}(\rho) = \frac{2 + \rho^2 \pm \sqrt{\rho^4 + 8\rho^2}}{2}\\\lim_{\rho \to 1} (\sigma_1, \sigma_2, \sigma_3) &= (3, 0, 0),\qquad C_{\mathrm{WF}} \to \log_2(1 + 9\,\mathrm{SNR}),\qquad C_{\mathrm{eq}} \to \log_2(1 + 3\,\mathrm{SNR})\end{aligned}">
+
+$$
+\begin{aligned}
+\lambda_{\mathrm{odd}}(\rho) &= 1 - \rho^2,\qquad \lambda_{\pm}(\rho) = \frac{2 + \rho^2 \pm \sqrt{\rho^4 + 8\rho^2}}{2}\\
+\lim_{\rho \to 1} (\sigma_1, \sigma_2, \sigma_3) &= (3, 0, 0),\qquad C_{\mathrm{WF}} \to \log_2(1 + 9\,\mathrm{SNR}),\qquad C_{\mathrm{eq}} \to \log_2(1 + 3\,\mathrm{SNR})
+\end{aligned}
+$$
+
+</Equation>
+
+As $\rho \to 1$, $\lambda_+ \to 3$ while $\lambda_{\mathrm{odd}}$ and $\lambda_-$ decay as $O(1 - \rho)$. Acting on both sides of $H_0$, $R(\rho)^{1/2}$ drives $\sigma_2$ and $\sigma_3$ to zero as $O(1 - \rho)$ while $\sigma_1$ absorbs nearly all the Frobenius norm toward $3$.
+
+![Perspective view at 10 dB and ρ = 0.98. The sky-blue receive ellipsoid flattens into a razor-thin needle (semi-axes 3.000, 0.029, 0.007), forcing water-filling to concentrate 100% power into mode 1 for 6.51 bits/s/Hz.](./correlated-collapse.webp)
+
+Select **Correlated collapse (10 dB, ρ = 0.98)**. The singular values drop to $3.000, 0.029, 0.007$ ($\kappa_2 = 450.5$), and noise floors for modes 2 and 3 explode to $1{,}226$ and $22{,}550$, locking mode 2 out until $+30.88$ dB. The ellipsoid flattens into a needle piercing the unit transmit sphere. Water-filling puts $100\%$ power along $\mathbf{v}_1$ for $6.51$ bits/s/Hz, beating equal power ($4.96$) by $1.55$ bits/s/Hz.
+
+Slide **Transmit SNR** to `25 dB` at $\rho = 0.98$. Capacity reaches only $11.48$ bits/s/Hz, compared with $20.68$ bits/s/Hz at $\rho = 0.25$ and $22.25$ bits/s/Hz at $\rho = 0$. On the plate, the water-filling curve runs parallel to SISO, offset by the constant array gain $\log_2 9 = 3.17$ bits/s/Hz with slope reduced from $3$ to $1$. Hardware count never guarantees multiplexing gain. Geometric independence of the propagation channel does.
+
+<Callout type="warning">
+What happens without transmit channel knowledge? At ρ = 0.98 and 10 dB, an equal-power transmitter wastes two-thirds of its power in the collapsed nullspace and loses 1.55 bits/s/Hz, approaching the exact log₂ 3 = 1.585 bits/s/Hz beamforming penalty at high SNR.
+</Callout>
+
+## What the model leaves out
+
+This Lab tracks one deterministic real $3 \times 3$ narrowband matrix rather than a random fading ensemble. Real radio channels carry complex phases ($H \in \mathbb{C}^{N_r \times N_t}$ with unitary $U, V$) and require ergodic capacity averages over Rayleigh or Rician fading. Wideband links such as Wi-Fi and 5G NR face frequency-selective delay spread, so OFDM splits the band into narrowband subcarriers and runs a separate SVD per tone.
+
+Water-filling also assumes exact transmit channel state information. Pilot estimation costs overhead, and feedback delay degrades $V$ once mobility outpaces coherence time. Real transceivers send discrete QAM constellations rather than Gaussian codebooks, and closely spaced elements suffer electromagnetic mutual coupling alongside correlation.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/mimo-spatial-multiplexing/)
+- Emre Telatar, "Capacity of Multi-antenna Gaussian Channels", *European Transactions on Telecommunications* 10(6), 585 to 595 (1999): foundational derivation of MIMO log-det capacity, SVD decomposition and water-filling.
+- Gerard Foschini and Michael Gans, "On Limits of Wireless Communications in a Fading Environment when Using Multiple Antennas", *Wireless Personal Communications* 6, 311 to 335 (1998): linear capacity scaling with antenna count in rich scattering.
+- David Tse and Pramod Viswanath, *Fundamentals of Wireless Communication* (Cambridge University Press, 2005): chapters 7 and 8 cover the geometric SVD derivation and beamforming versus multiplexing tradeoffs.
+- Thomas Cover and Joy Thomas, *Elements of Information Theory*, second edition (Wiley, 2006): chapter 9 derives Gaussian water-filling via KKT conditions.
+- Sergey Loyka, "Channel Capacity of MIMO Architecture Using the Exponential Correlation Matrix", *IEEE Communications Letters* 5(9), 369 to 371 (2001): analytical study of exponential spatial correlation and rank collapse.

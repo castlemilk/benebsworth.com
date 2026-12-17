@@ -1,0 +1,151 @@
+---
+title: "Why heavier white dwarfs are smaller until they vanish"
+date: "2026-12-17T00:00:00.000Z"
+description: "Integrate Chandrasekhar's exact relativistic Fermi-Dirac hydrostatic equation and watch a white dwarf shrink past Earth's radius until equilibrium disappears at 1.456 solar masses."
+labels: cosmology,astrophysics,white-dwarfs,quantum-statistics
+draft: true
+release: false
+heroImage: /blog/why-heavier-white-dwarfs-are-smaller-until-they-vanish/hero.webp
+takeaways:
+  - "Non-relativistic electron degeneracy obeys P proportional to rho^(5/3), forcing radius down as R proportional to M^(-1/3): adding mass shrinks a white dwarf."
+  - "At x_c = 1.50 (mu_e = 2.0), exact integration yields M = 0.7356 solar masses and R = 7,700 km (1.209 Earth radii), already 22% smaller than the non-relativistic 9,835 km value."
+  - "Special relativity softens Gamma_eff(x) from 5/3 toward 4/3, squeezing x_c = 10 to 2,073 km (0.325 Earth radii) at 1.3947 solar masses."
+  - "As x_c tends to infinity, equilibrium vanishes at M_Ch = 5.825 / mu_e^2 solar masses: 1.4563 solar masses for carbon-oxygen and 1.2555 solar masses for iron-56."
+---
+
+Pile more rock onto a planet and its radius grows. Pile more hydrogen onto a main-sequence star and its radius grows too. A cold white dwarf disobeys that instinct: add mass to it and the star shrinks. A naive non-relativistic quantum gas predicts that shrinkage cleanly, giving $R \propto M^{-1/3}$, yet that approximation breaks down violently near one solar mass. At $1.395\,M_\odot$, the non-relativistic model promises a comfortable star of radius $7{,}947\ \text{km}$, wider than Earth. Include special relativity and the real star has already collapsed to $2{,}073\ \text{km}$, less than a third of Earth's radius, clinging to a cliff where equilibrium disappears.
+
+Assume familiarity with Newtonian hydrostatic equilibrium, relativistic kinematics $E^2 = p^2 c^2 + m_e^2 c^4$, and the Pauli exclusion principle for a zero-temperature Fermi gas. We hold temperature at zero, assume spherical Newtonian gravity, neglect rotation and magnetic fields, and fix a uniform mean molecular weight per electron $\mu_e = A/Z$. Our observables are stellar mass $M$ in solar masses $M_\odot$, radius $R$ in kilometres and Earth radii ($R_\oplus = 6{,}371\ \text{km}$), and the local effective adiabatic index $\Gamma_{\mathrm{eff}}(x) = d\ln P / d\ln\rho$.
+
+## Pressure without heat
+
+Once a Sun-like star exhausts nuclear fuel, its carbon-oxygen core contracts until neighbouring electrons overlap. Because electrons are fermions, no two can share a quantum state. Even at absolute zero, they fill every momentum state up to the Fermi momentum $p_F$, measured in units of $m_e c$ by the dimensionless relativity parameter $x = p_F / (m_e c)$.
+
+Two spin states per phase-space cell $h^3$ fix electron number density at $n_e = \frac{8\pi}{3}(m_e c / h)^3 x^3$. Nuclei carry virtually all the mass, with $\mu_e$ atomic mass units $m_u$ per free electron, so mass density is $\rho(x) = B x^3$. Each electron moves at $v(p) = p c / \sqrt{p^2 + m_e^2 c^2}$. Integrating the momentum flux $\frac{1}{3}\int_0^{p_F} v(p)\,p\,dn_e$ gives Chandrasekhar's exact zero-temperature Fermi-Dirac equation of state.
+
+<Equation id="eqn:chandrasekhar-degeneracy-1" number="1" caption="Exact relativistic Fermi-Dirac degeneracy pressure P(x) and mass density rho(x) in terms of the dimensionless Fermi momentum x = p_F/(m_e c)." latex="\begin{aligned} P(x) &= A\,f(x), & f(x) &= x(2x^2 - 3)\sqrt{1+x^2} + 3\operatorname{asinh}(x) \\ \rho(x) &= B\,x^3, & A &= \frac{\pi m_e^4 c^5}{3 h^3} \approx 6.0023 \times 10^{21}\ \text{Pa}, \quad B = \frac{8\pi m_u \mu_e}{3}\!\left(\frac{m_e c}{h}\right)^3 \end{aligned}">
+
+$$
+\begin{aligned}
+P(x) &= A\,f(x), & f(x) &= x(2x^2 - 3)\sqrt{1+x^2} + 3\operatorname{asinh}(x) \\
+\rho(x) &= B\,x^3, & A &= \frac{\pi m_e^4 c^5}{3 h^3} \approx 6.0023 \times 10^{21}\ \text{Pa}, \quad B = \frac{8\pi m_u \mu_e}{3}\!\left(\frac{m_e c}{h}\right)^3
+\end{aligned}
+$$
+
+</Equation>
+
+With CODATA 2018 constants, $B = 9.7393 \times 10^8\,\mu_e\ \text{kg/m}^3$, so fully ionised carbon, oxygen, or helium ($\mu_e = 2.0$) gives $B = 1.9479 \times 10^9\ \text{kg/m}^3$. Below $x = 0.05$, the closed form of $f(x)$ suffers cancellation between $O(x)$ terms leaving an $O(x^5)$ remainder, so the numerical model switches to the Taylor series $\frac{8}{5}x^5 - \frac{4}{7}x^7 + \frac{1}{3}x^9 - \dots$ to preserve machine precision near the surface.
+
+Stiffness under compression is measured by the local effective adiabatic index $\Gamma_{\mathrm{eff}}(x) = d\ln P / d\ln\rho$. Differentiating equation (1) yields $f'(x) = 8 x^4 / \sqrt{1+x^2}$, giving $\Gamma_{\mathrm{eff}}(x)$ directly.
+
+<Equation id="eqn:chandrasekhar-degeneracy-2" number="2" caption="Local effective adiabatic index Gamma_eff(x) = d ln P / d ln rho, descending from 5/3 in the non-relativistic limit to 4/3 as electrons approach the speed of light." latex="\Gamma_{\mathrm{eff}}(x) = \frac{x}{3}\,\frac{f'(x)}{f(x)} = \frac{8 x^5}{3\sqrt{1+x^2}\,f(x)} \longrightarrow \begin{cases} 5/3 & (x \to 0) \\ 4/3 & (x \to \infty) \end{cases}">
+
+$$
+\Gamma_{\mathrm{eff}}(x) = \frac{x}{3}\,\frac{f'(x)}{f(x)} = \frac{8 x^5}{3\sqrt{1+x^2}\,f(x)} \longrightarrow \begin{cases} 5/3 & (x \to 0) \\ 4/3 & (x \to \infty) \end{cases}
+$$
+
+</Equation>
+
+<Callout type="thinking">
+Why does special relativity soften electron pressure? In a non-relativistic gas, doubling $p_F$ doubles both momentum and speed $v = p/m_e$, so pressure rises as $p_F^5 \propto \rho^{5/3}$. Once $p_F \gg m_e c$, electron speeds saturate at $c$, leaving pressure to climb only as $p_F^4 \propto \rho^{4/3}$.
+</Callout>
+
+## The relativistic Lane-Emden equation
+
+Spherical hydrostatic equilibrium balances outward pressure against gravity: $dP/dr = -G m(r)\rho / r^2$ and $dm/dr = 4\pi r^2 \rho$. Substituting $P(x) = A f(x)$ and $\rho(x) = B x^3$ triggers a clean cancellation:
+
+$$\frac{1}{\rho}\frac{dP}{dr} = \frac{8A}{B}\,\frac{x}{\sqrt{1+x^2}}\frac{dx}{dr} = \frac{8A}{B}\frac{d}{dr}\sqrt{1+x^2}$$
+
+Here $8A / B = m_e c^2 / (\mu_e m_u)$ is the relativistic Fermi energy per unit rest mass. Following Subrahmanyan Chandrasekhar's 1935 formulation, set $y_0 = \sqrt{1 + x_c^2}$ at the centre, define $y(\eta) = \sqrt{1 + x(r)^2} / y_0$ so $y(0) = 1$, and scale radius as $r = \alpha \eta$ with $\alpha = \alpha_0 / y_0$ and $\alpha_0 = \sqrt{2A / (\pi G B^2)}$. Hydrostatic equilibrium reduces to one dimensionless ODE, written in first-order conservative form using dimensionless enclosed mass $\mu(\eta) = -\eta^2\,dy/d\eta$.
+
+<Equation id="eqn:chandrasekhar-degeneracy-3" number="3" caption="Chandrasekhar's exact relativistic hydrostatic ODE system, integrated from y(0) = 1 and mu(0) = 0 outward to the zero-density surface y(eta_1) = 1/y_0." latex="\frac{1}{\eta^2}\frac{d}{d\eta}\!\left(\eta^2\frac{dy}{d\eta}\right) = -\!\left(y^2 - \frac{1}{y_0^2}\right)^{3/2}, \qquad \frac{dy}{d\eta} = -\frac{\mu}{\eta^2}, \qquad \frac{d\mu}{d\eta} = \eta^2\!\left(y^2 - \frac{1}{y_0^2}\right)^{3/2}">
+
+$$
+\frac{1}{\eta^2}\frac{d}{d\eta}\!\left(\eta^2\frac{dy}{d\eta}\right) = -\!\left(y^2 - \frac{1}{y_0^2}\right)^{3/2}, \qquad \frac{dy}{d\eta} = -\frac{\mu}{\eta^2}, \qquad \frac{d\mu}{d\eta} = \eta^2\!\left(y^2 - \frac{1}{y_0^2}\right)^{3/2}
+$$
+
+</Equation>
+
+When fourth-order Runge-Kutta reaches the surface $y(\eta_1) = 1/y_0$, the physical radius is $R = (\alpha_0 / y_0)\,\eta_1$ and total mass is $M = M_0\,\mu(\eta_1)$, where $M_0 = 4\pi B \alpha_0^3$ is independent of $y_0$. For $\mu_e = 2.0$, $\alpha_0 = 3{,}884\ \text{km}$ and $M_0 = 0.7216\,M_\odot$.
+
+![Cutaway 3D view of a carbon-oxygen white dwarf at x_c = 1.50 showing rose relativistic core shells (x > 1 out to 0.497 R), amber transition shells, sky-blue outer envelope at R = 7,700 km, grey Earth wireframe at 6,371 km inside, violet non-relativistic n = 3/2 sphere at 9,835 km outside, and cyan probe shell at 0.35 R with paired force-balance arrows.](./mid-mass-cutaway.webp)
+
+The Lab opens on $x_c = 1.50$ and $\mu_e = 2.0$, where $\eta_1 = 3.5733$ and $\mu_1 = 1.0195$, giving $M = 0.7356\,M_\odot$ ($50.5\%$ of $M_{\mathrm{Ch}}$) and $R = 7{,}700\ \text{km}$ ($1.209\,R_\oplus$). Relativistic electrons ($x > 1$) fill the inner $49.7\%$ of the radius. At the entry stop **Peak pressure gradient (0.35 R)**, the cyan probe shell measures $x = 1.219$, $25.6\%$ of the enclosed mass, and $\Gamma_{\mathrm{eff}} = 1.5023$, with paired cyan and rose arrows showing outward degeneracy pressure cancelling inward gravity.
+
+## Why adding mass shrinks the star
+
+For $x_c \ll 1$, pressure reduces to the non-relativistic $n = 3/2$ polytrope $P \approx (8A / 5B^{5/3})\,\rho^{5/3}$, with Lane-Emden invariants $\xi_{1,3/2} = 3.65375$ and $\omega_{3/2} = 2.71406$. Rescaling equation (3) yields $R_{\mathrm{NR}} = (\alpha_0 / \sqrt{2 x_c})\,\xi_{1,3/2}$ and $M_{\mathrm{NR}} = M_0 (x_c / 2)^{3/2} \omega_{3/2}$. Eliminating $x_c$ gives the inverse cube-root mass-radius law.
+
+<Equation id="eqn:chandrasekhar-degeneracy-4" number="4" caption="Non-relativistic n = 3/2 polytrope mass-radius relation. Gravitational pressure scales as G M^2 / R^4 while degeneracy pressure scales as M^(5/3) / R^5, forcing R proportional to M^(-1/3)." latex="R_{\mathrm{NR}}(M) = \frac{\alpha_0}{2}\,\xi_{1,3/2}\,\omega_{3/2}^{1/3}\!\left(\frac{M_0}{M}\right)^{1/3} \propto \mu_e^{-5/3}\,M^{-1/3}">
+
+$$
+R_{\mathrm{NR}}(M) = \frac{\alpha_0}{2}\,\xi_{1,3/2}\,\omega_{3/2}^{1/3}\!\left(\frac{M_0}{M}\right)^{1/3} \propto \mu_e^{-5/3}\,M^{-1/3}
+$$
+
+</Equation>
+
+Equating gravitational weight pressure $G M^2 / R^4$ to quantum pressure $\rho^{5/3} \propto M^{5/3} / R^5$ forces $M^{1/3} R = \text{const}$. Adding mass strengthens gravity faster than expansion relieves it, so the star contracts until the steeper $R^{-5}$ pressure catches up.
+
+In the Lab below, choose **Low-mass n = 3/2 limit (x_c = 0.35)**. The star expands to $R = 16{,}878\ \text{km}$ ($2.649\,R_\oplus$) at $M = 0.1367\,M_\odot$, its interior turns entirely sky blue ($\Gamma_c = 1.6401$), and the violet $n = 3/2$ wireframe ($17{,}235\ \text{km}$) hugs the surface within $2.1\%$. At a typical white dwarf mass of $0.60\,M_\odot$ ($x_c \approx 1.18$), exact integration gives $R = 8{,}844\ \text{km}$ ($1.388\,R_\oplus$), whereas equation (4) already over-predicts $10{,}529\ \text{km}$. Press play on **Mid-mass C/O dwarf (x_c = 1.5)** to sweep from **Centre (r = 0)** through **Outer mantle (0.65 R)** to **Surface (r = R)**, watching local $\Gamma_{\mathrm{eff}}$ on the plate climb from $1.4701$ back to $5/3$.
+
+<SpatialLab slug="chandrasekhar-degeneracy" />
+
+![Linked plate comparing the exact Chandrasekhar mass-radius curve in blue against the dashed violet n = 3/2 polytrope curve, Earth's radius at 6,371 km, and the vertical rose M_Ch wall at 1.46 solar masses, with the lower panel tracing Gamma_eff(x) from 5/3 toward the 4/3 collapse edge.](./mass-radius-curve.svg)
+
+<PullQuote>
+The non-relativistic polytrope shrinks gently forever, crossing 1.5 solar masses near 7,800 km. Relativistic electrons lose their 5/3 stiffness first, bending the mass-radius curve straight into the floor.
+</PullQuote>
+
+## Hitting the 4/3 cliff and the Chandrasekhar limit
+
+Slide `x_c` upward from $1.50$ and watch the star cross Earth's grey wireframe near $x_c = 2.05$, where $0.9102\,M_\odot$ fits into $6{,}377\ \text{km}$. At $x_c = 2.50$ (Sirius B scale), $1.012\,M_\odot$ occupies $5{,}628\ \text{km}$ ($0.883\,R_\oplus$): heavier than the Sun, smaller than Earth.
+
+The collapse cliff follows from the Newtonian virial theorem $3 \int P\,dV + W = 0$, where $W < 0$ is gravitational binding energy (our RK4 profiles satisfy this identity to better than $10^{-6}$). For adiabatic index $\Gamma$, total energy is $E = U + W = -\frac{3\Gamma - 4}{3(\Gamma - 1)}|W|$. Bound equilibrium requires $E < 0$, so the pressure-weighted mean must satisfy $\bar{\Gamma} > 4/3$.
+
+As $x_c \to \infty$, $y_0^{-2} \to 0$ and equation (3) becomes the $n = 3$ Lane-Emden equation $(\eta^2 y')' / \eta^2 = -y^3$, with $\xi_{1,3} = 6.89685$ and $\omega_3 = 2.01824$. Radius drops as $R \sim \alpha_0 \xi_{1,3} / x_c \to 0$, while mass approaches a finite ceiling where the electron mass $m_e$ cancels identically.
+
+<Equation id="eqn:chandrasekhar-degeneracy-5" number="5" caption="The exact Chandrasekhar limiting mass as x_c approaches infinity. Electron mass cancels out, leaving only fundamental constants and the nucleons per electron mu_e." latex="M_{\mathrm{Ch}} = M_0\,\omega_3 = \frac{\omega_3\sqrt{3\pi}}{2}\!\left(\frac{\hbar c}{G}\right)^{3/2}\frac{1}{(\mu_e m_u)^2} \approx \frac{5.8253}{\mu_e^2}\,M_\odot">
+
+$$
+M_{\mathrm{Ch}} = M_0\,\omega_3 = \frac{\omega_3\sqrt{3\pi}}{2}\!\left(\frac{\hbar c}{G}\right)^{3/2}\frac{1}{(\mu_e m_u)^2} \approx \frac{5.8253}{\mu_e^2}\,M_\odot
+$$
+
+</Equation>
+
+With CODATA 2018 constants, equation (5) evaluates to $1.4563\,M_\odot$ for carbon-oxygen or helium ($\mu_e = 2.0$).
+
+![Cutaway 3D view at x_c = 10.0 near the Chandrasekhar wall. The white dwarf shrinks to 2,073 km (0.325 Earth radii) deep inside Earth's wireframe, filled 89.7% by rose relativistic shells, while the violet n = 3/2 sphere for the same 1.3947 solar masses hovers outside Earth at 7,947 km.](./near-chandrasekhar-collapse.webp)
+
+Select **Near Chandrasekhar wall (x_c = 10)** in the Lab. Mass reaches $1.3947\,M_\odot$ ($95.8\%$ of $M_{\mathrm{Ch}}$), yet radius plummets to $2{,}073\ \text{km}$ ($0.325\,R_\oplus$). Rose relativistic shells ($x > 1$) consume $89.7\%$ of the radius, central density reaches $1.95 \times 10^{12}\ \text{kg/m}^3$, and $\Gamma_c = 1.3396$ sits $0.0063$ above the $4/3$ edge. Meanwhile, the violet $n = 3/2$ sphere for the same mass floats outside Earth at $7{,}947\ \text{km}$.
+
+Switch to **Iron-56 core (μ_e = 2.154)**. Iron-56 packs $56$ nucleons per $26$ protons ($\mu_e = 56/26 \approx 2.154$), leaving fewer pressure-supporting electrons per kilogram. Because $M_{\mathrm{Ch}} \propto \mu_e^{-2}$, the wall shifts left to $1.2555\,M_\odot$. At $x_c = 5.0$, the iron core packs $1.0973\,M_\odot$ into $3{,}262\ \text{km}$ ($0.512\,R_\oplus$), matching the threshold where massive stellar iron cores collapse into supernovae.
+
+<Callout type="info">
+Why textbooks quote both 1.44 and 1.46 solar masses. With modern CODATA values for $m_u$, $G$, $h$, and $M_\odot$, the ideal $\mu_e = 2.0$ limit is $1.4563\,M_\odot$. Using the slightly heavier proton mass $m_p$ yields $1.435\,M_\odot$, and adding electrostatic lattice corrections brings the ideal ceiling close to $1.44\,M_\odot$.
+</Callout>
+
+<Callout type="warning">
+No real white dwarf reaches $x_c \to \infty$ or $R = 0$. Electron capture onto nuclei and general-relativistic instability terminate equilibrium at finite central density well before zero radius.
+</Callout>
+
+## What the model leaves out
+
+This Lab integrates Chandrasekhar's ideal zero-temperature Newtonian equation of state for uniform composition. Real remnants depart from that idealisation in four ways above $10^{12}\ \text{kg/m}^3$.
+
+First, ionised nuclei settle into a Coulomb crystal lattice whose electrostatic attraction reduces pressure by a few percent, slightly lowering the radius and maximum mass. Second, in general relativity, pressure gravitates via the Tolman-Oppenheimer-Volkoff equation, lifting the critical adiabatic index slightly above $4/3$ and triggering instability around $\rho_c \approx 2.5 \times 10^{13}\ \text{kg/m}^3$ ($x_c \approx 23$).
+
+Third, once $p_F c$ exceeds several MeV, electrons combine with protons through inverse beta decay (neutronisation), raising $\mu_e$ abruptly and accelerating collapse. In carbon-oxygen dwarfs, pycnonuclear carbon ignition detonates even earlier, near $1.38\,M_\odot$, disrupting the star in a Type Ia supernova. Finally, finite temperature inflates thin outer envelopes, while rapid rotation or strong magnetic fields can support masses slightly above the static limit.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/chandrasekhar-degeneracy/)
+
+- Subrahmanyan Chandrasekhar, "The highly collapsed configurations of a stellar mass (second paper)", *Monthly Notices of the Royal Astronomical Society* 95, 207 to 225 (1935): the exact relativistic equation of state, dimensionless ODE, and tabulated white-dwarf sequence.
+
+- Subrahmanyan Chandrasekhar, *An Introduction to the Study of Stellar Structure* (University of Chicago Press, 1939): chapter 11 develops the complete theory of degenerate stars and the limiting mass.
+
+- Stuart Shapiro and Saul Teukolsky, *Black Holes, White Dwarfs, and Neutron Stars: The Physics of Compact Objects* (Wiley, 1983): chapter 3 analyses the Chandrasekhar equation, Coulomb corrections, neutronisation, and general-relativistic instability.
+
+- Rudolf Kippenhahn, Alfred Weigert, and Achim Weiss, *Stellar Structure and Evolution* (2nd edition, Springer, 2012): chapters 15 and 37 treat polytropes, virial stability at $\Gamma = 4/3$, and white dwarfs.
+
+- Ralph Fowler, "On dense matter", *Monthly Notices of the Royal Astronomical Society* 87, 114 to 122 (1926): the original application of Fermi-Dirac statistics to white-dwarf support.

@@ -1,0 +1,150 @@
+---
+title: "Why adding parameters makes a model overfit, then recover"
+date: "2026-12-17T00:00:00.000Z"
+description: "Push linear regression past p = n, watch test variance explode when the smallest singular value hits zero, and see minimum-norm interpolation recover beyond it."
+labels: ai,machine-learning,statistical-learning,double-descent
+draft: true
+release: false
+heroImage: /blog/why-adding-more-parameters-makes-a-model-overfit-then-recover/hero.webp
+takeaways:
+  - "Ridgeless test variance diverges as σ²γ/(1 − γ) below p = n and σ²/(γ − 1) above it because the Marchenko-Pastur edge |1 − √γ| hits zero at γ = 1."
+  - "At σ²/r² = 0.25 and λ = 10⁻³, excess risk jumps from 0.248 r² at γ = 0.50 to 3.845 r² at γ = 1.00, then recovers to 0.749 r² at γ = 2.00."
+  - "The exact Stieltjes transform m(−λ) gives closed-form Bias² and Variance for every γ > 0 and λ > 0, verified against finite-sample Monte Carlo ridge regression."
+  - "Optimal ridge regularisation λ* = γσ²/r² eliminates the peak monotonically, dropping threshold risk at γ = 1.00 from 3.845 r² to 0.390 r²."
+---
+
+Classical statistical learning tells a neat story about model capacity. Fit a linear model with $p$ features to $n$ noisy samples, and out-of-sample error traces a U-shaped curve. As $p$ grows toward $n$, bias falls while variance climbs. The textbook forecast is blunt: once $p$ reaches $n$ and the model interpolates noisy training labels exactly, variance stays broken forever.
+
+Push $p$ well past $n$ with the minimum-norm interpolator and that forecast fails. At noise-to-signal ratio $\sigma^2/r^2 = 0.25$ and penalty $\lambda = 10^{-3}$, excess test risk leaps from $0.248\,r^2$ at $\gamma = p/n = 0.50$ to $3.845\,r^2$ at $\gamma = 1.00$, then drops back to $0.749\,r^2$ at $\gamma = 2.00$. Adding parameters past the interpolation threshold lowers test error and even beats the null predictor.
+
+Assume familiarity with singular value decomposition, least squares and random matrices. Throughout, features are isotropic Gaussian $x_i \sim \mathcal{N}(0, I_p)$, noise is independent $\varepsilon_i \sim \mathcal{N}(0, \sigma^2)$, and signal power is normalised to $\|\beta\|_2^2 = r^2 = 1$ in the proportional limit $p, n \to \infty$ with $p/n \to \gamma$. The observable is excess out-of-sample test risk $R(\gamma, \lambda) = \|\hat{\beta}_\lambda - \beta\|_2^2$ in units of $r^2$, measured above the Bayes noise floor $\sigma^2$.
+
+## From least squares to minimum-norm interpolation
+
+Given design matrix $X \in \mathbb{R}^{n \times p}$ and observations $y = X\beta + \varepsilon$, form $\hat{\Sigma} = \frac{1}{n}X^\top X \in \mathbb{R}^{p \times p}$. For any ridge penalty $\lambda > 0$, ridge regression minimises training squared error plus an $\ell_2$ penalty.
+
+<Equation id="eqn:double-descent-ridge-1" number="1" caption="Ridge estimator and exact conditional bias-variance decomposition of excess test risk on an isotropic test point." latex="\begin{aligned}\hat{\beta}_\lambda &= (\hat{\Sigma} + \lambda I_p)^{-1}\frac{1}{n}X^\top y, \\ \mathbb{E}_\varepsilon\bigl[\|\hat{\beta}_\lambda - \beta\|_2^2 \mid X\bigr] &= \underbrace{\lambda^2 \beta^\top (\hat{\Sigma} + \lambda I_p)^{-2} \beta}_{\mathrm{Bias}^2} + \underbrace{\frac{\sigma^2}{n}\operatorname{tr}\!\bigl(\hat{\Sigma}(\hat{\Sigma} + \lambda I_p)^{-2}\bigr)}_{\mathrm{Variance}}\end{aligned}">
+
+$$
+\begin{aligned}
+\hat{\beta}_\lambda &= (\hat{\Sigma} + \lambda I_p)^{-1}\frac{1}{n}X^\top y, \\
+\mathbb{E}_\varepsilon\bigl[\|\hat{\beta}_\lambda - \beta\|_2^2 \mid X\bigr] &= \underbrace{\lambda^2 \beta^\top (\hat{\Sigma} + \lambda I_p)^{-2} \beta}_{\mathrm{Bias}^2} + \underbrace{\frac{\sigma^2}{n}\operatorname{tr}\!\bigl(\hat{\Sigma}(\hat{\Sigma} + \lambda I_p)^{-2}\bigr)}_{\mathrm{Variance}}
+\end{aligned}
+$$
+
+</Equation>
+
+Take the ridgeless limit $\lambda \to 0^+$. When $p < n$, $\hat{\Sigma}$ is invertible almost surely and $\hat{\beta}_0 = (X^\top X)^{-1}X^\top y$ is ordinary least squares. When $p > n$, infinitely many vectors fit $X b = y$ with zero training residual, and $\hat{\beta}_0 = X^\top (X X^\top)^{-1} y$ picks the unique interpolator with minimum Euclidean norm $\|b\|_2$.
+
+Because isotropic Gaussian designs are rotationally invariant, the bias term depends on $\beta$ only through $r^2 = \|\beta\|_2^2$. Both $\mathrm{Bias}^2$ and $\mathrm{Variance}$ reduce to spectral averages over the $p$ eigenvalues of $\hat{\Sigma}$.
+
+## Exact risk from the Marchenko-Pastur Stieltjes transform
+
+As $p, n \to \infty$ with $p/n \to \gamma > 0$, the eigenvalue distribution of $\hat{\Sigma}$ converges almost surely to the Marchenko-Pastur law $F_\gamma$. When $\gamma \le 1$, all eigenvalues lie in a continuous bulk. When $\gamma > 1$, $\hat{\Sigma}$ has $p - n$ exact zero eigenvalues, giving $F_\gamma$ a point mass of weight $1 - 1/\gamma$ at $s = 0$ beside a continuous bulk of weight $1/\gamma$.
+
+Every resolvent trace in equation (1) reduces to the Stieltjes transform $m(-\lambda) = \int (s + \lambda)^{-1}\,dF_\gamma(s)$ and its derivative $m'(-\lambda) = -\partial m(-\lambda)/\partial \lambda = \int (s + \lambda)^{-2}\,dF_\gamma(s)$.
+
+<Equation id="eqn:double-descent-ridge-2" number="2" caption="Closed-form Marchenko-Pastur Stieltjes transform m(−λ) and derivative m'(−λ), solving λγm² + (λ + 1 − γ)m − 1 = 0 for all γ > 0 and λ > 0." latex="\begin{aligned}D(\gamma,\lambda) &= (\lambda + 1 - \gamma)^2 + 4\lambda\gamma, \\ m(-\lambda) &= \frac{-(\lambda + 1 - \gamma) + \sqrt{D(\gamma,\lambda)}}{2\lambda\gamma}, \qquad m'(-\lambda) = \frac{m(-\lambda)\bigl(1 + \gamma m(-\lambda)\bigr)}{\sqrt{D(\gamma,\lambda)}}\end{aligned}">
+
+$$
+\begin{aligned}
+D(\gamma,\lambda) &= (\lambda + 1 - \gamma)^2 + 4\lambda\gamma, \\
+m(-\lambda) &= \frac{-(\lambda + 1 - \gamma) + \sqrt{D(\gamma,\lambda)}}{2\lambda\gamma}, \qquad m'(-\lambda) = \frac{m(-\lambda)\bigl(1 + \gamma m(-\lambda)\bigr)}{\sqrt{D(\gamma,\lambda)}}
+\end{aligned}
+$$
+
+</Equation>
+
+Writing $s/(s+\lambda)^2 = (s+\lambda)^{-1} - \lambda(s+\lambda)^{-2}$ yields exact closed-form Bias$^2$ and Variance for every $\gamma > 0$ and $\lambda > 0$. Rationalising the difference avoids subtractive cancellation at tiny $\lambda$.
+
+<Equation id="eqn:double-descent-ridge-3" number="3" caption="Exact asymptotic Bias², Variance and total excess test risk from m(−λ) and m'(−λ), with w = λm(−λ)." latex="\begin{aligned}\mathrm{Bias}^2(\gamma,\lambda) &= r^2 \lambda^2 m'(-\lambda) = \frac{r^2 w(\lambda + \gamma w)}{\sqrt{D}}, \\ \mathrm{Variance}(\gamma,\lambda) &= \sigma^2 \gamma \bigl(m(-\lambda) - \lambda m'(-\lambda)\bigr) = \frac{2\sigma^2\gamma}{\sqrt{D}\,\bigl(\lambda + 1 + \gamma + \sqrt{D}\bigr)}\end{aligned}">
+
+$$
+\begin{aligned}
+\mathrm{Bias}^2(\gamma,\lambda) &= r^2 \lambda^2 m'(-\lambda) = \frac{r^2 w(\lambda + \gamma w)}{\sqrt{D}}, \\
+\mathrm{Variance}(\gamma,\lambda) &= \sigma^2 \gamma \bigl(m(-\lambda) - \lambda m'(-\lambda)\bigr) = \frac{2\sigma^2\gamma}{\sqrt{D}\,\bigl(\lambda + 1 + \gamma + \sqrt{D}\bigr)}
+\end{aligned}
+$$
+
+</Equation>
+
+![Three-dimensional excess test-risk landscape clipped at 4.0 r² for σ²/r² = 0.25. A rose volcano wall erupts along γ = 1 at tiny λ near the back, an amber slice traces risk at λ = 10⁻³ with a beacon at γ = 1.05 reading 3.081 r², and a cyan curve follows the smooth optimal ridge path down the front slope.](./risk-landscape-volcano.webp)
+
+The Lab opens on **Near threshold (γ = 1.05)** at stop **Just past peak (γ = 1.05)**, with $\log_{10}\lambda = -3.0$ and $\sigma^2/r^2 = 0.25$. Excess risk reads $3.081\,r^2$, split into variance $3.031\,r^2$ and bias squared $0.050\,r^2$. Press play or step through **Classical OLS (γ = 0.50)** ($0.248\,r^2$), **Interpolation peak (γ = 1.00)** ($3.845\,r^2$) and **Valley floor (γ = 2.00)** ($0.749\,r^2$). Drag **Aspect ratio γ = p/n** to $3.5$ to watch the amber beacon drop off the volcano shoulder to $0.814\,r^2$.
+
+<SpatialLab slug="double-descent-ridge" />
+
+<Callout type="thinking">
+Every point beyond the rose wall ($\gamma > 1$) in the ridgeless limit achieves exactly zero training residual $\|y - X\hat{\beta}_0\|_2^2 = 0$. Yet out-of-sample risk drops from $3.845\,r^2$ at $\gamma = 1.00$ to $0.749\,r^2$ at $\gamma = 2.00$. Training loss alone cannot distinguish catastrophic overfitting from recovery.
+</Callout>
+
+## Why the smallest singular value blows up at p = n
+
+The nonzero singular values of $X/\sqrt{n}$ live almost surely inside the Marchenko-Pastur support $[\sigma_{\min}, \sigma_{\max}] = [|1 - \sqrt{\gamma}|, 1 + \sqrt{\gamma}]$. Letting $\lambda \to 0^+$ in equation (3) recovers Theorem 1 of Hastie, Montanari, Rosset and Tibshirani (2022).
+
+<Equation id="eqn:double-descent-ridge-4" number="4" caption="Exact ridgeless excess test risk as λ → 0⁺, exposing algebraic variance poles on both sides of γ = 1 and projection bias for γ > 1." latex="R(\gamma, 0^+) = \begin{cases} \dfrac{\sigma^2 \gamma}{1 - \gamma}, & \gamma < 1, \\[10pt] r^2\!\left(1 - \dfrac{1}{\gamma}\right) + \dfrac{\sigma^2}{\gamma - 1}, & \gamma > 1. \end{cases}">
+
+$$
+R(\gamma, 0^+) = \begin{cases} \dfrac{\sigma^2 \gamma}{1 - \gamma}, & \gamma < 1, \\[10pt] r^2\!\left(1 - \dfrac{1}{\gamma}\right) + \dfrac{\sigma^2}{\gamma - 1}, & \gamma > 1. \end{cases}
+$$
+
+</Equation>
+
+The lower edge $\sigma_{\min} = |1 - \sqrt{\gamma}|$ drives both poles. As $p$ approaches $n$, a square random matrix turns nearly singular: at $\gamma = 1.05$, singular values span $[0.025, 2.025]$ with condition number $\kappa = 82.0$, and at $\gamma = 1.00$, $\sigma_{\min}$ hits $0$. Because the pseudoinverse $X^+$ inverts every nonzero singular value, noise along tiny singular directions inflates by $1/\sigma_i^2$, making variance diverge as $\sigma^2/(2\sqrt{\lambda})$ at $\gamma = 1$.
+
+![Linked plate at γ = 1.05, λ = 10⁻³ and σ²/r² = 0.25. Top panel plots exact Bias², Variance and Total Risk against dashed optimal ridge R(γ, λ*), reading 3.081 r² versus 0.409 r². Bottom panel shades Marchenko-Pastur singular values from |1 − √γ| to 1 + √γ, pinching to zero at γ = 1.](./bias-variance-and-spectrum.svg)
+
+Look at the bottom panel to see why adding more parameters rescues the model. Past $\gamma = 1$, the $n$ rows of $X$ occupy an ever wider $p$-dimensional space and become more mutually orthogonal. The smallest nonzero singular value reopens cleanly away from zero, reaching $\sqrt{2} - 1 \approx 0.414$ at $\gamma = 2.00$ and $0.871$ at $\gamma = 3.50$.
+
+Meanwhile, the minimum-norm pseudoinverse sets weights in the $(p - n)$-dimensional nullspace to zero rather than inverting zero singular values. That projection creates bias squared $r^2(1 - 1/\gamma)$ because the fraction $1 - 1/\gamma$ of $\beta$ orthogonal to the training rows vanishes. Variance falls as $\sigma^2/(\gamma - 1)$ because noise energy spreads thinly across extra orthogonal coordinates.
+
+<PullQuote>
+At p = n, one unique parameter vector must chase every noisy observation through a nearly singular matrix. Add more features, and minimum-norm interpolation stops inverting near-zero singular values and spreads noise thinly across extra dimensions.
+</PullQuote>
+
+## Optimal ridge kills the peak monotonically
+
+Differentiating $R(\gamma, \lambda) = \sigma^2 \gamma m(-\lambda) + \lambda(r^2 \lambda - \sigma^2 \gamma)m'(-\lambda)$ with respect to $\lambda$ gives an exact optimality identity.
+
+<Equation id="eqn:double-descent-ridge-5" number="5" caption="First-order optimality condition for λ and exact Bayes-optimal risk R(γ, λ*), removing the peak at γ = 1." latex="\frac{\partial R}{\partial \lambda} = (r^2 \lambda - \sigma^2 \gamma)\bigl(2 m'(-\lambda) - \lambda m''(-\lambda)\bigr) = 0 \implies \lambda^* = \frac{\gamma \sigma^2}{r^2}, \qquad R(\gamma, \lambda^*) = r^2 \lambda^* m(-\lambda^*).">
+
+$$
+\frac{\partial R}{\partial \lambda} = (r^2 \lambda - \sigma^2 \gamma)\bigl(2 m'(-\lambda) - \lambda m''(-\lambda)\bigr) = 0 \implies \lambda^* = \frac{\gamma \sigma^2}{r^2}, \qquad R(\gamma, \lambda^*) = r^2 \lambda^* m(-\lambda^*).
+$$
+
+</Equation>
+
+The factor $2m'(-\lambda) - \lambda m''(-\lambda) = 2\int s(s + \lambda)^{-3}\,dF_\gamma(s)$ stays strictly positive everywhere, so $\lambda^* = \gamma\sigma^2/r^2$ is the unique global minimiser at every aspect ratio. Differentiating the quadratic equation for $w^*(\gamma) = \lambda^* m(-\lambda^*)$ gives $dw^*/d\gamma > 0$ for all $\gamma > 0$. Under optimal $\ell_2$ regularisation, the double-descent peak disappears completely and risk climbs monotonically toward $r^2$.
+
+![Three-dimensional landscape with preset Optimal ridge at threshold selected (γ = 1.00, log₁₀ λ = −0.60, σ²/r² = 0.25). The amber ridge slice slides forward onto the cyan optimal-ridge path, flattening the volcano peak to 0.390 r².](./optimal-ridge-flattening.webp)
+
+Select **Optimal ridge at threshold** ($\gamma = 1.00$, $\log_{10}\lambda = -0.60$, $\lambda \approx 0.251 \approx \lambda^* = 0.250$). The amber slice slides onto the cyan curve and threshold risk drops nearly tenfold from $3.845\,r^2$ to $0.390\,r^2$. Shifting the spectrum by $\lambda I_p$ lifts dangerous eigenvalues off zero, trading modest bias squared ($0.243\,r^2$) for a massive cut in variance ($0.148\,r^2$).
+
+## When overparameterisation beats the null model, and when it fails
+
+Minimising equation (4) over $\gamma > 1$ sets $r^2/\gamma^2 = \sigma^2/(\gamma - 1)^2$. Whenever $\mathrm{SNR} = r^2/\sigma^2 > 1$, an interior valley minimum appears at $\gamma_{\min} = (1 - \sigma/r)^{-1}$ with excess risk $r^2(2\sigma/r - \sigma^2/r^2) < r^2$.
+
+At $\sigma^2/r^2 = 0.25$, that minimum lands at $\gamma_{\min} = 2.00$, with ridgeless bias squared $0.500\,r^2$, variance $0.250\,r^2$ and total risk $0.750\,r^2$ ($0.749\,r^2$ at $\lambda = 10^{-3}$). Click **Overparameterised valley (γ = 2.0)** to verify the readout: the interpolator beats the null model ($1.000\,r^2$) by 25 percent while fitting every training point, though optimal ridge ($\lambda^* = 0.500$) still improves on it at $0.640\,r^2$.
+
+Now choose **High noise, SNR = 1** ($\sigma^2/r^2 = 1.00$, $\gamma = 2.0$). Once noise matches signal, $\gamma_{\min}$ escapes to infinity and ridgeless risk stays strictly above $1.000\,r^2$ everywhere past $\gamma = 1$, reading $1.496\,r^2$ at $\gamma = 2.0$. Overparameterisation still recovers from the threshold spike, yet never beats predicting zero. Optimal ridge ($\lambda^* = 2.000$) still extracts signal, achieving $0.781\,r^2$.
+
+<Callout type="info">
+Finite-sample verification. Solving isotropic Gaussian ridge systems directly ($n = 80$, $p = 40$ to $240$, averaged over 40 trials via exact Cholesky and Woodbury dual solves) matches equation (3) across all three regimes and reproduces the sharp empirical spike at $p = n$. The model unit tests check this agreement directly.
+</Callout>
+
+## What the model leaves out
+
+This calculation holds in the proportional limit $p, n \to \infty$ with isotropic Gaussian features $\Sigma = I_p$ and homoscedastic noise. Finite samples add an $O(1/n)$ variance shift, such as the exact OLS variance $\sigma^2 p/(n - p - 1)$ for $p < n - 1$.
+
+Real feature spectra are rarely isotropic. When $\Sigma$ combines a few large signal-aligned eigenvalues with a long tail of small eigenvalues, Bartlett, Long, Lugosi and Tsigler (2020) showed that minimum-norm interpolation can achieve consistent, benign overfitting even at modest SNR. In isotropic data, ridgeless overparameterisation never beats classical OLS at small $\gamma$.
+
+Neural networks also learn nonlinear representations rather than using fixed Gaussian features, and stochastic gradient descent adds implicit regularisation shaped by step size and architecture beyond pure $\ell_2$ norm minimisation. Even there, the spectral pinch of $\sigma_{\min}$ at the interpolation boundary remains the core geometric engine of double descent.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/double-descent-ridge/)
+- Trevor Hastie, Andrea Montanari, Saharon Rosset and Ryan Tibshirani, *Surprises in high-dimensional ridgeless least squares interpolation*, Annals of Statistics 50(2), 949 to 986 (2022): derives equations (3) to (5) and random-feature double descent.
+- Mikhail Belkin, Daniel Hsu, Siyuan Ma and Soumik Mandal, *Reconciling modern machine-learning practice and the classical bias-variance trade-off*, PNAS 116(32), 15849 to 15854 (2019): introduced the double-descent risk curve across trees, kernels and neural nets.
+- Vladimir Marchenko and Leonid Pastur, *Distribution of eigenvalues for some sets of random matrices*, Matematicheskii Sbornik 72(114), 507 to 536 (1967): establishes the limiting spectral law and Stieltjes equation.
+- Edgar Dobriban and Stefan Wager, *High-dimensional asymptotics of prediction: Ridge regression and classification*, Annals of Statistics 46(1), 247 to 279 (2018): proves exact ridge asymptotics and optimality of $\lambda^* = \gamma\sigma^2/r^2$.
+- Peter Bartlett, Philip Long, Gábor Lugosi and Alexander Tsigler, *Benign overfitting in linear regression*, PNAS 117(48), 30063 to 30070 (2020): characterises anisotropic spectra where interpolation becomes consistent.

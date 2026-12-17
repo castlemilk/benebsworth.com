@@ -1,0 +1,136 @@
+---
+title: "Why stopping an epidemic never needs vaccinating everyone"
+date: "2026-12-17T00:00:00.000Z"
+description: "In the Kermack-McKendrick SIR system, vaccinating 67% stops an R₀ = 3 outbreak cold, while letting it run infects 94.06% by overshooting herd immunity."
+labels: biology,epidemiology,dynamical-systems,mathematical-biology
+draft: true
+release: false
+heroImage: /blog/why-stopping-an-epidemic-never-needs-vaccinating-everyone/hero.webp
+takeaways:
+  - "At basic reproduction number R₀ = 3, pre-immunising 67% lowers the susceptible share below 1/R₀ = 33.3% and stops epidemic growth immediately."
+  - "The exact first integral I + S − (1/R₀) ln S = const fixes the peak infection at I_max = I₀ + S₀ − (1 + ln(R₀ S₀))/R₀, which equals 30.1% at S = 33.3% when R₀ = 3."
+  - "An unmitigated outbreak at R₀ = 3 does not stop at the 66.7% herd-immunity threshold: remaining active cases drive the final size to R∞ = 94.06%, an overshoot of 27.4 percentage points."
+  - "Near threshold (R₀ → 1⁺), the final epidemic size is roughly twice the herd-immunity threshold, so overshoot nearly equals the threshold itself."
+---
+
+Two naive intuitions about epidemics both fail for the same geometric reason. The first says a pathogen with basic reproduction number $R_0 = 3$ needs nearly 100% vaccination to stop an outbreak. That fails: immunising 67% ahead of time drops the susceptible share below $1/R_0 = 33.3\%$, so each case replaces less than itself and the outbreak decays immediately. The second says an unmitigated outbreak stops once 66.7% of people are immune. That fails too.
+
+Introduce a 0.1% seed ($S_0 = 0.999$, $I_0 = 0.001$) at $R_0 = 3$ with no pre-existing immunity. The outbreak crosses the 66.7% herd-immunity threshold at the exact instant active infections hit their peak of 30.1%. Nearly a third of the population is infectious at that moment, and those cases keep transmitting before they recover. When transmission finally stops, 94.06% of people have been infected, overshooting herd immunity by 27.4 percentage points.
+
+Assume familiarity with ordinary differential equations and phase-plane trajectories. Throughout, a closed population is normalised to $S + I + R = 1$, time is scaled in mean infectious periods $\tau = \gamma t$ (so recovery rate $\gamma = 1$ and transmission rate equals $R_0 = \beta/\gamma$), the seed is fixed at $I_0 = 0.001$ alongside pre-existing immunity $v_0$, and the observables are peak infection $I_{\max}$, final size $R_\infty$, and overshoot $R_\infty - h$.
+
+## Three compartments on a triangle
+
+In 1927, William Ogilvy Kermack and Anderson Gray McKendrick split a well-mixed population into three fractions: susceptible $S$, infectious $I$, and recovered or pre-immune $R$. Under mass-action contact with transmission rate $\beta$ and constant recovery rate $\gamma$, scaling time to $\tau = \gamma t$ leaves a single dimensionless parameter, the basic reproduction number $R_0 = \beta/\gamma$.
+
+<Equation id="eqn:sir-epidemic-manifold-1" number="1" caption="The Kermack-McKendrick SIR equations in population fractions and dimensionless time τ = γt, governed by the basic reproduction number R₀ = β/γ." latex="\frac{dS}{d\tau}=-R_0 S I,\qquad \frac{dI}{d\tau}=(R_0 S-1)I,\qquad \frac{dR}{d\tau}=I">
+
+$$
+\frac{dS}{d\tau}=-R_0 S I,\qquad \frac{dI}{d\tau}=(R_0 S-1)I,\qquad \frac{dR}{d\tau}=I
+$$
+
+</Equation>
+
+Add the three right-hand sides and every term cancels: $d(S + I + R)/d\tau = 0$. Any state starting on $S + I + R = 1$ with non-negative fractions stays forever inside the triangular conservation simplex $\Delta_2$ floating in the positive octant of $(S, I, R)$ space. Because $dS/d\tau \le 0$ and $dR/d\tau \ge 0$, every orbit moves strictly from left to right across the triangle, losing susceptibles and gaining recovered individuals until it hits the base edge $I = 0$.
+
+The sign of $dI/d\tau = (R_0 S - 1)I$ partitions the triangle along a single straight line. Define the instantaneous effective reproduction number $R_{\mathrm{eff}} = R_0 S$, the average secondary cases caused by one infected person when a fraction $S$ remains susceptible. Growth reverses at $R_{\mathrm{eff}} = 1$.
+
+<Equation id="eqn:sir-epidemic-manifold-2" number="2" caption="Effective reproduction number R_eff, critical susceptible share S*, and herd-immunity threshold h where epidemic growth ceases." latex="R_{\mathrm{eff}}=R_0 S,\qquad S^*=\frac{1}{R_0},\qquad h=1-\frac{1}{R_0}">
+
+$$
+R_{\mathrm{eff}}=R_0 S,\qquad S^*=\frac{1}{R_0},\qquad h=1-\frac{1}{R_0}
+$$
+
+</Equation>
+
+For $R_0 = 3.0$, the threshold sits at $S^* = 33.3\%$ and $h = 66.7\%$. To the left of the line $S = 1/R_0$, trajectories climb upward ($dI/d\tau > 0$). To the right, trajectories fall ($dI/d\tau < 0$).
+
+<Callout type="thinking">
+Contrast arriving at $S = 1/R_0$ along the floor $I = 0$ with arriving high up on the simplex. Vaccination moves the state along $I = 0$ before the pathogen arrives. Natural infection climbs into the interior first, crossing the threshold line at height $I = I_{\max}$ that still has to drain back down to zero.
+</Callout>
+
+## One conserved curve fixes the peak
+
+You do not need to solve equation (1) as a function of time to find the exact orbit across the simplex. Divide the $I$ equation by the $S$ equation so time cancels out: $dI/dS = -1 + 1/(R_0 S)$. Integrating once yields the exact Kermack-McKendrick first integral, a conserved quantity that labels every trajectory in the phase portrait.
+
+<Equation id="eqn:sir-epidemic-manifold-3" number="3" caption="The exact Kermack-McKendrick first integral V(S, I) and the resulting closed-form peak infection I_max whenever R₀ S₀ > 1." latex="\begin{aligned} I + S - \frac{1}{R_0}\ln S &= I_0 + S_0 - \frac{1}{R_0}\ln S_0, \\ I_{\max} &= I_0 + S_0 - \frac{1 + \ln(R_0 S_0)}{R_0} \end{aligned}">
+
+$$
+\begin{aligned}
+I + S - \frac{1}{R_0}\ln S &= I_0 + S_0 - \frac{1}{R_0}\ln S_0, \\
+I_{\max} &= I_0 + S_0 - \frac{1 + \ln(R_0 S_0)}{R_0}
+\end{aligned}
+$$
+
+</Equation>
+
+Whenever $R_0 S_0 > 1$, the orbit crosses $S = 1/R_0$ with horizontal tangent $dI/d\tau = 0$. Substituting $S = 1/R_0$ into the first integral produces the exact peak formula in equation (3). Plug in the default case $R_0 = 3.0$, $S_0 = 0.999$, $I_0 = 0.001$: we have $R_0 S_0 = 2.997$, $\ln(2.997) = 1.0976$, and $I_{\max} = 1 - 2.0976 / 3 = 0.3008$, or 30.1%. At that exact peak ($t = 3.84/\gamma$), $S = 33.3\%$, $I = 30.1\%$, and only $R = 36.6\%$ have recovered so far.
+
+![Conservation simplex S + I + R = 1 at R₀ = 3.0 paused at the exact peak S = 1/R₀. The amber trajectory climbs to I_max = 30.1% on the rose herd-immunity line, then plunges along the lime overshoot segment to R∞ = 94.06%.](./simplex-peak-overshoot.webp)
+
+The Lab opens on **Unmitigated, R₀ = 3** paused at **Peak at S = 1/R₀**. The white tangent arrow points horizontally because $dI/d\tau = 0$ on the rose line, while the lime sail shows the post-peak descent ahead. Scrub to **Outbreak start** and press play to follow the bead up the amber arc and down the lime overshoot to **Outbreak end, R∞**. Then drag $R_0$ to its maximum, or choose **High R₀ = 6**: the rose line shifts to $S^* = 16.7\%$ ($h = 83.3\%$), peak $I$ climbs to $53.5\%$, and final size reaches $99.75\%$.
+
+<SpatialLab slug="sir-epidemic-manifold" />
+
+<PullQuote>
+Herd immunity is where the epidemic stops accelerating, not where transmission stops. Crossing the line at peak prevalence leaves nearly a third of the population infectious.
+</PullQuote>
+
+## Why the outbreak overshoots herd immunity
+
+To find where the trajectory finally hits the floor $I = 0$, eliminate time a second way by dividing $dS/d\tau = -R_0 S I$ by $dR/d\tau = I$. That leaves $dS/dR = -R_0 S$, whose exact solution holds at every instant along the orbit: $S(\tau) = S_0 \exp(-R_0(R(\tau) - v_0))$. As $\tau \to \infty$, active infections clear out ($I(\infty) = 0$), so $S_\infty = 1 - R_\infty$.
+
+<Equation id="eqn:sir-epidemic-manifold-4" number="4" caption="The transcendental final-size equation linking R∞ to R₀ and pre-existing immunity v₀, alongside the epidemic overshoot past herd immunity when R₀ S₀ > 1." latex="R_\infty = 1 - S_0 \exp\bigl(-R_0(R_\infty - v_0)\bigr),\qquad \mathrm{overshoot} = R_\infty - h = \frac{1}{R_0} - S_\infty">
+
+$$
+R_\infty = 1 - S_0 \exp\bigl(-R_0(R_\infty - v_0)\bigr),\qquad \mathrm{overshoot} = R_\infty - h = \frac{1}{R_0} - S_\infty
+$$
+
+</Equation>
+
+Equation (4) has no elementary closed form, though Newton's method solves it to machine precision in a few iterations. Write $g(R) = R - 1 + S_0 \exp(-R_0(R - v_0))$. Its second derivative $g''(R) = R_0^2 S_0 \exp(-R_0(R - v_0))$ is strictly positive everywhere, so $g$ is convex with $g(v_0 + I_0) < 0 < g(1)$. Starting Newton's method at $R^{(0)} = 1$ converges monotonically from above to the unique root $R_\infty$, matching fourth-order Runge-Kutta integration of equation (1) to better than $10^{-6}$ (under $2 \times 10^{-9}$ across all presets).
+
+![Linked ink-on-paper plate for R₀ = 3.0 and v₀ = 0%. Top panel plots S, I and R against time with peak infection 30.1% aligned with S = 1/R₀ = 33.3%. Bottom panel plots final size R∞ against R₀ above the dashed herd-immunity line 1 − 1/R₀, shading the 27.4 percentage point overshoot at R₀ = 3.](./time-series-and-overshoot.svg)
+
+Look at the lower panel of the plate. The dashed rose curve traces herd immunity $h = 1 - 1/R_0$, the solid teal curve traces final size $R_\infty$, and the olive lens between them is the epidemic overshoot. At $R_0 = 3.0$, $h = 66.7\%$ while $R_\infty = 94.06\%$, leaving an overshoot of 27.4 percentage points. Because $S_\infty = 5.94\%$ stays strictly positive, even a fierce SIR outbreak never infects 100% of a population: $S_\infty = S_0 e^{-R_0 R_\infty}$ cannot vanish in finite $R_0$.
+
+Overshoot does not rise monotonically with $R_0$. At $R_0 = 2.0$, $h = 50.0\%$ and $R_\infty = 79.72\%$, giving 29.7 percentage points of overshoot, right near its global maximum of 29.8 percentage points around $R_0 \approx 2.15$. Raise $R_0$ to $6.0$ and $R_\infty$ hits 99.75%, leaving 16.4 percentage points above $h = 83.3\%$. Near threshold ($R_0 = 1 + \varepsilon$, $0 < \varepsilon \ll 1$, $v_0 = 0$), expanding the exponential in equation (4) to second order gives Kermack and McKendrick's threshold theorem.
+
+<Equation id="eqn:sir-epidemic-manifold-5" number="5" caption="Kermack and McKendrick's small-epidemic theorem near threshold: when R₀ = 1 + ε is slightly above one, the final epidemic size is roughly double the herd-immunity threshold." latex="R_\infty \approx 2\varepsilon \approx 2h \qquad (0 < \varepsilon \ll 1,\; I_0 \to 0)">
+
+$$
+R_\infty \approx 2\varepsilon \approx 2h \qquad (0 < \varepsilon \ll 1,\; I_0 \to 0)
+$$
+
+</Equation>
+
+Select **Near threshold, R₀ = 1.2** to check equation (5) directly. Herd immunity sits at $h = 16.7\%$ and peak prevalence barely lifts off the floor at $I_{\max} = 1.6\%$, yet the slow trickle of post-peak cases still carries the final size to $R_\infty = 31.75\%$, nearly double $h$, with an overshoot of 15.1 percentage points.
+
+## Pre-emptive vaccination moves the starting point
+
+Now slide $v_0$ upward while holding $R_0 = 3.0$. Vaccination removes susceptible individuals before the seed arrives, shifting the initial point $(S_0, I_0, v_0)$ rightward along the $I = 0$ edge of the simplex. That drops the trajectory onto a much lower level curve of the first integral in equation (3).
+
+Even partial vaccination pays a nonlinear dividend. Immunising $v_0 = 40\%$ leaves $S_0 = 59.9\%$ ($R_{\mathrm{eff}}(0) = 1.80$). Peak infection drops more than fourfold from $30.1\%$ to $7.1\%$, final recovered share falls to $R_\infty = 84.00\%$ ($44.0\%$ newly infected instead of $94.06\%$), and overshoot drops from $27.4$ to $17.3$ percentage points.
+
+Choose **Vaccinated to herd immunity (67%)** to cross the threshold. With $v_0 = 67\%$, $S_0 = 32.9\%$ sits to the right of the rose line $S^* = 33.3\%$. Since $R_{\mathrm{eff}}(0) = 0.99 < 1$, we have $dI/d\tau < 0$ from the start: the orbit stays flat on the $I = 0$ edge, peak $I$ remains at the $0.1\%$ seed, and overshoot is $0.0$ percentage points.
+
+![Conservation simplex at R₀ = 3.0 with 67% pre-existing immunity. The starting point sits past the rose herd-immunity line S = 1/R₀, so the trajectory cannot climb into the triangle and stays flat along the I = 0 edge with zero overshoot.](./vaccinated-below-threshold.webp)
+
+<Callout type="info">
+Finite-seed detail near threshold. With $I_0 = 0.1\%$ at $v_0 = 67\%$, $R_{\mathrm{eff}}(0) = 0.987$ is just below one, so decaying chains still infect about 2.1% before dying out ($R_\infty = 69.22\%$). Raising $v_0$ to $70\%$ ($R_{\mathrm{eff}}(0) = 0.90$) cuts new cases below $0.9\%$, and as $I_0 \to 0$ any $v_0 \ge h$ produces zero outbreak.
+</Callout>
+
+## What the model leaves out
+
+The Kermack-McKendrick system isolates the geometric mechanism behind herd immunity and overshoot, while omitting real-world effects that shift the exact numbers. Homogeneous mass action assumes every person contacts every other at the same rate, whereas real contact networks have skewed degree distributions and age structure. High-contact hubs get infected early, lowering the natural herd-immunity threshold and changing overshoot relative to random vaccination.
+
+Equation (1) also assumes exponential recovery and no latent stage. Adding an exposed compartment (SEIR) or gamma-distributed recovery slows timing and alters peak height $I_{\max}$, though Ma and Earn proved in 2006 that the final-size equation (4) still holds under homogeneous mixing and permanent immunity. Finally, the closed simplex omits waning immunity, leaky vaccines, births replenishing $S$, behavioural reductions in $\beta(t)$, and stochastic extinction when active cases are small.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/sir-epidemic-manifold/)
+- William Kermack and Anderson McKendrick, "A contribution to the mathematical theory of epidemics", *Proceedings of the Royal Society A* 115 (1927), pages 700 to 721: the original paper deriving the SIR equations, the first integral, and the small-epidemic threshold theorem.
+- Roy Anderson and Robert May, *Infectious Diseases of Humans: Dynamics and Control* (Oxford University Press, 1991): standard reference on $R_0$, herd immunity, and vaccination theory.
+- Matt Keeling and Pejman Rohani, *Modeling Infectious Diseases in Humans and Animals* (Princeton University Press, 2008): phase portraits, age-structured mixing, and extensions beyond homogeneous SIR.
+- Herbert Hethcote, "The mathematics of infectious diseases", *SIAM Review* 42 (2000), pages 599 to 653: survey of deterministic epidemic models and threshold theorems.
+- Junling Ma and David Earn, "Generality of the final size formula for an epidemic of a newly invading infectious disease", *Bulletin of Mathematical Biology* 68 (2006), pages 679 to 702: proves why equation (4) survives latency and arbitrary infectious-period distributions.

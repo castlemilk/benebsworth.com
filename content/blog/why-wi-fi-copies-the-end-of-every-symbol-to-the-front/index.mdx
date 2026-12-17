@@ -1,0 +1,134 @@
+---
+title: "Why Wi-Fi copies the end of every symbol to the front"
+date: "2026-12-17T00:00:00.000Z"
+description: "Prepending a copy of an OFDM symbol's tail turns linear multipath convolution into exact circular convolution, erasing both inter-symbol and inter-carrier interference."
+labels: electrical engineering,communications,ofdm,dsp
+draft: true
+release: false
+heroImage: /blog/why-wi-fi-copies-the-end-of-every-symbol-to-the-front/hero.webp
+takeaways:
+  - "Leaving a silent gap between OFDM symbols stops echoes from the previous symbol, yet still leaves a 25.55% inter-carrier interference EVM floor on a 4-tap channel."
+  - "Copying the last L_cp samples of each 16-subcarrier IDFT block to the front turns linear convolution inside the FFT window into exact circular convolution whenever L_cp >= L_ch - 1."
+  - "Because the unitary DFT diagonalises every circulant matrix, single-tap division by H[k] drops RMS EVM from 18.20% at L_cp = 2 straight to 0.000% (error below 1e-14) at L_cp = 3."
+  - "Guard length trades directly against spectral payload efficiency η = N / (N + L_cp), dropping from 88.9% at L_cp = 2 to 84.2% at L_cp = 3 and 72.7% at L_cp = 6."
+---
+
+An indoor radio signal rarely takes a single straight path from router to laptop. Copies bounce off walls, ceilings, and furniture, arriving a few samples later with shifted phases and smaller amplitudes. Those late echoes smear the end of one symbol into the start of the next. A natural engineering guess is to insert a short silent guard interval between symbols so the channel echoes die out before the receiver opens its Fourier window.
+
+That guess fails, and it fails even when the silent gap is longer than the entire room's echo tail. On our 16-subcarrier QPSK link over a 4-tap multipath channel, three samples of silence erase all leakage from the previous symbol, yet the equalised constellation still carries 25.55% root-mean-square error vector magnitude (RMS EVM). Extending the silence to six or a hundred samples will not reduce that 25.55% floor by a single hundredth of a percent. Instead, Wi-Fi, 4G LTE, and 5G NR copy the end of every symbol to its front. The instant that copied cyclic prefix reaches three samples, RMS EVM collapses to 0.000%, down to floating-point machine precision below $10^{-14}$.
+
+Assume familiarity with complex exponentials, the discrete Fourier transform (DFT), and linear convolution. Throughout this study we hold fixed a noiseless baseband QPSK link with $N = 16$ subcarriers transmitted in four measured payload symbols after one warm-up predecessor (64 QPSK constellation points in total), plus a causal $L_{\text{ch}}$-tap multipath channel with unit direct gain $h[0] = 1$ and geometric echo taps $h[\ell] = \alpha \cdot 0.75 \cdot 0.85^{\ell-1} e^{-j 1.25 \ell}$ for $\ell = 1, \dots, L_{\text{ch}}-1$. The observable is the RMS EVM (%) across all 64 equalised subcarriers after prefix stripping, a 16-point unitary DFT, and single-tap division by the channel frequency response $H[k]$.
+
+## Packing overlapping subcarriers without crosstalk
+
+Classical frequency-division multiplexing separates radio channels with empty frequency guard bands so adjacent spectra never touch. Orthogonal frequency-division multiplexing (OFDM) packs $N$ subcarriers tightly enough that their spectra overlap heavily, choosing the exact spacing $\Delta f = 1 / T_{\text{sym}}$ so every subcarrier fits an integer number of complete cycles inside one $N$-sample symbol window. In discrete time, building the composite baseband waveform is simply a unitary $N$-point inverse DFT of the frequency-domain QPSK symbols $X[k] \in \{(\pm 1 \pm j)/\sqrt{2}\}$.
+
+<Equation id="eqn:ofdm-cyclic-prefix-1" number="1" caption="Unitary N-point IDFT modulation and DFT demodulation. The 1/sqrt(N) factor preserves total symbol energy identically by Parseval's theorem." latex="x[n]=\frac{1}{\sqrt{N}}\sum_{k=0}^{N-1} X[k]\,e^{j 2\pi k n / N},\qquad Y[k]=\frac{1}{\sqrt{N}}\sum_{n=0}^{N-1} y[n]\,e^{-j 2\pi k n / N}">
+
+$$
+x[n]=\frac{1}{\sqrt{N}}\sum_{k=0}^{N-1} X[k]\,e^{j 2\pi k n / N},\qquad Y[k]=\frac{1}{\sqrt{N}}\sum_{n=0}^{N-1} y[n]\,e^{-j 2\pi k n / N}
+$$
+
+</Equation>
+
+Truncating a complex exponential to $N$ samples spreads its continuous-frequency energy into a periodic sinc (Dirichlet) kernel rather than a sharp spike. Evaluate that magnitude spectrum for subcarrier $k$ at any normalised frequency $f$ in units of $\Delta f$.
+
+<Equation id="eqn:ofdm-cyclic-prefix-2" number="2" caption="Exact discrete-time Dirichlet magnitude spectrum of subcarrier k across normalised frequency f / Δf. It reaches 1 at f = k and vanishes identically at every integer neighbour m != k." latex="\bigl|W_k(f)\bigr|=\left|\frac{\sin\bigl(\pi(f-k)\bigr)}{N\sin\bigl(\pi(f-k)/N\bigr)}\right|">
+
+$$
+\bigl|W_k(f)\bigr|=\left|\frac{\sin\bigl(\pi(f-k)\bigr)}{N\sin\bigl(\pi(f-k)/N\bigr)}\right|
+$$
+
+</Equation>
+
+Although the sidelobes of subcarrier $k$ spill freely across neighbouring frequencies (the first sidelobe peaks near 0.214 for $N = 16$), every neighbour's peak sits directly over an exact zero crossing of $W_k(f)$. Sampling at the integer bins $f = 0, 1, \dots, N-1$ via the receiver's DFT recovers each $X[k]$ with zero crosstalk, provided every subcarrier completes an uninterrupted integer number of turns inside the receiver window.
+
+<Callout type="thinking">
+Orthogonality in OFDM is a property of the whole $N$-sample integration interval, never of any single instant in time. Break the smooth periodic phase of even one sample inside the window, and the zero crossings of equation (2) stop cancelling across bins.
+</Callout>
+
+## Why silence still shatters the constellation
+
+Now pass a serial stream of consecutive symbols through an $L_{\text{ch}}$-tap linear multipath channel $y[t] = \sum_{\ell=0}^{L_{\text{ch}}-1} h[\ell]\,s[t - \ell]$. At payload sample $n$ inside the receiver's $N$-sample FFT window for symbol $m$, the channel sums the current sample and the $L_{\text{ch}} - 1$ samples immediately preceding it. When the transmitter prepends $L_{\text{cp}}$ samples from the end of $x^{(m)}$ to its front, every lag $n - \ell \ge -L_{\text{cp}}$ reads the periodic wrap-around sample $x^{(m)}[(n-\ell) \bmod N]$, matching exact circular convolution. Any lag with $n - \ell < -L_{\text{cp}}$ reaches past the prefix into symbol $m-1$.
+
+Subtracting the ideal circular convolution $(h \circledast_N x^{(m)})[n]$ from the true received sample $y^{(m)}[n]$ splits the interference cleanly into two distinct terms.
+
+<Equation id="eqn:ofdm-cyclic-prefix-3" number="3" caption="Exact time-domain deviation between linear multipath convolution and N-point circular convolution inside the FFT window. The first term inside the brackets is inter-symbol interference (ISI) from symbol m - 1, and the second is inter-carrier interference (ICI) from missing wrap-around samples of symbol m." latex="y^{(m)}[n]-\bigl(h\circledast_N x^{(m)}\bigr)[n]=\sum_{\ell=n+L_{\mathrm{cp}}+1}^{L_{\mathrm{ch}}-1} h[\ell]\Bigl(x^{(m-1)}[N+n-\ell+L_{\mathrm{cp}}]-x^{(m)}[N+n-\ell]\Bigr)">
+
+$$
+y^{(m)}[n]-\bigl(h\circledast_N x^{(m)}\bigr)[n]=\sum_{\ell=n+L_{\mathrm{cp}}+1}^{L_{\mathrm{ch}}-1} h[\ell]\Bigl(x^{(m-1)}[N+n-\ell+L_{\mathrm{cp}}]-x^{(m)}[N+n-\ell]\Bigr)
+$$
+
+</Equation>
+
+Look closely at the second term inside the brackets. That term exposes why a silent guard interval fails. Replace the cyclic prefix with $L_{\text{cp}} \ge L_{\text{ch}} - 1$ zeros and the previous symbol $x^{(m-1)}$ can no longer reach the FFT window, so ISI drops to 0.000%. Yet for every early sample $n < \ell$, the receiver now reads zeros instead of the wrapped tail $x^{(m)}[N+n-\ell]$. The channel matrix acting on $x^{(m)}$ remains lower-triangular Toeplitz rather than circulant, so the truncated subcarriers lose orthogonality and leak energy into one another. For our 4-tap default channel ($\alpha = 0.8$), that missing wrap-around locks the silent-guard EVM at an irreducible 25.55% ICI floor for every gap length $L_{\text{cp}} \ge 3$.
+
+Even a cyclic prefix that falls one sample short suffers both distortions at once. At $L_{\text{cp}} = 2$ against a 4-tap channel ($L_{\text{ch}} - 1 = 3$), only a single time sample inside the 16-sample FFT window ($n = 0$) sees a leaking tap ($\ell = 3$). Samples $n = 1$ through $15$ agree identically with circular convolution. In the time domain, that looks tiny: symbol 0 deviates by 0.165 at $n = 0$ and by 0.000 at every remaining sample. Yet the discrete Fourier transform of a single-sample impulse $e[0]\,\delta[n]$ is flat across all 16 frequency bins, $E[k] = e[0]/\sqrt{16}$, and dividing by $H[k]$ amplifies that error further in channel notches (where $\min_k |H[k]| = 0.487$). One corrupted time sample scatters all 16 subcarriers simultaneously, producing 18.20% RMS EVM (7.3% ISI and 14.4% ICI).
+
+![3D view of four helical OFDM subcarriers with a 2-sample amber cyclic prefix against a 4-tap multipath channel at FFT window entry n = 0. The fourth channel tap glows rose where it pokes one sample past the prefix into the previous symbol, scattering the right-hand QPSK constellation cloud to 18.20% RMS EVM.](./prefix-one-short.webp)
+
+## Copying the tail diagonalises the channel
+
+Now raise $L_{\text{cp}}$ by one sample so that $L_{\text{cp}} \ge L_{\text{ch}} - 1$. The upper limit of the sum in equation (3) drops below the lower limit for every $n \in \{0, \dots, N-1\}$. The entire error vector vanishes identically, and linear multipath convolution inside the FFT window equals exact $N$-point circular convolution $\mathbf{y}^{(m)} = \mathbf{H}_{\text{circ}} \mathbf{x}^{(m)}$, where $\mathbf{H}_{\text{circ}}$ is the $N \times N$ circulant matrix whose first column is the zero-padded channel impulse response $h$.
+
+Every circulant matrix shares the exact same eigenvectors: the columns of the unitary IDFT matrix $\mathbf{F}^H$. Conjugating $\mathbf{H}_{\text{circ}}$ by the DFT matrix $\mathbf{F}$ therefore diagonalises the entire multipath channel in a single step, turning an $N \times N$ coupled convolution problem into $N$ independent scalar multiplications.
+
+<Equation id="eqn:ofdm-cyclic-prefix-4" number="4" caption="Exact diagonalisation of the circulant channel matrix by the unitary DFT, reducing receiver equalisation to one complex division per subcarrier." latex="\mathbf{F}\mathbf{H}_{\mathrm{circ}}\mathbf{F}^H=\operatorname{diag}\bigl(H[0],\dots,H[N-1]\bigr),\qquad H[k]=\sum_{\ell=0}^{L_{\mathrm{ch}}-1} h[\ell]\,e^{-j 2\pi k \ell / N},\qquad \hat{X}^{(m)}[k]=\frac{Y^{(m)}[k]}{H[k]}">
+
+$$
+\mathbf{F}\mathbf{H}_{\mathrm{circ}}\mathbf{F}^H=\operatorname{diag}\bigl(H[0],\dots,H[N-1]\bigr),\qquad H[k]=\sum_{\ell=0}^{L_{\mathrm{ch}}-1} h[\ell]\,e^{-j 2\pi k \ell / N},\qquad \hat{X}^{(m)}[k]=\frac{Y^{(m)}[k]}{H[k]}
+$$
+
+</Equation>
+
+Copying the symbol tail works because each complex exponential $e^{j 2\pi k n / N}$ is $N$-periodic, so prepending the last $L_{\text{cp}}$ samples extends every helical wave smoothly backwards without a phase step. The echoes arriving during the FFT window now sum delayed copies of the exact same periodic waves, scaling and rotating each subcarrier by $H[k]$ while preserving all integer-turn zero crossings.
+
+![3D view of the same 4-tap multipath channel after extending the amber cyclic prefix by one sample to L_cp = 3. All three echo taps now sit inside the amber prefix, tap leakage vanishes, and all 64 equalised QPSK points snap onto the four exact constellation corners at 0.000% RMS EVM.](./exact-circular-lock.webp)
+
+Open the Lab below on the default preset **One sample short** at the stop **FFT window entry (n = 0)**. The amber cyclic prefix covers two samples at the front, matched by overhead copy arcs from the amber tail at the back. Down on the bottom rail, the furthest multipath tap glows rose where it crosses past the prefix into the rose predecessor, giving 0.165 time-domain tap leakage and 18.20% RMS EVM across the scattered right-hand QPSK cloud. Next, drag the first slider (**Cyclic prefix length L_cp**) from 2 to 3, or choose **Exact guard cover**. The amber slab expands to swallow the fourth tap, tap leakage drops to 0.000, RMS EVM collapses to 0.000% (error under $10^{-14}$), and all 64 points snap tightly onto the four ideal white corners.
+
+<SpatialLab slug="ofdm-cyclic-prefix" />
+
+Scrub the timeline back to **One sample short** and step through all four stops. At **Inside cyclic prefix** ($n = -2$), the receiver discards the corrupted transient before the FFT opens. At **Mid-symbol payload (n = 7)**, instantaneous tap leakage already reads 0.000 because the 4-tap comb sits well inside the current symbol, yet RMS EVM remains 18.20% because the DFT integrates the single corrupted sample at $n = 0$ across every bin. Choose **No cyclic prefix** ($L_{\text{cp}} = 0$) to see three leaking taps (0.705 leakage at $n = 0$) push RMS EVM to 31.29% and cause a wrong-quadrant QPSK decision error. Finally, choose **Echo-free channel** ($\alpha = 0$): without multipath echoes, even $L_{\text{cp}} = 0$ locks cleanly at 0.000% EVM and 100.0% payload efficiency.
+
+<PullQuote>
+One corrupted time sample at the start of a 16-sample FFT window scatters all 16 frequency bins at once. One extra copied sample at the front restores a circulant matrix and zeroes every single bin together.
+</PullQuote>
+
+## The vertical cliff and the efficiency tax
+
+If copying the symbol tail erases multipath distortion completely, why not make the cyclic prefix huge? Because the receiver throws those $L_{\text{cp}}$ samples away before computing the DFT. Every extra prefix sample spends airtime and transmit power without carrying new data bits, reducing spectral payload efficiency by the factor $\eta$.
+
+<Equation id="eqn:ofdm-cyclic-prefix-5" number="5" caption="RMS error vector magnitude over M = 4 measured QPSK symbols and spectral payload efficiency of an N-subcarrier block with an L_cp-sample cyclic prefix." latex="\mathrm{EVM}_{\mathrm{rms}}=\sqrt{\frac{1}{MN}\sum_{m=0}^{M-1}\sum_{k=0}^{N-1}\bigl|\hat{X}^{(m)}[k]-X^{(m)}[k]\bigr|^2}\times 100\%,\qquad \eta=\frac{N}{N+L_{\mathrm{cp}}}">
+
+$$
+\mathrm{EVM}_{\mathrm{rms}}=\sqrt{\frac{1}{MN}\sum_{m=0}^{M-1}\sum_{k=0}^{N-1}\bigl|\hat{X}^{(m)}[k]-X^{(m)}[k]\bigr|^2}\times 100\%,\qquad \eta=\frac{N}{N+L_{\mathrm{cp}}}
+$$
+
+</Equation>
+
+The linked plate makes both halves of this design trade-off visible at a glance. The top panel overlays the Dirichlet spectra $|W_k(f)|$ of subcarriers $k = 1$ to $4$, confirming that each peak sits straight above its neighbours' open-circle zeros. Below it, the solid teal cyclic-prefix EVM curve falls from 31.29% ($L_{\text{cp}} = 0$) through 25.85% ($L_{\text{cp}} = 1$) and 18.20% ($L_{\text{cp}} = 2$), then plunges straight off a cliff to 0.000% at the olive threshold $L_{\text{ch}} - 1 = 3$. Above $L_{\text{cp}} = 3$, the EVM stays flat at zero while payload efficiency slips from 84.2% at $L_{\text{cp}} = 3$ down to 72.7% at $L_{\text{cp}} = 6$. Meanwhile, the dashed copper silent-guard curve levels out at 25.55% and refuses to drop.
+
+![Linked paper plate showing two panels. Top: exact Dirichlet magnitude spectra of subcarriers 1 to 4 peaking directly above every neighbour's zero crossing. Bottom: RMS EVM versus cyclic prefix length for the 4-tap channel, where the solid teal cyclic-prefix curve drops off a cliff from 18.20% at L_cp = 2 to 0.000% at L_cp = 3 while the dashed copper silent-guard curve plateaus at 25.55%.](./spectra-and-evm-cliff.svg)
+
+Real wireless standards set $L_{\text{cp}}$ right above the expected room delay spread and then choose a large $N$ to keep $\eta$ high. Classic IEEE 802.11a Wi-Fi uses a 20 MHz channel with $N = 64$ samples (3.2 microseconds) and a 16-sample cyclic prefix (0.8 microseconds, roughly 240 metres of path-length difference), achieving $\eta = 64 / 80 = 80.0\%$. Later Wi-Fi 6 (802.11ax) quadruples the FFT size to $N = 256$ over the same 20 MHz bandwidth (12.8 microseconds) while keeping the same 0.8 microsecond cyclic prefix indoors, lifting payload efficiency to $256 / 272 = 94.1\%$ without sacrificing multipath cover.
+
+<Callout type="info">
+Increase **Multipath channel taps L_ch** to 6 on the Lab slider and watch the olive threshold line on the plate slide right to $L_{\text{ch}} - 1 = 5$. The cliff follows the channel's excess delay spread sample for sample, jumping from 9.49% EVM at $L_{\text{cp}} = 4$ to 0.000% at $L_{\text{cp}} = 5$.
+</Callout>
+
+## What the model leaves out
+
+This Lab isolates the exact algebraic mechanism of the cyclic prefix in a noiseless, perfectly synchronised baseband link. In real transceivers, four additional impairments shape performance. First, additive white Gaussian thermal noise enters every received sample, and single-tap zero-forcing division by $H[k]$ boosts noise power by $1/|H[k]|^2$ on subcarriers that land inside a deep multipath fade (which practical receivers handle with forward error correction across subcarriers and minimum mean-square error equalisation).
+
+Second, any carrier frequency offset between transmitter and receiver local oscillators shifts the sampling grid off the exact integer zeros of equation (2), injecting inter-carrier interference even when $L_{\text{cp}} \ge L_{\text{ch}} - 1$. Third, our receiver knows the exact channel taps $h[\ell]$, whereas Wi-Fi packets prepend known training preambles and embed pilot subcarriers to estimate $H[k]$ on the fly and track slow channel drift. Fourth, summing many independent subcarriers creates occasional high amplitude spikes (high peak-to-average power ratio), forcing transmitter power amplifiers to back off from saturation to avoid nonlinear spectral regrowth. Finally, the 3D scene draws subcarriers $k = 1$ to $4$ as helices so individual corkscrew turns stay legible, while the equaliser and constellation compute the full 16-subcarrier transform over all four symbols.
+
+## Reading further
+
+[Open the standalone Lab](/lab/ofdm-cyclic-prefix/)
+
+- Stephen Weinstein and Paul Ebert, "Data transmission by frequency-division multiplexing using the discrete Fourier transform" (*IEEE Transactions on Communication Technology*, 1971): the landmark paper replacing analog filter banks with the DFT.
+- Abraham Peled and Antonio Ruiz, "Frequency domain data transmission using reduced computational complexity algorithms" (*Proceedings of IEEE ICASSP*, 1980): introduced the cyclic prefix to turn linear multipath convolution into circular convolution.
+- John Bingham, "Multicarrier modulation for data transmission: an idea whose time has come" (*IEEE Communications Magazine*, 1990): a lucid engineering synthesis of orthogonality, cyclic extensions, and equalisation.
+- David Tse and Pramod Viswanath, *Fundamentals of Wireless Communication* (Cambridge University Press, 2005): chapter 3 develops OFDM circulant diagonalisation and multipath delay spread cleanly.
+- Andrea Goldsmith, *Wireless Communications* (Cambridge University Press, 2005): chapter 12 covers multicarrier modulation, cyclic prefix overhead, and frequency-offset sensitivity.

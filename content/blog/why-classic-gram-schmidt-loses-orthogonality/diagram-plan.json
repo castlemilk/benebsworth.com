@@ -1,0 +1,32 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "A cone whose condition number is exact": {
+      "proseOnly": "Equation 1 defines the rotated equilateral cone A(ε) = U₇ A₀(ε) and proves its exact singular values and condition number algebraically."
+    },
+    "Why one line of algebra squares the rounding error": {
+      "figure": "./cgs-collapse.webp",
+      "teaches": "See classical Gram-Schmidt pull the rose vector q₃ by 21.7° away from the 90° cyan Householder triad at ε = 10⁻³·⁵ (κ₂ = 4,472).",
+      "source": "Equations 1 to 3 simulated in IEEE float32 (Math.fround) from lib/lab/spatial/models/gram-schmidt-qr.ts at log10(eps) = -3.5."
+    },
+    "Watch the third vector collapse": {
+      "figure": "./top-protractor.webp",
+      "teaches": "Read the collapsed 26.0° angle between q₂ and q₃ directly in the top-view equatorial protractor at ε = 10⁻⁴·⁰ (κ₂ = 14,142) against the 90.0° Householder right angle.",
+      "source": "Top-view projection of the Lab model at log10(eps) = -4.0, method = CGS (f32), mirror = Hide."
+    },
+    "Three slopes on one log-log plate": {
+      "figure": "./orthogonality-scaling.svg",
+      "teaches": "Compare the measured float32 scaling slopes across four decades of κ₂(A): slope 2 for CGS (saturating at √2), slope 1 for MGS, and a flat floor near u = 2⁻²⁴ for Householder.",
+      "source": "Equation 4 verified across 41 IEEE float32 runs in lib/lab/spatial/models/gram-schmidt-qr.ts; default cursor at log10(eps) = -3.2."
+    },
+    "Rigid mirrors and the second pass": {
+      "proseOnly": "Equation 5 gives the Householder reflection formula and compares its mirror geometry with Kahan and Parlett's second Gram-Schmidt pass."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the matrix family, scalar binary32 rounding assumptions and omitted algorithms (pivoting, Givens rotations, CholeskyQR)."
+    },
+    "Reading further": {
+      "proseOnly": "Lists the standalone Lab link and classic numerical linear algebra references."
+    }
+  }
+}

@@ -1,0 +1,159 @@
+---
+title: "To catch a spaceship ahead of you, fire your brakes"
+date: "2026-12-17T00:00:00.000Z"
+description: "In Keplerian gravity, adding speed lifts you into a slower orbit, so braking catches a craft ahead and a three-burn detour beats Hohmann past a radius ratio of 11.94."
+labels: earth science,orbital-mechanics,astrodynamics,spaceflight
+draft: true
+release: false
+heroImage: /blog/to-catch-a-spaceship-ahead-of-you-fire-your-brakes/hero.webp
+takeaways:
+  - "A circular orbit has negative heat capacity: firing prograde stretches the period, so catching a craft 30° ahead in one turn requires braking by 0.0303 v₁."
+  - "An Earth-to-Mars Hohmann transfer (r₂/r₁ = 1.524) costs Δv = 0.1879 v₁ (5.60 km/s) over 259 days and demands a launch lead angle of 44.4°."
+  - "Because low-altitude burns buy more orbital energy per unit impulse, a three-burn bi-elliptic detour beats Hohmann past r₂/r₁ = 11.9388 for large apogees."
+  - "Past the Hohmann peak at r₂/r₁ = 15.5817, every finite apogee r_b > r₂ saves fuel, trading roughly tenfold longer flight time for a few percent less Δv."
+---
+
+Suppose you trail a space station sitting 30° ahead on the exact same circular orbit. Point your nose forward and fire your main engine by $0.0303\,v_1$, expecting to close the gap. In Keplerian gravity the opposite happens. Adding speed lifts you onto a larger ellipse with a period 1.100 times the circular period, so one revolution later the station has pulled another 36.0° ahead, widening your lag to 66.0°.
+
+To catch the station in one turn, fire backward instead. Braking by $0.0303\,v_1$ drops your speed to $0.970\,v_1$, lowers your periapsis to $0.887\,r_1$, and shrinks your orbital period to $11/12$ of a turn. Falling inward accelerates you past circular speed up to $1.093\,v_1$ at periapsis and swings you back to $r_1$ right beside the station, where a matching $0.0303\,v_1$ forward burn closes the rendezvous.
+
+Assume familiarity with central-force mechanics, energy and angular momentum conservation, and single-variable calculus. We hold coplanar two-body gravity fixed in canonical dimensionless units: $\mu = GM = 1$, inner circular radius $r_1 = 1$, inner circular speed $v_1 = 1$, and inner period $T_1 = 2\pi$. Burns are instantaneous impulses, and the observables are total normalised impulse $\Delta v / v_1$ and transfer time $t$.
+
+## Braking speeds you up
+
+Every orbital chase rests on the vis-viva equation and Kepler's third law. Specific mechanical energy $\varepsilon$ fixes the semi-major axis $a$ directly, and $a$ fixes the period $T$.
+
+<Equation id="eqn:hohmann-transfer-1" number="1" caption="The vis-viva equation, specific mechanical energy and orbital period in canonical units (μ = 1). Raising energy increases a and lengthens the period." latex="\begin{aligned} v^2 &= \frac{2}{r} - \frac{1}{a}, \\ \varepsilon &= \frac{1}{2}v^2 - \frac{1}{r} = -\frac{1}{2a}, \\ T &= 2\pi a^{3/2} \end{aligned}">
+
+$$
+\begin{aligned}
+v^2 &= \frac{2}{r} - \frac{1}{a}, \\
+\varepsilon &= \frac{1}{2}v^2 - \frac{1}{r} = -\frac{1}{2a}, \\
+T &= 2\pi a^{3/2}
+\end{aligned}
+$$
+
+</Equation>
+
+On a circular orbit ($a = r$), circular speed is $v_{\mathrm{circ}} = r^{-1/2}$ and energy is $\varepsilon = -1/(2r)$, so $dv_{\mathrm{circ}}/d\varepsilon = -r^{1/2} < 0$. Adding energy moves you outward to a slower ring, while braking drops you inward where gravity speeds you up.
+
+Now check the 30° phasing chase on $r_1 = 1$. Closing one twelfth of a turn in one revolution sets $T_{\mathrm{p}} = \frac{11}{12}T_1$, so $a_{\mathrm{p}} = (11/12)^{2/3} = 0.9436$ and periapsis sits at $r_p = 2a_{\mathrm{p}} - 1 = 0.8873$. By equation (1), the post-burn speed is $\sqrt{2 - 1/0.9436} = 0.9697$, a retrograde impulse of $0.0303\,v_1$ (total $0.0606\,v_1$ with re-circularisation). Applying $+0.0303\,v_1$ prograde instead sets $a = (2 - 1.0303^2)^{-1} = 1.0656$ and period $1.1000\,T_1$, adding 36.0° of fresh lag.
+
+<Callout type="thinking">
+A bound orbit has negative heat capacity: removing kinetic energy drops the spacecraft deeper into the potential well until it orbits faster than before. That same energy coupling governs both phasing and the three-burn shortcut at large radius ratios.
+</Callout>
+
+## Two tangential burns from Earth to Mars
+
+To move from circular orbit $r_1 = 1$ to outer circular orbit $r_2 = \rho > 1$, Walter Hohmann proposed in 1925 the double-tangent ellipse with $a_H = (1 + \rho)/2$ and $e_H = (\rho - 1)/(\rho + 1)$. Evaluating equation (1) at periapsis ($r = 1$) and apoapsis ($r = \rho$) gives the exact two-impulse cost. Burn 1 boosts prograde onto the transfer ellipse. Climbing outward drains kinetic energy until the craft arrives slower than the target ($v_a < \rho^{-1/2}$), so Burn 2 fires prograde again to circularise.
+
+<Equation id="eqn:hohmann-transfer-2" number="2" caption="Exact two-impulse Hohmann burns from r₁ = 1 to r₂ = ρ in canonical units (v₁ = 1)." latex="\begin{aligned} \Delta v_1 &= \sqrt{\frac{2\rho}{1+\rho}} - 1, \\ \Delta v_2 &= \frac{1}{\sqrt{\rho}}\left(1 - \sqrt{\frac{2}{1+\rho}}\right), \\ \Delta v_H(\rho) &= \Delta v_1 + \Delta v_2 \end{aligned}">
+
+$$
+\begin{aligned}
+\Delta v_1 &= \sqrt{\frac{2\rho}{1+\rho}} - 1, \\
+\Delta v_2 &= \frac{1}{\sqrt{\rho}}\left(1 - \sqrt{\frac{2}{1+\rho}}\right), \\
+\Delta v_H(\rho) &= \Delta v_1 + \Delta v_2
+\end{aligned}
+$$
+
+</Equation>
+
+The flight takes half an orbital period, $t_H = \pi a_H^{3/2}$. Because the target orbits at angular speed $\omega_2 = \rho^{-3/2}$, it must lead the launch point by $\phi_0 = \pi - \omega_2 t_H$ at $t = 0$ so both bodies meet at apoapsis ($\nu = \pi$).
+
+<Equation id="eqn:hohmann-transfer-3" number="3" caption="Hohmann half-period flight time and required rendezvous launch phase angle φ₀." latex="\begin{aligned} t_H &= \pi\left(\frac{1+\rho}{2}\right)^{3/2}, \\ \phi_0 &= \pi\left[1 - \left(\frac{1+\rho}{2\rho}\right)^{3/2}\right] \end{aligned}">
+
+$$
+\begin{aligned}
+t_H &= \pi\left(\frac{1+\rho}{2}\right)^{3/2}, \\
+\phi_0 &= \pi\left[1 - \left(\frac{1+\rho}{2\rho}\right)^{3/2}\right]
+\end{aligned}
+$$
+
+</Equation>
+
+For Earth to Mars ($\rho = 1.524$), we get $a_H = 1.262$ and $e_H = 0.2076$. Burn 1 costs $\Delta v_1 = 0.0989\,v_1$ ($2.95\text{ km/s}$ at Earth's $v_1 = 29.78\text{ km/s}$) and Burn 2 costs $\Delta v_2 = 0.0890\,v_1$ ($2.65\text{ km/s}$), totalling $\Delta v_H = 0.1879\,v_1$ ($5.60\text{ km/s}$). Flight time is $t_H = 4.45$ canonical units ($0.71\,T_1$, or 259 days) from a launch lead angle of $\phi_0 = 44.4^\circ$.
+
+![Earth-to-Mars Hohmann transfer at mid-coast (r₂/r₁ = 1.524), showing the cyan inner orbit, violet target orbit, amber transfer ellipse, rose vertical Δv₁ and Δv₂ pillars, sky-blue swept sector and grey potential well.](./earth-mars-hohmann.webp)
+
+Open the Lab on **Earth to Mars (1.524)** at **Mid-transfer coast**. Check the readouts: `0.1879 v₁ (0.0989 + 0.0890)`, transfer time `4.45 (0.71 T₁)` and `φ₀ = 44.4°`. Step back to **Launch burn ($\Delta v_1$)** to see Mars leading by 44.4°, then press play and watch both bodies hit **Rendezvous** at `rendezvous 0.0°`.
+
+<SpatialLab slug="hohmann-transfer" />
+
+<Callout type="info">
+Canonical units map one curve onto any central body. For heliocentric launches from 1 AU, scale speeds by $29.78\text{ km/s}$ and time by $58.13\text{ days}$. From a 300 km low Earth orbit ($r_1 = 6678\text{ km}$), scale by $7.73\text{ km/s}$ and $14.41\text{ minutes}$.
+</Callout>
+
+## Timing the chase with Kepler's equation
+
+Moving both bodies at true physical speed requires solving Kepler's equation at every frame. Equal time steps sweep equal areas rather than equal angles, so mean anomaly $M = a^{-3/2} t$ links to eccentric anomaly $E$ through a transcendental root.
+
+<Equation id="eqn:hohmann-transfer-4" number="4" caption="Kepler's equation linking elapsed time t to eccentric anomaly E, with exact Cartesian position on the ellipse." latex="\begin{aligned} E - e\sin E &= M = a^{-3/2} t, \\ x &= a(\cos E - e), \qquad y = a\sqrt{1 - e^2}\,\sin E \end{aligned}">
+
+$$
+\begin{aligned}
+E - e\sin E &= M = a^{-3/2} t, \\
+x &= a(\cos E - e), \qquad y = a\sqrt{1 - e^2}\,\sin E
+\end{aligned}
+$$
+
+</Equation>
+
+The Lab solves equation (4) via safeguarded Halley iteration to residual below $10^{-14}$, even past $e = 0.975$ on deep bi-elliptic legs. Look closely at **Mid-transfer coast** ($t = 0.5\,t_H$) on the Earth-to-Mars default. The spacecraft has climbed to $r = 1.315\,r_1$, slowed from $1.099\,v_1$ to $0.854\,v_1$, and overtaken Mars in longitude (`gap −1.0°`) thanks to its rapid start deep in the Sun's gravity well. Over the second half of the coast, climbing slows the craft until Mars catches up at apoapsis.
+
+<PullQuote>
+Halfway in time on an Earth-to-Mars transfer, the spacecraft has already overtaken Mars in longitude and must let the planet catch back up near apoapsis.
+</PullQuote>
+
+## When a detour out past the target saves fuel
+
+In 1934, Ary Sternfeld proved that Hohmann does not minimise fuel for every radius ratio. Past a high threshold, spending slightly more propellant at periapsis to swing far beyond $r_2$ to an intermediate apogee $r_b > r_2$, firing a gentle nudge at $r_b$ to lift periapsis from $r_1$ to $r_2$, and braking retrograde at $r_2$ uses less total $\Delta v$.
+
+Differentiating $\varepsilon = \frac{1}{2}v^2 - 1/r$ at fixed radius gives $d\varepsilon = v\,dv$: one unit of rocket impulse buys far more orbital energy at high speed deep in the gravity well than near slow apoapsis. This is the Oberth effect. Pushing $r_b$ outward trades an expensive high-altitude circularisation burn for a tiny extra kick at fast periapsis and a cheap periapsis lift at slow apogee.
+
+![Three-burn bi-elliptic transfer at r₂/r₁ = 20.0 and r_b/r₂ = 2.5. Leg 1 (amber) climbs to r_b = 50 r₁ after a tall Δv₁ pillar (0.4003 v₁), Burn 2 nudges by 0.0789 v₁ onto the rose descent leg, and Burn 3 brakes by 0.0437 v₁ at r₂ = 20 r₁.](./bi-elliptic-high-ratio.webp)
+
+Choose **Bi-elliptic wins (20.0)** ($r_2/r_1 = 20$, $r_b/r_2 = 2.5$, so $r_b = 50\,r_1$). Compare the tall Burn 1 pillar ($\Delta v_1 = 0.4003\,v_1$) against the short apogee nudge ($\Delta v_2 = 0.0789\,v_1$) and retrograde brake ($\Delta v_3 = 0.0437\,v_1$). Total impulse is $0.5228\,v_1$, saving $0.0119\,v_1$ (2.2%) over Hohmann ($0.5347\,v_1$). Switching to **Deep swing-out ($r_b = 4 r_2$)** pushes $r_b$ to $80\,r_1$ and trims total cost to $0.5178\,v_1$ (a 3.2% saving).
+
+<Callout type="warning">
+That small fuel saving carries a severe time penalty. At $r_2/r_1 = 20$, Hohmann takes $t_H = 106.9$ units ($17.0\,T_1$). Swinging out to $r_b = 50\,r_1$ takes $1055$ units ($168\,T_1$, nearly tenfold longer), and $r_b = 80\,r_1$ takes $1920$ units ($306\,T_1$).
+</Callout>
+
+## Two exact crossover thresholds
+
+Summing the three vis-viva impulses collapses the two leg-2 speeds into $\sqrt{2/\rho + 2/r_b}$. Taking $r_b \to \infty$ gives the bi-parabolic limit $\Delta v_\infty(\rho)$, where the craft escapes on a parabola, makes a zero-cost turn at infinity, and brakes into $r_2$.
+
+<Equation id="eqn:hohmann-transfer-5" number="5" caption="Bi-elliptic total impulse, its bi-parabolic bound as r_b → ∞, and the cubic fixing the universal crossover threshold." latex="\begin{aligned} \Delta v_B(\rho, r_b) &= \sqrt{\frac{2r_b}{1+r_b}} - 1 - \sqrt{\frac{2}{r_b(1+r_b)}} + \sqrt{\frac{2}{\rho} + \frac{2}{r_b}} - \frac{1}{\sqrt{\rho}}, \\ \Delta v_\infty(\rho) &= (\sqrt{2}-1)\left(1 + \frac{1}{\sqrt{\rho}}\right), \\ \left.\frac{\partial \Delta v_B}{\partial r_b}\right|_{r_b=\rho^+} &= \frac{d\Delta v_H}{d\rho} = 0 \iff \rho^3 - 15\rho^2 - 9\rho - 1 = 0 \end{aligned}">
+
+$$
+\begin{aligned}
+\Delta v_B(\rho, r_b) &= \sqrt{\frac{2r_b}{1+r_b}} - 1 - \sqrt{\frac{2}{r_b(1+r_b)}} + \sqrt{\frac{2}{\rho} + \frac{2}{r_b}} - \frac{1}{\sqrt{\rho}}, \\
+\Delta v_\infty(\rho) &= (\sqrt{2}-1)\left(1 + \frac{1}{\sqrt{\rho}}\right), \\
+\left.\frac{\partial \Delta v_B}{\partial r_b}\right|_{r_b=\rho^+} &= \frac{d\Delta v_H}{d\rho} = 0 \iff \rho^3 - 15\rho^2 - 9\rho - 1 = 0
+\end{aligned}
+$$
+
+</Equation>
+
+Solving $\Delta v_\infty(\rho^*) = \Delta v_H(\rho^*)$ yields the lower threshold $\rho^* = 11.9388$. Below 11.9388, Hohmann beats every bi-elliptic transfer, even with an infinite apogee.
+
+At $r_b = \rho$, leg 2 shrinks to the target circle ($\Delta v_B = \Delta v_H$), and differentiating equation (5) shows that $\partial \Delta v_B / \partial r_b$ at $r_b = \rho^+$ equals $d\Delta v_H / d\rho$ identically. Both vanish at the unique positive root of $\rho^3 - 15\rho^2 - 9\rho - 1 = 0$, giving $\rho_{\mathrm{all}} = 15.5817$, where the Hohmann curve peaks at $\Delta v_H = 0.5363\,v_1$ before descending toward escape cost $\sqrt{2} - 1 = 0.4142\,v_1$.
+
+![Linked plate plotting normalised Δv / v₁ against r₂/r₁ from 1.2 to 30 on a log axis. Hohmann (blue), bi-elliptic (copper, r_b/r₂ = 2.5) and bi-parabolic (dashed) curves cross at 11.94 and 13.50, with stacked burn bars at ρ = 20 confirming 0.5228 vs 0.5347 v₁.](./delta-v-crossover.svg)
+
+Above $\rho_{\mathrm{all}} = 15.5817$, $\partial \Delta v_B / \partial r_b$ remains strictly negative for every $r_b > \rho$, so every finite bi-elliptic detour beats Hohmann. Between 11.9388 and 15.5817, bi-elliptic wins only once $r_b$ clears a finite threshold. Select **Crossover edge (12.0)** to verify this: although 12.0 sits past 11.94, setting $r_b/r_2 = 2.5$ still loses to Hohmann by $0.0050\,v_1$ because its crossover lies at $\rho = 13.50$. Raising $r_b/r_2$ to 4.0 shifts that crossover down to 12.94, approaching 11.94 only as $r_b \to \infty$.
+
+## What the model leaves out
+
+Interplanetary missions depart from a planetary gravity well rather than bare heliocentric space. Patched-conic modelling adds hyperbolic escape and capture, where Earth's own gravity well amplifies the Oberth gain during departure. Real orbits are also eccentric and inclined: Mars's eccentricity of 0.093 and 1.85° tilt cause propellant budgets to vary across each 26-month launch window.
+
+Instantaneous impulses also idealise chemical burns and exclude continuous low-thrust ion spirals, which require more total $\Delta v$ yet far less propellant mass. Three-body dynamics, including planetary flybys and weak stability boundaries, can undercut both two-burn and three-burn budgets by trading angular momentum with passing bodies. Finally, to keep the inner ring legible beside $r_b = 80\,r_1$, the 3D scene uses exact linear scaling up to $r_{\max} = 4.2\,r_1$ and compresses larger radii smoothly as $r^\gamma$ while preserving every angle, velocity tangent and Keplerian time.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/hohmann-transfer/)
+- Walter Hohmann, *Die Erreichbarkeit der Himmelskörper* (1925): original derivation of the minimum-energy two-impulse tangent ellipse
+- Ary Sternfeld, *Sur les trajectoires permettant d'approcher d'un corps attractif central à partir d'une orbite keplérienne donnée* (*Comptes rendus*, 1934): first proof that three-impulse bi-elliptic transfers can beat Hohmann
+- Roger Bate, Donald Mueller and Jerry White, *Fundamentals of Astrodynamics* (Dover, 1971): undergraduate derivations of vis-viva, Hohmann, bi-elliptic crossover thresholds and phasing orbits
+- Richard Battin, *An Introduction to the Mathematics and Methods of Astrodynamics* (AIAA, 1999): rigorous treatment of Kepler's equation, Lambert's problem and optimal impulsive transfers
+- Howard Curtis, *Orbital Mechanics for Engineering Students* (4th edition, Butterworth-Heinemann, 2020): worked interplanetary Hohmann, phasing and bi-elliptic mission analysis

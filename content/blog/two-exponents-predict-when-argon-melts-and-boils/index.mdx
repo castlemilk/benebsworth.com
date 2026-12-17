@@ -1,0 +1,145 @@
+---
+title: "Two exponents predict when argon melts and boils"
+date: "2026-12-17T00:00:00.000Z"
+description: "One twelve-six pair potential shrinks an argon crystal inside its two-atom bond length and fixes both its cohesive energy and Boyle temperature."
+labels: chemistry,physical-chemistry,statistical-mechanics,intermolecular-forces
+draft: true
+release: false
+heroImage: /blog/two-exponents-predict-when-argon-melts-and-boils/hero.webp
+takeaways:
+  - "Two argon atoms settle at r₀ = 2^(1/6)σ ≈ 1.1225 σ with depth −ε, yet an FCC crystal pulls inward by 2.88% to r_eq = 1.0902 σ."
+  - "Exact FCC lattice sums give A₁₂ = 12.1319 and A₆ = 14.4539, deepening the cohesive energy by 43.5% from −6.000 ε (first shell only) to −8.610 ε per atom."
+  - "At crystal equilibrium, all twelve nearest neighbours push outward (F₁ = +2.51 ε/σ) against the collective inward pull of the outer shells."
+  - "The same potential sets the second virial coefficient B₂*(T*), crossing zero at the Boyle temperature T_B* = 3.418 (about 410 K for argon)."
+---
+
+Take two neutral argon atoms in empty space. Their potential energy bottoms out at $r_0 = 2^{1/6}\sigma \approx 1.1225\sigma$, where the pair force vanishes and the binding energy is $-\varepsilon$. Pack argon into a face-centred cubic (FCC) crystal, and a natural first guess is that all twelve nearest neighbours sit right at $r_0 = 1.1225\sigma$, giving six shared bonds per atom and a cohesive energy of $-6.000\varepsilon$.
+
+That nearest-neighbour guess misses both numbers. Distant shells pull the crystal inward by $2.88\%$ to $r_{\text{eq}} = 1.0902\sigma$, squeezing all twelve nearest neighbours into active repulsion. The cohesive energy deepens by $43.5\%$, from $-6.000\varepsilon$ to $-8.610\varepsilon$ per atom. Even more striking, the same two-parameter curve predicts when a dilute argon gas crosses from net attraction to net repulsion, landing within half a percent of the measured Boyle temperature.
+
+Assume familiarity with potential energy curves, classical equipartition and the virial expansion of a dilute gas. Throughout, we use dimensionless reduced units of length $\sigma$ and energy $\varepsilon$, with pairwise-additive interactions and classical nuclei. Our observables are the equilibrium spacing $r_{\text{eq}}/\sigma$, the cohesive energy $u(r)/\varepsilon$, the Einstein cage stiffness $K_E^*$, and the second virial coefficient $B_2^*(T^*) = B_2(T)/\sigma^3$.
+
+## Two exponents set the bond
+
+Closed-shell noble gases have no permanent dipole and form no covalent bonds. At long range, correlated electron fluctuations create an induced-dipole dispersion attraction decaying as $r^{-6}$, derived by Fritz London in 1930. At short range, overlapping electron clouds drive steep Pauli repulsion. John Lennard-Jones combined both into one pair potential.
+
+<Equation id="eqn:lennard-jones-phase-1" number="1" caption="The Lennard-Jones 12-6 pair potential in reduced units r* = r/σ and U* = U/ε. It crosses zero at r* = 1 and reaches −1 at r* = 2^(1/6)." latex="U^*(r^*) = 4\left[\left(\frac{1}{r^*}\right)^{12} - \left(\frac{1}{r^*}\right)^6\right]">
+
+$$
+U^*(r^*) = 4\left[\left(\frac{1}{r^*}\right)^{12} - \left(\frac{1}{r^*}\right)^6\right]
+$$
+
+</Equation>
+
+Here $\sigma$ is the collision diameter where $U(\sigma) = 0$, and $\varepsilon$ is the well depth. Differentiating equation (1) yields the radial force $F^*(r^*) = -dU^*/dr^*$ and curvature $k^*(r^*) = d^2 U^*/d(r^*)^2$, with positive $F^*$ pushing apart (repulsion) and negative $F^*$ pulling together (attraction).
+
+<Equation id="eqn:lennard-jones-phase-2" number="2" caption="Radial pair force F*(r*) in units of ε/σ. Repulsion dominates inside r₀ = 2^(1/6) ≈ 1.1225, attraction outside." latex="F^*(r^*) = -\frac{dU^*}{dr^*} = \frac{24}{r^*}\left[2\left(\frac{1}{r^*}\right)^{12} - \left(\frac{1}{r^*}\right)^6\right]">
+
+$$
+F^*(r^*) = -\frac{dU^*}{dr^*} = \frac{24}{r^*}\left[2\left(\frac{1}{r^*}\right)^{12} - \left(\frac{1}{r^*}\right)^6\right]
+$$
+
+</Equation>
+
+Setting $F^* = 0$ gives $r_0^* = 2^{1/6} \approx 1.122462$, where $k^*(r_0^*) = 57.15\,\varepsilon/\sigma^2$. Stretching the pair raises the restoring pull to a peak of $F^* = -2.396\,\varepsilon/\sigma$ at the inflection point $r_{\text{infl}}^* = (26/7)^{1/6} \approx 1.2445$, where $k^* = 0$. Beyond $1.2445\sigma$, pulling further weakens the bond.
+
+<Callout type="info">
+Argon's physical scale. Standard parameters fitted to argon are $\sigma = 3.405\text{ Å}$ and $\varepsilon/k_B = 119.8\text{ K}$. Multiplying reduced lengths by $\sigma$, reduced temperatures $T^* = k_B T/\varepsilon$ by $119.8\text{ K}$, and reduced energies by $R\varepsilon/k_B = 0.996\text{ kJ/mol}$ converts every curve to lab units.
+</Callout>
+
+## Distant shells squeeze the crystal inward
+
+Centre a reference atom at the origin of an FCC crystal with nearest-neighbour spacing $r$ (cubic edge $a = \sqrt{2}\,r$). Sites sit at $(n_1, n_2, n_3)\,r/\sqrt{2}$ with $n_1 + n_2 + n_3$ even, at shell radii $r_m = \sqrt{m}\,r$ where $m = (n_1^2 + n_2^2 + n_3^2)/2$. Shell 1 holds 12 neighbours at $r$, shell 2 holds 6 at $\sqrt{2}\,r$, and shell 3 holds 24 at $\sqrt{3}\,r$.
+
+Summing half of every pair energy around the reference atom avoids double-counting and reduces the crystal energy to two pure lattice constants $A_{12}$ and $A_6$.
+
+<Equation id="eqn:lennard-jones-phase-3" number="3" caption="FCC cohesive energy per atom, equilibrium spacing and binding energy in terms of the lattice sums A₁₂ and A₆." latex="\begin{aligned} u_{\mathrm{FCC}}^*(r^*) &= 2\left(A_{12}(r^*)^{-12} - A_6(r^*)^{-6}\right), \qquad A_p = \sum_{j \neq 0}\left(\frac{r}{r_j}\right)^p \\ r_{\mathrm{eq}}^* &= \left(\frac{2A_{12}}{A_6}\right)^{1/6} \approx 1.09017, \qquad u_0^* = -\frac{A_6^2}{2A_{12}} \approx -8.6102 \end{aligned}">
+
+$$
+\begin{aligned}
+u_{\mathrm{FCC}}^*(r^*) &= 2\left(A_{12}(r^*)^{-12} - A_6(r^*)^{-6}\right), \qquad A_p = \sum_{j \neq 0}\left(\frac{r}{r_j}\right)^p \\
+r_{\mathrm{eq}}^* &= \left(\frac{2A_{12}}{A_6}\right)^{1/6} \approx 1.09017, \qquad u_0^* = -\frac{A_6^2}{2A_{12}} \approx -8.6102
+\end{aligned}
+$$
+
+</Equation>
+
+The two sums converge at very different rates. Repulsion drops as $z_m/m^6$, so shell 1 supplies $12.0000$, shell 2 adds $0.09375$, shell 3 adds $0.03292$, and all further shells add only $0.00521$, locking $A_{12} = 12.13188$ (up just $1.1\%$). Attraction decays only as $z_m/m^3$: shell 1 gives $12.0000$, shell 2 lifts $A_6$ to $12.7500$ ($r_{\text{eq}} = 1.1126\sigma$, $u_0 = -6.721\varepsilon$), shell 3 reaches $13.6389$ ($1.1007\sigma$, $-7.670\varepsilon$), and thirty cubic layers plus the continuum tail lock $A_6 = 14.45392$ (up $20.4\%$).
+
+![Forty-two argon neighbours around an amber reference atom at FCC equilibrium r = 1.090 σ. Twelve first-shell atoms sit inside the violet minimum sphere r₀ = 1.122 σ with repulsive rose bonds, balanced by attractive teal second- and third-shell bonds.](./fcc-equilibrium-force-balance.webp)
+
+That exponent gap puts a zero-pressure crystal in permanent internal tension. At $r_{\text{eq}} = 1.09017\sigma$, all twelve first-shell bonds sit $2.88\%$ inside $r_0$ and push outward with $F_1^* = +2.510\,\varepsilon/\sigma$. Shell 2 pulls inward at $F_2^* = -0.987$, shell 3 pulls at $F_3^* = -0.268$, and outer shells supply the rest until the virial $\sum r_j F^*(r_j)$ cancels to zero. Distant shells deliver $-2.610\,\varepsilon$, or $30.3\%$ of total binding.
+
+## Stretch the lattice and feel the cage soften
+
+The Lab opens on **FCC equilibrium (1.090 σ)** at **Peak thermal excursion (90°)**. All twelve first-shell atoms lie inside the violet $r_0 = 1.122\sigma$ sphere, turning their bonds rose while second- and third-shell bonds pull inward in teal. Readouts show $u = -8.610\,\varepsilon$, $A_{12} = 12.132$, $A_6 = 14.454$, and $F_1 = +2.53$ against $F_2 = -0.99\,\varepsilon/\sigma$.
+
+Pick **1st shell only (1.122 σ)** and the crystal relaxes onto the violet sphere at $-6.000\,\varepsilon$. Return to **FCC equilibrium (1.090 σ)** and slide $r/\sigma$ to $1.600$: every bond flips teal as $u$ climbs to $-1.637\,\varepsilon$. Slide down to $0.960\sigma$ and the repulsive wall drives $u$ positive to $+2.670\,\varepsilon$ with $F_1 = +49.67\,\varepsilon/\sigma$.
+
+<SpatialLab slug="lennard-jones-phase" />
+
+Scrub from **Equilibrium crossing (0°)** to **Peak thermal excursion (90°)** or press play. Moving the central atom by $\mathbf{u}$ inside its fixed lattice gives an isotropic Einstein spring constant $K_E^* = \frac{1}{3}\sum \nabla^2 U^*(r_j)$.
+
+<Equation id="eqn:lennard-jones-phase-4" number="4" caption="Exact 3D Einstein cage stiffness K_E* and classical RMS thermal displacement u_rms in the FCC lattice." latex="K_E^*(r^*) = 176\,A_{14}(r^*)^{-14} - 40\,A_8(r^*)^{-8}, \qquad u_{\mathrm{rms}}^* = \sqrt{\frac{3T^*}{K_E^*(r^*)}}">
+
+$$
+K_E^*(r^*) = 176\,A_{14}(r^*)^{-14} - 40\,A_8(r^*)^{-8}, \qquad u_{\mathrm{rms}}^* = \sqrt{\frac{3T^*}{K_E^*(r^*)}}
+$$
+
+</Equation>
+
+With $A_{14} = 12.0590$ and $A_8 = 12.8019$, contraction raises cage stiffness by $64.9\%$, from $228.6$ (first shell at $r_0$) to $377.0\,\varepsilon/\sigma^2$ (full FCC at $r_{\text{eq}}$), giving a bulk modulus of $B^* = 75.19\,\varepsilon/\sigma^3$ ($3.15\text{ GPa}$). Past the tensile spinodal $r_{\text{spin}}^* = 1.187\sigma$, $B^*$ turns negative. Past $r_{\text{cage}}^* = 1.267\sigma$, $K_E^*$ turns negative and the harmonic cage fails.
+
+![The FCC cluster stretched to r = 1.450 σ. Every first-shell atom sits outside the violet minimum sphere, flipping all forty-two bonds to attractive teal while the amber thermal orbit widens.](./stretched-tensile-crystal.webp)
+
+Raise $T^*$ and watch the amber orbit swell. Near argon's melting triple point ($T_t^* \approx 0.694$, about $83\text{ K}$), the static cage gives $u_{\text{rms}} = 0.074\sigma$ ($6.8\%$ of $r_{\text{eq}}$). Thermal expansion and acoustic phonons push that ratio past Frederick Lindemann's $10\%$ melting threshold.
+
+<PullQuote>
+At zero pressure, every nearest-neighbour bond in solid argon is already pushed into repulsion. The crystal holds only because distant shells pull inward harder.
+</PullQuote>
+
+<Callout type="thinking">
+Compare **Two-atom pair (r₀ = 1.122 σ)** at $T^* = 0.70$ with **FCC equilibrium (1.090 σ)** at the same $T^*$. A single dimer has depth $1.00\,\varepsilon$ and stiffness $57.15$, so $T^* = 0.70$ tears it apart. Full FCC packing deepens the trap eightfold and stiffens the cage more than sixfold.
+</Callout>
+
+## From a frozen crystal to the Boyle gas
+
+In a dilute vapour of number density $\rho$, pressure expands as $P/(k_B T) = \rho + B_2(T)\rho^2 + \cdots$. The second virial coefficient integrates the Mayer function $\exp(-U/(k_B T)) - 1$ over all pair separations.
+
+<Equation id="eqn:lennard-jones-phase-5" number="5" caption="Reduced second virial coefficient B₂*(T*) = B₂(T)/σ³, splitting at r* = 1 into repulsive core and attractive tail." latex="B_2^*(T^*) = -2\pi \int_0^\infty \left[\exp\!\left(-\frac{U^*(r^*)}{T^*}\right) - 1\right](r^*)^2\,dr^*">
+
+$$
+B_2^*(T^*) = -2\pi \int_0^\infty \left[\exp\!\left(-\frac{U^*(r^*)}{T^*}\right) - 1\right](r^*)^2\,dr^*
+$$
+
+</Equation>
+
+Inside $r^* < 1$, $U^* > 0$ gives a positive excluded-volume term $B_{2,\text{rep}}^* > 0$ (near $2\pi/3 \approx +2.094\,\sigma^3$ at low $T^*$). Outside $r^* > 1$, $U^* < 0$ gives a negative attractive term $B_{2,\text{att}}^* < 0$ that lowers pressure. Our composite 16-point Gauss-Legendre quadrature (with $u = 1/r$ on $[4, \infty)$) matches Lennard-Jones's 1924 Gamma-function series to $10^{-8}$: $B_2^*(0.50) = -18.264\,\sigma^3$, $B_2^*(0.70) = -9.865\,\sigma^3$, and at default $T^* = 1.20$, $+1.910 - 5.755 = -3.845\,\sigma^3$.
+
+![Ink-on-paper plate at r = 1.090 σ and Boyle temperature T* = 3.42. The top panel marks the contraction from 1.122 σ (−1.00 ε) to 1.090 σ (−8.61 ε), and the bottom panel shows B₂*(T*) crossing zero at T_B* = 3.42.](./contraction-and-boyle-plate.svg)
+
+Pick **Boyle gas (T* = 3.42)** and check the plate. At $T_B^* = 3.4179$, core repulsion ($+1.752\,\sigma^3$) cancels attraction ($-1.752\,\sigma^3$) to zero. Above $T_B^*$, fast atoms climb the $r^{-12}$ wall and $B_2^*$ turns positive ($+0.510\,\sigma^3$ at $T^* = 5.00$). Multiplying $3.4179$ by $119.8\text{ K}$ predicts $T_B = 409.5\text{ K}$ for argon, right beside the measured $411.5\text{ K}$.
+
+<Callout type="warning">
+The Boyle temperature is neither the boiling point nor the critical point. Argon boils at $87.3\text{ K}$ ($T^* \approx 0.73$) and reaches its critical point at $150.7\text{ K}$ ($T^* \approx 1.26$, close to the 12-6 simulation value $T_c^* \approx 1.312$). The Boyle point lies far above, at $410\text{ K}$, in the supercritical gas.
+</Callout>
+
+## What the model leaves out
+
+Against solid argon at $4\text{ K}$, static classical FCC predicts $3.712\text{ Å}$ vs measured $3.756\text{ Å}$ ($1.2\%$ wider), cohesive energy $8.58\text{ kJ/mol}$ vs $7.74\text{ kJ/mol}$ ($10\%$ shallower), and bulk modulus $3.15\text{ GPa}$ vs $2.67\text{ GPa}$.
+
+Three omitted effects close that gap. Quantum zero-point motion pushes argon outward against the steep $r^{-12}$ wall and reduces binding. Three-body Axilrod-Teller dispersion adds weak net repulsion among neighbour triangles in the dense solid. Real Pauli exchange decays exponentially as $\exp(-r/\rho)$ rather than $r^{-12}$, an exponent Lennard-Jones chose for arithmetic speed. Locating exact phase boundaries ($T_t^* \approx 0.694$, $T_c^* \approx 1.312$) also requires molecular dynamics or Monte Carlo free-energy matching beyond static lattice sums and $B_2^*$.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/lennard-jones-phase/)
+
+- John Lennard-Jones, "On the Determination of Molecular Fields II" (*Proceedings of the Royal Society A* 106, pages 463 to 477, 1924): derives the Gamma-function series for $B_2^*(T^*)$
+
+- John Lennard-Jones and Albert Ingham, "On the Calculation of Certain Crystal Potential Constants" (*Proceedings of the Royal Society A* 107, pages 636 to 653, 1925): exact FCC sums $A_6$ and $A_{12}$
+
+- Joseph Hirschfelder, Charles Curtiss and Robert Bird, *Molecular Theory of Gases and Liquids* (Wiley, 1954): Chapter 3 and Table I-B tabulate $B_2^*(T^*)$ and $T_B^*$
+
+- Charles Kittel, *Introduction to Solid State Physics*, 8th edition (Wiley, 2005): Chapter 3 covers inert-gas crystals and FCC contraction
+
+- Jean-Pierre Hansen and Ian McDonald, *Theory of Simple Liquids*, 4th edition (Academic Press, 2013): Chapters 2 and 4 cover virial expansions and the Lennard-Jones phase diagram

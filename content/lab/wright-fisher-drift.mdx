@@ -1,0 +1,11 @@
+## Read the diffusion waterfall
+
+Allele frequency runs left to right from extinction to fixation. Scaled time flows forward from 0 to 2.0. The cyan waterfall plots exact diploid Wright-Fisher density on 60 alleles. As time advances, probability leaks into the rose extinction wall and the lime fixation wall.
+
+The Lab opens on **Positive selection (2Nₑs = 4)** at **Mid-diffusion (τ = 1.0)** from $p_0 = 0.10$. Kimura predicts 55.1% fixation and 44.9% loss, matching exact discrete Wright-Fisher at 53.8%. At this slice, 44.9% sit extinct, 23.9% sit fixed, and the violet mean 0.452 trails amber deterministic 0.858. Step to **Early drift (τ = 0.25)** to see heterozygosity peak at 0.235, or slide **Scaled selection 2 Nₑ s** to 12 to lift fixation to 90.9%. Try **Nearly neutral vs drift** (11.9% fixation) and **Deleterious drift escape** (11.9% fixation from $p_0 = 0.50$).
+
+## What the linked plate shows
+
+The top panel plots Kimura fixation $u(p_0)$ against $p_0$ for $+4$, $0$, $-2$, and your active slider. The bottom panel plots single-mutant fixation $u(1/(2N))$ against $s$ at $N = 1000$ beside Haldane's $2s$ line. At $s = +0.02$, fixation reaches 3.92% and extinction claims 96.08%.
+
+This single-locus model holds effective population size constant with additive fitness and zero recurrent mutation. It omits dominance, linked loci, bottlenecks, and variable environments. Sources: Kimura (*Genetics* 47, 1962) and Haldane (1927).

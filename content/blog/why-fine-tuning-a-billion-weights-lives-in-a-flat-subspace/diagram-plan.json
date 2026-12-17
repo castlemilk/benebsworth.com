@@ -1,0 +1,32 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Factoring an update into two thin matrices": {
+      "proseOnly": "Defines the LoRA parameterisation BA, exact 4096 by 4096 parameter counts, zero-initialisation and gauge symmetry algebraically."
+    },
+    "An ellipsoid flattened onto a subspace": {
+      "figure": "./lora-flat-subspace.webp",
+      "teaches": "See how a rank-2 LoRA factorisation collapses the 3D update ellipsoid onto a flat elliptical disc while leaving short perpendicular residuals of at most 0.299 at alpha = 1.1.",
+      "source": "Equation 2 rendered from the 3D Lab model at alpha = 1.1, rank 2, and equal-mix probe fraction 0.7."
+    },
+    "Exact error from Eckart-Young-Mirsky": {
+      "proseOnly": "Presents the Eckart-Young-Mirsky spectral and Frobenius lower bounds alongside the interactive SpatialLab explorer where readers test all four timeline stops and rank choices directly."
+    },
+    "The spectral energy curve for a 4096 by 4096 layer": {
+      "figure": "./spectral-energy-plate.svg",
+      "teaches": "Read the log-log singular-value scree curve against cumulative Frobenius energy for a 4096 by 4096 layer, confirming that rank 8 captures 95.72% of energy (clearing 95% at rank 7) using 0.391% of weights.",
+      "source": "Equation 4 evaluated over all 4096 modes of sigma_k = k^(-1.1) and rendered from the linked Lab plate."
+    },
+    "Where low rank fails: the alpha = 1/2 phase boundary": {
+      "figure": "./flat-spectrum-failure.webp",
+      "teaches": "Contrast the swollen near-spherical ellipsoid and tall 0.719 residuals at alpha = 0.3 against alpha = 1.1 to see why spectra flatter than alpha = 1/2 defeat low-rank compression.",
+      "source": "Equations 3 and 5 rendered from the 3D Lab model at alpha = 0.3, rank 2, and fraction 0.7."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the modelling assumptions and scope limits: pure power-law spectrum, isotropic input covariance, static target approximation and layer-only parameter counts."
+    },
+    "Reading further": {
+      "proseOnly": "Collects the standalone Lab link and primary mathematical and machine-learning references."
+    }
+  }
+}

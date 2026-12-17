@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Precession in the laboratory frame": {
+      "proseOnly": "Equation 1 states the lab-frame Bloch torque law and the co-rotating drive, and the static-field ceiling 0.64% follows directly from one right triangle."
+    },
+    "Stepping into the rotating frame": {
+      "figure": "./resonant-flip-both-frames.webp",
+      "teaches": "Compare the single cyan rotating-frame great circle around horizontal Ω_eff against the 6.25-turn amber lab-frame spiral reaching 100.0% inversion at the south pole.",
+      "source": "Equations 2 and 3 at Δ = 0, Ω₁/Ω₀ = 0.08 and t = π/Ω₁, rendered from the Lab model."
+    },
+    "Resonance, pulses and the Lab": {
+      "figure": "./detuned-tilted-cone.webp",
+      "teaches": "See how detuning Δ = Ω₁ tilts Ω_eff to 45.0° and folds the cyan precession cone so both rotating and lab spins reverse at the white equatorial ring (50.0% peak).",
+      "source": "Equations 2 and 3 at Δ = Ω₁, Ω₁/Ω₀ = 0.08 and t = π/(√2 Ω₁), rendered from the Lab model."
+    },
+    "Detuning, the Lorentzian width and RK4 verification": {
+      "figure": "./rabi-lorentzian-plate.svg",
+      "teaches": "Read the √2 faster detuned oscillation capped at 50.0%, locate the FWHM = 2Ω₁ width on the Lorentzian envelope, and check that lab-frame RK4 samples sit on the exact curve to 4.5e−6.",
+      "source": "Equations 3 and 4 plus 128-step-per-Larmor RK4 integration of equation 1 at Δ = Ω₁, Ω₁/Ω₀ = 0.08."
+    },
+    "What the model leaves out": {
+      "proseOnly": "Equation 5 gives the Bloch-Siegert shift for a linearly polarised coil and states the omitted relaxation, inhomogeneity and multi-level effects."
+    },
+    "Reading further": {
+      "proseOnly": "A list of primary papers and textbooks plus the standalone Lab link."
+    }
+  }
+}

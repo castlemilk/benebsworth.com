@@ -1,0 +1,152 @@
+---
+title: "Why wind pushes the ocean ninety degrees sideways"
+date: "2026-12-17T00:00:00.000Z"
+description: "Steady northward wind over a rotating ocean drives surface water 45 degrees off the wind, coils deeper currents into a spiral, and pushes net transport strictly 90 degrees sideways."
+labels: earth science,oceanography,geophysical-fluid-dynamics,coriolis-force
+draft: true
+release: false
+heroImage: /blog/why-wind-pushes-surface-ocean-water-ninety-degrees-sideways/hero.webp
+takeaways:
+  - "Balancing Coriolis deflection against vertical eddy viscosity (i f w = A_z d^2w/dz^2) turns surface flow 45 degrees right of a northward wind in the Northern Hemisphere and 45 degrees left in the Southern."
+  - "At 45 degrees north with A_z = 0.020 m^2/s and 0.10 N/m^2 wind stress, surface flow runs northeast at 6.79 cm/s, falls to 36.8% at d_E = 19.7 m, and reverses at D_E = 61.9 m with speed exp(-pi) = 4.32%."
+  - "Depth-integrated mass transport M_E = tau_y / f points strictly 90 degrees sideways (+970 kg/(m s) east at 45 degrees north), completely independent of vertical eddy viscosity A_z."
+  - "Off Peru at 15 degrees south, northward wind drives -2649 kg/(m s) (-2.585 m^2/s) westward offshore, lifting cold deep water at about 8.9 metres per day across a 25 km coastal band."
+---
+
+During the 1893 to 1896 *Fram* expedition across the Arctic pack ice, Fridtjof Nansen watched ice floes drift 20° to 40° to the right of the wind. A naive momentum balance predicts that a steady northward wind drags water due north, pulling deeper layers in the same direction until friction dies out. On a small pond that intuition works.
+
+On a rotating Earth it fails twice. First, the surface current under a northward wind heads 45° clockwise to the northeast in the Northern Hemisphere (45° anticlockwise to the northwest in the Southern). Second, summing flow across the whole boundary layer cancels all northward drift: net mass transport runs strictly 90° sideways, due east in the north and due west in the south, regardless of turbulence strength.
+
+Assume complex numbers, linear ordinary differential equations and rotating-frame mechanics. Throughout, seawater has constant density $\rho_0 = 1025\text{ kg/m}^3$ in a deep, horizontally uniform ocean rotating at $\Omega = 7.2921 \times 10^{-5}\text{ rad/s}$, forced by steady northward wind stress $\tau_y = 0.10\text{ N/m}^2$ (roughly an $8\text{ m/s}$ breeze). Axes are East-North-Up with $z = 0$ at the surface and $z \le 0$ downward. The observables are complex velocity $w(z) = u(z) + i v(z)$, turning angle clockwise from north, and depth-integrated mass transport $M_E$.
+
+## Friction meets Coriolis in one complex equation
+
+V. Walfrid Ekman solved Nansen's puzzle in 1905. With no horizontal pressure gradients, each slab balances Coriolis deflection $(-f v,\, +f u)$ against vertical turbulent stress divergence $A_z (\partial^2 u/\partial z^2,\, \partial^2 v/\partial z^2)$, where $f = 2\Omega \sin\lambda$ is the signed Coriolis parameter and $A_z$ is constant vertical eddy viscosity.
+
+Writing $w(z) = u(z) + i v(z)$ gives $i f w = -f v + i f u$, collapsing both axes into one complex equation.
+
+<Equation id="eqn:ekman-spiral-1" number="1" caption="Steady Ekman balance in complex velocity w = u + i v with northward wind stress τ_y at z = 0." latex="\begin{aligned} i f w(z) &= A_z \frac{d^2 w}{d z^2}, & f &= 2\Omega\sin\lambda \\ \rho_0 A_z \left.\frac{dw}{dz}\right|_{z=0} &= i\tau_y, & \lim_{z\to-\infty} w(z) &= 0 \end{aligned}">
+
+$$
+\begin{aligned}
+i f w(z) &= A_z \frac{d^2 w}{d z^2}, & f &= 2\Omega\sin\lambda \\
+\rho_0 A_z \left.\frac{dw}{dz}\right|_{z=0} &= i\tau_y, & \lim_{z\to-\infty} w(z) &= 0
+\end{aligned}
+$$
+
+</Equation>
+
+Try $w(z) = w_0 e^{\alpha z}$ with $\operatorname{Re}(\alpha) > 0$. Setting hemisphere sign $s = \operatorname{sgn}(f) \in \{+1, -1\}$ yields $\alpha^2 = i s |f| / A_z$. Because $(1 + i s)^2 = 2 i s$, the decaying root is $\alpha = (1 + i s)/d_E$, where $d_E = \sqrt{2 A_z / |f|}$ is the Ekman e-folding depth. Enforcing $\rho_0 A_z \alpha w_0 = i\tau_y$ gives $w_0 = V_0 (s + i)/\sqrt{2}$ and the exact Ekman (1905) spiral for $z \le 0$.
+
+<Equation id="eqn:ekman-spiral-2" number="2" caption="Exact Ekman (1905) spiral for northward wind stress τ_y, e-folding depth d_E, reversal depth D_E = π d_E and surface speed V_0." latex="\begin{aligned} u(z) &= s V_0\, e^{z/d_E}\cos\!\left(\frac{\pi}{4} + \frac{z}{d_E}\right), \qquad v(z) = V_0\, e^{z/d_E}\sin\!\left(\frac{\pi}{4} + \frac{z}{d_E}\right) \\ d_E &= \sqrt{\frac{2 A_z}{|f|}}, \qquad D_E = \pi d_E, \qquad V_0 = \frac{\tau_y}{\rho_0\sqrt{A_z |f|}} \end{aligned}">
+
+$$
+\begin{aligned}
+u(z) &= s V_0\, e^{z/d_E}\cos\!\left(\frac{\pi}{4} + \frac{z}{d_E}\right), \qquad v(z) = V_0\, e^{z/d_E}\sin\!\left(\frac{\pi}{4} + \frac{z}{d_E}\right) \\
+d_E &= \sqrt{\frac{2 A_z}{|f|}}, \qquad D_E = \pi d_E, \qquad V_0 = \frac{\tau_y}{\rho_0\sqrt{A_z |f|}}
+\end{aligned}
+$$
+
+</Equation>
+
+Differentiating $w(z) = w_0 e^{(1 + i s)z/d_E}$ twice confirms $A_z w'' = A_z (2 i s / d_E^2) w = i f w$ identically. At $z = 0$ in the Northern Hemisphere ($s = +1$), $u(0) = +V_0/\sqrt{2}$ and $v(0) = +V_0/\sqrt{2}$, pointing northeast, $45°$ clockwise to the right of the northward wind. As $z$ becomes negative, the phase $\pi/4 + z/d_E$ decreases, turning currents clockwise while $e^{z/d_E}$ decays their speed.
+
+![Three-dimensional Ekman spiral at 45 degrees north with A_z = 0.020 m^2/s and northward wind 0.10 N/m^2. Twenty sky-blue current arrows turn clockwise inside the helical envelope, the white disc marks d_E at -19.7 m, the rose ring marks reversal at -61.9 m, and the cyan arrow shows +970 kg/(m s) eastward transport.](./ekman-spiral-column.webp)
+
+<Callout type="info">
+Forty-five degrees at every depth. Differentiating $w(z)$ multiplies it by $\alpha = (1 + i s)/d_E$, rotating every vector by $s \cdot 45°$. Local turbulent shear stress $\tau(z) = \rho_0 A_z w'(z) = i\tau_y e^{(1+is)z/d_E}$ therefore stays $45°$ anticlockwise of velocity at every depth in the Northern Hemisphere (clockwise in the Southern), balancing Coriolis at $90°$.
+</Callout>
+
+## Forty-five degrees at the surface, reversed at depth
+
+Evaluate equation (2) at our default mid-latitude case: $\lambda = 45°\text{N}$, $A_z = 0.020\text{ m}^2/\text{s}$ and $\tau_y = 0.10\text{ N/m}^2$. Here $f = 1.0313 \times 10^{-4}\text{ s}^{-1}$, giving $d_E = 19.69\text{ m}$ (`19.7 m`), reversal depth $D_E = \pi d_E = 61.87\text{ m}$ (`61.9 m`), and surface speed $V_0 = 6.79\text{ cm/s}$ ($u(0) = v(0) = +4.80\text{ cm/s}$).
+
+Descending to $z = -(\pi/4) d_E = -15.47\text{ m}$ zeros the northward velocity, leaving due-east flow at $3.10\text{ cm/s}$ ($45.6\%$ of $V_0$). At one e-folding depth ($z = -19.69\text{ m}$), speed drops to $e^{-1} = 36.8\%$ ($2.50\text{ cm/s}$) while heading turns one radian past surface flow to `+102.3°`. At the reversal depth $z = -D_E = -61.87\text{ m}$, the vector has turned $180°$ to `+225.0°` (southwest, strictly opposite to the surface) with speed $e^{-\pi} = 4.32\%$ (`0.29 cm/s`).
+
+![Linked plate at 45 degrees north and A_z = 0.020 m^2/s. Left: top-down hodograph showing copper wind, the blue logarithmic spiral turning 45 degrees clockwise through the active -19.7 m marker to the rose reversal dot, and teal transport M_E at 90 degrees east. Right: exponential speed decay hitting 37% at -20 m and 4.3% at -62 m.](./ekman-hodograph-plate.svg)
+
+Open the Lab on **Mid-latitude (45°N)** at **One e-folding depth**. The readouts print `-19.7 m · 2.50 cm/s (36.8%) · +102.3°`, surface flow `6.79 cm/s · +45.0° (NE)`, depth scales `19.7 m · 61.9 m`, and transport `+970 kg/(m·s) · +0.946 m²/s (90° right, east)`. Step to **Sea surface** (`+45.0°`) and **Reversal depth** (`-61.9 m`, `0.29 cm/s (4.3%)`, `+225.0°`) to trace the turn.
+
+Drag **Latitude magnitude** to `70°` (**Subpolar shelf (70°N)**). Larger planetary spin ($f = 1.3705 \times 10^{-4}\text{ s}^{-1}$) compresses the layer to `d_E = 17.1 m` and `D_E = 53.7 m`, slows surface drift to `5.89 cm/s`, and lowers transport to `+730 kg/(m·s)` (`+0.712 m²/s`).
+
+<SpatialLab slug="ekman-spiral" />
+
+## Why net transport ignores eddy viscosity
+
+The biggest surprise in Ekman theory needs no spiral formula. Rewrite equation (1) as $\rho_0 i f w = d\tau/dz$ and integrate directly from quiet deep water ($\tau(-\infty) = 0$) to the surface ($\tau(0) = i\tau_y$). Eddy viscosity $A_z$ cancels outright.
+
+<Equation id="eqn:ekman-spiral-3" number="3" caption="Exact depth-integrated Ekman mass transport M_E and volume transport U_E, independent of vertical eddy viscosity A_z." latex="M_E = \int_{-\infty}^{0} \rho_0\, w(z)\,dz = \frac{\tau(0) - \tau(-\infty)}{i f} = \frac{\tau_y}{f}, \qquad U_E = \frac{M_E}{\rho_0} = \frac{\tau_y}{\rho_0 f}">
+
+$$
+M_E = \int_{-\infty}^{0} \rho_0\, w(z)\,dz = \frac{\tau(0) - \tau(-\infty)}{i f} = \frac{\tau_y}{f}, \qquad U_E = \frac{M_E}{\rho_0} = \frac{\tau_y}{\rho_0 f}
+$$
+
+</Equation>
+
+Because $M_E = \tau_y / f$ is purely real, $M_y = 0$ identically and $M_x = \tau_y / f$ runs strictly $90°$ right (east) for $f > 0$ and $90°$ left (west) for $f < 0$. Composite Simpson quadrature of equation (2) matches equation (3) to five significant figures across a twenty-fold range of $A_z$. Scaling shows why: stronger mixing thickens the column as $d_E \propto A_z^{1/2}$ while slowing flow as $V_0 \propto A_z^{-1/2}$, keeping $\rho_0 V_0 d_E$ constant so the column's total Coriolis force balances $\tau_y$.
+
+Test this with **Storm mixing (5× viscosity)** (`A_z = 0.100 m²/s` at `45°N`): `d_E` swells from `19.7 m` to `44.0 m`, `D_E` reaches `138.4 m`, and surface speed halves past `3.04 cm/s`, yet the cyan base arrow stays locked at `+970 kg/(m·s)` (`+0.946 m²/s`).
+
+<PullQuote>
+Make the ocean five times more turbulent and the Ekman layer deepens by √5 while surface currents slow by √5. Every kilogram per second of sideways mass transport stays unchanged.
+</PullQuote>
+
+Integrating from an intermediate depth $z \le 0$ to the surface with $\xi = z/d_E$ gives the cumulative transport.
+
+<Equation id="eqn:ekman-spiral-4" number="4" caption="Cumulative Ekman transport above depth z = ξ d_E, showing exact northward cancellation and a 4.32% eastward overshoot at z = -D_E." latex="M_x(z) = \frac{\tau_y}{f}\bigl(1 - e^{\xi}\cos\xi\bigr), \qquad M_y(z) = -\frac{\tau_y}{|f|}e^{\xi}\sin\xi, \qquad \xi = \frac{z}{d_E}">
+
+$$
+M_x(z) = \frac{\tau_y}{f}\bigl(1 - e^{\xi}\cos\xi\bigr), \qquad M_y(z) = -\frac{\tau_y}{|f|}e^{\xi}\sin\xi, \qquad \xi = \frac{z}{d_E}
+$$
+
+</Equation>
+
+At $z = -D_E$ ($\xi = -\pi$), $M_y$ returns to zero while $M_x = (1 + e^{-\pi}) M_E = +1011.6\text{ kg/(m s)}$ overshoots by $4.32\%$. The slow reverse flow below $-D_E$ trims that excess back to $+969.7\text{ kg/(m s)}$.
+
+<Callout type="thinking">
+Energy balance. Coriolis force stands perpendicular to velocity and does zero work, so wind power input $P_{\text{in}} = \tau_y v(0)$ equals depth-integrated viscous dissipation $\int_{-\infty}^0 \rho_0 A_z |dw/dz|^2 dz$. At `45°N` and `0.020 m²/s`, both equal $4.80\text{ mW/m}^2$. Under **Storm mixing (5× viscosity)**, slower surface drift cuts dissipation to $2.15\text{ mW/m}^2$ even though net transport stays fixed.
+</Callout>
+
+## Turning sideways transport into coastal upwelling
+
+Along Peru near $15°\text{S}$, southeast trade winds blow northward parallel to a north-south shoreline, with land to the east and open Pacific to the west. Here $f = -3.775 \times 10^{-5}\text{ s}^{-1}$ is negative and nearly three times weaker than at $45°\text{N}$.
+
+Select **Peru upwelling (15°S)** in the Lab. Surface flow deflects `−45.0°` left (northwest) at `11.23 cm/s`, coiling anticlockwise down to `d_E = 32.6 m` and `D_E = 102.3 m`. Net transport flips westward offshore and triples in magnitude to `−2649 kg/(m·s)` (`−2.585 m²/s`).
+
+![Three-dimensional Ekman spiral for Peru upwelling at 15 degrees south under northward wind stress 0.10 N/m^2. Surface flow turns 45 degrees left (northwest) at 11.23 cm/s, the sky-blue spiral coils anticlockwise down to -102.3 m, and the cyan arrow pushes -2649 kg/(m s) westward offshore.](./peru-upwelling-column.webp)
+
+Water leaving the shoreline must be replaced from below. Across a coastal upwelling strip of width $L_u$, mass conservation sets the upward speed.
+
+<Equation id="eqn:ekman-spiral-5" number="5" caption="Mean coastal upwelling velocity w_up required to balance offshore Ekman volume flux U_E across width L_u." latex="w_{\mathrm{up}} \approx \frac{|U_E|}{L_u} = \frac{\tau_y}{\rho_0 |f| L_u}">
+
+$$
+w_{\mathrm{up}} \approx \frac{|U_E|}{L_u} = \frac{\tau_y}{\rho_0 |f| L_u}
+$$
+
+</Equation>
+
+Over a representative coastal band $L_u = 25\text{ km}$, $|U_E| = 2.585\text{ m}^2/\text{s}$ gives $w_{\text{up}} \approx 1.03 \times 10^{-4}\text{ m/s}$, or $8.93\text{ metres per day}$. A week of steady wind lifts cold, nitrate-rich water from over $60\text{ metres}$ down into sunlight, feeding phytoplankton blooms and the Peruvian anchoveta fishery.
+
+<Callout type="warning">
+Equatorial breakdown. Both $M_E = \tau_y / f$ and $d_E = \sqrt{2 A_z / |f|}$ diverge as $\lambda \to 0°$. Within a few degrees of the equator, pressure gradients, advection and equatorial waves replace Ekman balance, so the Lab stops latitude at `10°`.
+</Callout>
+
+## What the model leaves out
+
+Real mixed layers violate constant $A_z$ and infinite depth. Daytime solar warming stratifies the top tens of metres and concentrates turbulence near the surface. Direct North Atlantic mooring measurements by Price, Weller and Schudlich (1987) found surface deflections of 15° to 35° rather than 45°, with flatter spirals. Yet their integrated transport matched $\tau_y / f$ within roughly 10%, because equation (3) requires only vanishing stress at depth, not constant $A_z$.
+
+Shallow shelves ($H \lesssim D_E$) bring bottom friction into play, pulling currents back toward the wind. Gusty winds excite near-inertial oscillations at period $2\pi / |f| = 16.92\text{ h}$ at $45°\text{N}$, and wind-stress curl drives open-ocean Ekman pumping $w_E = \hat{\mathbf{k}} \cdot \nabla \times (\boldsymbol{\tau} / \rho_0 f)$ across ocean gyres. Visually, the 3D scene softly caps arrow lengths at the lowest-latitude, lowest-viscosity corner while readouts stay exact.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/ekman-spiral/)
+
+- V. Walfrid Ekman, "On the influence of the earth's rotation on ocean-currents", *Arkiv för Matematik, Astronomi och Fysik* 2, no. 11 (1905), pages 1 to 52.
+
+- James F. Price, Robert A. Weller and Rebecca R. Schudlich, "Wind-driven ocean currents and Ekman transport", *Science* 238 (1987), pages 1534 to 1538.
+
+- Benoit Cushman-Roisin and Jean-Marie Beckers, *Introduction to Geophysical Fluid Dynamics: Physical and Numerical Aspects* (2nd edition, Academic Press, 2011), chapter 8.
+
+- Geoffrey K. Vallis, *Atmospheric and Oceanic Fluid Dynamics* (2nd edition, Cambridge University Press, 2017), planetary boundary layers and Ekman theory.
+
+- Adrian E. Gill, *Atmosphere-Ocean Dynamics* (Academic Press, 1982), chapter 9.

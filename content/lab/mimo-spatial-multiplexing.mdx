@@ -1,0 +1,11 @@
+## Read the receive ellipsoid and eigenchannels
+
+The grey cage shows the unit transmit sphere. The channel matrix $H(\rho)$ stretches that sphere into the sky-blue receive ellipsoid with orthogonal semi-axes $\sigma_1$, $\sigma_2$, $\sigma_3$. Amber, cyan and violet arrows show the power-scaled singular output vectors inside the white received-signal shell. The rose ball at the centre marks the receiver noise radius $\sqrt{N_0} = 1/\sqrt{\mathrm{SNR}}$.
+
+The Lab opens at **Receive ellipsoid H·S²** on **Worked channel (10 dB, ρ = 0.25)** with $\sigma = (2.763, 1.107, 0.377)$. Water-filling puts $53.4\%$ into mode 1 and $46.6\%$ into mode 2, leaving violet mode 3 dry for $8.13$ bits/s/Hz ($2.35\times$ SISO's $3.46$). Drag **Transmit SNR** to `25 dB` to open mode 3 and reach $20.68$ bits/s/Hz. Select **Low-SNR beamforming (−5 dB, ρ = 0.25)** to put $100\%$ power into mode 1 ($1.77$ versus $1.05$ bits/s/Hz for equal power). Select **Correlated collapse (10 dB, ρ = 0.98)** to flatten the ellipsoid into a line ($\kappa = 450.5$, $6.51$ bits/s/Hz). Press play to step through **Transmit sphere S²**, **Align input Vᵀ**, **Stretch by Σ** and **Receive ellipsoid H·S²**.
+
+## What the plate shows and model limits
+
+The top panel draws the water-filling vessel with noise floors $1/\sigma_i^2$ and dashed water surface $\mu/N_0$. Toggle **Power allocation** to **Equal power** to watch mode 3 spill above $\mu/N_0 = 5.47$ and lose $0.50$ bits/s/Hz. The bottom panel plots spectral efficiency from $-5$ to $25$ dB for water-filling, equal-power MIMO and single-antenna SISO.
+
+The model fixes one real narrowband $3 \times 3$ matrix normalised to $\|H\|_F^2 = 9$ with exact channel knowledge at both ends. It omits complex Rayleigh fading ensembles, estimation delay, wideband subcarriers and mutual antenna coupling. Source: Tse and Viswanath, *Fundamentals of Wireless Communication* (2005).

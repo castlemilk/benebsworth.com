@@ -1,0 +1,142 @@
+---
+title: "How temperature bends the probability simplex"
+date: "2026-12-17T00:00:00.000Z"
+description: "Lowering softmax temperature does not push a distribution straight toward its winning class. It traces an entropy-regularised geodesic shaped by Gibbs free energy and the Fisher metric."
+labels: ai,machine-learning,information-theory,softmax
+draft: true
+release: false
+heroImage: /blog/how-temperature-bends-the-probability-simplex/hero.webp
+takeaways:
+  - "Softmax p(T) uniquely maximises the Gibbs free energy ⟨p, z⟩ + T H(p) on the simplex, with maximum Φ_T(z) = T ln ∑ exp(z_j / T) and excess gap T D_KL(q ‖ p(T))."
+  - "Adding any constant c to all logits leaves p(T), entropy, perplexity and the Jacobian invariant to machine precision while shifting Φ_T(z) by exact c."
+  - "Sweeping T from 0.05 to 10 traces an exponential-family geodesic from the argmax corner to (1/3, 1/3, 1/3), and whenever z₂ − z₃ exceeds z₁ − z₂ the runner-up climbs before falling."
+  - "The Jacobian ∂p/∂z = (1/T)(diag(p) − p pᵀ) vanishes along (1, 1, 1), scales the logit Fisher metric by T, and collapses exponentially near corners."
+---
+
+Give a three-class classifier the logits $z = (2.1, 2.0, 0.0)$, where class 1 leads class 2 by a sliver and both sit far above class 3. A naive picture of temperature scaling says cooling $T$ from infinity toward zero slides the distribution along a straight line on the probability triangle, moving from $(\tfrac{1}{3}, \tfrac{1}{3}, \tfrac{1}{3})$ toward $(1, 0, 0)$ while draining probability steadily from both losing classes.
+
+That straight-line guess fails, and you can watch it fail. Cool $z = (2.1, 2.0, 0.0)$ from $T = \infty$ down to $T = 0.701$ and the second-place probability $p_2$ climbs from $0.333$ to $0.452$, taking nearly half of the total mass before finally collapsing toward zero as $T \to 0$.
+
+Assume familiarity with multivariable calculus, Lagrange multipliers and basic probability. Throughout, three classes live on the standard 2-simplex $\Delta^2 = \{p \in \mathbb{R}_+^3 : p_1 + p_2 + p_3 = 1\}$ with ordered logits $z_1 > z_2 \ge z_3$ in dimensionless nat units and scalar temperature $T > 0$. The observables are $p(T)$, Shannon entropy $H(p) = -\sum_i p_i \ln p_i$ in nats, perplexity $\exp(H(p)) \in [1, 3]$, log-partition free energy $\Phi_T(z)$ and the eigenvalues of $\partial p / \partial z$.
+
+## Free energy picks a unique point on the simplex
+
+Define temperature-scaled softmax by $p_i(T) = \exp(z_i / T) / \sum_{j=1}^3 \exp(z_j / T)$. Rather than an ad hoc normaliser, $p(T)$ uniquely solves a strictly concave variational problem on $\Delta^2$: maximise expected score $\langle p, z\rangle$ plus $T$ times Shannon entropy $H(p)$.
+
+<Equation id="eqn:softmax-temperature-simplex-1" number="1" caption="Gibbs variational principle on the 3-class simplex. Every rival distribution q loses to p(T) by exactly T times its KL divergence from p(T)." latex="F_T(q; z) = \langle q, z \rangle + T H(q) = \Phi_T(z) - T\, D_{\mathrm{KL}}\bigl(q \,\|\, p(T)\bigr), \qquad \Phi_T(z) = T \ln \sum_{j=1}^3 \exp(z_j / T)">
+
+$$
+F_T(q; z) = \langle q, z \rangle + T H(q) = \Phi_T(z) - T\, D_{\mathrm{KL}}\bigl(q \,\|\, p(T)\bigr), \qquad \Phi_T(z) = T \ln \sum_{j=1}^3 \exp(z_j / T)
+$$
+
+</Equation>
+
+The proof takes two lines. Since $z_i = T \ln p_i(T) + \Phi_T(z)$, substituting into $F_T(q; z) = \sum_i q_i (z_i - T \ln q_i)$ pulls out $\Phi_T(z) \sum_i q_i = \Phi_T(z)$ and leaves $-T \sum_i q_i \ln(q_i / p_i(T)) = -T D_{\mathrm{KL}}(q \| p(T))$. By Gibbs's inequality, $D_{\mathrm{KL}}(q \| p(T)) \ge 0$ with equality only at $q = p(T)$, so $p(T)$ is the unique maximiser over $\Delta^2$. Checking random interior points, boundary faces and tangent perturbations confirms $\Phi_T(z) - F_T(q; z) = T D_{\mathrm{KL}}(q \| p(T))$ to twelve decimals.
+
+On the triangle, optimality reads directly as geometry. In $\mathbb{R}^3$, the gradient $\nabla_p F_T(p; z) = z - T(\ln p + \mathbf{1})$ evaluates at $p(T)$ to $(\Phi_T(z) - T)(1, 1, 1)$, strictly perpendicular to $\Delta^2$. Its tangent component on $T\Delta^2 = \{v \in \mathbb{R}^3 : \sum_i v_i = 0\}$ vanishes identically, so the straight iso-score chord $\langle q, z\rangle = \langle p(T), z\rangle$ touches the iso-entropy contour $H(q) = H(p(T))$ tangentially at $p(T)$.
+
+![Three-class simplex at T = 1.0 for z = (2.0, 0.8, 0.0). The amber Boltzmann curve bows off the grey median while the sky iso-score chord kisses the active cyan entropy loop at p = (0.696, 0.210, 0.094), and the rose free-energy gradient stands parallel to the violet (1, 1, 1) ray.](./simplex-boltzmann-geodesic.webp)
+
+The entry state sets $z_1 - z_2 = 1.2$, $z_2 - z_3 = 0.8$ and $c = 0$, giving $z = (2.0, 0.8, 0.0)$ at $T = 1.0$. Softmax returns $p = (0.696, 0.210, 0.094)$, entropy $H = 0.802$ nat ($73.0\%$ of $\ln 3$) and perplexity $2.23$. Expected score $\langle p, z\rangle = 1.560$ plus $T H = 0.802$ equals $\Phi_1(z) = 2.362$. A straight line from the centroid to $(1, 0, 0)$ at the same $p_1 = 0.696$ would instead force $p_2 = p_3 = 0.152$.
+
+<Callout type="thinking">
+Setting energy $E_i = -z_i$ maps $-\Phi_T(z) = \langle p, E\rangle - T H(p)$ directly onto the Helmholtz free energy $U - T S$ of statistical mechanics. Differentiating $\Phi_T(z)$ with respect to $T$ recovers Shannon entropy $\partial \Phi_T / \partial T = H(p(T))$, and the second derivative yields the heat capacity $C(T) = T\, dH/dT = \mathrm{Var}_p(z) / T^2$.
+</Callout>
+
+## Adding a constant moves the energy, not the probabilities
+
+Shift every logit by a constant $c$ along $\mathbf{1} = (1, 1, 1)$. A common factor $\exp(c / T)$ cancels between numerator and denominator, leaving the probabilities untouched while shifting the free energy linearly.
+
+<Equation id="eqn:softmax-temperature-simplex-2" number="2" caption="Exact shift invariance along (1, 1, 1). Probabilities stay fixed while the log-partition free energy shifts by c." latex="p_i(z + c\mathbf{1}, T) = \frac{\exp\bigl((z_i + c)/T\bigr)}{\sum_{j=1}^3 \exp\bigl((z_j + c)/T\bigr)} = p_i(z, T), \qquad \Phi_T(z + c\mathbf{1}) = \Phi_T(z) + c">
+
+$$
+p_i(z + c\mathbf{1}, T) = \frac{\exp\bigl((z_i + c)/T\bigr)}{\sum_{j=1}^3 \exp\bigl((z_j + c)/T\bigr)} = p_i(z, T), \qquad \Phi_T(z + c\mathbf{1}) = \Phi_T(z) + c
+$$
+
+</Equation>
+
+Geometrically, every line parallel to $(1, 1, 1)$ collapses onto one point of $\Delta^2$, which is why the violet shift ray pierces the centroid at right angles. Numerically, choosing $c = -m$ with $m = \max_j z_j$ gives the stabilised log-sum-exp identity $\Phi_T(z) = m + T \ln \sum_j \exp((z_j - m)/T)$, preventing overflow at cold temperatures like $T = 0.05$ and keeping $p(T)$ invariant to within $10^{-14}$ across $c \in [-10, 10]$.
+
+Shifting $z = (2.0, 0.8, 0.0)$ by $c = +2$ to $(4.0, 2.8, 2.0)$ at $T = 1.0$ leaves $p = (0.696, 0.210, 0.094)$, $H = 0.802$ nat and perplexity $2.23$ unchanged. Only $\langle p, z\rangle$ jumps from $1.560$ to $3.560$, raising $\Phi_1(z)$ from $2.362$ to $4.362$.
+
+## Why the temperature curve hooks toward the runner-up
+
+In centred log-probability coordinates, $\ln p_i(T) - \overline{\ln p(T)} = \beta (z_i - \bar{z})$ with $\beta = 1/T$. Sweeping temperature traces an exact straight ray in log-probability space, known in information geometry as an exponential geodesic ($e$-geodesic), whereas Euclidean straight segments on $\Delta^2$ are mixture geodesics ($m$-geodesics).
+
+Only when $z_2 = z_3$ does symmetry keep $p(T)$ on the straight grey median. Differentiating $p_2$ with respect to $\beta = 1/T$ gives $dp_2 / d\beta = p_2(z_2 - \langle p, z\rangle)$. At $\beta = 0$, $\langle p, z\rangle = \bar{z}$, so $z_2 - \bar{z} = \tfrac{1}{3}((z_2 - z_3) - (z_1 - z_2))$. Whenever $z_2 - z_3 > z_1 - z_2$, cooling raises $p_2$ until $\langle p, z\rangle$ crosses $z_2$.
+
+<Equation id="eqn:softmax-temperature-simplex-3" number="3" caption="Exact temperature where runner-up probability p₂(T) reaches its interior maximum. It exists if and only if z₂ − z₃ exceeds z₁ − z₂." latex="T_{\mathrm{peak}} = \frac{z_1 - z_3}{\ln\!\left(\dfrac{z_2 - z_3}{z_1 - z_2}\right)}, \qquad z_2 - z_3 > z_1 - z_2">
+
+$$
+T_{\mathrm{peak}} = \frac{z_1 - z_3}{\ln\!\left(\dfrac{z_2 - z_3}{z_1 - z_2}\right)}, \qquad z_2 - z_3 > z_1 - z_2
+$$
+
+</Equation>
+
+For our opening near-tie $z = (2.1, 2.0, 0.0)$, equation (3) gives $T_{\mathrm{peak}} = 2.1 / \ln(20) = 0.701$, where $p = (0.522, 0.452, 0.026)$ and $\langle p, z\rangle = 2.000$. Class 3 drops out first and splits its vacated mass nearly evenly between classes 1 and 2 before the $0.1$ margin breaks the tie. Even at $T = 0.1$, class 2 retains $0.269$ while class 3 sits at $0.000$.
+
+![Near-tie logits z = (2.1, 2.0, 0.0) at T = 1.0. The amber geodesic swings sharply left toward the class 1 and class 2 edge at p = (0.493, 0.446, 0.060) with an elongated sky Fisher ellipse aligned along that edge.](./near-tie-geodesic-hook.webp)
+
+Open the Lab below on **Standard T = 1** (`Balanced logits`) and verify $p = (0.696, 0.210, 0.094)$, perplexity $2.23$ and free energy $2.362$. Drag **Logit gap $z_1 - z_2$** to `4.0` to pull $p_1$ to $0.974$ and drop perplexity to $1.15$. Slide **Runner-up gap $z_2 - z_3$** to `0.0` to straighten the curve onto the grey median. Select **Near-tie runner-up** and scrub from **Hot T = 10** to **Cold T = 0.1** to trace the hairpin bend, then click **Shifted +2 along (1,1,1)** to watch only the violet bead move while $p(T)$ stays pinned.
+
+<SpatialLab slug="softmax-temperature-simplex" />
+
+<PullQuote>
+A Boltzmann temperature curve is straight in log-probability space and curved on the simplex. Whenever the runner-up sits closer to the leader than to the bottom class, cooling feeds the runner-up before starving it.
+</PullQuote>
+
+## Entropy, perplexity and the two regimes of the plate
+
+Even when $p_2(T)$ rises and falls, Shannon entropy and perplexity never reverse direction. Differentiating $H(p) = \ln Z - \beta \langle p, z\rangle$ with respect to $T$ connects the slope to the logit variance under $p(T)$.
+
+<Equation id="eqn:softmax-temperature-simplex-4" number="4" caption="Strict monotonicity of entropy and perplexity with temperature for any non-constant logit vector." latex="\frac{d H(p)}{d T} = \frac{\mathrm{Var}_p(z)}{T^3} \ge 0, \qquad \exp\bigl(H(p)\bigr) \in [1, 3]">
+
+$$
+\frac{d H(p)}{d T} = \frac{\mathrm{Var}_p(z)}{T^3} \ge 0, \qquad \exp\bigl(H(p)\bigr) \in [1, 3]
+$$
+
+</Equation>
+
+Perplexity $\exp(H(p))$ measures effective class count: $1.00$ at a corner, $2.00$ at an edge midpoint and $3.00$ at the centroid. That value $2.00$ ($H = \ln 2 \approx 0.693$ nat, or $63.1\%$ of $\ln 3$) also splits the cyan iso-entropy contours on $\Delta^2$ into two topologies: closed loops circling the centroid above $63.1\%$, and three separate corner arcs below it.
+
+![Plate for near-tie logits z = (2.1, 2.0, 0.0) across log10 T from -1 to +1. The teal p2 curve peaks at 0.452 near T = 0.701 while normalised entropy and perplexity rise smoothly through 79.9% and 2.41 at T = 1.00.](./temperature-entropy-plate.svg)
+
+On **Near-tie runner-up**, the plate marks the $p_2$ peak with a hollow ring while perplexity lingers near $2.00$ across $T = 0.1$ to $0.5$ before climbing toward $3.00$. On **Balanced logits**, perplexity spans $1.00$ at $T = 0.1$, $2.23$ at $T = 1.0$ and $2.99$ at $T = 10$. Choose **Dominant margin** ($z = (4.0, 0.4, 0.0)$) and class 1 already holds $0.956$ at $T = 1.0$ with perplexity $1.23$.
+
+## The Jacobian and the Fisher information metric
+
+By Legendre duality, $p(T) = \nabla_z \Phi_T(z)$. Differentiating once more gives the softmax Jacobian as the free-energy Hessian and links it directly to the Fisher information matrix.
+
+<Equation id="eqn:softmax-temperature-simplex-5" number="5" caption="Softmax Jacobian, free-energy Hessian and logit Fisher information matrix, all sharing the null vector (1, 1, 1)." latex="J(T) = \frac{\partial p}{\partial z} = \frac{1}{T}\bigl(\mathrm{diag}(p) - p p^\top\bigr) = \nabla_z^2 \Phi_T(z) = T\, I_z">
+
+$$
+J(T) = \frac{\partial p}{\partial z} = \frac{1}{T}\bigl(\mathrm{diag}(p) - p p^\top\bigr) = \nabla_z^2 \Phi_T(z) = T\, I_z
+$$
+
+</Equation>
+
+In natural parameters $\theta = z / T$, the Fisher matrix is the categorical covariance $I_\theta = \mathrm{diag}(p) - p p^\top = T J(T)$, drawn as the sky ellipse around the active bead. In logit coordinates $z$, the score $\nabla_z \ln p_k = (e_k - p)/T$ yields $I_z = \frac{1}{T^2}(\mathrm{diag}(p) - p p^\top) = \frac{1}{T} J(T)$.
+
+Both matrices have exact closed-form eigenvalues in three classes. Along $(1, 1, 1)$, $(\mathrm{diag}(p) - p p^\top)\mathbf{1} = \mathbf{0}$ fixes $\lambda_0 = 0$. On $T\Delta^2$, the two positive eigenvalues satisfy $\lambda_1 + \lambda_2 = (1 - \sum_i p_i^2)/T$ and $\lambda_1 \lambda_2 = 3 p_1 p_2 p_3 / T^2$. At the centroid, $\lambda_1 = \lambda_2 = 1/(3T)$ gives a circle, while near an edge where $p_3 \to 0$, $\lambda_2$ collapses and flattens the ellipse along the active edge.
+
+For **Balanced logits** at $T = 1.0$, $\lambda_1 = 0.342$ and $\lambda_2 = 0.121$, shrinking to $0.064$ and $0.021$ under **Dominant margin** and to $0.00012$ and $0.00000$ at $T = 0.1$. Cool **Near-tie runner-up** to $T = 0.1$, however, and $\lambda_1$ jumps to $3.932$ along the $e_1$ to $e_2$ edge while $\lambda_2$ vanishes to $0.000$ across it.
+
+<Callout type="warning">
+Cold softmax suppresses gradients asymmetrically. Once a single leader opens a margin $\Delta \gg T$, every eigenvalue of $\partial p / \partial z$ decays exponentially like $(1/T)\exp(-\Delta / T)$. A cold near-tie instead amplifies the edge eigenvalue like $1/(4T)$, turning tiny logit noise into rank flips.
+</Callout>
+
+## What the model leaves out
+
+Modern language models decode over vocabularies of $32{,}000$ to $256{,}000$ tokens on $\Delta^{V-1}$ rather than three classes. In high dimension, thousands of low-probability tail tokens carry substantial collective entropy, so raising temperature above $T = 1$ shifts mass into the tail much faster than a 3-class simplex shows.
+
+Practical decoding also combines temperature with top-$k$, nucleus (top-$p$) or min-$p$ truncation, slicing off low-probability faces of $\Delta^{V-1}$ discontinuously and breaking both the smooth $e$-geodesic and Gibbs optimality. Boltzmann softmax stays strictly inside the open simplex ($p_i > 0$) for every finite $T > 0$, whereas sparse alternatives such as sparsemax and $\alpha$-entmax replace Shannon entropy in equation (1) with Tsallis entropy to reach exact zeros on the boundary. Scalar post-hoc temperature scaling calibrates validation log-likelihood without altering argmax rankings, yet cannot repair misordered classes.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/softmax-temperature-simplex/)
+- Edwin Jaynes, "Information Theory and Statistical Mechanics", *Physical Review* 106 (1957), pages 620 to 630: derives the Boltzmann distribution by maximising Shannon entropy under expectation constraints.
+- Thomas Cover and Joy Thomas, *Elements of Information Theory* (2nd edition, Wiley, 2006): Gibbs's inequality, KL divergence and maximum-entropy families in chapters 2 and 12.
+- Shun-ichi Amari, *Information Geometry and Its Applications* (Springer, 2016): dual $e$-geodesics, $m$-geodesics and the Fisher metric on the probability simplex.
+- Martin Wainwright and Michael Jordan, "Graphical Models, Exponential Families, and Variational Inference", *Foundations and Trends in Machine Learning* 1 (2008): conjugate duality between log-partition free energy and negative entropy.
+- Chuan Guo, Geoff Pleiss, Yu Sun and Kilian Weinberger, "On Calibration of Modern Neural Networks", *ICML* (2017): empirical study of scalar temperature scaling for neural classifiers.
+- André Martins and Ramón Astudillo, "From Softmax to Sparsemax: A Sparse Model of Attention and Multi-Label Classification", *ICML* (2016): sparse simplex projection reaching exact boundary zeros at finite temperature.

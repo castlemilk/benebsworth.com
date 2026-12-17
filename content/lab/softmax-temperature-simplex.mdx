@@ -1,0 +1,11 @@
+## Trace temperature across the probability simplex
+
+The white triangle shows the 3-class probability simplex in the positive octant, with class 1 at the top corner. Cyan loops mark constant Shannon entropy, and the amber bead traces $p(T)$ from $T = 0.1$ to $T = 10$. At **Standard T = 1** with **Balanced logits**, read $p = (0.696, 0.210, 0.094)$, perplexity $2.23$ and free energy $2.362$. The sky iso-score chord touches the active entropy loop at $p(T)$, while the rose gradient rises parallel to the violet $(1, 1, 1)$ ray.
+
+Slide **Logit gap $z_1 - z_2$** to `4.0` to pull $p_1$ to $0.974$ and drop perplexity to $1.15$. Choose **Near-tie runner-up** and scrub from **Hot T = 10** to **Cold T = 0.1**. Class 2 climbs to $0.452$ at $T = 0.701$ before falling, while the sky Fisher ellipse stretches flat along that edge. Choose **Shifted +2 along (1,1,1)** to slide the violet bead alone. The probabilities $p(T)$ stay pinned while free energy rises to $4.362$.
+
+## What the plate shows
+
+The top panel plots $p_1$, $p_2$ and $p_3$ against $\log_{10} T$, with a hollow ring at any interior runner-up peak. The bottom panel tracks normalised entropy $H / \ln 3$ on the left axis and perplexity $\exp(H)$ on the right axis. Both curves climb smoothly from $1.00$ toward $3.00$, crossing the $T = 1$ dashed midline and the active temperature marker.
+
+This model covers exact 3-class scalar temperature scaling and leaves out top-$k$ or nucleus truncation on large vocabularies. References: Cover and Thomas, *Elements of Information Theory* (2006), and Amari, *Information Geometry and Its Applications* (2016).

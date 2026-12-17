@@ -1,0 +1,32 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Braking speeds you up": {
+      "proseOnly": "Derives the vis-viva energy-period coupling and evaluates the 30-degree circular phasing paradox algebraically."
+    },
+    "Two tangential burns from Earth to Mars": {
+      "figure": "./earth-mars-hohmann.webp",
+      "teaches": "See the Earth-to-Mars Hohmann ellipse tangent to both circular orbits, with Δv₁ and Δv₂ impulse pillars, launch phase 44.4° and swept-area sector.",
+      "source": "Equations 2 and 3 rendered from the Lab model at ρ = 1.524, fraction 0.5 (Hohmann 1925; Bate, Mueller and White 1971)."
+    },
+    "Timing the chase with Kepler's equation": {
+      "proseOnly": "Explains Kepler's equation E − e sin E = M and interprets the mid-transfer overtake already visible in the interactive Lab and previous figure."
+    },
+    "When a detour out past the target saves fuel": {
+      "figure": "./bi-elliptic-high-ratio.webp",
+      "teaches": "Compare the tall periapsis Burn 1 pillar against the modest apogee nudge Δv₂ and small retrograde brake Δv₃ on a r₂/r₁ = 20, r_b/r₂ = 2.5 bi-elliptic transfer.",
+      "source": "Equation 5 rendered from the Lab model at ρ = 20, mode = 1, r_b/r₂ = 2.5, fraction 0.74 (Sternfeld 1934)."
+    },
+    "Two exact crossover thresholds": {
+      "figure": "./delta-v-crossover.svg",
+      "teaches": "Read the log-scale Δv / v₁ curves crossing at 11.94 (bi-parabolic limit) and 13.50 (r_b/r₂ = 2.5), plus the stacked impulse bars proving 0.5228 < 0.5347 at ρ = 20.",
+      "source": "Exact Hohmann, bi-elliptic and bi-parabolic analytical curves from Equation 5 rendered by the linked Lab plate."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States scope limits: patched conics, orbital eccentricity and inclination, finite-thrust spirals, three-body transfers and radial display scaling."
+    },
+    "Reading further": {
+      "proseOnly": "A list of classic astrodynamics references and a link to the standalone Lab."
+    }
+  }
+}

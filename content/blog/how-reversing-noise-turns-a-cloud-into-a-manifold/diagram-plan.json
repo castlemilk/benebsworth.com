@@ -1,0 +1,32 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "From sharp modes to an isotropic cloud": {
+      "proseOnly": "Defines the symmetric K-mode mixture and the VP Ornstein-Uhlenbeck transition kernel in equation 1 before introducing the score field."
+    },
+    "The exact Stein score and Tweedie denoising": {
+      "figure": "./log-snr-and-score-slice.svg",
+      "teaches": "Read how log-SNR drops from clean data to -5.04 nats while the ensemble score norm dips near t* = 0.372 and surges near t = 0, alongside the 2D cross-section of exact score arrows and 1-sigma(t) rings at t = 0.30.",
+      "source": "Equations 1 and 2 evaluated on the 3-mode mixture at R_0 = 1.50, w = 1.00 and active time t = 0.30, rendered from the Lab plate."
+    },
+    "Why halving the score makes noise deterministic": {
+      "figure": "./spacetime-score-funnel.webp",
+      "teaches": "See 18 deterministic RK4 trajectories descend from the isotropic noise ring at t = 1 through the live violet score-field slice at t = 0.30 and split cleanly into three rose Gaussian modes at t = 0.",
+      "source": "Equation 4 integrated backward by 100-step RK4 at R_0 = 1.50, w = 1.00 and K = 3, rendered from the Lab model at its entry frame."
+    },
+    "When the naive reverse drift fails": {
+      "figure": "./naive-reverse-collapse.webp",
+      "teaches": "Contrast exact probability flow (w = 1) with Anderson's noise-dropped reverse-SDE drift (w = 2), whose doubled score term chokes the trajectory ring inward to radius 0.264 at t = 0.30 and breaks log-density conservation by 4.06 nats.",
+      "source": "Equations 4 and 5 integrated backward at R_0 = 1.50 and w = 2.00, rendered from the Lab model at t = 0.30."
+    },
+    "Symmetry breaking and a universal split time": {
+      "proseOnly": "Derives the origin Hessian eigenvalue algebraically and connects the closed-form speciation threshold t* = 0.372 to the existing Lab presets and plate."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the scope and practical differences between exact analytical scores and high-dimensional neural diffusion models."
+    },
+    "Reading further": {
+      "proseOnly": "Lists the standalone Lab and primary references."
+    }
+  }
+}

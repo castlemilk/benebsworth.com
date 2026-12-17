@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Pressure balance and the image dipole": {
+      "proseOnly": "Derives the Chapman-Ferraro sixth-root pressure balance and logarithmic scaling derivatives algebraically from the planar image dipole."
+    },
+    "The sixth-root wall in quiet solar wind": {
+      "figure": "./quiet-magnetosphere.webp",
+      "teaches": "See the quiet-sun 3D magnetosphere at 450 km/s and 6 cm^-3: the cyan Shue magnetopause stands at 9.56 R_E, shielding the amber geosynchronous ring at 6.61 R_E behind the violet bow shock at 12.53 R_E.",
+      "source": "Equations 1 to 4 rendered from the Lab model at the Quiet sun (entry) preset, Subsolar noon (12:00 LT)."
+    },
+    "Shaping the bullet and standing off the bow shock": {
+      "figure": "./pressure-balance-plate.svg",
+      "teaches": "Read the log-log intersection of dipole magnetic pressure (slope -6) with solar-wind dynamic pressure (96.34 nPa at 5.02 R_E) against the 6.61 R_E GEO threshold, and see the speed-vs-standoff curve cross into the shaded GEO breach zone at 527 km/s.",
+      "source": "Equations 1, 3, 4 and 5 rendered from the linked SVG plate at the Severe CME (inside GEO) state. Shue et al. (1997), JGR 102(A5); Farris & Russell (1994), JGR 99(A9)."
+    },
+    "Pushing the boundary inside geosynchronous orbit": {
+      "figure": "./cme-geo-breach.webp",
+      "teaches": "Compare the compressed Severe CME cavity (5.02 R_E) against the amber geosynchronous ring (6.61 R_E), showing the rose dayside breach arc (8.9 h/orbit exposure) and bow shock closing to 6.67 R_E.",
+      "source": "Equations 1, 3, 4 and 5 rendered from the Lab model at the Severe CME (inside GEO) preset, Subsolar noon (12:00 LT)."
+    },
+    "What the model leaves out": {
+      "proseOnly": "Quantifies the Mead-Beard curved-cavity shift (9.1%), Shue (1998) dayside reconnection erosion, alpha-particle mass fraction and coordinate sign conventions."
+    },
+    "Reading further": {
+      "proseOnly": "Curated list of classic primary papers and textbooks on magnetopause balance and bow shock standoff."
+    }
+  }
+}

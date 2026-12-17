@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "A plasma slowed by its own weight": {
+      "proseOnly": "Two equations define the baryon-to-photon momentum ratio R_b(a) and sound speed c_s(a), and the reader verifies the drop from 0.575 c to 0.451 c directly from the arithmetic."
+    },
+    "Integrating the frozen sound horizon": {
+      "figure": "./decoupling-freeze.webp",
+      "teaches": "See the Planck 2018 baryon acoustic shell stalled just inside the 150 Mpc comoving ruler ring at 147.1 Mpc at z = 1060 while photons detach from the shell and dark matter stays pinned at r = 0.",
+      "source": "Equations 3 and 4 integrated by composite 16-point Gauss-Legendre quadrature for Planck 2018 parameters, rendered from the Lab at decoupling freeze."
+    },
+    "Heavier baryons shrink the cosmic ruler": {
+      "figure": "./baryon-loading-plate.svg",
+      "teaches": "Compare the baryon-loaded sound horizon r_s(z) against the naive c/√3 curve and read how doubling Ω_b h² to 0.050 trims the frozen ruler to 132.7 Mpc and narrows Silk diffusion to 7.3 Mpc at fixed H(a).",
+      "source": "Equations 2, 3 and Eisenstein & Hu (1998) Silk damping scale rendered by the linked SVG plate at Ω_b h² = 0.050, Ω_m h² = 0.1424 and z = 1060."
+    },
+    "Photons break free, gravity finishes the ring": {
+      "figure": "./photon-breakout.webp",
+      "teaches": "Trace the cyan photon sphere streaming past the 200 Mpc ruler ring to 213.2 Mpc at z = 798 while the amber baryon shell remains locked at 147.1 Mpc and gravitationally seeds a secondary violet dark-matter ring.",
+      "source": "Equation 5 post-decoupling two-fluid mixing and conformal-time free streaming, rendered from the Lab model at z = 798 (625.4 kyr)."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the five simplifications relative to full Boltzmann-recombination codes and nonlinear galaxy-clustering surveys."
+    },
+    "Reading further": {
+      "proseOnly": "Links the standalone Lab and cites five foundational papers and textbooks."
+    }
+  }
+}

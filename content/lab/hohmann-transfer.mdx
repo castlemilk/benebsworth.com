@@ -1,0 +1,11 @@
+## Compare two-burn and three-burn transfers
+
+The scene opens on **Earth to Mars (1.524)** at **Mid-transfer coast**. Inner circular orbit $r_1 = 1$ appears in cyan, Mars's outer ring sits in violet, and the amber Hohmann ellipse connects them. Vertical rose pillars scale with $\Delta v_1 = 0.0989\,v_1$ and $\Delta v_2 = 0.0890\,v_1$, totalling $0.1879\,v_1$ over $4.45$ canonical units ($0.71\,T_1$) from launch phase $\phi_0 = 44.4^\circ$. Press play and both bodies meet at **Rendezvous** with `rendezvous 0.0°`.
+
+Select **Bi-elliptic wins (20.0)** to push past the crossover threshold. A tall periapsis boost ($\Delta v_1 = 0.4003\,v_1$) flings the craft to $r_b = 50\,r_1$, where a modest nudge ($\Delta v_2 = 0.0789\,v_1$) and retrograde brake ($\Delta v_3 = 0.0437\,v_1$) beat Hohmann ($0.5228$ against $0.5347\,v_1$). Try **Deep swing-out ($r_b = 4 r_2$)** for $0.5178\,v_1$, or **Crossover edge (12.0)** where Hohmann still wins by $0.0050\,v_1$.
+
+## What the plate shows
+
+The upper chart plots normalised $\Delta v / v_1$ against $r_2 / r_1$ from 1.2 to 30 on a log scale. Hohmann (blue), bi-elliptic (copper) and bi-parabolic (dashed) curves cross at 11.94 in the $r_b \to \infty$ limit and at 13.50 for $r_b / r_2 = 2.5$. Stacked bars below split each burn ($\Delta v_1$, $\Delta v_2$, $\Delta v_3$).
+
+This model assumes coplanar circular endpoints, point-mass two-body gravity and instantaneous impulses. Beyond $r_{\max} = 4.2\,r_1$, displayed radii compress smoothly as $r^\gamma$ while keeping every orbital angle and Keplerian time exact.

@@ -5,14 +5,14 @@ test.use({ launchOptions: scholLaunchOptions })
 
 const path = '/schol/'
 
-async function settled(page: Page, study: string) {
+async function settled(page: Page, study: string, timeout = 150000) {
   await page.waitForFunction(
     (id) =>
       window.__scholBody?.ready &&
       window.__scholInspect?.state().view?.id === id &&
       window.__scholFocus?.getState().settled,
     study,
-    { timeout: 150000 },
+    { timeout },
   )
   await expect(page.locator('.schol-context [aria-busy=true]')).toHaveCount(0, { timeout: 90000 })
   await page.evaluate(
@@ -95,7 +95,9 @@ async function reachable(page: Page) {
 test('organ context loads real anatomy, toggles and restores the same view after reload', async ({
   page,
 }, info) => {
-  test.setTimeout(400000)
+  // The same renderer visits all four organ views, reloads the selection,
+  // and recomputes each fit at desktop, tablet and phone sizes.
+  test.setTimeout(1200000)
   const errors: string[] = []
   const media = new Set<string>()
   page.on('pageerror', (e) => errors.push(e.message))
@@ -170,15 +172,15 @@ test('organ context loads real anatomy, toggles and restores the same view after
   ] as const) {
     await page.setViewportSize({ width, height })
     await page.getByLabel('Explore anatomy').selectOption(study)
-    await settled(page, study)
+    await settled(page, study, 300000)
     await reachable(page)
     expect(await layers(page)).toMatchObject({ skeletal: 1, muscular: 0.31, visceral: 1 })
     await expect(toggle(page, 'Other organs')).toHaveAttribute('aria-pressed', 'false')
     const obscured = await hidden(page)
     await toggle(page, 'Other organs').click()
-    await expect.poll(() => hidden(page)).toBeLessThan(obscured)
+    await expect.poll(() => hidden(page), { timeout: 60000 }).toBeLessThan(obscured)
     await toggle(page, 'Other organs').click()
-    await expect.poll(() => hidden(page)).toBe(obscured)
+    await expect.poll(() => hidden(page), { timeout: 60000 }).toBe(obscured)
     await page.screenshot({ path: info.outputPath(study + '-context.png') })
     if (study === 'lungs') {
       for (const w of [985, 1040, 1080, 1150, 1190, 1200]) {
@@ -537,9 +539,15 @@ test('project embed hands off the exact composition without editing the project 
   await layerAction(page, 'Show Heart').click()
   await layerAction(page, 'Show Liver').click()
   await layerAction(page, 'Hide Muscle').click()
+  await settled(page, 'lungs')
   await expect.poll(() => drawnOrgans(page), { timeout: 100000 }).toContain('Right ventricle')
-  await expect.poll(() => drawnOrgans(page)).toContain('Liver')
+  // A newly built layer contains all vessels until the organ mask reaches
+  // the GPU. Capture the composition only after the mask is visible.
+  await expect.poll(() => drawnOrgans(page), { timeout: 90000 }).not.toContain('Abdominal aorta')
+  await expect.poll(() => drawnOrgans(page), { timeout: 90000 }).toContain('Liver')
   const drawn = await drawnOrgans(page)
+  expect(drawn).toContain('Trachea')
+  expect(drawn).toContain('Right ventricle')
   expect(drawn).not.toContain('Stomach')
   const link = page.getByRole('link', { name: 'Open full viewer' })
   await expect(link).toHaveAttribute('href', /organs=heart,lungs,liver/)
@@ -547,7 +555,7 @@ test('project embed hands off the exact composition without editing the project 
   expect(new URL(page.url()).search).toBe('')
   await page.goto(href, { waitUntil: 'domcontentloaded' })
   await settled(page, 'lungs')
-  await expect.poll(() => drawnOrgans(page)).toEqual(drawn)
+  await expect.poll(() => drawnOrgans(page), { timeout: 90000 }).toEqual(drawn)
   await expect(layerAction(page, 'Show Muscle')).toBeVisible()
   await expect(layerAction(page, 'Hide Bones')).toBeVisible()
 })

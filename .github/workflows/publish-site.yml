@@ -31,7 +31,7 @@ jobs:
     environment: Production
     runs-on: ubuntu-24.04
     # Schol runs the full WebGL suite on the Linux CPU renderer, one worker at a time.
-    timeout-minutes: 125
+    timeout-minutes: 155
     env:
       CI: 'true'
       NEXT_TELEMETRY_DISABLED: '1'

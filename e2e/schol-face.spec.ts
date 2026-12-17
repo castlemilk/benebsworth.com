@@ -347,8 +347,10 @@ test('the warmed skin keeps the back and pelvis joined during arm raises and squ
   await page.waitForFunction(
     () =>
       window.__scholBody?.getSource().id === 'overhead-press' &&
-      Math.abs(window.__scholBody.getTimeSec() - 0.68) < 0.01,
+      window.__scholBody.getFocus().settled &&
+      window.__scholBody.getSolvedTimeSec() === 82 / 120,
   )
+  // This is the turn of the radius that exposed the mid-forearm on Linux.
   await checkCoverage(page, ['ulna_l', 'ulna_r', 'radius_l', 'radius_r'], ['front', 'back'])
 })
 

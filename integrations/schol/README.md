@@ -10,7 +10,7 @@ to Mouth stretch. Component exports follow the pose visible in the viewer.
 A [paused smile over an adjusted walk](/schol/?mode=head&movement=walking&expression=smile&alignment=scoliosis&thoracic=77&lumbar=-68&strength=86&time=0.42&playing=0&camera=front)
 retains the curve and step when you return to Body.
 
-Viewer 0.7.1 adds `public/schol/models/rig/face-motion.bin`. Update it with
+Viewer 0.7.2 uses `public/schol/models/rig/face-motion.bin`. Update it with
 the matching viewer archive. It contains the solved skin trajectories for
 the 14 built-in expressions. Pauses, sustained peaks and custom poses use
 the projection worker. The viewer can still use the worker if the sampled

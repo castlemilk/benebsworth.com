@@ -46,7 +46,7 @@
     "@number-flow/react": "^0.6.2",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.8.2",
-    "@schol/viewer": "file:vendor/schol-viewer-0.7.1.tgz",
+    "@schol/viewer": "file:vendor/schol-viewer-0.7.2.tgz",
     "@tailwindcss/typography": "^0.5.19",
     "@tanstack/match-sorter-utils": "^9.0.1",
     "@tanstack/react-table": "^8.21.3",

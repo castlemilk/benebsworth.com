@@ -4,6 +4,9 @@ import type { AnatomyLayer } from '@schol/viewer/anatomy'
 import { scholStudies } from '@schol/viewer/studies'
 import { scholLaunchOptions } from './schol-browser'
 
+// Context creation happens before the per-study test.setTimeout call. On
+// SwiftShader the previous WebGL context can still be releasing its buffers.
+test.describe.configure({ timeout: 150000 })
 test.use({
   launchOptions: scholLaunchOptions,
   viewport: { width: 1100, height: 720 },
@@ -90,7 +93,7 @@ test('Schol renders the skeleton, isolates and animates organs, and moves the ri
   await capture('walking')
   await menu.selectOption('skeleton')
   await page.setViewportSize({ width: 375, height: 780 })
-  await expect(page.getByTestId('mobile-dock')).toBeVisible()
+  await expect(page.getByTestId('mobile-dock')).toBeVisible({ timeout: 90000 })
   const dock = page.getByRole('navigation', { name: 'Panels' })
   const layers = dock.getByRole('button', { name: 'Layers' })
   const sheet = page.getByTestId('mobile-sheet')
@@ -1052,7 +1055,8 @@ test('a failed face download is visible on a phone and can be retried on the sam
 })
 
 test('every expression and movement study drives the shared scene without reloading it', async ({ page }) => {
-  test.setTimeout(420000)
+  // Each selection must drive the same renderer through a fresh frame.
+  test.setTimeout(900000)
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto('/schol/?mode=head', { waitUntil: 'domcontentloaded' })
@@ -1156,7 +1160,7 @@ test('choosing an expression from Motion reveals the face and returns to the pau
 })
 
 test('a close-up tracks the corner of the mouth through a smile and a wide jaw movement', async ({ page }) => {
-  test.setTimeout(150000)
+  test.setTimeout(300000)
   await page.goto('/schol/?mode=head&camera=front&expression=smile&time=0.5', { waitUntil: 'domcontentloaded' })
   await page.waitForFunction(
     () =>
@@ -1199,6 +1203,6 @@ test('a close-up tracks the corner of the mouth through a smile and a wide jaw m
       window.__scholBody?.getFace()?.expressionId === 'mouth-stretch' &&
       window.__scholBody.getFaceStats().projection.path === 'exact',
   )
-  await expect.poll(offscreen).toBe(0)
+  await expect.poll(offscreen, { timeout: 60000 }).toBe(0)
   expect(await page.evaluate(() => window.__scholBody!.getFocus().focus?.partIndex)).toBe(index)
 })

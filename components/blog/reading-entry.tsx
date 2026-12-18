@@ -14,8 +14,9 @@ export function ReadingEntry({ post, headingLevel, showImage = false }: {
   const Heading = headingLevel
 
   return (
-    <Link href={`/blog/${post.slug}/`} className="reading-entry__link" aria-label={post.title}>
+    <div className="reading-entry__slot">
       <FolioEntry accent={topic.accent} className="reading-entry">
+        <Link href={`/blog/${post.slug}/`} prefetch={false} className="reading-entry__link" aria-label={post.title} />
         <div className="reading-entry__body">
           <div className="reading-entry__metadata">
             <span className="reading-entry__topic">{topic.label}</span>
@@ -39,6 +40,6 @@ export function ReadingEntry({ post, headingLevel, showImage = false }: {
           <span aria-hidden="true" className="reading-entry__arrow">→</span>
         )}
       </FolioEntry>
-    </Link>
+    </div>
   )
 }

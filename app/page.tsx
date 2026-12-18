@@ -61,7 +61,7 @@ export default function Home() {
             <h2 id="projects-heading" className="latest-writing__title">
               <span aria-hidden>01</span>Selected projects
             </h2>
-            <Link href="/projects/" className="latest-writing__archive-link">
+            <Link href="/projects/" prefetch={false} className="latest-writing__archive-link">
               All {projects.length} projects →
             </Link>
           </header>
@@ -69,6 +69,7 @@ export default function Home() {
             {liveProject && (
               <Link
                 href={`/projects/${liveProject.slug}/`}
+                prefetch={false}
                 className={styles.liveLink}
                 aria-labelledby="project-schol"
               >
@@ -88,6 +89,7 @@ export default function Home() {
                 <li key={p.slug}>
                   <Link
                     href={`/projects/${p.slug}/`}
+                    prefetch={false}
                     className={styles.homeEntry}
                     aria-labelledby={`project-${p.slug}`}
                   >
@@ -99,7 +101,7 @@ export default function Home() {
                       </h3>
                       <p>{p.homepage?.description ?? p.description}</p>
                     </div>
-                    <img src={p.image} className={styles.mark} alt="" width={96} height={96} loading="lazy" />
+                    <img src={p.image} className={styles.mark} alt="" width={96} height={96} loading="lazy" decoding="async" />
                   </Link>
                 </li>
               ))}
@@ -116,7 +118,7 @@ export default function Home() {
             <h2 id="latest-writing-heading" className="latest-writing__title">
               <span aria-hidden>02</span>Latest writing
             </h2>
-            <Link href="/blog/" className="latest-writing__archive-link">
+            <Link href="/blog/" prefetch={false} className="latest-writing__archive-link">
               All posts →
             </Link>
           </header>
@@ -140,7 +142,7 @@ export default function Home() {
             <h2 id="from-the-lab-heading" className="latest-writing__title">
               <span aria-hidden>03</span>From the lab
             </h2>
-            <Link href="/lab/" className="latest-writing__archive-link">
+            <Link href="/lab/" prefetch={false} className="latest-writing__archive-link">
               All {LAB_DEMO_EFFECTS.length} effects →
             </Link>
           </header>
@@ -162,19 +164,19 @@ export default function Home() {
           </header>
           <ul className="elsewhere-list">
             <li>
-              <Link href="/learning/">Learning</Link>
+              <Link href="/learning/" prefetch={false}>Learning</Link>
               <span>Study notes, diagrams and quizzes on machine learning systems.</span>
             </li>
             <li>
-              <Link href="/hiking/">Hiking</Link>
+              <Link href="/hiking/" prefetch={false}>Hiking</Link>
               <span>Maps, photos and journals from long walks.</span>
             </li>
             <li>
-              <Link href="/knowledge/">Knowledge</Link>
+              <Link href="/knowledge/" prefetch={false}>Knowledge</Link>
               <span>Follow connections between articles, experiments and study notes.</span>
             </li>
             <li>
-              <Link href="/vectors/">Vectors</Link>
+              <Link href="/vectors/" prefetch={false}>Vectors</Link>
               <span>Adjust a drawing, combine layers and export an SVG.</span>
             </li>
           </ul>

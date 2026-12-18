@@ -11,13 +11,13 @@ export function SiteFooter() {
   return (
     <footer className={styles.footer}>
       <div>
-        <Link href="/" className={styles.brand}>Ben Ebsworth</Link>
+        <Link href="/" prefetch={false} className={styles.brand}>Ben Ebsworth</Link>
         <p>Melbourne, Australia</p>
       </div>
       <nav aria-label="Footer" className={styles.directory}>
-        {sections.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
-        <Link href="/lab/circuit-sim/">Circuit simulator</Link>
-        <Link href="/lab/llm-benchmark/">LLM benchmark</Link>
+        {sections.map(([label, href]) => <Link key={href} href={href} prefetch={false}>{label}</Link>)}
+        <Link href="/lab/circuit-sim/" prefetch={false}>Circuit simulator</Link>
+        <Link href="/lab/llm-benchmark/" prefetch={false}>LLM benchmark</Link>
       </nav>
       <div className={styles.contact}>
         <a href="https://github.com/castlemilk" target="_blank" rel="noreferrer">GitHub</a>

@@ -1,6 +1,6 @@
 'use client'
 
-import { cn } from '@/lib/utils'
+import clsx from 'clsx'
 import { arriveAtArticleHeading, isPlainAnchorActivation, useArticleNavigation } from './use-article-navigation'
 
 /** Authored sections; shared active state with the native mobile disclosure. */
@@ -12,7 +12,7 @@ export function TableOfContents({ className, label = 'On this page' }: { classNa
     <nav
       aria-label="Table of contents"
       style={{ top: 'var(--article-anchor-offset, 128px)', maxHeight: 'calc(100dvh - var(--article-anchor-offset, 128px) - 16px)', overflowY: 'auto' }}
-      className={cn(
+      className={clsx(
         'folio-toc text-[0.78rem]',
         'sticky',
         className,
@@ -27,7 +27,7 @@ export function TableOfContents({ className, label = 'On this page' }: { classNa
           return (
             <li
               key={h.id}
-              className={cn(
+              className={clsx(
                 'relative',
                 h.level === 3 && 'pl-3', // indent H3s under their H2
               )}
@@ -40,7 +40,7 @@ export function TableOfContents({ className, label = 'On this page' }: { classNa
                   arriveAtArticleHeading(h.id)
                 }}
                 aria-current={isActive ? 'location' : undefined}
-                className={cn(
+                className={clsx(
                   'block [overflow-wrap:anywhere] border-l py-1 pl-3 pr-2 leading-snug transition-colors',
                   isActive
                     ? 'border-blog text-fg'

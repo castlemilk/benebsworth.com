@@ -31,7 +31,7 @@ describe('archive discovery interactions', () => {
       { ...posts[0], thumbnail: '/first-thumb.webp' },
       { ...posts[2], thumbnail: '/third-thumb.webp' },
     ]} />)
-    const images = () => [...v.container.querySelectorAll('article img[loading]')].map(img => img.getAttribute('src'))
+    const images = () => [...v.container.querySelectorAll('article > img[loading]')].map(img => img.getAttribute('src'))
     expect(images()).toEqual(['/first.webp', '/third-thumb.webp'])
     expect(v.container.querySelector('img[src="/first.webp"]')?.getAttribute('loading')).toBe('eager')
     fireEvent.change(v.getByRole('searchbox'), { target: { value: 'kubernetes' } })

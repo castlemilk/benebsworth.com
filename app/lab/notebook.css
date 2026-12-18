@@ -31,6 +31,7 @@ html:not(.dark) body:has(.lab-notebook) { --bg:#f7f3ea; --surface:#fffcf6; --sur
 .lab-notebook-feature:hover,.lab-notebook-index li a:hover { border-color:var(--notebook-red); }
 .lab-notebook-index li a:hover strong { text-decoration:underline; text-underline-offset:4px; }
 .lab-notebook .lab-experiment-card { border-radius:4px; background:transparent; padding:1rem 0; border-width:1px 0 0; }
+.lab-notebook .lab-experiment-card:nth-child(n + 5) { content-visibility:auto; contain-intrinsic-size:auto 340px; }
 .lab-notebook .lab-experiment-card h3 { font-family:'Folio Serif',Georgia,serif; font-weight:450; }
 @media(max-width:700px) { .lab-notebook-desk{grid-template-columns:1fr;gap:1.5rem}.lab-notebook-title{padding-bottom:1.75rem}.lab-notebook-index ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}.lab-notebook-index li a{grid-template-columns:minmax(0,1fr) 1rem}.lab-notebook-number{display:none} }
 @media(max-width:420px) { .lab-notebook-index ol{grid-template-columns:1fr}.lab-notebook-feature-meta{font-size:.6rem} }

@@ -15,6 +15,51 @@ import './quiz-runner.css'
 
 export type PreparedOption = { id: string; labelHtml: string }
 
+/**
+ * KaTeX renders visual math inside `aria-hidden="true"` and semantic math inside
+ * `<math>`. When an MCQ option is pure math, axe-core's `button-name` audit sees
+ * no accessible text inside `<button>`. Supply a readable `aria-label` only for
+ * those pure-math options so plain-text option names stay unchanged.
+ */
+function stripKatexSpans(html: string): string {
+  let out = ''
+  let i = 0
+  while (i < html.length) {
+    const start = html.indexOf('<span class="katex', i)
+    if (start === -1) { out += html.slice(i); break }
+    out += html.slice(i, start)
+    let depth = 0
+    let pos = start
+    while (pos < html.length) {
+      const nextOpen = html.indexOf('<span', pos)
+      const nextClose = html.indexOf('</span>', pos)
+      if (nextClose === -1) { pos = html.length; break }
+      if (nextOpen !== -1 && nextOpen < nextClose) {
+        depth++
+        pos = nextOpen + 5
+      } else {
+        depth--
+        pos = nextClose + 7
+        if (depth <= 0) break
+      }
+    }
+    i = pos
+  }
+  return out
+}
+
+function mathOptionAriaLabel(letter: string, labelHtml: string): string | undefined {
+  if (!labelHtml.includes('katex')) return undefined
+  const nonMathText = stripKatexSpans(labelHtml).replace(/<[^>]+>/g, '').trim()
+  if (nonMathText.length > 0) return undefined
+  const annotations = [...labelHtml.matchAll(/<annotation[^>]*>([\s\S]*?)<\/annotation>/g)]
+    .map((m) => m[1].trim())
+    .filter(Boolean)
+  const fallback = labelHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+  const mathText = annotations.length ? annotations.join(' ') : fallback
+  return mathText ? `Option ${letter}: ${mathText}` : `Option ${letter}`
+}
+
 export type PreparedQuestion = {
   id: string
   kind: 'MCQ' | 'FEYNMAN' | 'NUMERIC'
@@ -130,15 +175,18 @@ function QuizSession({ quiz, chapterId }: { quiz: PreparedQuiz; chapterId: strin
                 {q.options.map((opt, optionIndex) => {
                   const isCorrect = opt.id === q.correctOptionId
                   const isPicked = a.selected === opt.id
+                  const letter = String.fromCharCode(65 + optionIndex)
+                  const ariaLabel = mathOptionAriaLabel(letter, opt.labelHtml)
                   return (
                     <button
                       key={opt.id}
                       type="button"
                       disabled={answeredMcq}
+                      aria-label={ariaLabel}
                       onClick={() => select(q, opt.id)}
                       className={cn('study-quiz-option', answeredMcq && isCorrect && 'is-correct', answeredMcq && isPicked && !isCorrect && 'is-incorrect', answeredMcq && !isPicked && !isCorrect && 'is-muted')}
                     >
-                      <span className="study-quiz-option-letter" aria-hidden="true">{String.fromCharCode(65 + optionIndex)}</span>
+                      <span className="study-quiz-option-letter" aria-hidden="true">{letter}</span>
                       <Html html={opt.labelHtml} className="study-quiz-option-copy" />
                       {answeredMcq && (isCorrect || isPicked) && <span className="study-quiz-option-result">{isCorrect ? 'Correct answer' : 'Your answer'}</span>}
                     </button>

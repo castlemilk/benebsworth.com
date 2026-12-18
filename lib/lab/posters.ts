@@ -72,3 +72,12 @@ export const LAB_POSTERS: Record<string, string> = {
 export function labPosterFor(slug: string): string | undefined {
   return LAB_POSTERS[slug]
 }
+
+/**
+ * Compact card thumbnail for lab index grids and homepage preview matrices.
+ * Full-resolution `labPosterFor()` stays intact for OpenGraph image generation
+ * and knowledge-graph indexing.
+ */
+export function labThumbFor(slug: string): string | undefined {
+  return LAB_POSTERS[slug] ? `/lab-thumbs/${slug}-560.webp` : undefined
+}

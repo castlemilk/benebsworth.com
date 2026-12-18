@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { Asset, ContentManifest } from '@/lib/gen/content'
 import { cacheBust, hasGeo, listingHas, manifestListingUrl, manifestObject, mapsLink, manifestUrl, thumbOf } from '@/lib/admin/storage'
 
@@ -27,18 +27,38 @@ async function loadManifest(slug: string, url: string): Promise<ContentManifest 
 export function BlogGallery({ slug, accent = '#7c5cff' }: { slug: string; accent?: string }) {
   const [gallery, setGallery] = useState<Asset[]>([])
   const [lightbox, setLightbox] = useState<number | null>(null)
+  const sentinelRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const url = manifestUrl('blog', slug)
     if (!url) return
     let alive = true
-    loadManifest(slug, url)
-      .then((m) => { if (alive) setGallery(Array.isArray(m?.gallery) ? m!.gallery : []) })
-      .catch(() => {})
-    return () => { alive = false }
+    const run = () => {
+      loadManifest(slug, url)
+        .then((m) => { if (alive) setGallery(Array.isArray(m?.gallery) ? m!.gallery : []) })
+        .catch(() => {})
+    }
+    const el = sentinelRef.current
+    if (typeof IntersectionObserver === 'undefined' || !el) {
+      run()
+      return () => { alive = false }
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return
+        observer.disconnect()
+        run()
+      },
+      { rootMargin: '600px' },
+    )
+    observer.observe(el)
+    return () => {
+      alive = false
+      observer.disconnect()
+    }
   }, [slug])
 
-  if (gallery.length === 0) return null
+  if (gallery.length === 0) return <div ref={sentinelRef} aria-hidden="true" />
   const lb = lightbox !== null ? gallery[lightbox] : null
 
   return (

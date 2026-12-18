@@ -3,20 +3,14 @@
 import styles from './archive-discovery.module.css'
 import { useMemo, useRef } from 'react'
 import { replaceFilters, useFilterParams } from '@/components/site/use-filter-params'
-import { TOPIC, topicFor } from '@/lib/topics'
+import { TOPIC, resolveSummaryTopicKey } from '@/lib/topic-catalog'
 import type { BlogPostSummary } from '@/lib/content'
 import { BlogFilter, type BlogFilterItem } from '@/components/blog/blog-filter'
 import { BlogPostCard } from '@/components/blog/blog-post-card'
 import { GammaButton } from '@/components/gamma/GammaButton'
 
-const TOPIC_ACCENT_REVERSE: Record<string, string> = {}
-for (const [key, t] of Object.entries(TOPIC)) {
-  TOPIC_ACCENT_REVERSE[t.label] = key
-}
-
 function topicKey(post: BlogPostSummary): string {
-  const t = topicFor(post)
-  return TOPIC_ACCENT_REVERSE[t.label] ?? 'technology'
+  return resolveSummaryTopicKey(post)
 }
 
 export function BlogContent({ posts }: { posts: BlogPostSummary[] }) {
@@ -67,7 +61,7 @@ export function BlogContent({ posts }: { posts: BlogPostSummary[] }) {
     const parts: string[] = []
     if (query.trim()) parts.push(`"${query.trim()}"`)
     if (topicFilter) {
-      const t = Object.values(TOPIC).find((t) => TOPIC_ACCENT_REVERSE[t.label] === topicFilter)
+      const t = TOPIC[topicFilter as keyof typeof TOPIC]
       if (t) parts.push(t.label)
     }
     return parts.join(' · ')

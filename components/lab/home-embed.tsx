@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { LabEntry } from '@/lib/lab/registry'
-import { labPosterFor } from '@/lib/lab/posters'
+import { labThumbFor } from '@/lib/lab/posters'
 import { createPainter, type Preview } from '@/components/landing/previews/frame'
 import { loadPreview } from '@/components/landing/previews/load'
 
@@ -130,7 +130,7 @@ export function HomeEmbed({ entry, tiny = false, paused }: Props) {
       {!failed && <canvas ref={ref} aria-hidden="true" data-lab-preview={entry.slug} data-paused={paused}
         className="peer block h-full w-full opacity-0 data-[ready=true]:opacity-100" />}
       <img className="absolute inset-0 h-full w-full object-cover peer-data-[ready=true]:hidden"
-        src={labPosterFor(entry.slug)} alt="" loading="lazy" fetchPriority="low" />
+        src={labThumbFor(entry.slug)} alt="" loading="lazy" decoding="async" fetchPriority="low" />
     </>
   )
 }

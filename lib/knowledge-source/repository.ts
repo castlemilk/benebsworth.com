@@ -21,6 +21,7 @@ const POLICY_PATHS = [
   'lib/knowledge-source/revision.ts',
   'scripts/export-knowledge-source.mts',
   'lib/content.ts',
+  'lib/topic-catalog.ts',
   'lib/topics.ts',
   'lib/lab/registry.ts',
   'lib/lab/spatial/catalog.ts',
@@ -231,7 +232,13 @@ function originAliases(source: CapturedFile, diagnostics: Diagnostic[]): NonNull
   }]
 }
 
-function topicEvidence(post: LoadedPost, source: CapturedFile, ast: ts.SourceFile): { key: string; evidence: Evidence } {
+function topicEvidence(
+  post: LoadedPost,
+  source: CapturedFile,
+  ast: ts.SourceFile,
+  catalogSource: CapturedFile,
+  catalogAst: ts.SourceFile,
+): { key: string; evidence: Evidence } {
   const marker = topicFor(post)
   const key = Object.entries(TOPIC).find(([, topic]) => topic === marker)?.[0]
   if (!key) throw new Error(`Unregistered blog topic: ${post.slug}`)
@@ -242,25 +249,25 @@ function topicEvidence(post: LoadedPost, source: CapturedFile, ast: ts.SourceFil
     if (explicit.initializer.getText(ast) !== `TOPIC.${key}`) throw new Error('Imported topic registry differs from captured source')
     return { key, evidence: evidence('editorial-rule', 'deterministic', [located(source, ast, explicit, `BY_SLUG[${JSON.stringify(post.slug)}]`)], 'topicFor:slug-override') }
   }
-  const rules = objects(ast, 'TAG_RULES')
+  const rules = objects(catalogAst, 'TAG_RULES')
   const tags = post.tags.map(tag => tag.toLowerCase().trim())
   for (const [index, rule] of rules.entries()) {
     const match = property(rule, 'match')
     if (!ts.isArrayLiteralExpression(match.initializer)) throw new Error('Unsupported TAG_RULES match expression')
     const values = match.initializer.elements.map(value => literal(value as ts.Expression))
     if (!values.some(value => tags.includes(value))) continue
-    if (property(rule, 'topic').initializer.getText(ast) !== `TOPIC.${key}`) throw new Error('Imported topic rules differ from captured source')
-    return { key, evidence: evidence('editorial-rule', 'deterministic', [located(source, ast, rule, `TAG_RULES[${index}]`)], 'topicFor:first-matching-tag-rule') }
+    if (property(rule, 'topic').initializer.getText(catalogAst) !== `TOPIC.${key}`) throw new Error('Imported topic rules differ from captured source')
+    return { key, evidence: evidence('editorial-rule', 'deterministic', [located(catalogSource, catalogAst, rule, `TAG_RULES[${index}]`)], 'topicFor:first-matching-tag-rule') }
   }
   if (key !== 'technology') throw new Error('Unsupported topicFor default')
   let fallback: ts.ReturnStatement | undefined
   const visit = (node: ts.Node): void => {
-    if (ts.isReturnStatement(node) && node.expression?.getText(ast) === 'TOPIC.technology') fallback = node
+    if (ts.isReturnStatement(node) && node.expression?.getText(catalogAst) === 'TOPIC.technology') fallback = node
     ts.forEachChild(node, visit)
   }
-  visit(ast)
+  visit(catalogAst)
   if (!fallback) throw new Error('Missing default topic rule')
-  return { key, evidence: evidence('editorial-rule', 'deterministic', [located(source, ast, fallback, 'topicFor.default')], 'topicFor:default') }
+  return { key, evidence: evidence('editorial-rule', 'deterministic', [located(catalogSource, catalogAst, fallback, 'topicFor.default')], 'topicFor:default') }
 }
 
 async function references(source: CapturedFile, body: string, offset: number, diagnostics: Diagnostic[]): Promise<ReferenceSource[]> {
@@ -294,19 +301,20 @@ export async function loadRepositoryInput(revision: string): Promise<SourceInput
     if (file(before, filePath).sha256 !== expectedHash) throw new Error(`Mapping policy changed after loader import: ${filePath}; start a fresh Node process`)
   }
   const sourceTopics = file(before, 'lib/topics.ts'), topicsAst = parse(sourceTopics)
+  const sourceTopicCatalog = file(before, 'lib/topic-catalog.ts'), topicCatalogAst = parse(sourceTopicCatalog)
   const sourceLabs = file(before, 'lib/lab/registry.ts'), labsAst = parse(sourceLabs)
   const sourceSpatial = file(before, 'lib/lab/spatial/catalog.ts'), spatialAst = parse(sourceSpatial)
-  assertImportedRegistries(topicsAst, labsAst, spatialAst)
+  assertImportedRegistries(topicCatalogAst, labsAst, spatialAst)
   const policyFiles = POLICY_PATHS.map(filePath => identity(file(before, filePath)))
   const diagnostics: Diagnostic[] = []
   const categories: CategorySource[] = []
   const documents: ContentSource[] = []
 
   for (const [key, topic] of Object.entries(TOPIC)) {
-    const entry = property(objectVariable(topicsAst, 'TOPIC'), key)
+    const entry = property(objectVariable(topicCatalogAst, 'TOPIC'), key)
     categories.push({
       namespace: 'blog-topic', key, label: topic.label, icon: topic.icon,
-      evidence: evidence('registry', 'explicit', [located(sourceTopics, topicsAst, entry, `TOPIC.${key}`)]),
+      evidence: evidence('registry', 'explicit', [located(sourceTopicCatalog, topicCatalogAst, entry, `TOPIC.${key}`)]),
     })
   }
   const categoryEntries = objects(labsAst, 'CATEGORIES')
@@ -342,7 +350,7 @@ export async function loadRepositoryInput(revision: string): Promise<SourceInput
     if (!source.text.endsWith(post.body)) throw new Error(`Post body changed during source capture: ${post.slug}`)
     const offset = source.text.slice(0, source.text.length - post.body.length).split('\n').length - 1
     const tagLocator = frontmatter(source, 'tags') ?? frontmatter(source, 'labels')
-    const category = topicEvidence(post, sourceTopics, topicsAst)
+    const category = topicEvidence(post, sourceTopics, topicsAst, sourceTopicCatalog, topicCatalogAst)
     documents.push({
       kind: 'blog', key: post.slug, title: post.title, href: `/blog/${post.slug}/`, subtype: 'article', publication,
       evidence: evidence('authored-metadata', 'explicit', [requiredFrontmatter(source, 'title'), ...pubLocators]),

@@ -177,17 +177,17 @@ export default async function ChapterPage({ params }: { params: Promise<{ volume
         ]}
       />
       <SiteNav />
+      <Breadcrumb
+        className="mb-8"
+        items={[
+          { label: 'Home', href: '/' },
+          { label: 'Learning', href: '/learning/' },
+          { label: 'Machine Learning Systems', href: '/study/' },
+          { label: `Vol ${ROMAN_NUMERAL[vol.number] ?? vol.number}` },
+          { label: ch.title },
+        ]}
+      />
       <main id="main-content" className="study-chapter mx-auto w-full max-w-4xl px-6 pb-20 sm:px-8">
-        <Breadcrumb
-          className="mb-8"
-          items={[
-            { label: 'Home', href: '/' },
-            { label: 'Learning', href: '/learning/' },
-            { label: 'Machine Learning Systems', href: '/study/' },
-            { label: `Vol ${ROMAN_NUMERAL[vol.number] ?? vol.number}` },
-            { label: ch.title },
-          ]}
-        />
 
         <header className="mb-8">
           <div className="mb-3 flex flex-wrap items-center gap-2">

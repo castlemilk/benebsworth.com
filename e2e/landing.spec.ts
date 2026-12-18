@@ -118,19 +118,19 @@ test('the animation fills its tile when the word grid is scaled', async ({ page 
 test('latest writing keeps the lead and both summaries readable at each breakpoint', async ({ page }) => {
   await page.goto('/#latest-writing-heading')
   const section = page.getByRole('region', { name: 'Latest writing' })
-  const entries = section.getByRole('link').filter({ has: page.getByRole('article') })
+  const entries = section.getByRole('article').filter({ has: page.getByRole('link') })
   await expect(entries).toHaveCount(3)
   await page.evaluate(() => document.fonts.ready)
 
   for (const width of [1280, 940, 939, 640, 639, 390, 320]) {
     await page.setViewportSize({ width, height: 900 })
-    const [lead, second, third] = await entries.evaluateAll(links => links.map(link => {
-      const { top, right, bottom, left } = link.getBoundingClientRect()
-      const title = link.querySelector('h3')!
-      const summary = link.querySelector('p')!
+    const [lead, second, third] = await entries.evaluateAll(cards => cards.map(card => {
+      const { top, right, bottom, left } = card.getBoundingClientRect()
+      const title = card.querySelector('h3')!
+      const summary = card.querySelector('p')!
       return {
         top, right, bottom, left,
-        fits: link.scrollWidth <= link.clientWidth + 1
+        fits: card.scrollWidth <= card.clientWidth + 1
           && title.getBoundingClientRect().bottom <= summary.getBoundingClientRect().top
           && summary.getBoundingClientRect().bottom <= bottom + 1,
       }

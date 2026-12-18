@@ -149,3 +149,7 @@ graphify-out/*/
 
 # Deterministic, content-addressed discovery metadata generated before build/test/dev.
 /public/artwork/grounded-discovery/
+
+# Compact responsive blog & lab card thumbnails generated before build.
+/public/blog-thumbs/
+/public/lab-thumbs/

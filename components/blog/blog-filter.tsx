@@ -3,7 +3,7 @@
 import { GammaButton } from '@/components/gamma/GammaButton'
 import { useRef, useState, type CSSProperties, type RefObject } from 'react'
 import { ChevronDown } from 'lucide-react'
-import { TOPIC } from '@/lib/topics'
+import { TOPIC } from '@/lib/topic-catalog'
 import { TopicGlyph } from './topic-marker'
 import styles from './blog-filter.module.css'
 

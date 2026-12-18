@@ -9,11 +9,17 @@
 @media(prefers-reduced-motion:reduce){.gamma-button{transition:none}.button-spinner{animation:none}}
 @media(forced-colors:active){:root{scrollbar-color:auto}.folio-assumptions,.folio-note,.folio-focus-label{border-color:CanvasText}.gamma-button[aria-pressed=true]{border:2px solid Highlight}}
 /* Research-folio correction: typography and authored marks are part of the system. */
-@font-face{font-family:'Folio Serif';src:url('/fonts/editorial/source-serif-4.woff2') format('woff2'),url('/fonts/editorial/source-serif-4.woff') format('woff');font-weight:200 900;font-display:swap;unicode-range:U+0000-024F,U+0259,U+02B0-02FF,U+0300-036F,U+0370-03FF,U+1E00-1EFF,U+2000-206F,U+2070-209F,U+20A0-20CF,U+2100-214F,U+2150-218F,U+2190-21FF,U+2200-22FF,U+2300-23FF,U+25A0-25FF,U+2600-26FF,U+2713-2717,U+FB00-FB06}
-@font-face{font-family:'Folio Hand';src:url('/fonts/editorial/caveat.woff2') format('woff2'),url('/fonts/editorial/caveat.ttf') format('truetype');font-weight:400 700;font-display:swap;unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2190-21FF}
-@font-face{font-family:'Folio Condensed';src:url('/fonts/editorial/barlow-condensed-semibold.woff2') format('woff2'),url('/fonts/editorial/barlow-condensed-semibold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Folio Serif';src:url('/fonts/editorial/source-serif-4-latin.woff2') format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Folio Serif';src:url('/fonts/editorial/source-serif-4-math.woff2') format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0391-03C9,U+03D1,U+2070-208F,U+2202,U+2211,U+221A,U+221E,U+2248,U+2260,U+2264-2265}
+@font-face{font-family:'Folio Serif';src:url('/fonts/editorial/source-serif-4.woff2') format('woff2'),url('/fonts/editorial/source-serif-4.woff') format('woff');font-weight:200 900;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-024F,U+0259,U+02B0-02FF,U+0300-0303,U+0305-0307,U+0309-0328,U+032A-0390,U+03CA-03D0,U+03D2-03FF,U+1E00-1EFF,U+2090-20AB,U+20AD-20CF,U+2100-2121,U+2123-218F,U+2194-21FF,U+2200-2201,U+2203-2210,U+2213-2214,U+2216-2219,U+221B-221D,U+221F-2247,U+2249-225F,U+2261-2263,U+2266-22FF,U+2300-23FF,U+25A0-25FF,U+2600-26FF,U+2713-2717,U+FB00-FB06}
+@font-face{font-family:'Folio Serif Fallback';src:local('Georgia');size-adjust:97.13%;ascent-override:106.66%;descent-override:34.49%;line-gap-override:0%}
+@font-face{font-family:'Folio Hand';src:url('/fonts/editorial/caveat-latin.woff2') format('woff2');font-weight:400 500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2193,U+2212}
+@font-face{font-family:'Folio Hand';src:url('/fonts/editorial/caveat.woff2') format('woff2'),url('/fonts/editorial/caveat.ttf') format('truetype');font-weight:400 700;font-display:swap;unicode-range:U+0100-024F,U+2194-21FF}
+@font-face{font-family:'Folio Condensed';src:url('/fonts/editorial/barlow-condensed-semibold-latin.woff2') format('woff2');font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Folio Condensed';src:url('/fonts/editorial/barlow-condensed-semibold.woff2') format('woff2'),url('/fonts/editorial/barlow-condensed-semibold.ttf') format('truetype');font-weight:600;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-024F,U+1E00-1EFF}
+@font-face{font-family:'Folio Condensed Fallback';src:local('Arial');size-adjust:74.22%;ascent-override:134.74%;descent-override:26.95%;line-gap-override:0%}
 .research-article{--folio-accent:#a34c29;--folio-note:#345675}.dark .research-article{--folio-accent:#dda17a;--folio-note:#9ebedb}
-.research-article>header h1{font-family:'Folio Serif',Georgia,serif;font-weight:450;letter-spacing:-.045em;line-height:1.06}.research-article .prose :where(p,li,blockquote):not(:where(.not-prose,.not-prose *)){font-family:'Folio Serif',Georgia,serif;font-size:1.18rem;line-height:1.75}.research-article .prose :where(h2,h3):not(:where(.not-prose,.not-prose *)){font-family:'Folio Serif',Georgia,serif;font-weight:450;letter-spacing:-.025em}.research-article .prose h2:not(:where(.not-prose,.not-prose *)){font-size:clamp(1.9rem,3vw,2.7rem)}
+.research-article>header h1{font-family:'Folio Serif','Folio Serif Fallback',Georgia,serif;font-weight:450;letter-spacing:-.045em;line-height:1.06}.research-article .prose :where(p,li,blockquote):not(:where(.not-prose,.not-prose *)){font-family:'Folio Serif','Folio Serif Fallback',Georgia,serif;font-size:1.18rem;line-height:1.75}.research-article .prose :where(h2,h3):not(:where(.not-prose,.not-prose *)){font-family:'Folio Serif','Folio Serif Fallback',Georgia,serif;font-weight:450;letter-spacing:-.025em}.research-article .prose h2:not(:where(.not-prose,.not-prose *)){font-size:clamp(1.9rem,3vw,2.7rem)}
 .annotation-mark{display:block;color:var(--folio-accent,#a34c29);pointer-events:none;overflow:visible}.folio-note-label{position:relative;font-family:'Folio Hand',cursive;font-size:1.5rem;font-weight:500;letter-spacing:0;color:var(--folio-accent,#a34c29);align-self:start}.folio-note-label .annotation-mark{position:absolute;width:110px;height:45px;top:15px;left:0}.folio-note-content{font-family:'Folio Serif',Georgia,serif;font-size:1.12rem}.folio-assumptions{background:transparent;border-left:0;border-block:1px solid var(--color-border);padding:1.3rem 0}.folio-assumptions h3{font-family:'Folio Condensed',sans-serif;font-size:1.1rem;letter-spacing:.09em;text-transform:uppercase}.folio-assumptions li{font-family:'Folio Serif',Georgia,serif;font-size:1.05rem}
 .folio-focus-label{color:var(--fg);font-size:.68rem}.folio-focus-note{font-family:'Folio Hand',cursive;color:var(--folio-note,#345675);font-size:1.6rem;line-height:1.2;padding:2.8rem 0 0 1.5rem;align-self:start}.folio-focus-note p{margin-top:0}.folio-focus-note .folio-connector{position:absolute;width:70px;height:65px;top:-12px;left:-30px;transform:rotate(12deg);color:inherit}
 .annotated-block{display:grid;grid-template-columns:minmax(0,1fr) 12rem;gap:2rem;margin:2.5rem 0;align-items:center}.annotation-target{min-width:0;scroll-margin-top:130px}.margin-note{position:relative;padding-top:35px;color:var(--folio-note,#345675)}.margin-note>.annotation-mark{position:absolute;width:70px;height:65px;top:-25px;left:-45px;color:inherit}.margin-note-label{font: .65rem/1.4 var(--font-mono),monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:underline;text-underline-offset:4px}.handwritten-note{font-family:'Folio Hand',cursive;font-size:1.7rem;line-height:1.2;transform:rotate(-2deg);margin-top:10px}.handwritten-note p{margin:0}.margin-note-label:focus-visible{outline:2px solid var(--blog);outline-offset:4px}
@@ -30,10 +36,10 @@
 .dark .folio-archive{--folio-accent:#dda17a;--folio-note:#9ebedb}
 .folio-archive-heading{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2rem;align-items:center;padding:clamp(2.25rem,5vw,4rem) 0 2rem}
 .folio-archive-kicker{font:600 .85rem/1.5 'Folio Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem}
-.folio-archive-heading h1{font:450 clamp(3rem,6vw,5.5rem)/1.03 'Folio Serif',Georgia,serif;letter-spacing:-.045em;margin:0}
+.folio-archive-heading h1{font:450 clamp(3rem,6vw,5.5rem)/1.03 'Folio Serif','Folio Serif Fallback',Georgia,serif;letter-spacing:-.045em;margin:0}
 .folio-archive-heading h1>span{position:relative;display:inline-block}
 .folio-archive-heading h1 .annotation-mark{position:absolute;left:-4%;bottom:-.3em;width:110%;height:.5em;color:var(--folio-accent)}
-.folio-archive-intro{font:1.2rem/1.75 'Folio Serif',Georgia,serif;max-width:60ch;margin-top:1.5rem;color:var(--muted)}
+.folio-archive-intro{font:1.2rem/1.75 'Folio Serif','Folio Serif Fallback',Georgia,serif;max-width:60ch;margin-top:1.5rem;color:var(--muted)}
 .folio-archive-note{position:relative;padding-bottom:.5rem;color:var(--folio-note)}
 .folio-archive-note>.annotation-mark{width:70px;height:55px;transform:rotate(95deg);color:inherit;margin-bottom:1rem}
 .folio-archive-note p{font:1.8rem/1.15 'Folio Hand',cursive;transform:rotate(-3deg);margin-bottom:1rem}
@@ -43,8 +49,8 @@
 .folio-entry{position:relative;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:transparent;transition:background-color 150ms ease}
 a:hover>.folio-entry{background:var(--surface)}
 a:focus-visible>.folio-entry{outline:2px solid var(--blog);outline-offset:4px}
-.folio-entry h2{font-family:'Folio Serif',Georgia,serif;font-weight:450;letter-spacing:-.025em;line-height:1.18;font-size:clamp(1.6rem,2.6vw,2.3rem)}
-.folio-entry p{font-family:'Folio Serif',Georgia,serif;line-height:1.7}
+.folio-entry h2{font-family:'Folio Serif','Folio Serif Fallback',Georgia,serif;font-weight:450;letter-spacing:-.025em;line-height:1.18;font-size:clamp(1.6rem,2.6vw,2.3rem)}
+.folio-entry p{font-family:'Folio Serif','Folio Serif Fallback',Georgia,serif;line-height:1.7}
 .folio-entry .type-h2{font-size:clamp(2rem,3.5vw,3.1rem)}
 .folio-entry img{border-radius:0}
 @media(max-width:700px){.folio-archive-heading{grid-template-columns:1fr;gap:1rem;padding:2.5rem 0}.folio-archive-note{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-top:1px solid var(--border);padding-top:1rem}.folio-archive-note>.annotation-mark{display:none}.folio-archive-note p{font-size:1.45rem;transform:none;margin:0}.folio-archive-note a{max-width:10rem}.folio-entry h2{font-size:1.65rem}}
@@ -126,8 +132,8 @@ a:focus-visible>.folio-entry{outline:2px solid var(--blog);outline-offset:4px}
 .folio-post-topic{display:inline-flex;gap:.6rem;align-items:center;font-weight:600}
 .folio-post-topic img{width:18px;height:18px;object-fit:contain}
 .folio-post-byline{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem}
-.research-article .folio-post-title{font:450 clamp(2.7rem,4.6vw,4.6rem)/1.09 'Folio Serif',Georgia,serif;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:break-word;margin:1.3rem 0 0;max-width:28ch}
-.folio-post-deck{font:1.25rem/1.75 'Folio Serif',Georgia,serif;max-width:62ch;color:var(--muted);margin:1rem 0 0;text-wrap:pretty}
+.research-article .folio-post-title{font:450 clamp(2.7rem,4.6vw,4.6rem)/1.09 'Folio Serif','Folio Serif Fallback',Georgia,serif;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:break-word;margin:1.3rem 0 0;max-width:28ch}
+.folio-post-deck{font:1.25rem/1.75 'Folio Serif','Folio Serif Fallback',Georgia,serif;max-width:62ch;color:var(--muted);margin:1rem 0 0;text-wrap:pretty}
 .folio-post-tags{display:flex;flex-wrap:wrap;gap:.45rem 1rem;padding:0;margin:1.1rem 0 0;list-style:none;font:500 .8rem/1.5 'Folio Condensed',sans-serif;color:var(--muted);letter-spacing:.04em}
 .folio-post-tags li{padding:0;border:0}
 .folio-takeaways{border-block:1px solid var(--border);padding:1.4rem 0 1.6rem;margin:0 0 2.5rem;max-width:68ch}
@@ -150,7 +156,11 @@ a:focus-visible>.folio-entry{outline:2px solid var(--blog);outline-offset:4px}
 .latest-writing__title,.related-writing__title{font:450 clamp(1.9rem,3vw,2.7rem)/1.2 'Folio Serif',Georgia,serif;letter-spacing:-.025em}
 .latest-writing__archive-link{font:500 .9rem/1.5 'Folio Condensed',sans-serif;min-height:44px;display:inline-flex;align-items:center;gap:.5rem;text-decoration:underline;text-underline-offset:.3em}
 .related-writing__entries{display:grid;gap:1.5rem;grid-template-columns:repeat(2,minmax(0,1fr))}
-.reading-entry__link{display:block;min-width:0;text-decoration:none}
+.reading-entry__slot{display:block;min-width:0}
+.reading-entry__link{position:absolute;inset:0;z-index:1;text-decoration:none}
+.reading-entry__link:focus-visible{outline:none}
+.reading-entry:hover{background:var(--surface)}
+.reading-entry:has(.reading-entry__link:focus-visible){outline:2px solid var(--blog);outline-offset:4px}
 .reading-entry{padding:1.5rem 0;display:flex;align-items:start;gap:1.3rem;height:100%;border-bottom:0}
 .reading-entry__body{min-width:0;flex:1}
 .reading-entry__metadata{display:flex;flex-wrap:wrap;gap:.4rem .65rem;align-items:center;font:500 .75rem/1.5 'Folio Condensed',sans-serif;letter-spacing:.03em;color:var(--muted);margin-bottom:1rem}
@@ -285,8 +295,8 @@ a:focus-visible>.folio-entry{outline:2px solid var(--blog);outline-offset:4px}
 }
 .latest-writing__entries > :first-child .reading-entry__image { aspect-ratio: 16/9; margin-bottom: .55rem; }
 .latest-writing__entries .reading-entry__arrow { grid-area: art; justify-self: end; }
-.latest-writing__entries .reading-entry__link:is(:hover, :focus-visible) .reading-entry { background: transparent; }
-.latest-writing__entries .reading-entry__link:is(:hover, :focus-visible) h3 {
+.latest-writing__entries .reading-entry:has(.reading-entry__link:is(:hover, :focus-visible)) { background: transparent; }
+.latest-writing__entries .reading-entry:has(.reading-entry__link:is(:hover, :focus-visible)) h3 {
   color: var(--blog);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -467,145 +477,6 @@ td[data-benchmark-best] .benchmark-score-track > span { background: var(--chart-
 .equation-controls .action-menu-trigger,.equation-controls .action-menu-item{min-height:44px}
 .equation-controls .action-menu-panel{min-width:min(230px,calc(100vw - 3rem));max-width:min(310px,calc(100vw - 3rem))}
 
-/* Inline `::fig[id]` / `::chart[id]` embeds — figures at the point of
-   discussion, styled like the gallery frames. */
-.study-fig{margin:1.9rem 0;padding:1rem 1.1rem;border:1px solid var(--border);border-radius:.85rem;background:color-mix(in srgb,var(--fg) 2%,var(--bg))}
-.study-fig,.study-chart-embed{scroll-margin-top:5rem}
-/* Anchor jumps must land below the measured sticky chrome — nav + breadcrumb,
-   which wraps to two lines on phone. Fixed rem margins let targets land
-   underneath it (ch11 reader critique: heading at y=88 under a 140px crumb). */
-.study-chapter [id],
-.study-chapter .study-fig,
-.study-chapter .study-chart-embed,
-.study-chapter .equation{scroll-margin-top:calc(var(--site-nav-height, 69px) + var(--site-breadcrumb-height, 37px) + 16px)}
-/* Diagrams are authored at ~700-unit viewBoxes with 9–10px labels; below
-   ~38rem they scale under legibility, so keep a floor and scroll the figure
-   horizontally — same affordance family as .equation-math. */
-.study-fig{overflow-x:auto}
-.study-fig>svg,.study-fig .study-fig-img{display:block;width:100%;height:auto;min-width:38rem}
-.study-fig>svg.study-fig-fit{min-width:0;max-width:27rem;margin-inline:auto}
-.study-fig figcaption,.study-chart-embed figcaption{margin-top:.6rem;display:flex;flex-wrap:wrap;gap:.15rem .6rem;align-items:baseline}
-.study-fig .study-fig-title,.study-chart-embed .study-fig-title{font:600 .82rem/1.5 var(--font-sans),sans-serif;color:var(--fg)}
-.study-fig .study-fig-title::after,.study-chart-embed .study-fig-title::after{content:":"}
-.study-fig .study-fig-caption,.study-chart-embed .study-fig-caption{font:.82rem/1.5 var(--font-sans),sans-serif;color:var(--muted)}
-.study-fig .study-fig-badge{font:600 .62rem/1.4 var(--font-mono),monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--folio-accent,#a34c29);border:1px solid var(--border);border-radius:999px;padding:.1rem .55rem}
-.dark .study-fig .study-fig-badge,.dark .study-fig-missing{color:var(--folio-accent,#dda17a)}
-.study-fig-missing{font:.8rem/1.5 var(--font-mono),monospace;color:var(--folio-accent,#a34c29);border:1px dashed var(--border);border-radius:.5rem;padding:.5rem .8rem}
-.study-chart-embed{margin:1.9rem 0}
-.study-chart-embed .study-chart-slot:empty{display:none}
-.study-chart-embed figcaption p{margin:.15rem 0}
-/* Chart embeds get no outer card — the portaled chart carries its own border;
-   the figcaption styles above are shared with .study-fig. */
-@media print{.study-fig,.study-chart-embed{break-inside:avoid}}
-
-/* AudioOverview: two-host player with karaoke read-along transcript.
-   Speaker hues are scoped on the component — --ao-a picks up --blog, --ao-b
-   picks up --folio-accent where present, with literal fallbacks so the two
-   speakers stay distinct on surfaces that don't define those vars. */
-.audio-overview{--ao-a:var(--blog);--ao-b:var(--folio-accent,#a34c29);margin:1.5rem 0;padding:1rem 1.1rem;border:1px solid var(--border);border-radius:.85rem;background:color-mix(in srgb,var(--fg) 3%,var(--bg))}
-.ao-caption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1rem;margin-bottom:.7rem}
-.ao-label{font:600 .68rem/1.4 var(--font-mono),monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.ao-legend{display:inline-flex;align-items:center;gap:.55rem;font:.72rem/1.4 var(--font-mono),monospace;color:var(--muted)}
-.ao-dot{display:inline-block;width:.5rem;height:.5rem;border-radius:50%}
-.ao-dot--a{background:var(--ao-a);margin-right:.3rem}
-.dark .audio-overview{--ao-b:var(--folio-accent,#dda17a)}
-.ao-dot--b{background:var(--ao-b);margin:0 .3rem 0 .55rem}
-.ao-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;padding-bottom:.8rem;border-bottom:1px solid var(--border)}
-@media(max-width:44rem){.ao-controls{gap:.6rem}.ao-scrub{flex-basis:100%;order:10}}
-.ao-play{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:2.6rem;height:2.6rem;border:none;border-radius:50%;background:var(--ao-a);color:var(--bg);cursor:pointer;transition:transform .15s ease,filter .15s ease}
-.ao-play:hover{filter:brightness(1.12)}
-.ao-play:active{transform:scale(.94)}
-.ao-play:focus-visible{outline:2px solid var(--ao-a);outline-offset:2px}
-.ao-play svg{fill:currentColor}
-.ao-time{flex-shrink:0;font:.75rem/1 var(--font-mono),monospace;color:var(--muted);font-variant-numeric:tabular-nums}
-.ao-scrub{flex:1;appearance:none;-webkit-appearance:none;height:.35rem;border-radius:999px;cursor:pointer;background:linear-gradient(to right,var(--ao-a) var(--ao-fill,0%),color-mix(in srgb,var(--fg) 16%,var(--bg)) var(--ao-fill,0%))}
-.ao-scrub::-webkit-slider-thumb{-webkit-appearance:none;width:.9rem;height:.9rem;border-radius:50%;background:var(--ao-a);border:2px solid var(--bg)}
-.ao-scrub::-moz-range-thumb{width:.9rem;height:.9rem;border-radius:50%;background:var(--ao-a);border:2px solid var(--bg)}
-.ao-scrub:focus-visible{outline:2px solid var(--ao-a);outline-offset:3px}
-.ao-speed{flex-shrink:0;padding:.2rem .3rem;border:1px solid var(--border);border-radius:.4rem;background:transparent;color:var(--fg);font:.72rem/1.4 var(--font-mono),monospace;cursor:pointer}
-.ao-transcript{list-style:none;display:flex;flex-direction:column;gap:.45rem;max-height:19rem;margin:.7rem 0 0;padding:0;overflow-y:auto;scrollbar-width:thin}
-.ao-seg{display:flex}
-.ao-seg--b{justify-content:flex-end}
-.ao-seg-btn{display:flex;align-items:flex-start;gap:.55rem;max-width:min(92%,40rem);padding:.5rem .65rem;border:none;border-radius:.7rem;background:transparent;color:var(--fg);font:.92rem/1.55 var(--font-sans),sans-serif;text-align:left;cursor:pointer;transition:background .15s ease}
-.ao-seg-btn:hover{background:color-mix(in srgb,var(--fg) 5%,transparent)}
-.ao-seg-btn:focus-visible{outline:2px solid var(--ao-a);outline-offset:1px}
-.ao-seg--b .ao-seg-btn{flex-direction:row-reverse}
-.ao-chip{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:1.35rem;height:1.35rem;margin-top:.1rem;border-radius:50%;color:var(--bg);font:700 .68rem/1 var(--font-mono),monospace}
-.ao-seg--a .ao-chip{background:var(--ao-a)}
-.ao-seg--b .ao-chip{background:var(--ao-b)}
-.ao-seg.is-active .ao-chip{outline:2px solid var(--ao-a);outline-offset:1px}
-.ao-seg--b.is-active .ao-chip{outline-color:var(--ao-b)}
-.ao-seg-body{display:block;flex:1;min-width:0}
-.ao-seg-text{display:block;padding:.1rem .2rem;border-radius:.4rem;overflow-wrap:anywhere}
-/* Karaoke fill = per-word background tints on the active segment's word
-   spans, painted by JS each frame: `ao-done` marks spoken words, `ao-cur`
-   carries a --ao-frac partial fill on the word being spoken. Word-granular
-   (line bands under-measure on lines with few words), and needs no measured
-   line metrics — wrapping is handled by the inline spans themselves. */
-.ao-w{border-radius:.22em}
-.ao-w.ao-done{background:var(--ao-tint)}
-.ao-w.ao-cur{background:linear-gradient(90deg,var(--ao-tint) var(--ao-frac,0%),transparent var(--ao-frac,0%))}
-.ao-seg--a{--ao-tint:color-mix(in srgb,var(--ao-a) 14%,transparent)}
-.ao-seg--b{--ao-tint:color-mix(in srgb,var(--ao-b) 16%,transparent)}
-.ao-seg.is-active .ao-seg-text{box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--ao-a) 55%,transparent)}
-.ao-seg--b.is-active .ao-seg-text{box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--ao-b) 60%,transparent)}
-.ao-seg-time{flex-shrink:0;align-self:center;font:.68rem/1 var(--font-mono),monospace;color:var(--muted);font-variant-numeric:tabular-nums;opacity:0;transition:opacity .15s ease}
-.ao-seg-btn:hover .ao-seg-time,.ao-seg.is-active .ao-seg-time{opacity:1}
-/* Transcript disclosure + expand. */
-.ao-toggle{display:inline-flex;align-items:center;gap:.35rem;flex-shrink:0;padding:.25rem .6rem;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--muted);font:.72rem/1.4 var(--font-mono),monospace;cursor:pointer;transition:color .15s ease,border-color .15s ease}
-.ao-toggle:hover{color:var(--fg);border-color:var(--fg)}
-.ao-toggle:focus-visible{outline:2px solid var(--ao-a);outline-offset:2px}
-.ao-toggle-count{color:var(--muted)}
-.ao-chevron{transition:transform .18s ease}
-.ao-chevron[data-open]{transform:rotate(180deg)}
-.ao-transcript-wrap{position:relative}
-.ao-transcript[hidden]{display:none}
-.ao-expand{position:absolute;right:.2rem;top:.45rem;z-index:2;padding:.15rem .5rem;border:1px solid var(--border);border-radius:999px;background:var(--bg);color:var(--muted);font:.66rem/1.4 var(--font-mono),monospace;cursor:pointer}
-.ao-expand:hover{color:var(--fg);border-color:var(--fg)}
-.ao-expand:focus-visible{outline:2px solid var(--ao-a);outline-offset:2px}
-.ao-transcript--full{max-height:none;overflow:visible}
-.audio-overview{container-type:inline-size}
-.ao-transcript-wrap[data-slides]{
-  display:grid;grid-template-areas:"slide" "tools" "text";gap:.5rem;
-  margin-top:.65rem;align-items:start;
-}
-.ao-transcript-wrap[data-slides] .ao-expand{grid-area:tools;position:static;justify-self:end}
-.ao-transcript-wrap[data-slides] .ao-transcript{grid-area:text;min-width:0;margin:0;overscroll-behavior-y:contain}
-.ao-transcript-wrap[data-slides] .ao-seg-btn{width:100%;max-width:100%}
-.ao-slide{grid-area:slide;min-width:0;margin:0}
-.ao-slide-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:.35rem;color:var(--muted);font:.7rem/1.4 var(--font-mono),monospace;font-variant-numeric:tabular-nums}
-.ao-slide-nav div{display:flex;gap:.2rem}
-.ao-slide-nav button{display:grid;place-items:center;min-width:2rem;height:2rem;color:var(--fg);border:1px solid var(--border);border-radius:.35rem;background:var(--bg);font-size:1rem;cursor:pointer}
-.ao-slide-nav button:disabled{opacity:.35;cursor:default}
-.ao-slide-nav button:enabled:hover{border-color:var(--ao-a)}
-.ao-slide-nav button:focus-visible,.ao-slide-frame a:focus-visible{outline:2px solid var(--ao-a);outline-offset:2px}
-.ao-slide-frame{display:grid;align-items:center;min-width:0;height:clamp(13rem,80cqi,22rem);border:1px solid var(--border);border-radius:.45rem;background:var(--bg)}
-.ao-slide-frame:has(img){background:#faf8f1}
-.ao-slide-frame>a:has(img){display:block;width:100%;height:100%;min-height:0;cursor:zoom-in}
-.ao-slide-frame img{display:block;width:100%;height:100%;object-fit:contain;margin:0;border-radius:.4rem}
-.ao-slide-frame .ao-eq{min-width:0;margin:0;border:0;background:transparent;padding:1rem}
-.ao-slide-frame .ao-eq-title{padding-right:.75rem}
-.ao-slide-frame .ao-eq-math{font-size:1.05rem}
-.ao-slide-title{margin:.55rem 0 .15rem;color:var(--fg);font:600 .94rem/1.35 var(--font-sans),sans-serif}
-@container (min-width:40rem){
-  .ao-transcript-wrap[data-slides]{grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"slide tools" "slide text";column-gap:1rem}
-  .ao-slide{position:sticky;top:calc(var(--site-nav-height,69px) + var(--site-breadcrumb-height,37px) + .75rem)}
-  .ao-slide-frame{height:clamp(17rem,40cqi,21rem)}
-}
-@media print{.ao-transcript-wrap[data-slides]{display:block}.ao-slide{display:none}}
-/* Equation chip inside a transcript bubble. */
-.ao-eq{display:block;position:relative;margin:.45rem .2rem .15rem;padding:.5rem .8rem .55rem;border:1px solid color-mix(in srgb,var(--ao-a) 35%,var(--border));border-radius:.5rem;background:color-mix(in srgb,var(--ao-a) 7%,var(--bg));color:inherit;text-decoration:none}
-.ao-seg--b .ao-eq{border-color:color-mix(in srgb,var(--ao-b) 35%,var(--border));background:color-mix(in srgb,var(--ao-b) 8%,var(--bg))}
-a.ao-eq:hover{border-color:var(--fg)}
-a.ao-eq:focus-visible{outline:2px solid var(--ao-a);outline-offset:2px}
-.ao-eq-title{display:block;font:600 .64rem/1.4 var(--font-mono),monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.ao-eq-math{display:block;max-width:100%;overflow-x:auto;font-size:.9em}
-.ao-eq-math .katex-display{margin:.45em 0}
-.ao-eq-raw{display:block;font:.78rem/1.5 var(--font-mono),monospace;color:var(--fg);overflow-wrap:anywhere}
-.ao-eq-jump{position:absolute;right:.5rem;top:.45rem;font-size:.7rem;color:var(--muted)}
-@media (prefers-reduced-motion:reduce){.ao-seg-btn,.ao-play,.ao-seg-time,.ao-chevron{transition:none}}
-@media print{.ao-controls,.ao-seg-time,.ao-toggle,.ao-expand{display:none}.ao-transcript[hidden]{display:flex}.ao-transcript{max-height:none;overflow:visible}}
-
 /* A reading line is not a figure canvas. Only explicit authored study roots
    break the 44rem measure; their own container decides when to split. */
 .folio-article-page{max-width:88rem}
@@ -628,7 +499,7 @@ a.ao-eq:focus-visible{outline:2px solid var(--ao-a);outline-offset:2px}
 .topic-lozenge>span:last-child{overflow-wrap:anywhere;min-width:0}
 .topic-lozenge__glyph{display:inline-flex;flex-shrink:0;color:color-mix(in srgb,var(--ink) 65%,var(--fg))}
 .topic-lozenge__dot{width:4px;height:4px;border-radius:50%;background:var(--muted);flex-shrink:0}
-.topic-lozenge--primary{font-weight:650;gap:.5rem;padding:.35rem .8rem .35rem .5rem}
+.topic-lozenge--primary{font-weight:650;gap:.5rem;padding:.35rem .8rem .35rem .5rem;border-color:color-mix(in srgb,var(--ink) 30%,transparent);background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .topic-lozenge--primary .topic-lozenge__glyph{box-sizing:content-box;padding:4px;border-radius:50%;background:color-mix(in srgb,var(--ink) 12%,transparent)}
 
 /* Keep archive discovery in reach without changing the reading masthead. */
@@ -651,13 +522,6 @@ a.ao-eq:focus-visible{outline:2px solid var(--ao-a);outline-offset:2px}
    the right margin like marginalia, so wide studies keep the >=896px their
    layouts need (e2e/article-reading-canvas.spec.ts, memory-chip-ecosystem). */
 @media(min-width:1024px){.folio-article-grid{margin-right:calc(min(0px, (72rem - 100vw)/2 + 1rem));grid-template-columns:minmax(0,1fr) 11rem;gap:2.5rem}}
-
-/* Opening-question hook card on study chapter pages: structural rules, no
-   tinted fill — the editorial counterpart to the page's learning chrome. */
-.study-opening-question{margin-top:1.4rem;padding:1.35rem 0 1.5rem;border-block:1px solid var(--color-border)}
-.study-opening-question-label{margin:0 0 .65rem;font-family:'Folio Hand',cursive;font-size:1.45rem;line-height:1.2;color:var(--folio-handwriting,#b32624)}
-.study-opening-question-text{margin:0;max-width:52ch;font-family:'Folio Serif',Georgia,serif;font-style:italic;font-weight:450;font-size:clamp(1.3rem,2.3vw,1.65rem);line-height:1.42;letter-spacing:-.012em;color:var(--color-fg)}
-@media print{.study-opening-question{break-inside:avoid}}
 
 /* Elsewhere — the homepage's secondary section index. Links read as part of
    the editorial system: condensed caps for the destination, serif-lede-sized

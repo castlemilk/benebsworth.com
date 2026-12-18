@@ -46,7 +46,7 @@ export function LibraryList({ entries }: { entries: LearningEntry[] }) {
         <ul className="learning-list">
           {results.map((entry) => (
             <li key={entry.id}>
-              <Link href={entry.href} className="learning-row">
+              <Link href={entry.href} prefetch={false} className="learning-row">
                 {entry.image && (
                   <span className="learning-row-media" aria-hidden="true">
                     <img src={entry.image} alt="" width={400} height={500} loading="lazy" />

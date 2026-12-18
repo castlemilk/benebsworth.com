@@ -2,9 +2,9 @@
 
 import { arriveAtArticleHeading, isPlainAnchorActivation, useArticleNavigation } from './use-article-navigation'
 
-export function MobileToc() {
+export function MobileToc({ hasHeadings = false }: { hasHeadings?: boolean }) {
   const { headings, activeId } = useArticleNavigation()
-  if (headings.length === 0) return null
+  if (headings.length === 0 && !hasHeadings) return null
 
   return (
     <details

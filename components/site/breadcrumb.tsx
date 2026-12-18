@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useRef } from 'react'
-import { cn } from '@/lib/utils'
+import clsx from 'clsx'
 import styles from './site-chrome.module.css'
 
 export type Crumb = { label: string; href?: string }
@@ -38,7 +38,7 @@ export function Breadcrumb({
       ref={navRef}
       data-site-breadcrumb={sticky ? "" : undefined}
       aria-label="Breadcrumb"
-      className={cn(
+      className={clsx(
         styles.breadcrumb,
         sticky ? 'sticky top-[var(--site-nav-height,69px)] z-40' : '',
         className,
@@ -51,7 +51,7 @@ export function Breadcrumb({
             return (
               <li key={i} className={styles.crumbItem}>
                 {it.href && !last ? (
-                  <Link href={it.href} className={styles.ancestor}>
+                  <Link href={it.href} prefetch={false} className={styles.ancestor}>
                     {it.label}
                   </Link>
                 ) : (

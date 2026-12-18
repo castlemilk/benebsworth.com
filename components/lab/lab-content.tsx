@@ -32,15 +32,16 @@ function catMeta(key: string) {
   return CATEGORIES.find((c) => c.key === key)!
 }
 
-function LabCardLink({ e }: { e: LabEntry }) {
+function LabCardLink({ e, priority = false }: { e: LabEntry; priority?: boolean }) {
   const accent = CATEGORY_ACCENT[e.category] ?? '#7c5cff'
   const cat = catMeta(e.category)
   return (
     <Link
       href={`/lab/${e.slug}/`}
+      prefetch={false}
       className="lab-experiment-card group min-w-0 rounded-2xl border border-[var(--color-border)] bg-surface p-4 transition hover:border-[var(--color-muted)]"
     >
-      <LabCard slug={e.slug} />
+      <LabCard slug={e.slug} priority={priority} />
       <div className="mt-4 flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
         <h3 className="type-h3">{e.title}</h3>
         <span
@@ -146,8 +147,8 @@ export function LabContent({ navItems }: { navItems: CategoryNavItem[] }) {
                   </p>
                 </div>
                 <div className="grid gap-6 sm:grid-cols-2">
-                  {LAB_CONCEPT_GUIDES.map((e) => (
-                    <LabCardLink key={e.slug} e={e} />
+                  {LAB_CONCEPT_GUIDES.map((e, index) => (
+                    <LabCardLink key={e.slug} e={e} priority={index === 0} />
                   ))}
                 </div>
               </section>
@@ -155,13 +156,13 @@ export function LabContent({ navItems }: { navItems: CategoryNavItem[] }) {
           )}
 
           {/* ── Category sections ───────────────────────────── */}
-          {CATEGORIES.map((cat, ci) => {
+          {CATEGORIES.map((cat) => {
             const effects = effectsByCategory(cat.key)
             if (effects.length === 0) return null
             const accent = CATEGORY_ACCENT[cat.key] ?? '#7c5cff'
 
             return (
-              <Reveal key={cat.key} delay={(ci + 1) * 60}>
+              <Reveal key={cat.key}>
                 <section
                   id={`cat-${cat.key}`}
                   className="scroll-mt-36 border-l-2 py-16 pl-6 sm:pl-8"

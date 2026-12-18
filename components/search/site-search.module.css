@@ -1,6 +1,8 @@
 /* Hallmark audit-informed editorial search; native modal owns focus and backdrop. */
 .trigger { display:inline-flex; align-items:center; gap:.5rem; min-width:44px; min-height:44px; justify-content:center; padding:.35rem .5rem; border-radius:6px; color:var(--color-fg); font:500 .95rem/1.4 var(--font-sans); cursor:pointer; transition:color 120ms,background-color 120ms; }
 .trigger:hover { background:var(--color-surface-2); }
+.kbd { display:none; }
+@media(min-width:768px) { .kbd { display:inline; border-radius:.25rem; border:1px solid var(--color-border); padding-inline:.25rem; font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:.75rem; line-height:1.25; color:var(--color-muted); } .kbd::after { content:'⌘K'; } }
 @media(max-width:639px) { .trigger { border-radius:50%; } }
 .overlay { position:fixed; inset:0; margin:0; padding:clamp(1rem,8dvh,5rem) 1rem 1rem; width:100%; max-width:none; height:100dvh; max-height:none; border:0; color:var(--color-fg); background:transparent; overflow-y:auto; }
 .overlay[open] { display:flex; justify-content:center; align-items:flex-start; }

@@ -48,10 +48,13 @@
 :global(.folio-reading-page) .related :global(.accent-ink) { max-width: 100%; overflow-wrap: anywhere; }
 :global(.folio-reading-page) .related > div:first-child { flex-wrap: wrap; gap: .75rem; }
 
-.link { display: block; color: inherit; text-decoration: none; }
-.link:is(:hover,:focus-visible) > .entry { background: transparent; }
-.link:is(:hover,:focus-visible) h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
-.link .entry {
+.link { color: inherit; text-decoration: none; }
+.link::after { content: ''; position: absolute; inset: 0; }
+.link:is(:hover,:focus-visible) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+.link:focus-visible { outline: none; }
+.entry:has(.link:focus-visible) { outline: 2px solid var(--blog); outline-offset: 4px; }
+.entry.row,
+.entry.feature {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(10rem, 18vw, 13rem);
   grid-template-areas: 'meta art' 'title art' 'deck art';
@@ -61,7 +64,11 @@
   padding: clamp(1.5rem, 3vw, 2.25rem) 0;
   border-top: 0;
 }
-.link .feature {
+.entry.row:nth-child(n + 6) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}
+.entry.feature {
   grid-template-areas: 'art meta' 'art title' 'art deck';
   grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
   column-gap: clamp(2rem, 4vw, 3.5rem);
@@ -86,7 +93,7 @@
   font-size: clamp(1.55rem, 2.5vw, 2.15rem);
 }
 .entry.feature h2 { font-size: clamp(1.9rem, 3.2vw, 3.1rem); line-height: 1.08; }
-.link .entry p {
+.entry.row p, .entry.feature p {
   grid-area: deck;
   margin: 0;
   max-width: 66ch;
@@ -98,9 +105,9 @@
 .art, .symbol { grid-area: art; place-self: center; }
 .art { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; }
 @media (max-width: 760px) {
-  .link .feature { grid-template-areas: 'art' 'meta' 'title' 'deck'; grid-template-columns: 1fr; gap: .85rem; }
-  .link .row { grid-template-columns: minmax(0, 1fr) 25%; grid-template-areas: 'meta meta' 'title art' 'deck deck'; column-gap: 1rem; }
-  .link .row:not(:has(.art)) { grid-template-columns: 1fr; grid-template-areas: 'meta' 'title' 'deck'; }
+  .entry.feature { grid-template-areas: 'art' 'meta' 'title' 'deck'; grid-template-columns: 1fr; gap: .85rem; }
+  .entry.row { grid-template-columns: minmax(0, 1fr) 25%; grid-template-areas: 'meta meta' 'title art' 'deck deck'; column-gap: 1rem; }
+  .entry.row:not(:has(.art)) { grid-template-columns: 1fr; grid-template-areas: 'meta' 'title' 'deck'; }
   .row .art { aspect-ratio: 4/3; align-self: start; }
   .entry .meta { gap: .4rem .75rem; font-size: .875rem; }
 }

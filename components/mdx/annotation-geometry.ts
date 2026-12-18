@@ -1,12 +1,113 @@
-import rough from 'roughjs'
 export type Rect = { x: number; y: number; width: number; height: number }
 const point = (x: number, y: number) => `${Number(x.toFixed(2))} ${Number(y.toFixed(2))}`
-type Point = {x:number;y:number}
-const sketch = rough.generator()
+type Point = { x: number; y: number }
+type Seg =
+  | { kind: 'L'; x: number; y: number }
+  | { kind: 'C'; c1x: number; c1y: number; c2x: number; c2y: number; x: number; y: number }
+type Subpath = { sx: number; sy: number; segs: Seg[] }
+
+function makeRng(seed: number) {
+  let s = (Math.abs(Math.trunc(seed)) || 1) % 2147483647
+  if (s <= 0) s = 1
+  return () => {
+    s = (s * 48271) % 2147483647
+    return (s - 1) / 2147483646
+  }
+}
+
+function parseSubpaths(path: string): Subpath[] {
+  const tokens = path.match(/[MLQCSZmlqcsz]|-?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/g)
+  if (!tokens) return []
+  const subpaths: Subpath[] = []
+  let current: Subpath | null = null
+  let cx = 0, cy = 0, prevC2: Point | null = null
+  let cmd = ''
+  let i = 0
+  const num = () => Number(tokens[i++])
+  while (i < tokens.length) {
+    if (/^[A-Za-z]$/.test(tokens[i])) cmd = tokens[i++]
+    const upper = cmd.toUpperCase()
+    const rel = cmd !== upper
+    if (upper === 'M') {
+      const x = num() + (rel ? cx : 0), y = num() + (rel ? cy : 0)
+      current = { sx: x, sy: y, segs: [] }
+      subpaths.push(current)
+      cx = x; cy = y; prevC2 = null
+      cmd = rel ? 'l' : 'L'
+    } else if (upper === 'L') {
+      const x = num() + (rel ? cx : 0), y = num() + (rel ? cy : 0)
+      current?.segs.push({ kind: 'L', x, y })
+      cx = x; cy = y; prevC2 = null
+    } else if (upper === 'Q') {
+      const qx = num() + (rel ? cx : 0), qy = num() + (rel ? cy : 0)
+      const x = num() + (rel ? cx : 0), y = num() + (rel ? cy : 0)
+      current?.segs.push({
+        kind: 'C',
+        c1x: cx + (2 / 3) * (qx - cx), c1y: cy + (2 / 3) * (qy - cy),
+        c2x: x + (2 / 3) * (qx - x), c2y: y + (2 / 3) * (qy - y),
+        x, y,
+      })
+      cx = x; cy = y; prevC2 = null
+    } else if (upper === 'C') {
+      const c1x = num() + (rel ? cx : 0), c1y = num() + (rel ? cy : 0)
+      const c2x = num() + (rel ? cx : 0), c2y = num() + (rel ? cy : 0)
+      const x = num() + (rel ? cx : 0), y = num() + (rel ? cy : 0)
+      current?.segs.push({ kind: 'C', c1x, c1y, c2x, c2y, x, y })
+      prevC2 = { x: c2x, y: c2y }; cx = x; cy = y
+    } else if (upper === 'S') {
+      const c2x = num() + (rel ? cx : 0), c2y = num() + (rel ? cy : 0)
+      const x = num() + (rel ? cx : 0), y = num() + (rel ? cy : 0)
+      const c1x = prevC2 ? 2 * cx - prevC2.x : cx
+      const c1y = prevC2 ? 2 * cy - prevC2.y : cy
+      current?.segs.push({ kind: 'C', c1x, c1y, c2x, c2y, x, y })
+      prevC2 = { x: c2x, y: c2y }; cx = x; cy = y
+    } else if (upper === 'Z') {
+      if (current && Math.hypot(current.sx - cx, current.sy - cy) > 0.01) {
+        current.segs.push({ kind: 'L', x: current.sx, y: current.sy })
+        cx = current.sx; cy = current.sy
+      }
+      prevC2 = null
+    } else {
+      i++
+    }
+  }
+  return subpaths
+}
+
 /** Excalidraw-style double strokes with a stable seed and exact attachment vertices. */
-export function sketchPath(path:string,seed=173,roughness=1.45):string {
-  const drawable=sketch.path(path,{seed,roughness,bowing:1,maxRandomnessOffset:3,preserveVertices:true,disableMultiStroke:false,fill:'none'})
-  return sketch.toPaths(drawable).map(p=>p.d).join(' ')
+export function sketchPath(path: string, seed = 173, roughness = 1.45): string {
+  const rng = makeRng(seed)
+  const jitter = (amp: number) => (rng() * 2 - 1) * amp
+  const strokes: string[] = []
+  for (const sub of parseSubpaths(path)) {
+    if (!sub.segs.length) continue
+    for (let pass = 0; pass < 2; pass++) {
+      const passScale = pass === 0 ? 1 : 1.15
+      let cx = sub.sx, cy = sub.sy
+      const parts = [`M${point(cx, cy)}`]
+      for (const seg of sub.segs) {
+        const dx = seg.x - cx, dy = seg.y - cy
+        const len = Math.hypot(dx, dy)
+        const amp = Math.min(3, Math.max(0.15, roughness * passScale)) * (len < 12 ? Math.max(0.25, len / 12) : 1)
+        if (seg.kind === 'L') {
+          const bow = len > 0 ? jitter(Math.min(3, roughness * 0.65) * Math.min(1, len / 40)) : 0
+          const nx = len > 0 ? -dy / len : 0, ny = len > 0 ? dx / len : 0
+          const c1x = cx + dx / 3 + nx * bow + jitter(amp)
+          const c1y = cy + dy / 3 + ny * bow + jitter(amp)
+          const c2x = cx + (dx * 2) / 3 + nx * bow + jitter(amp)
+          const c2y = cy + (dy * 2) / 3 + ny * bow + jitter(amp)
+          parts.push(`C${point(c1x, c1y)} ${point(c2x, c2y)} ${point(seg.x, seg.y)}`)
+        } else {
+          const c1x = seg.c1x + jitter(amp), c1y = seg.c1y + jitter(amp)
+          const c2x = seg.c2x + jitter(amp), c2y = seg.c2y + jitter(amp)
+          parts.push(`C${point(c1x, c1y)} ${point(c2x, c2y)} ${point(seg.x, seg.y)}`)
+        }
+        cx = seg.x; cy = seg.y
+      }
+      strokes.push(parts.join(' '))
+    }
+  }
+  return strokes.join(' ')
 }
 export function penCurve(start:Point,c1:Point,c2:Point,end:Point):string {
   return sketchPath(`M${point(start.x,start.y)} C${point(c1.x,c1.y)} ${point(c2.x,c2.y)} ${point(end.x,end.y)}`)

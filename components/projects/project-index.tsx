@@ -29,7 +29,7 @@ function ProjectCaption({
   return (
     <div className={styles.caption}>
       <h2 id={`project-${slug}`}>
-        <Link href={`/projects/${slug}/`}>
+        <Link href={`/projects/${slug}/`} prefetch={false}>
           {title}
           <ArrowRight size={20} aria-hidden />
         </Link>
@@ -56,7 +56,7 @@ function ProjectCaption({
           rel="noreferrer"
           aria-label={source ? 'View ' + title + ' source' : 'Visit ' + title}
         >
-          <img src={image} alt="" width={22} height={22} loading="lazy" />
+          <img src={image} alt="" width={22} height={22} loading="lazy" decoding="async" />
           {destination.startsWith('/') ? 'Live project' : source ? 'View source' : 'Visit site'}{' '}
           <ArrowUpRight size={15} aria-hidden />
         </a>

@@ -15,7 +15,7 @@ tasks:
       - node scripts/site-release.mjs assert-clean "$EXPECTED_SHA"
       - task: ":build:gen:grounded"
       - node scripts/check-blog-assets.mjs --base "${PROSE_BASE:-$EXPECTED_SHA}"
-      - node --test scripts/check-blog-assets.test.mjs scripts/site-release.test.mjs scripts/e2e-shard.test.mjs
+      - node --test scripts/check-blog-assets.test.mjs scripts/site-release.test.mjs scripts/e2e-shard.test.mjs scripts/site-export-archive.test.mjs
       - task: ':verify'
       - node scripts/lint-prose.mjs --changed --ci
       - task: ':clean'
@@ -36,7 +36,7 @@ tasks:
       vars: [EXPECTED_SHA]
     cmds:
       - node scripts/site-release.mjs assert-clean "$EXPECTED_SHA"
-      - node --test scripts/check-blog-assets.test.mjs scripts/site-release.test.mjs scripts/e2e-shard.test.mjs
+      - node --test scripts/check-blog-assets.test.mjs scripts/site-release.test.mjs scripts/e2e-shard.test.mjs scripts/site-export-archive.test.mjs
       - node --test scripts/check-diagram-coverage.test.mjs scripts/task-env.test.mjs scripts/study-engine/*.test.mjs
       - task: ':lint:diagrams'
       - task: ':lint:eslint'

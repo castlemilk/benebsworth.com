@@ -1,0 +1,70 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { stamp, verifyArtifact } from './site-release.mjs'
+import { PART_NAMES, packSiteExport, unpackSiteExport } from './site-export-archive.mjs'
+
+test('packSiteExport and unpackSiteExport round-trip byte-identically and never rehydrate untracked public files', (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'site-export-archive-'))
+  const bundleDir = mkdtempSync(join(tmpdir(), 'site-export-parts-'))
+  t.after(() => {
+    rmSync(root, { recursive: true, force: true })
+    rmSync(bundleDir, { recursive: true, force: true })
+  })
+
+  const write = (rel, value) => {
+    mkdirSync(join(root, rel, '..'), { recursive: true })
+    writeFileSync(join(root, rel), value)
+  }
+  const git = (...args) =>
+    execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+
+  git('init')
+  write('.gitignore', 'out/\n.next/\npublic/blog-thumbs/\npublic/artwork/grounded/\n')
+  write('public/blog/post/hero.webp', 'tracked-hero-bytes')
+  write('public/study-audio/ch1.m4a', 'tracked-audio-bytes')
+  git('add', '.gitignore', 'public')
+  git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', '-c', 'core.hooksPath=/dev/null', 'commit', '-m', 'fixture')
+  const commit = git('rev-parse', 'HEAD')
+
+  // Gitignored generated files in public/ must be packed, never assumed present on downstream shards.
+  write('public/blog-thumbs/post-400.webp', 'generated-thumb-bytes')
+  write('public/artwork/grounded/piece/main.webp', 'generated-grounded-bytes')
+
+  write('out/index.html', '<html>home</html>')
+  write('out/blog/index.html', '<html>blog</html>')
+  write('out/sitemap.xml', '<urlset><url><loc>https://benebsworth.com/</loc></url></urlset>')
+  write('out/pagefind/pagefind.js', 'console.log("pf")')
+  write('out/blog/post/hero.webp', 'tracked-hero-bytes')
+  write('out/study-audio/ch1.m4a', 'tracked-audio-bytes')
+  write('out/blog-thumbs/post-400.webp', 'generated-thumb-bytes')
+  write('out/artwork/grounded/piece/main.webp', 'generated-grounded-bytes')
+  write('out/opengraph-image.png', 'og-root')
+  write('out/blog/post/opengraph-image.png', 'og-post')
+  write('out/lab/a/opengraph-image.png', 'og-lab-a')
+  write('out/lab/b/opengraph-image.png', 'og-lab-b')
+
+  stamp(root, commit)
+  const packed = packSiteExport(root, bundleDir)
+  assert.equal(packed.rehydratedFromPublic, 2)
+  assert.equal(packed.groundedFiles, 1)
+  assert.equal(packed.ogFiles, 4)
+  assert.equal(Object.keys(packed.sizes).length, PART_NAMES.length)
+
+  // Simulate downstream shard: remove out/, .next/, and gitignored generated public dirs.
+  rmSync(join(root, 'out'), { recursive: true, force: true })
+  rmSync(join(root, '.next'), { recursive: true, force: true })
+  rmSync(join(root, 'public/blog-thumbs'), { recursive: true, force: true })
+  rmSync(join(root, 'public/artwork/grounded'), { recursive: true, force: true })
+
+  const unpacked = unpackSiteExport(root, bundleDir)
+  assert.equal(unpacked.rehydrated, 2)
+  assert.equal(verifyArtifact(root, commit).info.commit, commit)
+  assert.equal(readFileSync(join(root, 'out/blog/post/hero.webp'), 'utf8'), 'tracked-hero-bytes')
+  assert.equal(readFileSync(join(root, 'out/blog-thumbs/post-400.webp'), 'utf8'), 'generated-thumb-bytes')
+  assert.equal(readFileSync(join(root, 'out/artwork/grounded/piece/main.webp'), 'utf8'), 'generated-grounded-bytes')
+  assert.equal(readFileSync(join(root, 'out/lab/b/opengraph-image.png'), 'utf8'), 'og-lab-b')
+})

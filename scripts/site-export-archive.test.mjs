@@ -5,7 +5,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { stamp, verifyArtifact } from './site-release.mjs'
-import { PART_NAMES, packSiteExport, unpackSiteExport } from './site-export-archive.mjs'
+import { PART_NAMES, packSiteExport, stageEvidenceParts, unpackSiteExport } from './site-export-archive.mjs'
 
 test('packSiteExport and unpackSiteExport round-trip byte-identically and never rehydrate untracked public files', (t) => {
   const root = mkdtempSync(join(tmpdir(), 'site-export-archive-'))
@@ -50,9 +50,9 @@ test('packSiteExport and unpackSiteExport round-trip byte-identically and never 
   stamp(root, commit)
   const packed = packSiteExport(root, bundleDir)
   assert.equal(packed.rehydratedFromPublic, 2)
-  assert.equal(packed.groundedFiles, 1)
-  assert.equal(packed.ogFiles, 4)
+  assert.equal(packed.packedFiles, 10)
   assert.equal(Object.keys(packed.sizes).length, PART_NAMES.length)
+  assert.equal(PART_NAMES.length, 12)
 
   // Simulate downstream shard: remove out/, .next/, and gitignored generated public dirs.
   rmSync(join(root, 'out'), { recursive: true, force: true })
@@ -67,4 +67,37 @@ test('packSiteExport and unpackSiteExport round-trip byte-identically and never 
   assert.equal(readFileSync(join(root, 'out/blog-thumbs/post-400.webp'), 'utf8'), 'generated-thumb-bytes')
   assert.equal(readFileSync(join(root, 'out/artwork/grounded/piece/main.webp'), 'utf8'), 'generated-grounded-bytes')
   assert.equal(readFileSync(join(root, 'out/lab/b/opengraph-image.png'), 'utf8'), 'og-lab-b')
+})
+
+test('stageEvidenceParts balances vector evidence files into bounded parts without dropping files', (t) => {
+  const src = mkdtempSync(join(tmpdir(), 'vector-evidence-src-'))
+  const dst = mkdtempSync(join(tmpdir(), 'vector-evidence-dst-'))
+  t.after(() => {
+    rmSync(src, { recursive: true, force: true })
+    rmSync(dst, { recursive: true, force: true })
+  })
+
+  const write = (rel, bytes) => {
+    mkdirSync(join(src, rel, '..'), { recursive: true })
+    writeFileSync(join(src, rel), Buffer.alloc(bytes, 0x41))
+  }
+  write('grounded-a/gallery-view-grounded-1180.png', 1800)
+  write('grounded-a/gallery-view-grounded-390.png', 1700)
+  write('grounded-b/gallery-print-light.pdf', 1600)
+  write('grounded-b/forced-colors-dark.png', 1500)
+  write('grounded-b/trace.zip', 5000) // non-matching file must be ignored
+
+  const result = stageEvidenceParts(src, dst, { maxParts: 4, targetBytes: 2000 })
+  assert.equal(result.files, 4)
+  assert.equal(result.totalBytes, 6600)
+  assert.equal(result.parts.length, 4)
+  for (const part of result.parts) {
+    assert.equal(part.files, 1)
+  }
+
+  // Empty source produces zero parts cleanly.
+  const emptySrc = mkdtempSync(join(tmpdir(), 'vector-evidence-empty-'))
+  t.after(() => rmSync(emptySrc, { recursive: true, force: true }))
+  const empty = stageEvidenceParts(emptySrc, dst)
+  assert.deepEqual(empty, { files: 0, totalBytes: 0, parts: [] })
 })

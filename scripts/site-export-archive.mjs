@@ -4,27 +4,35 @@
 // Files in out/ that are byte-identical to git-tracked public/ files (~358 MB
 // of committed audio, WebP, GLB, PNG, and SVG media) are recorded in a
 // rehydrate list and restored via hardlink/copy on unpack from the shard's own
-// checkout. All remaining generated files are split into bounded zstd parts
-// (~30-35 MB each) so both GitHub Actions and Cuttlefish shared artifact
-// storage upload and finalize in seconds. Downstream jobs always verify every
-// restored byte with `site-release.mjs verify-artifact`.
+// checkout. All remaining generated files are balanced by estimated compressed
+// weight into 12 bounded zstd parts (~11-13 MB each) so both GitHub Actions
+// and Cuttlefish shared artifact storage upload and finalize well inside HTTP
+// timeouts. Downstream jobs always verify every restored byte with
+// `site-release.mjs verify-artifact`.
 import { createHash } from 'node:crypto'
 import { execFileSync, spawnSync } from 'node:child_process'
 import {
+  appendFileSync,
   copyFileSync,
   existsSync,
   linkSync,
   mkdirSync,
+  readdirSync,
   readFileSync,
   rmSync,
   statSync,
   writeFileSync,
 } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, extname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-export const PART_NAMES = ['core', 'grounded', 'og-1', 'og-2', 'og-3']
+export const PART_NAMES = Array.from({ length: 12 }, (_, i) => `part-${String(i + 1).padStart(2, '0')}`)
 const REHYDRATE_FILE = '.next/site-export-rehydrate.json'
+const INCOMPRESSIBLE_EXTS = new Set([
+  '.png', '.webp', '.jpg', '.jpeg', '.avif', '.gif', '.woff2',
+  '.m4a', '.mp3', '.mp4', '.webm', '.ogg', '.glb', '.wasm',
+  '.gz', '.br', '.zst', '.zip', '.pdf',
+])
 
 function sha256File(path) {
   return createHash('sha256').update(readFileSync(path)).digest('hex')
@@ -43,11 +51,14 @@ export function trackedPublicPaths(root) {
   return set
 }
 
+function estimatedPackedWeight(relPath, rawBytes) {
+  const ext = extname(relPath).toLowerCase()
+  return INCOMPRESSIBLE_EXTS.has(ext) ? rawBytes : Math.max(64, Math.round(rawBytes * 0.25))
+}
+
 export function classifyExportFiles(root, stampedFiles, trackedPublic = trackedPublicPaths(root)) {
   const rehydrate = []
-  const core = []
-  const grounded = []
-  const og = []
+  const packed = []
 
   for (const rel of Object.keys(stampedFiles).sort()) {
     if (trackedPublic.has(rel)) {
@@ -57,25 +68,24 @@ export function classifyExportFiles(root, stampedFiles, trackedPublic = trackedP
         continue
       }
     }
-    const outPath = `out/${rel}`
-    if (rel === 'opengraph-image.png' || rel.endsWith('/opengraph-image.png')) {
-      og.push(outPath)
-    } else if (rel.startsWith('artwork/grounded/') || rel.startsWith('artwork/grounded-discovery/')) {
-      grounded.push(outPath)
-    } else {
-      core.push(outPath)
-    }
+    const outRel = `out/${rel}`
+    const size = statSync(join(root, outRel)).size
+    packed.push({ path: outRel, weight: estimatedPackedWeight(rel, size) })
   }
 
-  return { rehydrate, core, grounded, og }
+  return { rehydrate, packed }
 }
 
-export function splitBalanced(items, parts) {
-  const buckets = Array.from({ length: parts }, () => [])
-  for (let i = 0; i < items.length; i++) {
-    buckets[i % parts].push(items[i])
+export function splitBalancedWeighted(items, parts) {
+  const buckets = Array.from({ length: parts }, (_, index) => ({ index, weight: 0, files: [] }))
+  const sorted = [...items].sort((a, b) => b.weight - a.weight || a.path.localeCompare(b.path))
+  for (const item of sorted) {
+    buckets.sort((a, b) => a.weight - b.weight || a.index - b.index)
+    buckets[0].files.push(item.path)
+    buckets[0].weight += item.weight
   }
-  return buckets
+  buckets.sort((a, b) => a.index - b.index)
+  return buckets.map((bucket) => bucket.files.sort())
 }
 
 function tarZstdPack(root, fileList, archivePath) {
@@ -88,7 +98,7 @@ function tarZstdPack(root, fileList, archivePath) {
     if (tar.error) throw tar.error
     if (tar.status !== 0) throw new Error(`tar failed for ${archivePath} (exit ${tar.status})`)
 
-    const zstd = spawnSync('zstd', ['-T0', '-3', '-q', '-f', '--rm', tarPath, '-o', archivePath], {
+    const zstd = spawnSync('zstd', ['-T0', '-6', '-q', '-f', '--rm', tarPath, '-o', archivePath], {
       cwd: root,
       stdio: 'inherit',
     })
@@ -121,22 +131,16 @@ function tarZstdUnpack(root, archivePath) {
 export function packSiteExport(root, destDir) {
   const manifestPath = join(root, '.next/site-release.json')
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
-  const { rehydrate, core, grounded, og } = classifyExportFiles(root, manifest.files)
+  const { rehydrate, packed } = classifyExportFiles(root, manifest.files)
 
   mkdirSync(destDir, { recursive: true })
   writeFileSync(join(root, REHYDRATE_FILE), JSON.stringify({ rehydrate }, null, 2) + '\n')
 
   try {
-    const [og1, og2, og3] = splitBalanced(og, 3)
-    const buckets = {
-      core: [...core, 'out/build-info.json', '.next/site-release.json', REHYDRATE_FILE],
-      grounded,
-      'og-1': og1,
-      'og-2': og2,
-      'og-3': og3,
-    }
-    for (const part of PART_NAMES) {
-      tarZstdPack(root, buckets[part], join(destDir, `${part}.tar.zst`))
+    const splits = splitBalancedWeighted(packed, PART_NAMES.length)
+    splits[0] = [...splits[0], 'out/build-info.json', '.next/site-release.json', REHYDRATE_FILE]
+    for (let i = 0; i < PART_NAMES.length; i++) {
+      tarZstdPack(root, splits[i], join(destDir, `${PART_NAMES[i]}.tar.zst`))
     }
   } finally {
     rmSync(join(root, REHYDRATE_FILE), { force: true })
@@ -148,9 +152,7 @@ export function packSiteExport(root, destDir) {
   }
   return {
     rehydratedFromPublic: rehydrate.length,
-    coreFiles: core.length,
-    groundedFiles: grounded.length,
-    ogFiles: og.length,
+    packedFiles: packed.length,
     sizes,
   }
 }
@@ -180,11 +182,97 @@ export function unpackSiteExport(root, srcDir) {
   return { rehydrated: rehydrate.length }
 }
 
+const VECTOR_EVIDENCE_RE = /^(gallery-print-.*\.pdf|forced-colors-.*\.png|gallery-view-.*\.png)$/
+export const MAX_EVIDENCE_PARTS = 6
+
+function collectVectorEvidence(srcDir) {
+  if (!existsSync(srcDir)) return []
+  const matches = []
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name)
+      if (entry.isDirectory()) walk(full)
+      else if (entry.isFile() && VECTOR_EVIDENCE_RE.test(entry.name)) {
+        matches.push({ full, rel: relative(srcDir, full), size: statSync(full).size })
+      }
+    }
+  }
+  walk(srcDir)
+  return matches.sort((a, b) => b.size - a.size || a.rel.localeCompare(b.rel))
+}
+
+/**
+ * Partition vector presentation evidence files into bounded parts so every
+ * artifact upload stays small (~12 MB target) on both GitHub Actions and
+ * Cuttlefish shared artifact storage without dropping any screenshots or PDFs.
+ */
+export function stageEvidenceParts(
+  srcDir,
+  destDir,
+  { maxParts = MAX_EVIDENCE_PARTS, targetBytes = 12 * 1024 * 1024 } = {},
+) {
+  rmSync(destDir, { recursive: true, force: true })
+  const files = collectVectorEvidence(srcDir)
+  if (files.length === 0) return { files: 0, totalBytes: 0, parts: [] }
+
+  const totalBytes = files.reduce((sum, file) => sum + file.size, 0)
+  const partCount = Math.min(maxParts, Math.max(1, Math.ceil(totalBytes / targetBytes)))
+  const buckets = Array.from({ length: partCount }, (_, i) => ({
+    name: `part-${i + 1}`,
+    bytes: 0,
+    files: [],
+  }))
+
+  for (const file of files) {
+    buckets.sort((a, b) => a.bytes - b.bytes || a.name.localeCompare(b.name))
+    buckets[0].files.push(file)
+    buckets[0].bytes += file.size
+  }
+
+  const parts = buckets
+    .filter((bucket) => bucket.files.length > 0)
+    .sort((a, b) => a.name.localeCompare(b.name))
+
+  for (const part of parts) {
+    for (const file of part.files) {
+      const dst = join(destDir, part.name, file.rel)
+      mkdirSync(dirname(dst), { recursive: true })
+      try {
+        linkSync(file.full, dst)
+      } catch {
+        copyFileSync(file.full, dst)
+      }
+    }
+  }
+
+  return {
+    files: files.length,
+    totalBytes,
+    parts: parts.map((part) => ({ name: part.name, files: part.files.length, bytes: part.bytes })),
+  }
+}
+
 function main() {
-  const [command, dir] = process.argv.slice(2)
+  const [command, dir, destDir] = process.argv.slice(2)
   const root = process.cwd()
+  if (command === 'stage-evidence') {
+    if (!dir || !destDir) {
+      throw new Error('Usage: site-export-archive.mjs stage-evidence <src-dir> <dest-dir>')
+    }
+    const result = stageEvidenceParts(resolve(dir), resolve(destDir))
+    if (process.env.GITHUB_OUTPUT) {
+      const lines = []
+      const active = new Set(result.parts.map((part) => part.name))
+      for (let i = 1; i <= MAX_EVIDENCE_PARTS; i++) {
+        lines.push(`part_${i}=${active.has(`part-${i}`) ? 'true' : 'false'}`)
+      }
+      appendFileSync(process.env.GITHUB_OUTPUT, lines.join('\n') + '\n')
+    }
+    process.stdout.write(JSON.stringify(result, null, 2) + '\n')
+    return
+  }
   if (!dir || (command !== 'pack' && command !== 'unpack')) {
-    throw new Error('Usage: site-export-archive.mjs <pack|unpack> <directory>')
+    throw new Error('Usage: site-export-archive.mjs <pack|unpack|stage-evidence> <directory> [dest-dir]')
   }
   const result = command === 'pack' ? packSiteExport(root, resolve(dir)) : unpackSiteExport(root, resolve(dir))
   process.stdout.write(JSON.stringify(result, null, 2) + '\n')

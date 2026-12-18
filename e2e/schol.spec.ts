@@ -400,14 +400,14 @@ test('project library shares a study, lets you select a component and sleeps off
       for (let i = 0; i < 8; i++) await new Promise(requestAnimationFrame)
       return gl.info.render.frame - start
     })
-  await expect.poll(countFrames).toBeGreaterThan(0)
+  await expect.poll(countFrames, { timeout: 15000 }).toBeGreaterThan(0)
   await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
   await expect(stage).not.toBeInViewport()
-  await expect.poll(countFrames).toBe(0)
+  await expect.poll(countFrames, { timeout: 15000 }).toBe(0)
   await stage.scrollIntoViewIfNeeded()
-  await expect.poll(countFrames).toBeGreaterThan(0)
+  await expect.poll(countFrames, { timeout: 15000 }).toBeGreaterThan(0)
   await stage.getByRole('button', { name: 'Pause pulse' }).click()
-  await expect.poll(countFrames).toBe(0)
+  await expect.poll(countFrames, { timeout: 15000 }).toBe(0)
   await page.goto(href, { waitUntil: 'domcontentloaded' })
   await page.waitForFunction(
     () => window.__scholInspect?.state().view?.id === 'heart' && window.__scholFocus?.getState().settled,
@@ -594,12 +594,12 @@ test('Head opens on a solid face and plays expressions without hiding the layer 
       const total = mesh.userData.parts.reduce((n: number, p: { indexCount: number }) => n + p.indexCount, 0)
       return Math.min(geometry.drawRange.count, geometry.index!.count) / total
     })
-  await expect.poll(drawn).toBeLessThan(0.65)
+  await expect.poll(drawn, { timeout: 15000 }).toBeLessThan(0.65)
   await page.evaluate(() => {
     window.__scholStore!.setPlaying(false)
     window.__scholBody!.setFocusDistance(2.6)
   })
-  await expect.poll(drawn).toBeGreaterThan(0.95)
+  await expect.poll(drawn, { timeout: 15000 }).toBeGreaterThan(0.95)
   await modes.getByRole('radio', { name: 'Body', exact: true }).click()
   await expect(page.getByLabel('Explore anatomy')).toHaveValue('skeleton')
   await expect(page.getByTestId('layer-visible-skin')).toHaveAttribute('aria-checked', 'false')

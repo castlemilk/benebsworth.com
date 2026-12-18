@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { readFileSync } from 'node:fs'
+import { ensurePlayableAudio } from './audio-codec'
 
 const cache = '/study/vol3/05-kv-cache/'
 const fabrics = '/study/vol2/03-network-fabrics/'
@@ -88,6 +89,7 @@ test.describe('static figures', () => {
 test('the torus still appears when the narration reaches the cut', async ({ page }) => {
   const transcript = JSON.parse(readFileSync('study/mlsys/vol2/03-network-fabrics/transcript.json', 'utf8'))
   const cue = transcript.segments.find((segment: { visual?: { src: string } }) => segment.visual?.src.endsWith('/torus-bisection.svg'))
+  await ensurePlayableAudio(page)
   await page.goto(fabrics)
   const player = page.locator('.audio-overview')
   await player.getByRole('button', { name: 'Show transcript' }).click()

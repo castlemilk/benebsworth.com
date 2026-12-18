@@ -1,10 +1,13 @@
 import { expect, test } from '@playwright/test'
+import { waitForSettled } from './settled'
 
 const article = '/blog/flamechart-driven-micropod-optimizations/'
 for (const width of [390, 1280]) {
   test(`side navigation follows authored sections and preserves focus at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 830 })
-    await page.goto(article)
+    await page.goto(article, { waitUntil: 'networkidle' })
+    await waitForSettled(page)
+    await expect(page.getByText('Interactive FlameChart: Live guest runner Go pprof CPU capture (4.66 s)')).toBeVisible()
     const trigger = page.getByRole('button', { name: 'Browse sections' })
     const panel = page.getByRole('navigation', { name: 'Article sections' })
     await trigger.press('Enter')
@@ -28,7 +31,8 @@ for (const width of [390, 1280]) {
 }
 
 test('dragging the section track scrolls without opening the index or changing history', async ({ page }) => {
-  await page.goto(article)
+  await page.goto(article, { waitUntil: 'networkidle' })
+  await waitForSettled(page)
   const handle = page.getByRole('button', { name: 'Browse sections' })
   await expect(handle).toBeVisible()
   const rect = (await handle.boundingBox())!

@@ -10,17 +10,17 @@ permissions:
 concurrency:
   group: site-checks-${{ github.ref }}
   cancel-in-progress: true
+env:
+  CI: 'true'
+  NEXT_TELEMETRY_DISABLED: '1'
+  EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  PROSE_BASE: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
+  E2E_PORT: '4339'
+
 jobs:
-  check:
+  build:
     runs-on: ubuntu-24.04
-    # Schol runs the full WebGL suite on the Linux CPU renderer, one worker at a time.
-    timeout-minutes: 150
-    env:
-      CI: 'true'
-      NEXT_TELEMETRY_DISABLED: '1'
-      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-      PROSE_BASE: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
-      E2E_PORT: '4339'
+    timeout-minutes: 25
     steps:
       - name: Require the PR diff context
         env:
@@ -43,34 +43,175 @@ jobs:
         with:
           version: '3.x'
       - run: npm ci --no-audit --no-fund
-      - run: node_modules/.bin/playwright install --with-deps chromium
+      - name: Cache verified grounded artwork
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/artwork/grounded
+            public/artwork/grounded-discovery
+          key: grounded-${{ runner.os }}-${{ hashFiles('assets/grounded/**', 'scripts/prepare-grounded-artwork.mjs', 'scripts/prepare-grounded-discovery.mts') }}
+      - run: task remote:build
+      - name: Pack stamped export for browser shards
+        run: tar -cf - out .next/site-release.json | zstd -T0 -1 -o /tmp/site-export.tar.zst
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-export-${{ github.run_id }}
+          path: /tmp/site-export.tar.zst
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: go-task/setup-task@v1
+        with:
+          version: '3.x'
+      - run: npm ci --no-audit --no-fund
       - name: Hike photo annotator tests
         run: task test:annotate
-      - run: task remote:check
+      - run: task remote:lint
+
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: go-task/setup-task@v1
+        with:
+          version: '3.x'
+      - run: npm ci --no-audit --no-fund
+      - name: Cache verified grounded artwork
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/artwork/grounded
+            public/artwork/grounded-discovery
+          key: grounded-${{ runner.os }}-${{ hashFiles('assets/grounded/**', 'scripts/prepare-grounded-artwork.mjs', 'scripts/prepare-grounded-discovery.mts') }}
+      - run: task remote:unit -- --shard=${{ matrix.shard }}/4
+
+  e2e:
+    needs: [build]
+    runs-on: ubuntu-24.04
+    # Each shard runs --workers=1 on Linux SwiftShader across a balanced slice of the suite.
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { group: schol-core, shard: 1, total: 5 }
+          - { group: schol-core, shard: 2, total: 5 }
+          - { group: schol-core, shard: 3, total: 5 }
+          - { group: schol-core, shard: 4, total: 5 }
+          - { group: schol-core, shard: 5, total: 5 }
+          - { group: schol-layers, shard: 1, total: 3 }
+          - { group: schol-layers, shard: 2, total: 3 }
+          - { group: schol-layers, shard: 3, total: 3 }
+          - { group: schol-other, shard: 1, total: 4 }
+          - { group: schol-other, shard: 2, total: 4 }
+          - { group: schol-other, shard: 3, total: 4 }
+          - { group: schol-other, shard: 4, total: 4 }
+          - { group: site, shard: 1, total: 4 }
+          - { group: site, shard: 2, total: 4 }
+          - { group: site, shard: 3, total: 4 }
+          - { group: site, shard: 4, total: 4 }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: go-task/setup-task@v1
+        with:
+          version: '3.x'
+      - run: npm ci --no-audit --no-fund
+      - name: Cache Playwright Chromium
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Install Playwright Chromium
+        run: |
+          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" = "true" ]; then
+            node_modules/.bin/playwright install-deps chromium
+          else
+            node_modules/.bin/playwright install --with-deps chromium
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-${{ github.run_id }}
+          path: /tmp/site-export
+      - name: Unpack and verify stamped export
+        run: |
+          zstd -dc /tmp/site-export/site-export.tar.zst | tar -xf -
+          rm -rf /tmp/site-export
+          node scripts/site-release.mjs verify-artifact "$EXPECTED_SHA"
+      - name: Run Playwright shard (${{ matrix.group }} ${{ matrix.shard }}/${{ matrix.total }})
+        run: task remote:e2e -- ${{ matrix.group }} ${{ matrix.shard }} ${{ matrix.total }}
       - name: Keep browser evidence when checks fail
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: e2e-failures-${{ github.run_id }}-${{ github.run_attempt }}
+          name: e2e-failures-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.group }}-${{ matrix.shard }}
           path: test-results/
           retention-days: 7
           if-no-files-found: ignore
       - name: Keep vector print and forced-color evidence
-        if: always()
+        if: ${{ !cancelled() && matrix.group == 'site' }}
         uses: actions/upload-artifact@v4
         with:
-          name: vector-presentation-${{ github.event.pull_request.head.sha || github.sha }}
+          name: vector-presentation-${{ github.event.pull_request.head.sha || github.sha }}-shard-${{ matrix.shard }}
           path: |
             test-results/**/gallery-print-*.pdf
             test-results/**/forced-colors-*.png
             test-results/**/gallery-view-*.png
           retention-days: 7
           if-no-files-found: ignore
+
+  check:
+    needs: [build, lint, unit, e2e]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-${{ github.run_id }}
+          path: /tmp/site-export
       # upload-artifact rejects paths containing ':' and other characters that
       # are legal in exported routes (e.g. OpenRouter model ids ending ':free'),
       # so ship the export as one tarball instead of a file tree.
       - name: Pack the reviewed export
-        run: tar -czf site-review.tar.gz out .next/site-release.json
+        run: |
+          mkdir -p /tmp/review
+          zstd -dc /tmp/site-export/site-export.tar.zst | tar -xf - -C /tmp/review
+          tar -czf site-review.tar.gz -C /tmp/review out .next/site-release.json
       - uses: actions/upload-artifact@v4
         with:
           name: site-review-${{ github.event.pull_request.head.sha || github.sha }}

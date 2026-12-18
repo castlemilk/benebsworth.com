@@ -25,16 +25,22 @@ permissions:
 concurrency:
   group: benebsworth-production
   cancel-in-progress: false
+env:
+  CI: 'true'
+  NEXT_TELEMETRY_DISABLED: '1'
+  EXPECTED_SHA: ${{ inputs.expected_sha }}
+  ARTICLE_PATH: ${{ inputs.article_path }}
+  PUBLISH_CONFIRMATION: ${{ inputs.confirmation }}
+  PROSE_BASE: ${{ inputs.reviewed_base_sha }}
+  E2E_PORT: '4339'
+
 jobs:
-  publish:
+  build:
     if: github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch'
     environment: Production
     runs-on: ubuntu-24.04
-    # Schol runs the full WebGL suite on the Linux CPU renderer, one worker at a time.
-    timeout-minutes: 155
+    timeout-minutes: 25
     env:
-      CI: 'true'
-      NEXT_TELEMETRY_DISABLED: '1'
       NEXT_PUBLIC_GA_MEASUREMENT_ID: ${{ vars.NEXT_PUBLIC_GA_MEASUREMENT_ID }}
       # Public client config baked into the JS bundle. Without these, hike
       # galleries and trail photos never load and /admin reports unconfigured
@@ -42,11 +48,6 @@ jobs:
       NEXT_PUBLIC_HIKE_BUCKET: ${{ vars.NEXT_PUBLIC_HIKE_BUCKET }}
       NEXT_PUBLIC_HIKE_PUBLIC_BASE: ${{ vars.NEXT_PUBLIC_HIKE_PUBLIC_BASE }}
       NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${{ vars.NEXT_PUBLIC_GOOGLE_CLIENT_ID }}
-      EXPECTED_SHA: ${{ inputs.expected_sha }}
-      ARTICLE_PATH: ${{ inputs.article_path }}
-      PUBLISH_CONFIRMATION: ${{ inputs.confirmation }}
-      PROSE_BASE: ${{ inputs.reviewed_base_sha }}
-      E2E_PORT: '4339'
     steps:
       - name: Validate explicit release request
         env:
@@ -76,8 +77,14 @@ jobs:
         with:
           version: '3.x'
       - run: npm ci --no-audit --no-fund
-      - run: node_modules/.bin/playwright install --with-deps chromium
-      - run: task remote:check
+      - name: Cache verified grounded artwork
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/artwork/grounded
+            public/artwork/grounded-discovery
+          key: grounded-${{ runner.os }}-${{ hashFiles('assets/grounded/**', 'scripts/prepare-grounded-artwork.mjs', 'scripts/prepare-grounded-discovery.mts') }}
+      - run: task remote:build
       - name: Confirm the export carries its public client config
         run: |
           # Client components read these at build time; an unset value builds
@@ -86,6 +93,164 @@ jobs:
             grep -rqF -- "$value" out/_next/static || { echo "::error::a NEXT_PUBLIC value is missing from the built JS"; exit 1; }
           done
           grep -rqF --include='*.html' -- "$NEXT_PUBLIC_GA_MEASUREMENT_ID" out || grep -rqF -- "$NEXT_PUBLIC_GA_MEASUREMENT_ID" out/_next/static
+      - name: Pack stamped export for browser shards and upload
+        run: tar -cf - out .next/site-release.json | zstd -T0 -1 -o /tmp/site-export.tar.zst
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-export-${{ github.run_id }}
+          path: /tmp/site-export.tar.zst
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+
+  lint:
+    if: github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the reviewed diff baseline
+        run: git merge-base --is-ancestor "$PROSE_BASE" "$EXPECTED_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: go-task/setup-task@v1
+        with:
+          version: '3.x'
+      - run: npm ci --no-audit --no-fund
+      - run: task remote:lint
+
+  unit:
+    if: github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: go-task/setup-task@v1
+        with:
+          version: '3.x'
+      - run: npm ci --no-audit --no-fund
+      - name: Cache verified grounded artwork
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/artwork/grounded
+            public/artwork/grounded-discovery
+          key: grounded-${{ runner.os }}-${{ hashFiles('assets/grounded/**', 'scripts/prepare-grounded-artwork.mjs', 'scripts/prepare-grounded-discovery.mts') }}
+      - run: task remote:unit -- --shard=${{ matrix.shard }}/4
+
+  e2e:
+    if: github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch'
+    needs: [build]
+    runs-on: ubuntu-24.04
+    # Each shard runs --workers=1 on Linux SwiftShader across a balanced slice of the suite.
+    timeout-minutes: 35
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { group: schol-core, shard: 1, total: 5 }
+          - { group: schol-core, shard: 2, total: 5 }
+          - { group: schol-core, shard: 3, total: 5 }
+          - { group: schol-core, shard: 4, total: 5 }
+          - { group: schol-core, shard: 5, total: 5 }
+          - { group: schol-layers, shard: 1, total: 3 }
+          - { group: schol-layers, shard: 2, total: 3 }
+          - { group: schol-layers, shard: 3, total: 3 }
+          - { group: schol-other, shard: 1, total: 4 }
+          - { group: schol-other, shard: 2, total: 4 }
+          - { group: schol-other, shard: 3, total: 4 }
+          - { group: schol-other, shard: 4, total: 4 }
+          - { group: site, shard: 1, total: 4 }
+          - { group: site, shard: 2, total: 4 }
+          - { group: site, shard: 3, total: 4 }
+          - { group: site, shard: 4, total: 4 }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: go-task/setup-task@v1
+        with:
+          version: '3.x'
+      - run: npm ci --no-audit --no-fund
+      - name: Cache Playwright Chromium
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Install Playwright Chromium
+        run: |
+          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" = "true" ]; then
+            node_modules/.bin/playwright install-deps chromium
+          else
+            node_modules/.bin/playwright install --with-deps chromium
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-${{ github.run_id }}
+          path: /tmp/site-export
+      - name: Unpack and verify stamped export
+        run: |
+          zstd -dc /tmp/site-export/site-export.tar.zst | tar -xf -
+          rm -rf /tmp/site-export
+          node scripts/site-release.mjs verify-artifact "$EXPECTED_SHA"
+      - name: Run Playwright shard (${{ matrix.group }} ${{ matrix.shard }}/${{ matrix.total }})
+        run: task remote:e2e -- ${{ matrix.group }} ${{ matrix.shard }} ${{ matrix.total }}
+
+  publish:
+    if: github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch'
+    needs: [build, lint, unit, e2e]
+    environment: Production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: ${{ vars.NEXT_PUBLIC_GA_MEASUREMENT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: go-task/setup-task@v1
+        with:
+          version: '3.x'
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-${{ github.run_id }}
+          path: /tmp/site-export
+      - name: Unpack validated export
+        run: |
+          zstd -dc /tmp/site-export/site-export.tar.zst | tar -xf -
+          rm -rf /tmp/site-export
       - name: Publish the checked export and verify production bytes
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

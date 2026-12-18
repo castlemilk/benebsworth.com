@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { getPublishedPosts, type BlogPostSummary } from '@/lib/content'
+import { topicKeyFor } from '@/lib/topics'
 import { SiteNav } from '@/components/site/site-nav'
 import { SiteFooter } from '@/components/site/site-footer'
 import { Breadcrumb } from '@/components/site/breadcrumb'
@@ -26,15 +27,18 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   const posts = getPublishedPosts()
 
-  const postSummaries: BlogPostSummary[] = posts.map((p) => ({
+  const postSummaries: BlogPostSummary[] = posts.map((p, index) => ({
     slug: p.slug,
     title: p.title,
     date: p.date,
     description: p.description,
     tags: p.tags,
-    heroImage: p.heroImage,
+    // Non-featured cards render the compact thumbnail; only the lead card (index 0)
+    // or posts without a generated thumbnail read heroImage.
+    heroImage: index === 0 || !p.thumbnail ? p.heroImage : '',
     thumbnail: p.thumbnail,
     readingTime: p.readingTime,
+    topicKey: topicKeyFor(p),
   }))
 
   const ld = [
@@ -53,14 +57,10 @@ export default function BlogPage() {
   return (
     <>
       <JsonLd data={ld} />
-      {postSummaries[0]?.heroImage && (
-        <link rel="preload" as="image" href={postSummaries[0].heroImage} fetchPriority="high" />
-      )}
       <SiteNav />
+      <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Blog' }]} />
 
       <main id="main-content" className="folio-archive mx-auto w-full max-w-6xl px-4 pb-20 sm:px-8">
-        <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Blog' }]} />
-
         <FolioArchiveHeading />
 
         <BlogContent posts={postSummaries} />

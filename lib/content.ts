@@ -2,8 +2,10 @@ import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
 import type { BlogPost, Project } from '@/lib/gen/content'
+import type { TopicKey } from '@/lib/topic-catalog'
 
 const BLOG_DIR = path.join(process.cwd(), 'content/blog')
+const BLOG_THUMBS_DIR = path.join(process.cwd(), 'public/blog-thumbs')
 const PROJECT_DIR = path.join(process.cwd(), 'content/projects')
 
 function require_(cond: unknown, msg: string): asserts cond {
@@ -26,7 +28,9 @@ export type LoadedPost = BlogPost & {
 }
 
 /** Minimal post shape for list/feed views — excludes the heavy `body` MDX source. */
-export type BlogPostSummary = Pick<LoadedPost, 'slug' | 'title' | 'date' | 'description' | 'tags' | 'heroImage' | 'thumbnail' | 'readingTime'>
+export type BlogPostSummary = Pick<LoadedPost, 'slug' | 'title' | 'date' | 'description' | 'tags' | 'heroImage' | 'thumbnail' | 'readingTime'> & {
+  topicKey?: TopicKey
+}
 
 /**
  * Word count over the rendered prose only — strip fenced code, JSX/component
@@ -76,6 +80,9 @@ export function getAllPosts(): LoadedPost[] {
     require_(data.title, `${slug}: missing title`)
     require_(data.date, `${slug}: missing date`)
     const { wordCount, readingTime } = readingStats(content)
+    const generatedThumb = !data.thumbnail && fs.existsSync(path.join(BLOG_THUMBS_DIR, `${slug}-400.webp`))
+      ? `/blog-thumbs/${slug}-400.webp`
+      : undefined
     posts.push({
       slug,
       title: String(data.title),
@@ -87,7 +94,7 @@ export function getAllPosts(): LoadedPost[] {
       tags: (data.tags ?? (typeof data.labels === 'string'
         ? data.labels.split(',').map((t) => t.trim()).filter(Boolean)
         : data.labels) ?? []) as string[],
-      thumbnail: data.thumbnail ? String(data.thumbnail) : undefined,
+      thumbnail: data.thumbnail ? String(data.thumbnail) : generatedThumb,
       heroImage: String(data.heroImage ?? data.hero_image ?? ''),
       // Optional freshness signal. When a post is materially revised, set
       // `dateModified` in frontmatter; otherwise JSON-LD/OG fall back to `date`.

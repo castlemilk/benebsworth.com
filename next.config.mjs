@@ -24,6 +24,7 @@ const nextConfig = {
 
   experimental: {
     optimizePackageImports: ['lucide-react'],
+    cssChunking: { type: 'graph', requestCost: 30000, weightDistribution: 0.35 },
     // Persistent Turbopack compile cache across builds — the dominant build
     // cost is compilation, and most modules don't change between builds.
     turbopackFileSystemCacheForBuild: true,

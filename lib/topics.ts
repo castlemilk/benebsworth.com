@@ -1,71 +1,11 @@
 import type { LoadedPost } from '@/lib/content'
+import { TOPIC, topicKeyFromTags, type Topic, type TopicKey } from './topic-catalog'
 
-/**
- * Topic system for the blog. Each post resolves to a single *topic marker* —
- * a small refined glyph + label + accent — that color-codes the post by subject.
- *
- * Accents map to MEANING (per .impeccable.md), not decoration:
- *   - teal   (#00e0b8) — kubernetes / platform / cloud-native tooling (the bulk)
- *   - purple (#7c5cff) — istio / service mesh
- *   - orange (#ff7a59) — GCP, algorithms & personal / general posts
- *
- * Icons reuse the ORIGINAL site assets, copied (lowercased) into /public/topics/.
- * A topic icon is a *category* marker (e.g. kubernetes is shared by several
- * posts), not a per-post identity — so the treatment in the UI stays light.
- */
-export type Topic = {
-  /** absolute path to the topic icon under /public/topics (lowercase, static-export safe) */
-  icon: string
-  /** Custom monochrome symbols inherit theme ink; brands retain image rendering. */
-  renderMode?: 'mask'
-  /** short human label shown beside the glyph */
-  label: string
-  /** brand accent hex keyed to the topic's meaning */
-  accent: string
-}
+export { TOPIC, type Topic, type TopicKey }
 
-const ACCENT = {
-  teal: '#00e0b8',
-  purple: '#7c5cff',
-  orange: '#ff7a59',
-  // Science-desk accents (the deep-dive essays): distinct, mid-luminance hues
-  // that read on both light and dark backgrounds.
-  blue: '#4c9be8', // mathematics
-  violet: '#b16cea', // physics
-  green: '#34d399', // software / computer science
-  amber: '#f5a623', // electrical engineering / signals
-  indigo: '#6366f1', // cosmology / astrophysics
-  rose: '#f472b6', // chemistry
-  lime: '#a3e635', // life sciences
-  sky: '#38bdf8', // earth & space science
-  hiking: '#5b9e6f', // trail guides / the hiking desk
-} as const
-
-const TOPIC = {
-  kubernetes: { icon: '/topics/kubernetes.png', label: 'Kubernetes', accent: ACCENT.teal },
-  istio: { icon: '/topics/istio.png', label: 'Service Mesh', accent: ACCENT.purple },
-  tekton: { icon: '/topics/tekton.png', label: 'CI/CD · Tekton', accent: ACCENT.teal },
-  kustomize: { icon: '/topics/kustomize.png', label: 'Config · Kustomize', accent: ACCENT.teal },
-  minikube: { icon: '/topics/minikube.png', label: 'Local Dev', accent: ACCENT.teal },
-  gcp: { icon: '/topics/gcp.png', label: 'Google Cloud', accent: ACCENT.orange },
-  react: { icon: '/topics/react.png', label: 'React', accent: ACCENT.teal },
-  algorithms: { icon: '/topics/custom-v6/algorithms.svg', renderMode: 'mask', label: 'Algorithms', accent: ACCENT.orange },
-  general: { icon: '/topics/technology.png', label: 'Field Notes', accent: ACCENT.orange },
-  technology: { icon: '/topics/technology.png', label: 'Engineering', accent: ACCENT.teal },
-  ai: { icon: '/topics/custom-v6/ai.svg', renderMode: 'mask', label: 'AI', accent: ACCENT.purple },
-  // Science desks
-  maths: { icon: '/topics/technology.png', label: 'Mathematics', accent: ACCENT.blue },
-  physics: { icon: '/topics/custom-v6/physics.svg', renderMode: 'mask', label: 'Physics', accent: ACCENT.violet },
-  software: { icon: '/topics/custom-v6/software.svg', renderMode: 'mask', label: 'Software', accent: ACCENT.green },
-  ee: { icon: '/topics/custom-v6/ee.svg', renderMode: 'mask', label: 'Electrical Eng', accent: ACCENT.amber },
-  cosmology: { icon: '/topics/custom-v6/cosmology.svg', renderMode: 'mask', label: 'Cosmology', accent: ACCENT.indigo },
-  chemistry: { icon: '/topics/technology.png', label: 'Chemistry', accent: ACCENT.rose },
-  biology: { icon: '/topics/technology.png', label: 'Life Sciences', accent: ACCENT.lime },
-  earth: { icon: '/topics/technology.png', label: 'Earth & Space', accent: ACCENT.sky },
-  hiking: { icon: '/topics/technology.png', label: 'Hiking', accent: ACCENT.hiking },
-} satisfies Record<string, Topic>
-
-export { TOPIC }
+const TOPIC_KEY_BY_REF = new Map<Topic, TopicKey>(
+  (Object.entries(TOPIC) as Array<[TopicKey, Topic]>).map(([key, topic]) => [topic, key]),
+)
 
 /** Explicit, hand-curated per-slug overrides — the source of truth. */
 const BY_SLUG: Record<string, Topic> = {
@@ -278,39 +218,14 @@ const BY_SLUG: Record<string, Topic> = {
   'finding-an-8x-disk-stall-inside-my-own-hypervisor': TOPIC.software,
 }
 
-/**
- * Tag-priority fallback so posts added in future resolve sensibly without an
- * explicit slug entry. Ordered most → least specific; first match wins.
- */
-const TAG_RULES: Array<{ match: string[]; topic: Topic }> = [
-  { match: ['istio', 'service mesh', 'envoy'], topic: TOPIC.istio },
-  { match: ['tekton'], topic: TOPIC.tekton },
-  { match: ['kustomize'], topic: TOPIC.kustomize },
-  { match: ['minikube'], topic: TOPIC.minikube },
-  { match: ['react'], topic: TOPIC.react },
-  { match: ['algorithms'], topic: TOPIC.algorithms },
-  { match: ['gcp'], topic: TOPIC.gcp },
-  { match: ['kubernetes', 'containers', 'ci/cd', 'knative', 'skaffold'], topic: TOPIC.kubernetes },
-  { match: ['cosmology', 'astrophysics', 'black hole', 'cosmic', 'relativity', 'spacetime'], topic: TOPIC.cosmology },
-  { match: ['chemistry', 'biochemistry', 'molecules'], topic: TOPIC.chemistry },
-  { match: ['biology', 'life sciences', 'epidemiology', 'ecology', 'evolution'], topic: TOPIC.biology },
-  { match: ['earth science', 'geoscience', 'geophysics', 'climate', 'oceanography', 'meteorology', 'planetary science', 'orbital mechanics'], topic: TOPIC.earth },
-  { match: ['hiking', 'trail-guide', 'trek', 'trekking'], topic: TOPIC.hiking },
-  { match: ['ai', 'artificial intelligence', 'machine-learning', 'machine learning', 'deep-learning', 'deep learning', 'llm'], topic: TOPIC.ai },
-  { match: ['electrical engineering', 'electronics', 'circuits', 'dsp', 'signal processing'], topic: TOPIC.ee },
-  { match: ['physics', 'quantum', 'mechanics'], topic: TOPIC.physics },
-  { match: ['software', 'programming', 'python', 'go', 'nodejs'], topic: TOPIC.software },
-  { match: ['personal', 'general'], topic: TOPIC.general },
-]
+/** Resolve a post → its topic key. Slug overrides win; else tag rules; else generic. */
+export function topicKeyFor(post: Pick<LoadedPost, 'slug' | 'tags'>): TopicKey {
+  const explicit = BY_SLUG[post.slug]
+  if (explicit) return TOPIC_KEY_BY_REF.get(explicit) ?? 'technology'
+  return topicKeyFromTags(post.tags)
+}
 
 /** Resolve a post → its topic marker. Slug overrides win; else tag rules; else generic. */
 export function topicFor(post: Pick<LoadedPost, 'slug' | 'tags'>): Topic {
-  const explicit = BY_SLUG[post.slug]
-  if (explicit) return explicit
-
-  const tags = (post.tags ?? []).map((t) => t.toLowerCase().trim())
-  for (const rule of TAG_RULES) {
-    if (rule.match.some((m) => tags.includes(m))) return rule.topic
-  }
-  return TOPIC.technology
+  return TOPIC[topicKeyFor(post)]
 }

@@ -14,7 +14,7 @@ export function AuthorBio() {
         electronics, signal processing and the physics underneath — usually with
         something interactive to poke at.
       </p>
-      <Link href="/about/" className="folio-author-link">More about Ben<span aria-hidden>→</span></Link>
+      <Link href="/about/" prefetch={false} className="folio-author-link">More about Ben<span aria-hidden>→</span></Link>
     </div>
   </aside>
 }

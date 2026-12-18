@@ -62,6 +62,8 @@ tasks:
       - exclude: public/lab-data/**/*
       - exclude: public/artwork/grounded/**/*
       - exclude: public/artwork/grounded-discovery/**/*
+      - exclude: public/blog-thumbs/**/*
+      - exclude: public/lab-thumbs/**/*
       - next.config.mjs
       - postcss.config.mjs
       - tsconfig.json
@@ -77,6 +79,7 @@ tasks:
       - scripts/prepare-grounded-discovery.mts
       - scripts/prepare-grounded-artwork.mjs
       - scripts/import-grounded-artwork.mjs
+      - scripts/gen-blog-thumbs.mjs
     generates:
       - '{{.OUT_DIR}}/index.html'
       - '{{.OUT_DIR}}/pagefind/pagefind.js'
@@ -84,6 +87,7 @@ tasks:
     method: checksum
     cmds:
       - task: gen:grounded
+      - task: gen:blog-thumbs
       - task: gen:md
       - task: gen:study-md
       - task: gen:outputs
@@ -115,6 +119,7 @@ tasks:
       # and accept a cold ~5 minute compile.
       - rm -rf {{.OUT_DIR}}
       - task: gen:grounded
+      - task: gen:blog-thumbs
       - task: gen:md
       - task: gen:study-md
       - task: gen:outputs
@@ -161,6 +166,11 @@ tasks:
     cmds:
       - node scripts/prepare-grounded-artwork.mjs
       - node --import tsx scripts/prepare-grounded-discovery.mts
+
+  gen:blog-thumbs:
+    desc: Generate compact responsive WebP card thumbnails for published blog posts
+    cmds:
+      - node scripts/gen-blog-thumbs.mjs
 
   gen:md:
     desc: Generate LLM-friendly .md siblings for every published blog post

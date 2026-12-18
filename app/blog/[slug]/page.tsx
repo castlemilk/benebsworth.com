@@ -1,4 +1,4 @@
-import { HikeCover } from '@/components/hiking/hike-cover'
+import { LazyHikeCover } from '@/components/hiking/lazy-hike-cover'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -14,7 +14,7 @@ import { SiteFooter } from '@/components/site/site-footer'
 import { Breadcrumb } from '@/components/site/breadcrumb'
 import { TableOfContents } from '@/components/blog/table-of-contents'
 import { RelatedLabs } from '@/components/blog/related-labs'
-import { BlogGallery } from '@/components/blog/blog-gallery'
+import { LazyBlogGallery } from '@/components/blog/lazy-blog-gallery'
 import { RelatedPosts } from '@/components/blog/related-posts'
 import { ArticleReadingFlow } from '@/components/blog/article-reading-flow'
 import { AuthorBio } from '@/components/blog/author-bio'
@@ -129,8 +129,15 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     { name: 'Blog', url: `${SITE_URL}/blog/` },
     { name: p.title, url },
   ])
+  const hasHeadings = /^#{2,3}\s+/m.test(p.body.replace(/```[\s\S]*?```/g, ''))
   return (
     <>
+      {relatedHike && (
+        <>
+          <link rel="preconnect" href="https://storage.googleapis.com" />
+          <link rel="dns-prefetch" href="https://storage.googleapis.com" />
+        </>
+      )}
       <JsonLd data={[blogPostingLd, breadcrumb]} />
       <SiteNav />
       <ArticleScroller />
@@ -168,7 +175,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               }}
             >
               <div className="flex min-w-0 items-center gap-3">
-                <div className="w-24 shrink-0 sm:w-32"><HikeCover hike={relatedHike} compact /></div>
+                <div className="w-24 shrink-0 sm:w-32"><LazyHikeCover hike={relatedHike} compact /></div>
                 <span>
                   <span className="block font-sans text-xs text-muted">Hiking · route overview</span>
                   <span className="block font-display text-sm font-semibold text-fg">{relatedHike.name} — map, stats & gallery</span>
@@ -177,13 +184,13 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               <span className="shrink-0 font-mono text-sm transition-transform group-hover:translate-x-0.5" style={{ color: relatedHike.accent || topic.accent }}>→</span>
             </Link>
           )}
-          <ArticleReadingFlow takeaways={p.takeaways} accent={topic.accent}>
+          <ArticleReadingFlow takeaways={p.takeaways} accent={topic.accent} hasHeadings={hasHeadings}>
             <MdxContent source={p.body} slug={p.slug} />
           </ArticleReadingFlow>
         </div>
           {/* Live photo gallery managed in /admin (renders nothing until photos
               are assigned to this post). */}
-          <BlogGallery slug={slug} />
+          <LazyBlogGallery slug={slug} />
           {/* "Try it in the lab" footer. Uses the post's tags to find
               matching lab effects, with a daily-rotating random fallback
               when no overlap exists. */}

@@ -63,9 +63,8 @@ export default function LabPage() {
         ]}
       />
       <SiteNav />
+      <Breadcrumb className="mb-8" items={[{ label: 'Home', href: '/' }, { label: 'Lab' }]} />
       <main id="main-content" className="mx-auto w-full max-w-6xl lab-notebook px-6 pb-20 sm:px-8">
-        <Breadcrumb className="mb-8" items={[{ label: 'Home', href: '/' }, { label: 'Lab' }]} />
-
         <LabNotebookHeader />
         <div id="experiment-index" className="scroll-mt-24" />
 

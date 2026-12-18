@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useId, type ReactNode } from 'react'
 import { ActionMenu } from '@/components/gamma/ActionMenu'
+import '@/components/gamma/action-menu.css'
 
 export interface EquationSymbolRow {
   /** TeX source for the glyph, rendered through KaTeX. */

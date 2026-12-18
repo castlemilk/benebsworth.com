@@ -7,7 +7,7 @@
 .study-quiz-progress-actions{align-items:center;white-space:nowrap}
 .study-quiz-track{height:3px;background:var(--quiz-line);margin-top:1rem;overflow:hidden}
 .study-quiz-track span{display:block;height:100%;background:var(--quiz-accent);transform-origin:left;transition:transform .25s ease}
-.study-question{padding:2rem 0 2.15rem;border-bottom:1px solid var(--quiz-line)}
+.study-question{padding:2rem 0 2.15rem;border-bottom:1px solid var(--quiz-line);content-visibility:auto;contain-intrinsic-size:auto 260px}
 .study-question-meta{display:flex;align-items:center;gap:.55rem;color:var(--muted);font:500 .7rem/1.3 var(--font-mono),monospace;letter-spacing:.03em;text-transform:uppercase}
 .study-question-number{color:var(--quiz-accent);font-size:.85rem;font-weight:700;margin-right:.4rem;font-variant-numeric:tabular-nums}
 .study-question-prompt{margin-top:.8rem;font-family:var(--font-serif),serif;font-size:1.14rem;line-height:1.55;font-weight:600;max-width:68ch}

@@ -46,6 +46,7 @@ export function GridNav({ latest }: { latest: Latest }) {
   const [seed, setSeed] = useState(1)
   const [cell, setCell] = useState(84)
   const [mounted, setMounted] = useState(false)
+  const [blobNeeded, setBlobNeeded] = useState(false)
   const contents = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -129,6 +130,15 @@ export function GridNav({ latest }: { latest: Latest }) {
     path.map(([c, r], i) => `${i === 0 ? 'M' : 'L'}${cx(c)} ${cy(r)}`).join(' ')
 
   const blobRef = useRef<WordBlobHandle>(null)
+  const pendingBlobRef = useRef<{ mask: HTMLCanvasElement; rgb: [number, number, number]; shape: number } | null>(null)
+  const attachBlobRef = (handle: WordBlobHandle | null) => {
+    blobRef.current = handle
+    if (handle && pendingBlobRef.current) {
+      const { mask, rgb, shape } = pendingBlobRef.current
+      pendingBlobRef.current = null
+      handle.setActive(mask, rgb, shape)
+    }
+  }
 
   const placement = useMemo<Placement | null>(() => {
     let p: Placement | null = null
@@ -173,7 +183,13 @@ export function GridNav({ latest }: { latest: Latest }) {
     pts.forEach(([x, y], i) => (i === 0 ? c.moveTo(x, y) : c.lineTo(x, y)))
     c.stroke()
     texts.forEach((t, i) => c.fillText(t.textContent || '', pts[i][0], pts[i][1]))
-    blobRef.current?.setActive(mask, parseRGB(cs.fill), shape)
+    const rgb = parseRGB(cs.fill)
+    if (blobRef.current) {
+      blobRef.current.setActive(mask, rgb, shape)
+    } else {
+      pendingBlobRef.current = { mask, rgb, shape }
+      setBlobNeeded(true)
+    }
   }
 
   const rng = mulberry32(seed)
@@ -211,11 +227,11 @@ export function GridNav({ latest }: { latest: Latest }) {
       {/* Reserve both grid orientations before hydration. The SVG viewBox and
           WebGL buffer keep their own resolution independent of this CSS size. */}
       <div className={`${styles.diagram} relative font-mono`}>
-      {/* Shared GPU blob, behind the SVG. Mounted only after mount (client-only GL,
-          no SSR/hydration concern); fades in per word on hover/focus. */}
-      {mounted && (
+      {/* Shared GPU blob, behind the SVG. Deferred until first word hover/focus
+          so ogl WebGL never loads during initial homepage paint. */}
+      {mounted && blobNeeded && (
         <Suspense fallback={null}>
-          <WordBlob ref={blobRef} width={W} height={H} className="absolute inset-0" />
+          <WordBlob ref={attachBlobRef} width={W} height={H} className="absolute inset-0" />
         </Suspense>
       )}
       <svg viewBox={`0 0 ${W} ${H}`} role="navigation" aria-label="Primary" className="relative block h-full w-full">
@@ -236,12 +252,12 @@ export function GridNav({ latest }: { latest: Latest }) {
           const d = connectorD(path)
           return (
             // Re-key by seed so a re-roll remounts the group and replays the draw.
-            <Link key={`${w.key}-${seed}`} href={w.href} aria-label={w.key}
+            <Link key={`${w.key}-${seed}`} href={w.href} prefetch={false} aria-label={w.key}
               className="no-underline"
               onMouseEnter={(e) => activateBlob(e.currentTarget, w.shape)}
-              onMouseLeave={() => blobRef.current?.clear()}
+              onMouseLeave={() => { pendingBlobRef.current = null; blobRef.current?.clear() }}
               onFocus={(e) => activateBlob(e.currentTarget, w.shape)}
-              onBlur={() => blobRef.current?.clear()}>
+              onBlur={() => { pendingBlobRef.current = null; blobRef.current?.clear() }}>
               <g className="word">
                 {/* Persistent connector "snake body": draws in, then stays as the
                     structural line linking the letters; brightens on hover/focus. */}
@@ -307,7 +323,7 @@ export function GridNav({ latest }: { latest: Latest }) {
           const inner = <ArtifactTile artifact={a} cx={cx(c)} cy={cy(r)} cell={cell} reducedMotion={reducedMotion} />
           return external
             ? <a key={i} href={a.link} target="_blank" rel="noreferrer" aria-label={a.label} className="no-underline">{inner}</a>
-            : <Link key={i} href={a.link} prefetch={a.link === '/archive/' ? false : undefined} aria-label={a.label} className="no-underline">{inner}</Link>
+            : <Link key={i} href={a.link} prefetch={false} aria-label={a.label} className="no-underline">{inner}</Link>
         })}
       </svg>
       </div>

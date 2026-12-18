@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { TranscriptEquation, TranscriptSegment, TranscriptWord } from '@/lib/gen/study'
+import './audio-overview.css'
 
 export interface AudioOverviewProps {
   /** Audio file URL, e.g. /study-audio/vol1/01-introduction.m4a */

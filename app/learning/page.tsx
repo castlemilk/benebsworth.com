@@ -17,8 +17,8 @@ export default function LearningPage() {
   return (
     <>
       <SiteNav />
+      <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Learning' }]} />
       <main id="main-content" className="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-8">
-        <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Learning' }]} />
         <header className="learning-heading">
           <h1>Learning</h1>
           <p>My notes on the books and research papers I’m reading, with diagrams and questions to test what I’ve understood.</p>

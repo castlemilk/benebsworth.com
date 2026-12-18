@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 import { Menu, Waypoints, X } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme/theme-toggle'
 import { SiteSearch } from '@/components/search/site-search'
-import { cn } from '@/lib/utils'
+import clsx from 'clsx'
 import styles from './site-chrome.module.css'
 
 const navLinks = [
@@ -95,6 +95,7 @@ export function SiteNav() {
       <div className={styles.headerInner}>
         <Link
           href="/"
+          prefetch={false}
           className={styles.brand}
           onClick={closeMenu}
         >
@@ -108,8 +109,9 @@ export function SiteNav() {
                 <Link
                   key={href}
                   href={href}
+                  prefetch={false}
                   aria-current={isActive ? (pathname === href || pathname === prefix ? 'page' : 'location') : undefined}
-                  className={cn(styles.navLink, isActive && styles.active)}
+                  className={clsx(styles.navLink, isActive && styles.active)}
                 >
                   {prefix === '/knowledge' && <Waypoints size={14} aria-hidden />}
                   {label}
@@ -147,9 +149,10 @@ export function SiteNav() {
                 <li key={href}>
                   <Link
                     href={href}
+                    prefetch={false}
                     aria-current={isActive ? (pathname === href || pathname === prefix ? 'page' : 'location') : undefined}
                     onClick={closeMenu}
-                    className={cn(styles.mobileLink, isActive && styles.active)}
+                    className={clsx(styles.mobileLink, isActive && styles.active)}
                   >
                     {prefix === '/knowledge' && <Waypoints size={14} aria-hidden />}
                   {label}

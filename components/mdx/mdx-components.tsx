@@ -1,34 +1,42 @@
-import { KolibriExplorers } from '@/components/study/kolibri-explorers'
 import { TechnicalPre, TechnicalTable } from './technical-prose'
-import { InteractiveStudy } from './interactive-study'
 import { PostBrief, EvidenceNote, MethodSteps } from './post-patterns'
-import {AnnotatedBlock, AnnotationTarget, MarginNote} from './annotated-block'
-import { FieldNote, Assumptions, FigureFocus } from './research-folio'
 import type { MDXComponents } from 'mdx/types'
 import { Callout } from '@/components/ui/callout'
 import { Equation } from './equation'
-import { AudioOverview } from './audio-overview'
-import { AttentionCostCurve } from './attention-cost-curve'
-import { DeltaMemory } from './delta-memory'
-import { AttnResDepth } from './attn-res-depth'
+import { FieldNote, Assumptions, FigureFocus } from './research-folio'
 import { StatGroup, Stat, PullQuote, Figure } from './editorial-components'
-import { TrailMap } from './trailkit/trail-map'
-import { TrailSummary } from './trailkit/trail-summary'
-import { Stages, Stage, Checkpoint } from './trailkit/stages'
-import { TrailGrid } from './trailkit/trail-grid'
-import { Stop } from './trailkit/stop'
-import { Landmark } from './trailkit/landmark'
-import { Quest } from './trailkit/quest'
-import { Flora, Fauna } from './trailkit/species'
-import { GearList, Gear } from './trailkit/gear'
-import { TrailFigure } from './trailkit/trail-figure'
-import { StageProfile } from './trailkit/stage-profile'
-import { UniverseScale } from './universe-scale-embed'
-import { BlackHoleSim } from './black-hole-sim-embed'
-import { ArtifactFrame } from './artifact-frame'
-import { SpatialLab } from './spatial-lab'
-import { UsbIdentityChain, DriverLayerStack, BringupTimeline } from './usb-wifi-diagrams'
 import {
+  InteractiveStudy,
+  AnnotatedBlock,
+  AnnotationTarget,
+  MarginNote,
+  KolibriExplorers,
+  AudioOverview,
+  AttentionCostCurve,
+  DeltaMemory,
+  AttnResDepth,
+  TrailMap,
+  TrailSummary,
+  Stages,
+  Stage,
+  Checkpoint,
+  TrailGrid,
+  Stop,
+  Landmark,
+  Quest,
+  Flora,
+  Fauna,
+  GearList,
+  Gear,
+  TrailFigure,
+  StageProfile,
+  UniverseScale,
+  BlackHoleSim,
+  ArtifactFrame,
+  SpatialLab,
+  UsbIdentityChain,
+  DriverLayerStack,
+  BringupTimeline,
   IngressFlowBasic,
   EgressFlowBasic,
   EgressFlowAdvanced,

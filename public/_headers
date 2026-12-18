@@ -13,6 +13,25 @@
 /fonts/editorial/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
 
+# Compact blog & lab card thumbnails and static media assets.
+/blog-thumbs/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/lab-thumbs/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/blog/*.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/topics/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/about/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/lab/previews/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
 # Model-generated benchmark artifacts: opaque origin (CSP sandbox) even when
 # opened top-level, and no network beyond inline content — model HTML must
 # never read site storage/cookies or phone home, whether framed or full-page.

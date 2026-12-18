@@ -124,6 +124,7 @@ export function RelatedLabs({
           <Link
             key={e.slug}
             href={`/lab/${e.slug}/`}
+            prefetch={false}
             className="rounded border border-fg/15 bg-fg/5 px-2 py-1 text-fg/80 transition-colors hover:border-fg/30 hover:bg-fg/10 hover:text-fg/95"
           >
             {e.title}
@@ -141,6 +142,7 @@ export function RelatedLabs({
         </h2>
         <Link
           href="/lab/"
+          prefetch={false}
           className="font-label text-[0.75rem] uppercase tracking-[0.1em] text-muted transition-colors hover:text-fg/80 font-semibold"
         >
           All effects →
@@ -152,6 +154,7 @@ export function RelatedLabs({
           <li key={e.slug}>
             <Link
               href={`/lab/${e.slug}/`}
+              prefetch={false}
               className="group/lab flex h-full flex-col gap-2 rounded-lg border border-fg/10 bg-fg/2 p-4 transition-all hover:border-fg/25 hover:bg-fg/5"
             >
               <div className="flex items-baseline justify-between gap-2">

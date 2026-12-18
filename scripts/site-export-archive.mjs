@@ -11,16 +11,18 @@
 import { createHash } from 'node:crypto'
 import { execFileSync, spawnSync } from 'node:child_process'
 import {
+  appendFileSync,
   copyFileSync,
   existsSync,
   linkSync,
   mkdirSync,
+  readdirSync,
   readFileSync,
   rmSync,
   statSync,
   writeFileSync,
 } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 export const PART_NAMES = ['core', 'grounded', 'og-1', 'og-2', 'og-3']
@@ -180,11 +182,92 @@ export function unpackSiteExport(root, srcDir) {
   return { rehydrated: rehydrate.length }
 }
 
+const VECTOR_EVIDENCE_RE = /^(gallery-print-.*\.pdf|forced-colors-.*\.png|gallery-view-.*\.png)$/
+
+function collectVectorEvidence(srcDir) {
+  if (!existsSync(srcDir)) return []
+  const matches = []
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name)
+      if (entry.isDirectory()) walk(full)
+      else if (entry.isFile() && VECTOR_EVIDENCE_RE.test(entry.name)) {
+        matches.push({ full, rel: relative(srcDir, full), size: statSync(full).size })
+      }
+    }
+  }
+  walk(srcDir)
+  return matches.sort((a, b) => b.size - a.size || a.rel.localeCompare(b.rel))
+}
+
+/**
+ * Partition vector presentation evidence files into bounded parts so every
+ * artifact upload stays small (~20 MB target) on both GitHub Actions and
+ * Cuttlefish shared artifact storage without dropping any screenshots or PDFs.
+ */
+export function stageEvidenceParts(srcDir, destDir, { maxParts = 4, targetBytes = 20 * 1024 * 1024 } = {}) {
+  rmSync(destDir, { recursive: true, force: true })
+  const files = collectVectorEvidence(srcDir)
+  if (files.length === 0) return { files: 0, totalBytes: 0, parts: [] }
+
+  const totalBytes = files.reduce((sum, file) => sum + file.size, 0)
+  const partCount = Math.min(maxParts, Math.max(1, Math.ceil(totalBytes / targetBytes)))
+  const buckets = Array.from({ length: partCount }, (_, i) => ({
+    name: `part-${i + 1}`,
+    bytes: 0,
+    files: [],
+  }))
+
+  for (const file of files) {
+    buckets.sort((a, b) => a.bytes - b.bytes || a.name.localeCompare(b.name))
+    buckets[0].files.push(file)
+    buckets[0].bytes += file.size
+  }
+
+  const parts = buckets
+    .filter((bucket) => bucket.files.length > 0)
+    .sort((a, b) => a.name.localeCompare(b.name))
+
+  for (const part of parts) {
+    for (const file of part.files) {
+      const dst = join(destDir, part.name, file.rel)
+      mkdirSync(dirname(dst), { recursive: true })
+      try {
+        linkSync(file.full, dst)
+      } catch {
+        copyFileSync(file.full, dst)
+      }
+    }
+  }
+
+  return {
+    files: files.length,
+    totalBytes,
+    parts: parts.map((part) => ({ name: part.name, files: part.files.length, bytes: part.bytes })),
+  }
+}
+
 function main() {
-  const [command, dir] = process.argv.slice(2)
+  const [command, dir, destDir] = process.argv.slice(2)
   const root = process.cwd()
+  if (command === 'stage-evidence') {
+    if (!dir || !destDir) {
+      throw new Error('Usage: site-export-archive.mjs stage-evidence <src-dir> <dest-dir>')
+    }
+    const result = stageEvidenceParts(resolve(dir), resolve(destDir))
+    if (process.env.GITHUB_OUTPUT) {
+      const lines = []
+      const active = new Set(result.parts.map((part) => part.name))
+      for (let i = 1; i <= 4; i++) {
+        lines.push(`part_${i}=${active.has(`part-${i}`) ? 'true' : 'false'}`)
+      }
+      appendFileSync(process.env.GITHUB_OUTPUT, lines.join('\n') + '\n')
+    }
+    process.stdout.write(JSON.stringify(result, null, 2) + '\n')
+    return
+  }
   if (!dir || (command !== 'pack' && command !== 'unpack')) {
-    throw new Error('Usage: site-export-archive.mjs <pack|unpack> <directory>')
+    throw new Error('Usage: site-export-archive.mjs <pack|unpack|stage-evidence> <directory> [dest-dir]')
   }
   const result = command === 'pack' ? packSiteExport(root, resolve(dir)) : unpackSiteExport(root, resolve(dir))
   process.stdout.write(JSON.stringify(result, null, 2) + '\n')

@@ -225,15 +225,40 @@ jobs:
           path: test-results/
           retention-days: 7
           if-no-files-found: ignore
-      - name: Keep vector print and forced-color evidence
+      - name: Stage bounded vector presentation evidence
+        id: vector-evidence
         if: ${{ !cancelled() && matrix.group == 'site' }}
+        run: node scripts/site-export-archive.mjs stage-evidence test-results /tmp/vector-evidence
+      - name: Keep vector print and forced-color evidence (part 1)
+        if: ${{ !cancelled() && matrix.group == 'site' && steps.vector-evidence.outputs.part_1 == 'true' }}
         uses: actions/upload-artifact@v4
         with:
-          name: vector-presentation-${{ github.event.pull_request.head.sha || github.sha }}-shard-${{ matrix.shard }}
-          path: |
-            test-results/**/gallery-print-*.pdf
-            test-results/**/forced-colors-*.png
-            test-results/**/gallery-view-*.png
+          name: vector-presentation-${{ github.event.pull_request.head.sha || github.sha }}-shard-${{ matrix.shard }}-part-1
+          path: /tmp/vector-evidence/part-1
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Keep vector print and forced-color evidence (part 2)
+        if: ${{ !cancelled() && matrix.group == 'site' && steps.vector-evidence.outputs.part_2 == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: vector-presentation-${{ github.event.pull_request.head.sha || github.sha }}-shard-${{ matrix.shard }}-part-2
+          path: /tmp/vector-evidence/part-2
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Keep vector print and forced-color evidence (part 3)
+        if: ${{ !cancelled() && matrix.group == 'site' && steps.vector-evidence.outputs.part_3 == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: vector-presentation-${{ github.event.pull_request.head.sha || github.sha }}-shard-${{ matrix.shard }}-part-3
+          path: /tmp/vector-evidence/part-3
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Keep vector print and forced-color evidence (part 4)
+        if: ${{ !cancelled() && matrix.group == 'site' && steps.vector-evidence.outputs.part_4 == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: vector-presentation-${{ github.event.pull_request.head.sha || github.sha }}-shard-${{ matrix.shard }}-part-4
+          path: /tmp/vector-evidence/part-4
           retention-days: 7
           if-no-files-found: ignore
 

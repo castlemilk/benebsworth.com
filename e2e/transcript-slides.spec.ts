@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import type { TranscriptSegment } from '../lib/gen/study'
+import { ensurePlayableAudio } from './audio-codec'
 
 const chapter = 'vol1/11-hw-acceleration'
 const { segments }: { segments: TranscriptSegment[] } = JSON.parse(
@@ -11,6 +12,7 @@ for (const width of [390, 1440]) {
   test.describe(`${chapter} · transcript slides at ${width}px`, () => {
     test.use({ viewport: { width, height: 900 }, hasTouch: width === 390, colorScheme: width === 390 ? 'light' : 'dark' })
     test('keeps the slide, transcript and recording together on playback and seeks', async ({ page }) => {
+      await ensurePlayableAudio(page)
       await page.goto(`/study/${chapter}/`)
       const player = page.locator('.audio-overview')
       const stage = player.getByRole('figure', { name: 'Current slide' })

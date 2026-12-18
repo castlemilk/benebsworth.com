@@ -1,6 +1,6 @@
 'use client'
 import dynamic from 'next/dynamic'
-import { lazy, Suspense, useEffect, useRef, useState, type ComponentProps, type ComponentType } from 'react'
+import type { ComponentType } from 'react'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 
 const loading = () => null
@@ -11,178 +11,100 @@ function revealify<T extends object>(Comp: ComponentType<T>) {
   }
 }
 
-/**
- * Viewport + post-load idle React.lazy wrapper for client-only MDX demos (`ssr: false`).
- * Keeps widget JS chunks off the critical FCP/LCP path while still hydrating
- * immediately when scrolled within 500px — or during browser idle after
- * window.load so in-page find, screen readers, anchor links, and E2E tests
- * always see every interactive figure.
- */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function lazyOnVisible<C extends ComponentType<any>>(
-  loader: () => Promise<{ default: C }>,
-): ComponentType<ComponentProps<C>> {
-  const Lazy = lazy(loader)
-  return function ViewportLazy(props: ComponentProps<C>) {
-    const ref = useRef<HTMLDivElement>(null)
-    const [visible, setVisible] = useState(false)
+export const IngressFlowBasic = dynamic(() => import('./istio-flows').then(m => ({ default: m.IngressFlowBasic })), { ssr: false, loading })
+export const EgressFlowBasic = dynamic(() => import('./istio-flows').then(m => ({ default: m.EgressFlowBasic })), { ssr: false, loading })
+export const EgressFlowAdvanced = dynamic(() => import('./istio-flows').then(m => ({ default: m.EgressFlowAdvanced })), { ssr: false, loading })
 
-    useEffect(() => {
-      const el = ref.current
-      if (!el || typeof IntersectionObserver === 'undefined') {
-        setVisible(true)
-        return
-      }
-      let active = true
-      let idleId: number | null = null
-      let timerId: ReturnType<typeof setTimeout> | null = null
+export const FfnnFlow = dynamic(() => import('./neural-graphs').then(m => ({ default: m.FfnnFlow })), { ssr: false, loading })
+export const RnnFlow = dynamic(() => import('./neural-graphs').then(m => ({ default: m.RnnFlow })), { ssr: false, loading })
+export const LstmFlow = dynamic(() => import('./neural-graphs').then(m => ({ default: m.LstmFlow })), { ssr: false, loading })
+export const VaeFlow = dynamic(() => import('./neural-graphs').then(m => ({ default: m.VaeFlow })), { ssr: false, loading })
+export const GanFlow = dynamic(() => import('./neural-graphs').then(m => ({ default: m.GanFlow })), { ssr: false, loading })
+export const TransformerFlow = dynamic(() => import('./neural-graphs').then(m => ({ default: m.TransformerFlow })), { ssr: false, loading })
 
-      const reveal = () => {
-        if (!active) return
-        active = false
-        observer.disconnect()
-        setVisible(true)
-      }
-
-      const scheduleIdleReveal = () => {
-        if (!active) return
-        if (typeof window.requestIdleCallback === 'function') {
-          idleId = window.requestIdleCallback(reveal, { timeout: 600 })
-        } else {
-          timerId = setTimeout(reveal, 200)
-        }
-      }
-
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (!entry?.isIntersecting) return
-          reveal()
-        },
-        { rootMargin: '500px 0px' },
-      )
-      observer.observe(el)
-
-      if (document.readyState === 'complete') {
-        scheduleIdleReveal()
-      } else {
-        window.addEventListener('load', scheduleIdleReveal, { once: true })
-      }
-
-      return () => {
-        active = false
-        observer.disconnect()
-        window.removeEventListener('load', scheduleIdleReveal)
-        if (idleId !== null && typeof window.cancelIdleCallback === 'function') {
-          window.cancelIdleCallback(idleId)
-        }
-        if (timerId !== null) clearTimeout(timerId)
-      }
-    }, [])
-
-    if (!visible) return <div ref={ref} aria-hidden="true" />
-    return (
-      <Suspense fallback={null}>
-        <Lazy {...props} />
-      </Suspense>
-    )
-  }
-}
-
-export const IngressFlowBasic = lazyOnVisible(() => import('./istio-flows').then(m => ({ default: m.IngressFlowBasic })))
-export const EgressFlowBasic = lazyOnVisible(() => import('./istio-flows').then(m => ({ default: m.EgressFlowBasic })))
-export const EgressFlowAdvanced = lazyOnVisible(() => import('./istio-flows').then(m => ({ default: m.EgressFlowAdvanced })))
-
-export const FfnnFlow = lazyOnVisible(() => import('./neural-graphs').then(m => ({ default: m.FfnnFlow })))
-export const RnnFlow = lazyOnVisible(() => import('./neural-graphs').then(m => ({ default: m.RnnFlow })))
-export const LstmFlow = lazyOnVisible(() => import('./neural-graphs').then(m => ({ default: m.LstmFlow })))
-export const VaeFlow = lazyOnVisible(() => import('./neural-graphs').then(m => ({ default: m.VaeFlow })))
-export const GanFlow = lazyOnVisible(() => import('./neural-graphs').then(m => ({ default: m.GanFlow })))
-export const TransformerFlow = lazyOnVisible(() => import('./neural-graphs').then(m => ({ default: m.TransformerFlow })))
-
-// LabCanvas / LabSide host direct-child wide chapter canvases evaluated on load.
 export const LabCanvas = dynamic(() => import('./lab-canvas').then(m => ({ default: m.LabCanvas })), { ssr: false, loading })
 export const LabSide = dynamic(() => import('./lab-canvas').then(m => ({ default: m.LabSide })), { ssr: false, loading })
 
-export const ColorLegend = lazyOnVisible(() => import('./color-legend').then(m => ({ default: m.ColorLegend })))
-export const ZooMiniMap = lazyOnVisible(() => import('./zoo-mini-map').then(m => ({ default: m.ZooMiniMap })))
-export const PllDiagram = lazyOnVisible(() => import('./pll-diagram').then(m => ({ default: m.PllDiagram })))
-export const AttentionHeatmap = lazyOnVisible(() => import('./attention-heatmap').then(m => ({ default: m.AttentionHeatmap })))
-export const SoftmaxLab = lazyOnVisible(() => import('./softmax-lab').then(m => ({ default: m.SoftmaxLab })))
-export const TokenSampler = lazyOnVisible(() => import('./token-sampler').then(m => ({ default: m.TokenSampler })))
-export const MoEBlock = lazyOnVisible(() => import('./moe-block').then(m => ({ default: m.MoEBlock })))
-export const HashTableDemo = lazyOnVisible(() => import('./hash-table-demo').then(m => ({ default: m.HashTableDemo })))
-export const ConstraintCascadeDemo = lazyOnVisible(() => import('./constraint-cascade-demo').then(m => ({ default: m.ConstraintCascadeDemo })))
-export const DataBuildDemo = revealify(lazyOnVisible(() => import('./data-build-demo').then(m => ({ default: m.DataBuildDemo }))))
-export const ArchitectureLedgerDemo = revealify(lazyOnVisible(() => import('./architecture-ledger-demo').then(m => ({ default: m.ArchitectureLedgerDemo }))))
-export const DispatchTimelineDemo = revealify(lazyOnVisible(() => import('./dispatch-timeline-demo').then(m => ({ default: m.DispatchTimelineDemo }))))
-export const TrainingMemoryDemo = revealify(lazyOnVisible(() => import('./training-memory-demo').then(m => ({ default: m.TrainingMemoryDemo }))))
-export const SelectionInequalityDemo = revealify(lazyOnVisible(() => import('./selection-inequality-demo').then(m => ({ default: m.SelectionInequalityDemo }))))
-export const QuantizationTradeoffDemo = revealify(lazyOnVisible(() => import('./quantization-tradeoff-demo').then(m => ({ default: m.QuantizationTradeoffDemo }))))
-export const RooflineExplorerDemo = revealify(lazyOnVisible(() => import('./roofline-explorer-demo').then(m => ({ default: m.RooflineExplorerDemo }))))
-export const PipelineDilutionDemo = revealify(lazyOnVisible(() => import('./pipeline-dilution-demo').then(m => ({ default: m.PipelineDilutionDemo }))))
-export const HeadroomKneeDemo = revealify(lazyOnVisible(() => import('./headroom-knee-demo').then(m => ({ default: m.HeadroomKneeDemo }))))
-export const StalenessEconDemo = revealify(lazyOnVisible(() => import('./staleness-econ-demo').then(m => ({ default: m.StalenessEconDemo }))))
-export const FairnessCriteriaDemo = revealify(lazyOnVisible(() => import('./fairness-criteria-demo').then(m => ({ default: m.FairnessCriteriaDemo }))))
-export const CohortBlindnessDemo = revealify(lazyOnVisible(() => import('./cohort-blindness-demo').then(m => ({ default: m.CohortBlindnessDemo }))))
-export const FloorIsBandwidthDemo = revealify(lazyOnVisible(() => import('./floor-is-bandwidth-demo').then(m => ({ default: m.FloorIsBandwidthDemo }))))
-export const CheckpointIntervalDemo = revealify(lazyOnVisible(() => import('./checkpoint-interval-demo').then(m => ({ default: m.CheckpointIntervalDemo }))))
-export const AlphaBetaDemo = revealify(lazyOnVisible(() => import('./alpha-beta-demo').then(m => ({ default: m.AlphaBetaDemo }))))
-export const FleetScalingDemo = revealify(lazyOnVisible(() => import('./fleet-scaling-demo').then(m => ({ default: m.FleetScalingDemo }))))
-export const PrefillDecodeDemo = revealify(lazyOnVisible(() => import('./prefill-decode-demo').then(m => ({ default: m.PrefillDecodeDemo }))))
-export const DriftMonitorDemo = revealify(lazyOnVisible(() => import('./drift-monitor-demo').then(m => ({ default: m.DriftMonitorDemo }))))
-export const LocalityBoundDemo = lazyOnVisible(() => import('./locality-bound-demo').then(m => ({ default: m.LocalityBoundDemo })))
-export const StorageEngineSim = lazyOnVisible(() => import('./storage-engine-sim').then(m => ({ default: m.StorageEngineSim })))
+export const ColorLegend = dynamic(() => import('./color-legend').then(m => ({ default: m.ColorLegend })), { ssr: false, loading })
+export const ZooMiniMap = dynamic(() => import('./zoo-mini-map').then(m => ({ default: m.ZooMiniMap })), { ssr: false, loading })
+export const PllDiagram = dynamic(() => import('./pll-diagram').then(m => ({ default: m.PllDiagram })), { ssr: false, loading })
+export const AttentionHeatmap = dynamic(() => import('./attention-heatmap').then(m => ({ default: m.AttentionHeatmap })), { ssr: false, loading })
+export const SoftmaxLab = dynamic(() => import('./softmax-lab').then(m => ({ default: m.SoftmaxLab })), { ssr: false, loading })
+export const TokenSampler = dynamic(() => import('./token-sampler').then(m => ({ default: m.TokenSampler })), { ssr: false, loading })
+export const MoEBlock = dynamic(() => import('./moe-block').then(m => ({ default: m.MoEBlock })), { ssr: false, loading })
+export const HashTableDemo = dynamic(() => import('./hash-table-demo').then(m => ({ default: m.HashTableDemo })), { ssr: false, loading })
+export const ConstraintCascadeDemo = dynamic(() => import('./constraint-cascade-demo').then(m => ({ default: m.ConstraintCascadeDemo })), { ssr: false, loading })
+export const DataBuildDemo = revealify(dynamic(() => import('./data-build-demo').then(m => ({ default: m.DataBuildDemo })), { ssr: false, loading }))
+export const ArchitectureLedgerDemo = revealify(dynamic(() => import('./architecture-ledger-demo').then(m => ({ default: m.ArchitectureLedgerDemo })), { ssr: false, loading }))
+export const DispatchTimelineDemo = revealify(dynamic(() => import('./dispatch-timeline-demo').then(m => ({ default: m.DispatchTimelineDemo })), { ssr: false, loading }))
+export const TrainingMemoryDemo = revealify(dynamic(() => import('./training-memory-demo').then(m => ({ default: m.TrainingMemoryDemo })), { ssr: false, loading }))
+export const SelectionInequalityDemo = revealify(dynamic(() => import('./selection-inequality-demo').then(m => ({ default: m.SelectionInequalityDemo })), { ssr: false, loading }))
+export const QuantizationTradeoffDemo = revealify(dynamic(() => import('./quantization-tradeoff-demo').then(m => ({ default: m.QuantizationTradeoffDemo })), { ssr: false, loading }))
+export const RooflineExplorerDemo = revealify(dynamic(() => import('./roofline-explorer-demo').then(m => ({ default: m.RooflineExplorerDemo })), { ssr: false, loading }))
+export const PipelineDilutionDemo = revealify(dynamic(() => import('./pipeline-dilution-demo').then(m => ({ default: m.PipelineDilutionDemo })), { ssr: false, loading }))
+export const HeadroomKneeDemo = revealify(dynamic(() => import('./headroom-knee-demo').then(m => ({ default: m.HeadroomKneeDemo })), { ssr: false, loading }))
+export const StalenessEconDemo = revealify(dynamic(() => import('./staleness-econ-demo').then(m => ({ default: m.StalenessEconDemo })), { ssr: false, loading }))
+export const FairnessCriteriaDemo = revealify(dynamic(() => import('./fairness-criteria-demo').then(m => ({ default: m.FairnessCriteriaDemo })), { ssr: false, loading }))
+export const CohortBlindnessDemo = revealify(dynamic(() => import('./cohort-blindness-demo').then(m => ({ default: m.CohortBlindnessDemo })), { ssr: false, loading }))
+export const FloorIsBandwidthDemo = revealify(dynamic(() => import('./floor-is-bandwidth-demo').then(m => ({ default: m.FloorIsBandwidthDemo })), { ssr: false, loading }))
+export const CheckpointIntervalDemo = revealify(dynamic(() => import('./checkpoint-interval-demo').then(m => ({ default: m.CheckpointIntervalDemo })), { ssr: false, loading }))
+export const AlphaBetaDemo = revealify(dynamic(() => import('./alpha-beta-demo').then(m => ({ default: m.AlphaBetaDemo })), { ssr: false, loading }))
+export const FleetScalingDemo = revealify(dynamic(() => import('./fleet-scaling-demo').then(m => ({ default: m.FleetScalingDemo })), { ssr: false, loading }))
+export const PrefillDecodeDemo = revealify(dynamic(() => import('./prefill-decode-demo').then(m => ({ default: m.PrefillDecodeDemo })), { ssr: false, loading }))
+export const DriftMonitorDemo = revealify(dynamic(() => import('./drift-monitor-demo').then(m => ({ default: m.DriftMonitorDemo })), { ssr: false, loading }))
+export const LocalityBoundDemo = dynamic(() => import('./locality-bound-demo').then(m => ({ default: m.LocalityBoundDemo })), { ssr: false, loading })
+export const StorageEngineSim = dynamic(() => import('./storage-engine-sim').then(m => ({ default: m.StorageEngineSim })), { ssr: false, loading })
 
-export const ParallelismRace = lazyOnVisible(() => import('./parallelism-race').then(m => ({ default: m.ParallelismRace })))
-export const EmbeddingSpace = lazyOnVisible(() => import('./embedding-space').then(m => ({ default: m.EmbeddingSpace })))
-export const PositionalEncoder = lazyOnVisible(() => import('./positional-encoder').then(m => ({ default: m.PositionalEncoder })))
-export const ResidualStream = lazyOnVisible(() => import('./residual-stream').then(m => ({ default: m.ResidualStream })))
-export const FfnStep = lazyOnVisible(() => import('./ffn-step').then(m => ({ default: m.FfnStep })))
-export const GaltonBoard = lazyOnVisible(() => import('./galton-board').then(m => ({ default: m.GaltonBoard })))
-export const ComputeGraph = lazyOnVisible(() => import('./compute-graph').then(m => ({ default: m.ComputeGraph })))
-export const EntropyMixing = lazyOnVisible(() => import('./entropy-mixing').then(m => ({ default: m.EntropyMixing })))
-export const DiffusionLoop = lazyOnVisible(() => import('./diffusion-loop').then(m => ({ default: m.DiffusionLoop })))
-export const NoiseSchedule = lazyOnVisible(() => import('./diffusion-loop').then(m => ({ default: m.NoiseSchedule })))
-export const DctBlock = lazyOnVisible(() => import('./dct-block').then(m => ({ default: m.DctBlock })))
-export const GameOfLife = lazyOnVisible(() => import('./game-of-life').then(m => ({ default: m.GameOfLife })))
+export const ParallelismRace = dynamic(() => import('./parallelism-race').then(m => ({ default: m.ParallelismRace })), { ssr: false, loading })
+export const EmbeddingSpace = dynamic(() => import('./embedding-space').then(m => ({ default: m.EmbeddingSpace })), { ssr: false, loading })
+export const PositionalEncoder = dynamic(() => import('./positional-encoder').then(m => ({ default: m.PositionalEncoder })), { ssr: false, loading })
+export const ResidualStream = dynamic(() => import('./residual-stream').then(m => ({ default: m.ResidualStream })), { ssr: false, loading })
+export const FfnStep = dynamic(() => import('./ffn-step').then(m => ({ default: m.FfnStep })), { ssr: false, loading })
+export const GaltonBoard = dynamic(() => import('./galton-board').then(m => ({ default: m.GaltonBoard })), { ssr: false, loading })
+export const ComputeGraph = dynamic(() => import('./compute-graph').then(m => ({ default: m.ComputeGraph })), { ssr: false, loading })
+export const EntropyMixing = dynamic(() => import('./entropy-mixing').then(m => ({ default: m.EntropyMixing })), { ssr: false, loading })
+export const DiffusionLoop = dynamic(() => import('./diffusion-loop').then(m => ({ default: m.DiffusionLoop })), { ssr: false, loading })
+export const NoiseSchedule = dynamic(() => import('./diffusion-loop').then(m => ({ default: m.NoiseSchedule })), { ssr: false, loading })
+export const DctBlock = dynamic(() => import('./dct-block').then(m => ({ default: m.DctBlock })), { ssr: false, loading })
+export const GameOfLife = dynamic(() => import('./game-of-life').then(m => ({ default: m.GameOfLife })), { ssr: false, loading })
 
-export const KvCacheCompressor = lazyOnVisible(() => import('./kv-cache-compressor').then(m => ({ default: m.KvCacheCompressor })))
-export const KvQuantDial = lazyOnVisible(() => import('./kv-quant-dial').then(m => ({ default: m.KvQuantDial })))
-export const KvEvictionWindow = lazyOnVisible(() => import('./kv-eviction-window').then(m => ({ default: m.KvEvictionWindow })))
-export const KvAblationLedger = lazyOnVisible(() => import('./kv-ablation-ledger').then(m => ({ default: m.KvAblationLedger })))
-export const KvContextHistogram = lazyOnVisible(() => import('./kv-context-histogram').then(m => ({ default: m.KvContextHistogram })))
+export const KvCacheCompressor = dynamic(() => import('./kv-cache-compressor').then(m => ({ default: m.KvCacheCompressor })), { ssr: false, loading })
+export const KvQuantDial = dynamic(() => import('./kv-quant-dial').then(m => ({ default: m.KvQuantDial })), { ssr: false, loading })
+export const KvEvictionWindow = dynamic(() => import('./kv-eviction-window').then(m => ({ default: m.KvEvictionWindow })), { ssr: false, loading })
+export const KvAblationLedger = dynamic(() => import('./kv-ablation-ledger').then(m => ({ default: m.KvAblationLedger })), { ssr: false, loading })
+export const KvContextHistogram = dynamic(() => import('./kv-context-histogram').then(m => ({ default: m.KvContextHistogram })), { ssr: false, loading })
 
-export const MemoryHierarchyChart = lazyOnVisible(() => import('./memory-chip-ecosystem').then(m => ({ default: m.MemoryHierarchyChart })))
-export const DramRefreshCell = lazyOnVisible(() => import('./memory-chip-ecosystem').then(m => ({ default: m.DramRefreshCell })))
-export const MemoryPackagingTradeoff = lazyOnVisible(() => import('./memory-chip-ecosystem').then(m => ({ default: m.MemoryPackagingTradeoff })))
-export const AiMemorySizer = lazyOnVisible(() => import('./memory-chip-ecosystem').then(m => ({ default: m.AiMemorySizer })))
-export const MemoryMarketBars = lazyOnVisible(() => import('./memory-chip-ecosystem').then(m => ({ default: m.MemoryMarketBars })))
-export const MemoryKnowledgeGraph = lazyOnVisible(() => import('./memory-chip-ecosystem').then(m => ({ default: m.MemoryKnowledgeGraph })))
-export const DeepSpecEli5Flow = lazyOnVisible(() => import('./deepspec-eli5-flow').then(m => ({ default: m.DeepSpecEli5Flow })))
-export const DeepSpecArchitecture = lazyOnVisible(() => import('./deepspec-architecture').then(m => ({ default: m.DeepSpecArchitecture })))
+export const MemoryHierarchyChart = dynamic(() => import('./memory-chip-ecosystem').then(m => ({ default: m.MemoryHierarchyChart })), { ssr: false, loading })
+export const DramRefreshCell = dynamic(() => import('./memory-chip-ecosystem').then(m => ({ default: m.DramRefreshCell })), { ssr: false, loading })
+export const MemoryPackagingTradeoff = dynamic(() => import('./memory-chip-ecosystem').then(m => ({ default: m.MemoryPackagingTradeoff })), { ssr: false, loading })
+export const AiMemorySizer = dynamic(() => import('./memory-chip-ecosystem').then(m => ({ default: m.AiMemorySizer })), { ssr: false, loading })
+export const MemoryMarketBars = dynamic(() => import('./memory-chip-ecosystem').then(m => ({ default: m.MemoryMarketBars })), { ssr: false, loading })
+export const MemoryKnowledgeGraph = dynamic(() => import('./memory-chip-ecosystem').then(m => ({ default: m.MemoryKnowledgeGraph })), { ssr: false, loading })
+export const DeepSpecEli5Flow = dynamic(() => import('./deepspec-eli5-flow').then(m => ({ default: m.DeepSpecEli5Flow })), { ssr: false, loading })
+export const DeepSpecArchitecture = dynamic(() => import('./deepspec-architecture').then(m => ({ default: m.DeepSpecArchitecture })), { ssr: false, loading })
 
 // Cutting-edge expansion: reasoning, state-space models (Mamba), QEC, diffusion policy.
-export const ReasoningTree = lazyOnVisible(() => import('./reasoning-tree').then(m => ({ default: m.ReasoningTree })))
-export const ComputeScaling = lazyOnVisible(() => import('./compute-scaling').then(m => ({ default: m.ComputeScaling })))
-export const CostRace = lazyOnVisible(() => import('./cost-race').then(m => ({ default: m.CostRace })))
-export const SelectiveScan = lazyOnVisible(() => import('./selective-scan').then(m => ({ default: m.SelectiveScan })))
-export const SurfaceCodeLattice = lazyOnVisible(() => import('./surface-code-lattice').then(m => ({ default: m.SurfaceCodeLattice })))
-export const ThresholdCurve = lazyOnVisible(() => import('./threshold-curve').then(m => ({ default: m.ThresholdCurve })))
-export const DenoisingPlanner = lazyOnVisible(() => import('./denoising-planner').then(m => ({ default: m.DenoisingPlanner })))
-export const ModeCollapseStrip = lazyOnVisible(() => import('./mode-collapse-strip').then(m => ({ default: m.ModeCollapseStrip })))
+export const ReasoningTree = dynamic(() => import('./reasoning-tree').then(m => ({ default: m.ReasoningTree })), { ssr: false, loading })
+export const ComputeScaling = dynamic(() => import('./compute-scaling').then(m => ({ default: m.ComputeScaling })), { ssr: false, loading })
+export const CostRace = dynamic(() => import('./cost-race').then(m => ({ default: m.CostRace })), { ssr: false, loading })
+export const SelectiveScan = dynamic(() => import('./selective-scan').then(m => ({ default: m.SelectiveScan })), { ssr: false, loading })
+export const SurfaceCodeLattice = dynamic(() => import('./surface-code-lattice').then(m => ({ default: m.SurfaceCodeLattice })), { ssr: false, loading })
+export const ThresholdCurve = dynamic(() => import('./threshold-curve').then(m => ({ default: m.ThresholdCurve })), { ssr: false, loading })
+export const DenoisingPlanner = dynamic(() => import('./denoising-planner').then(m => ({ default: m.DenoisingPlanner })), { ssr: false, loading })
+export const ModeCollapseStrip = dynamic(() => import('./mode-collapse-strip').then(m => ({ default: m.ModeCollapseStrip })), { ssr: false, loading })
 
 // Cosmology flagship widgets (black-hole-cosmology essay).
-export const SchwarzschildCalculator = lazyOnVisible(() => import('./schwarzschild-calculator').then(m => ({ default: m.SchwarzschildCalculator })))
-export const HolographicReduction = lazyOnVisible(() => import('./holographic-reduction').then(m => ({ default: m.HolographicReduction })))
-export const NestedUniverses = lazyOnVisible(() => import('./nested-universes').then(m => ({ default: m.NestedUniverses })))
-export const WhiteHoleBounce = lazyOnVisible(() => import('./white-hole-bounce').then(m => ({ default: m.WhiteHoleBounce })))
+export const SchwarzschildCalculator = dynamic(() => import('./schwarzschild-calculator').then(m => ({ default: m.SchwarzschildCalculator })), { ssr: false, loading })
+export const HolographicReduction = dynamic(() => import('./holographic-reduction').then(m => ({ default: m.HolographicReduction })), { ssr: false, loading })
+export const NestedUniverses = dynamic(() => import('./nested-universes').then(m => ({ default: m.NestedUniverses })), { ssr: false, loading })
+export const WhiteHoleBounce = dynamic(() => import('./white-hole-bounce').then(m => ({ default: m.WhiteHoleBounce })), { ssr: false, loading })
 
 // Bklit-inspired reusable benchmark & performance comparison charts.
-export const BenchmarkBars = lazyOnVisible(() => import('./benchmark-charts').then(m => ({ default: m.BenchmarkBars })))
-export const BenchmarkDumbbell = lazyOnVisible(() => import('./benchmark-charts').then(m => ({ default: m.BenchmarkDumbbell })))
-export const BenchmarkProgression = lazyOnVisible(() => import('./benchmark-charts').then(m => ({ default: m.BenchmarkProgression })))
-export const BenchmarkRings = lazyOnVisible(() => import('./benchmark-charts').then(m => ({ default: m.BenchmarkRings })))
-export const FlameChart = lazyOnVisible(() => import('./flame-chart').then(m => ({ default: m.FlameChart })))
+export const BenchmarkBars = dynamic(() => import('./benchmark-charts').then(m => ({ default: m.BenchmarkBars })), { ssr: false, loading })
+export const BenchmarkDumbbell = dynamic(() => import('./benchmark-charts').then(m => ({ default: m.BenchmarkDumbbell })), { ssr: false, loading })
+export const BenchmarkProgression = dynamic(() => import('./benchmark-charts').then(m => ({ default: m.BenchmarkProgression })), { ssr: false, loading })
+export const BenchmarkRings = dynamic(() => import('./benchmark-charts').then(m => ({ default: m.BenchmarkRings })), { ssr: false, loading })
+export const FlameChart = dynamic(() => import('./flame-chart').then(m => ({ default: m.FlameChart })), { ssr: false, loading })
 
 // Specialty client islands: keep SSR HTML (ssr: true) while splitting JS/CSS
 // so posts that do not use them never download charts, @ui-sdk, TrailKit or Spatial catalogs.

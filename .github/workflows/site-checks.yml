@@ -363,10 +363,16 @@ jobs:
       - name: Detect execution runtime
         id: runtime
         run: |
-          if [ -n "${CUTTLE_DEPPROXY_SETTINGS_FILE:-}" ] || [ -n "${CUTTLEFISH_GHA_COMPAT:-}" ]; then
+          if [ "${RUNNER_NAME:-}" = "cuttlefish" ] \
+            || [[ "${ACTIONS_RESULTS_URL:-}" == http://10.42.* ]] \
+            || [ -n "${CUTTLE_DEPPROXY_SETTINGS_FILE:-}" ] \
+            || [ -n "${CUTTLEFISH_GHA_COMPAT:-}" ] \
+            || compgen -G "/.cuttle-guest-*" >/dev/null; then
             echo "is_cuttlefish=true" >> "$GITHUB_OUTPUT"
+            echo "Detected Cuttlefish runtime (skipping monolithic site-review.tar.gz re-upload)"
           else
             echo "is_cuttlefish=false" >> "$GITHUB_OUTPUT"
+            echo "Detected GitHub Actions runtime"
           fi
       - uses: actions/checkout@v4
         with:

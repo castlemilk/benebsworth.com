@@ -15,7 +15,7 @@ tasks:
       - node scripts/site-release.mjs assert-clean "$EXPECTED_SHA"
       - task: ":build:gen:grounded"
       - node scripts/check-blog-assets.mjs --base "${PROSE_BASE:-$EXPECTED_SHA}"
-      - node --test scripts/check-blog-assets.test.mjs scripts/site-release.test.mjs
+      - node --test scripts/check-blog-assets.test.mjs scripts/site-release.test.mjs scripts/e2e-shard.test.mjs
       - task: ':verify'
       - node scripts/lint-prose.mjs --changed --ci
       - task: ':clean'
@@ -30,11 +30,56 @@ tasks:
         vars: { CLI_ARGS: '--config playwright.remote.config.ts --workers=1' }
       - node scripts/site-release.mjs stamp "$EXPECTED_SHA"
 
+  lint:
+    desc: Static verification gate for parallel CI/release pipelines
+    requires:
+      vars: [EXPECTED_SHA]
+    cmds:
+      - node scripts/site-release.mjs assert-clean "$EXPECTED_SHA"
+      - node --test scripts/check-blog-assets.test.mjs scripts/site-release.test.mjs scripts/e2e-shard.test.mjs
+      - node --test scripts/check-diagram-coverage.test.mjs scripts/task-env.test.mjs scripts/study-engine/*.test.mjs
+      - task: ':lint:diagrams'
+      - task: ':lint:eslint'
+      - task: ':lint:types'
+      - task: ':lint:prose'
+      - node scripts/lint-prose.mjs --changed --ci
+
+  unit:
+    desc: Vitest unit suite for parallel CI/release pipelines (supports --shard=i/N)
+    requires:
+      vars: [EXPECTED_SHA]
+    cmds:
+      - node scripts/site-release.mjs assert-clean "$EXPECTED_SHA"
+      - task: ':build:gen:grounded'
+      - '{{.BIN}}/vitest run {{.CLI_ARGS}}'
+
+  build:
+    desc: Build, sanitize, and cryptographically stamp the static export for CI/release
+    requires:
+      vars: [EXPECTED_SHA]
+    cmds:
+      - node scripts/site-release.mjs assert-clean "$EXPECTED_SHA"
+      - task: ':build:gen:grounded'
+      - node scripts/check-blog-assets.mjs --base "${PROSE_BASE:-$EXPECTED_SHA}"
+      - task: ':clean'
+      - task: ':build'
+        vars: { CLI_ARGS: '' }
+        force: true
+      - node scripts/gen-md-siblings.mjs --check
+      - node scripts/check-blog-assets.mjs --base "${PROSE_BASE:-$EXPECTED_SHA}" --sanitize-export
+      - node scripts/site-release.mjs stamp "$EXPECTED_SHA"
+
+  e2e:
+    desc: Run a balanced Playwright shard against a pre-built stamped export
+    cmds:
+      - node scripts/e2e-shard.mjs {{.CLI_ARGS}}
+
   publish:
     desc: Publish an already validated export to Cloudflare production, explicitly
     summary: |
-      Invoked by the separate manual workflow only after remote:check. Does not
-      rebuild: deploys the exact fingerprinted out/ that passed browser checks.
+      Invoked by the separate manual workflow only after remote:check (or the
+      parallel build/lint/unit/e2e jobs). Does not rebuild: deploys the exact
+      fingerprinted out/ that passed browser checks.
       Requires explicit confirmation, selected master SHA, tracked assets and
       production route preservation. A failed/blocked live read stops upload.
       Never use this to publish unrelated dirty work or bypass protection.

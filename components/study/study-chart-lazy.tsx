@@ -9,10 +9,9 @@ const Inner = lazy(() => import('@/components/study/study-chart').then((m) => ({
 
 export function StudyChartFigureLazy({ chart }: { chart: StudyChart }) {
   const ref = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(() => typeof IntersectionObserver === 'undefined')
+  const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    if (visible) return
     const el = ref.current
     if (!el || typeof IntersectionObserver === 'undefined') {
       setVisible(true)
@@ -28,7 +27,7 @@ export function StudyChartFigureLazy({ chart }: { chart: StudyChart }) {
     )
     observer.observe(el)
     return () => observer.disconnect()
-  }, [visible])
+  }, [])
 
   if (!visible) {
     return <div ref={ref} className="min-h-32 rounded-lg bg-muted/40" aria-hidden />

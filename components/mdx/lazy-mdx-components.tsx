@@ -12,9 +12,11 @@ function revealify<T extends object>(Comp: ComponentType<T>) {
 }
 
 /**
- * Viewport-gated React.lazy wrapper for client-only MDX demos (`ssr: false`).
- * Unlike next/dynamic, the JS chunk is not fetched until the reader scrolls
- * within 500px of the widget; once mounted, renders directly with no wrapper div.
+ * Viewport + post-load idle React.lazy wrapper for client-only MDX demos (`ssr: false`).
+ * Keeps widget JS chunks off the critical FCP/LCP path while still hydrating
+ * immediately when scrolled within 500px — or during browser idle after
+ * window.load so in-page find, screen readers, anchor links, and E2E tests
+ * always see every interactive figure.
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function lazyOnVisible<C extends ComponentType<any>>(
@@ -31,16 +33,50 @@ function lazyOnVisible<C extends ComponentType<any>>(
         setVisible(true)
         return
       }
+      let active = true
+      let idleId: number | null = null
+      let timerId: ReturnType<typeof setTimeout> | null = null
+
+      const reveal = () => {
+        if (!active) return
+        active = false
+        observer.disconnect()
+        setVisible(true)
+      }
+
+      const scheduleIdleReveal = () => {
+        if (!active) return
+        if (typeof window.requestIdleCallback === 'function') {
+          idleId = window.requestIdleCallback(reveal, { timeout: 600 })
+        } else {
+          timerId = setTimeout(reveal, 200)
+        }
+      }
+
       const observer = new IntersectionObserver(
         ([entry]) => {
           if (!entry?.isIntersecting) return
-          observer.disconnect()
-          setVisible(true)
+          reveal()
         },
         { rootMargin: '500px 0px' },
       )
       observer.observe(el)
-      return () => observer.disconnect()
+
+      if (document.readyState === 'complete') {
+        scheduleIdleReveal()
+      } else {
+        window.addEventListener('load', scheduleIdleReveal, { once: true })
+      }
+
+      return () => {
+        active = false
+        observer.disconnect()
+        window.removeEventListener('load', scheduleIdleReveal)
+        if (idleId !== null && typeof window.cancelIdleCallback === 'function') {
+          window.cancelIdleCallback(idleId)
+        }
+        if (timerId !== null) clearTimeout(timerId)
+      }
     }, [])
 
     if (!visible) return <div ref={ref} aria-hidden="true" />

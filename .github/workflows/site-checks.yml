@@ -38,7 +38,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: npm
       - uses: go-task/setup-task@v1
         with:
           version: '3.x'
@@ -51,14 +50,42 @@ jobs:
             public/artwork/grounded-discovery
           key: grounded-${{ runner.os }}-${{ hashFiles('assets/grounded/**', 'scripts/prepare-grounded-artwork.mjs', 'scripts/prepare-grounded-discovery.mts') }}
       - run: task remote:build
-      - name: Pack stamped export for browser shards
-        run: tar -cf - out .next/site-release.json | zstd -T0 -1 -o /tmp/site-export.tar.zst
+      - name: Pack stamped export delta parts for browser shards
+        run: node scripts/site-export-archive.mjs pack /tmp/site-export
       - uses: actions/upload-artifact@v4
         with:
-          name: site-export-${{ github.run_id }}
-          path: /tmp/site-export.tar.zst
+          name: site-export-core-${{ github.run_id }}
+          path: /tmp/site-export/core.tar.zst
           compression-level: 0
-          retention-days: 1
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-export-grounded-${{ github.run_id }}
+          path: /tmp/site-export/grounded.tar.zst
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-export-og-1-${{ github.run_id }}
+          path: /tmp/site-export/og-1.tar.zst
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-export-og-2-${{ github.run_id }}
+          path: /tmp/site-export/og-2.tar.zst
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-export-og-3-${{ github.run_id }}
+          path: /tmp/site-export/og-3.tar.zst
+          compression-level: 0
+          retention-days: 7
           if-no-files-found: error
 
   lint:
@@ -73,7 +100,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: npm
       - uses: go-task/setup-task@v1
         with:
           version: '3.x'
@@ -98,7 +124,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: npm
       - uses: go-task/setup-task@v1
         with:
           version: '3.x'
@@ -146,7 +171,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: npm
       - uses: go-task/setup-task@v1
         with:
           version: '3.x'
@@ -156,21 +180,39 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          key: playwright-chromium-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
       - name: Install Playwright Chromium
         run: |
-          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" = "true" ]; then
+          if [ -n "${PLAYWRIGHT_BROWSERS_PATH:-}" ] && ls "${PLAYWRIGHT_BROWSERS_PATH}"/chromium-* >/dev/null 2>&1; then
+            node_modules/.bin/playwright install-deps chromium
+          elif [ "${{ steps.playwright-cache.outputs.cache-hit }}" = "true" ]; then
             node_modules/.bin/playwright install-deps chromium
           else
             node_modules/.bin/playwright install --with-deps chromium
           fi
       - uses: actions/download-artifact@v4
         with:
-          name: site-export-${{ github.run_id }}
+          name: site-export-core-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-grounded-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-og-1-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-og-2-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-og-3-${{ github.run_id }}
           path: /tmp/site-export
       - name: Unpack and verify stamped export
         run: |
-          zstd -dc /tmp/site-export/site-export.tar.zst | tar -xf -
+          node scripts/site-export-archive.mjs unpack /tmp/site-export
           rm -rf /tmp/site-export
           node scripts/site-release.mjs verify-artifact "$EXPECTED_SHA"
       - name: Run Playwright shard (${{ matrix.group }} ${{ matrix.shard }}/${{ matrix.total }})
@@ -200,19 +242,56 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+      - name: Detect execution runtime
+        id: runtime
+        run: |
+          if [ -n "${CUTTLE_DEPPROXY_SETTINGS_FILE:-}" ] || [ -n "${CUTTLEFISH_GHA_COMPAT:-}" ]; then
+            echo "is_cuttlefish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "is_cuttlefish=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
       - uses: actions/download-artifact@v4
         with:
-          name: site-export-${{ github.run_id }}
+          name: site-export-core-${{ github.run_id }}
           path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-grounded-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-og-1-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-og-2-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-og-3-${{ github.run_id }}
+          path: /tmp/site-export
+      - name: Verify full reconstructed export
+        run: |
+          node scripts/site-export-archive.mjs unpack /tmp/site-export
+          rm -rf /tmp/site-export
+          node scripts/site-release.mjs verify-artifact "$EXPECTED_SHA"
       # upload-artifact rejects paths containing ':' and other characters that
       # are legal in exported routes (e.g. OpenRouter model ids ending ':free'),
-      # so ship the export as one tarball instead of a file tree.
+      # so ship the export as one tarball on GitHub Actions (Cuttlefish keeps
+      # the five verified site-export-* parts directly).
       - name: Pack the reviewed export
-        run: |
-          mkdir -p /tmp/review
-          zstd -dc /tmp/site-export/site-export.tar.zst | tar -xf - -C /tmp/review
-          tar -czf site-review.tar.gz -C /tmp/review out .next/site-release.json
+        if: steps.runtime.outputs.is_cuttlefish != 'true'
+        run: tar -czf site-review.tar.gz out .next/site-release.json
       - uses: actions/upload-artifact@v4
+        if: steps.runtime.outputs.is_cuttlefish != 'true'
         with:
           name: site-review-${{ github.event.pull_request.head.sha || github.sha }}
           path: site-review.tar.gz

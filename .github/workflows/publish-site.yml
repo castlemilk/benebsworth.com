@@ -72,7 +72,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: npm
       - uses: go-task/setup-task@v1
         with:
           version: '3.x'
@@ -93,12 +92,40 @@ jobs:
             grep -rqF -- "$value" out/_next/static || { echo "::error::a NEXT_PUBLIC value is missing from the built JS"; exit 1; }
           done
           grep -rqF --include='*.html' -- "$NEXT_PUBLIC_GA_MEASUREMENT_ID" out || grep -rqF -- "$NEXT_PUBLIC_GA_MEASUREMENT_ID" out/_next/static
-      - name: Pack stamped export for browser shards and upload
-        run: tar -cf - out .next/site-release.json | zstd -T0 -1 -o /tmp/site-export.tar.zst
+      - name: Pack stamped export delta parts for browser shards and upload
+        run: node scripts/site-export-archive.mjs pack /tmp/site-export
       - uses: actions/upload-artifact@v4
         with:
-          name: site-export-${{ github.run_id }}
-          path: /tmp/site-export.tar.zst
+          name: site-export-core-${{ github.run_id }}
+          path: /tmp/site-export/core.tar.zst
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-export-grounded-${{ github.run_id }}
+          path: /tmp/site-export/grounded.tar.zst
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-export-og-1-${{ github.run_id }}
+          path: /tmp/site-export/og-1.tar.zst
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-export-og-2-${{ github.run_id }}
+          path: /tmp/site-export/og-2.tar.zst
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-export-og-3-${{ github.run_id }}
+          path: /tmp/site-export/og-3.tar.zst
           compression-level: 0
           retention-days: 1
           if-no-files-found: error
@@ -118,7 +145,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: npm
       - uses: go-task/setup-task@v1
         with:
           version: '3.x'
@@ -142,7 +168,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: npm
       - uses: go-task/setup-task@v1
         with:
           version: '3.x'
@@ -191,7 +216,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: npm
       - uses: go-task/setup-task@v1
         with:
           version: '3.x'
@@ -201,21 +225,39 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          key: playwright-chromium-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
       - name: Install Playwright Chromium
         run: |
-          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" = "true" ]; then
+          if [ -n "${PLAYWRIGHT_BROWSERS_PATH:-}" ] && ls "${PLAYWRIGHT_BROWSERS_PATH}"/chromium-* >/dev/null 2>&1; then
+            node_modules/.bin/playwright install-deps chromium
+          elif [ "${{ steps.playwright-cache.outputs.cache-hit }}" = "true" ]; then
             node_modules/.bin/playwright install-deps chromium
           else
             node_modules/.bin/playwright install --with-deps chromium
           fi
       - uses: actions/download-artifact@v4
         with:
-          name: site-export-${{ github.run_id }}
+          name: site-export-core-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-grounded-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-og-1-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-og-2-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-og-3-${{ github.run_id }}
           path: /tmp/site-export
       - name: Unpack and verify stamped export
         run: |
-          zstd -dc /tmp/site-export/site-export.tar.zst | tar -xf -
+          node scripts/site-export-archive.mjs unpack /tmp/site-export
           rm -rf /tmp/site-export
           node scripts/site-release.mjs verify-artifact "$EXPECTED_SHA"
       - name: Run Playwright shard (${{ matrix.group }} ${{ matrix.shard }}/${{ matrix.total }})
@@ -238,18 +280,33 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: npm
       - uses: go-task/setup-task@v1
         with:
           version: '3.x'
       - run: npm ci --no-audit --no-fund
       - uses: actions/download-artifact@v4
         with:
-          name: site-export-${{ github.run_id }}
+          name: site-export-core-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-grounded-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-og-1-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-og-2-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-og-3-${{ github.run_id }}
           path: /tmp/site-export
       - name: Unpack validated export
         run: |
-          zstd -dc /tmp/site-export/site-export.tar.zst | tar -xf -
+          node scripts/site-export-archive.mjs unpack /tmp/site-export
           rm -rf /tmp/site-export
       - name: Publish the checked export and verify production bytes
         env:

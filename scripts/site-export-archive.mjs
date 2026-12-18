@@ -1,0 +1,195 @@
+#!/usr/bin/env node
+// Delta + bounded-chunk zstd archiver for the stamped static export.
+//
+// Files in out/ that are byte-identical to git-tracked public/ files (~358 MB
+// of committed audio, WebP, GLB, PNG, and SVG media) are recorded in a
+// rehydrate list and restored via hardlink/copy on unpack from the shard's own
+// checkout. All remaining generated files are split into bounded zstd parts
+// (~30-35 MB each) so both GitHub Actions and Cuttlefish shared artifact
+// storage upload and finalize in seconds. Downstream jobs always verify every
+// restored byte with `site-release.mjs verify-artifact`.
+import { createHash } from 'node:crypto'
+import { execFileSync, spawnSync } from 'node:child_process'
+import {
+  copyFileSync,
+  existsSync,
+  linkSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+export const PART_NAMES = ['core', 'grounded', 'og-1', 'og-2', 'og-3']
+const REHYDRATE_FILE = '.next/site-export-rehydrate.json'
+
+function sha256File(path) {
+  return createHash('sha256').update(readFileSync(path)).digest('hex')
+}
+
+export function trackedPublicPaths(root) {
+  const raw = execFileSync('git', ['ls-files', '-z', 'public'], {
+    cwd: root,
+    encoding: 'utf8',
+    maxBuffer: 64 * 1024 * 1024,
+  })
+  const set = new Set()
+  for (const entry of raw.split('\0')) {
+    if (entry.startsWith('public/')) set.add(entry.slice('public/'.length))
+  }
+  return set
+}
+
+export function classifyExportFiles(root, stampedFiles, trackedPublic = trackedPublicPaths(root)) {
+  const rehydrate = []
+  const core = []
+  const grounded = []
+  const og = []
+
+  for (const rel of Object.keys(stampedFiles).sort()) {
+    if (trackedPublic.has(rel)) {
+      const pubPath = join(root, 'public', rel)
+      if (existsSync(pubPath) && statSync(pubPath).isFile() && sha256File(pubPath) === stampedFiles[rel]) {
+        rehydrate.push(rel)
+        continue
+      }
+    }
+    const outPath = `out/${rel}`
+    if (rel === 'opengraph-image.png' || rel.endsWith('/opengraph-image.png')) {
+      og.push(outPath)
+    } else if (rel.startsWith('artwork/grounded/') || rel.startsWith('artwork/grounded-discovery/')) {
+      grounded.push(outPath)
+    } else {
+      core.push(outPath)
+    }
+  }
+
+  return { rehydrate, core, grounded, og }
+}
+
+export function splitBalanced(items, parts) {
+  const buckets = Array.from({ length: parts }, () => [])
+  for (let i = 0; i < items.length; i++) {
+    buckets[i % parts].push(items[i])
+  }
+  return buckets
+}
+
+function tarZstdPack(root, fileList, archivePath) {
+  const listPath = `${archivePath}.files`
+  const tarPath = `${archivePath}.tar`
+  writeFileSync(listPath, fileList.join('\n') + (fileList.length ? '\n' : ''))
+  try {
+    const tarArgs = fileList.length > 0 ? ['-cf', tarPath, '-T', listPath] : ['-cf', tarPath, '-T', '/dev/null']
+    const tar = spawnSync('tar', tarArgs, { cwd: root, stdio: 'inherit' })
+    if (tar.error) throw tar.error
+    if (tar.status !== 0) throw new Error(`tar failed for ${archivePath} (exit ${tar.status})`)
+
+    const zstd = spawnSync('zstd', ['-T0', '-3', '-q', '-f', '--rm', tarPath, '-o', archivePath], {
+      cwd: root,
+      stdio: 'inherit',
+    })
+    if (zstd.error) throw zstd.error
+    if (zstd.status !== 0) throw new Error(`zstd failed for ${archivePath} (exit ${zstd.status})`)
+  } finally {
+    rmSync(listPath, { force: true })
+    rmSync(tarPath, { force: true })
+  }
+}
+
+function tarZstdUnpack(root, archivePath) {
+  const tarPath = `${archivePath}.unpack.tar`
+  try {
+    const zstd = spawnSync('zstd', ['-dq', '-f', archivePath, '-o', tarPath], {
+      cwd: root,
+      stdio: 'inherit',
+    })
+    if (zstd.error) throw zstd.error
+    if (zstd.status !== 0) throw new Error(`zstd -d failed for ${archivePath} (exit ${zstd.status})`)
+
+    const tar = spawnSync('tar', ['-xf', tarPath], { cwd: root, stdio: 'inherit' })
+    if (tar.error) throw tar.error
+    if (tar.status !== 0) throw new Error(`tar -xf failed for ${archivePath} (exit ${tar.status})`)
+  } finally {
+    rmSync(tarPath, { force: true })
+  }
+}
+
+export function packSiteExport(root, destDir) {
+  const manifestPath = join(root, '.next/site-release.json')
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
+  const { rehydrate, core, grounded, og } = classifyExportFiles(root, manifest.files)
+
+  mkdirSync(destDir, { recursive: true })
+  writeFileSync(join(root, REHYDRATE_FILE), JSON.stringify({ rehydrate }, null, 2) + '\n')
+
+  try {
+    const [og1, og2, og3] = splitBalanced(og, 3)
+    const buckets = {
+      core: [...core, 'out/build-info.json', '.next/site-release.json', REHYDRATE_FILE],
+      grounded,
+      'og-1': og1,
+      'og-2': og2,
+      'og-3': og3,
+    }
+    for (const part of PART_NAMES) {
+      tarZstdPack(root, buckets[part], join(destDir, `${part}.tar.zst`))
+    }
+  } finally {
+    rmSync(join(root, REHYDRATE_FILE), { force: true })
+  }
+
+  const sizes = {}
+  for (const part of PART_NAMES) {
+    sizes[`${part}.tar.zst`] = statSync(join(destDir, `${part}.tar.zst`)).size
+  }
+  return {
+    rehydratedFromPublic: rehydrate.length,
+    coreFiles: core.length,
+    groundedFiles: grounded.length,
+    ogFiles: og.length,
+    sizes,
+  }
+}
+
+export function unpackSiteExport(root, srcDir) {
+  for (const part of PART_NAMES) {
+    const archivePath = join(srcDir, `${part}.tar.zst`)
+    if (!existsSync(archivePath)) throw new Error(`Missing export archive part: ${archivePath}`)
+    tarZstdUnpack(root, archivePath)
+  }
+
+  const rehydratePath = join(root, REHYDRATE_FILE)
+  const { rehydrate } = JSON.parse(readFileSync(rehydratePath, 'utf8'))
+  for (const rel of rehydrate) {
+    const src = join(root, 'public', rel)
+    const dst = join(root, 'out', rel)
+    if (!existsSync(src)) throw new Error(`Missing git-tracked public asset: public/${rel}`)
+    mkdirSync(dirname(dst), { recursive: true })
+    rmSync(dst, { force: true })
+    try {
+      linkSync(src, dst)
+    } catch {
+      copyFileSync(src, dst)
+    }
+  }
+  rmSync(rehydratePath, { force: true })
+  return { rehydrated: rehydrate.length }
+}
+
+function main() {
+  const [command, dir] = process.argv.slice(2)
+  const root = process.cwd()
+  if (!dir || (command !== 'pack' && command !== 'unpack')) {
+    throw new Error('Usage: site-export-archive.mjs <pack|unpack> <directory>')
+  }
+  const result = command === 'pack' ? packSiteExport(root, resolve(dir)) : unpackSiteExport(root, resolve(dir))
+  process.stdout.write(JSON.stringify(result, null, 2) + '\n')
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main()
+}

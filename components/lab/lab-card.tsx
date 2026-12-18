@@ -13,10 +13,9 @@ const CARD_CLASS =
 
 function LiveLabCard({ slug, title }: { slug: string; title: string }) {
   const ref = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(() => typeof IntersectionObserver === 'undefined')
+  const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    if (visible) return
     const el = ref.current
     if (!el || typeof IntersectionObserver === 'undefined') {
       setVisible(true)
@@ -32,7 +31,7 @@ function LiveLabCard({ slug, title }: { slug: string; title: string }) {
     )
     observer.observe(el)
     return () => observer.disconnect()
-  }, [visible])
+  }, [])
 
   return (
     <div ref={ref} className="w-full">

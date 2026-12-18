@@ -1,0 +1,174 @@
+---
+title: "A ReLU network folds space into flat facets"
+date: "2026-12-18T00:00:00.000Z"
+description: "A ReLU network is a surface of flat pieces. Counting them exactly shows why twelve units make at most 79 pieces in one layer and 176 when folded three deep."
+labels: ai,machine-learning,neural-networks,expressivity
+draft: true
+release: false
+heroImage: /blog/a-relu-network-folds-space-into-flat-facets/hero.webp
+takeaways:
+  - "One hidden layer of n ReLU units on a two-dimensional input makes at most 1 + n + n(n - 1)/2 flat regions: 11 for 4 units and 79 for 12."
+  - "Three layers of 4 units can fold the square into 16 mirrored cells of 11 facets each, 176 regions from the same 12 units. One layer needs 19 units to match."
+  - "On a line, L layers of width 2 make 2^L pieces against at most 2L + 1 for one layer, which is 1,024 against 21 at L = 10."
+  - "Folding needs aligned weights. Across 2,000 seeded draws of a 3 x 4 network the count averaged 40.9, and only 18 draws passed the one-layer bound of 79."
+---
+
+A network built from rectified linear units never draws a curve. Each unit computes $\max(0, z)$ of an affine function, so the whole network is one continuous surface made of flat pieces joined along creases. The number of pieces measures how much shape the network can hold.
+
+Take twelve units and a two-dimensional input. In one hidden layer they cut the plane into at most 79 flat regions, whatever the weights. Arrange the same twelve as three layers of four, with weights chosen by hand, and the output has 176 regions inside the square $[-1, 1]^2$. A single layer needs 19 units to reach 176. No unit became more capable. The later layers reuse the creases of the earlier ones.
+
+This essay assumes vectors, affine maps and the idea of a hidden layer. Inputs $x = (x_1, x_2)$ are dimensionless, and a network has $L$ hidden layers of $n$ units with a linear readout. A linear region is a maximal connected set of inputs on which the output is one affine function, the definition Montúfar and colleagues use. Every count below is exact and refers to the window $\Omega = [-1, 1]^2$ unless stated otherwise. Each weight is a fixed constant, and no training happens anywhere.
+
+## One layer draws lines
+
+With one hidden layer the network is a weighted sum of $n$ hinges.
+
+<Equation id="eqn:relu-folding-regions-1" number="1" caption="A one-hidden-layer ReLU network on a two-dimensional input. Unit i is zero on one side of the line w_i . x + b_i = 0 and affine on the other." latex="f(x) = c + \sum_{i=1}^{n} v_i \max\bigl(0,\; w_i \cdot x + b_i\bigr), \qquad x \in \mathbb{R}^2">
+
+$$
+f(x) = c + \sum_{i=1}^{n} v_i \max\bigl(0,\; w_i \cdot x + b_i\bigr), \qquad x \in \mathbb{R}^2
+$$
+
+</Equation>
+
+Unit $i$ is silent on one side of the line $w_i \cdot x + b_i = 0$ and affine on the other. Crossing that line adds $v_i w_i$ to the gradient of $f$ and changes nothing else. So the creases of $f$ are $n$ straight lines, and the regions of $f$ are the regions those lines cut from the plane.
+
+Count them by adding lines one at a time. The empty plane is one region. Suppose no two lines are parallel and no three meet at a point. Then the $k$-th line crosses the $k - 1$ earlier ones at distinct points. Those points cut it into $k$ pieces, and each piece splits one existing region in two. The $k$-th line therefore adds $k$ regions.
+
+<Equation id="eqn:relu-folding-regions-2" number="2" caption="Regions cut from the plane by n lines in general position, and so the most linear regions one hidden layer of n units can have on a two-dimensional input." latex="R_1(n) = 1 + \sum_{k=1}^{n} k = 1 + n + \binom{n}{2}">
+
+$$
+R_1(n) = 1 + \sum_{k=1}^{n} k = 1 + n + \binom{n}{2}
+$$
+
+</Equation>
+
+Four units give $1 + 4 + 6 = 11$ regions, and twelve give $1 + 12 + 66 = 79$. Lines in general position reach the count exactly, and any other placement falls short. With $d$ inputs the count becomes $\sum_{j=0}^{d} \binom{n}{j}$, which Montúfar and colleagues take from Zaslavsky's 1975 theory of hyperplane arrangements. Because $R_1$ is quadratic in $n$, doubling the width of one layer roughly quadruples its regions.
+
+![A faceted surface above a square floor for one hidden layer of four units: four straight amber crease lines cross at six points inside the square and divide both the floor and the surface into eleven flat regions, with a white cut line crossing three of them.](./one-layer-eleven-facets.webp)
+
+The Lab's first layer is a seeded arrangement of lines, placed so that every pair crosses inside the window. Its first 2, 3, 4 and 5 lines show 4, 7, 11 and 16 regions, the full $R_1(n)$ each time.
+
+<Callout type="warning">
+A window can hide regions. Two lines that meet beyond its edge leave 3 visible regions where the plane has 4. The one-layer bound of Equation (2) holds over the whole plane, so it also caps what any window shows.
+</Callout>
+
+## A second layer bends its creases
+
+A unit in the second layer takes an affine function of the first layer's outputs. Inside one first-layer region those outputs are affine in $x$, so the unit's crease is a straight segment there. At a first-layer crease the segment changes direction, because a different set of first-layer units is active on the far side. Deeper creases are bent lines that kink where they cross earlier ones.
+
+That observation gives an upper bound. Call a set on which every unit keeps its on or off state an activation cell. Each cell is a convex polygon, and the next layer's $n$ units cut it with at most $n$ straight segments into at most $R_1(n)$ parts.
+
+<Equation id="eqn:relu-folding-regions-3" number="3" caption="Each layer multiplies the number of activation cells by at most R_1(n), so L layers of width n have at most R_1(n)^L cells on a two-dimensional input." latex="N(n, L) \;\le\; R_1(n)^{L} = \left(1 + n + \binom{n}{2}\right)^{L}">
+
+$$
+N(n, L) \;\le\; R_1(n)^{L} = \left(1 + n + \binom{n}{2}\right)^{L}
+$$
+
+</Equation>
+
+For three layers of four units the ceiling is $11^3 = 1{,}331$ cells. One layer holding the same twelve units stops at $R_1(12) = 79$ regions. Linear regions can be fewer than cells, because two neighbouring cells sometimes carry the same affine function and merge.
+
+## Fold first, then draw
+
+Montúfar, Pascanu, Cho and Bengio showed in 2014 how to use the room on purpose. Spend the early layers on folding the input, and let only the last layer draw.
+
+Two units fold an interval in half.
+
+<Equation id="eqn:relu-folding-regions-4" number="4" caption="A two-unit fold of the interval [-1, 1]. Both halves map onto the whole interval, so t and -t land on the same point." latex="Z(t) = -1 + 2\max(0,\; t + 1) - 4\max(0,\; t) = 1 - 2\lvert t \rvert, \qquad t \in [-1, 1]">
+
+$$
+Z(t) = -1 + 2\max(0,\; t + 1) - 4\max(0,\; t) = 1 - 2\lvert t \rvert, \qquad t \in [-1, 1]
+$$
+
+</Equation>
+
+$Z$ maps both $[-1, 0]$ and $[0, 1]$ onto the whole of $[-1, 1]$. Four units apply $Z$ to each coordinate and fold the square into quarters. The first unit of each pair has its crease on the window's edge and never switches inside $\Omega$. The affine step that forms $Z$ from two rectifiers costs no layer, because the next layer's weights absorb it.
+
+Now give the next layer the Lab's four-line arrangement. It acts on the folded coordinates, so it cannot tell the four quarters apart. As a worked check, the two-layer network returns $-0.0469$ at each of the four inputs $(\pm 0.3, \pm 0.6)$. That is the one-layer network's value at the folded point $(0.4, -0.2)$. The 11-region pattern appears once in each quarter, mirrored across the fold lines, for $4 \times 11 = 44$ regions from 8 units. One layer of 8 units stops at $R_1(8) = 37$.
+
+![Top view of the input square for two layers of four units: amber fold lines along both axes split it into four quarters, and each quarter holds a mirror image of the same four cyan crease lines and eleven facets, 44 regions in all.](./four-mirrored-copies.webp)
+
+Each further folding layer quarters every cell again.
+
+<Equation id="eqn:relu-folding-regions-5" number="5" caption="Linear regions of the folding construction in the window: each of the first L - 1 layers folds the first coordinate ceil(n/2) times and the second floor(n/2) times, and the last layer draws R_1(n) regions in every cell." latex="N_{\mathrm{fold}}(n, L) = \Bigl(\bigl\lceil \tfrac{n}{2} \bigr\rceil \bigl\lfloor \tfrac{n}{2} \bigr\rfloor\Bigr)^{L-1} R_1(n)">
+
+$$
+N_{\mathrm{fold}}(n, L) = \Bigl(\bigl\lceil \tfrac{n}{2} \bigr\rceil \bigl\lfloor \tfrac{n}{2} \bigr\rfloor\Bigr)^{L-1} R_1(n)
+$$
+
+</Equation>
+
+At width 4 this reads 11, 44 and 176 for depths 1, 2 and 3, and an exact partition of the Lab's networks returns the same three numbers.
+
+Theorem 4 of the 2014 paper states the general case. With $n_0$ inputs and layers of width $n_i \ge n_0$, some network has at least $\prod_{i=1}^{L-1} \lfloor n_i / n_0 \rfloor^{n_0} \sum_{j=0}^{n_0} \binom{n_L}{j}$ regions. For two inputs and even $n$ that is Equation (5). For odd $n$ the theorem leaves one unit idle. The Lab spends it on an extra fold of $x_1$ and counts 576 regions at width 5 and depth 3, where the theorem promises 256.
+
+<Callout type="thinking">
+Why do mirrored facets never merge into one region? A facet and its reflection have mirrored gradients, so they are different affine functions. The exception is a facet whose gradient has no component across the fold line, such as a flat cell where every unit is off. At widths 3, 4 and 5 the Lab's arrangement has no such facet, and none of the 176 cells merges.
+</Callout>
+
+Open the Lab at its entry frame, **Folded 3 × 4 (176 regions)**. The floor is the input square and the surface above it is the output. Amber, cyan and rose lines are the creases of layers 1, 2 and 3. The readouts show 176 regions as 16 copies of 11, a one-layer ceiling of 79 for 12 units, and 16 pieces along the white cut at $x_2 = -0.38$. Press **Top view** to see the sixteen mirrored cells. Then step back through **Folded 2 × 4 (44 regions)** and **One layer of 4 (11 regions)** to undo the folds one layer at a time.
+
+<SpatialLab slug="relu-folding-regions" />
+
+## The same argument on a line
+
+Telgarsky made the depth argument in one dimension, where it needs no geometry. He calls a function on a line with $t$ affine pieces a $t$-sawtooth. Adding a $k$-sawtooth to an $l$-sawtooth gives at most $k + l$ pieces, and composing them gives at most $kl$. A hidden layer of $m$ units only adds hinges. Each hinge supplies one knot, so one layer has at most $m + 1$ pieces. Depth composes.
+
+His example is the mirror map, which on $[0, 1]$ equals $m(x) = 2\max(0, x) - 4\max(0, x - \tfrac{1}{2})$, a tent that rises to 1 at $x = \tfrac{1}{2}$ and returns to 0 at $x = 1$. Each composition doubles the teeth. For instance $m(m(0.3)) = m(0.6) = 0.8$, and $m \circ m$ has four pieces where $m$ has two.
+
+<Equation id="eqn:relu-folding-regions-6" number="6" caption="Affine pieces on [0, 1] of the L-fold mirror map, computed by L hidden layers of width 2, against the most one hidden layer of the same 2L units can have." latex="\operatorname{pieces}\bigl(m^{\circ L}\bigr) = 2^{L} \qquad \text{against} \qquad 2L + 1">
+
+$$
+\operatorname{pieces}\bigl(m^{\circ L}\bigr) = 2^{L} \qquad \text{against} \qquad 2L + 1
+$$
+
+</Equation>
+
+At depths 1 and 2 the stack loses, 2 against 3 and 4 against 5. From $L = 3$ it wins, 8 against 7. At $L = 10$ twenty units make 1,024 pieces where one layer makes at most 21. A single layer needs 1,023 units to match.
+
+Telgarsky writes the mirror map with an outer rectifier, which costs two layers per fold. Absorbing each affine step into the next layer, as above, brings that to one layer of width 2. His 2016 paper turns the count into an approximation result. For every $k$ there are networks with $\Theta(k^3)$ layers and a constant number of nodes per layer that no network with $O(k)$ layers can approximate unless it has $\Omega(2^k)$ nodes.
+
+![Linked plate for three layers of four units. The top panel shows the output along the cut at x2 = -0.38 as a 16-piece sawtooth with knots coloured by layer. The lower panels plot one-layer counts 4, 7, 11 and 16 on the curve R1(n), and regions against depth on a log axis: folded 11, 44, 176, seeded 11, 24, 40, and the one-layer bound 11, 37, 79.](./cut-profile-and-region-counts.svg)
+
+The white cut in the Lab is this argument inside the two-dimensional network. Along $x_2 = -0.38$ the folded 3 × 4 output has 16 pieces. They are the last layer's four-piece profile, mirrored four times by two folds of $x_1$. One layer of twelve units puts at most 13 pieces on any line.
+
+## Random weights rarely fold
+
+The folded network is a construction. Each folding layer must place its creases exactly on the mirror lines of the layer before. The Lab's second weight set keeps the four-line first layer and draws every deeper weight from a seeded generator, uniform within $\pm\sqrt{6/n}$, with biases within $\pm\tfrac{1}{2}$. For three layers of four units that draw has 40 regions, about half the one-layer bound.
+
+One draw proves little, so the model repeats it 2,000 times with fresh seeds and counts each network exactly.
+
+| Network | Folded | One-layer bound | Seeded mean | Seeded maximum | Draws above the bound |
+|---|---|---|---|---|---|
+| 2 layers × 4 units | 44 | 37 | 25.9 | 51 | 72 of 2,000 |
+| 3 layers × 4 units | 176 | 79 | 40.9 | 99 | 18 of 2,000 |
+
+The median 3 × 4 draw has 40 regions, and the Lab's seed was chosen to sit at that median. Fewer than 1 draw in 100 beats a single layer of twelve units, and the best reaches 99.
+
+Hanin and Rolnick proved a general version in 2019. For networks at initialisation, the average number of regions along any line grows linearly in the total number of neurons, not exponentially in depth. Their experiments suggest the count stays far below exponential after training as well.
+
+<PullQuote>
+Depth makes exponential region counts possible. It does not make them likely.
+</PullQuote>
+
+## What the model leaves out
+
+The Lab counts regions for two inputs and at most 15 units, inside a window. Practical networks have thousands of inputs, where the regions are polytopes that no picture shows and exact counting is expensive.
+
+A count ignores size. The smallest of the 176 folded regions has area 0.0026, in a window of area 4. The smallest region of the seeded 3 × 4 network has area 0.00006, under a 60,000th of the window.
+
+Folding steepens the surface. The steepest facet of the one-layer network has gradient magnitude 2.71. One fold raises it to 5.43 and two folds to 10.86, doubling each time. The Lab rescales heights so all three fit the stage. On the line the $L$-fold mirror map has slope $\pm 2^L$.
+
+Equal units are not equal parameters. The 3 × 4 network has 57 weights and biases, and one layer of twelve units has 49. More regions means more capacity. The count does not say whether the regions sit where the data needs them.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/relu-folding-regions/)
+
+- [Guido Montúfar, Razvan Pascanu, Kyunghyun Cho and Yoshua Bengio, *On the Number of Linear Regions of Deep Neural Networks* (Advances in Neural Information Processing Systems 27, 2014)](https://arxiv.org/abs/1402.1869): the folding construction and Theorem 4, the lower bound used above.
+- [Matus Telgarsky, *Benefits of depth in neural networks* (COLT 2016)](https://arxiv.org/abs/1602.04485): the approximation separation between $\Theta(k^3)$ and $O(k)$ layers.
+- [Matus Telgarsky, *Representation Benefits of Deep Feedforward Networks* (2015)](https://arxiv.org/abs/1509.08101): the short note with the mirror map and the sawtooth lemmas.
+- [Razvan Pascanu, Guido Montúfar and Yoshua Bengio, *On the number of response regions of deep feed forward networks with piece-wise linear activations* (ICLR 2014)](https://arxiv.org/abs/1312.6098): the earlier region count for deep rectifier networks.
+- [Boris Hanin and David Rolnick, *Complexity of Linear Regions in Deep Networks* (ICML 2019)](https://arxiv.org/abs/1901.09021): region counts at initialisation grow with the number of neurons, far below the maximum.
+- Thomas Zaslavsky, *Facing up to arrangements: face-count formulas for partitions of space by hyperplanes* (Memoirs of the American Mathematical Society 154, 1975): the general theory behind Equation (2).

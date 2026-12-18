@@ -1,0 +1,170 @@
+---
+title: "The inner ear unrolls pitch along a spiral"
+date: "2026-12-18T00:00:00.000Z"
+description: "Greenwood's map puts 440 Hz 25.85 mm along a 35 mm membrane and gives a high octave 5 mm but the lowest 0.83 mm. A passive wave model shows why each tone stops where it does."
+labels: biology,neuroscience,acoustics,hearing
+draft: true
+release: false
+heroImage: /blog/the-inner-ear-unrolls-pitch-along-a-spiral/hero.webp
+takeaways:
+  - "Greenwood's map f = 165.4 (10^(2.1x) − 0.88) Hz places 440 Hz 25.85 mm from the base of a 35 mm basilar membrane, and 880 Hz 4.06 mm closer in."
+  - "Well above the 145.6 Hz corner an octave takes close to 5.02 mm of membrane. The 20 to 40 Hz octave gets 0.83 mm."
+  - "In a passive long-wave model the 440 Hz wave crests 0.99 mm short of its resonant place and is under 1% of the crest 0.92 mm beyond it."
+  - "By the same map a cochlear implant contact 20 mm from the base sits at the 1,168 Hz place."
+---
+
+Sing a note, any note in the standard repertoire. None of the basal half of your inner ear is tuned to its fundamental. The basilar membrane, the $35\text{ mm}$ strip of tissue that sorts sound by frequency, gives its first $17.5\text{ mm}$ to frequencies above $1{,}710\text{ Hz}$, and the top F of Mozart's Queen of the Night is $1{,}397\text{ Hz}$. Concert A at $440\text{ Hz}$ belongs $25.85\text{ mm}$ along, most of the way to the far end. The piano's whole bottom octave takes $1.07\text{ mm}$ near the tip.
+
+The membrane lays pitch out the way a slide rule lays out numbers. Equal ratios take equal lengths, about $5\text{ mm}$ for every doubling of frequency, until the scale runs out of room near the far end and bunches up. A formula with three constants reproduces the layout, and a short piece of fluid mechanics explains why each wave stops where the formula says.
+
+We'll assume logarithms, complex exponentials and a second-order differential equation. Frequencies are in hertz and lengths in millimetres. Two coordinates run along the membrane. Greenwood's $x$ is the fraction of its length measured from the apex, the tip of the spiral. The distance from the base, where sound enters, is $d = L(1 - x)$ with $L = 35\text{ mm}$. Notes are equal-tempered with A4 at $440\text{ Hz}$.
+
+## One formula for where each pitch lives
+
+The basilar membrane runs the length of the cochlea, about two and a half turns. Sound arrives at the base and sets off a wave that runs along the membrane toward the apex. Georg von Békésy watched these waves under a microscope in cadaver ears and saw that each frequency peaks at its own place, high frequencies near the base and low ones near the apex.
+
+Donald Greenwood turned that picture into a formula. In 1961 he assumed that a critical band, the span of frequency over which the ear pools sound energy, covers the same length of membrane everywhere, and integrated. In his 1990 review the resulting function fits Békésy's human measurements and, with other constants, a range of other species.
+
+<Equation id="eqn:cochlear-tonotopy-1" number="1" caption="Greenwood's frequency-position function with his human constants. x is the fraction of basilar-membrane length measured from the apex." latex="f(x) = A\left(10^{a x} - k\right), \qquad A = 165.4\text{ Hz},\quad a = 2.1,\quad k = 0.88">
+
+$$
+f(x) = A\left(10^{a x} - k\right), \qquad A = 165.4\text{ Hz},\quad a = 2.1,\quad k = 0.88
+$$
+
+</Equation>
+
+Put $x = 0$ and the apex comes out at $165.4 \times 0.12 = 19.85\text{ Hz}$. Put $x = 1$ and the base is $165.4\,(10^{2.1} - 0.88) = 20{,}677\text{ Hz}$. The two ends land on the familiar limits of hearing, a ratio of $1{,}042$ or $10.02$ octaves. The constant $k$ does the work at the bottom: without it the apex would sit at $A = 165.4\text{ Hz}$.
+
+To find where a tone lives we invert the function.
+
+<Equation id="eqn:cochlear-tonotopy-2" number="2" caption="The inverse map: the place of a tone of frequency f, as a fraction from the apex and as a distance from the base." latex="x(f) = \frac{1}{a}\log_{10}\!\left(\frac{f}{A} + k\right), \qquad d(f) = L\,\bigl(1 - x(f)\bigr)">
+
+$$
+x(f) = \frac{1}{a}\log_{10}\!\left(\frac{f}{A} + k\right), \qquad d(f) = L\,\bigl(1 - x(f)\bigr)
+$$
+
+</Equation>
+
+For concert A, $440 / 165.4 = 2.660$. Adding $0.88$ gives $3.540$, whose logarithm is $0.5490$, and dividing by $2.1$ gives $x = 0.2614$. That is $9.15\text{ mm}$ from the apex and $25.85\text{ mm}$ from the base. For $1\text{ kHz}$ the same steps give $x = 0.4002$, which is $14.01\text{ mm}$ from the apex and $20.99\text{ mm}$ from the base.
+
+![Linked plate. Above, Greenwood's map on a log frequency axis against distance from the base, with markers at 440 Hz (25.85 mm) and 880 Hz (21.79 mm). Below, the passive wave envelope of each tone.](./greenwood-map-and-wave-envelopes.svg)
+
+On a log axis the map is close to a straight line over the basal half of the membrane, then bends down toward the apex. The dashed line is the pure exponential you get by setting $k = 0$.
+
+## Five millimetres an octave, until the apex
+
+A straight line on a log axis means equal ratios take equal lengths. To see how equal, we differentiate equation (2) with respect to $\log_2 f$.
+
+<Equation id="eqn:cochlear-tonotopy-3" number="3" caption="Local scale of the map in millimetres per octave. The first factor is the exponential limit, 5.02 mm; the second falls to one half at f = Ak = 145.6 Hz." latex="L\,\frac{\mathrm{d}x}{\mathrm{d}\log_2 f} = \frac{L\log_{10}2}{a}\cdot\frac{f}{f + A k}">
+
+$$
+L\,\frac{\mathrm{d}x}{\mathrm{d}\log_2 f} = \frac{L\log_{10}2}{a}\cdot\frac{f}{f + A k}
+$$
+
+</Equation>
+
+The first factor is $35 \times 0.30103 / 2.1 = 5.02\text{ mm}$ per octave. The second is the fraction $f / (f + 145.6\text{ Hz})$. At $4{,}186\text{ Hz}$, the top key of a piano, the scale is $4.85\text{ mm}$ per octave. At $1\text{ kHz}$ it is $4.38$ and at $440\text{ Hz}$ it is $3.77$. At the corner frequency $Ak = 145.6\text{ Hz}$ it is half the limit, $2.51$, and at A0 ($27.5\text{ Hz}$) it is down to $0.80$.
+
+Whole octaves tell the same story. From $10$ to $20\text{ kHz}$ the membrane spends $4.97\text{ mm}$, and from A4 to A5 it spends $4.06\text{ mm}$. From $20$ to $40\text{ Hz}$ it spends $0.83\text{ mm}$, a sixth of what the top octave gets. The 88 keys of a piano, A0 to C8, cover $23.31\text{ mm}$, two thirds of the membrane.
+
+![The 35 mm basilar membrane unrolled into a straight ribbon that widens toward the apex. White ticks at every A sit nearly 5 mm apart near the base and crowd together at the apex.](./unrolled-octave-ruler.webp)
+
+Read the other way round, equation (1) says how many hertz one millimetre covers: $\lvert \mathrm{d}f/\mathrm{d}d \rvert = (a \ln 10 / L)(f + Ak)$, or $0.138\,(f + 145.6)$ hertz per millimetre. At $1\text{ kHz}$ that is $158\text{ Hz}$, close to the $160\text{ Hz}$ of Zwicker's tabulated critical band there. A constant length per critical band is the assumption Greenwood started from, so it had better be.
+
+<Callout type="thinking">
+How fine is the ruler? Practised listeners can tell $1{,}000\text{ Hz}$ from $1{,}003\text{ Hz}$. On the map that step moves the place by $18.9\ \mu\text{m}$. The membrane carries about $3{,}500$ inner hair cells in one row, $10\ \mu\text{m}$ apiece, so the step is roughly two hair cells. Place is probably not the whole story of pitch, since nerve fibres also lock their firing to the waveform up to a few kilohertz.
+</Callout>
+
+## Why each tone stops where it does
+
+Unroll the cochlea into a box: two fluid-filled ducts of effective height $h$, one above the other, separated by a partition that carries the membrane. Let $P(d)\,e^{i\omega t}$ be the pressure difference across the partition.
+
+Two statements about the fluid are enough. A pressure gradient along a duct accelerates the fluid in it. And fluid that stops flowing along the duct has gone into moving the partition. Give the partition a surface mass $m$, a stiffness $s(d)$ and a damping $r(d)$ per unit area, and the two statements combine into one equation.
+
+<Equation id="eqn:cochlear-tonotopy-4" number="4" caption="One-dimensional long-wave equation for the pressure difference across the cochlear partition. ω_r is the local resonance √(s/m), δ = r/√(sm) = 1/Q is the loss factor and ρ is the fluid density." latex="\frac{\mathrm{d}^2 P}{\mathrm{d}d^2} + k^2(d)\,P = 0, \qquad k^2(d) = \frac{K_0^2\,\omega^2}{\omega_r(d)^2 - \omega^2 + i\,\delta\,\omega\,\omega_r(d)}, \qquad K_0^2 = \frac{2\rho}{h m}">
+
+$$
+\frac{\mathrm{d}^2 P}{\mathrm{d}d^2} + k^2(d)\,P = 0, \qquad k^2(d) = \frac{K_0^2\,\omega^2}{\omega_r(d)^2 - \omega^2 + i\,\delta\,\omega\,\omega_r(d)}, \qquad K_0^2 = \frac{2\rho}{h m}
+$$
+
+</Equation>
+
+Everything interesting is in the denominator. Near the base the partition is stiff, $\omega_r \gg \omega$, and $k \approx K_0\,\omega / \omega_r$ is real. That's an ordinary wave with speed $\omega_r / K_0 = \sqrt{s h / 2\rho}$, and a slow one. With the values below, $\omega_r / K_0$ is $65\text{ m/s}$ at the base and has fallen to $1.38\text{ m/s}$ by the $440\text{ Hz}$ place, against roughly $1{,}500\text{ m/s}$ for sound in water.
+
+As the wave runs toward the apex the stiffness falls, $\omega_r$ drops toward $\omega$, and $k$ grows. The wave slows and its wavelength shrinks. Where the wavenumber changes slowly the solution has the WKB form.
+
+<Equation id="eqn:cochlear-tonotopy-5" number="5" caption="WKB form of the travelling wave and the membrane displacement D it drives. The imaginary part of k is negative, so the exponential also decays." latex="P(d) \approx \frac{C}{\sqrt{k(d)}}\,\exp\!\left(-i\int_0^{d} k\,\mathrm{d}d'\right), \qquad D(d) = \frac{P(d)}{m\left(\omega_r^2 - \omega^2 + i\,\delta\,\omega\,\omega_r\right)}">
+
+$$
+P(d) \approx \frac{C}{\sqrt{k(d)}}\,\exp\!\left(-i\int_0^{d} k\,\mathrm{d}d'\right), \qquad D(d) = \frac{P(d)}{m\left(\omega_r^2 - \omega^2 + i\,\delta\,\omega\,\omega_r\right)}
+$$
+
+</Equation>
+
+Displacement grows as the denominator shrinks, which is the rise of the envelope. The same shrinking denominator makes $k$ large and complex, and the damping eats the wave faster and faster. Past the place where $\omega_r = \omega$ the real part of $k^2$ is negative, and nothing propagates.
+
+To put numbers on this I make one assumption that ties the model to the map: each slice of membrane resonates at its Greenwood frequency, so the place of a tone is its resonant place. With a constant mass, the stiffness must then fall by $(20{,}677 / 19.85)^2$, a factor of $1.09$ million, from base to apex. The other values are round ones: $\rho = 1{,}000\text{ kg/m}^3$, $h = 1\text{ mm}$, $m = 0.5\text{ kg/m}^2$ and $\delta = 0.2$ (a local $Q$ of 5), which make $K_0 = 2{,}000\text{ rad/m}$. I solve equation (4) by finite differences on a $12.5\ \mu\text{m}$ grid, with $P = 1$ at the base and $P = 0$ at the apex, where the two ducts join.
+
+For $440\text{ Hz}$ the wave has lagged $2.00$ cycles, or $4.55\text{ ms}$, by the time it crests, and its wavelength there is $2.27\text{ mm}$. The crest sits $24.86\text{ mm}$ from the base, $0.99\text{ mm}$ short of the resonant place. The envelope is $4.15\text{ mm}$ wide at half height and lopsided, with a long rise from the base and an abrupt stop.
+
+At the resonant place the envelope is down to 39% of the crest, and $0.92\text{ mm}$ further on it is under 1%. The damping has absorbed 99.6% of the power before the wave reaches its own resonance.
+
+<Callout type="warning">
+The envelope is a qualitative guide. Halving the grid step changes the numbers above by under $0.001\text{ mm}$, but $h$, $m$ and $\delta$ are illustrative. Halve $\delta$ to $0.1$ and the crest moves to $0.36\text{ mm}$ short of the place and narrows to $2.22\text{ mm}$.
+</Callout>
+
+## Two tones on the coil
+
+The Lab opens on **Concert A and its octave (440, 880 Hz)**. The amber pin stands at the place of A4 and the cyan pin at the place of A5, $21.79\text{ mm}$ from the base. The octave between them is $4.06\text{ mm}$ of ribbon. Each translucent curtain is a wave envelope, and the bright line inside it is the wave at one instant.
+
+![The basilar membrane as a lime ribbon coiled through 2.5 turns. An amber wave envelope rises toward a pin at the 440 Hz place, and a cyan one toward a pin at the 880 Hz place, 4.06 mm nearer the base.](./two-tones-on-the-coil.webp)
+
+<SpatialLab slug="cochlear-tonotopy" />
+
+Switch the membrane to **Unrolled (35 mm)** and the white ticks become the ruler from the earlier still. **Lowest piano octave, unrolled (A0 to A1)** squeezes the same interval into $1.07\text{ mm}$ at the apex. **Top piano key and two octaves up (C8 to C10)** spreads two octaves over $9.85\text{ mm}$ at the other end. **One semitone at 20 mm (D6, D♯6)** is the humbling one. The two places are $0.37\text{ mm}$ apart and the envelopes are $5.02$ and $5.05\text{ mm}$ wide, so the curtains all but coincide.
+
+<PullQuote>
+A semitone is 0.37 mm of membrane. The passive wave that carries it is 5 mm wide.
+</PullQuote>
+
+Here a millimetre spans $182\text{ Hz}$, about one critical band on Greenwood's premise, so the ear's own filters are about $1\text{ mm}$ wide. The passive envelope is five times wider. Something sharper has to sit on top of it.
+
+## What a 20 mm electrode reaches
+
+A cochlear implant is a row of electrode contacts threaded into the cochlea from the base, and it only goes so far. Suppose the deepest contact lies $20\text{ mm}$ along the membrane. Then $x = 15/35$, and equation (1) gives $165.4\,(10^{0.9} - 0.88) = 1{,}168\text{ Hz}$. Every place tuned lower is beyond the array, and the place for $440\text{ Hz}$ is another $5.85\text{ mm}$ on. The nearest note to the tip is D6 at $1{,}174.7\text{ Hz}$, $19.96\text{ mm}$ from the base. That's the semitone preset.
+
+A processor still has to deliver the low end of speech, so it sends those bands to the deepest contacts, at places that once coded something higher. The number is soft, though. Hardy's 1938 measurements of the human organ of Corti found lengths from about $25$ to $35\text{ mm}$ with a mean near $31.5\text{ mm}$. If the map scales with length, the same $20\text{ mm}$ on a $31.5\text{ mm}$ membrane reaches $821\text{ Hz}$. An electrode also excites the neurons of the spiral ganglion, not the membrane, and Stakhovskaya and colleagues (2007) give the ganglion a map of its own.
+
+## What the model leaves out
+
+The place map is an empirical fit. Its human constants rest on cadaver ears and psychophysics, not on a direct measurement in a living ear, and it assumes one length for everybody.
+
+The wave is passive. A living cochlea has outer hair cells that pump energy into the wave, and at low sound levels its tuning is far sharper than anything here. The peak also moves toward the base as the sound gets louder. In this model the $440\text{ Hz}$ crest sits where the map reads $525\text{ Hz}$, a quarter of an octave from its place, in the same direction as that shift. Whether the map's place should be read as the resonance or as the crest is a real ambiguity, worth about $1\text{ mm}$ here.
+
+The long-wave assumption needs the wavelength to be much longer than the duct is tall. At the crest $2\pi h / \lambda = 2.8$, so the assumption is strained just where the envelope peaks. Two- and three-dimensional models change the shape there.
+
+A constant mass forces a stiffness ratio of $1.09$ million. Point-stiffness measurements in the gerbil cochlea by Naidu and Mountain (1998) found a gradient too shallow for a simple resonance to span that animal's hearing range, so real tuning is probably not this simple. The model is also linear, with no reflections, no combination tones and no dependence on level. The Lab's coil is a drawn spiral, its displacement exaggerated far beyond the true nanometre scale.
+
+The natural next step is an active version, with feedback that pumps energy in just basal of the place.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/cochlear-tonotopy/)
+
+- Donald Greenwood, "A cochlear frequency-position function for several species: 29 years later", *Journal of the Acoustical Society of America* 87(6), pages 2592 to 2605 (1990).
+
+- Donald Greenwood, "Critical bandwidth and the frequency coordinates of the basilar membrane", *Journal of the Acoustical Society of America* 33(10), pages 1344 to 1356 (1961).
+
+- Georg von Békésy, *Experiments in Hearing*, McGraw-Hill (1960).
+
+- James Lighthill, "Energy flow in the cochlea", *Journal of Fluid Mechanics* 106, pages 149 to 213 (1981).
+
+- Luis Robles and Mario Ruggero, "Mechanics of the mammalian cochlea", *Physiological Reviews* 81(3), pages 1305 to 1352 (2001).
+
+- Ram Naidu and David Mountain, "Measurements of the stiffness map challenge a basic tenet of cochlear theories", *Hearing Research* 124 (1998).
+
+- Eberhard Zwicker, "Subdivision of the audible frequency range into critical bands (Frequenzgruppen)", *Journal of the Acoustical Society of America* 33(2), page 248 (1961).
+
+- Mary Hardy, "The length of the organ of Corti in man", *American Journal of Anatomy* 62(2), pages 291 to 311 (1938).
+
+- Olga Stakhovskaya, Divya Sridhar, Ben Bonham and Patricia Leake, "Frequency map for the human cochlear spiral ganglion: implications for cochlear implants", *Journal of the Association for Research in Otolaryngology* 8(2), pages 220 to 233 (2007).

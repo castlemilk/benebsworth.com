@@ -1,0 +1,15 @@
+## Watch one line get cut
+
+The scene draws the electric field lines of a Hertzian dipole with moment $p = p_0\cos\omega t$ along the vertical axis. Amber lines carry $\Psi > 0$ and cyan lines $\Psi < 0$, at equal steps of flux. The entry frame, **Line being cut (ωt = 66.6°)**, pauses with the white figure-of-eight passing through the null ring at $kr = 0.853$ ($r = 0.136\,\lambda$), where $|\Psi| = 0.812$. Inside its outer lobe sits the $\Psi = 0.875$ loop, cut 2.8° of phase earlier.
+
+Step through the stops in order. **Charge peak (ωt = 0°)** has no null ring and every new line ends on the dipole. **First null ring (ωt = 45.8°)** puts it at $kr = 1.414$ ($r = 0.225\,\lambda$) with $|\Psi| = 1.155$. **Last line lets go (ωt = 90°)** shows nothing attached at all. Drag **Field lines per sign** to `9` for finer steps of flux, and switch **Window** to **Far field (r ≤ 2.25 λ)** to see four shells of free loops.
+
+The first slider moves the green observation sphere. At **Crossover radius (kr = 1)** the three field terms read `1.00 : 1.00 : 1`, the wave impedance is $266.4\ \Omega$ and reactive power equals radiated power. **Deep near field (kr = 0.3)** gives `11.1 : 3.33 : 1` and $1152.5\ \Omega$. **One wavelength out (kr = 6.3)** gives `0.025 : 0.159 : 1` and $367.5\ \Omega$. **Two wavelengths out (kr = 12.5)** gives `0.0064 : 0.080 : 1` and $374.3\ \Omega$, with reactive over radiated power down to `0.00051`.
+
+## What the linked plate shows
+
+The top panel plots $\Psi$ along the equator against $kr$, with the drawn levels as horizontal rules. A rule that meets the curve once is a line still tied to the dipole. A rule that meets it three times is a stub plus a free loop. The crossed circle is the null ring and the dots are loop centres. Both slide along the dashed locus $\pm(kr)^2/\sqrt{(kr)^4 - (kr)^2 + 1}$, which peaks at $kr = \sqrt{2}$.
+
+The lower left panel shows the $1/r^3$, $1/r^2$ and $1/r$ terms crossing at $kr = 1$. The lower right panel shows the mean power pattern $\sin^2\theta$ with its 90° half-power wedge and directivity `1.50`. The footer gives `1.76 dBi` and $R_r = 789.0\,(dl/\lambda)^2\ \Omega$.
+
+The source is a point dipole with uniform current in vacuum, with no ground, feed line or loss. The Lab traces lines outside $kr = 0.04$ only. The observation sphere is drawn when it fits the window, so radii past $kr = 4.71$ need the far view. Sources: Hertz (1889) and Jackson, *Classical Electrodynamics* (1998).

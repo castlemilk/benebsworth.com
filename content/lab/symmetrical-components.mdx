@@ -1,0 +1,13 @@
+## Read one instant down four lanes
+
+Time runs left to right over two supply cycles and height is instantaneous value in per unit. The top three lanes hold the positive, negative and zero-sequence sets. Amber, cyan and violet are phases a, b and c. The bottom lane is their sum, the fault itself.
+
+The entry preset **Line-to-ground near a source (6.00 pu)** pauses at **Quarter cycle later (ωt = 450°, 25 ms)**. Reading down the white cursor, the three sets contribute $(+2, -1, -1)$, $(+2, -1, -1)$ and $(+2, +2, +2)$ pu, which add to $(+6, 0, 0)$ pu. Three equal sets of 2.00 pu make 6.00 pu in phase a and nothing in b and c. That is 1.20 times the 5.00 pu of a bolted three-phase fault. The green coil is the forward field of the positive set, a right-handed helix. The red coil of the negative set is left-handed.
+
+Drag **Zero-sequence ratio X₀/X₁** to `6` and the fault shrinks to 1.88 pu. Pick **Line-to-line (4.33 pu, no zero sequence)** and the third lane goes flat. The ratio slider then does nothing, because no zero-sequence current flows. **Line-to-ground on a line (healthy phases 1.249 pu)** switches to voltages at $X_0/X_1 = 3$: the fault current is 3.00 pu, and phases b and c swing to 1.249 pu, past the slate 1.00 pu lines. **Double line-to-ground (7.50 pu through earth)** puts 5.73 pu in each faulted phase and 7.50 pu in the earth return.
+
+## What the linked plate shows
+
+The plate is the phasor diagram behind the lanes. Its key draws each set as a star in its own stroke: wide and pale for positive, solid for negative, dashed for zero. The panel adds the same nine phasors tip to tail for each phase, against a dashed 1 pu circle. The whole diagram turns with the timeline, so the horizontal shadow of a phasor is its value at the cursor. The footer gives the fault current and the unbalance factors $|I_2|/|I_1|$ and $|I_0|/|I_1|$, both 100.0% at entry.
+
+The network is one 1.00 pu Thévenin source behind $X_1 = X_2 = 0.20$ pu and $X_0 = (X_0/X_1) \times 0.20$ pu, with a resistive fault path. It is the sinusoidal steady state only. There is no DC offset, no subtransient decay, no load current and no network resistance. Sources: Fortescue (1918) and Grainger & Stevenson, *Power System Analysis* (1994).

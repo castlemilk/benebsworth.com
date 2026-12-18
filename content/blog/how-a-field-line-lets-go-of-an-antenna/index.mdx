@@ -1,0 +1,152 @@
+---
+title: "How a field line lets go of an antenna"
+date: "2026-12-18T00:00:00.000Z"
+description: "A dipole's electric field lines are cut at a ring of zero field that forms 0.225 wavelengths out, 45.8° after the charge peaks, then runs inward to the antenna."
+labels: electrical engineering,antennas,electromagnetics,radiation
+draft: true
+release: false
+heroImage: /blog/how-a-field-line-lets-go-of-an-antenna/hero.webp
+takeaways:
+  - "The electric field lines of a Hertzian dipole are contours of Ψ = sin²θ [cos(kr − ωt)/kr + sin(kr − ωt)], and the first one is cut at kr = √2, which is r = 0.225 λ, 45.8° of phase after the charge peaks."
+  - "The cut happens on a ring where E is exactly zero. The ring runs inward and reaches the dipole at ωt = 90°, so each half cycle sheds loops for 44.2° of phase."
+  - "Lines carrying more than 2/√3 = 1.155 units of flux are never cut. At kr = 1 (r = 0.159 λ) the 1/r³, 1/r² and 1/r terms are equal and reactive power equals radiated power."
+  - "The loops carry (π/3) Z₀ I₀² (dl/λ)² of power, a radiation resistance of 789.0 (dl/λ)² Ω, into a sin²θ pattern with directivity 1.5 and a 90° beamwidth."
+---
+
+The usual mental picture is that an antenna shakes its field lines and the kinks run outward, like flicking a rope. The exact solution says something stranger. A field line stays tied to the antenna, top charge to bottom charge, until the electric field drops to zero on a ring well away from the metal. The line is cut there, in mid-air.
+
+Put numbers on it. For a short element driven at 100 MHz ($\lambda = 2.998\text{ m}$), the first line is cut $0.675\text{ m}$ from the antenna, $1.27\text{ ns}$ after the charge on its ends peaks. The cut then travels inward. It reaches the antenna $2.5\text{ ns}$ after the peak, at the instant the charge is zero, and by then every line that is going to leave has left. In wavelengths: the first cut is at $r = 0.225\,\lambda$, at $45.8^\circ$ of phase, and it happens twice per cycle.
+
+I'll assume Maxwell's equations in vacuum and spherical coordinates $(r, \theta, \varphi)$ at the level of a first graduate course, in SI units. The source is a Hertzian dipole: a current element of length $dl \ll \lambda$ at the origin carrying a uniform current, with moment $p(t) = p_0\cos\omega t$ along $z$. Its peak current is $I_0 = \omega p_0/dl$. Write $k = \omega/c = 2\pi/\lambda$, $Z_0 = 376.73\ \Omega$ for the impedance of free space, $\rho = kr$ for the radius in radians of phase, and $\psi = kr - \omega t$ for the retarded phase.
+
+## Three terms that agree at one radius
+
+The retarded potential of a point dipole can be differentiated in closed form, so the field is exact at every distance, not only far away. With $E_0 = k^3 p_0/(4\pi\varepsilon_0) = Z_0 I_0\,dl\,k^2/(4\pi)$ setting the scale:
+
+<Equation id="eqn:hertzian-dipole-detachment-1" number="1" caption="Exact field of a Hertzian dipole with moment p₀ cos ωt along z, valid for all r > 0. Here ρ = kr and ψ = kr − ωt." latex="\begin{aligned} E_r &= 2E_0\cos\theta\left[\frac{\cos\psi}{\rho^3} + \frac{\sin\psi}{\rho^2}\right], \\ E_\theta &= E_0\sin\theta\left[\frac{\cos\psi}{\rho^3} + \frac{\sin\psi}{\rho^2} - \frac{\cos\psi}{\rho}\right], \\ Z_0 H_\varphi &= -E_0\sin\theta\left[\frac{\cos\psi}{\rho} - \frac{\sin\psi}{\rho^2}\right] \end{aligned}">
+
+$$
+\begin{aligned}
+E_r &= 2E_0\cos\theta\left[\frac{\cos\psi}{\rho^3} + \frac{\sin\psi}{\rho^2}\right], \\
+E_\theta &= E_0\sin\theta\left[\frac{\cos\psi}{\rho^3} + \frac{\sin\psi}{\rho^2} - \frac{\cos\psi}{\rho}\right], \\
+Z_0 H_\varphi &= -E_0\sin\theta\left[\frac{\cos\psi}{\rho} - \frac{\sin\psi}{\rho^2}\right]
+\end{aligned}
+$$
+
+</Equation>
+
+The $1/\rho^3$ term is the field of a static dipole that happens to be changing. The $1/\rho^2$ term is the induction field, in step with the current. In $H_\varphi$ it is the Biot-Savart field of the element. The $1/\rho$ term appears only in $E_\theta$ and $H_\varphi$, and it is the only one that survives at distance.
+
+All three have the same size at $\rho = 1$, which is $r = \lambda/2\pi = 0.159\,\lambda$, or $0.477\text{ m}$ at 100 MHz. At $kr = 0.3$ they stand at $11.1 : 3.33 : 1$. Two wavelengths out, at $kr = 12.5$, they are $0.0064 : 0.080 : 1$.
+
+<Callout type="info">
+Sign and phase convention. The moment is $p_0\cos\omega t$, so the charge on the upper end peaks at $\omega t = 0$ and the current is $I(t) = -I_0\sin\omega t$. Antenna texts usually start from $I(t) = I_0\cos\omega t$, which is a quarter period later. Add $90^\circ$ to every phase here to compare.
+</Callout>
+
+I didn't want to trust a sign in equation (1) on sight, so the model behind the Lab checks it. It builds $\nabla\times\mathbf{E}$ and $\nabla\times\mathbf{H}$ from finite differences in Cartesian coordinates and confirms both Maxwell curl equations at 40 scattered points.
+
+## Field lines are contours of a stream function
+
+Away from the origin $\nabla\cdot\mathbf{E} = 0$, and nothing depends on $\varphi$. A divergence-free axisymmetric field with no $\varphi$ component needs only one scalar to describe it. Integrate $E_r r^2\sin\theta$ over $\theta$ and you get it:
+
+<Equation id="eqn:hertzian-dipole-detachment-2" number="2" caption="Stream function of the dipole field. Field lines in any plane through the axis are its contours, and 2πΨ is the electric flux through the spherical cap of half-angle θ, in units of E₀/k²." latex="\Psi(\rho,\theta,t) = \sin^2\theta\left[\frac{\cos(\rho - \omega t)}{\rho} + \sin(\rho - \omega t)\right], \qquad E_r = \frac{E_0}{\rho^2\sin\theta}\frac{\partial\Psi}{\partial\theta}, \quad E_\theta = -\frac{E_0}{\rho\sin\theta}\frac{\partial\Psi}{\partial\rho}">
+
+$$
+\Psi(\rho,\theta,t) = \sin^2\theta\left[\frac{\cos(\rho - \omega t)}{\rho} + \sin(\rho - \omega t)\right], \qquad E_r = \frac{E_0}{\rho^2\sin\theta}\frac{\partial\Psi}{\partial\theta}, \quad E_\theta = -\frac{E_0}{\rho\sin\theta}\frac{\partial\Psi}{\partial\rho}
+$$
+
+</Equation>
+
+Differentiating $\Psi$ with respect to $\rho$ returns the $E_\theta$ of equation (1), radiation term included, which is the real check that the bracket is right. Since $\mathbf{E}\cdot\nabla\Psi = 0$, the field is everywhere tangent to the contours of $\Psi$. Since $2\pi\Psi$ is a flux, contours drawn at equal steps of $\Psi$ have equal flux between neighbours, so crowded lines mean a strong field. Hertz drew his 1889 field-line figures the same way, as curves on which a single function of position and time is constant.
+
+Call the bracket $g(\rho, \omega t)$. It is $\Psi$ on the equator, and it does all the work. On the contour $\Psi = \Psi_0$ we have $\sin^2\theta = \Psi_0/g$, so a line exists only over the stretch of radius where $g/\Psi_0 \ge 1$, and it crosses the equator where $g = \Psi_0$.
+
+![Field lines of a Hertzian dipole in a plane through its axis at ωt = 66.6°, near-field window out to 0.75 wavelengths. Amber lines loop from the top of the dipole to the bottom, with cyan lines of the previous half cycle outside them. A white figure-of-eight passes through two white dots on the equator at kr = 0.853, the null ring, and its outer lobe contains one closed amber loop that no longer touches the dipole.](./line-being-cut.webp)
+
+The [Lab](/lab/hertzian-dipole-detachment/) draws these contours for one period. It opens paused on **Line being cut (ωt = 66.6°)**. Amber lines have $\Psi > 0$ and cyan lines $\Psi < 0$, six of each sign by default at steps of $0.25$. The white figure-of-eight is the contour through the point where the field vanishes. Press play, or step from **Charge peak (ωt = 0°)** to **Last line lets go (ωt = 90°)** and watch the amber lines neck down one after another.
+
+<SpatialLab slug="hertzian-dipole-detachment" />
+
+## Where the line is cut
+
+A contour can only change its topology at a critical point of $\Psi$, and $\nabla\Psi = 0$ is the same statement as $\mathbf{E} = 0$. On the equator $E_r$ vanishes by symmetry, so the whole question is whether $E_\theta$ ever vanishes there, which is $\partial g/\partial\rho = 0$:
+
+<Equation id="eqn:hertzian-dipole-detachment-3" number="3" caption="Condition for zero electric field on the equator, the phase at which it holds at radius kr, and the value of the stream function there." latex="\tan(kr - \omega t) = kr - \frac{1}{kr} \;\Longrightarrow\; \omega t = kr - \arctan\!\left(kr - \frac{1}{kr}\right) \pmod{\pi}, \qquad |\Psi| = \frac{(kr)^2}{\sqrt{(kr)^4 - (kr)^2 + 1}}">
+
+$$
+\tan(kr - \omega t) = kr - \frac{1}{kr} \;\Longrightarrow\; \omega t = kr - \arctan\!\left(kr - \frac{1}{kr}\right) \pmod{\pi}, \qquad |\Psi| = \frac{(kr)^2}{\sqrt{(kr)^4 - (kr)^2 + 1}}
+$$
+
+</Equation>
+
+Read the middle expression as a timetable: it gives the phase at which a zero of the field sits at radius $kr$. It starts at $90^\circ$ for $kr \to 0$, falls, and then rises without limit. So it has a minimum, and before that minimum there is no zero at all.
+
+<Equation id="eqn:hertzian-dipole-detachment-4" number="4" caption="The timetable of equation (3) is stationary at kr = √2. That is where and when the first field line is cut, and the flux it carries." latex="\frac{d(\omega t)}{d(kr)} = \frac{(kr)^2\left[(kr)^2 - 2\right]}{(kr)^4 - (kr)^2 + 1} = 0 \;\Longrightarrow\; kr = \sqrt{2}, \quad \omega t = \sqrt{2} - \arctan\frac{1}{\sqrt{2}} = 0.7987\ \text{rad} = 45.76^\circ, \quad |\Psi| = \frac{2}{\sqrt{3}}">
+
+$$
+\frac{d(\omega t)}{d(kr)} = \frac{(kr)^2\left[(kr)^2 - 2\right]}{(kr)^4 - (kr)^2 + 1} = 0 \;\Longrightarrow\; kr = \sqrt{2}, \quad \omega t = \sqrt{2} - \arctan\frac{1}{\sqrt{2}} = 0.7987\ \text{rad} = 45.76^\circ, \quad |\Psi| = \frac{2}{\sqrt{3}}
+$$
+
+</Equation>
+
+Until $45.76^\circ$ after the charge peak, every line of the new half cycle runs from the top of the dipole to the bottom. At that instant $g$ develops a flat spot at $kr = \sqrt{2}$, which is $r = 0.225\,\lambda$. Afterwards there are two new zeros. The inner one is a saddle of $\Psi$: a ring around the axis where the field is zero. It moves inward. The outer one is a maximum of $|\Psi|$, the centre of a newborn loop, and it moves outward.
+
+A second, independent search in the model's tests counts sign changes of the slope of $g$ and lands on the same onset to five decimal places.
+
+![Linked plate at ωt = 66.6°. Top panel: the stream function on the equator against kr, dipping to 0.812 at the crossed circle at kr = 0.853 and rising to 1.092 at the dot at kr = 2.218, with the six positive and six negative contour levels as horizontal rules. Bottom left: the 1/r³, 1/r² and 1/r terms on log axes crossing at kr = 1. Bottom right: the sin²θ power pattern with its 90° half-power wedge.](./equatorial-flux-plate.svg)
+
+The plate shows why two zeros mean a cut. At $\omega t = 66.6^\circ$ the curve dips to $0.812$ at the null ring ($kr = 0.853$, $r = 0.136\,\lambda$) and climbs back to $1.092$ at the loop centre ($kr = 2.218$). Any level between those two values meets the curve three times: once close in, which is a stub still on the dipole, and twice further out, which is a closed loop. The $\Psi = 0.875$ line is in that state. It was cut at $63.75^\circ$ at $kr = 0.896$. The $0.625$ line is still whole, bent in toward the null ring, and goes at $74.07^\circ$ at $kr = 0.736$.
+
+Each line has its own moment. Setting $|\Psi|$ in equation (3) to a level and solving for the inner root gives $(kr)^2 = 2\Psi/(\sqrt{4 - 3\Psi^2} + \Psi)$. The $\Psi = 1$ line is the neat one: it is cut at $kr = 1$ exactly, at $\omega t = 1$ radian, which is $57.3^\circ$. The last line goes as the null ring reaches the dipole at $90^\circ$, when the moment is zero and there is no charge left to hold anything.
+
+Two families never make it out. Lines with $|\Psi|$ above $2/\sqrt{3} = 1.155$ are never cut. They swell, shrink back into the dipole, and return reversed. Lines between $1$ and $1.155$ are cut and then die: the $1.125$ loop detaches at $48.76^\circ$ and has shrunk onto its centre and vanished by $52.68^\circ$, at $kr = 1.827$. That second family is the surprising one. It is a reminder that a field line is a contour of the field at one instant, and nothing obliges a contour to persist.
+
+<Callout type="thinking">
+Some food for thought. The timetable in equation (3) gives the radial speed of these features as $v/c = (\rho^4 - \rho^2 + 1)/(\rho^4 - 2\rho^2)$. The null ring is moving inward at exactly $c$ as it passes $kr = 1$. The loop centre is born with unbounded speed, is still doing $1.625\,c$ at $kr = 2$, and is $2.7\%$ above $c$ one wavelength out. No energy rides on a zero crossing, so relativity has no complaint.
+</Callout>
+
+## What the loops carry away
+
+Multiply $E_\theta$ by $H_\varphi$ from equation (1) and average over a period. Everything that falls off faster than $1/\rho^2$ cancels in the average, at any distance, and what is left is
+
+<Equation id="eqn:hertzian-dipole-detachment-5" number="5" caption="Mean radial power flux at every radius, total radiated power and radiation resistance of a Hertzian dipole with peak current I₀." latex="\langle S_r\rangle = \frac{E_0^2}{2Z_0}\,\frac{\sin^2\theta}{(kr)^2}, \qquad P = \frac{\pi}{3}\,Z_0 I_0^2\left(\frac{dl}{\lambda}\right)^2, \qquad R_r = \frac{2P}{I_0^2} = \frac{2\pi}{3}\,Z_0\left(\frac{dl}{\lambda}\right)^2 = 789.0\left(\frac{dl}{\lambda}\right)^2\ \Omega">
+
+$$
+\langle S_r\rangle = \frac{E_0^2}{2Z_0}\,\frac{\sin^2\theta}{(kr)^2}, \qquad P = \frac{\pi}{3}\,Z_0 I_0^2\left(\frac{dl}{\lambda}\right)^2, \qquad R_r = \frac{2P}{I_0^2} = \frac{2\pi}{3}\,Z_0\left(\frac{dl}{\lambda}\right)^2 = 789.0\left(\frac{dl}{\lambda}\right)^2\ \Omega
+$$
+
+</Equation>
+
+The same power crosses every sphere, which the model confirms by quadrature from $kr = 0.3$ to $kr = 40$. An element $\lambda/50$ long carrying $1\text{ A}$ peak has $R_r = 0.316\ \Omega$ and radiates $0.158\text{ W}$. The textbook figure $80\pi^2 = 789.6$ comes from rounding $Z_0$ to $120\pi\ \Omega$, and is $0.07\%$ high.
+
+The $\sin^2\theta$ in equation (5) is the doughnut. Its directivity is $1.5$, or $1.76\text{ dBi}$, and its half-power beamwidth is $90^\circ$. That wide belt between $45^\circ$ and $135^\circ$ takes $88.4\%$ of the power.
+
+![Field lines in the far-field window out to 2.25 wavelengths at ωt = 90°, when nothing is attached to the dipole. Four shells of loops alternate amber and cyan outward along the equator, about half a wavelength apart, the outermost reaching almost to the window edge, with thin grey circles marking the spheres where Ψ is zero. A green circle at kr = 6.3 and green lobes show the sin²θ power pattern.](./radiated-loops.webp)
+
+Close in, most of the energy is only on loan. The complex Poynting flux through a sphere has a reactive part $1/(kr)^3$ times its real part: $37.0$ at $kr = 0.3$, exactly $1$ at $kr = 1$, and $0.00051$ at $kr = 12.5$. The wave impedance $|E_\theta/H_\varphi|$ tells the same story. It is $1152.5\ \Omega$ at $kr = 0.3$, where the field looks like a capacitor's. It dips to a minimum of $256.6\ \Omega$ at $kr = 1.169$, and has recovered to $374.3\ \Omega$ at $kr = 12.5$. Set **Observation radius kr** to those values, or use **Deep near field (kr = 0.3)** and **Two wavelengths out (kr = 12.5)**, and the readouts follow.
+
+<PullQuote>
+The line is cut where the field is zero, nearly a quarter of a wavelength from the metal.
+</PullQuote>
+
+## What the model leaves out
+
+The source is a point with a uniform current. A real short wire has a current that tapers to zero at its ends, which halves the moment and quarters the resistance to $197.3\,(l/\lambda)^2\ \Omega$. The field lines keep their shape outside a few element lengths, but the Lab does not trace them inside $kr = 0.04$, where a real antenna has conductors and a feed gap.
+
+There is no ground, no feed line and no conductor loss. An $R_r$ of $0.316\ \Omega$ sits in series with the resistance of the wire, so even a fraction of an ohm of loss costs a large share of the input power. Nothing here says how to match such an element either: the $1/(kr)^3$ reactive field is the stored energy that makes short antennas narrowband.
+
+The field is the monochromatic steady state. Switching the source on sends a front outward at $c$, and the features that outrun $c$ in the callout above only exist behind it. The picture is also only half of the wave. The magnetic field lines are circles around the axis, threading the electric loops, and the Lab does not draw them.
+
+Next I'd like to give the element a real length and watch what the tapering current does to the null ring.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/hertzian-dipole-detachment/)
+
+- Heinrich Hertz, "Die Kräfte electrischer Schwingungen, behandelt nach der Maxwell'schen Theorie", *Annalen der Physik und Chemie* 36, pages 1 to 22 (1889): the stream function and the first drawings of these field lines. An English translation is in *Electric Waves* (Macmillan, 1893).
+
+- John David Jackson, *Classical Electrodynamics*, 3rd edition, Wiley (1998): section 9.2 gives the exact electric dipole fields and the radiated power.
+
+- Constantine Balanis, *Antenna Theory: Analysis and Design*, 4th edition, Wiley (2016): chapter 4 treats the infinitesimal dipole, its radiation resistance, directivity and the radian distance $r = \lambda/2\pi$.
+
+- Harold Wheeler, "The Radiansphere around a Small Antenna", *Proceedings of the IRE* 47(8), pages 1325 to 1331 (1959): the sphere $kr = 1$ as the boundary between stored and radiated energy.

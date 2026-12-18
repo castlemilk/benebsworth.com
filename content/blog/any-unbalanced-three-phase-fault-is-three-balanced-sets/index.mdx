@@ -1,0 +1,166 @@
+---
+title: "Any unbalanced three-phase fault is three balanced sets"
+date: "2026-12-18T00:00:00.000Z"
+description: "A fault on one phase of a three-phase system is the sum of three balanced sets of current. In a worked network near an earthed source it draws 6.00 pu, against 5.00 pu for a three-phase fault."
+labels: electrical engineering,power-systems,symmetrical-components,fault-analysis
+draft: true
+release: false
+heroImage: /blog/any-unbalanced-three-phase-fault-is-three-balanced-sets/hero.webp
+takeaways:
+  - "Any 3 phasors split uniquely into a positive, a negative and a zero-sequence set, by a three-point Fourier transform."
+  - "A line-to-ground fault connects the three sequence networks in series. With X1 = X2 = 0.20 pu and X0 = 0.10 pu it draws 6.00 pu, against 5.00 pu for a three-phase fault."
+  - "A line-to-line fault carries no zero-sequence current and draws 0.866 of the three-phase value, 4.33 pu here, however the system is earthed."
+  - "A negative-sequence set drives a field backwards, inducing 100 Hz rotor currents in a 50 Hz synchronous machine. Line voltages of 410, 400 and 390 V carry 2.89% of it."
+---
+
+Short one phase of a three-phase system to earth and you'd expect a smaller fault than shorting all three together. Near a solidly earthed source it's the other way round. Take a network that looks, from the fault point, like 1.00 pu behind positive- and negative-sequence reactances of 0.20 pu each and a zero-sequence reactance of 0.10 pu. A bolted three-phase fault draws 5.00 pu. A bolted fault from one line to ground draws 6.00 pu, 20% more, through a single conductor.
+
+The 6.00 pu in one phase, with nothing in the other two, is exactly three balanced sets of 2.00 pu each, added phase by phase. Charles Fortescue published the method in 1918, and unbalanced faults are still calculated this way.
+
+We'll assume phasors, per-unit quantities and Thévenin equivalents. Voltages are per unit of the prefault phase voltage $E$, currents per unit of the matching base current, and angles are in degrees measured from the prefault voltage of phase a. The phase order is a-b-c. An instantaneous value is $\mathrm{Re}(Xe^{j\omega t})$, so a per-unit phasor magnitude is a per-unit peak.
+
+## Three phasors are six numbers, and so are three balanced sets
+
+Three phasors $V_a$, $V_b$ and $V_c$ carry six real numbers. A balanced set carries two, a magnitude and an angle, because once phase a is fixed the other two follow. Three balanced sets therefore carry six as well, and the question is whether three suitably different sets can always be found.
+
+Fortescue's choice uses the operator $a = e^{j2\pi/3}$, a turn of 120°. The positive-sequence set has the normal order, with b lagging a by 120° and c lagging b. The negative-sequence set has b and c swapped, so its order is a-c-b. In the zero-sequence set all three phasors are identical.
+
+<Equation id="eqn:symmetrical-components-1" number="1" caption="Fortescue's analysis and synthesis. The subscripts 0, 1 and 2 are the zero, positive and negative sequence components of phase a." latex="\begin{bmatrix} V_0 \\ V_1 \\ V_2 \end{bmatrix} = \frac{1}{3}\begin{bmatrix} 1 & 1 & 1 \\ 1 & a & a^2 \\ 1 & a^2 & a \end{bmatrix}\begin{bmatrix} V_a \\ V_b \\ V_c \end{bmatrix}, \qquad \begin{bmatrix} V_a \\ V_b \\ V_c \end{bmatrix} = \begin{bmatrix} 1 & 1 & 1 \\ 1 & a^2 & a \\ 1 & a & a^2 \end{bmatrix}\begin{bmatrix} V_0 \\ V_1 \\ V_2 \end{bmatrix}">
+
+$$
+\begin{bmatrix} V_0 \\ V_1 \\ V_2 \end{bmatrix} = \frac{1}{3}\begin{bmatrix} 1 & 1 & 1 \\ 1 & a & a^2 \\ 1 & a^2 & a \end{bmatrix}\begin{bmatrix} V_a \\ V_b \\ V_c \end{bmatrix}, \qquad \begin{bmatrix} V_a \\ V_b \\ V_c \end{bmatrix} = \begin{bmatrix} 1 & 1 & 1 \\ 1 & a^2 & a \\ 1 & a & a^2 \end{bmatrix}\begin{bmatrix} V_0 \\ V_1 \\ V_2 \end{bmatrix}
+$$
+
+</Equation>
+
+The two matrices are inverses, which you can check with $1 + a + a^2 = 0$ and $a^3 = 1$. The synthesis matrix has determinant $j3\sqrt{3}$, so it is never singular and the decomposition is unique. The transform is the discrete Fourier transform on three points, applied across the phases instead of across time. Over 10,000 random phasor triples, the model rebuilds every one to within $10^{-14}$.
+
+<Callout type="thinking">
+It's tempting to say the negative-sequence phasors spin backwards. They don't. Every phasor in all three sets turns counter-clockwise at $\omega$. What reverses is the order in which b and c follow a, and with it the direction of the magnetic field the set drives in a machine.
+</Callout>
+
+## Why balanced sets do not talk to each other
+
+The change of variables pays off because power networks are built symmetric. A transposed line or a transformer bank looks the same from every phase: a self impedance $Z_s$ in each phase and one mutual impedance $Z_m$ between any two.
+
+<Equation id="eqn:symmetrical-components-2" number="2" caption="A symmetric element in phase coordinates and in sequence coordinates. The Fortescue sets are the eigenvectors of the matrix, so each set sees one impedance of its own." latex="\begin{bmatrix} V_a \\ V_b \\ V_c \end{bmatrix} = \begin{bmatrix} Z_s & Z_m & Z_m \\ Z_m & Z_s & Z_m \\ Z_m & Z_m & Z_s \end{bmatrix}\begin{bmatrix} I_a \\ I_b \\ I_c \end{bmatrix} \;\Longrightarrow\; V_0 = (Z_s + 2Z_m)\,I_0, \quad V_1 = (Z_s - Z_m)\,I_1, \quad V_2 = (Z_s - Z_m)\,I_2">
+
+$$
+\begin{bmatrix} V_a \\ V_b \\ V_c \end{bmatrix} = \begin{bmatrix} Z_s & Z_m & Z_m \\ Z_m & Z_s & Z_m \\ Z_m & Z_m & Z_s \end{bmatrix}\begin{bmatrix} I_a \\ I_b \\ I_c \end{bmatrix} \;\Longrightarrow\; V_0 = (Z_s + 2Z_m)\,I_0, \quad V_1 = (Z_s - Z_m)\,I_1, \quad V_2 = (Z_s - Z_m)\,I_2
+$$
+
+</Equation>
+
+Each set of currents drops voltage only in its own sequence. A positive set sees $Z_1 = Z_s - Z_m$ and produces no negative or zero voltage. The three-phase network falls apart into three single-phase circuits that share nothing, the sequence networks. Only the positive one contains a source, because generators are wound to produce a positive-sequence voltage.
+
+The zero-sequence impedance $Z_0 = Z_s + 2Z_m$ is the odd one out. In-step currents can't return through each other, so they use the earth and the neutral, and their mutual couplings add instead of cancelling. On an overhead line $Z_0$ is typically a few times $Z_1$. Taking three times, $Z_0 = j0.60$ pu and $Z_1 = j0.20$ pu correspond to $Z_s = j0.333$ pu and $Z_m = j0.133$ pu, a mutual coupling of 40% of the self impedance. Close to an earthed transformer $Z_0$ can fall below $Z_1$, as the 0.10 pu of the opening example does.
+
+## A line-to-ground fault wires the three networks in series
+
+Phase a touches earth through an impedance $Z_f$ while b and c stay open at the fault point. Two terminal conditions describe it: $I_b = I_c = 0$ and $V_a = Z_f I_a$.
+
+Feed $(I_a, 0, 0)$ through the analysis matrix of equation (1) and all three sequence currents come out equal, $I_0 = I_1 = I_2 = I_a/3$. Equal currents mean the three sequence networks are in series. The voltage condition reads $V_0 + V_1 + V_2 = 3Z_f I_0$, which closes the loop through three times the fault impedance.
+
+<Equation id="eqn:symmetrical-components-3" number="3" caption="Line-to-ground fault on phase a: the zero, positive and negative sequence networks in series with three times the fault impedance." latex="I_0 = I_1 = I_2 = \frac{E}{Z_0 + Z_1 + Z_2 + 3Z_f}, \qquad I_a = 3I_0">
+
+$$
+I_0 = I_1 = I_2 = \frac{E}{Z_0 + Z_1 + Z_2 + 3Z_f}, \qquad I_a = 3I_0
+$$
+
+</Equation>
+
+With the opening numbers the loop impedance is $j(0.10 + 0.20 + 0.20) = j0.50$ pu. Each sequence current is $2.00\angle{-90^\circ}$ pu and the fault current is 6.00 pu. A three-phase fault uses the positive network alone, $1.00/0.20 = 5.00$ pu. For a bolted fault with $X_1 = X_2$ the ratio is $3/(2 + k)$, where $k = X_0/X_1$, so the ground fault is the larger of the two whenever $X_0 < X_1$.
+
+![Four stacked lanes of waveforms over two cycles. The top three each hold three small sine waves, the positive, negative and zero-sequence sets of 2.00 pu. In the bottom lane one amber wave of 6.00 pu passes the grey 5.00 pu lines while the other two traces lie flat.](./three-equal-sets-one-loaded-phase.webp)
+
+The picture shows what equal sets mean in the time domain. Read down the white cursor at $\omega t = 450^\circ$, the peak of the faulted phase. The positive set contributes $(+2, -1, -1)$ pu to phases a, b and c. The negative set contributes $(+2, -1, -1)$ pu as well, and the zero set $(+2, +2, +2)$ pu. The sum is $(+6, 0, 0)$ pu. Phases b and c carry nothing because the three sets cancel there.
+
+That's the entry frame of the [Lab](/lab/symmetrical-components/), preset **Line-to-ground near a source (6.00 pu)**. Drag **Zero-sequence ratio X₀/X₁** to `6` and the fault shrinks to 1.88 pu, 0.38 of the three-phase value. Raise **Fault resistance R_f** to `0.1` at the default ratio instead and it falls to 5.14 pu at $-59.0^\circ$, because 0.10 pu of resistance enters the loop as 0.30 pu.
+
+<SpatialLab slug="symmetrical-components" />
+
+## The healthy phases pay for a weak earth
+
+The same sequence currents give the voltages at the fault point: $V_1 = E - Z_1I_1$, $V_2 = -Z_2I_2$ and $V_0 = -Z_0I_0$. Add them with equation (1) and phase a comes out at zero for a bolted fault. The other two don't stay at their prefault value.
+
+<Equation id="eqn:symmetrical-components-4" number="4" caption="Healthy-phase voltage during a bolted line-to-ground fault on a purely reactive network with X1 = X2, where k = X0/X1." latex="\frac{|V_b|}{E} = \frac{|V_c|}{E} = \frac{\sqrt{3}\,\sqrt{k^2 + k + 1}}{k + 2}">
+
+$$
+\frac{|V_b|}{E} = \frac{|V_c|}{E} = \frac{\sqrt{3}\,\sqrt{k^2 + k + 1}}{k + 2}
+$$
+
+</Equation>
+
+At $k = 0.5$ the healthy phases sag to 0.917 pu, and at $k = 1$ they don't move. On a line with $k = 3$ the fault current drops to 3.00 pu, but the healthy phases rise to 1.249 pu. With no earth connection at all, $k \to \infty$, the fault current vanishes and they reach $\sqrt{3} = 1.732$ pu, the full line voltage. System earthing trades one for the other. A stiff earth gives large fault currents and quiet voltages, a weak one the reverse.
+
+![Front view of the four lanes for fault-point voltages at a zero-sequence ratio of 3. The sets are 0.800, 0.200 and 0.600 pu. In the bottom lane phase a is flat at zero while the cyan and violet healthy phases swing to 1.249 pu, beyond the grey 1.00 pu lines.](./healthy-phase-voltage-rise.webp)
+
+Choose **Line-to-ground on a line (healthy phases 1.249 pu)** to see it. The readout gives $V_1 = 0.800\angle 0.0^\circ$, $V_2 = 0.200\angle 180.0^\circ$ and $V_0 = 0.600\angle 180.0^\circ$ pu.
+
+<Callout type="info">
+The usual test for an effectively earthed system is $X_0/X_1 \le 3$ with $R_0/X_1 \le 1$. At that corner, with $Z_0 = 0.20 + j0.60$ pu, the model gives 1.347 pu on the worse healthy phase, 78% of the line voltage. Earth-return resistance makes the two healthy phases unequal, which equation (4) can't show.
+</Callout>
+
+## A line-to-line fault never touches the zero-sequence network
+
+Short b to c and leave earth out of it. Now $I_a = 0$ and $I_b = -I_c$. The three currents sum to zero, so there is no zero-sequence current whatever $Z_0$ is. The remaining conditions give $I_1 = -I_2$ and $V_1 - V_2 = Z_fI_1$, which puts the positive and negative networks in one loop through $Z_f$.
+
+<Equation id="eqn:symmetrical-components-5" number="5" caption="Line-to-line fault between phases b and c: positive and negative sequence currents are equal and opposite, and the zero-sequence network carries nothing." latex="I_1 = -I_2 = \frac{E}{Z_1 + Z_2 + Z_f}, \qquad I_0 = 0, \qquad I_b = -I_c = (a^2 - a)\,I_1 = -j\sqrt{3}\,I_1">
+
+$$
+I_1 = -I_2 = \frac{E}{Z_1 + Z_2 + Z_f}, \qquad I_0 = 0, \qquad I_b = -I_c = (a^2 - a)\,I_1 = -j\sqrt{3}\,I_1
+$$
+
+</Equation>
+
+For our network $I_1 = 2.50\angle{-90^\circ}$ pu and $|I_b| = 4.33$ pu. That's $\sqrt{3}/2 = 0.866$ of the three-phase value, and it holds for any bolted fault with $Z_1 = Z_2$. In the Lab, pick **Line-to-line (4.33 pu, no zero sequence)** and drag the zero-sequence ratio across its whole range. Nothing moves, and the third lane stays flat.
+
+![Phasor plate for a line-to-line fault. On the left, a positive-sequence star of 2.50 pu in wide pale strokes, a negative-sequence star of 2.50 pu in solid strokes and an absent zero-sequence set. On the right the phasors add tip to tail: phase a returns to zero while b and c reach −4.33 and +4.33 pu.](./line-to-line-phasor-sum.svg)
+
+The plate is the phasor version of the sum, drawn at $\omega t = 360^\circ$. Each phase adds its positive phasor (wide pale stroke) to its negative one (solid stroke), tip to tail. For phase a the chain returns to the origin. For b and c it lands on $-4.33$ and $+4.33$ pu, and the footer gives $|I_2|/|I_1| = 100\%$.
+
+Join b and c and connect both to earth, and the zero-sequence network comes back, in parallel with the negative one. The preset **Double line-to-ground (7.50 pu through earth)** gives $I_1 = 3.75$ pu, $I_2 = 1.25$ pu and $I_0 = 2.50$ pu. Each faulted phase carries 5.73 pu and the earth return carries $3I_0 = 7.50$ pu, more than either conductor.
+
+## What the negative set does to a machine
+
+Three windings set 120° apart turn three currents into [one rotating field](/blog/three-phases-make-a-rotating-field/) in the air gap. The positive set turns that field forward at synchronous speed, so a synchronous rotor sees it standing still. The negative set turns its field backward at the same speed. The zero set makes none, since three in-step currents in windings 120° apart cancel in the gap.
+
+A rotor moving forward at synchronous speed meets the backward field at twice that speed. The model checks this by Fourier analysis of the air-gap field in the rotor's frame, where the negative set appears at the second harmonic and nowhere else. On a 50 Hz system that is a 100 Hz current induced in the rotor, which is why generators have a negative-sequence heating limit. In an induction motor at slip $s$ the frequency is $(2 - s)f$, or 98.5 Hz at 3% slip.
+
+The coils in the Lab are these fields: a right-handed green helix for the positive set and a left-handed red one for the negative. A line-to-ground fault has $|I_1| = |I_2|$, so their white sum has semi-axes of 4.00 pu and zero. It only pulsates, as the field of a single-phase winding does.
+
+You don't need a fault to get a negative set. Suppose a voltmeter reads 410 V, 400 V and 390 V between the three pairs of lines. Line voltages sum to zero as phasors, so the three magnitudes fix a triangle. Decomposing it gives $|V_1| = 399.9$ V and $|V_2| = 11.55$ V. A closed form skips the angles altogether.
+
+<Equation id="eqn:symmetrical-components-6" number="6" caption="Negative-sequence voltage unbalance factor from three line voltage magnitudes alone." latex="\frac{|V_2|}{|V_1|} = \sqrt{\frac{1 - \sqrt{3 - 6\beta}}{1 + \sqrt{3 - 6\beta}}}, \qquad \beta = \frac{U_{ab}^4 + U_{bc}^4 + U_{ca}^4}{\left(U_{ab}^2 + U_{bc}^2 + U_{ca}^2\right)^2}">
+
+$$
+\frac{|V_2|}{|V_1|} = \sqrt{\frac{1 - \sqrt{3 - 6\beta}}{1 + \sqrt{3 - 6\beta}}}, \qquad \beta = \frac{U_{ab}^4 + U_{bc}^4 + U_{ca}^4}{\left(U_{ab}^2 + U_{bc}^2 + U_{ca}^2\right)^2}
+$$
+
+</Equation>
+
+Both routes give 2.89%. The workshop shortcut, the largest deviation from the mean over the mean, gives 2.50% for the same readings. A motor near rated speed presents roughly its locked-rotor impedance to the negative set, because that set's slip is close to 2. With a locked-rotor current of 6 times rated, 2.89% of voltage unbalance drives a negative-sequence current of about 17% of rated.
+
+## What the model leaves out
+
+The Lab solves the sinusoidal steady state of one Thévenin source. A real fault current starts with a decaying DC offset that can push the first peak towards twice the symmetrical one. The machines behind it also change, from subtransient to transient to synchronous reactance over cycles and then seconds. The 6.00 pu is the value for one choice of reactance, and prefault load current adds by superposition. Line capacitance is left out too. It carries the small earth-fault current of an unearthed system.
+
+The network is purely reactive with $X_1 = X_2$, plus a resistive fault path. Lines and transformers do satisfy $Z_1 = Z_2$. Rotating machines don't. Their impedance matrix is circulant but not symmetric, which still decouples the three sets but gives the negative one its own impedance.
+
+Everything rests on symmetry outside the fault. An untransposed line or a bank of unequal single-phase transformers couples the sequences, and equation (2) no longer diagonalises. Open conductors and simultaneous faults need other connections of the same three networks.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/symmetrical-components/)
+
+- C. L. Fortescue, "Method of Symmetrical Co-ordinates Applied to the Solution of Polyphase Networks", *Transactions of the American Institute of Electrical Engineers* 37, part II, pages 1027 to 1140 (1918): the original paper, written for any number of phases.
+
+- C. F. Wagner and R. D. Evans, *Symmetrical Components as Applied to the Analysis of Unbalanced Electrical Circuits*, McGraw-Hill (1933): the classic textbook treatment.
+
+- Edith Clarke, *Circuit Analysis of A-C Power Systems, Volume I: Symmetrical and Related Components*, Wiley (1943): how each fault connects the networks.
+
+- John Grainger and William Stevenson, *Power System Analysis*, McGraw-Hill (1994): chapters 11 and 12 cover sequence networks and unsymmetrical faults.
+
+- Paul Anderson, *Analysis of Faulted Power Systems*, IEEE Press (1995): untransposed lines and simultaneous faults, where the sequences couple.
+
+- IEC 61000-4-30, *Electromagnetic compatibility (EMC), Part 4-30: Testing and measurement techniques, Power quality measurement methods*, edition 3 (2015): defines voltage unbalance by symmetrical components and gives equation (6).

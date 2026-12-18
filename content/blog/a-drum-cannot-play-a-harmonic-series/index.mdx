@@ -1,0 +1,149 @@
+---
+title: "A drum cannot play a harmonic series"
+date: "2026-12-18T00:00:00.000Z"
+description: "An ideal drumhead's overtones sit at ratios of Bessel zeros, 1.593, 2.136 and 2.295 times the fundamental, so a stretched membrane cannot sound a string's harmonic series."
+labels: physics,acoustics,wave-equation,bessel-functions
+draft: true
+release: false
+heroImage: /blog/a-drum-cannot-play-a-harmonic-series/hero.webp
+takeaways:
+  - "An ideal circular membrane vibrates at f_mn = j_mn c/(2πa), where j_mn is the nth zero of the Bessel function J_m and c = √(T/σ). The lowest zero is j₀₁ = 2.4048."
+  - "The first overtones sit at 1.593, 2.136, 2.295, 2.653 and 2.917 times the fundamental. On a head of radius 0.33 m at 4000 N/m that puts 229.21 Hz over a 143.86 Hz fundamental, a minor sixth where a string gives an octave."
+  - "One fundamental period after release, the (1, 1) mode has completed 1.593 cycles and sits at phase 213.6°, so a head carrying both modes is not back in its starting shape."
+  - "Measured kettledrum modes at 172, 258, 340 and 420 Hz stand at 1 : 1.50 : 1.98 : 2.44, against 1 : 1.34 : 1.67 : 1.98 for the ideal membrane. Most of the difference is air."
+---
+
+Stretch a string between two pegs and pluck it. Its overtones arrive at exactly $2$, $3$ and $4$ times the fundamental. Now stretch a sheet of the same idealised material over a circular hoop. The same wave equation governs it, one dimension up, so you might expect the same tidy ladder. Instead the first overtone of an ideal drumhead sits at $1.593$ times the fundamental, the next at $2.136$, then $2.295$, $2.653$ and $2.917$.
+
+Put numbers on it. Take a head of radius $0.33\text{ m}$ under a tension of $4000\text{ N/m}$, made of film weighing $0.26\text{ kg}$ per square metre. Its fundamental is $143.86\text{ Hz}$ and its first overtone is $229.21\text{ Hz}$, an interval of $806.5$ cents. A string would give an octave, $1200$ cents. The drum gives a minor sixth. Of the 26 distinct overtones below $6.2$ times the fundamental, not one lands on a whole multiple, and the nearest miss is $5.6$ cents wide.
+
+The integers are lost to geometry. On a disc the standing waves are Bessel functions, and the rim has to sit on one of their zeros.
+
+The essay assumes the one-dimensional wave equation, separation of variables and polar coordinates. Throughout, $a$ is the radius of the head in metres and $\sigma$ is its areal density in kilograms per square metre. The tension $T$ is in newtons per metre, a force per unit length of edge, not the newtons of a string. The small transverse displacement is $u(r, \theta, t)$. Modes carry the label $(m, n)$: $m$ nodal diameters and $n$ nodal circles, counting the rim as the last circle.
+
+## The same wave equation, one dimension up
+
+A small patch of membrane is pulled along every edge by its neighbours, with force $T$ per unit length. While the surface stays nearly flat, the net vertical pull on the patch is $T$ times its area times the curvature $\nabla^2 u$. Newton's second law for a patch of mass $\sigma$ per unit area then gives the wave equation in two dimensions.
+
+<Equation id="eqn:bessel-drum-modes-1" number="1" caption="Wave equation for an ideal membrane of tension T (N/m) and areal density σ (kg/m²), with the Laplacian written in polar coordinates. The wave speed c depends only on T and σ." latex="\sigma\,\frac{\partial^2 u}{\partial t^2} = T\,\nabla^2 u, \qquad c = \sqrt{\frac{T}{\sigma}}, \qquad \nabla^2 u = \frac{\partial^2 u}{\partial r^2} + \frac{1}{r}\frac{\partial u}{\partial r} + \frac{1}{r^2}\frac{\partial^2 u}{\partial \theta^2}">
+
+$$
+\sigma\,\frac{\partial^2 u}{\partial t^2} = T\,\nabla^2 u, \qquad c = \sqrt{\frac{T}{\sigma}}, \qquad \nabla^2 u = \frac{\partial^2 u}{\partial r^2} + \frac{1}{r}\frac{\partial u}{\partial r} + \frac{1}{r^2}\frac{\partial^2 u}{\partial \theta^2}
+$$
+
+</Equation>
+
+The units check: newtons per metre divided by kilograms per square metre is $\text{m}^2/\text{s}^2$. For the worked head, $c = \sqrt{4000/0.26} = 124.03\text{ m/s}$, so a transverse wave crosses the $0.66\text{ m}$ diameter in about $5.3\text{ ms}$. The density is that of a polyester film roughly $0.19\text{ mm}$ thick. These are illustrative figures, not a measured instrument.
+
+The middle term of the Laplacian, $(1/r)\,\partial u/\partial r$, is the new physics. It is there because a ring of membrane at radius $r$ has circumference $2\pi r$, so a wave heading outward is spread over more material as it travels. A string has no such term.
+
+## The rim picks out Bessel zeros
+
+Look for a standing wave of the form $u = R(r)\cos(m\theta)\cos(\omega t)$. The angular factor must return to itself after one full turn, so $m$ is a whole number: $0, 1, 2$ and so on. Substituting into equation (1) and writing $k = \omega/c$ leaves an ordinary differential equation for the radial shape.
+
+<Equation id="eqn:bessel-drum-modes-2" number="2" caption="Bessel's equation for the radial shape R(r) of a mode with m nodal diameters and wavenumber k = ω/c. The solution that stays finite at the centre is the Bessel function of the first kind, J_m." latex="r^2 R'' + r R' + \left(k^2 r^2 - m^2\right) R = 0 \quad\Longrightarrow\quad R(r) = J_m(kr)">
+
+$$
+r^2 R'' + r R' + \left(k^2 r^2 - m^2\right) R = 0 \quad\Longrightarrow\quad R(r) = J_m(kr)
+$$
+
+</Equation>
+
+This is Bessel's equation. Its second solution, $Y_m(kr)$, is infinite at $r = 0$, where the real membrane is perfectly finite, so only $J_m$ survives. The head is clamped at the rim, $u(a, \theta, t) = 0$, which demands $J_m(ka) = 0$. Write $j_{mn}$ for the $n$th positive zero of $J_m$. The allowed wavenumbers are $k = j_{mn}/a$ and nothing else.
+
+<Equation id="eqn:bessel-drum-modes-3" number="3" caption="Normal mode (m, n) of an ideal circular membrane of radius a clamped at its rim, and its frequency. j_mn is the nth positive zero of J_m, so frequency ratios are ratios of Bessel zeros." latex="u_{mn}(r,\theta,t) = A\,J_m\!\left(\frac{j_{mn}\,r}{a}\right)\cos(m\theta)\cos(2\pi f_{mn} t), \qquad f_{mn} = \frac{j_{mn}}{2\pi a}\sqrt{\frac{T}{\sigma}}">
+
+$$
+u_{mn}(r,\theta,t) = A\,J_m\!\left(\frac{j_{mn}\,r}{a}\right)\cos(m\theta)\cos(2\pi f_{mn} t), \qquad f_{mn} = \frac{j_{mn}}{2\pi a}\sqrt{\frac{T}{\sigma}}
+$$
+
+</Equation>
+
+Compare the string. Its shapes are $\sin(kx)$, whose zeros fall at $\pi$, $2\pi$, $3\pi$: whole multiples of the first, so the allowed frequencies are whole multiples too. The zeros of $J_m$ follow no such rule. For the worked head the fundamental is $f_{01} = 2.4048 \times 124.03/(2\pi \times 0.33) = 143.86\text{ Hz}$, and the rest follow from the table.
+
+| Mode $(m, n)$ | Zero $j_{mn}$ | $f_{mn}/f_{01}$ | Worked head | Nearest harmonic |
+| --- | --- | --- | --- | --- |
+| $(0, 1)$ | 2.4048 | 1.0000 | 143.86 Hz | the fundamental |
+| $(1, 1)$ | 3.8317 | 1.5933 | 229.21 Hz | 393.5 cents below 2 |
+| $(2, 1)$ | 5.1356 | 2.1355 | 307.22 Hz | 113.5 cents above 2 |
+| $(0, 2)$ | 5.5201 | 2.2954 | 330.21 Hz | 238.5 cents above 2 |
+| $(3, 1)$ | 6.3802 | 2.6531 | 381.66 Hz | 212.8 cents below 3 |
+| $(1, 2)$ | 7.0156 | 2.9173 | 419.68 Hz | 48.4 cents below 3 |
+
+If you meet $1.594$, $2.296$ or $2.918$ in a table of these ratios, the divisor was most likely $j_{01}$ cut short to $2.404$, since $3.832/2.404 = 1.594$. With $j_{01} = 2.40483$ the third decimals are $1.593$, $2.295$ and $2.917$.
+
+![Ink-on-paper plate for mode (1, 1). Upper panel: the radial profile J₁(kr) rising from zero at the centre and returning to zero at the rim, marked j₁₁ = 3.8317, past the dotted line at π. Lower panel: a ladder with drum partials at 1, 1.5933, 2.1355, 2.2954 and onward above string harmonics 1 to 6, with a bar joining 1.5933 to harmonic 2, 393.5 cents away.](./bessel-zeros-and-ladder.svg)
+
+Why do the zeros miss? Far from the centre the curvature of the rings stops mattering and $J_m$ settles into a decaying cosine.
+
+<Equation id="eqn:bessel-drum-modes-4" number="4" caption="Leading behaviour of J_m at large argument and the resulting first approximation to its zeros (the first term of McMahon's expansion). The zeros end up π apart but offset from the multiples of π." latex="J_m(x) \approx \sqrt{\frac{2}{\pi x}}\,\cos\!\left(x - \frac{m\pi}{2} - \frac{\pi}{4}\right), \qquad j_{mn} \approx \left(n + \frac{m}{2} - \frac{1}{4}\right)\pi">
+
+$$
+J_m(x) \approx \sqrt{\frac{2}{\pi x}}\,\cos\!\left(x - \frac{m\pi}{2} - \frac{\pi}{4}\right), \qquad j_{mn} \approx \left(n + \frac{m}{2} - \frac{1}{4}\right)\pi
+$$
+
+</Equation>
+
+The $1/\sqrt{x}$ is energy conservation for a wave spread around a growing circumference. The phase shift is what breaks the ladder. For $m = 0$ the estimate puts the zeros at $0.75\pi$, $1.75\pi$ and $2.75\pi$, or $2.356$, $5.498$ and $8.639$, against exact values of $2.405$, $5.520$ and $8.654$. The rungs are $\pi$ apart, but the first rung is only three quarters of a step off the ground. Such a ladder has ratios $(4n - 1)/3 = 2.333$, $3.667$, $5.000$ for $n = 2, 3, 4$, so at best every third rung could be a whole multiple of the first. The exact ratios are $2.295$, $3.598$ and $4.903$.
+
+The Lab computes each $J_m$ from Bessel's integral and finds the zeros by bisection. Its test suite checks them against the ascending power series, against a Runge-Kutta integration of equation (2), and against Rayleigh's sum rule $\sum_n j_{0n}^{-4} = 1/32$.
+
+## Counting circles and diameters
+
+Each mode has a pattern of lines that never move. The factor $\cos(m\theta)$ vanishes on $m$ diameters spaced $180°/m$ apart. The factor $J_m(j_{mn} r/a)$ vanishes at the rim and on $n - 1$ circles inside it, at $r/a = j_{mk}/j_{mn}$ for $k$ less than $n$. Neighbouring regions move in opposite directions.
+
+![Top view of mode (2, 2) at release. Two white nodal diameters at 45° and 135° and one white nodal circle at 0.610 of the radius cut the disc into eight regions, alternately violet (above the rest plane) and amber (below it).](./nodal-circle-and-diameters.webp)
+
+Mode $(2, 2)$ shows both kinds of line. Its nodal circle sits at $j_{21}/j_{22} = 5.1356/8.4172 = 0.610$ of the radius, and its frequency is $3.5001\,f_{01}$, or $503.52\text{ Hz}$ on the worked head. That is a near miss of $7/2$ and nothing more: the ratio is $3.50015$. The axisymmetric mode $(0, 2)$ has a single nodal circle at $0.4357\,a$, which is $14.4\text{ cm}$ from the centre of that head.
+
+Every mode with $m \geq 1$ has a node at the centre, because $J_m(0) = 0$, so a stroke dead centre excites only the axisymmetric modes. Each mode with $m \geq 1$ is also a degenerate pair: $\sin(m\theta)$ serves as well as $\cos(m\theta)$ at the same frequency, and the stick decides the orientation.
+
+## Out of step after one period
+
+Inharmonic partials have a plain meaning in time. A sum of exact harmonics repeats after one fundamental period, whatever the amplitudes, and the ear hears a periodic sound as a single pitch. Replace the multiple $2$ with $1.593$ and the sum no longer repeats after one period, nor after two, three or four.
+
+![Perspective view of mode (1, 1) one fundamental period after release. The half of the head that was released upward is now amber and below the rest plane, with its bead at −0.833 of the release height under a grey bead marking the start. Below the drum, a cyan string carrying harmonic 2 lies exactly on its release shape.](./overtone-out-of-step.webp)
+
+The Lab below opens on **(1, 1) one diameter** at **After 1 period**. That is one period of the fundamental, $6.95\text{ ms}$ on the worked head, after the head was released from rest. The readouts give $j_{11} = 3.8317$ and $f_{11}/f_{01} = 1.5933$. Under **Cycles completed since release** they report the drum at $1.593$ (phase $213.6°$) and the string at $2.000$ (phase $0.0°$).
+
+The cyan string carries harmonic 2 of a string with the same fundamental, and it lies exactly on its dashed release shape. The drum does not. Its coloured bead hangs at $\cos(213.6°) = -0.833$ of the release height, on the far side of the rest plane from the grey bead that marks where it started.
+
+<SpatialLab slug="bessel-drum-modes" />
+
+Step to **After 2 periods** and **After 3 periods**. The drum phase reads $67.2°$ and then $280.8°$, while the string reads $0.0°$ each time. **(0, 1) fundamental** is in step by definition. **(2, 1) two diameters** runs at $2.1355$, which is $113.5$ cents above harmonic 2, and reaches phase $48.8°$ after one period. **(0, 2) one inner circle** runs at $2.2954$, which is $238.5$ cents above it, and reaches $106.4°$.
+
+Then raise the mix slider, which adds the fundamental to the selected mode. The white nodal lines fade because no part of the head stays still any more. With $(1, 1)$ selected, at none of the three later stops is the head back in the shape it was released in.
+
+<PullQuote>
+A string is back in its starting shape after every period. The drum's first overtone is 213.6° into a cycle when the fundamental gets home.
+</PullQuote>
+
+## Why timpani still sound pitched
+
+Timpani are tuned to written notes. The membrane has not learnt a new equation: the instrument departs from the ideal model, and the departures happen to help.
+
+The figures in this section are reported measurements, not output of the model. Christian and colleagues measured the modes of a $64\text{ cm}$ kettledrum at a tension of $5360\text{ N/m}$. They found modes $(1, 1)$, $(2, 1)$, $(3, 1)$ and $(4, 1)$ at $172$, $258$, $340$ and $420\text{ Hz}$. Those stand in the ratios $1 : 1.50 : 1.98 : 2.44$, close to $2 : 3 : 4 : 5$. The ideal membrane puts the same four modes at $1 : 1.34 : 1.67 : 1.98$. The values are quoted here as tabulated in Packer's Durham thesis, which reproduces them.
+
+The main cause is air. A moving head has to move the air beside it, and that air adds inertia. The added load weighs most on the lowest modes, so $(1, 1)$ is pulled down further than $(2, 1)$, and $(2, 1)$ further than $(3, 1)$. For scale, equation (3) with a radius of $0.32\text{ m}$, that tension and the $0.262\text{ kg/m}^2$ the thesis lists for a typical Mylar head puts $(1, 1)$ near $273\text{ Hz}$. The measured $172\text{ Hz}$ is more than a third lower. Treat that gap as rough: the density of the measured head is not given in the tabulation.
+
+The fundamental drops out for a different reason. In the same measurements the $(0, 1)$ mode decayed by $60\text{ dB}$ in under $0.3\text{ s}$, against $0.8\text{ s}$ for $(1, 1)$, $1.7\text{ s}$ for $(2, 1)$ and $2.7\text{ s}$ for $(3, 1)$. It pushes all the air in one direction at once, radiates strongly and is gone. What rings on is the family $(m, 1)$ with one or more nodal diameters, in ratios near $2 : 3 : 4 : 5$. The ear accepts that family as one note, and the $(1, 1)$ mode, the principal tone, carries the pitch.
+
+So the title stands for the membrane alone. A kettledrum comes close to a harmonic series only by enlisting the air around it.
+
+## What the model leaves out
+
+The Lab is an ideal membrane: uniform tension, no bending stiffness, no surrounding air, no kettle and no damping. Each of those matters in a real drum. Stiffness raises the higher modes slightly. Uneven tension splits each degenerate pair into two close frequencies that beat. Air loading and the enclosed air move the low modes by the large amounts described above.
+
+The equation is linear, which holds only for small slopes. The Lab draws a peak displacement of one third of the radius so that the shapes are visible, far beyond that limit. It also shows one mode, or one mode plus the fundamental, released from rest at an amplitude you choose. A real stroke excites many modes at once, with strengths set by where and how the stick lands, and each decays at its own rate.
+
+The frequencies in hertz belong to one illustrative head, while the ratios and cents hold for any radius, tension and density. The kettledrum figures are reported measurements taken from a secondary tabulation, and no part of the Lab reproduces them.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/bessel-drum-modes/)
+- Lord Rayleigh, *The Theory of Sound*, volume 1 (2nd ed., 1894), chapter IX, on the vibrations of membranes, circular ones included.
+- R. S. Christian, R. E. Davis, A. Tubis, C. A. Anderson, R. I. Mills and T. D. Rossing, "Effects of air loading on timpani membrane vibrations", *Journal of the Acoustical Society of America* 76(5) (1984), 1336 to 1345: the measurements and the air-loading calculation.
+- T. A. Packer, [*Acoustics of the Orchestral Kettledrum*](https://etheses.durham.ac.uk/id/eprint/5633/), MSc thesis, Durham University (1993): the tabulation of the Christian measurements used above.
+- Thomas D. Rossing, "The Physics of Kettledrums", *Scientific American* 247(5) (November 1982): why timpani have pitch.
+- Neville H. Fletcher and Thomas D. Rossing, *The Physics of Musical Instruments* (2nd ed., 1998), chapters 3 and 18: membranes, then drums.
+- NIST Digital Library of Mathematical Functions, [section 10.21](https://dlmf.nist.gov/10.21) for zeros of Bessel functions and McMahon's expansion, and [section 10.9](https://dlmf.nist.gov/10.9) for Bessel's integral.

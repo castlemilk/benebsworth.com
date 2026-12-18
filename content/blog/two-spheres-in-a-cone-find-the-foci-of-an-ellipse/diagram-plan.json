@@ -1,0 +1,32 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Two balls that fit exactly": {
+      "figure": "./ellipse-two-spheres.webp",
+      "teaches": "Locate the two spheres of radius 0.3660 and 1.3660 on opposite sides of the cutting plane, the circle where each touches the cone, the point where each touches the plane, and the pairs of equal tangents from a point P of the section.",
+      "source": "Equation 1, rendered from the Lab model at α = 30°, β = 60°, d = 1 and timeline 0.64 in the perspective view."
+    },
+    "Equal tangents do the rest": {
+      "proseOnly": "A three-step argument about the still placed directly above it: PF₁ = PT₁, PF₂ = PT₂, and the tangents join end to end along the generator. Equation 2 carries the result and the Lab in the next section lets the reader test it."
+    },
+    "Watch the sum hold in the Lab": {
+      "proseOnly": "Guides the reader through the embedded SpatialLab workbench, its entry readouts, the timeline stops and the Front view."
+    },
+    "The directrix was in the picture all along": {
+      "figure": "./true-shape-and-eccentricity.svg",
+      "teaches": "Read the section flat in its own plane: compare PF₁ = 1.0591 with the distance PD₁ = 1.8344 to the directrix to get 0.5774, and find the same 0.5774 on the curve e = cos β / cos α at β = 60°, with the crossing e = 1 at β = α = 30°.",
+      "source": "Equation 3, rendered from the linked plate at α = 30°, β = 60°, d = 1 and timeline 0.64."
+    },
+    "One tilt, four curves": {
+      "figure": "./hyperbola-opposite-nappes.webp",
+      "teaches": "See the second sphere in the other half of the double cone once β < α, both tangent circles on the same side of P along its generator, and the two branches of the hyperbola with e = 1.2022.",
+      "source": "Equations 1, 3 and 4, rendered from the Lab model at α = 35°, β = 10°, d = 0.6 and timeline 0.60 in the perspective view."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States scope limits: right circular cones only, no plane through the apex, the cylinder limit e = cos β, the 1° step that makes the parabola exact, and clipping of the drawn scene at the rims."
+    },
+    "Reading further": {
+      "proseOnly": "Lists the standalone Lab link and four sources: Dandelin's 1822 memoir, Hilbert and Cohn-Vossen's textbook treatment, and two references for Dürer's egg-shaped ellipse."
+    }
+  }
+}

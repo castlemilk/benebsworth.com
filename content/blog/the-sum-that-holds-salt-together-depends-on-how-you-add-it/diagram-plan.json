@@ -1,0 +1,32 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "The sum that will not settle": {
+      "figure": "./sphere-shells-swing.webp",
+      "teaches": "See why a sphere of whole ions cannot be neutral: the 30 ions of its outermost shell at 3 r₀ are all anions, leaving a net charge of −13 e and a partial sum of 5.826 against 1.747565.",
+      "source": "Equations 1 and 2 evaluated for rock salt at R = 3 r₀, rendered from the Lab model."
+    },
+    "Cubes that carry no charge": {
+      "figure": "./evjen-cube-fractions.webp",
+      "teaches": "Locate the 54 half ions on the faces, 36 quarters on the edges and 8 eighths at the corners of the second Evjen cube, and connect that weighting to a neutral block whose sum is 1.7518.",
+      "source": "Equation 3 (Evjen 1932) evaluated for the cube of half-width 2 r₀, rendered from the Lab model at its entry state."
+    },
+    "Two independent routes to 1.747565": {
+      "figure": "./partial-sums-by-method.svg",
+      "teaches": "Compare the four ways of adding the ions against the Ewald value: the whole-ion sphere swings between −8.87 and +13.04 while the Evjen error falls to 0.00001 by cube 8 on the log axis.",
+      "source": "Partial sums of the Lab model out to n = 8 against its Ewald sum (Ewald 1921), cross-checked with Benson's 1956 series; rendered from the linked plate at the entry state."
+    },
+    "Neutral is not enough for caesium chloride": {
+      "proseOnly": "Works equation 4 by hand for one cell (offset π√3/4 = 1.3603) and sends the reader to the CsCl preset in the live Lab above, whose plate shows the alternating cubes."
+    },
+    "What the number buys": {
+      "proseOnly": "A worked conversion from the Madelung constant to kJ/mol with the Born–Landé equation and a Born–Haber cycle; the arithmetic is the content."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the physical limits of fixed point charges and of sums that stop at n = 8."
+    },
+    "Reading further": {
+      "proseOnly": "A list of primary papers, textbooks and the standalone Lab link."
+    }
+  }
+}

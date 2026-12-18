@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "One extra term in the potential": {
+      "figure": "./effective-potential-plate.svg",
+      "teaches": "Compare the Schwarzschild radial potential with the Newtonian one for the same L = 3.650M: read the well bottom at 8.76M and the finite barrier top at 4.56M that the Newtonian curve lacks, and see in the lower graph that the L needed for a circular orbit has a minimum of √12 M at 6M.",
+      "source": "Equations 1 to 3 plotted by the linked Schwarzschild orbit plate at L = 3.650M, r₀ = 16.20M, a quarter of the way along the timeline (E = 0.9597, turning points 4.64M and 16.20M)."
+    },
+    "Two circular orbits, then none": {
+      "figure": "./plunge-below-root-twelve.webp",
+      "teaches": "See a geodesic with L = 3.450M, 0.4% below √12 M, spiral from 9M across the ISCO, 4M and photon-sphere rings to the horizon in 1.51 turns, while the Newtonian orbit with the same L and release point closes as an ellipse reaching 17.57M.",
+      "source": "Equation 3 and the numerically integrated geodesic of the Schwarzschild orbit Lab model, drawn on Flamm's paraboloid at the default entry frame (L = 3.450M, r₀ = 9.00M, 95% of the 99.4M of proper time)."
+    },
+    "Whirls and the advancing periapsis": {
+      "figure": "./zoom-whirl-top-view.webp",
+      "teaches": "Trace a zoom-whirl orbit from 16.20M down to its 4.64M periapsis, count the turns it makes between the 4M ring and the ISCO ring, and see the next leaf rotated by the 833.6° advance.",
+      "source": "Equation 4 and the numerically integrated geodesic of the Schwarzschild orbit Lab model in top view at L = 3.650M, r₀ = 16.20M, paused at periapsis after 1.66 turns. The advance is checked against Darwin's (1959) elliptic-integral form."
+    },
+    "What 6M means for an accretion disc": {
+      "proseOnly": "A worked calculation from E = √(8/9) at the ISCO: 5.72% of rest mass against 0.71% for hydrogen fusion, 219.9 Hz for a 10 solar-mass hole, and an orbital speed of half the speed of light. The ISCO ring and its readouts are in the Lab embedded in the earlier section."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the limits of the model: no spin, a test particle with no gravitational radiation, no fluid stresses, a sheet that shows one instant of space out to 20M, and a Newtonian comparison that shares coordinates and L by choice."
+    },
+    "Reading further": {
+      "proseOnly": "A link to the standalone Lab and a list of primary papers and one textbook chapter."
+    }
+  }
+}

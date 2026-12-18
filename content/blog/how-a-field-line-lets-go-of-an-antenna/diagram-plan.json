@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Three terms that agree at one radius": {
+      "proseOnly": "States the exact field components and compares the 1/r³, 1/r² and 1/r terms algebraically. The linked plate in the next figure section graphs their crossover at kr = 1."
+    },
+    "Field lines are contours of a stream function": {
+      "figure": "./line-being-cut.webp",
+      "teaches": "See the contours of Ψ at ωt = 66.6°: lines still tied to the dipole, the white figure-of-eight through the null ring at kr = 0.853, and the Ψ = 0.875 loop that has already been cut free.",
+      "source": "Equation 2 at ωt = 66.6° with six levels per sign at steps of 0.25, rendered from the Lab model in the front view."
+    },
+    "Where the line is cut": {
+      "figure": "./equatorial-flux-plate.svg",
+      "teaches": "Read the stream function along the equator at ωt = 66.6°: a level between the dip at the null ring (0.812 at kr = 0.853) and the bump at the loop centre (1.092 at kr = 2.218) meets the curve three times, which is a stub plus a free loop.",
+      "source": "Equations 2 to 4 evaluated by the Lab model, rendered by the linked plate at the entry frame."
+    },
+    "What the loops carry away": {
+      "figure": "./radiated-loops.webp",
+      "teaches": "Compare four shells of free loops about half a wavelength apart at ωt = 90°, when nothing is attached to the dipole, with the sin²θ power pattern scaled to the observation sphere at kr = 6.3.",
+      "source": "Equations 2 and 5 at ωt = 90° in the far-field window out to 2.25 λ, rendered from the Lab model in the front view."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States scope limits: point source with uniform current, no ground, feed or loss, steady state only, and magnetic field lines not drawn."
+    },
+    "Reading further": {
+      "proseOnly": "Primary sources and the standalone Lab link."
+    }
+  }
+}

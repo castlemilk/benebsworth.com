@@ -1,0 +1,129 @@
+---
+title: "No circular orbit survives inside three Schwarzschild radii"
+date: "2026-12-18T00:00:00.000Z"
+description: "Around a non-rotating black hole the centrifugal barrier has a finite top. Below an angular momentum of √12 GM/c it disappears, so the last stable circular orbit sits at 6GM/c² and whatever drifts inside it falls in."
+labels: cosmology,general-relativity,black-holes,orbital-mechanics
+draft: true
+release: false
+heroImage: /blog/no-circular-orbit-survives-inside-three-schwarzschild-radii/hero.webp
+takeaways:
+  - "Schwarzschild gravity adds one attractive term, −ML²/r³, to Newton's radial potential. It caps the centrifugal barrier, and below L = √12 M ≈ 3.464 M the barrier is gone."
+  - "Circular orbits sit at r = (L²/2M)(1 ± √(1 − 12M²/L²)). The stable and unstable branches meet at 6M, three Schwarzschild radii, where E = √(8/9) = 0.9428."
+  - "Gas that spirals from far away to the 6M orbit radiates 1 − √(8/9) = 5.72% of its rest mass, 8.0 times what fusing hydrogen into helium releases."
+  - "The periapsis of a nearly circular orbit advances by 2π(1/√(1 − 6M/r) − 1) per radial period, without limit at 6M. Far out the advance tends to 6πM/p, which gives Mercury 42.98 arcseconds per century."
+---
+
+In Newton's gravity, sideways motion always saves you. Give a particle any angular momentum $L$ at all and, close in, the centrifugal term $L^2/2r^2$ outgrows the attraction $-M/r$. The particle turns around and climbs back out. The black hole that Karl Schwarzschild's solution describes takes that guarantee away.
+
+Here is a worked case. Release a particle at $r = 9M$ with no radial velocity and $L = 3.450M$ per unit mass. Newton's answer is an ellipse between $9.00M$ and $17.57M$, traced forever. The Schwarzschild geodesic with the same start crosses $6M$ after $69.3M$ of the particle's own time and reaches the horizon after $1.51$ turns and $99.4M$. For a hole of 10 solar masses that is $4.9$ milliseconds.
+
+The angular momentum was only $0.4\%$ short of the smallest value that supports a circular orbit, $\sqrt{12}\,M \approx 3.464M$. That one orbit sits at $r = 6M$, three Schwarzschild radii, and no stable circular orbit exists inside it.
+
+I'll assume general relativity at the level of the geodesic equation and the constants that come from Killing vectors. Units are geometrised, $G = c = 1$, so lengths are multiples of $M = GM/c^2$ ($1.477$ km per solar mass) and times are multiples of $GM/c^3$ ($4.925$ microseconds per solar mass). The coordinates are Schwarzschild's $(t, r, \theta, \phi)$ with signature $(-, +, +, +)$. The horizon is at $r = 2M$, and $r$ is the areal radius: a circle at $r$ has circumference $2\pi r$. Energy $E$ and angular momentum $L$ are per unit rest mass.
+
+## One extra term in the potential
+
+By spherical symmetry the orbit can be put in the plane $\theta = \pi/2$, where the metric is $ds^2 = -(1 - 2M/r)\,dt^2 + dr^2/(1 - 2M/r) + r^2 d\phi^2$. It depends on neither $t$ nor $\phi$, so a freely falling particle keeps two constants. Substituting both constants into the normalisation $u^\mu u_\mu = -1$ of the four-velocity leaves one equation for the radius.
+
+<Equation id="eqn:schwarzschild-isco-1" number="1" caption="Conserved energy and angular momentum per unit rest mass, and the radial equation they leave behind, for timelike geodesics in the Schwarzschild equatorial plane (G = c = 1)." latex="E = \left(1 - \frac{2M}{r}\right)\frac{dt}{d\tau}, \qquad L = r^2\,\frac{d\phi}{d\tau}, \qquad \left(\frac{dr}{d\tau}\right)^2 = E^2 - V^2(r), \qquad V^2(r) = \left(1 - \frac{2M}{r}\right)\left(1 + \frac{L^2}{r^2}\right)">
+
+$$
+E = \left(1 - \frac{2M}{r}\right)\frac{dt}{d\tau}, \qquad L = r^2\,\frac{d\phi}{d\tau}, \qquad \left(\frac{dr}{d\tau}\right)^2 = E^2 - V^2(r), \qquad V^2(r) = \left(1 - \frac{2M}{r}\right)\left(1 + \frac{L^2}{r^2}\right)
+$$
+
+</Equation>
+
+Multiply out $V^2$ and halve it, and equation (1) reads like a Newtonian energy balance with proper time $\tau$ in place of $t$.
+
+<Equation id="eqn:schwarzschild-isco-2" number="2" caption="The radial equation in Newtonian form. The first two terms of U are Newton's effective potential; the third is the whole of the relativistic correction." latex="\frac{1}{2}\left(\frac{dr}{d\tau}\right)^2 + U(r) = \frac{E^2 - 1}{2}, \qquad U(r) = -\frac{M}{r} + \frac{L^2}{2r^2} - \frac{ML^2}{r^3}">
+
+$$
+\frac{1}{2}\left(\frac{dr}{d\tau}\right)^2 + U(r) = \frac{E^2 - 1}{2}, \qquad U(r) = -\frac{M}{r} + \frac{L^2}{2r^2} - \frac{ML^2}{r^3}
+$$
+
+</Equation>
+
+The first two terms of $U$ are exactly Newton's effective potential. The whole difference is the last one: attractive, proportional to $L^2$, and falling as $r^{-3}$. Far away it hardly matters. At $r = 200M$ it is $1\%$ of the centrifugal term. Close in it wins, because $r^{-3}$ beats $r^{-2}$.
+
+So the centrifugal barrier stops rising, turns over, and drops to $U = -1/2$ at the horizon whatever the value of $L$. Angular momentum, which in Newton's theory only ever pushes outward, here also pulls.
+
+![Linked plate for L = 3.650M. Upper graph: the solid Schwarzschild potential has a well bottom at 8.76M and a barrier top at 4.56M, then falls steeply toward the horizon, while the dashed Newtonian potential for the same L climbs off the top of the graph. An olive energy level at E = 0.9597 spans 4.64M to 16.20M, just under the barrier top. Lower graph: the angular momentum a circular orbit needs, r/√(r − 3), with its minimum √12 at 6M, crossed by the chosen L at 4.56M and 8.76M, against Newton's √r.](./effective-potential-plate.svg)
+
+The plate draws both potentials for $L = 3.650M$ on a logarithmic radius axis, with the horizon, photon sphere, $4M$ and $6M$ as vertical lines. The dashed Newtonian curve keeps climbing to the left. The solid one has a well bottom at $8.76M$ and a barrier top at $4.56M$, and between that top and the horizon nothing holds a particle up. The olive line is the energy of one particular orbit, which we'll come back to.
+
+## Two circular orbits, then none
+
+A circular orbit sits where $dU/dr = 0$, and that condition is a quadratic in $r$.
+
+<Equation id="eqn:schwarzschild-isco-3" number="3" caption="Circular orbits of angular momentum L, and the angular momentum and energy of the circular orbit at radius r. The plus root is stable and the minus root unstable; they merge at L = √12 M, r = 6M." latex="M r^2 - L^2 r + 3ML^2 = 0 \;\Longrightarrow\; r_\pm = \frac{L^2}{2M}\left(1 \pm \sqrt{1 - \frac{12M^2}{L^2}}\right), \qquad L^2 = \frac{M r^2}{r - 3M}, \qquad E^2 = \frac{(r - 2M)^2}{r\,(r - 3M)}">
+
+$$
+M r^2 - L^2 r + 3ML^2 = 0 \;\Longrightarrow\; r_\pm = \frac{L^2}{2M}\left(1 \pm \sqrt{1 - \frac{12M^2}{L^2}}\right), \qquad L^2 = \frac{M r^2}{r - 3M}, \qquad E^2 = \frac{(r - 2M)^2}{r\,(r - 3M)}
+$$
+
+</Equation>
+
+The outer root $r_+$ is the bottom of the well and the inner root $r_-$ is the top of the barrier. To see which is stable, evaluate the curvature on a circular orbit: $U'' = M(r - 6M)/\bigl(r^3(r - 3M)\bigr)$, positive outside $6M$ and negative inside. As $L$ falls the two roots approach each other. At $L = \sqrt{12}\,M$ the square root vanishes and they merge at $r = 6M$ with $E = \sqrt{8/9} = 0.9428$. That is the innermost stable circular orbit (ISCO).
+
+Below $\sqrt{12}\,M$ the quadratic has no real root, $U$ rises all the way out from the horizon, and every particle released with no radial velocity falls in.
+
+The lower graph of the plate says the same thing another way. A circular orbit at $r$ needs $L = r\sqrt{M/(r - 3M)}$, which has a minimum of $\sqrt{12}\,M$ at $6M$ and climbs on both sides of it. Newton's requirement, $L = \sqrt{Mr}$, falls all the way to zero, so Newtonian circular orbits exist at every radius.
+
+Two more radii fall out of equation (3). At $r = 4M$ the unstable orbit has $E = 1$ and $L = 4M$: the marginally bound orbit, whose particle could just escape to infinity. And both $E$ and $L$ diverge at $r = 3M$, the photon sphere, where only light can circle. So circular orbits do exist between $3M$ and $6M$. They don't survive, though. At $4M$ a small radial displacement grows by a factor of $e$ every $5.66M$ of proper time, about 85-fold in one $25.1M$ lap.
+
+![Flamm's paraboloid seen from above and to one side, with the horizon at 2M, the photon sphere at 3M, the 4M ring and the ISCO at 6M drawn as coloured rings around its throat. A white geodesic released at 9M with L = 3.450M spirals inward across the rings, with the particle paused at 3.75M and the path ahead ending on the horizon after 1.51 turns, while the sky-blue Newtonian orbit with the same angular momentum and release point is a closed ellipse reaching 17.57M.](./plunge-below-root-twelve.webp)
+
+Open [the Lab](/lab/schwarzschild-isco/) and it is paused on **Late (95%)** of this plunge, with the particle at $3.75M$ after $1.21$ turns. White is the geodesic, integrated numerically from the orbit equation, and sky blue is the Newtonian orbit for the same $L$ and release point. Now try **ISCO (L = √12 M)**: the white curve closes on the cyan ring and stays there. Slide $L$ to $3.460M$, just below, and that orbit leaks inward, reaching the horizon after $3.13$ turns. At $3.465M$, just above, it is bound again, breathing between $6.00M$ and $6.25M$. For a third experiment set $L = 4.000M$ and $r_0 = 4.00M$, the unstable circle with $E = 1$.
+
+<SpatialLab slug="schwarzschild-isco" />
+
+<Callout type="info">
+The funnel is a map, not a well. Flamm's paraboloid $z = \sqrt{8M(r - 2M)}$ is the surface whose own geometry matches the equatorial plane at one instant of Schwarzschild time. Distances along it are true: the ISCO is $4M$ from the horizon in $r$ but $7.19M$ along the sheet. Nothing rolls down it, though. For a slowly moving particle the pull comes from the time part of the metric, which no picture of space can show. A circular orbit is a geodesic of spacetime, yet on the sheet it is a circle of latitude, which is not a geodesic of the surface.
+</Callout>
+
+## Whirls and the advancing periapsis
+
+Nudge a stable circular orbit and its radius oscillates with frequency $\omega_r$, where $\omega_r^2 = U''$, while it goes around at $d\phi/d\tau = L/r^2$. With equation (3), the ratio of the two depends on $r$ alone.
+
+<Equation id="eqn:schwarzschild-isco-4" number="4" caption="Ratio of the orbital to the radial frequency on a nearly circular orbit, the periapsis advance per radial period that follows, and its weak-field limit." latex="\frac{d\phi/d\tau}{\omega_r} = \frac{1}{\sqrt{1 - 6M/r}}, \qquad \Delta\phi = 2\pi\left(\frac{1}{\sqrt{1 - 6M/r}} - 1\right) \;\xrightarrow{\;r \gg M\;}\; \frac{6\pi M}{r}">
+
+$$
+\frac{d\phi/d\tau}{\omega_r} = \frac{1}{\sqrt{1 - 6M/r}}, \qquad \Delta\phi = 2\pi\left(\frac{1}{\sqrt{1 - 6M/r}} - 1\right) \;\xrightarrow{\;r \gg M\;}\; \frac{6\pi M}{r}
+$$
+
+</Equation>
+
+In Newton's gravity the two frequencies are equal and the ellipse closes. Here the radial oscillation is the slower one, so the periapsis advances by $\Delta\phi$ every radial period. For an eccentric orbit the weak-field limit becomes $6\pi M/p$, with $p = a(1 - e^2)$ the semi-latus rectum. Mercury has $a = 5.790905 \times 10^{10}$ m, $e = 0.20563$ and a period of $87.9691$ days. With the Sun's $M = 1476.6$ m that makes $p = 3.756 \times 10^7 M$, so the advance is $0.1035$ arcseconds per orbit and $42.98$ arcseconds per century. This is the perihelion shift that Einstein's 1915 calculation accounted for.
+
+Near a black hole the first-order formula fails quickly. The **Precessing ellipse** preset ($L = 4.400M$, released at $20M$) runs between $12.74M$ and $20.00M$ and advances $99.4^\circ$ per radial period. The formula $6\pi M/p$ gives $69.4^\circ$, which is 30% short. Equation (4) shows where this is heading: $\omega_r$ goes to zero at $6M$, so the advance grows without limit there.
+
+The **Zoom-whirl** preset is the extreme case. With $L = 3.650M$ and release at $16.20M$, the energy sits $2.8 \times 10^{-5}$ below the barrier top of the plate, in the units of $U$. The particle falls to $4.64M$, just outside the unstable circle at $4.56M$, where its radial motion almost stalls. It circles there before climbing back out, sweeping $3.32$ turns per radial period, an advance of $833.6^\circ$. Of those turns, $2.01$ happen inside the ISCO. I find this the most surprising orbit in the Lab: nothing in Newtonian gravity looks like it.
+
+![Top view of the zoom-whirl orbit for L = 3.650M released at 16.20M. The bright path already travelled swings in from 16.20M and winds around the hole between the 4M ring and the cyan ISCO ring, where the particle is paused at its 4.64M periapsis after 1.66 turns. The fainter path ahead swings out to 16.20M, returns for a second whirl and leaves again, each leaf rotated from the last.](./zoom-whirl-top-view.webp)
+
+## What 6M means for an accretion disc
+
+Gas in a thin disc loses angular momentum slowly and drifts inward through a sequence of nearly circular orbits, radiating the energy it gives up. That works down to $6M$. Inside the ISCO there is no next circular orbit to settle into, so the gas plunges and takes its remaining energy with it. The energy radiated per unit of rest mass is therefore $1 - \sqrt{8/9} = 5.72\%$. Fusing hydrogen into helium releases $0.71\%$, so falling toward a non-rotating black hole is $8.0$ times as efficient as the process that powers the Sun.
+
+The same orbit sets a clock. In these coordinates circular orbits keep Kepler's third law exactly, $d\phi/dt = \sqrt{M/r^3}$, so the ISCO frequency seen from far away is $c^3/(2\pi\,6^{3/2}\,GM)$. That is $2199$ Hz divided by the mass in solar masses: $219.9$ Hz for a $10\,M_\odot$ hole, one lap every $4.55$ ms. An observer hovering at $6M$ would measure the orbiting matter passing at exactly half the speed of light. The orbiter's own watch records $65.3M$ per lap against $92.3M$ for a distant one.
+
+## What the model leaves out
+
+The hole has no spin. Astrophysical black holes rotate, and in the Kerr geometry the prograde ISCO moves inward, as far as $r = M$ at maximal spin, while the retrograde one moves out to $9M$. The efficiency changes with it, so $5.72\%$ is the non-rotating figure only.
+
+The particle is a test particle. A real body radiates gravitational waves, losing $E$ and $L$ on every lap, so a bound orbit slowly shrinks until it reaches the edge of the well and plunges. The Lab's $L$ never changes unless you move the slider. A real disc is also a fluid, and pressure and magnetic stresses blur the inner edge that this model draws as a sharp ring.
+
+The picture has limits too. The sheet shows space at one instant and is cut at $20M$, so orbits that go further leave the drawing. The Newtonian curve shares the coordinates $r$ and $\phi$ and the value of $L$ with the geodesic. That is a choice of comparison, and others are possible.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/schwarzschild-isco/)
+- Karl Schwarzschild, "Über das Gravitationsfeld eines Massenpunktes nach der Einsteinschen Theorie", *Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften*, 189 to 196 (1916): the exact vacuum solution outside a spherical mass
+- Albert Einstein, "Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie", *Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften*, 831 to 839 (1915): the perihelion advance of Mercury
+- Ludwig Flamm, "Beiträge zur Einsteinschen Gravitationstheorie", *Physikalische Zeitschrift* 17, 448 to 454 (1916): the paraboloid that embeds the Schwarzschild equatorial plane
+- Charles Galton Darwin, "The gravity field of a particle", *Proceedings of the Royal Society A* 249, 180 to 194 (1959): a full classification of Schwarzschild orbits by latus rectum and eccentricity
+- Charles Misner, Kip Thorne and John Wheeler, *Gravitation* (Freeman, 1973), Chapter 25: the effective potential and its "pit"
+- James Bardeen, William Press and Saul Teukolsky, "Rotating black holes: locally nonrotating frames, energy extraction, and scalar synchrotron radiation", *The Astrophysical Journal* 178, 347 to 369 (1972): the ISCO of a spinning hole
+- Igor Novikov and Kip Thorne, "Astrophysics of black holes", in *Black Holes (Les Astres Occlus)*, edited by Cécile DeWitt and Bryce DeWitt (Gordon and Breach, 1973): the relativistic thin disc whose inner edge is the ISCO
+- Nikolai Shakura and Rashid Sunyaev, "Black holes in binary systems. Observational appearance", *Astronomy and Astrophysics* 24, 337 to 355 (1973): the thin accretion disc and its inner edge
+- Kostas Glampedakis and Daniel Kennefick, "Zoom and whirl: Eccentric equatorial orbits around spinning black holes and their evolution under gravitational radiation reaction", *Physical Review D* 66, 044002 (2002)

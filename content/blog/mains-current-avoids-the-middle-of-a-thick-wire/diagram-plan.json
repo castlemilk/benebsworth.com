@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "A diffusion equation for the current": {
+      "proseOnly": "Derives the diffusion equation and the skin depth from Maxwell's equations and solves the plane-slab case in one line; the argument is algebraic and its numbers (9.35 mm, 8.53 mm, 66.1 µm, 2.94 m/s) read best in the sentence that derives them."
+    },
+    "The round wire needs a Bessel function": {
+      "figure": "./copper-bar-surface-peak.webp",
+      "teaches": "See that in a 60 mm copper bar at 50 Hz the current across the core (r < 15.86 mm) points down the wire at the instant the rim current points up, with the axis at −0.199 of the surface amplitude under an envelope that falls to 0.212.",
+      "source": "Equation 2, J(r)/J_s = J₀(kr)/J₀(ka) at a/δ = 3.21, rendered from the Lab model at the entry frame ωt = 0°."
+    },
+    "The resistance the supply sees": {
+      "figure": "./profile-and-resistance-plate.svg",
+      "teaches": "Read the operating point a/δ = 3.21, R_ac/R_dc = 1.877 off the exact resistance law, compare it with the thin-wire and thick-wire asymptotes, and see where the exact magnitude and lag depart from the plane-slab rule near the axis.",
+      "source": "Equations 2 to 4 evaluated by the Lab model for copper at 50 Hz with a = 30 mm, rendered by the linked plate."
+    },
+    "The same wire at one megahertz": {
+      "figure": "./house-wire-one-megahertz.webp",
+      "teaches": "Compare the thin-walled envelope of a 2.5 mm² wire at 1 MHz (δ = 66.1 µm, a/δ = 13.47, R_ac/R_dc = 6.991) with the open bowl of the 50 Hz bar: the same wire that ignored the effect now conducts only near its rim.",
+      "source": "Equation 2 at a/δ = 13.47 for copper with a = 0.89 mm at 1 MHz, rendered from the Lab model at ωt = 0°."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the scope boundaries: proximity effect, strands and non-round sections, temperature (with the 75 °C magnitude), surface roughness, the anomalous skin effect and finite length."
+    },
+    "Reading further": {
+      "proseOnly": "List of primary sources and references, and the standalone Lab link."
+    }
+  }
+}

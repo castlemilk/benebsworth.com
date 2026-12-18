@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "One coordinate of a random point": {
+      "figure": "./archimedes-band-in-3-dimensions.webp",
+      "teaches": "See that on the ordinary sphere the points are spread evenly in height, so the band holding 90% of the area must reach from height -0.9 to +0.9 and leaves 10 of 150 seeded points in the polar caps.",
+      "source": "Equation 1 at d = 3 rendered from the Lab model: band half-width 0.9000 from the regularised incomplete beta function, 150 seeded uniform points, 140 inside the band. Archimedes, On the Sphere and Cylinder."
+    },
+    "The band that holds 90% of the area": {
+      "figure": "./equatorial-band-in-100-dimensions.webp",
+      "teaches": "Compare the three-coordinate shadow of 150 points on the sphere in 100 dimensions with the unit ball around it, and count how many fall inside the band of half-width 0.1646.",
+      "source": "Equations 2 and 3 evaluated in the Lab model at d = 100 and a 90% share: half-width 0.1646, shadow RMS radius 0.173, 129 of 150 seeded points inside. The cap bound is from Ball (1997)."
+    },
+    "Two random directions are almost perpendicular": {
+      "figure": "./coordinate-density-and-angle-histogram.svg",
+      "teaches": "Read how the coordinate density narrows from d = 3 to d = 1000 and sits on its Gaussian limit at d = 100, then compare the histogram of 11,175 pairwise sample angles with the exact law around 90 degrees.",
+      "source": "Equations 1 and 4 evaluated in the Lab model at d = 100: exact angle spread 5.76 degrees, sample spread 5.81 degrees over 150 seeded points. The sample is illustrative."
+    },
+    "Nearest and farthest neighbours draw level": {
+      "proseOnly": "A three-row table of nearest distance, farthest distance and relative contrast at d = 3, 100 and 1000 carries the comparison; the distances are not preserved by a three-coordinate picture."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the scope boundary: uniform points against anisotropic trained embeddings, effective against nominal dimension, a finite sample, a projection and a loose bound."
+    },
+    "Reading further": {
+      "proseOnly": "A list of primary sources and the link to the standalone Lab."
+    }
+  }
+}

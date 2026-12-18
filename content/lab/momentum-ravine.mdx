@@ -1,0 +1,13 @@
+## Race two optimisers down a ravine
+
+The surface is the loss $f = \tfrac{1}{2}(\lambda_1 x^2 + \lambda_2 y^2)$ drawn to scale, valley along $x$ and walls along $y$, with steps in units of $1/\lambda_2$. Amber is gradient descent and violet is Polyak's heavy ball, both leaving the white start $(-1, 0.15)$ at rest. At **k = 30** with **Both tuned (κ = 100)**, gradient descent keeps a factor 0.9802 per step and has 0.549 of its distance left, while the heavy ball has spectral radius 0.8182 and 0.0253 left. The counts to a million-fold reduction read 691 against 86, where the rate alone would say 69. Step back to **Transient peak (k = 4)** to see the heavy ball's loss at 9.70 times its start. The two staffs past the valley mouth read the loss, one tick per decade.
+
+Choose **Too much momentum (β = 0.95)** and the rate slows to 0.9749 while the ball overshoots along the valley: 537 iterations. **Momentum off, same step (β = 0)** leaves plain gradient descent at step 3.306, past its limit of 2, growing by 2.3058 per step. **Step 5% past the limit** pushes both methods over, at 1.0792 and 1.2777 per step. Drag **Condition number** to 3 for $\kappa = 1000$, where the counts become 6,908 against 289.
+
+## What the plate shows
+
+The top chart plots $\log_{10}$ of the distance left against the iteration. Each method has a dashed line for its rate alone, and the $10^{-6}$ target is teal. The heavy-ball curve runs parallel to its dashed line but above it. It crosses the target at 86, the line at 69.
+
+Below, the stability map puts step $\alpha\lambda_2$ across and momentum $\beta$ up. Left of the slanted line the steep coordinate is stable. Inside the violet horn every coordinate contracts at $\sqrt{\beta}$. Polyak's tuning (3.306, 0.6694) is the tip of the horn, 1% inside the line.
+
+The model is an exact two-coordinate quadratic with known curvatures, exact gradients and constant parameters. The rate 0.8182 is asymptotic, and the count 86 belongs to this start (83 to 95 over all starts). Off quadratics the same tuning can fail to converge. Paths that leave the drawn box are cut at the wall. Sources: Polyak (1964), Goh, *Why Momentum Really Works* (2017).

@@ -1,0 +1,13 @@
+## Raise the dimension, tilt the equator
+
+Each dot is one of 150 seeded points drawn uniformly from the unit sphere in $d$ dimensions. It sits at its first three coordinates inside the grey unit ball. The amber slab is the equatorial band holding the chosen share of the area. The white arrow is its pole. At the entry frame, **Equator of x₁** with $d = 100$ and a 90% share, the band is $|x| \le 0.1646$, or $1.646/\sqrt{d}$, reaching only 9.47° of latitude. 129 of the 150 dots sit inside it, and the area outside is 10.0% against a bound of 51.6%.
+
+Two random directions meet at 90° ± 5.76°, and the neighbour contrast is 0.297. Press play, or step through **Tilted 45°**, **Equator of x₂** and **Equator of x₃**. The count reads 139, 144 and 133, scattering around 135 by the binomial ±3.67, while the band keeps its width.
+
+Choose **Archimedes (d = 3)** and the dots return to the surface. There the 90% band has to stretch to $|x| \le 0.9000$, and the contrast is 27.916. **Uniform ball (d = 5)** fills the wireframe evenly, with a band of 0.7293. **Half the area (d = 100)** needs only $|x| \le 0.0679$, and its bound reads 158.8%, which says nothing. **Embedding scale (d = 1000, 99%)** fits 99% of the area inside $|x| \le 0.0814$, with angles at 90° ± 1.81° and a contrast of 0.082.
+
+## What the plate shows
+
+The top graph draws $(1 - x^2)^{(d-3)/2}$, the density of one coordinate divided by its peak, for all seven dimensions. The violet curve is the current $d$, the dashed curve is its Gaussian limit $e^{-dx^2/2}$, and the shaded strip is the band. The ticks along the axis are the dots' heights above the current equator, so they slide as the pole turns. Below, the histogram collects every pairwise angle in the sample (11,175 pairs at 150 points) against the exact law $\sin^{d-2}\theta$. The two markers are the nearest and farthest neighbours of point 1. The contrast is their gap in distance divided by the nearest distance.
+
+The model takes points uniform on a sphere and shows a finite seeded sample of them. Its three-coordinate shadow does not preserve distances. Trained embeddings are anisotropic and use fewer dimensions than they have. Sources: Ball, *An Elementary Introduction to Modern Convex Geometry* (1997), and Beyer et al., *When Is "Nearest Neighbor" Meaningful?* (1999).

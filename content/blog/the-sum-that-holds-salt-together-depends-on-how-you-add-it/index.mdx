@@ -1,0 +1,151 @@
+---
+title: "The sum that holds salt together depends on how you add it"
+date: "2026-12-18T00:00:00.000Z"
+description: "Add the Coulomb energy of one ion in rock salt shell by shell and the total swings between −8.87 and +13.04. Cut the same lattice into neutral cubes and three steps give 1.7470 against a limit of 1.747565."
+labels: chemistry,solid-state-chemistry,lattice-energy,electrostatics
+draft: true
+release: false
+heroImage: /blog/the-sum-that-holds-salt-together-depends-on-how-you-add-it/hero.webp
+takeaways:
+  - "Summed shell by shell in order of distance, the Madelung series of rock salt has terms that average 2π in size, so its partial sums run 6.000, −2.485, +2.134, −0.866, +9.867 and never settle."
+  - "A sphere of whole ions misses the limit by roughly its net charge over its radius: at 3 r₀ the sum is 5.826 with Q = −13 e, and adding Q/R = −4.333 gives 1.493."
+  - "Evjen's cubes count a half, a quarter or an eighth of each boundary ion, stay neutral, and give 1.4560, 1.7518 and 1.7470 against M = 1.747565 from an Ewald sum."
+  - "Neutral is not sufficient: in caesium chloride the same cubes approach 3.1230 or 0.4023 depending on which ion forms the faces, offset from M = 1.762675 by π√3/4 = 1.3603."
+---
+
+Table salt is held together by electrostatics, and most of that energy sits in one number, the Madelung constant $M = 1.747565$. The natural way to compute it is to stand on one sodium ion and add up its Coulomb energy with every other ion, nearest first. Try it and the running total reads $6.000$, $-2.485$, $+2.134$, $-0.866$, $+9.867$. After the shell at $3\,r_0$ it sits at $+5.826$. Out to $8\,r_0$, with 2,108 neighbours counted, it has been as low as $-8.87$ and as high as $+13.04$.
+
+Now add the ions in a different order. Cut the crystal into cubes centred on the sodium ion, and count only half of each ion on a face, a quarter on an edge and an eighth on a corner. The first three cubes give $1.4560$, $1.7518$ and $1.7470$. The third is within $0.03\%$ of the right answer. The lattice and the force law haven't changed. Only the bookkeeping has.
+
+This essay assumes Coulomb's law and the idea of a conditionally convergent series, the kind whose sum depends on the order of its terms. Ions are point charges $\pm e$ on an ideal lattice. Distances are in units of the nearest-neighbour distance $r_0$, which is 2.82 Å in sodium chloride. The reference ion is a cation, and $M$ is defined so that a positive value means the crystal is bound. Every number quoted comes from the Lab's model, which is tested against an Ewald sum.
+
+## The sum that will not settle
+
+Rock salt puts an ion on every point $(i, j, k)$ of a cubic grid of spacing $r_0$, with charge $(-1)^{i+j+k}$ in units of $e$. The squared distance $n = i^2 + j^2 + k^2$ has the same parity as $i + j + k$, so each shell is a single species: anions for odd $n$, cations for even $n$.
+
+<Equation id="eqn:madelung-sum-1" number="1" caption="The energy of one ion pair, and the Madelung sum of rock salt written shell by shell. r_3(n) counts the lattice points at squared distance n, the ways of writing n as a sum of three squares. The question mark is earned: taken in this order the series does not converge." latex="E_{\mathrm{pair}} = -\frac{M e^{2}}{4\pi\varepsilon_0 r_0}, \qquad M = -\sum_{j \neq 0} \frac{q_j}{e}\,\frac{r_0}{r_j} \;\overset{?}{=}\; \sum_{n=1}^{\infty} \frac{(-1)^{n+1}\, r_3(n)}{\sqrt{n}}">
+
+$$
+E_{\mathrm{pair}} = -\frac{M e^{2}}{4\pi\varepsilon_0 r_0}, \qquad M = -\sum_{j \neq 0} \frac{q_j}{e}\,\frac{r_0}{r_j} \;\overset{?}{=}\; \sum_{n=1}^{\infty} \frac{(-1)^{n+1}\, r_3(n)}{\sqrt{n}}
+$$
+
+</Equation>
+
+The first shells hold 6, 12, 8, 6 and 24 ions, so the first five terms are $+6$, $-8.485$, $+4.619$, $-3$ and $+10.733$. Those terms aren't shrinking, and they never will. A ball of radius $\sqrt{n}\,r_0$ holds about $\tfrac{4}{3}\pi n^{3/2}$ ions, so the shell at $n$ holds $2\pi\sqrt{n}$ of them on average, each contributing $1/\sqrt{n}$. A typical term has size $2\pi \approx 6.28$, with alternating sign. In the model the mean over $n \le 64$ is $6.17$. A series whose terms don't tend to zero can't converge, and Borwein, Borwein and Taylor proved in 1985 that this one doesn't.
+
+![Rock salt summed as a sphere of whole ions out to 3 r₀: 122 neighbours around the silver reference cation, with sky spokes to the 30 anions of the outermost shell. The sphere has net charge −13 e and its partial sum is 5.826.](./sphere-shells-swing.webp)
+
+So what is the sum doing instead? Each sphere of whole ions carries a net charge $Q$, and it can never be zero. Neighbours come in opposite pairs of equal charge, so with the reference ion the total is always odd: $-5$, $+7$, $-1$, $+5$ and $-19$ after the first five shells. Take the fifth, at $\sqrt{5}\,r_0$, and suppose we cancel its charge by spreading $+19\,e$ over the surface of the sphere. A uniformly charged shell changes the potential at its centre by its charge over its radius, so the correction to the sum is $Q/R$.
+
+<Equation id="eqn:madelung-sum-2" number="2" caption="A sphere of whole ions misses the Madelung constant by roughly its net charge over its radius. Q is in units of e and includes the reference ion; R is in units of r₀." latex="S(R) + \frac{Q(R)}{R} \approx M, \qquad Q(R) = 1 + \sum_{0 < r_j \le R} \frac{q_j}{e}">
+
+$$
+S(R) + \frac{Q(R)}{R} \approx M, \qquad Q(R) = 1 + \sum_{0 < r_j \le R} \frac{q_j}{e}
+$$
+
+</Equation>
+
+At $\sqrt{5}\,r_0$ that reads $9.867 - 8.497 = 1.370$. The raw sum was $8.12$ from the limit and the corrected one is $0.38$ from it.
+
+The Lab's **Spheres, neutralised** setting applies equation (2) at every shell. At 1, 2, 3 and 4 $r_0$ it reads $1.0000$, $1.6335$, $1.4927$ and $1.7413$, and beyond $4\,r_0$ it stays within $0.20$ of the limit for as far as the model goes. The swing was the charge. What's left is a wobble from the ragged surface of a sphere cut out of a cubic lattice, and Wolf and co-workers built a simulation method on that observation in 1999.
+
+## Cubes that carry no charge
+
+Evjen's 1932 answer was to pick regions that are neutral by construction. Give every ion a cube-shaped cell of edge $r_0$, its share of space. A cube of half-width $N$ planes centred on the reference ion cuts through the cells of the ions on its boundary. Half of a face ion's cell lies inside, a quarter of an edge ion's and an eighth of a corner ion's. Count each ion by that fraction.
+
+<Equation id="eqn:madelung-sum-3" number="3" caption="Evjen's weighted cube. b_j is the number of coordinates of ion j that lie on the boundary of the cube: 0 inside, 1 on a face, 2 on an edge, 3 at a corner." latex="M_N = -\sum_{j \,\in\, \mathrm{cube}\ N} w_j\,\frac{q_j}{e}\,\frac{r_0}{r_j}, \qquad w_j = 2^{-b_j}">
+
+$$
+M_N = -\sum_{j \,\in\, \mathrm{cube}\ N} w_j\,\frac{q_j}{e}\,\frac{r_0}{r_j}, \qquad w_j = 2^{-b_j}
+$$
+
+</Equation>
+
+The first cube can be done by hand. It has six face ions at distance 1, twelve edge ions at $\sqrt{2}$ and eight corner ions at $\sqrt{3}$:
+
+$$
+M_1 = \frac{6}{2} - \frac{12}{4\sqrt{2}} + \frac{8}{8\sqrt{3}} = 3 - 2.121 + 0.577 = 1.456
+$$
+
+The second cube has 124 neighbours: 26 whole, 54 halves, 36 quarters and 8 eighths. Its sum is $1.7518$, which is $0.24\%$ high. The third gives $1.7470$ and the eighth gives $1.747574$. From cube 4 to cube 8 the error drops by a factor of 16, so it falls as roughly the inverse fourth power of the size.
+
+![The second Evjen cube of rock salt: a 5 × 5 × 5 block around the silver reference cation. Amber cations and teal anions on the sky boundary are drawn smaller, as halves on the faces, quarters on the edges and eighths at the corners. The block is neutral and its partial sum is 1.7518.](./evjen-cube-fractions.webp)
+
+Open the Lab on **Evjen cube 2 in rock salt** at stop **Chosen size** and read $1.7518$, error $+0.0042$ ($+0.24\%$), with $Q = 0$. Click **First shell or cube** to step back to $1.4560$. Then try **Whole-ion spheres to 3 r₀** and scrub the timeline. The readout walks from $6.0000$ to $5.8260$, where $Q = -13\,e$ and $Q/R = -4.3333$.
+
+<SpatialLab slug="madelung-sum" />
+
+Is it the cube that helps, or the neutrality? The Lab lets us separate the two. **Cubes, whole ions** keeps the shape and drops the fractions, and it reads $2.1335$, $1.5166$, $1.9125$, $1.6193$. Each of those cubes carries a charge of $-e$ or $+e$, and the error falls only as $1/N$. It does converge, which the 1985 paper also proves. But whole cube 8 is still $0.068$ from the limit, where Evjen cube 8 is $0.00001$ from it.
+
+## Two independent routes to 1.747565
+
+How do we know what the limit is, if the series won't tell us? Paul Ewald's 1921 method removes the ambiguity. Screen every point charge with a Gaussian cloud of the opposite charge. Screened ions interact through $\operatorname{erfc}(\alpha r)/r$, which dies off so fast that a few shells in real space are enough. The compensating Gaussians form a smooth periodic density, and its Fourier series converges just as quickly. Both sums converge absolutely, so the order of their terms no longer matters.
+
+The model's Ewald sum returns $1.747564594633$ at three different Gaussian widths, as it must. Benson's 1956 series, $12\pi\sum \operatorname{sech}^2\!\big(\tfrac{\pi}{2}\sqrt{m^2+n^2}\big)$ over odd $m$ and $n$, comes from a different route altogether, and it agrees to 12 decimal places. The same Ewald code gives $1.762675$ for caesium chloride and $1.638055$ for zincblende.
+
+![Linked plate for rock salt with Evjen cube 2 marked. Top: the whole-ion sphere's partial sum swings between −8.87 and +13.04 around the dashed Ewald value while the Evjen cubes lie on it. Bottom: absolute error on a log scale, where Evjen cubes fall to 0.00001 by cube 8, whole-ion cubes creep down to 0.07, neutralised spheres wander around 0.1 and whole-ion spheres stay mostly above 1.](./partial-sums-by-method.svg)
+
+On the plate's log axis the four ways of adding the ions separate into four bands.
+
+## Neutral is not enough for caesium chloride
+
+Neutrality isn't the whole story. Caesium chloride has a Cs⁺ on each corner of a cube of edge $a$ and a Cl⁻ at its centre, so $r_0 = \tfrac{\sqrt{3}}{2}a$ and planes of one species alternate along each axis. The faces of an Evjen cube are now all one species.
+
+Choose **Evjen cube 3 in CsCl (Cl⁻ faces)** and step through the cubes. They are neutral, and they stop swinging. But they stop on two wrong numbers: $1.0000$, $3.0648$, $0.4397$, $3.1024$, heading for $3.1230$ when the faces are Cs⁺ and $0.4023$ when they are Cl⁻. The Ewald value is $M = 1.762675$.
+
+The culprit is the next moment of the charge distribution. Integrate the potential of one neutral cell with no dipole moment over all space and the result is $-\tfrac{2\pi}{3}\sum q_i r_i^2$ in Gaussian units, its second moment. A block holds one cell per volume $V$, so that sets an average potential inside it, and Ewald's method leaves the average out. In units of $M$ the offset is
+
+<Equation id="eqn:madelung-sum-4" number="4" caption="A block assembled from neutral, dipole-free cells of volume V approaches the Madelung constant plus an offset set by the second moment of one cell, measured from the cell's centre." latex="M_{\mathrm{block}} = M + \frac{2\pi r_0}{3V}\sum_{i \,\in\, \mathrm{cell}} \frac{q_i}{e}\, r_i^{2}">
+
+$$
+M_{\mathrm{block}} = M + \frac{2\pi r_0}{3V}\sum_{i \,\in\, \mathrm{cell}} \frac{q_i}{e}\, r_i^{2}
+$$
+
+</Equation>
+
+A cube with Cs⁺ faces is tiled by cells with an eighth of a Cs⁺ on each corner and a Cl⁻ at the centre. For that cell $V = a^3$ and the sum is $\tfrac{3}{4}a^2$, so the offset is $\tfrac{2\pi}{3}\cdot\tfrac{\sqrt{3}}{2}\cdot\tfrac{3}{4} = \tfrac{\pi\sqrt{3}}{4} = 1.3603$. Cells with Cl⁻ corners flip its sign. And $1.762675 \pm 1.3603$ is $3.1230$ and $0.4023$, the two numbers the cubes were approaching. In rock salt the Evjen cell is a small cube with an eighth of an ion on each corner, four of each sign, and its second moment is zero. That's why the method works there.
+
+<Callout type="thinking">
+Does the energy of the crystal then depend on how it is cut? Per ion pair, no. The offset is a constant added to the potential throughout the block, so it raises the energy of every cation by exactly what it takes from every anion. Averaging the two terminations is the same as averaging a cation and an anion in one block: the mean of cubes 2 and 3 is already 1.7522, on its way to 1.762675. The potential at a single ion in a finite crystal is another matter, and it does depend on what the faces are made of.
+</Callout>
+
+## What the number buys
+
+Multiply $M$ by $N_A e^2/(4\pi\varepsilon_0 r_0)$ and it becomes a molar energy. With $r_0 = 2.82$ Å the Coulomb energy of sodium chloride is $-861.0$ kJ/mol. Ions also repel at short range. Born and Landé modelled that as $B/r^n$, and requiring the total energy to be a minimum at $r_0$ fixes $B$:
+
+<Equation id="eqn:madelung-sum-5" number="5" caption="The Born–Landé lattice energy. The repulsion removes a fraction 1/n of the Coulomb energy at the equilibrium spacing." latex="U = -\frac{N_A M e^{2}}{4\pi\varepsilon_0 r_0}\left(1 - \frac{1}{n}\right)">
+
+$$
+U = -\frac{N_A M e^{2}}{4\pi\varepsilon_0 r_0}\left(1 - \frac{1}{n}\right)
+$$
+
+</Equation>
+
+Pauling's Born exponents are 7 for the neon-like Na⁺ and 9 for the argon-like Cl⁻. Their mean, $n = 8$, gives $U = -753.4$ kJ/mol.
+
+The experimental figure comes from a Born–Haber cycle of tabulated values, in kJ/mol: formation of the solid ($-411.2$), sublimation of sodium ($+107.5$), ionisation ($+495.8$), half the dissociation of Cl₂ ($+121.3$) and electron attachment ($-348.6$). They leave $-787$ kJ/mol for the lattice. The point-charge estimate is 34 kJ/mol short, or $4.3\%$.
+
+<Callout type="info">
+Sign and units. M is positive for a bound crystal, and the energies are negative because condensing gaseous ions releases them. The Lab's fourth readout uses r₀ = 2.82 Å for NaCl and 3.57 Å for CsCl, both from experiment.
+</Callout>
+
+The order of summation bites here too. Evjen cube 2 gives $-863.1$ kJ/mol, about 2 kJ/mol from the limit. Stop the whole-ion sphere at $2\,r_0$ and salt comes out unbound, at $+426.9$ kJ/mol. Stop at $3\,r_0$ and it is bound more than three times too strongly, at $-2870.4$ kJ/mol.
+
+## What the model leaves out
+
+The model has fixed point charges $\pm e$ on a perfect lattice at zero temperature, and it adds Coulomb terms only. Real ions overlap and polarise. The 34 kJ/mol gap to the Born–Haber value is the scale of what that omits: dispersion attraction, a repulsion that is closer to exponential than to a power law, and zero-point motion.
+
+The sums are finite too: the scene draws regions up to $n = 4$ and the plate stops at $n = 8$. Within that range the neutralised sphere stays near the limit, which is evidence and no proof that it converges. The caesium chloride offset assumes ideal faces of one species, where real surfaces relax and reconstruct.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/madelung-sum/)
+- Erwin Madelung, "Das elektrische Feld in Systemen von regelmäßig angeordneten Punktladungen", *Physikalische Zeitschrift* 19, 524 (1918): the lattice sum that carries his name
+- Paul Ewald, "Die Berechnung optischer und elektrostatischer Gitterpotentiale", *Annalen der Physik* 369, 253 (1921): the real-space and reciprocal-space split used for the limit here
+- H M Evjen, "On the Stability of Certain Heteropolar Crystals", *Physical Review* 39, 675 (1932): neutral cubes with fractional boundary charges
+- G C Benson, "A Simple Formula for Evaluating the Madelung Constant of a NaCl-type Crystal", *Canadian Journal of Physics* 34, 888 (1956): the series used as the second check
+- David Borwein, Jonathan Borwein and Keith Taylor, "Convergence of lattice sums and Madelung's constant", *Journal of Mathematical Physics* 26, 2999 (1985): expanding spheres diverge, expanding cubes converge
+- D Wolf, P Keblinski, S R Phillpot and J Eggebrecht, "Exact method for the simulation of Coulombic systems by spherically truncated, pairwise r⁻¹ summation", *Journal of Chemical Physics* 110, 8254 (1999): charge-neutralised spherical truncation
+- Charles Kittel, *Introduction to Solid State Physics* (8th edition, Wiley, 2005): chapter 3 on the Madelung energy, and the appendix on Ewald sums
+- Linus Pauling, *The Nature of the Chemical Bond* (3rd edition, Cornell University Press, 1960): Born exponents by electron configuration
+- *CRC Handbook of Chemistry and Physics*: the enthalpies, ionisation energy and electron affinity in the Born–Haber cycle

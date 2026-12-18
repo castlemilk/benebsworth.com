@@ -1,0 +1,133 @@
+---
+title: "Earth's bulge keeps a satellite in step with the Sun"
+date: "2026-12-18T00:00:00.000Z"
+description: "Earth's 21.4 km equatorial bulge turns an 800 km orbit tilted to 98.603° eastward by 0.9856° a day, fixing its local solar time, and stalls a perigee at 63.43°."
+labels: earth science,orbital-mechanics,astrodynamics,remote-sensing
+draft: true
+release: false
+heroImage: /blog/earths-bulge-keeps-a-satellite-in-step-with-the-sun/hero.webp
+takeaways:
+  - "A polar orbit at 800 km loses 3.94 minutes of local solar time a day. Tilted to 98.60°, the same orbit is turned 0.9856° a day by Earth's bulge and loses none."
+  - "The node moves at −(3/2) J₂ (R/p)² n cos i, which is 6.59° a day times −cos i at 800 km. At 420 km k is 7.97° a day, so a 51.6° station orbit regresses 4.95° a day and laps the Sun every 60.6 days."
+  - "The bulge's grip falls as a^(−7/2), so the sun-synchronous tilt climbs from 97.40° at 500 km to 180° at 5,974 km, above which no circular orbit can keep pace."
+  - "Perigee turns at (k/2)(5 cos² i − 1), zero at 63.43°: a Molniya ellipse at 63.4° moves its perigee 0.15° a year, against 56° a year at 51.6°."
+---
+
+Put a satellite into an exactly polar orbit 800 km up and its plane holds still against the stars. Earth carries that plane around the Sun once a year, so the Sun appears to circle it at 0.9856° a day. Where the satellite crosses the equator heading north, the local solar time comes 3.94 minutes earlier every day. After 91 days a crossing that began at 13:30 arrives at 07:30, and every photograph is lit from a different side.
+
+Now tip the orbit 8.6° further over, to an inclination of 98.6°, so that it travels slightly against Earth's spin. With no engine firing, the plane now turns eastward by 0.9853° a day, and the crossing time moves by only 0.5 minutes across a whole year. What turns it is the 21.4 km by which Earth's equatorial radius exceeds its polar radius.
+
+We assume Kepler orbits, torque and angular momentum, and single-variable calculus. Lengths are in kilometres and times in seconds, with rates quoted in degrees per mean solar day. Earth's constants are the WGS 84 values $\mu = 398{,}600.4418\ \mathrm{km^3\,s^{-2}}$, $R = 6{,}378.137\ \mathrm{km}$ and $J_2 = 1.08263 \times 10^{-3}$. An orbit has semi-major axis $a$, eccentricity $e$, semi-latus rectum $p = a(1 - e^2)$, inclination $i$ and mean motion $n = \sqrt{\mu / a^3}$. Its ascending node, the northbound equator crossing, sits at right ascension $\Omega$, measured eastward along the equator.
+
+## The bulge as a torque on a ring
+
+Earth spins, so it is flattened by one part in 298.257, and its polar radius is 0.335% shorter than its equatorial one. Outside such a body, the potential energy per unit mass at radius $r$ and latitude $\varphi$ gains one extra term at leading order.
+
+<Equation id="eqn:sun-synchronous-j2-1" number="1" caption="Potential energy per unit mass outside an oblate Earth. The second term is the bulge: it deepens the well over the equator and shallows it over the poles." latex="U(r, \varphi) = -\frac{\mu}{r} + \frac{\mu J_2 R^2}{2 r^3}\left(3\sin^2\varphi - 1\right)">
+
+$$
+U(r, \varphi) = -\frac{\mu}{r} + \frac{\mu J_2 R^2}{2 r^3}\left(3\sin^2\varphi - 1\right)
+$$
+
+</Equation>
+
+At 800 km the bulge term is small, at most $J_2 (R/a)^2 = 8.5 \times 10^{-4}$ of the main one. A force that weak cannot reshape an orbit within one lap, but it pushes the same way on every lap. So we replace the satellite by the ring it traces and average the bulge term around that ring. On the orbit, $\sin\varphi = \sin i \sin u$, where $u$ is the angle travelled from the node, and Kepler's second law gives the time average $\langle r^{-3} \rangle = a^{-3}(1 - e^2)^{-3/2}$. The average of $\sin^2 u / r^3$ is half that, wherever perigee points.
+
+<Equation id="eqn:sun-synchronous-j2-2" number="2" caption="The bulge energy averaged over one orbit depends on the tilt alone, so the average torque acts about the line of nodes." latex="\begin{aligned} \langle U_2 \rangle &= \frac{\mu J_2 R^2}{4 a^3 (1 - e^2)^{3/2}}\left(3\sin^2 i - 2\right), \\ \tau &= -\frac{\partial \langle U_2 \rangle}{\partial i} = -\frac{3 \mu J_2 R^2}{2 a^3 (1 - e^2)^{3/2}} \sin i \cos i \end{aligned}">
+
+$$
+\begin{aligned}
+\langle U_2 \rangle &= \frac{\mu J_2 R^2}{4 a^3 (1 - e^2)^{3/2}}\left(3\sin^2 i - 2\right), \\
+\tau &= -\frac{\partial \langle U_2 \rangle}{\partial i} = -\frac{3 \mu J_2 R^2}{2 a^3 (1 - e^2)^{3/2}} \sin i \cos i
+\end{aligned}
+$$
+
+</Equation>
+
+The average does not change when we rotate the ring about the polar axis, or turn it within its own plane. The average torque therefore has no component along the pole and none along the orbit normal $\hat{h}$. It lies wholly along the line of nodes $\hat{n}$, with the size $\tau$ in equation (2). Whatever the tilt, it tries to pull the ring into the equatorial plane, where the extra mass is.
+
+A torque perpendicular to angular momentum changes its direction and leaves its size alone. The ring is a gyroscope: its angular momentum $h = \sqrt{\mu p} = n a^2 \sqrt{1 - e^2}$ per unit mass stays constant, the tilt stays constant, and the tip of $\hat{h}$ slides along $\hat{n}$, carrying the normal around a cone about the pole. Because $d\hat{h}/dt = \dot{\Omega} \sin i\,\hat{n}$, the balance is $h \sin i\,\dot{\Omega} = \tau$.
+
+<Equation id="eqn:sun-synchronous-j2-3" number="3" caption="Nodal precession from oblateness. The strength k is the fastest the bulge can turn any orbit of that size and shape." latex="\dot{\Omega} = \frac{\tau}{h \sin i} = -\frac{3}{2} J_2 \left(\frac{R}{p}\right)^2 n \cos i \equiv -k \cos i">
+
+$$
+\dot{\Omega} = \frac{\tau}{h \sin i} = -\frac{3}{2} J_2 \left(\frac{R}{p}\right)^2 n \cos i \equiv -k \cos i
+$$
+
+</Equation>
+
+For the 800 km circle, $n = 1.0381 \times 10^{-3}\ \mathrm{rad\,s^{-1}}$, a period of 100.87 minutes, and $(R/a)^2 = 0.7895$. That gives $k = 1.331 \times 10^{-6}\ \mathrm{rad\,s^{-1}}$, or 6.589° a day. The sign carries the physics. A prograde orbit ($i < 90^\circ$) regresses westward, a polar orbit feels no average torque because $\sin i \cos i$ vanishes, and a retrograde orbit advances eastward.
+
+![3D scene on day 46 of an 800 km orbit inclined 98.6°. A cyan orbit ring stands nearly upright around a grey Earth whose rose equatorial bulge is drawn 40 times too large. A violet line of nodes and an amber mean-Sun arrow have each turned 45° from faint day-0 copies, and the sky-blue band between them still spans 22.5°, a 13:30 crossing.](./node-keeps-pace-with-sun.webp)
+
+The Lab below opens on that frame. The rose arrow at the tip of the cyan normal shows which way the torque moves it, and the sky-blue band from the amber Sun arrow to the violet node is the local time of the crossing, at 15° per hour. Press play, then drag **Inclination i** away from 98.6° and watch the band stretch or shrink.
+
+<SpatialLab slug="sun-synchronous-j2" />
+
+## Matching the Sun's 0.9856° a day
+
+Earth completes one circuit of the Sun per tropical year of 365.2422 days, so the mean Sun's right ascension $\alpha_\odot$ advances eastward at $\dot{\Omega}_\odot = 360^\circ / 365.2422 = 0.9856^\circ$ a day. The local mean solar time at the ascending node is the hour angle between node and Sun, $12\ \mathrm{h} + (\Omega - \alpha_\odot)/15^\circ$. It stays fixed when the two rates match.
+
+<Equation id="eqn:sun-synchronous-j2-4" number="4" caption="The sun-synchronous inclination, and the largest circular orbit for which one exists." latex="\begin{aligned} \cos i_{\mathrm{ss}} &= -\frac{\dot{\Omega}_\odot}{k} = -\frac{2\,\dot{\Omega}_\odot}{3 J_2 n}\left(\frac{p}{R}\right)^2, \\ a_{\max} &= \left(\frac{3 J_2 R^2 \sqrt{\mu}}{2\,\dot{\Omega}_\odot}\right)^{2/7} \end{aligned}">
+
+$$
+\begin{aligned}
+\cos i_{\mathrm{ss}} &= -\frac{\dot{\Omega}_\odot}{k} = -\frac{2\,\dot{\Omega}_\odot}{3 J_2 n}\left(\frac{p}{R}\right)^2, \\
+a_{\max} &= \left(\frac{3 J_2 R^2 \sqrt{\mu}}{2\,\dot{\Omega}_\odot}\right)^{2/7}
+\end{aligned}
+$$
+
+</Equation>
+
+At 800 km, $\cos i_{\mathrm{ss}} = -0.9856 / 6.589 = -0.1496$, so $i_{\mathrm{ss}} = 98.603^\circ$. The Lab's inclination slider moves in steps of 0.1°, which is why it opens at 98.6° with a node rate of +0.9853° a day and a drift of −0.5 minutes a year. That residual is a fair picture of how sharp the condition is: one further step of 0.1° changes the drift by 16.6 minutes a year. The same equation gives 97.40° at 500 km and 98.21° at 705 km, where Landsat 8 flies at a published 98.2°.
+
+![Linked plate with two charts against inclination from 0° to 180°. The upper chart plots node rate in degrees per day for the 800 km orbit in violet, a 400 km orbit dashed and a 5,974 km orbit dotted. The violet curve crosses the copper Sun line at +0.9856, where a marker sits at 98.6°. The lower chart plots perigee rate, which crosses zero at 63.43° and 116.57°.](./node-and-perigee-rates.svg)
+
+For a circle, $k$ falls as $a^{-7/2}$, so a higher orbit needs a larger tilt, and the cosine runs out at $-1$. Equation (4) puts that limit at $a_{\max} = 12{,}352.5$ km, an altitude of 5,974 km and a period of 227.7 minutes, where the orbit would have to lie in the equatorial plane and run backward. In the plate, the dotted curve for that altitude only touches the Sun line at 180°. Above it, the bulge cannot turn any circular orbit fast enough.
+
+## Orbits that do not keep time
+
+Select **Space station (51.6°)**, a 420 km circle. Equation (3) gives $k = 7.971^\circ$ a day and a node rate of −4.951° a day, westward. Against a Sun moving 0.9856° a day the other way, the plane falls behind by 5.937° a day. The crossing comes 23.75 minutes earlier every day, and the plane laps the Sun once every 60.6 days. By day 46 the crossing has slipped 18 hours earlier and the readout shows 19:26. At 400 km the same formula gives −5.00° a day.
+
+**Polar (90°)** is the orbit from the opening paragraph. Its node rate is exactly zero, so the violet line never leaves its day-0 copy while the Sun arrow walks away from it, and the readout reaches 07:30 on day 91. A polar orbit is the natural guess for imaging the whole planet, and it is the one tilt at which the bulge offers no help.
+
+## The inclination where perigee stops
+
+The same averaged energy also steers the ellipse within its plane. Lagrange's planetary equations, fed the disturbing function $-\langle U_2 \rangle$, give the rate of the argument of perigee $\omega$, the angle from the node to perigee.
+
+<Equation id="eqn:sun-synchronous-j2-5" number="5" caption="Apsidal precession from oblateness. The first term turns the ellipse in its plane; the second appears because the node, from which ω is measured, is itself moving." latex="\dot{\omega} = k\left(1 - \tfrac{3}{2}\sin^2 i\right) + k\cos^2 i = \frac{k}{2}\left(5\cos^2 i - 1\right)">
+
+$$
+\dot{\omega} = k\left(1 - \tfrac{3}{2}\sin^2 i\right) + k\cos^2 i = \frac{k}{2}\left(5\cos^2 i - 1\right)
+$$
+
+</Equation>
+
+The second term is $-\dot{\Omega} \cos i$. The two cancel when $\sin^2 i = 4/5$, at $i = 63.43^\circ$ or its retrograde mirror $116.57^\circ$. Those angles depend on neither the size of the orbit, nor its eccentricity, nor, at this order, the value of $J_2$.
+
+Select **Molniya (63.4°)**: perigee at 500 km, $e = 0.741$, $a = 26{,}557$ km and a period of 11.96 hours, with apogee 39,857 km up. Because $p$ is 11,975 km, $k$ is only 0.3327° a day, too weak for any sun-synchronous tilt, and the readout says so. The preset places perigee at the southernmost point of the orbit. At 63.4° it creeps by +0.0004° a day, or 0.15° a year, so a satellite can linger near apogee over the same northern latitudes year after year. Drag the inclination to 51.6° and the rate becomes +0.1546° a day, 56° in a year, enough to carry that apogee far from where it was placed.
+
+![3D scene on day 91 of a Molniya orbit inclined 63.4°. A tall cyan ellipse climbs 39,857 km above a small Earth, and its white apsidal line, from a perigee dot low in the south to apogee high in the north, lies on its day-0 copy. The violet line of nodes has swung 13.6° west of its own copy and the amber Sun arrow has moved 90°.](./molniya-frozen-perigee.webp)
+
+Perigee holds, but the plane does not. Its node still regresses 0.1490° a day, 13.6° by day 91 and 54.4° in a year, and the crossing time slides from 13:30 to 06:36.
+
+## What the model leaves out
+
+Equations (3) and (5) are first-order, orbit-averaged results in mean elements. A real satellite wobbles about them within each lap. Integrating the full equations of motion in the potential of equation (1) for 16 orbits, starting on the equator with the nominal 800 km elements, gives a node rate 0.43% above the formula. Nearly all of that is the starting point: the time-averaged semi-major axis of that trajectory is 9.0 km smaller than its instantaneous value at the equator. Fed the averaged elements, equation (3) agrees with the integration to 0.08%, about the size of $J_2$ itself, and cutting $J_2$ tenfold cuts that mismatch tenfold.
+
+Higher harmonics are missing. The pear-shaped $J_3$ term makes eccentricity and perigee oscillate slowly, and gives a low sun-synchronous orbit a stationary, frozen state near $e = 0.001$ with perigee at its northernmost point. The $J_4$ and $J_2^2$ terms shift both rates by parts in a thousand. Drag is missing too. At the sun-synchronous tilt, each kilometre of lost altitude speeds the node enough to move the crossing by 0.70 minutes a year. Solar and lunar gravity slowly change the inclination, so real missions correct altitude and tilt from time to time.
+
+The clock is the mean Sun, a uniform fiction on the equator. The true Sun rides the ecliptic at a varying rate and runs up to 16.4 minutes ahead of it or 14.2 minutes behind, so a sun-synchronous orbit fixes mean solar time, not the Sun's exact position. The seasons still change the lighting at every latitude. Quoted periods are Keplerian. Using a sidereal year instead of a tropical one moves the 800 km answer by 0.0003°.
+
+Finally, the drawing. Orbit and Earth share one true linear scale, but the flattening is drawn 40 times too large, because a real 21.4 km bulge would be invisible.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/sun-synchronous-j2/)
+- D. G. King-Hele, "The effect of the Earth's oblateness on the orbit of a near satellite" (*Proceedings of the Royal Society A* 247, 1958): the node and perigee rates derived for the first satellites
+- Yoshihide Kozai, "The motion of a close Earth satellite" (*Astronomical Journal* 64, 1959): the secular and periodic terms in mean elements
+- Dirk Brouwer, "Solution of the problem of artificial satellite theory without drag" (*Astronomical Journal* 64, 1959): the canonical mean-element theory, whose long-period terms blow up at the critical inclination
+- Ronald Boain, "A-B-Cs of sun-synchronous orbit mission design" (AAS 04-108, 2004): how missions choose altitude, inclination and crossing time
+- Michel Capderou, *Handbook of Satellite Orbits: From Kepler to GPS* (Springer, 2014): sun-synchronous, frozen and Molniya orbits in depth
+- David Vallado, *Fundamentals of Astrodynamics and Applications* (4th edition, Microcosm Press, 2013): Lagrange's planetary equations and the full $J_2$ perturbation theory
+- National Imagery and Mapping Agency, *Department of Defense World Geodetic System 1984* (TR8350.2, third edition, 1997, amended 2000): the constants used here

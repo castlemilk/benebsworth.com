@@ -1,0 +1,138 @@
+---
+title: "Mains current avoids the middle of a thick wire"
+date: "2026-12-18T00:00:00.000Z"
+description: "In a solid copper bar 60 mm across, 50 Hz current on the axis runs 160° behind the surface and flows backwards when the surface peaks. The exact Bessel solution shows why."
+labels: electrical engineering,electromagnetics,skin-effect,power-systems
+draft: true
+release: false
+heroImage: /blog/mains-current-avoids-the-middle-of-a-thick-wire/hero.webp
+takeaways:
+  - "Alternating current diffuses into a conductor over the skin depth δ = √(2/(ωμσ)): 9.35 mm in copper at 50 Hz and 66.1 µm at 1 MHz."
+  - "In a round wire the density is J₀(kr)/J₀(ka) with k = (1 − j)/δ. A 60 mm copper bar at 50 Hz carries 0.212 of its surface density on the axis, 160.2° late."
+  - "AC resistance over DC is Re[(ka/2)·J₀(ka)/J₁(ka)]: 1.877 for that bar, 1.0000017 for a 2.5 mm² house wire, and 6.991 for the same wire at 1 MHz."
+  - "A thick conductor behaves like a tube with a wall one skin depth thick. That rule shares the leading terms a/2δ + 1/4 and is within 0.4% of the exact resistance at a/δ = 5."
+---
+
+Push 50 Hz mains current through a solid copper bar 60 mm across and freeze the instant the current at its surface peaks. On the axis of the bar the copper is carrying current the other way, at $19.9\%$ of the surface density. The middle of the conductor is working against the outside, and the bar's resistance is $1.877$ times what a DC ohmmeter would report. Shrink the conductor to a 2.5 mm² house wire and the whole effect collapses to $1.7$ parts per million.
+
+So the title is half a joke. Your house wiring uses all of its copper. A solid bar this thick does not, and the reason is worth deriving properly because the usual one-line rule ("current flows in a skin of depth $\delta$") hides the strangest part, which is the phase.
+
+I'll assume Maxwell's equations in phasor form and a passing acquaintance with Bessel's equation. Units are SI. Phasors use the engineering convention $e^{j\omega t}$, so a more negative phase means later in time. Copper is the annealed standard, $\sigma = 58\text{ MS/m}$ at $20\,^\circ\text{C}$, with $\mu = \mu_0 = 4\pi\times10^{-7}\text{ H/m}$. The conductor is one long, straight, solid, round wire of radius $a$, far from its return path.
+
+## A diffusion equation for the current
+
+Inside a metal the displacement current is hopelessly outnumbered. Its ratio to the conduction current is $\omega\varepsilon_0/\sigma$, which for copper at 1 MHz is $9.6\times10^{-13}$. Dropping it leaves Ampère's law as $\nabla\times\mathbf{H} = \mathbf{J}$ and Faraday's law as $\nabla\times\mathbf{E} = -j\omega\mu\mathbf{H}$. Add Ohm's law $\mathbf{J} = \sigma\mathbf{E}$, take the curl of Faraday's law, and use $\nabla\cdot\mathbf{E} = 0$:
+
+<Equation id="eqn:skin-effect-conductor-1" number="1" caption="The current density in a good conductor obeys a diffusion equation. Its only length scale is the skin depth δ." latex="\nabla^2 \mathbf{J} = j\omega\mu\sigma\,\mathbf{J} = \frac{2j}{\delta^2}\,\mathbf{J}, \qquad \delta = \sqrt{\frac{2}{\omega\mu\sigma}}">
+
+$$
+\nabla^2 \mathbf{J} = j\omega\mu\sigma\,\mathbf{J} = \frac{2j}{\delta^2}\,\mathbf{J}, \qquad \delta = \sqrt{\frac{2}{\omega\mu\sigma}}
+$$
+
+</Equation>
+
+In the time domain this is $\partial\mathbf{J}/\partial t = \nabla^2\mathbf{J}/\mu\sigma$, the same equation as heat soaking into a wall. The surface is driven back and forth, and the disturbance diffuses inward while the drive has already moved on. For copper the skin depth is $9.35\text{ mm}$ at 50 Hz, $8.53\text{ mm}$ at 60 Hz and $66.1\text{ µm}$ at 1 MHz.
+
+Against a flat face the solution is one line. At depth $d$ below the surface, $J(d) = J_s\,e^{-(1+j)d/\delta}$. The amplitude falls by $e$ for every skin depth and, just as importantly, the phase slips by one radian for every skin depth. At depth $\pi\delta$ the current is exactly out of step with the surface, at $e^{-\pi} = 4.3\%$ of its amplitude. It is a damped wave travelling inward at $\omega\delta$, which for copper at 50 Hz is $2.94\text{ m/s}$. A jogger could keep up with it.
+
+<Callout type="info">
+Sign convention. With $e^{j\omega t}$ the physical current is $\mathrm{Re}[J\,e^{j\omega t}]$, so the factor $e^{-jd/\delta}$ is a lag: deeper copper reaches its peak later. I measure every phase as a lag behind the surface current density $J_s$, and time as $\omega t$ with the surface at its positive peak when $\omega t = 0$.
+</Callout>
+
+## The round wire needs a Bessel function
+
+A wire has no flat face, and its skin wraps around onto itself. For an axial current that depends only on radius, equation (1) becomes Bessel's equation of order zero with a complex wavenumber.
+
+<Equation id="eqn:skin-effect-conductor-2" number="2" caption="Current density in a solid round conductor of radius a, relative to its surface value. J₀ is the Bessel function of the first kind with a complex argument." latex="\frac{d^2 J}{dr^2} + \frac{1}{r}\frac{dJ}{dr} + k^2 J = 0, \quad k = \frac{1-j}{\delta} \quad\Longrightarrow\quad \frac{J(r)}{J_s} = \frac{J_0(kr)}{J_0(ka)}">
+
+$$
+\frac{d^2 J}{dr^2} + \frac{1}{r}\frac{dJ}{dr} + k^2 J = 0, \quad k = \frac{1-j}{\delta} \quad\Longrightarrow\quad \frac{J(r)}{J_s} = \frac{J_0(kr)}{J_0(ka)}
+$$
+
+</Equation>
+
+The second solution, $Y_0$, blows up on the axis and is discarded. Because $J_0$ is even, $J_0((1-j)y) = \mathrm{ber}(\sqrt2\,y) + j\,\mathrm{bei}(\sqrt2\,y)$, which is where the Kelvin functions in older textbooks come from. Everything about the profile depends on one number, the radius in skin depths $a/\delta$.
+
+Take the bar from the opening: $a = 30\text{ mm}$, so $a/\delta = 3.21$. Equation (2) puts the axis at $0.212$ of the surface density, lagging by $160.2^\circ$. That is $8.9\text{ ms}$ of a $20\text{ ms}$ cycle. When the surface is at $+1$ the axis is at $0.212\cos 160.2^\circ = -0.199$.
+
+![Cross-section of a 60 mm solid copper bar at 50 Hz, frozen at the surface current peak. A white bowl shows the current density envelope falling from 1 at the rim to 0.212 on the axis, turning violet where the lag passes 90°. Amber arrows at the rim point up the wire and cyan arrows across the core point down, reaching −0.199 on the axis. A green ring marks one skin depth, 9.35 mm, below the surface.](./copper-bar-surface-peak.webp)
+
+Open the [standalone Lab](/lab/skin-effect-conductor/) or use it here. It opens on **Copper bar, 60 mm across, 50 Hz**, paused at **Surface current peaks (ωt = 0°)**. The bowl is the envelope $|J(r)|/|J_s|$ and the arrows are the current at this instant. The flow reverses inside $r = 15.86\text{ mm}$, which is $14.14\text{ mm}$ or $1.51$ skin depths below the surface. That core is $28\%$ of the cross-section and at this instant it carries $10.3\%$ of the net current, backwards.
+
+<SpatialLab slug="skin-effect-conductor" />
+
+Now step to **Surface current zero (ωt = 90°)**. The surface has stopped, but the axis reads $+0.072$ and the rose arrow, the average over the whole section, reads $+0.262$. The average is what an ammeter measures, and it lags the surface density by $40.0^\circ$. It passes through zero at $\omega t = 130.0^\circ$, by which time the surface is already at $-0.642$ and equal currents are flowing both ways along the same piece of copper. Press play and you can watch the wave leave the rim and die on its way in.
+
+<Callout type="thinking">
+The slab rule badly underestimates the axis. It predicts $e^{-3.21} = 0.040$, while the exact value is $0.212$, which is $5.24$ times larger. A wave converging on an axis is squeezed into a shrinking circumference, so its amplitude picks up a factor $\sqrt{a/r}$ on the way in, and on the axis the contributions from every direction arrive together. The phase is shifted too: the axis is in exact antiphase with the surface at $a/\delta = 3.554$ instead of $\pi$, where it still holds $0.158$ of the surface density.
+</Callout>
+
+<PullQuote>
+The copper in the middle of a thick bar spends part of every cycle carrying current the wrong way.
+</PullQuote>
+
+## The resistance the supply sees
+
+Integrating equation (2) over the cross-section gives the total current, and dividing the surface electric field $J_s/\sigma$ by it gives the internal impedance of each metre of wire. That is the part set by the field inside the metal. The flux outside the wire adds an external inductance that depends on the return path, and it is left out here. Against the DC resistance $R_{dc} = 1/(\pi a^2\sigma)$ the result is compact.
+
+<Equation id="eqn:skin-effect-conductor-3" number="3" caption="Internal impedance per unit length of a solid round wire, as a multiple of its DC resistance. The real part is the AC resistance ratio and the imaginary part is the internal reactance." latex="\frac{Z}{R_{dc}} = \frac{ka}{2}\,\frac{J_0(ka)}{J_1(ka)}, \qquad \frac{R_{ac}}{R_{dc}} = \mathrm{Re}\!\left[\frac{ka}{2}\,\frac{J_0(ka)}{J_1(ka)}\right]">
+
+$$
+\frac{Z}{R_{dc}} = \frac{ka}{2}\,\frac{J_0(ka)}{J_1(ka)}, \qquad \frac{R_{ac}}{R_{dc}} = \mathrm{Re}\!\left[\frac{ka}{2}\,\frac{J_0(ka)}{J_1(ka)}\right]
+$$
+
+</Equation>
+
+For the bar this is $1.877$: $6.098\text{ µΩ/m}$ at DC becomes $11.45\text{ µΩ/m}$ at 50 Hz. The magnitude of the same ratio, $2.449$, says how crowded the surface is, since the surface density is that many times the section average. The Lab's tests check equation (3) a second way, by integrating the Joule heating $|J|^2/2\sigma$ over the section and dividing by half the squared current. The two agree to seven decimal places. Expanding the Bessel functions at each end gives the working formulas.
+
+<Equation id="eqn:skin-effect-conductor-4" number="4" caption="Thin-wire and thick-wire limits of the AC resistance ratio. The thick-wire form is the DC resistance of a tube whose wall is one skin depth, to its first two terms." latex="\frac{R_{ac}}{R_{dc}} \approx 1 + \frac{1}{48}\left(\frac{a}{\delta}\right)^{4} \quad (a \ll \delta), \qquad \frac{R_{ac}}{R_{dc}} \approx \frac{a}{2\delta} + \frac{1}{4} + \frac{3\delta}{32a} \quad (a \gg \delta)">
+
+$$
+\frac{R_{ac}}{R_{dc}} \approx 1 + \frac{1}{48}\left(\frac{a}{\delta}\right)^{4} \quad (a \ll \delta), \qquad \frac{R_{ac}}{R_{dc}} \approx \frac{a}{2\delta} + \frac{1}{4} + \frac{3\delta}{32a} \quad (a \gg \delta)
+$$
+
+</Equation>
+
+The exact ratio is $1.0205$ at $a/\delta = 1$, $1.2646$ at $2$ and $2.7681$ at $5$. The fourth power in the thin-wire form is why small conductors are immune. A 2.5 mm² wire has $a = 0.89\text{ mm}$ and $a/\delta = 0.0952$ at 50 Hz, so its resistance rises by $1.7$ parts per million. In copper at 50 Hz the increase reaches $1\%$ at a diameter of $15.6\text{ mm}$, $10\%$ at $28.2\text{ mm}$, and the resistance doubles at $64.5\text{ mm}$.
+
+![Linked plate for the 60 mm copper bar at 50 Hz. Left panels plot current density magnitude and phase lag against r/a beside the dashed plane-slab rule, with the axis at 0.212 and 160.2° and a shaded band where the current opposes the surface. The right panel plots R_ac/R_dc against a/δ on logarithmic axes with both asymptotes and the operating point at a/δ = 3.21, R_ac/R_dc = 1.877.](./profile-and-resistance-plate.svg)
+
+The thick-wire form has a pleasing reading. A tube of outer radius $a$ and wall thickness $\delta$ has a DC resistance $x^2/(2x-1)$ times that of the solid rod, with $x = a/\delta$, and that expands to $x/2 + 1/4 + 1/(8x)$. So "the current flows in a tube one skin depth thick" gets the first two terms right.
+
+At $a/\delta = 5$ the tube rule gives $2.778$ against the exact $2.768$, which is within $0.4\%$. For our bar it gives $1.901$, only $1.3\%$ high. This is one reason heavy busbars are made as tubes and flat strips. The copper in the middle of a solid round would mostly be along for the ride.
+
+## The same wire at one megahertz
+
+Frequency does to a thin wire what radius did to the bar. Choose **Same wire at 1 MHz** and the 2.5 mm² conductor that ignored the skin effect at 50 Hz is now $13.47$ skin depths in radius, with $\delta = 66.1\text{ µm}$. Its resistance is $6.991$ times the DC value: $6.929\text{ mΩ/m}$ becomes $48.43\text{ mΩ/m}$. The axis holds $1.54\times10^{-5}$ of the surface density and runs $748.8^\circ$ behind, more than two full cycles.
+
+![Cross-section of a 2.5 mm² copper wire at 1 MHz. The current density envelope is a thin-walled bowl that stands at 1 on the rim and drops to the floor within a few skin depths, with the green one-skin-depth ring 66.1 µm inside the surface and short cyan arrows just inside it where the current already opposes the surface.](./house-wire-one-megahertz.webp)
+
+The bowl has become a wall. This is the regime where equation (4) is all you need: $a/2\delta + 1/4 = 6.984$ against the exact $6.991$. The material enters the ratio through the product $\mu\sigma$ only. Conductor-grade aluminium at $35.4\text{ MS/m}$ has a deeper skin, $12.0\text{ mm}$ at 50 Hz, so an aluminium bar of the same 60 mm diameter sits at $a/\delta = 2.51$ and $R_{ac}/R_{dc} = 1.509$. Steel goes the other way. Try **Steel rod, 20 mm across, 50 Hz**: with $6\text{ MS/m}$ and a relative permeability of $100$ the skin depth is $2.91\text{ mm}$, so a rod a third the diameter of our copper bar is $3.44$ skin depths in radius and its resistance is $1.995$ times the DC value.
+
+<Callout type="warning">
+The steel numbers are illustrative. Real steel has a permeability that depends on the field strength and on its history, so no single $\mu_r$ describes it. The constant $\mu_r = 100$ is there to show which way permeability pushes the result.
+</Callout>
+
+## What the model leaves out
+
+The largest omission is the return conductor. A second conductor nearby pulls the current toward one side of the wire (the proximity effect), which breaks the circular symmetry that equation (2) relies on. In a tightly packed cable or a transformer winding it can matter as much as the skin effect itself, or more, and this model says nothing about it. The same goes for stranded and litz conductors, and for flat or rectangular bars, where current crowds into the corners.
+
+Temperature is the next one. Everything here uses the $20\,^\circ\text{C}$ conductivity. At $75\,^\circ\text{C}$ copper's resistivity is $21.6\%$ higher, the 50 Hz skin depth grows to $10.3\text{ mm}$, and the bar's ratio falls from $1.877$ to $1.721$. Its AC resistance still rises, from $11.45$ to $12.76\text{ µΩ/m}$, because the DC term grows faster than the ratio shrinks.
+
+The quasi-static assumption is safe by twelve orders of magnitude at 1 MHz. Two things fail before it does. At microwave frequencies the skin depth becomes comparable to the surface roughness of real metal, and at very low temperatures the electron mean free path can exceed the skin depth, so the local form of Ohm's law no longer holds. The model also assumes an infinitely long, straight wire, which ignores joints, bends and ends.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/skin-effect-conductor/)
+
+- Horace Lamb, "On Electrical Motions in a Spherical Conductor", *Philosophical Transactions of the Royal Society of London* 174, pages 519 to 549 (1883): currents induced in a conducting sphere, often cited as the first analysis of what became the skin effect.
+
+- Lord Rayleigh, "On the Self-Induction and Resistance of Straight Conductors", *Philosophical Magazine* series 5, volume 21, pages 381 to 394 (1886): the resistance and inductance of a straight wire carrying alternating current.
+
+- Harold Wheeler, "Formulas for the Skin Effect", *Proceedings of the IRE* 30(9), pages 412 to 424 (1942): practical formulas for conductors many skin depths thick.
+
+- Simon Ramo, John Whinnery and Theodore Van Duzer, *Fields and Waves in Communication Electronics*, 3rd edition, Wiley (1994): the plane conductor and the round wire's internal impedance, with the Bessel solution used here.
+
+- NIST Digital Library of Mathematical Functions, [section 10.61](https://dlmf.nist.gov/10.61) (Kelvin functions) and [section 10.17](https://dlmf.nist.gov/10.17) (asymptotic expansions for large argument): the definitions and expansions behind the Lab's Bessel routine.
+
+- International Electrotechnical Commission, Publication 28, *International Standard of Resistance for Copper* (1925): the annealed copper standard behind $58\text{ MS/m}$ and its temperature coefficient.

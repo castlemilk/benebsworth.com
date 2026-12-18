@@ -1,0 +1,32 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Three numbers for the pucker of six atoms": {
+      "figure": "./half-chair-on-the-flip-path.webp",
+      "teaches": "See the three puckering coordinates as one point on a sphere of radius Q = 0.625 Å, with the 38 named shapes marked, beside the six-carbon ring whose heights (+0.161, −0.403, +0.403, −0.161, −0.081, +0.081 Å) that point encodes.",
+      "source": "Equations 1 and 2 evaluated at θ = 50.8°, φ = 90°, Q = 0.625 Å, rendered from the Lab model at its entry frame."
+    },
+    "The chair sits at the pole with Q = L/√6": {
+      "proseOnly": "A two-line closed-form derivation of the chair amplitude from one bond length and one angle, checked against the electron-diffraction geometry; the chair itself is the top pole of the sphere in the previous figure and the first preset of the live Lab."
+    },
+    "Boats and twist-boats share the equator": {
+      "figure": "./twist-boat-on-the-equator.webp",
+      "teaches": "See a twist-boat as a point on the equator a quarter of a great circle from the chair, on a sphere a third larger (Q = 0.838 Å), with C1 and C4 in the mean plane and every C-C-C angle back at 109.5°.",
+      "source": "Equation 1 at θ = 90°, φ = 90° with the tetrahedral twist-boat amplitude Q = 0.838 Å, rendered from the Lab model."
+    },
+    "The flip is a meridian and the pass comes early": {
+      "proseOnly": "The derivation of tan θ = √(3/2) is algebra on equation 4, and the motion it describes is shown by the live Lab embedded in this section, which opens on the half-chair and replays the path from the pole."
+    },
+    "The barrier sets a clock": {
+      "figure": "./flip-energies-and-heights.svg",
+      "teaches": "Read the literature energies of the chair (0), half-chair (45.2 kJ/mol), twist-boat (23.0 kJ/mol) and boats (27 to 31 kJ/mol) against colatitude, with the barrier at 50.8° rather than halfway, above the six heights of the shape on stage.",
+      "source": "Anet and Bourn (1967), Squillacote and co-workers (1975) and Carey and Sundberg (2007) for the energies, equation 5 for the rate and equation 1 for the heights, rendered from the linked plate at its entry state."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the limits of a geometry-only model: no energy surface, rigid bonds, a least-angle-strain skeleton, definitional half-chair latitudes and an idealised Eyring treatment."
+    },
+    "Reading further": {
+      "proseOnly": "A list of primary papers, the textbook source for the quoted geometry and energies, and the standalone Lab link."
+    }
+  }
+}

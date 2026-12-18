@@ -1,0 +1,154 @@
+---
+title: "Why an artery's radius cubed is shared by its branches"
+date: "2026-12-18T00:00:00.000Z"
+description: "Trading pumping power against the upkeep of blood gives flow proportional to radius cubed, so an even fork has daughters 0.794 as wide, opening 74.9° apart, at one wall shear stress."
+labels: biology,physiology,fluid-dynamics,optimisation
+draft: true
+release: false
+heroImage: /blog/why-an-arterys-radius-cubed-is-shared-by-its-branches/hero.webp
+takeaways:
+  - "Minimising pumping power plus the upkeep of blood gives every vessel a flow proportional to its radius cubed, with pumping exactly 1/3 of the minimum cost and upkeep 2/3."
+  - "At an even fork each daughter has 0.794 of the parent's radius, so the total cross-section grows 1.26 times and the blood slows to 0.794 of its speed at an unchanged wall shear stress."
+  - "The cheapest even fork opens 74.9° between its daughters, while a branch taking 10 % of the flow leaves at 65.7° and turns the trunk only 12.2°."
+  - "Both minima start shallow: a 10 % radius error costs under 5 % and a fork 30° too wide costs 1.46 %, yet a tenth-generation vessel of an area-preserving tree costs 34 times its minimum."
+---
+
+Cut an artery just before it forks into two equal branches, cut the branches just after, and add up the areas. A plumber's instinct says the two daughters should match the parent, so the blood keeps its speed. In much of the arterial tree they don't. Murray's law puts each daughter at $0.794$ of the parent's radius, which gives the pair $1.26$ times its cross-section and slows the blood to $0.794$ of its speed.
+
+What the fork keeps is stranger: the cube of the radius. A parent of radius $2\text{ mm}$ splits into two daughters of $1.587\text{ mm}$, and $2 \times 1.587^3 \approx 8 = 2^3$. Cecil Murray derived this in 1926 from one trade-off. This post follows his argument to three results: the cube, a wall shear stress that comes out the same in every vessel, and a fork that opens to $74.9^\circ$.
+
+I'll assume you've met Poiseuille's law for flow in a pipe and are happy setting a derivative to zero. Units are SI: radius $r$ in metres, volume flow $Q$ in $\text{m}^3/\text{s}$, viscosity $\mu$ in $\text{Pa}\cdot\text{s}$ and power in watts. Where a number needs blood I use $\mu = 3.5\text{ mPa}\cdot\text{s}$ and a wall shear stress of $1.5\text{ Pa}$ ($15\text{ dyn/cm}^2$), round representative values for arteries. Flow is steady and laminar throughout.
+
+## What one vessel costs
+
+A vessel of radius $r$ and length $L$ carrying flow $Q$ gets paid for twice. The heart pays to push blood through it against viscosity. Poiseuille's law gives the pressure drop $\Delta P = 8\mu L Q / (\pi r^4)$, and power is flow times pressure drop. The body also pays to keep the vessel full, because blood is living tissue that has to be made and maintained. Murray assumed this upkeep is proportional to volume, at some rate $b$ in $\text{W/m}^3$.
+
+<Equation id="eqn:murray-branching-1" number="1" caption="Running cost of one vessel in watts: viscous pumping power from Poiseuille's law plus the upkeep of the blood it holds, with b the metabolic cost per unit volume of blood." latex="P(r) = \frac{8 \mu L Q^2}{\pi r^4} + b\,\pi r^2 L">
+
+$$
+P(r) = \frac{8 \mu L Q^2}{\pi r^4} + b\,\pi r^2 L
+$$
+
+</Equation>
+
+The first term wants a wide pipe and falls as $r^{-4}$. The second wants a narrow one and rises as $r^2$. Differentiate with respect to $r$ at fixed $Q$, set the result to zero, and the cheapest radius $r^*$ satisfies
+
+<Equation id="eqn:murray-branching-2" number="2" caption="The cheapest radius for a given flow, and the same statement read as the flow a vessel of radius r is the right size for." latex="r^{*6} = \frac{16 \mu Q^2}{\pi^2 b} \quad\Longleftrightarrow\quad Q = \frac{\pi}{4}\sqrt{\frac{b}{\mu}}\; r^{*3}">
+
+$$
+r^{*6} = \frac{16 \mu Q^2}{\pi^2 b} \quad\Longleftrightarrow\quad Q = \frac{\pi}{4}\sqrt{\frac{b}{\mu}}\; r^{*3}
+$$
+
+</Equation>
+
+There's the cube. A well-sized vessel carries a flow proportional to the cube of its radius, with a constant that depends only on the fluid and the price of blood. Put $r^*$ back into equation (1) and something tidy drops out: the pumping term is exactly half the upkeep term. Every well-sized vessel spends $1/3$ of its running cost on pumping and $2/3$ on blood.
+
+![Linked plate at the even Murray fork. Pumping cost falling as r⁻⁴ and upkeep rising as r² sum to a shallow minimum where they are 1/3 and 2/3 of the total. Three dye fronts scaled by their own radii coincide, and fork cost against branch angle bottoms out at 74.9°.](./cost-against-radius-and-angle.svg)
+
+The top-left panel of the plate draws the two terms and their sum against $r/r^*$. The minimum is shallow. Near it the cost rises as $1 + 4\varepsilon^2$ for a fractional radius error $\varepsilon$, so a vessel $10\%$ too narrow costs $4.8\%$ extra and one $10\%$ too wide costs $3.4\%$.
+
+## Sharing the cube at a fork
+
+Now let the vessel split. Whatever flows in must flow out, so $Q_0 = Q_1 + Q_2$. If each of the three vessels is sized by equation (2) with the same constant, the constant cancels.
+
+<Equation id="eqn:murray-branching-3" number="3" caption="Murray's law at a bifurcation: parent radius r0, daughter radii r1 and r2. It is conservation of flow written for vessels that each sit at their own cost minimum." latex="r_0^3 = r_1^3 + r_2^3">
+
+$$
+r_0^3 = r_1^3 + r_2^3
+$$
+
+</Equation>
+
+For an even split $r_1 = r_2 = 2^{-1/3} r_0 = 0.794\,r_0$. The two daughters together have $2 \times 0.794^2 = 1.26$ times the parent's cross-section, so the mean speed falls to $0.794$ of the parent's. Run that down a tree and the bed keeps widening. After 30 even generations the vessels are $1{,}024$ times narrower and their combined cross-section is $1{,}024$ times the trunk's. That suits a circulation, which wants slow blood where the exchange happens.
+
+The quantity that does stay fixed is the wall shear stress, the viscous drag per unit area of vessel wall. Substitute equation (2) into Poiseuille's expression for it and the radius cancels.
+
+<Equation id="eqn:murray-branching-4" number="4" caption="Wall shear stress in Poiseuille flow. For a vessel at its cost minimum it depends only on the price of blood and the viscosity, so it is the same in every vessel of the tree." latex="\tau_w = \frac{4 \mu Q}{\pi r^3} = \sqrt{b\,\mu}">
+
+$$
+\tau_w = \frac{4 \mu Q}{\pi r^3} = \sqrt{b\,\mu}
+$$
+
+</Equation>
+
+This is my favourite part, because it lets the body build the tree without a blueprint. The cells lining a vessel can't know its flow or its radius, but they can feel shear. Kamiya and Togawa reported in 1980 that a dog's carotid artery, given a lasting increase in flow, widened until its wall shear stress was back near the original value. Grow if the shear is high and shrink if it is low: that is a local rule, and equation (4) says it lands on the global optimum.
+
+Equation (4) also prices blood. With my representative $1.5\text{ Pa}$ and $3.5\text{ mPa}\cdot\text{s}$, $b = \tau_w^2/\mu = 643\text{ W/m}^3$. The $2\text{ mm}$ artery then carries $2.69\text{ mL/s}$ at a mean $0.214\text{ m/s}$, with a Reynolds number of $260$, so laminar is fair. It spends $4.04\text{ mW}$ per metre on pumping and $8.08\text{ mW}$ per metre on upkeep.
+
+<Callout type="thinking">
+Some food for thought. At $643\text{ W/m}^3$, $5\text{ L}$ of blood costs $3.2\text{ W}$ to keep. A resting heart pushing $5\text{ L/min}$ against $100\text{ mmHg}$ delivers $1.1\text{ W}$ of hydraulic power, for which the one-third, two-thirds split predicts $2.2\text{ W}$ of upkeep. I wouldn't lean on that agreement, since most of that blood sits in veins at lower shear.
+</Callout>
+
+<SpatialLab slug="murray-branching" />
+
+The Lab opens on the even fork, with radii to scale and every wall lime because every wall carries the same shear. The white surfaces are dye fronts released flat at $t = 0$. In Poiseuille flow the axis moves at twice the mean speed and the fluid at the wall doesn't move, so a flat front stretches into a paraboloid whose slope at the wall is the shear rate times the elapsed time. At $t = 0.75\,r_0/U_0$ the parent's tip is $1.50$ parent radii ahead of the wall and each daughter's tip is $1.50$ daughter radii ahead.
+
+![Front view of the even Murray fork. A lime parent splits into two lime daughters, each 0.794 of its radius, leaving at 37.5° either side of the grey parent axis. The three white parabolic dye fronts are scaled copies of one another.](./even-murray-fork.webp)
+
+Three scaled copies of one shape: that is what uniform wall shear looks like. How well do real vessels follow it? Thomas Sherman's 1981 review of published measurements concluded that a large part of the branching vasculature of mammalian circulatory and respiratory systems obeys the cube law.
+
+## Where the fork should sit
+
+Radii are half the design. The three vessels have to meet somewhere, and moving the junction trades one length against another. Fix the inlet and the two places the blood has to reach, call each vessel's cost per unit length $c_i$, and the total is $c_0 L_0 + c_1 L_1 + c_2 L_2$.
+
+Slide the junction a little and each length changes by the component of the slide along that vessel. The cost stops changing when the three pulls $c_i$, each directed along its vessel, add to zero. Picture three strings with tensions $c_0$, $c_1$ and $c_2$ knotted at the junction. From equations (1) and (2) the minimum cost per unit length is $\tfrac{3}{2} b \pi r^2$, so the tensions go as $r^2$, and the cosine rule on the triangle of forces gives the angles.
+
+<Equation id="eqn:murray-branching-5" number="5" caption="Cheapest branch angles for Murray radii, each measured from the parent's direction of travel to the daughter's. The angle between the daughters is their sum." latex="\cos\theta_1 = \frac{r_0^4 + r_1^4 - r_2^4}{2\,r_0^2 r_1^2}, \qquad \cos\theta_2 = \frac{r_0^4 + r_2^4 - r_1^4}{2\,r_0^2 r_2^2}">
+
+$$
+\cos\theta_1 = \frac{r_0^4 + r_1^4 - r_2^4}{2\,r_0^2 r_1^2}, \qquad \cos\theta_2 = \frac{r_0^4 + r_2^4 - r_1^4}{2\,r_0^2 r_2^2}
+$$
+
+</Equation>
+
+For the even fork $\cos\theta = 2^{-1/3}$, which is $37.47^\circ$ either side and $74.93^\circ$ between the daughters. A pleasing accident: $\cos\theta$ equals $r_1/r_0$ here, so each daughter's outer wall meets the parent's wall exactly at the junction. I also checked equation (5) the blunt way. The Lab finds its junction by minimising the total cost numerically, with no angle formula, and lands on the same angles to better than a millionth of a degree.
+
+<Callout type="info">
+The junction lies in the plane of its three endpoints. Lift it out of that plane and all three vessels get longer at once, so no out-of-plane fork can be cheaper.
+</Callout>
+
+Send $90\%$ of the flow one way and the radii become $0.965\,r_0$ and $0.464\,r_0$. The trunk turns by only $12.2^\circ$ while the branch leaves at $65.7^\circ$. At a 99 to 1 split it's $2.6^\circ$ and $80.4^\circ$, and in the limit the branch leaves at a right angle from a trunk that doesn't turn at all. Big vessels run nearly straight and shed small ones steeply, which is roughly how arterial trees look.
+
+![Front view of a Murray fork sending 90 % of the flow to the upper daughter. The wide trunk turns only 12.2° while a daughter 0.464 of the parent's radius leaves at 65.7°. All three walls stay lime.](./side-branch-leaves-steeply.webp)
+
+How much does the angle matter? Less than I expected. Choose **Fork 30° too wide** in [the Lab](/lab/murray-branching/) and the junction slides downstream until the daughters are $104.9^\circ$ apart. The running cost rises by $1.46\%$. Pinching the fork $25^\circ$ narrower costs $1.90\%$. With a valley this flat we shouldn't expect real forks to hit $74.9^\circ$ precisely.
+
+## What area-preserving branching would cost
+
+Back to the plumber. The Lab's exponent slider generalises the rule to $r_0^n = r_1^n + r_2^n$, with each daughter's share of $r^n$ equal to its share of the flow. The parent keeps its optimal radius and only the daughters change. Three values mean something, because mean speed goes as $Q/r^2$, wall shear as $Q/r^3$ and pressure gradient as $Q/r^4$. So $n = 2$ keeps the speed the same in every vessel, $n = 3$ keeps the shear, and $n = 4$ keeps the pressure gradient.
+
+At $n = 2$ an even fork's daughters are $0.707\,r_0$, which is $10.9\%$ narrower than Murray's. Wall shear jumps to $1.414$ times the parent's, the daughters turn amber, and each costs $5.83\%$ more per unit length than it needs to. The parent is still the right size, so the whole fork pays $3.25\%$ more at the old junction. Moving the junction to suit (the cheapest angle is now $41.4^\circ$ either side) trims that only to $3.11\%$.
+
+That sounds survivable, but the error compounds, because each generation of an area-preserving tree drifts further from its own optimum. By the third generation a vessel costs $1.67$ times its minimum, by the sixth $5.5$ times, and by the tenth $34$ times, with a wall shear $32$ times the trunk's.
+
+Erring wide is gentler. At $n = 4$ the daughters are $5.9\%$ too wide, turn cyan, and cost $1.29\%$ extra per unit length. And the cube itself belongs to laminar flow. If the pressure gradient went as $Q^2/r^5$, as in fully turbulent flow through a rough pipe, the same minimisation would give $Q \propto r^{7/3}$. Uylings's 1977 generalisation gives the same $2.33$ for turbulent flow.
+
+## What the model leaves out
+
+The model is steady, fully developed Poiseuille flow of a Newtonian fluid in straight rigid tubes. Arteries pulse, taper and curve. The profile needs a run of about $0.06\,\mathrm{Re}$ diameters to settle after a junction, which is $15.6$ diameters for the $2\text{ mm}$ artery, and the next fork can arrive sooner. The Lab prices the junction by centreline length alone.
+
+Both ends of the circulation sit outside the law. Uniform $1.5\text{ Pa}$ shear would need a mean speed of $1.34\text{ m/s}$ in an aorta of radius $12.5\text{ mm}$, at a Reynolds number above $10{,}000$. Five litres a minute through that vessel averages $0.17\text{ m/s}$, nearly eight times slower, so the aorta is far wider than the cube law would make it. The largest arteries carry a pulse, and passing that wave through a fork without reflection favours a rule nearer area preservation.
+
+<Callout type="warning">
+Blood is not a uniform fluid in small vessels. Red cells are about as wide as a capillary and travel through it in single file, and the apparent viscosity of blood changes with tube diameter below roughly $0.3\text{ mm}$. The fixed $\mu$ in equation (1) fails there.
+</Callout>
+
+Nor is wall shear measured to be uniform everywhere. Pries, Secomb and Gaehtgens found in 1995 that in microvascular networks it falls from the arterial side to the venous side along with the pressure. The cost function is a choice too. Zamir's 1976 paper compares several, and they predict different angles for the same radii.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/murray-branching/)
+
+- Cecil D. Murray, "The physiological principle of minimum work. I. The vascular system and the cost of blood volume", *Proceedings of the National Academy of Sciences* 12(3), pages 207 to 214 (1926): the cost function and the cube law.
+
+- Cecil D. Murray, "The physiological principle of minimum work applied to the angle of branching of arteries", *Journal of General Physiology* 9(6), pages 835 to 841 (1926): the angle formulas of equation (5).
+
+- Thomas F. Sherman, "On connecting large vessels to small. The meaning of Murray's law", *Journal of General Physiology* 78(4), pages 431 to 453 (1981): a review of measured vessel radii.
+
+- Akira Kamiya and Tatsuo Togawa, "Adaptive regulation of wall shear stress to flow change in the canine carotid artery", *American Journal of Physiology* 239(1), pages H14 to H21 (1980): arteries remodelling toward a set shear stress.
+
+- Mair Zamir, "Optimality principles in arterial branching", *Journal of Theoretical Biology* 62, pages 227 to 251 (1976): branch angles under other cost functions.
+
+- Harry B. M. Uylings, "Optimization of diameters and bifurcation angles in lung and vascular tree structures", *Bulletin of Mathematical Biology* 39, pages 509 to 520 (1977): other flow regimes.
+
+- Axel R. Pries, Timothy W. Secomb and Peter Gaehtgens, "Design principles of vascular beds", *Circulation Research* 77(5), pages 1017 to 1023 (1995): measured shear across microvascular networks.

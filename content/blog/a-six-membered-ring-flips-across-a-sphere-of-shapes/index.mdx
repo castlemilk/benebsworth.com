@@ -1,0 +1,128 @@
+---
+title: "A six-membered ring flips across a sphere of shapes"
+date: "2026-12-18T00:00:00.000Z"
+description: "Derive the Cremer-Pople coordinates of a six-membered ring, place chairs, boats and half-chairs on a sphere of radius Q, and time the 45.2 kJ/mol cyclohexane ring flip with the Eyring equation."
+labels: chemistry,conformational-analysis,stereochemistry,ring-puckering
+draft: true
+release: false
+heroImage: /blog/a-six-membered-ring-flips-across-a-sphere-of-shapes/hero.webp
+takeaways:
+  - "Six ring atoms have 3 puckering freedoms, so every shape of a six-membered ring is a point (Q, θ, φ): chairs at the 2 poles, 6 boats and 6 twist-boats alternating every 30° round the equator."
+  - "A cyclohexane chair with 1.53 Å bonds and tetrahedral angles has Q = L/√6 = 0.625 Å, and the measured chair (1.528 Å, 111.05°) is flatter at 0.573 Å."
+  - "The half-chair at the top of the flip barrier sits at tan θ = √(3/2), θ = 50.8°, only 28% of the way from one chair to the other. Halfway is a twist-boat valley at 23.0 kJ/mol."
+  - "With the measured ΔH‡ = 45.2 kJ/mol and ΔS‡ = 11.7 J/(mol K), the Eyring rate out of a chair is 3.1 × 10⁵ s⁻¹ at 298 K and 0.010 s⁻¹ at −117 °C."
+---
+
+A chair cyclohexane has two kinds of hydrogen. Six C-H bonds stand parallel to the ring axis and six lean out at 70.5° to it, yet at room temperature the proton NMR spectrum of $\mathrm{C_6H_{12}}$ is a single line. The ring turns itself inside out and exchanges the two sets faster than the spectrometer can tell them apart. Put the measured activation parameters into the Eyring equation and a chair is abandoned $3.1 \times 10^5$ times a second at 298 K.
+
+"Flip" suggests one coordinate with a barrier in the middle. The middle of this flip is a valley, 23.0 kJ/mol above the chair, and the 45.2 kJ/mol summit comes only 28% of the way along. The route makes sense once every shape of the ring is laid out on a sphere, which is what Dieter Cremer and John Pople did in 1975.
+
+I assume vectors, a finite Fourier series and transition state theory. Lengths are in ångström, energies in kJ/mol with 1 kcal = 4.184 kJ, and angles in degrees. Carbons are numbered 1 to 6 clockwise when viewed from the top face of the ring. Every number below is computed by the model behind the Lab, except the energies and the measured geometry, which are literature values and are labelled as such.
+
+## Three numbers for the pucker of six atoms
+
+Take the six ring atoms with position vectors $\mathbf{R}_j$ measured from their centroid. Cremer and Pople define a mean plane through the centroid with unit normal $\mathbf{n} \propto \mathbf{R}' \times \mathbf{R}''$, where $\mathbf{R}' = \sum_j \mathbf{R}_j \sin[2\pi(j-1)/6]$ and $\mathbf{R}''$ is the same sum with cosines. The heights $z_j = \mathbf{R}_j \cdot \mathbf{n}$ then satisfy three conditions: their sum vanishes, and so do their sums weighted by $\cos[2\pi(j-1)/6]$ and $\sin[2\pi(j-1)/6]$. Six heights minus three conditions leaves three numbers.
+
+Those conditions say that the first two Fourier components of the heights round the ring are zero. What survives is one wave with two full periods, of amplitude $q_2$ and phase $\phi$, and one strict alternation of amplitude $q_3$.
+
+<Equation id="eqn:cyclohexane-pucker-sphere-1" number="1" caption="Heights of the six ring atoms above the Cremer-Pople mean plane: a two-period wave of amplitude q₂ and phase φ plus an alternation of amplitude q₃." latex="z_j = \frac{1}{\sqrt{3}}\, q_2 \cos\!\left[\phi + \frac{2\pi (j-1)}{3}\right] + \frac{1}{\sqrt{6}}\, q_3\, (-1)^{j-1}, \qquad j = 1, \dots, 6">
+
+$$
+z_j = \frac{1}{\sqrt{3}}\, q_2 \cos\!\left[\phi + \frac{2\pi (j-1)}{3}\right] + \frac{1}{\sqrt{6}}\, q_3\, (-1)^{j-1}, \qquad j = 1, \dots, 6
+$$
+
+</Equation>
+
+The normalisation is chosen so that the amplitudes add in quadrature, which invites spherical polar coordinates.
+
+<Equation id="eqn:cyclohexane-pucker-sphere-2" number="2" caption="The puckering sphere: total amplitude Q, colatitude θ and phase φ, with the inverse transform that recovers them from any set of heights." latex="\begin{aligned} q_2 &= Q \sin\theta, \qquad q_3 = Q \cos\theta, \qquad Q^2 = \sum_{j=1}^{6} z_j^2 \\ q_2 \cos\phi &= \frac{1}{\sqrt{3}} \sum_j z_j \cos\frac{2\pi (j-1)}{3}, \qquad q_2 \sin\phi = -\frac{1}{\sqrt{3}} \sum_j z_j \sin\frac{2\pi (j-1)}{3}, \qquad q_3 = \frac{1}{\sqrt{6}} \sum_j (-1)^{j-1} z_j \end{aligned}">
+
+$$
+\begin{aligned}
+q_2 &= Q \sin\theta, \qquad q_3 = Q \cos\theta, \qquad Q^2 = \sum_{j=1}^{6} z_j^2 \\
+q_2 \cos\phi &= \frac{1}{\sqrt{3}} \sum_j z_j \cos\frac{2\pi (j-1)}{3}, \qquad q_2 \sin\phi = -\frac{1}{\sqrt{3}} \sum_j z_j \sin\frac{2\pi (j-1)}{3}, \qquad q_3 = \frac{1}{\sqrt{6}} \sum_j (-1)^{j-1} z_j
+\end{aligned}
+$$
+
+</Equation>
+
+$Q$ says how puckered the ring is, in ångström. The angles say which pucker. Cremer and Pople test the transform on the pyranose ring of sucrose, whose six heights are $+0.198$, $-0.211$, $+0.239$, $-0.255$, $+0.242$ and $-0.213$ Å. They report $Q = 0.556$ Å and $\theta = 5.2°$. Running equation (2) on their four-decimal coordinates returns $Q = 0.557$ Å and $\theta = 5.1°$: a chair, five degrees from the pole.
+
+![The Lab's opening frame. Left, the puckering sphere of radius Q = 0.625 Å with sky-blue chairs at both poles and twist-boats on the equator, violet half-chairs and boats, and a rose point at θ = 50.8°, φ = 90° joined to the top pole by a rose path. Right, the six-carbon ring at that point with heights +0.161, −0.403, +0.403, −0.161, −0.081 and +0.081 Å, one amber and one teal bond on every carbon.](./half-chair-on-the-flip-path.webp)
+
+## The chair sits at the pole with Q = L/√6
+
+At $\theta = 0$ only the alternation survives and equation (1) gives $z_j = \pm Q/\sqrt{6}$. That is the chair. Its size follows from two distances. Let the bond length be $L$, the C-C-C angle $\alpha$, and the height of each carbon $\pm h$. The projection onto the mean plane is a regular hexagon of circumradius $\rho$, whose side is also $\rho$, so a bond obeys $L^2 = \rho^2 + (2h)^2$. Carbons 1 and 3 sit at the same height, $\sqrt{3}\rho$ apart in projection and $2L\sin(\alpha/2)$ apart in space. Eliminating $\rho$ and using $Q^2 = 6h^2$:
+
+<Equation id="eqn:cyclohexane-pucker-sphere-3" number="3" caption="Puckering amplitude of a chair with bond length L and ring angle α. Tetrahedral angles, cos α = −1/3, give Q = L/√6 and h = L/6." latex="Q_{\text{chair}} = L \sqrt{\frac{1 + 2\cos\alpha}{2}} \;\;\xrightarrow{\;\cos\alpha = -1/3\;}\;\; \frac{L}{\sqrt{6}}">
+
+$$
+Q_{\text{chair}} = L \sqrt{\frac{1 + 2\cos\alpha}{2}} \;\;\xrightarrow{\;\cos\alpha = -1/3\;}\;\; \frac{L}{\sqrt{6}}
+$$
+
+</Equation>
+
+With $L = 1.53$ Å this is $Q = 0.625$ Å and $h = 0.255$ Å. The figure of 0.63 Å often quoted from Cremer and Pople belongs to $L = 1.54$ Å, where the same formula gives 0.629 Å. The real molecule is flatter. Electron diffraction finds $L = 1.528$ Å and $\alpha = 111.05°$, and equation (3) then gives $Q = 0.573$ Å, with a ring torsion of 55.9° in place of the ideal 60°. Equation (3) also reaches $Q = 0$ at $\alpha = 120°$, the planar hexagon.
+
+## Boats and twist-boats share the equator
+
+At $\theta = 90°$ the alternation is gone and $z_j = (Q/\sqrt{3})\cos[\phi + 120°(j-1)]$. Setting $\phi = 0$ gives heights in the ratio $1, -\tfrac12, -\tfrac12, 1, -\tfrac12, -\tfrac12$: carbons 1 and 4 raised together, a boat. Setting $\phi = 90°$ gives $0, -1, +1, 0, -1, +1$ times $Q/2$, a twist-boat with a twofold axis through carbons 1 and 4. Every 60° of $\phi$ moves the same pattern on to the next pair of atoms with its sign reversed, so the equator carries six boats at $\phi = 0°, 60°, \dots$ and six twist-boats at $30°, 90°, \dots$, alternating every 30°. Travelling round the equator is pseudorotation: the pucker circulates and the ring never comes near a chair.
+
+The equator is not at the chair's radius. A boat with every angle tetrahedral requires $Q = L\sqrt{8/27} = 0.833$ Å, exactly $4/3$ of the chair's amplitude, and the tetrahedral twist-boat requires 0.838 Å. Force a twist-boat on to the chair's sphere at $Q = 0.625$ Å and, with bonds fixed at 1.53 Å, the best the skeleton can do is open its angles to between 113.7° and 114.5°. The sphere is a map of shape, and a real ring also changes $Q$ as it moves.
+
+![A twist-boat on the equator of the puckering sphere at θ = 90°, φ = 90°, Q = 0.838 Å. The rose path runs from the chair at the top pole down a quarter of a great circle to the rose point. In the ring beside it carbons C1 and C4 lie in the mean plane, C2 and C5 sit 0.419 Å below it and C3 and C6 0.419 Å above, and every C-C-C angle is 109.5°.](./twist-boat-on-the-equator.webp)
+
+## The flip is a meridian and the pass comes early
+
+Leave the north pole along the meridian $\phi = 90°$. Writing $a = Q\cos\theta/\sqrt{6}$ and $b = \tfrac12 Q\sin\theta$, equation (1) becomes
+
+<Equation id="eqn:cyclohexane-pucker-sphere-4" number="4" caption="Heights along the φ = 90° meridian, and the two colatitudes at which four or five ring atoms of a regular hexagonal projection become coplanar." latex="(z_1, \dots, z_6) = (a,\; -a-b,\; a+b,\; -a,\; a-b,\; -a+b), \qquad \tan\theta_{\text{half-chair}} = \sqrt{\tfrac{3}{2}}, \qquad \tan\theta_{\text{envelope}} = \sqrt{2}">
+
+$$
+(z_1, \dots, z_6) = (a,\; -a-b,\; a+b,\; -a,\; a-b,\; -a+b), \qquad \tan\theta_{\text{half-chair}} = \sqrt{\tfrac{3}{2}}, \qquad \tan\theta_{\text{envelope}} = \sqrt{2}
+$$
+
+</Equation>
+
+Carbons 4, 5, 6 and 1 form half of the hexagon. Carbons 1 and 4 are opposite each other at heights $\pm a$, and carbons 5 and 6 also have equal and opposite heights. A plane through all four therefore contains the centre, and the height on it grows in proportion to distance along the 1-4 diagonal: $a$ at carbon 1, and $a/2$ at carbon 6, which projects halfway out. Equation (4) has $z_6 = -a + b$, so coplanarity needs $b = \tfrac32 a$, which is $\tan\theta = \sqrt{3/2}$ and $\theta = 50.8°$.
+
+On the $Q = 0.625$ Å sphere the heights are $+0.161$, $-0.403$, $+0.403$, $-0.161$, $-0.081$ and $+0.081$ Å. Four atoms share a plane while carbons 2 and 3 stand 0.40 Å below and above the mean plane: the half-chair, the shape the textbooks place at the top of the barrier. It is 28% of the way from pole to pole. The same argument on the meridian $\phi = 0°$ puts five atoms in a plane at $\tan\theta = \sqrt{2}$, $\theta = 54.7°$, the envelope.
+
+The flip continues down to the twist-boat at 90°, through a second half-chair at 129.2°, and on to the inverted chair at 180°. Follow the two bonds on carbon 1 in the Lab's skeleton. Both stay on their own face of the ring throughout, and only their tilt from the ring axis changes: 0.0° and 70.5° in the first chair, 16.6° and 58.7° at the half-chair, equal at the twist-boat, then 70.5° and 0.0°. Axial has become equatorial without any substituent crossing the ring, which is why a flip never converts a cis isomer into a trans one.
+
+<SpatialLab slug="cyclohexane-pucker-sphere" />
+
+The [standalone Lab](/lab/cyclohexane-pucker-sphere/) opens on the half-chair. Play the timeline to watch the path grow from the pole, or set $\theta$ to 180° and step through the stops.
+
+## The barrier sets a clock
+
+Geometry gives the route and experiment gives the heights. Anet and Bourn followed ring inversion in cyclohexane-$d_{11}$ by NMR line shapes and double resonance at low temperature, and found $\Delta H^\ddagger = 10.8$ kcal/mol (45.2 kJ/mol) and $\Delta S^\ddagger = 2.8$ cal/(mol K), or 11.7 J/(mol K), for leaving the chair. Squillacote and co-workers detected the twist-boat by low-temperature infrared spectroscopy and placed the chair 5.5 kcal/mol (23.0 kJ/mol) below it. Carey and Sundberg put the boat a further 1 to 2 kcal/mol up, 27 to 31 kJ/mol above the chair, as the transition state between twist-boats.
+
+<Equation id="eqn:cyclohexane-pucker-sphere-5" number="5" caption="The Eyring rate constant with a transmission coefficient of one, evaluated for leaving the cyclohexane chair at 298.15 K." latex="k = \frac{k_B T}{h}\, e^{\Delta S^\ddagger / R}\, e^{-\Delta H^\ddagger / RT} = (6.21 \times 10^{12}\ \text{s}^{-1})(4.09)(1.21 \times 10^{-8}) = 3.1 \times 10^{5}\ \text{s}^{-1}">
+
+$$
+k = \frac{k_B T}{h}\, e^{\Delta S^\ddagger / R}\, e^{-\Delta H^\ddagger / RT} = (6.21 \times 10^{12}\ \text{s}^{-1})(4.09)(1.21 \times 10^{-8}) = 3.1 \times 10^{5}\ \text{s}^{-1}
+$$
+
+</Equation>
+
+A ring that reaches the twist-boat valley is as likely to return as to go on, so the chair-to-chair rate is half of this, $1.5 \times 10^5$ s⁻¹. Dropping the entropy term would give $7.5 \times 10^4$ s⁻¹, a factor of 4.09 too slow. At −117 °C the same equation gives 0.010 s⁻¹, one departure every 98 seconds, slow enough for the spectrum to show axial and equatorial protons apart, and at −24 °C it gives $7.1 \times 10^3$ s⁻¹. The 298 K figure is an extrapolation above the cold range where such rates can be measured. Carey and Sundberg quote $10^4$ to $10^5$ s⁻¹ at 27 °C, and the extrapolated chair-to-chair rate there, $1.8 \times 10^5$ s⁻¹, sits just above that band. The valley is thinly populated: the Boltzmann factor for 23.0 kJ/mol at 298 K is $9.3 \times 10^{-5}$.
+
+![Linked plate. Top, literature energies against colatitude θ along a flip: chair 0 at 0° and 180°, half-chair 45.2 kJ/mol at 50.8° and 129.2°, twist-boat 23.0 kJ/mol at 90°, boats 27 to 31 kJ/mol, joined by a dashed guide curve, with a rose line at the half-chair and an Eyring rate of 3.1 × 10⁵ per second at 298 K. Bottom, bars for the six heights of the half-chair, +0.161, −0.403, +0.403, −0.161, −0.081 and +0.081 Å, against the chair's ±0.255 Å.](./flip-energies-and-heights.svg)
+
+## What the model leaves out
+
+The Lab computes shapes and nothing else. Its energies are literature values attached to named points, and the dashed curve in the plate only joins them. The twist-boat figure is quoted by its source as an energy difference, the half-chair figure is an activation enthalpy, and the plate puts both on one axis. A real energy surface over the sphere would need a force field or electronic structure calculation at every point.
+
+The ring it draws keeps every bond at 1.53 Å and chooses, for each set of heights, the in-plane arrangement with the least squared deviation of the six C-C-C angles from tetrahedral. That rule reproduces the strain-free chair, boat and twist-boat exactly, but it ignores torsional strain and the contact between the two flagpole hydrogens of a boat, the terms that lift the boat above the twist-boat. The half-chair and envelope colatitudes are the Cremer-Pople definitions for a regular hexagonal projection. They are landmarks, not computed saddle points, and the true transition structure also has its own $Q$.
+
+The kinetics assume a transmission coefficient of one, no tunnelling, activation parameters that hold outside the measured range, and an even split at the twist-boat. They also read the measured parameters as those of the step out of the chair. If they describe the observed inversion itself, $3.1 \times 10^5$ s⁻¹ is already the chair-to-chair rate. Substituents and ring heteroatoms change all of the energies and make the two poles unequal.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/cyclohexane-pucker-sphere/)
+- D Cremer and J A Pople, "A General Definition of Ring Puckering Coordinates", *Journal of the American Chemical Society* 97, 1354 to 1358 (1975), [doi:10.1021/ja00839a011](https://doi.org/10.1021/ja00839a011): the mean plane, equations (1) and (2), the sucrose test case and the half-chair and envelope latitudes
+- F A L Anet and A J R Bourn, "Nuclear Magnetic Resonance Line-Shape and Double-Resonance Studies of Ring Inversion in Cyclohexane-d11", *Journal of the American Chemical Society* 89, 760 to 768 (1967), [doi:10.1021/ja00980a006](https://doi.org/10.1021/ja00980a006): the activation enthalpy and entropy used in equation (5)
+- M Squillacote, R S Sheridan, O L Chapman and F A L Anet, "Spectroscopic Detection of the Twist-Boat Conformation of Cyclohexane. Direct Measurement of the Free Energy Difference between the Chair and the Twist-Boat", *Journal of the American Chemical Society* 97, 3244 to 3246 (1975), [doi:10.1021/ja00844a068](https://doi.org/10.1021/ja00844a068): the chair to twist-boat energy difference
+- F A Carey and R J Sundberg, *Advanced Organic Chemistry, Part A: Structure and Mechanisms*, 5th edition (Springer, 2007), section 2.2.2: the electron-diffraction geometry, the boat energy and the quoted room-temperature rate
+- J D Dunitz and J Waser, "Geometric Constraints in Six- and Eight-Membered Rings", *Journal of the American Chemical Society* 94, 5645 to 5650 (1972), [doi:10.1021/ja00771a018](https://doi.org/10.1021/ja00771a018): what fixed bond lengths and angles allow a ring to do

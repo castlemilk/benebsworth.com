@@ -449,6 +449,570 @@ const STUDIES: Study[] = [
         expectPlateTitle: "writhe 0.000 and excess twist −6.000"
       }
     ]
+  },
+  {
+    slug: "dandelin-spheres",
+    defaultReadouts: [
+      "ellipse, e = 0.5774",
+      "PF₁ + PF₂ = 1.7321 (PF₁ 1.0591, PF₂ 0.6730)",
+      "0.5774 (PF₁ 1.0591, PD₁ 1.8344)"
+    ],
+    defaultPlateTitle: "the section is an ellipse of eccentricity 0.5774",
+    steps: [
+      {
+        kind: "preset",
+        button: "Hyperbola (β = 10°, α = 35°)",
+        expectReadouts: [
+          "hyperbola, e = 1.2022",
+          "|PF₁ − PF₂| = 1.8867 (PF₁ 3.4124, PF₂ 1.5257)"
+        ],
+        expectPlateTitle: "a hyperbola of eccentricity 1.2022"
+      },
+      {
+        kind: "stop",
+        button: "Near vertex",
+        expectReadouts: [
+          "|PF₁ − PF₂| = 1.8867 (PF₁ 0.1908, PF₂ 2.0775)",
+          "1.2022 (PF₁ 0.1908, PD₁ 0.1587)"
+        ]
+      }
+    ]
+  },
+  {
+    slug: "delaunay-paraboloid-lift",
+    defaultReadouts: [
+      "+0.2036 · outside the circle",
+      "−0.0926 with A = 0.2275, R = 0.5436",
+      "14.62° against 29.12° for Delaunay"
+    ],
+    defaultPlateTitle: "this set has 380 triangulations",
+    steps: [
+      {
+        kind: "preset",
+        button: "Probe inside the circle",
+        expectReadouts: [
+          "−0.2304 · inside the circle",
+          "+0.1048 with A = 0.2275"
+        ],
+        expectPlateTitle: "The query point is inside the watched circle with height −0.2304"
+      },
+      {
+        kind: "stop",
+        button: "Lower hull",
+        expectReadouts: [
+          "−0.0667 · inside the circle",
+          "0.6212 · flip 6 of 6, 100% folded"
+        ],
+        expectPlateTitle: "Flip 6 of 6 is 100% folded"
+      }
+    ]
+  },
+  {
+    slug: "stokes-surface-independence",
+    defaultReadouts: [
+      "3.1416 | 3.1416 ωa² (closed pair 0.0000)",
+      "0.368 | 1.000 ω",
+      "0.7745 | 1.5708 ωa² (24.7% | 50.0% of Γ)"
+    ],
+    defaultPlateTitle: "Inside the ring at θ = 45° the surface patch holds 0.7745 ωa² (24.7% of Γ)",
+    steps: [
+      {
+        kind: "preset",
+        button: "Tilted loop, bowl below",
+        expectReadouts: [
+          "2.8934 ωa² (three integrals agree to ≤1e−12)",
+          "2.3285 | 1.4032 ωa² (80.5% | 48.5% of Γ)"
+        ],
+        expectPlateTitle: "loop tilt 30°, the circulation is Γ = 2.8934 ωa²"
+      },
+      {
+        kind: "stop",
+        button: "Near the rim (θ = 72°)",
+        expectReadouts: [
+          "3.2529 | 2.6020 ωa² (112.4% | 89.9% of Γ)",
+          "1.762 | 0.866 ω"
+        ],
+        expectPlateTitle: "the surface patch holds 3.2529 ωa² (112.4% of Γ)"
+      }
+    ]
+  },
+  {
+    slug: "bessel-drum-modes",
+    defaultReadouts: [
+      "j₁₁ = 3.8317, 1 nodal diameter",
+      "1.5933, 393.5 cents below 2",
+      "drum 1.593 (phase 213.6°), string 2.000 (phase 0.0°)"
+    ],
+    defaultPlateTitle: "Mode (1, 1) of an ideal drumhead has 1 nodal diameter and 0 inner nodal circles",
+    steps: [
+      {
+        kind: "preset",
+        button: "(0, 2) one inner circle",
+        expectReadouts: [
+          "f₀₂/f₀₁ = 2.2954, 238.5 cents above 2",
+          "drum 2.295 (phase 106.4°)"
+        ],
+        expectPlateTitle: "Mode (0, 2) of an ideal drumhead has 0 nodal diameters and 1 inner nodal circle"
+      },
+      {
+        kind: "stop",
+        button: "After 3 periods",
+        expectReadouts: [
+          "t = 3.00 T₀₁: drum 6.886 (phase 319.1°)",
+          "string 6.000 (phase 0.0°)"
+        ],
+        expectPlateTitle: "After 3.00 fundamental periods it has completed 6.886 cycles"
+      }
+    ]
+  },
+  {
+    slug: "relativistic-aberration",
+    defaultReadouts: [
+      "25.84° half-angle, 5.00% of the sky, 72 of 144 stars",
+      "4.359 ahead, 0.229 astern",
+      "γ = 2.294"
+    ],
+    defaultPlateTitle: "cone of half-angle 25.84°, 5.00% of the sky",
+    steps: [
+      {
+        kind: "preset",
+        button: "Star from astern (β = 0.99)",
+        expectReadouts: [
+          "8.11° half-angle, 0.50% of the sky",
+          "150° → 29.64°"
+        ],
+        expectPlateTitle: "cone of half-angle 8.11°, 0.50% of the sky"
+      },
+      {
+        kind: "stop",
+        button: "Half the rapidity",
+        expectReadouts: [
+          "β = 0.868, γ = 2.011",
+          "29.82° half-angle, 6.62% of the sky"
+        ],
+        expectPlateTitle: "cone of half-angle 29.82°, 6.62% of the sky"
+      }
+    ]
+  },
+  {
+    slug: "arago-spot",
+    defaultReadouts: [
+      "2.000 (first zone radius √(λb) = 0.707 mm)",
+      "1.000 behind the disc, 0.000 behind the matching hole",
+      "dark ring at 189 µm (0.383 λb/a gives 191 µm)"
+    ],
+    defaultPlateTitle: "the Fresnel number is N = 2.000: the on-axis intensity is 1.000 I₀ behind the disc",
+    steps: [
+      {
+        kind: "preset",
+        button: "Hole at N = 1 (four times brighter)",
+        expectReadouts: [
+          "4.000 behind the hole, 1.000 behind the matching disc",
+          "dark ring at 573 µm, 0.710 I₀"
+        ],
+        expectPlateTitle: "With a hole of radius 1.00 mm, a screen 1.58 m behind it"
+      },
+      {
+        kind: "stop",
+        button: "1.5 radii out",
+        expectReadouts: [
+          "r = 1.50 mm (1.50 a), I/I₀ = 0.035, in geometric shadow"
+        ]
+      }
+    ]
+  },
+  {
+    slug: "skin-effect-conductor",
+    defaultReadouts: [
+      "δ = 9.35 mm · a/δ = 3.21",
+      "R_ac/R_dc = 1.877 · R_ac = 11.45 µΩ/m",
+      "axis −0.199 · mean +0.313"
+    ],
+    defaultPlateTitle: "AC resistance 1.877 times the DC value",
+    steps: [
+      {
+        kind: "preset",
+        button: "Same wire at 1 MHz",
+        expectReadouts: [
+          "R_ac/R_dc = 6.991 · R_ac = 48.43 mΩ/m",
+          "lags 748.8°"
+        ]
+      },
+      {
+        kind: "stop",
+        button: "Surface current zero (ωt = 90°)",
+        expectReadouts: [
+          "ωt = 90° · surface +0.000",
+          "mean +0.071"
+        ]
+      }
+    ]
+  },
+  {
+    slug: "symmetrical-components",
+    defaultReadouts: [
+      "|I_a| = 6.00 pu, all returning through earth",
+      "1.20 × three-phase",
+      "a +2.00 +2.00 +2.00 = +6.00"
+    ],
+    defaultPlateTitle: "The fault current is 6.00 pu against 5.00 pu",
+    steps: [
+      {
+        kind: "preset",
+        button: "Line-to-ground on a line (healthy phases 1.249 pu)",
+        expectReadouts: [
+          "|I_a| = 3.00 pu, all returning through earth",
+          "b 1.249 · c 1.249 pu"
+        ],
+        expectPlateTitle: "phase magnitudes of 0.000, 1.249 and 1.249 pu"
+      },
+      {
+        kind: "stop",
+        button: "One full cycle (ωt = 360°, 20 ms)",
+        expectReadouts: [
+          "ωt = 360° · a +0.800 −0.200 −0.600 = 0.000",
+          "b −0.400 +0.100 −0.600 = −0.900"
+        ],
+        expectPlateTitle: "Drawn at ωt = 360°"
+      }
+    ]
+  },
+  {
+    slug: "hertzian-dipole-detachment",
+    defaultReadouts: [
+      "ωt = 66.6° · kr = 0.853 (r = 0.136 λ) · |Ψ| = 0.812",
+      "|E_θ/H_φ| = 266.4 Ω",
+      "R_r = 789.0 (dl/λ)² Ω"
+    ],
+    defaultPlateTitle: "Hertzian dipole at ωt = 66.6° with p/p₀ = +0.397",
+    steps: [
+      {
+        kind: "preset",
+        button: "Deep near field (kr = 0.3)",
+        expectReadouts: [
+          "kr = 0.30 (r = 0.048 λ) · 11.1 : 3.33 : 1",
+          "|E_θ/H_φ| = 1152.5 Ω"
+        ],
+        expectPlateTitle: "At the observation radius kr = 0.30 (r = 0.048 λ)"
+      },
+      {
+        kind: "stop",
+        button: "Last line lets go (ωt = 90°)",
+        expectReadouts: [
+          "ωt = 90.0° · none, next forms at 225.8° at kr = 1.414",
+          "reactive/radiated = 37.0"
+        ],
+        expectPlateTitle: "Hertzian dipole at ωt = 90.0°"
+      }
+    ]
+  },
+  {
+    slug: "cyclohexane-pucker-sphere",
+    defaultReadouts: [
+      "θ = 50.8° · φ = 90° · Q = 0.625 Å",
+      "half-chair, C2 down and C3 up · 45.2 kJ/mol",
+      "amber 16.6°, teal 58.7°"
+    ],
+    defaultPlateTitle: "the ring is the half-chair, C2 down and C3 up",
+    steps: [
+      {
+        kind: "preset",
+        button: "Twist-boat at Q = 0.838 Å",
+        expectReadouts: [
+          "twist-boat, axis through C1 and C4 · 23.0 kJ/mol",
+          "amber 39.7°, teal 39.7°"
+        ],
+        expectPlateTitle: "the ring is the twist-boat, axis through C1 and C4"
+      },
+      {
+        kind: "stop",
+        button: "Halfway down",
+        expectReadouts: [
+          "θ = 45° · φ = 90° · Q = 0.838 Å",
+          "5.8° of arc from the half-chair"
+        ]
+      }
+    ]
+  },
+  {
+    slug: "madelung-sum",
+    defaultReadouts: [
+      "1.7518 · Evjen cube 2 of 2, half-width 2 r₀",
+      "M = 1.747565 · error +0.0042 (+0.24%)",
+      "124 neighbours: 26 whole, 54 half, 36 quarter, 8 eighth"
+    ],
+    defaultPlateTitle: "cubes, Evjen fractions, cube 2 of 2: partial sum 1.7518",
+    steps: [
+      {
+        kind: "preset",
+        button: "Whole-ion spheres to 3 r₀",
+        expectReadouts: [
+          "5.8260 · shell 8 of 8 at 3.000 r₀",
+          "Q = −13 e · 122 whole neighbours · Q/R = −4.3333"
+        ],
+        expectPlateTitle: "spheres, whole ions, shell 8 of 8 at 3.000 r₀: partial sum 5.8260"
+      },
+      {
+        kind: "stop",
+        button: "Halfway",
+        expectReadouts: [
+          "−0.8665 · shell 4 of 8 at 2.000 r₀",
+          "426.9 kJ/mol from this sum"
+        ],
+        expectPlateTitle: "shell 4 of 8 at 2.000 r₀: partial sum −0.8665"
+      }
+    ]
+  },
+  {
+    slug: "cochlear-tonotopy",
+    defaultReadouts: [
+      "place 25.85 mm from the base (x = 0.2614 from the apex)",
+      "4.06 mm basal of tone 1",
+      "3.77 mm per octave · 80.9 Hz per mm"
+    ],
+    defaultPlateTitle: "A4 at 440.0 Hz has its place 25.85 mm from the base",
+    steps: [
+      {
+        kind: "preset",
+        button: "Lowest piano octave, unrolled (A0 to A1)",
+        expectReadouts: [
+          "place 34.67 mm from the base (x = 0.0094 from the apex)",
+          "1.07 mm basal of tone 1"
+        ],
+        expectPlateTitle: "A0 at 27.5 Hz has its place 34.67 mm from the base"
+      },
+      {
+        kind: "stop",
+        button: "Half period",
+        expectReadouts: [
+          "Passive wave of tone 1 at 0.50 of a period",
+          "crest 0.04 mm short of the place · 0.45 mm wide at half height"
+        ]
+      }
+    ]
+  },
+  {
+    slug: "murray-branching",
+    defaultReadouts: [
+      "0.794 and 0.794 r₀ · Σr³ = 1.000 r₀³ · area ×1.260",
+      "37.47° + 37.47° = 74.93°",
+      "+0.00 % (radii +0.00 %, junction +0.00 %)"
+    ],
+    defaultPlateTitle: "74.9° apart, where 74.9° is cheapest",
+    steps: [
+      {
+        kind: "preset",
+        button: "Area-preserving daughters (n = 2)",
+        expectReadouts: [
+          "shear ×1.414 and ×1.414",
+          "41.41° + 41.41° = 82.82°"
+        ]
+      },
+      {
+        kind: "stop",
+        button: "Fronts at t = 1.00 r₀/U₀",
+        expectReadouts: [
+          "dye at t = 1.00 r₀/U₀",
+          "+3.11 % (radii +3.11 %, junction +0.00 %)"
+        ]
+      }
+    ]
+  },
+  {
+    slug: "euler-pole-plates",
+    defaultReadouts: [
+      "45.7 mm/yr at δ = 33.3° (arm 3498 km)",
+      "36.0°N 120.6°W · S35.8°E",
+      "20.0 Myr · 14.97° · 914 km"
+    ],
+    defaultPlateTitle: "North America relative to Pacific, NUVEL-1A pole 48.7°N 78.2°W at 0.7486°/Myr",
+    steps: [
+      {
+        kind: "preset",
+        button: "East Pacific Rise (148.0 mm/yr)",
+        expectReadouts: [
+          "148.0 mm/yr at δ = 78.2° (arm 6236 km)",
+          "20.0 Myr · 27.20° · 2960 km"
+        ],
+        expectPlateTitle: "Nazca relative to Pacific, NUVEL-1A pole 55.6°N 90.1°W at 1.3599°/Myr"
+      },
+      {
+        kind: "stop",
+        button: "30 Myr on",
+        expectReadouts: [
+          "30.0 Myr · 40.80° · 4441 km",
+          "55.6°N 90.1°W · 1.3599°/Myr"
+        ]
+      }
+    ]
+  },
+  {
+    slug: "sun-synchronous-j2",
+    defaultReadouts: [
+      "+0.9853°/day vs +0.9856°/day",
+      "98.603°",
+      "13:30 on day 46 · −0.5 min/yr"
+    ],
+    defaultPlateTitle: "the node moves +0.9853°/day against the mean Sun",
+    steps: [
+      {
+        kind: "preset",
+        button: "Space station (51.6°)",
+        expectReadouts: [
+          "−4.9510°/day vs +0.9856°/day",
+          "19:26 on day 46 · −23.75 min/day"
+        ]
+      },
+      {
+        kind: "stop",
+        button: "Day 91",
+        expectReadouts: [
+          "01:22 on day 91 · −23.75 min/day",
+          "97.103°"
+        ]
+      }
+    ]
+  },
+  {
+    slug: "relu-folding-regions",
+    defaultReadouts: [
+      "176 = 16 copies × 11",
+      "79 (12 units)",
+      "16 at x₂ = −0.38 (one layer ≤ 13)"
+    ],
+    defaultPlateTitle: "176 linear regions in the window from 176 activation cells",
+    steps: [
+      {
+        kind: "preset",
+        button: "Seeded 3 × 4 (40 regions)",
+        expectReadouts: [
+          "40 from 40 activation cells",
+          "9 at x₂ = −0.38 (one layer ≤ 13)"
+        ],
+        expectPlateTitle: "(seeded draw): 40 linear regions in the window"
+      },
+      {
+        kind: "stop",
+        button: "Near edge x₂ = −0.96",
+        expectReadouts: [
+          "7 at x₂ = −0.96 (one layer ≤ 13)",
+          "40 from 40 activation cells"
+        ],
+        expectPlateTitle: "Along the cut x₂ = −0.96 the output has 7 affine pieces"
+      }
+    ]
+  },
+  {
+    slug: "momentum-ravine",
+    defaultReadouts: [
+      "0.9802/step · distance 0.549",
+      "691 vs 86 (rate alone: 69)",
+      "3.306 of 3.339"
+    ],
+    defaultPlateTitle: "condition number κ = 100, after 30 iterations",
+    steps: [
+      {
+        kind: "preset",
+        button: "Too much momentum (β = 0.95)",
+        expectReadouts: [
+          "0.9749/step · distance 0.323",
+          "691 vs 537 (rate alone: 544)"
+        ],
+        expectPlateTitle: "spectral radius 0.9749"
+      },
+      {
+        kind: "stop",
+        button: "Transient peak (k = 4)",
+        expectReadouts: [
+          "0.9749/step · distance 0.710 · loss 0.903 (k = 4)",
+          "0.9802/step · distance 0.923 · loss 0.852 (k = 4)"
+        ],
+        expectPlateTitle: "after 4 iterations"
+      }
+    ]
+  },
+  {
+    slug: "high-dimensional-sphere",
+    defaultReadouts: [
+      "|x| ≤ 0.1646 = 1.646/√d",
+      "129 of 150 (exact share 90%)",
+      "10.0% ≤ 51.6%"
+    ],
+    defaultPlateTitle: "Unit sphere in d = 100 dimensions. The band |x| ≤ 0.1646 (1.646/√d) about any equator holds 90% of the area",
+    steps: [
+      {
+        kind: "preset",
+        button: "Archimedes (d = 3)",
+        expectReadouts: [
+          "|x| ≤ 0.9000 = 1.559/√d",
+          "140 of 150"
+        ]
+      },
+      {
+        kind: "stop",
+        button: "Equator of x₂",
+        expectReadouts: [
+          "135 of 150",
+          "|x| ≤ 0.9000"
+        ]
+      }
+    ]
+  },
+  {
+    slug: "cosmic-horizons-light-cone",
+    defaultReadouts: [
+      "13.80 Gyr · 14.51 Gly",
+      "47.01 Gly · 16.68 Gly",
+      "5.85 Gly at z = 1.59 · z = 1.48"
+    ],
+    defaultPlateTitle: "past light cone reaches its widest radius, 5.85 Gly, at z = 1.59",
+    steps: [
+      {
+        kind: "preset",
+        button: "Einstein-de Sitter: no event horizon",
+        expectReadouts: [
+          "29.01 Gly · none (Λ = 0)",
+          "4.30 Gly at z = 1.25 · z = 3.00"
+        ],
+        expectPlateTitle: "particle horizon 29.01 Gly and no event horizon"
+      },
+      {
+        kind: "stop",
+        button: "Today",
+        expectReadouts: [
+          "9.67 Gyr · 14.51 Gly",
+          "0.00 Gly · 14.51 Gly · light approaches at 1.00 c"
+        ]
+      }
+    ]
+  },
+  {
+    slug: "schwarzschild-isco",
+    defaultReadouts: [
+      "3.450 M · 0.9445",
+      "none: the barrier is gone",
+      "plunge · horizon after 1.51 turns, τ = 99.4 M",
+      "r = 3.75 M after 1.21 turns"
+    ],
+    defaultPlateTitle: "Schwarzschild radial potential for L = 3.450 M",
+    steps: [
+      {
+        kind: "preset",
+        button: "Zoom-whirl",
+        expectReadouts: [
+          "4.56 M unstable · 8.76 M stable",
+          "bound 4.64 to 16.20 M · advance 833.6°"
+        ]
+      },
+      {
+        kind: "stop",
+        button: "Quarter (25%)",
+        expectReadouts: [
+          "Particle at τ = 176.6 M",
+          "r = 4.64 M after 1.66 turns"
+        ]
+      }
+    ]
   }
 ]
 

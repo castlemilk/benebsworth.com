@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Recession speed is a rate, not a velocity": {
+      "proseOnly": "Equation 1 defines proper distance, recession speed and the Hubble radius algebraically; the Hubble sphere is first drawn, against the light cone, in the entry scene of the next section."
+    },
+    "How light gains ground on receding space": {
+      "figure": "./teardrop-light-cone-entry.webp",
+      "teaches": "See the past light cone as a teardrop in proper distance, find the 5.85 Gly ring at 4.06 Gyr where the Hubble sphere cuts it, and trace the light of the z = 3 galaxy outwards to that ring and then in to us.",
+      "source": "Equation 2 rendered from the horizon model at Ω_m = 0.315, H₀ = 67.4 km/s/Mpc, z = 3, slice at the widest ring (after Davis & Lineweaver 2004, Figure 1, top panel)."
+    },
+    "Three surfaces, three questions": {
+      "figure": "./comoving-horizons-section.webp",
+      "teaches": "Compare the four surfaces in comoving distance: the cone opening to the 47.01 Gly particle horizon, the Hubble sphere as a spindle that peaks at 7.69 Gyr, and the event and particle horizons trading radius as one closes and the other opens.",
+      "source": "Equation 3 rendered from the horizon model in comoving coordinates, front view, same parameters (after Davis & Lineweaver 2004, Figure 1, middle panel)."
+    },
+    "Reading speed off redshift": {
+      "figure": "./horizon-section-velocity-plate.svg",
+      "teaches": "Read redshift marks off the cone in section, then find where recession speed today and at emission each cross c, at z = 1.48 and z = 1.59, and where the z = 3 galaxy sits on both curves.",
+      "source": "Equations 1 and 4 plotted by the linked plate at Ω_m = 0.315, H₀ = 67.4 km/s/Mpc, z = 3; radiation neglected."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the omitted radiation and its 2% effect on the particle horizon, peculiar velocities, the dependence of the event horizon on a constant dark energy, the H₀ rescaling, and the unequal axis scales."
+    },
+    "Reading further": {
+      "proseOnly": "Lists the standalone Lab link and the primary sources."
+    }
+  }
+}

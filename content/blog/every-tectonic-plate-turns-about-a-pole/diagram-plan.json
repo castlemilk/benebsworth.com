@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "A rigid cap can only turn": {
+      "figure": "./san-andreas-small-circle.webp",
+      "teaches": "See the Euler axis, the small circles about the pole and the lever arm R sin δ = 3498 km that sets 45.7 mm/yr at the San Andreas probe, with velocity arrows growing as sin δ away from the pole.",
+      "source": "Equations 1 to 3 rendered from the Lab model with the NUVEL-1A North America to Pacific angular velocity (DeMets, Gordon, Argus and Stein 1994), probe δ = 33.3°, fraction 2/3 (20 Myr)."
+    },
+    "One small circle from Haida Gwaii to the Gulf of California": {
+      "proseOnly": "Compares the model's San Andreas prediction with the published GPS and Wallace Creek rates; the three sites on one small circle are already marked in the previous figure and the Lab."
+    },
+    "A ridge whose rate nearly doubles": {
+      "figure": "./east-pacific-rise-opening.webp",
+      "teaches": "See new sea floor widen from the poles to the middle of the globe after a 40.80° turn, cut into steps by transform faults that follow horizontal small circles, with the probe's 4,441 km track at δ = 78.2°.",
+      "source": "Equation 2 rendered from the Lab model with the NUVEL-1A Nazca to Pacific angular velocity, probe δ = 78.2°, fraction 1 (30 Myr), front camera."
+    },
+    "Three plates and a triangle that must close": {
+      "figure": "./atlantic-sine-law-closure.svg",
+      "teaches": "Read the sine curve through the Gakkel Ridge (12.1), Iceland (18.3) and 40°N (23.1 mm/yr) sites against the measured 22.9 ± 0.1, and the Azores velocity triangle of 23.2, 19.4 and 4.7 mm/yr summing to 0.0 mm/yr.",
+      "source": "Equations 2 and 4 rendered by the linked Lab plate from NUVEL-1A angular velocities; the measured rate is from DeMets, Gordon and Argus (2010)."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States scope limits: plate rigidity, the Juan de Fuca vector, Baja California, the spherical radius, the 30 Myr extrapolation and the schematic plate outline."
+    },
+    "Reading further": {
+      "proseOnly": "A list of primary sources and a link to the standalone Lab."
+    }
+  }
+}

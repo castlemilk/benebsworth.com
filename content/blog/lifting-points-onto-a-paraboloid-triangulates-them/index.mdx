@@ -1,0 +1,152 @@
+---
+title: "Lifting points onto a paraboloid triangulates them"
+date: "2026-12-18T00:00:00.000Z"
+description: "Lift nine points onto the bowl z = x² + y² and the underside of their convex hull is the Delaunay triangulation, the best of 380 by smallest angle."
+labels: mathematics,computational-geometry,delaunay-triangulation,convex-hulls
+draft: true
+release: false
+heroImage: /blog/lifting-points-onto-a-paraboloid-triangulates-them/hero.webp
+takeaways:
+  - "A circle through three points lifts to a flat cut of the paraboloid z = x² + y², and a fourth point's lift sits |q − u|² − R² above that plane: −0.2946 for the worked point, so it is inside."
+  - "The 4 × 4 InCircle determinant equals −2A·h. For an anticlockwise triangle of area 0.2275 it is +0.1341 when the lift is 0.2946 below the plane."
+  - "An illegal edge is a reflex crease, and flipping it removes InCircle/6 of volume from under the lifted surface: 0.0223 for the last of the 6 flips here."
+  - "Of the 380 triangulations of the nine sample points, the lower convex hull has the least volume (0.6212) and the largest smallest angle (29.12° against 23.88° for the runner-up)."
+---
+
+Take nine points in the plane and ask for the triangulation with the fattest triangles, the one whose smallest angle is as large as it can be. The nine points I use below can be triangulated in 380 ways, and the smallest angle runs from $0.78^\circ$ in the worst of them to $29.12^\circ$ in the best. You can pick out the $29.12^\circ$ one without measuring an angle. Lift each point $(x, y)$ straight up to the height $x^2 + y^2$, wrap the nine lifted points in their convex hull, and look at the hull from below. Its underside, flattened back onto the plane, is that triangulation.
+
+The same lift settles a smaller question. Is the point $(-0.35, -0.1)$ inside the circle through $(-0.8, 0.25)$, $(-0.8, -0.4)$ and $(-0.1, 0.4)$? Lifted, the three points span a plane, and the fourth lifted point sits $0.2946$ below it. Below the plane means inside the circle, and we never needed the centre or the radius.
+
+I'll assume you're comfortable with determinants, convex hulls and the equation of a circle. Coordinates are in any unit of length you like. A height $z = x^2 + y^2$ is then a length squared, and the determinants and volumes further down are lengths to the fourth power. Angles are in degrees. The points sit on a $0.05$ grid inside the unit disc and are in general position: no three on a line and no four on a circle.
+
+## A circle becomes a flat cut
+
+Write $p = (x, y)$ and lift it to $\hat p = (x, y, |p|^2)$, a point on the paraboloid $z = x^2 + y^2$. Now take a circle with centre $u$ and radius $R$. Expanding $|p - u|^2 = R^2$ gives $|p|^2 = 2\,u\cdot p - (|u|^2 - R^2)$. On the bowl the left side is the height $z$, so every lifted point of the circle obeys an equation that is linear in $x$, $y$ and $z$.
+
+<Equation id="eqn:delaunay-paraboloid-lift-1" number="1" caption="The lifting map, and the plane that carries the lift of the circle with centre u and radius R." latex="\hat p = (x,\; y,\; x^2 + y^2), \qquad |p - u|^2 = R^2 \;\Longleftrightarrow\; z = 2\,u\cdot p - \left(|u|^2 - R^2\right)">
+
+$$
+\hat p = (x,\; y,\; x^2 + y^2), \qquad |p - u|^2 = R^2 \;\Longleftrightarrow\; z = 2\,u\cdot p - \left(|u|^2 - R^2\right)
+$$
+
+</Equation>
+
+That is a plane. The circle lifts to the ellipse where a tilted plane slices the bowl.
+
+Where does some other lifted point $\hat q$ sit relative to the plane? Subtract the plane's height at $q$ from the bowl's height at $q$.
+
+<Equation id="eqn:delaunay-paraboloid-lift-2" number="2" caption="The height of a lifted point above the cutting plane is the power of the point with respect to the circle." latex="h(q) = |q|^2 - \left[\,2\,u\cdot q - \left(|u|^2 - R^2\right)\right] = |q - u|^2 - R^2">
+
+$$
+h(q) = |q|^2 - \left[\,2\,u\cdot q - \left(|u|^2 - R^2\right)\right] = |q - u|^2 - R^2
+$$
+
+</Equation>
+
+So the height of $\hat q$ above the cutting plane is negative inside the circle, zero on it and positive outside. For the three points in the opening, the centre is $u = (-51/140,\, -0.075) \approx (-0.3643, -0.075)$ and $R^2 = 0.2955$, so $R = 0.5436$. The plane is $z = -\tfrac{51}{70}x - 0.15\,y + \tfrac{11}{70}$. The fourth point lifts to $z = 0.1325$, the plane above it is at $0.4271$, and $h = -33/112 \approx -0.2946$.
+
+![Nine white points on a lower plane and their lifts on a bowl-shaped paraboloid. An amber circle through three points lifts to an amber ellipse where a tilted plane cuts the bowl. A rose point inside the circle hangs below that plane under a rose ridge, and a lime query point outside the circle sits above it.](./last-reflex-crease.webp)
+
+The amber circle and the amber ellipse are the same circle before and after lifting. The rose point is the fourth point, hanging below the amber plane. The lime point is a query at $q = (0.2, -0.5)$, outside the circle, and its lift rides $h = +0.2036$ above the plane.
+
+<Callout type="thinking">
+Some food for thought. Shrink the circle to a single point $u$ and the cutting plane becomes the tangent plane at $\hat u$, with $\hat q$ exactly $|q - u|^2$ above it. That is why the same bowl also draws Voronoi diagrams: the site nearest to $q$ is the one whose tangent plane is highest under $\hat q$.
+</Callout>
+
+## One determinant does the test
+
+We can skip $u$ and $R$ altogether. Stack the four lifted points into a $4 \times 4$ determinant, one row each, with a 1 in the last column.
+
+<Equation id="eqn:delaunay-paraboloid-lift-3" number="3" caption="The InCircle determinant. A is the signed area of abc, positive when a, b, c run anticlockwise." latex="\operatorname{InCircle}(a,b,c,q) = \begin{vmatrix} a_x & a_y & |a|^2 & 1 \\ b_x & b_y & |b|^2 & 1 \\ c_x & c_y & |c|^2 & 1 \\ q_x & q_y & |q|^2 & 1 \end{vmatrix} = -2A\,h(q)">
+
+$$
+\operatorname{InCircle}(a,b,c,q) = \begin{vmatrix} a_x & a_y & |a|^2 & 1 \\ b_x & b_y & |b|^2 & 1 \\ c_x & c_y & |c|^2 & 1 \\ q_x & q_y & |q|^2 & 1 \end{vmatrix} = -2A\,h(q)
+$$
+
+</Equation>
+
+The identity takes two observations. The determinant is six times the signed volume of the tetrahedron $\hat a \hat b \hat c \hat q$, so it vanishes exactly when $\hat q$ lies in the plane of the other three. And if we expand along the last row, the height of $\hat q$ appears once, multiplied by a cofactor that works out to $-2A$. A quantity that is linear in that height with slope $-2A$, and vanishes on the plane, has to be $-2A\,h$.
+
+So for an anticlockwise triangle the determinant is positive when $q$ is inside the circle, which is when $\hat q$ is below the plane. The determinant and the height share a sign only if you list the triangle clockwise. With the worked numbers, $A = 0.2275$ and $h = -0.2946$ give $+0.1341$, and the lime query point gives $-2 \times 0.2275 \times 0.2036 = -0.0926$.
+
+<Callout type="warning">
+Only the sign of this test matters. Near a cocircular configuration the true value is close to zero and floating-point rounding can return the wrong sign, which is why careful implementations use exact or adaptive arithmetic (Shewchuk, below). The Lab dodges the issue: on a $0.05$ grid the smallest non-zero determinant is $0.05^4 = 6.25 \times 10^{-6}$, about ten orders of magnitude above double-precision rounding.
+</Callout>
+
+## A bad edge is a ridge
+
+Take two triangles $abc$ and $abd$ of a triangulation that share the edge $ab$. Call $ab$ illegal if $d$ is inside the circle through $a$, $b$, $c$. The test is symmetric, because $c$ is then inside the circle through $a$, $b$, $d$. By equation (2), $\hat d$ is below the plane of the lifted triangle $\hat a \hat b \hat c$. The two lifted triangles meet along $\hat a \hat b$ in a ridge, and seen from below that ridge is a reflex crease.
+
+The four lifted points are the corners of a tetrahedron. Its two upper faces sit over the diagonal $ab$ and its two lower faces over the other diagonal $cd$. (An illegal edge always has a convex quadrilateral around it.) Flipping the edge swaps the upper pair for the lower pair. The lifted surface drops by exactly the tetrahedron, and equation (3) gives its volume.
+
+<Equation id="eqn:delaunay-paraboloid-lift-4" number="4" caption="Volume between a lifted triangulation and the plane z = 0, and the amount one flip of an illegal edge ab removes." latex="V = \sum_{T} \frac{A_T}{3}\left(z_a + z_b + z_c\right), \qquad \Delta V = -\tfrac{1}{6}\,\operatorname{InCircle}(a,b,c,d) < 0">
+
+$$
+V = \sum_{T} \frac{A_T}{3}\left(z_a + z_b + z_c\right), \qquad \Delta V = -\tfrac{1}{6}\,\operatorname{InCircle}(a,b,c,d) < 0
+$$
+
+</Equation>
+
+In the first still, the rose ridge stands at height $0.4954$ where the two diagonals cross, and the cyan diagonal passes under it at $0.2738$. The flip removes $0.1341/6 = 0.0223$ of volume and takes $V$ from $0.6435$ to $0.6212$.
+
+Keep flipping illegal edges. The volume falls at every flip and there are finitely many triangulations, so the process stops. An edge that has been flipped away can't come back, because its lifted segment is left hanging above a surface that only moves down. Nine points have 36 possible edges and a triangulation of this set keeps 18, so no run of flips can be longer than 18. The Lab's run takes 6.
+
+When the flipping stops, no crease is reflex. A piecewise-flat surface over a convex region that is convex across every crease is convex outright, and a convex surface through every lifted point is the underside of their convex hull. Its shadow is the triangulation in which no triangle's circle holds another point, which is Boris Delaunay's empty-circle condition from 1934. The flipping procedure goes back to Charles Lawson in the 1970s.
+
+![The same nine points after the last flip. A cyan diagonal has replaced the rose ridge, so the blue lifted surface is convex from below. The amber plane cuts a smaller ellipse, and the cyan vertex across the new edge sits above it.](./lower-hull-delaunay.webp)
+
+## Fold the last crease in the Lab
+
+The Lab opens one flip short of the hull, at **Last reflex crease**. The readouts put the lift of the lime query point $+0.2036$ above the cutting plane and InCircle at $-0.0926$, with $A = 0.2275$ and $R = 0.5436$. The surface holds $0.6435$ of volume against $0.6212$ for the lower hull, and the smallest angle is $14.62^\circ$ against $29.12^\circ$.
+
+<SpatialLab slug="delaunay-paraboloid-lift" />
+
+Drag **Query point x** and **Query point y** across the amber circle and the two signs flip at the same instant. **Probe inside the circle** puts $q$ at $(-0.55, 0.1)$, where the readouts are $-0.2304$ and $+0.1048$. Then click **Mid-fold** and **Lower hull** and watch the rose ridge fold down to the cyan diagonal while the volume runs $0.6435$, $0.6324$, $0.6212$. **Highest tent** rewinds to the triangulation with the most volume under it ($0.8867$, smallest angle $1.60^\circ$), six flips from the hull.
+
+**Nearly cocircular four** has three points on one circle and a fourth whose power is only $+0.0225$, so its last flip does almost nothing: InCircle is $0.0073$ and the volume moves from $0.9066$ to $0.9054$. **Convex ring: 132 triangulations** puts all eight points on the hull, where the count is the Catalan number $C_6 = 132$.
+
+## Every triangulation, ranked
+
+How many triangles does a triangulation of $n$ points have? Always the same number. Say $h$ of the points are on the hull. Count the sides of edges: every triangle uses 3 and the outside face uses $h$, and each edge has two sides, so $3T + h = 2E$. Euler's formula for a planar graph with $T + 1$ faces says $n - E + (T + 1) = 2$. Solve the pair.
+
+<Equation id="eqn:delaunay-paraboloid-lift-5" number="5" caption="Triangle and edge counts for any triangulation of n points in general position with h of them on the convex hull." latex="T = 2n - 2 - h, \qquad E = 3n - 3 - h">
+
+$$
+T = 2n - 2 - h, \qquad E = 3n - 3 - h
+$$
+
+</Equation>
+
+For our nine points with six on the hull that is 10 triangles and 18 edges, every time. For a set this small we can list them all. Starting at the hull and flipping every flippable edge reaches 380 triangulations. A second count that never flips (choose 12 non-crossing segments from the 30 that aren't hull edges) agrees.
+
+![A two-panel plate. Left: the nine points in plan, one flip short of Delaunay, with every circumcircle drawn and the illegal edge in rose. Right: 380 grey dots, one per triangulation, plotted by lifted volume and smallest angle, with the flip path ending at the Delaunay dot in the top left corner.](./every-triangulation-ranked.svg)
+
+The lower hull sits alone in the top left corner of the right panel. It has the least volume, $0.6212$ against $0.6346$ for the runner-up, because every lifted triangle lies inside the convex hull and so on or above its underside. It also has the largest smallest angle: $29.12^\circ$ against $23.88^\circ$ for the next best.
+
+The angle result isn't a quirk of this point set. Flipping an illegal edge always raises the smallest of the six angles in its quadrilateral, by an inscribed-angle argument. For the last flip here the numbers are $14.62^\circ$ before and $49.97^\circ$ after. So the smallest angle of the whole triangulation never falls along a run of flips, every triangulation can be flipped down to the hull, and nothing beats it. Lawson proposed this max-min angle criterion together with the flip, and Robin Sibson showed in 1978 that the triangulation satisfying it everywhere is Delaunay's.
+
+Nothing beats it, but something can tie. In the convex ring two of the 132 triangulations share the smallest angle $25.19^\circ$, and in the nearly cocircular set two of 162 share $25.32^\circ$. The sharper statement compares all the angles, sorted from the smallest up, and on that measure the hull wins outright in all three sets.
+
+The volume has a use of its own. Over one triangle, the gap between the flat facet and the bowl integrates to $A(\ell_1^2 + \ell_2^2 + \ell_3^2)/12$, where the $\ell$ are its side lengths. Summed, the hull leaves $0.1824$ of air above the paraboloid and the highest tent leaves $0.4479$. So the Delaunay triangulation is also the one whose piecewise-linear interpolant of $x^2 + y^2$ has the least error, and nothing in that argument depends on the dimension.
+
+## What the model leaves out
+
+General position is doing real work. If four points are exactly cocircular their lifts are coplanar, the hull has a four-sided facet, and both diagonals give a valid Delaunay triangulation. The nearly cocircular set approaches that case: its last flip moves the quadrilateral's smallest angle only from $42.01^\circ$ to $43.78^\circ$.
+
+Listing every triangulation only works for toy sets. A convex 20-gon already has $C_{18} = 477{,}638{,}700$ of them. Practical codes build the triangulation directly in $O(n \log n)$ time, and flips on their own can take on the order of $n^2$ steps. The Lab's flip order, deepest reflex crease first, is one choice among many.
+
+The max-min angle property belongs to the plane. Lifting to a paraboloid one dimension up still gives the Delaunay tetrahedralisation of points in space, but that no longer maximises the smallest angle, and nearly flat sliver tetrahedra can survive. Weighted points, where the lift becomes $|p|^2 - w$, are outside the model.
+
+The bowl and the heights are drawn to scale, but the plane of the points sits $0.34$ below the bowl's vertex so the flat picture and the lifted one don't overlap.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/delaunay-paraboloid-lift/)
+- Boris Delaunay, "Sur la sphère vide", *Izvestia Akademii Nauk SSSR, Otdelenie Matematicheskikh i Estestvennykh Nauk* 7 (1934): the empty-sphere condition.
+- Charles L. Lawson, "Software for C¹ surface interpolation", in *Mathematical Software III* (1977): the edge flip and the max-min angle criterion.
+- Robin Sibson, "Locally equiangular triangulations", *The Computer Journal* 21 (1978): the locally best triangulation is Delaunay's.
+- Herbert Edelsbrunner and Raimund Seidel, "Voronoi diagrams and arrangements", *Discrete & Computational Geometry* 1 (1986): the paraboloid lift, after Kevin Q. Brown's "Voronoi diagrams from convex hulls", *Information Processing Letters* 9 (1979), which lifted onto a sphere.
+- Leonidas J. Guibas and Jorge Stolfi, "Primitives for the manipulation of general subdivisions and the computation of Voronoi diagrams", *ACM Transactions on Graphics* 4 (1985): the InCircle determinant.
+- [Jonathan Richard Shewchuk, "Adaptive Precision Floating-Point Arithmetic and Fast Robust Geometric Predicates" (1997)](https://www.cs.cmu.edu/~quake/robust.html): getting the sign of that determinant right.
+- V. T. Rajan, "Optimality of the Delaunay triangulation in ℝᵈ", *Discrete & Computational Geometry* 12 (1994): optimality properties of Delaunay triangulations in higher dimensions.
+- Mark de Berg, Otfried Cheong, Marc van Kreveld and Mark Overmars, *Computational Geometry: Algorithms and Applications*, third edition (2008), chapter 9.

@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Slicing the wavefront into zones": {
+      "proseOnly": "Defines the Fresnel zones ρ_n = √(nλb) and the Fresnel number N = a²/(λb), works the entry numbers (λb = 0.500 mm², ρ₁ = 0.707 mm, ρ₂ = 1.000 mm, N = 2.000) and sums the zone contributions in equation 2. The zones are drawn in the two scene stills of the following sections."
+    },
+    "A hole swings between zero and four": {
+      "figure": "./hole-dark-centre-two-zones.webp",
+      "teaches": "See a 1 mm hole at N = 2.000 expose exactly one cyan and one rose Fresnel zone, which cancel on the axis (I/I₀ = 0.000) and push the light into a bright ring of 1.936 I₀ at 305 µm.",
+      "source": "Equations 2 and 3 and the quadrature of equation 5, rendered from the Arago spot Lab model in 3D perspective at a = 1 mm, b = 0.79 m, λ = 633 nm, hole, detector on the axis."
+    },
+    "The disc keeps what the hole throws away": {
+      "figure": "./disc-shadow-bright-centre.webp",
+      "teaches": "See the 24 rim wavelets of a 1 mm disc reach the centre of its shadow in step, raising a central spike in the intensity relief to the unobstructed level, I/I₀ = 1.000, inside an otherwise dark geometric shadow.",
+      "source": "Equation 4 and the quadrature of equation 5, rendered from the Arago spot Lab model in 3D perspective at the default entry frame (a = 1 mm, b = 0.79 m, λ = 633 nm, disc, detector on the axis)."
+    },
+    "How wide the spot is": {
+      "figure": "./radial-profile-and-axis-plate.svg",
+      "teaches": "Read the computed radial profile behind the disc against the J₀² estimate (first dark ring at 189 µm against 191 µm, 0.335 on the geometric edge from the closed form there, 1.236 at 1.5a) and the on-axis intensity against Fresnel number for the disc (flat at 1) and the hole (4 sin²(πN/2)).",
+      "source": "Equations 3, 4, 5 and 6 rendered from the linked Arago spot SVG plate at a = 1 mm, b = 0.79 m, λ = 633 nm, disc, detector on the axis."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the limits of the scalar paraxial plane-wave model: the dropped phase (π/4)N(a/b)², rim roughness on the scale of the zones beside the rim, about λb/(2a) = 250 µm, source size against the 0.24 mrad spot, and the point-source generalisation of N."
+    },
+    "Reading further": {
+      "proseOnly": "A list of the primary historical papers, two textbook treatments and two modern papers, plus the link to the standalone Lab."
+    }
+  }
+}

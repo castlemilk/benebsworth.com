@@ -1,0 +1,166 @@
+---
+title: "Any surface on the same loop catches the same curl"
+date: "2026-12-18T00:00:00.000Z"
+description: "Blow a flat disc into a hemisphere or a sock two radii deep and the curl flux through it stays at π, even while the flux density at its tip falls to 13.5%."
+labels: mathematics,vector-calculus,stokes-theorem,curl
+draft: true
+release: false
+heroImage: /blog/any-surface-on-the-same-loop-catches-the-same-curl/hero.webp
+takeaways:
+  - "For F = ½e^(−kz)(−y, x, 0) on a level loop of radius a, the curl flux through a flat disc, a hemisphere and a sock 2 radii deep is π ωa² each, the same as the circulation."
+  - "The flux density is anything but fixed: at the pole it falls from 1.000 ω on the disc to 0.368 ω on the hemisphere and 0.135 ω on the sock, and the walls carry the difference."
+  - "Two surfaces on one loop enclose a volume, and the divergence of a curl is 0, so the same 20 curl lines (5% of the flux each) cross both."
+  - "On a loop tilted 30° the circulation is π cos 30° I₀(0.5) = 2.8934 ωa², and a bowl hung below it collects 112.4% of that by θ = 72° before backward flux through its wall returns the surplus."
+---
+
+Take a wire loop of radius 1 and a field whose curl fades by a factor of $e$ for each radius of height. Stretch a flat disc across the loop and the curl flux through it is $\pi$. Now blow the disc out into a hemisphere. At the top of the dome the flux density has dropped to $0.368$ of what it was, and the dome has twice the disc's area, so there's no obvious reason for the total to survive. It is still $\pi$.
+
+Pull the dome into a sock two radii deep and the toe sees only $0.135$ of the original density. The total is still $\pi$, to better than one part in $10^{12}$.
+
+That is Stokes' theorem read as a statement about surfaces instead of loops: the circulation of a field around a closed loop equals the flux of its curl through any surface that spans the loop. "Any" is the word doing the work, and this post is about why it's allowed to be there.
+
+I'll assume multivariable calculus: line and surface integrals, curl, divergence and the divergence theorem. Lengths are in loop radii $a$. The field is measured in $\omega a$ and its curl in $\omega$, where $\omega$ is the curl on the plane $z = 0$, so circulation and curl flux both come out in $\omega a^2$. Loops run counter-clockwise seen from the tip of their normal, and surface normals follow the right-hand rule.
+
+## One field, one loop, three surfaces
+
+We need a field whose curl changes from place to place, otherwise the result is too easy to believe. Here is the one the Lab uses.
+
+<Equation id="eqn:stokes-surface-independence-1" number="1" caption="The field and its curl. The decay rate k is in units of 1/a, and k = 0 is a rigid rotation with uniform curl." latex="\mathbf{F} = \tfrac{1}{2}e^{-kz}\,(-y,\;x,\;0),\qquad \nabla\times\mathbf{F} = e^{-kz}\left(\tfrac{kx}{2},\;\tfrac{ky}{2},\;1\right),\qquad \nabla\cdot(\nabla\times\mathbf{F}) = e^{-kz}\left(\tfrac{k}{2}+\tfrac{k}{2}-k\right) = 0">
+
+$$
+\mathbf{F} = \tfrac{1}{2}e^{-kz}\,(-y,\;x,\;0),\qquad \nabla\times\mathbf{F} = e^{-kz}\left(\tfrac{kx}{2},\;\tfrac{ky}{2},\;1\right),\qquad \nabla\cdot(\nabla\times\mathbf{F}) = e^{-kz}\left(\tfrac{k}{2}+\tfrac{k}{2}-k\right) = 0
+$$
+
+</Equation>
+
+With $k = 0$ this is the velocity field of a rigid rotation, and its curl is the uniform vector $\hat{\mathbf{z}}$. Switch on $k$ and two things happen together. The vertical part of the curl dies away as $e^{-kz}$, and a horizontal part appears that points away from the axis. The second is forced by the first: the three terms of the divergence in equation (1) cancel exactly. That cancellation will turn out to be the whole story.
+
+The loop is the unit circle in the plane $z = 0$. For the surfaces we want a family that shares that rim and deforms continuously, so I've used half-spheroids of depth $h$.
+
+<Equation id="eqn:stokes-surface-independence-2" number="2" caption="Half-spheroids of depth h on the unit loop, for θ from 0 at the pole to 90° on the rim, with their oriented area element." latex="\mathbf{r}(\theta,\varphi) = (\sin\theta\cos\varphi,\;\sin\theta\sin\varphi,\;h\cos\theta),\qquad \mathbf{r}_\theta\times\mathbf{r}_\varphi = (h\sin^2\theta\cos\varphi,\;h\sin^2\theta\sin\varphi,\;\sin\theta\cos\theta)">
+
+$$
+\mathbf{r}(\theta,\varphi) = (\sin\theta\cos\varphi,\;\sin\theta\sin\varphi,\;h\cos\theta),\qquad \mathbf{r}_\theta\times\mathbf{r}_\varphi = (h\sin^2\theta\cos\varphi,\;h\sin^2\theta\sin\varphi,\;\sin\theta\cos\theta)
+$$
+
+</Equation>
+
+At $h = 0$ this is the flat disc, with radius $\rho = \sin\theta$. At $h = 1$ it is a hemisphere, and at $h = 2$ something you could fairly call a sock. Every member ends on the loop at $\theta = 90^\circ$, and the area element points along $+\hat{\mathbf{z}}$ at the pole for every $h$.
+
+The flat disc is the easy one. It sits at $z = 0$, where the vertical component of the curl is exactly 1, so the flux is the disc's area, $\pi$. The circulation is just as quick. On the loop the field is tangent with magnitude $\tfrac12$ and the loop is $2\pi$ long, so $\Gamma = \pi$. Neither number knows about $k$, because neither the disc nor the loop ever leaves the plane $z = 0$.
+
+![A hemisphere and a flat disc spanning the same white loop. Twenty amber curl lines rise through violet dots on the disc and leave through amber dots on the dome, fanning outward. A cyan ring marks θ = 45° on both surfaces, and lime arrows show the field on the loop.](./hemisphere-and-disc-threaded.webp)
+
+## The integral that refuses to change
+
+The hemisphere does leave the plane, so its flux integral has $k$ all through it. Dot the curl from equation (1) into the area element from equation (2). The integrand doesn't depend on $\varphi$, so that integral is a factor of $2\pi$, and the substitution $u = \cos\theta$ tidies the rest.
+
+<Equation id="eqn:stokes-surface-independence-3" number="3" caption="Curl flux through the half-spheroid of depth h. The integrand is an exact derivative, so h and k drop out together." latex="\begin{aligned}\Phi(h) &= 2\pi\int_0^{\pi/2} e^{-kh\cos\theta}\left(\cos\theta+\tfrac{kh}{2}\sin^2\theta\right)\sin\theta\,d\theta = 2\pi\int_0^1 e^{-khu}\left[u+\tfrac{kh}{2}(1-u^2)\right]du\\ &= 2\pi\left[-\tfrac{1}{2}(1-u^2)\,e^{-khu}\right]_0^1 = \pi\end{aligned}">
+
+$$
+\begin{aligned}
+\Phi(h) &= 2\pi\int_0^{\pi/2} e^{-kh\cos\theta}\left(\cos\theta+\tfrac{kh}{2}\sin^2\theta\right)\sin\theta\,d\theta = 2\pi\int_0^1 e^{-khu}\left[u+\tfrac{kh}{2}(1-u^2)\right]du\\
+&= 2\pi\left[-\tfrac{1}{2}(1-u^2)\,e^{-khu}\right]_0^1 = \pi
+\end{aligned}
+$$
+
+</Equation>
+
+The middle expression doesn't look like it's about to be $\pi$ for every depth and decay rate. But differentiate $-\tfrac12(1-u^2)e^{-khu}$ and you get the integrand back, so the integral is $\tfrac12$ whatever $kh$ is.
+
+What does change is where the flux crosses. The flux density $(\nabla\times\mathbf{F})\cdot\hat{\mathbf{n}}$ is $1.000\ \omega$ everywhere on the disc. On the hemisphere with $k = 1$ it is $e^{-1} = 0.368\ \omega$ at the pole and $0.500\ \omega$ on the rim, and it averages $0.500\ \omega$: half the disc's value over twice the area. On the sock it is $e^{-2} = 0.135\ \omega$ at the toe. The curl that no longer comes out through the top leaves sideways through the walls, carried by the horizontal component we were forced to add.
+
+<Callout type="thinking">
+Integrate only as far as latitude $\theta$ and you get the flux through the cap inside that ring, $Q_h(\theta) = \pi\sin^2\theta\,e^{-kh\cos\theta}$. By Stokes' theorem on the cap, that is also the circulation around the ring. At $\theta = 45^\circ$ the disc's cap already holds $1.5708\ \omega a^2$, half the total. The hemisphere's holds $0.7745$ ($24.7\%$) and the sock's $0.3819$ ($12.2\%$). All three arrive at $\pi$ together on the rim.
+</Callout>
+
+## Curl lines cannot end inside the gap
+
+An exact antiderivative is a nice trick, but it is a trick for spheroids. The real reason is geometric, and it works for any pair of surfaces.
+
+Put the disc $S_0$ and the dome $S_h$ on the loop at the same time. Together they form a closed surface around a volume $V$. Its outward normal agrees with the dome's orientation on top and opposes the disc's underneath, so the net outward curl flux is the dome's flux minus the disc's. The divergence theorem turns that into a volume integral.
+
+<Equation id="eqn:stokes-surface-independence-4" number="4" caption="Two surfaces on one loop close off a volume V, and the divergence of a curl vanishes inside it." latex="\Phi(S_h)-\Phi(S_0) = \oint_{\partial V}(\nabla\times\mathbf{F})\cdot d\mathbf{A} = \int_V \nabla\cdot(\nabla\times\mathbf{F})\,dV = 0">
+
+$$
+\Phi(S_h)-\Phi(S_0) = \oint_{\partial V}(\nabla\times\mathbf{F})\cdot d\mathbf{A} = \int_V \nabla\cdot(\nabla\times\mathbf{F})\,dV = 0
+$$
+
+</Equation>
+
+The divergence of a curl is zero for any twice-differentiable field, because the mixed partial derivatives cancel in pairs. So the last step used nothing special about our $\mathbf{F}$. Whatever curl flux enters the volume through one surface leaves through the other.
+
+The Lab draws this literally. Curl lines are the curves that follow $\nabla\times\mathbf{F}$. Our curl never vanishes, so no line stops, and zero divergence keeps the flux in a bundle of them constant. I've cut the disc into 20 cells that each carry $5\%$ of its flux and sent one line through each. With $k = 1$ the lines fan outward as they climb, by a factor of $e^{kz/2}$.
+
+Each line rides on a tube that no flux crosses, which gives a neat check. The three innermost lines cross the disc where $7.5\%$ of its flux lies inside them. They leave the hemisphere at $\theta = 25.5^\circ$, the latitude where the hemisphere has collected $7.5\%$ too.
+
+![A sock-shaped surface two radii deep on the same loop and disc. The same twenty amber curl lines cross the disc and spread out, most of them leaving through the side walls of the sock and only three through the cap above the cyan ring at θ = 45°.](./deep-sock-same-twenty-lines.webp)
+
+On the sock the same 20 lines come out. The cyan ring at $45^\circ$ encloses 10 piercings on the disc and only 3 on the sock.
+
+<PullQuote>
+The surface decides where the curl crosses. The loop decides how much.
+</PullQuote>
+
+## Stretch the surface yourself
+
+The Lab opens on **Hemisphere (h = 1)** at **Halfway (θ = 45°)**, with $k = 1$ and a level loop. The readouts give $\Gamma = 3.1416\ \omega a^2$, a curl flux of $3.1416$ through the surface and $3.1416$ through the flat disc, and $0.0000$ for the closed pair. The pole density reads $0.368\ \omega$ against $1.000\ \omega$, and the patches inside the ring hold $0.7745$ and $1.5708\ \omega a^2$.
+
+<SpatialLab slug="stokes-surface-independence" />
+
+Drag **Bulge depth h** slowly from $0$ to $2$. The amber lines keep to the same curves, since they belong to the field and not to the surface. The blue surface slides along them, the piercings spread, and the pole density falls through $0.368\ \omega$ to $0.135\ \omega$ at **Deep sock (h = 2)**. Then try **Curl decay rate k**: on a level loop $\Gamma$ stays at $3.1416$ for every $k$, and at $k = 0$ the lines stand up straight.
+
+Click **Near the rim (θ = 72°)** on the hemisphere and the patch holds $2.0862\ \omega a^2$ ($66.4\%$) against $2.8416$ ($90.5\%$) on the disc.
+
+## Tilt the loop and hang a bowl below it
+
+A level loop hides part of the story, because it never samples the decay. Tilt the loop by $\tau$ about the $y$ axis and half of it dips to where the field is stronger, while the other half climbs to where it is weaker. The circulation picks up a modified Bessel function.
+
+<Equation id="eqn:stokes-surface-independence-5" number="5" caption="Circulation around the unit loop tilted by τ about the y axis. I₀ is the modified Bessel function of the first kind of order zero." latex="\Gamma(\tau) = \tfrac{1}{2}\cos\tau\int_0^{2\pi} e^{\,k\sin\tau\cos\varphi}\,d\varphi = \pi\cos\tau\;I_0(k\sin\tau)">
+
+$$
+\Gamma(\tau) = \tfrac{1}{2}\cos\tau\int_0^{2\pi} e^{\,k\sin\tau\cos\varphi}\,d\varphi = \pi\cos\tau\;I_0(k\sin\tau)
+$$
+
+</Equation>
+
+The factor $\cos\tau$ comes from the loop's projected area. The factor $I_0 \ge 1$ says the low half gains more than the high half loses. At $\tau = 30^\circ$ and $k = 1$ they give $\pi \times 0.8660 \times 1.0635 = 2.8934\ \omega a^2$. The surface integrand now depends on $\varphi$ and its antiderivative needs Bessel functions, so the Lab integrates numerically, with 32-point Gauss-Legendre quadrature in $\theta$ and a 64-point sum around $\varphi$. Across every depth, decay rate and tilt the controls allow, the surface flux, the disc flux and equation (5) agree to better than $10^{-12}\ \omega a^2$.
+
+Now choose **Tilted loop, bowl below**, which sets $\tau = 30^\circ$ and $h = -1$. The bowl's pole dips into stronger curl, where the density is $1.762\ \omega$ against $0.866\ \omega$ at the centre of the tilted disc. Its patches run ahead of the disc's. By $\theta = 72^\circ$ the bowl has collected $3.2529\ \omega a^2$, which is $112.4\%$ of $\Gamma$.
+
+![Linked plate for the tilted bowl at θ = 72°. Top: flux per radian of θ, where the bowl's solid curve rises above the disc's dashed curve, crosses zero near 72° and falls to −2.10 at the rim. Bottom: the bowl's running flux climbs past the dashed Γ line to 3.253 and returns to 2.8934 at 90°.](./bowl-flux-overshoots-and-returns.svg)
+
+A surface can't keep more than the loop allows, so the remaining wall has to hand $12.4\%$ back. The flux per radian turns negative just past $72^\circ$ and reaches $-2.10\ \omega a^2$ per radian at the rim. In the Lab those are the rose lines. They come in through the bottom of the bowl and go out through its wall without ever crossing the disc, so each one counts $+1$ and then $-1$.
+
+<Callout type="info">
+Sign conventions. Positive flux means the curl crosses along the oriented normal, which is $+\hat{\mathbf{n}}$ at the pole of every surface, bowls included. On a bowl that normal points inwards, so a curl line leaving through the wall crosses against it. The Lab marks those crossings with rose dots and forward ones with amber dots.
+</Callout>
+
+## The same test in electromagnetism
+
+Some food for thought. Physics uses surface independence as a consistency test on its own laws. Faraday's law sets the electromotive force around a circuit equal to minus the rate of change of the magnetic flux through it, and nobody says through which surface. That is legitimate only because $\nabla\cdot\mathbf{B} = 0$.
+
+Ampère's law in its original form ties the circulation of $\mathbf{B}$ to the current through a spanning surface, which is fine while $\nabla\cdot\mathbf{J} = 0$. Charge a capacitor, though, and a flat surface cut by the wire catches the current $I$ while a sock that passes between the plates catches none. Maxwell's displacement current is the term that makes the total divergence-free again.
+
+## What the model leaves out
+
+The Lab draws one field and one family of surfaces. Equation (4) covers far more, and the model tests include a lumpy three-lobed surface that lands on the same flux, but you can't drag that one around.
+
+The numbers come from quadrature, not from the mesh on screen. Summing the curl over the triangles of the hemisphere's drawn 12 by 24 mesh, one sample each, gives $3.1044$, which is $1.19\%$ low. Halving the mesh spacing brings that to $0.30\%$.
+
+Three hypotheses are doing quiet work. The field has to be smooth throughout the volume between the two surfaces. A field such as $(-y, x, 0)/(x^2+y^2)$ has zero curl away from the axis and circulation $2\pi$, and every spanning surface must cross the singular line, where the smooth theorem says nothing. The surface has to be orientable: a Möbius band has a single closed edge and no consistent normal. And the loop has to be the surface's whole boundary.
+
+The 20 curl lines are a coarse picture of an integral, good to one line in 20, and the rose return lines are a sample chosen for visibility. A knotted loop is the natural next case: its spanning surfaces get much stranger and the theorem still holds.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/stokes-surface-independence/)
+- Victor J. Katz, "The History of Stokes' Theorem", *Mathematics Magazine* 52(3), 1979, pages 146 to 156: from William Thomson's 1850 letter to the Smith's Prize paper Stokes set in 1854, and on to the modern form.
+- Michael Spivak, *Calculus on Manifolds* (1965), chapters 4 and 5: the general theorem for differential forms, of which this is one case.
+- H. M. Schey, *Div, Grad, Curl, and All That* (4th edition, 2005): a plain-spoken route through the same integrals.
+
+For the Bessel function and the electromagnetic aside:
+
+- Milton Abramowitz and Irene A. Stegun (editors), *Handbook of Mathematical Functions* (1964), section 9.6: the integral representation of $I_0$ behind equation (5).
+- David J. Griffiths, *Introduction to Electrodynamics* (4th edition, 2013), section 7.3: the capacitor-surface argument for the displacement current.
+- James Clerk Maxwell, "A Dynamical Theory of the Electromagnetic Field", *Philosophical Transactions of the Royal Society of London* 155, 1865, pages 459 to 512.

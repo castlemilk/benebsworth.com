@@ -1,0 +1,32 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "A circle becomes a flat cut": {
+      "figure": "./last-reflex-crease.webp",
+      "teaches": "See the amber circumcircle through (−0.8, 0.25), (−0.8, −0.4) and (−0.1, 0.4) lift to a planar ellipse on the bowl, with the rose point inside the circle hanging 0.2946 below the cutting plane and the lime query point outside it riding 0.2036 above.",
+      "source": "Equations 1 and 2, rendered from the Lab model on the seeded nine-point set at fraction 0.5 (one flip short of the hull) with q = (0.2, −0.5)."
+    },
+    "One determinant does the test": {
+      "proseOnly": "Derives InCircle = −2A·h from the cofactor expansion in equation 3 and checks the sign convention on the worked numbers (+0.1341 inside, −0.0926 outside); the geometry is already in the first still."
+    },
+    "A bad edge is a ridge": {
+      "figure": "./lower-hull-delaunay.webp",
+      "teaches": "Compare with the first still: after the last flip the rose reflex ridge is gone, the cyan diagonal is a convex crease, the lifted surface is the lower convex hull at volume 0.6212, and the vertex across the new edge now sits above the amber plane.",
+      "source": "Equation 4 and the Lawson flip sequence, rendered from the Lab model on the seeded nine-point set at fraction 1."
+    },
+    "Fold the last crease in the Lab": {
+      "proseOnly": "Guides the reader through the embedded SpatialLab workbench: the entry readouts, the query-point sliders, the timeline stops and the two alternative point sets."
+    },
+    "Every triangulation, ranked": {
+      "figure": "./every-triangulation-ranked.svg",
+      "teaches": "Read all 380 triangulations of the nine points as dots of smallest angle against lifted volume, and see that the Delaunay dot is alone at least volume (0.6212) and largest smallest angle (29.12°), with the six-flip path from the highest tent (0.8867, 1.60°) drawn through the cloud.",
+      "source": "Equations 4 and 5 with the full flip-graph enumeration, rendered from the linked plate on the seeded nine-point set at fraction 0.5."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States scope limits: general position and the cocircular degeneracy, the exponential cost of enumeration, the choice of flip order, the loss of the angle guarantee in three dimensions, and the exploded drawing of the plane."
+    },
+    "Reading further": {
+      "proseOnly": "Lists the standalone Lab link, eight primary papers and one textbook."
+    }
+  }
+}

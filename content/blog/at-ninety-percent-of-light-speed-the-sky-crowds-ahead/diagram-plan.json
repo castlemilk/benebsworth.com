@@ -1,0 +1,32 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Boost one photon": {
+      "proseOnly": "Derives equations 1 and 2 by boosting the arriving photon's wavevector, then checks them at θ = 90°, β = 0.9 (θ′ = 25.84°, D = 2.294) and against Bradley's 20.49 arcsecond annual aberration."
+    },
+    "Half the sky fits inside arccos β": {
+      "figure": "./observer-sky-crowds-ahead.webp",
+      "teaches": "See the forward hemisphere of the star frame, 72 of 144 evenly spread stars, crowded into the violet cone of half-angle 25.84° that covers 5% of the sky at β = 0.9, with one source swung from 90° to the cone's edge.",
+      "source": "Equation 1 rendered from the relativistic aberration Lab model in 3D perspective at the default entry frame (β = 0.9, source θ = 90°, apparent placement, cruise speed)."
+    },
+    "Aberration is a zoom": {
+      "proseOnly": "A three-line algebraic step from equation 1 to the half-angle form tan(θ′/2) = e^(−η) tan(θ/2), followed by its two consequences. The Lab's round 10° patch, 4.40° in radius at the entry frame, shows the circle-to-circle property live."
+    },
+    "The Doppler factor draws an ellipse": {
+      "figure": "./aberration-and-doppler-ellipse-plate.svg",
+      "teaches": "Read θ′ against θ for β = 0, 0.5, 0.9 and 0.99, then read the Doppler factor as the length of a spoke from the focus of an ellipse with semi-axes γ = 2.294 and 1: 4.359 ahead, 0.229 astern, γ at arccos β and 1 where the dashed circle crosses.",
+      "source": "Equations 1, 2 and 4 rendered from the linked relativistic aberration SVG plate at β = 0.9 and source θ = 90°."
+    },
+    "Crowding multiplies brightness": {
+      "figure": "./rest-frame-sky-doppler-classes.webp",
+      "teaches": "See where each Doppler colour comes from on the evenly spread star-frame sky at β = 0.9: 82 stars with D ≥ 2 out to 98.19°, 117 blueshifted stars out to the white 128.81° circle, and 9 stars beyond 150.34° redshifted by more than an octave.",
+      "source": "Equations 2 and 5 rendered from the relativistic aberration Lab model in 3D perspective at β = 0.9 with stars placed at their rest-frame angles."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the limits of the model: point sources at infinity, Doppler-factor colour against a fixed visible band, an even marker lattice, and the omitted microwave background and interstellar gas."
+    },
+    "Reading further": {
+      "proseOnly": "A list of primary papers and one textbook chapter."
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Three phasors are six numbers, and so are three balanced sets": {
+      "proseOnly": "Counts degrees of freedom and states the analysis and synthesis matrices of equation 1; the algebra carries the uniqueness argument."
+    },
+    "Why balanced sets do not talk to each other": {
+      "proseOnly": "Diagonalises the self and mutual impedance matrix in equation 2 with one worked pair of impedances; a matrix identity reads better as algebra than as a figure."
+    },
+    "A line-to-ground fault wires the three networks in series": {
+      "figure": "./three-equal-sets-one-loaded-phase.webp",
+      "teaches": "Read down one cursor instant and see three equal 2.00 pu balanced sets add to 6.00 pu in phase a and to zero in phases b and c, above the 5.00 pu three-phase reference.",
+      "source": "Equation 3 with E = 1.00 pu, X1 = X2 = 0.20 pu and X0 = 0.10 pu, rendered from the Lab model at the entry frame, ωt = 450°."
+    },
+    "The healthy phases pay for a weak earth": {
+      "figure": "./healthy-phase-voltage-rise.webp",
+      "teaches": "Compare the fault-point voltages at X0/X1 = 3: positive 0.800 pu, negative 0.200 pu and zero 0.600 pu sets leave phase a at zero and lift phases b and c to 1.249 pu, past the 1.00 pu prefault lines.",
+      "source": "Equation 4 at k = 3, rendered from the Lab model in the front view with the quantity set to voltages."
+    },
+    "A line-to-line fault never touches the zero-sequence network": {
+      "figure": "./line-to-line-phasor-sum.svg",
+      "teaches": "Trace each phase's positive and negative phasors tip to tail and see phase a close to zero while b and c reach −4.33 and +4.33 pu with an empty zero-sequence set.",
+      "source": "Equation 5 with X1 = X2 = 0.20 pu, rendered by the linked phasor plate at ωt = 360°."
+    },
+    "What the negative set does to a machine": {
+      "proseOnly": "Explains the backward field, the 100 Hz rotor frequency and the 2.89% worked unbalance; the coils it refers to are already in the two scene figures and in the Lab embed."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the scope: steady state, one reactive Thévenin source with X1 = X2, symmetry outside the fault, and what machines with Z1 ≠ Z2 change."
+    },
+    "Reading further": {
+      "proseOnly": "The standalone Lab link and the primary sources."
+    }
+  }
+}

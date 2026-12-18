@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "What one vessel costs": {
+      "figure": "./cost-against-radius-and-angle.svg",
+      "teaches": "Read the two competing costs of one vessel against r/r*, see their sum bottom out where pumping is 1/3 and upkeep 2/3 of the total, and judge how shallow the minimum is (a 10 % radius error costs 4.8 % narrow, 3.4 % wide).",
+      "source": "Closed forms x^-4/3 and 2x^2/3 from the Poiseuille-plus-volume cost at fixed flow, rendered from the linked plate at the even Murray fork (split 50 : 50, n = 3.00, t = 0.75 r0/U0)."
+    },
+    "Sharing the cube at a fork": {
+      "figure": "./even-murray-fork.webp",
+      "teaches": "See daughters of 0.794 r0 drawn to scale beside the parent, the 37.5° branch angles, and three dye fronts that are scaled copies of one paraboloid because the wall shear stress is the same in all three vessels.",
+      "source": "Lab scene, front view, at the default even split with n = 3.00 and t = 0.75 r0/U0. Radii from r0^3 = r1^3 + r2^3, dye fronts from the Poiseuille profile 2U(1 - q^2)."
+    },
+    "Where the fork should sit": {
+      "figure": "./side-branch-leaves-steeply.webp",
+      "teaches": "Compare a 90 : 10 split with the even fork: the 0.965 r0 trunk turns only 12.2° while the 0.464 r0 branch leaves at 65.7°, with every wall still at the parent's shear.",
+      "source": "Lab scene, front view, at split 90 : 10 with n = 3.00. Junction found by numerical minimisation of c0 L0 + c1 L1 + c2 L2 for the fixed inlet and outlets, checked against the cosine-rule angles."
+    },
+    "What area-preserving branching would cost": {
+      "proseOnly": "Worked numbers for the exponent rule: the n = 2 fork (+5.83 % per unit length, +3.11 % for the fork) and its compounding to 34 times the minimum by generation ten. The interactive Lab above shows the same states live."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the limits: steady developed Poiseuille flow, the aorta (1.34 m/s needed against 0.17 m/s), non-Newtonian blood in small vessels, measured non-uniform shear, and the choice of cost function."
+    },
+    "Reading further": {
+      "proseOnly": "The standalone Lab and the primary sources for the cost function, the angle formula, the measurements and the limits."
+    }
+  }
+}

@@ -1,0 +1,157 @@
+---
+title: "Galaxies receding faster than light are still in view"
+date: "2026-12-18T00:00:00.000Z"
+description: "In a flat universe with Planck 2018 parameters every galaxy beyond redshift 1.48 recedes faster than light, yet we see them: our past light cone is a teardrop that reaches 5.85 billion light-years from us and crosses the Hubble sphere there, at redshift 1.59."
+labels: cosmology,general-relativity,horizons,expansion
+draft: true
+release: false
+heroImage: /blog/galaxies-receding-faster-than-light-are-still-in-view/hero.webp
+takeaways:
+  - "With Ω_m = 0.315 and H₀ = 67.4 km/s/Mpc, every galaxy beyond redshift 1.48 is receding faster than light today, and beyond redshift 1.84 it has done so at every moment of cosmic history."
+  - "Our past light cone is a teardrop in proper distance. Its widest ring lies 5.85 billion light-years from us, at redshift 1.59, exactly where it crosses the Hubble sphere."
+  - "Light from a galaxy at redshift 3 left from 5.30 billion light-years away, lost ground for 1.9 billion years, then spent 9.74 billion years closing in."
+  - "The particle horizon (47.01 billion light-years) bounds what we can have seen and the event horizon (16.68 billion light-years) bounds what we ever will. The Hubble sphere (14.51 billion light-years) bounds neither."
+---
+
+Take a galaxy at redshift $z = 3$. When the light we collect tonight left it, the galaxy was $5.30$ billion light-years (Gly) away and receding from us at $1.67c$. Today it is $21.22$ Gly away and receding at $1.46c$. At no moment in between did its recession speed drop below $c$. We see it anyway.
+
+The tempting guess is that the sphere on which recession reaches $c$, the Hubble sphere, must act as a horizon. Light aimed at us from beyond it loses ground, so surely it never arrives. It does lose ground, for a while. But the Hubble sphere isn't attached to any galaxy. It grows, overtakes the struggling light, and from then on the light closes in. Two other surfaces really are horizons, and they answer different questions.
+
+We'll assume the Friedmann-Lemaître-Robertson-Walker (FLRW) metric and the Friedmann equation at the level of a first cosmology course. The model is spatially flat, with matter density $\Omega_m = 0.315$, a cosmological constant $\Omega_\Lambda = 1 - \Omega_m = 0.685$ and $H_0 = 67.4$ km s⁻¹ Mpc⁻¹. Those are the Planck 2018 values, and radiation is left out. Times are in gigayears (Gyr) since the Big Bang and distances in Gly, so $c = 1$ Gly/Gyr. The scale factor is $a = 1$ today and $1 + z = 1/a$. The whole argument follows Davis and Lineweaver (2004).
+
+## Recession speed is a rate, not a velocity
+
+A galaxy with no motion of its own keeps a fixed comoving coordinate $\chi$. Its proper distance is what a chain of rulers would read at one instant of cosmic time, and it grows with the scale factor.
+
+<Equation id="eqn:cosmic-horizons-light-cone-1" number="1" caption="Flat FLRW metric, proper distance D, recession speed and Hubble radius, with the Friedmann equation for matter and a cosmological constant." latex="\begin{aligned} ds^2 &= -c^2\,dt^2 + a(t)^2\left[d\chi^2 + \chi^2\,d\Omega^2\right], \qquad D(t) = a(t)\,\chi, \\ v_{\mathrm{rec}} &= \left.\frac{dD}{dt}\right|_{\chi} = H(t)\,D, \qquad R_H(t) = \frac{c}{H(t)}, \qquad H^2 = H_0^2\left(\Omega_m a^{-3} + \Omega_\Lambda\right) \end{aligned}">
+
+$$
+\begin{aligned}
+ds^2 &= -c^2\,dt^2 + a(t)^2\left[d\chi^2 + \chi^2\,d\Omega^2\right], \qquad D(t) = a(t)\,\chi, \\
+v_{\mathrm{rec}} &= \left.\frac{dD}{dt}\right|_{\chi} = H(t)\,D, \qquad R_H(t) = \frac{c}{H(t)}, \qquad H^2 = H_0^2\left(\Omega_m a^{-3} + \Omega_\Lambda\right)
+\end{aligned}
+$$
+
+</Equation>
+
+The speed in equation (1) is the rate at which proper distance grows along a slice of constant cosmic time. Neither galaxy measures it in an inertial frame, so special relativity puts no ceiling on it. Hubble's law $v_{\mathrm{rec}} = HD$ is exact at every distance, and it passes $c$ at the Hubble radius $R_H$.
+
+Today the universe is $13.80$ Gyr old and $R_H = c/H_0 = 14.51$ Gly. A galaxy sits that far away now if its redshift is $1.48$. Everything beyond $z = 1.48$ is receding faster than light as you read this.
+
+<Callout type="thinking">
+Why doesn't this break relativity? Special relativity limits the relative velocity of two things passing each other at one event. Two galaxies $20$ Gly apart share no inertial frame, and $v_{\mathrm{rec}}$ describes how a chosen family of spatial slices stretches. Locally, every galaxy still sits inside its own light cone, and light still passes it at $c$.
+</Callout>
+
+## How light gains ground on receding space
+
+Light heading straight for us follows a radial null path, $c\,dt = -a\,d\chi$. Its comoving coordinate only ever falls. Its proper distance is another matter.
+
+<Equation id="eqn:cosmic-horizons-light-cone-2" number="2" caption="Incoming light in comoving and proper distance, and the growth rate of the Hubble radius in terms of the deceleration parameter q." latex="\begin{aligned} \frac{d\chi}{dt} &= -\frac{c}{a}, \qquad \frac{dD}{dt} = \dot a\,\chi + a\,\dot\chi = H D - c, \\ \frac{dR_H}{dt} &= c\,(1 + q), \qquad q \equiv -\frac{\ddot a\,a}{\dot a^2} = \frac{\tfrac{1}{2}\Omega_m a^{-3} - \Omega_\Lambda}{\Omega_m a^{-3} + \Omega_\Lambda} \end{aligned}">
+
+$$
+\begin{aligned}
+\frac{d\chi}{dt} &= -\frac{c}{a}, \qquad \frac{dD}{dt} = \dot a\,\chi + a\,\dot\chi = H D - c, \\
+\frac{dR_H}{dt} &= c\,(1 + q), \qquad q \equiv -\frac{\ddot a\,a}{\dot a^2} = \frac{\tfrac{1}{2}\Omega_m a^{-3} - \Omega_\Lambda}{\Omega_m a^{-3} + \Omega_\Lambda}
+\end{aligned}
+$$
+
+</Equation>
+
+The first line says what the tempting guess says. Outside the Hubble sphere $HD > c$, and light aimed at us is carried away.
+
+The second line is the part the guess forgets. While the expansion decelerates, $q > 0$ and the Hubble radius grows faster than $c$. Light just outside the sphere recedes at only $HD - c$, which is close to zero there. So the sphere sweeps past it. Once the light is inside, $dD/dt < 0$ and it comes home.
+
+Follow the $z = 3$ galaxy through this. Its light left at $t = 2.14$ Gyr, when the Hubble radius was $3.18$ Gly and the galaxy sat well outside it at $5.30$ Gly. For the next $1.9$ Gyr the light drifted outwards, reaching $5.85$ Gly at $t = 4.06$ Gyr. There the Hubble sphere, growing at $1.33c$, caught up with it. The remaining $9.74$ Gyr were all approach.
+
+![Spacetime diagram in three dimensions for Planck 2018 parameters. Cosmic time runs upwards and the horizontal directions are proper distance. An amber teardrop, the past light cone, rises from the Big Bang to a point at today. A cyan Hubble sphere widens upwards and cuts the teardrop at its widest ring, 5.85 Gly from the central axis at 4.06 Gyr. A white galaxy worldline crosses the teardrop below that ring, and its light follows the teardrop outwards and then in to the apex.](./teardrop-light-cone-entry.webp)
+
+Stack up the light arriving today from every distance and direction and we get our past light cone. In proper distance the cone is a teardrop, pointed at the top where we sit and pinched back to nothing at the Big Bang. Its widest ring has a radius of $5.85$ Gly, at $z = 1.59$, and by equation (2) that ring lies exactly on the Hubble sphere of its day. The same ring is where angular-diameter distance peaks, so a galaxy of a given size looks smallest at $z = 1.59$ and larger again beyond it.
+
+Open the Lab on **Widest ring: light stands still**. The white slice sits at $t = 4.06$ Gyr, where the cone and the Hubble sphere both measure $5.85$ Gly. Scrub back towards **Big Bang (t = 0)** and the readout shows the light receding, then forwards to **Today** to watch it approach. Drag the redshift to $1.5$ and the white galaxy drops inside the Hubble sphere of its day: its light only ever approached.
+
+<SpatialLab slug="cosmic-horizons-light-cone" />
+
+<PullQuote>
+The Hubble sphere marks a speed. Light crosses it on the way in, and it has never been a limit of sight.
+</PullQuote>
+
+## Three surfaces, three questions
+
+So what does limit sight? Integrate the null condition $c\,dt = a\,d\chi$ between different pairs of epochs and three surfaces drop out.
+
+<Equation id="eqn:cosmic-horizons-light-cone-3" number="3" caption="Comoving radius of the past light cone, the particle horizon and the event horizon at cosmic time t. All three are the same integral of c dt / a with different limits." latex="\chi_{\mathrm{lc}}(t) = c\int_{t}^{t_0}\frac{dt'}{a(t')}, \qquad \chi_{\mathrm{p}}(t) = c\int_{0}^{t}\frac{dt'}{a(t')}, \qquad \chi_{\mathrm{e}}(t) = c\int_{t}^{\infty}\frac{dt'}{a(t')}, \qquad \frac{c\,dt}{a} = \frac{c\,da}{a^2 H(a)}">
+
+$$
+\chi_{\mathrm{lc}}(t) = c\int_{t}^{t_0}\frac{dt'}{a(t')}, \qquad \chi_{\mathrm{p}}(t) = c\int_{0}^{t}\frac{dt'}{a(t')}, \qquad \chi_{\mathrm{e}}(t) = c\int_{t}^{\infty}\frac{dt'}{a(t')}, \qquad \frac{c\,dt}{a} = \frac{c\,da}{a^2 H(a)}
+$$
+
+</Equation>
+
+The past light cone $\chi_{\mathrm{lc}}$ holds the events we see now. The particle horizon $\chi_{\mathrm{p}}$ is how far light could have travelled since the Big Bang, so it bounds the matter we could have seen by time $t$. The event horizon $\chi_{\mathrm{e}}$ is how far light can still travel in all the time to come, so it bounds the events at time $t$ that we will ever see. It is finite only because the accelerating expansion makes the last integral converge.
+
+| Surface | Question it answers | Radius today |
+|---|---|---|
+| Hubble sphere | Where does recession reach $c$? | $14.51$ Gly |
+| Past light cone | Which events do we see now? | widest radius $5.85$ Gly, at $z = 1.59$ |
+| Particle horizon | What could we have seen by now? | $47.01$ Gly |
+| Event horizon | Which of today's events will we ever see? | $16.68$ Gly |
+
+A particle horizon of $47.01$ Gly in a universe $13.80$ Gyr old can look like light outrunning itself. It didn't. The light covered $13.80$ Gly of path, and the space behind it kept stretching.
+
+A galaxy sitting on the event horizon today has $z = 1.87$. We see galaxies well beyond that, the $z = 3$ one included, but only as they were. Nothing they do today will ever reach us. The two horizons also share a budget. By equation (3), $\chi_{\mathrm{p}} + \chi_{\mathrm{e}}$ is the same at every epoch, and in this model it comes to $63.68$ Gly. The particle horizon will keep growing towards that comoving radius and never pass it.
+
+![Front view of the same diagram in comoving distance. Galaxy worldlines are vertical. The amber light cone flares downwards like a trumpet to 47.01 Gly at the Big Bang. The cyan Hubble sphere is a spindle, widest near 7.69 Gyr. The indigo event horizon closes in on us from 63.68 Gly while the rose particle horizon opens outwards, and the two cross each other.](./comoving-horizons-section.webp)
+
+Switch the Lab to **Comoving coordinates** and every galaxy straightens into a vertical line. The light cone opens out to the particle horizon. The Hubble sphere turns into a spindle that swelled while the expansion decelerated and reached $16.52$ Gly at $t = 7.69$ Gyr, when acceleration took over. It has been shrinking in comoving terms ever since, shedding galaxies as it goes.
+
+<Callout type="info">
+Why is the event horizon bigger than the Hubble sphere? Light emitted today between $14.51$ and $16.68$ Gly starts out receding. The Hubble sphere is still growing in proper distance, at $0.47c$ today, and it catches that light. Beyond $16.68$ Gly it never does. Far in the future both surfaces settle at the same radius, $17.53$ Gly.
+</Callout>
+
+## Reading speed off redshift
+
+Redshift is what we measure, so it helps to turn equation (1) into a function of $z$.
+
+<Equation id="eqn:cosmic-horizons-light-cone-4" number="4" caption="Comoving distance to redshift z in a flat universe, and the recession speed of that galaxy today and when its light left." latex="\begin{aligned} D_C(z) &= \frac{c}{H_0}\int_0^z \frac{dz'}{E(z')}, \qquad E(z) = \sqrt{\Omega_m (1+z)^3 + \Omega_\Lambda}, \\ v_{\mathrm{now}} &= H_0\,D_C(z), \qquad v_{\mathrm{emit}} = H(z)\,\frac{D_C(z)}{1+z} = \frac{E(z)}{1+z}\,v_{\mathrm{now}} \end{aligned}">
+
+$$
+\begin{aligned}
+D_C(z) &= \frac{c}{H_0}\int_0^z \frac{dz'}{E(z')}, \qquad E(z) = \sqrt{\Omega_m (1+z)^3 + \Omega_\Lambda}, \\
+v_{\mathrm{now}} &= H_0\,D_C(z), \qquad v_{\mathrm{emit}} = H(z)\,\frac{D_C(z)}{1+z} = \frac{E(z)}{1+z}\,v_{\mathrm{now}}
+\end{aligned}
+$$
+
+</Equation>
+
+The plate draws both speeds. Today's curve crosses $c$ at $z = 1.48$ and the emission curve crosses at $z = 1.59$, the widest ring again. Between them sits an odd population. Choose **Galaxy at z = 1.5: slower than light then, faster now**: its light left at $0.95c$ and the galaxy now recedes at $1.01c$.
+
+![Linked plate for Planck 2018 parameters and a galaxy at redshift 3. The top panel is the diagram in section: the copper light cone bulges to 5.85 Gly at redshift 1.59, where the teal Hubble sphere crosses it, with the violet event horizon and rose particle horizon outside and redshift marks at 0.5, 1, 2, 5 and 10. The lower panel plots recession speed against redshift. The curve for today crosses the speed of light at redshift 1.48 and the curve for the time of emission crosses at 1.59.](./horizon-section-velocity-plate.svg)
+
+Further out, the gap opens the other way. Beyond $z = 1.84$ a galaxy's comoving distance exceeds $16.52$ Gly, the largest the comoving Hubble sphere ever grew. Such a galaxy has receded faster than light at every moment of cosmic history. At $z = 10$ the light left a galaxy $2.86$ Gly away that was receding at about $4.0c$, and the galaxy is $31.42$ Gly away now.
+
+<Callout type="warning">
+Don't convert redshift to speed with the special-relativistic Doppler formula. At $z = 3$ it returns $0.88c$, where equation (4) gives $1.46c$ today and $1.67c$ at emission. Cosmological redshift is the ratio of scale factors, $1 + z = 1/a$, and it only fixes a speed once a model supplies $H(z)$.
+</Callout>
+
+As a check, Davis and Lineweaver quote $z = 1.46$ for the redshift beyond which galaxies recede faster than light in their $(\Omega_m, \Omega_\Lambda) = (0.3, 0.7)$ model. Put those values into the Lab's sliders and equation (4) returns $1.46$ too.
+
+## What the model leaves out
+
+Radiation is the main omission. Adding the photons and three massless neutrino species, $\Omega_r = 9.2 \times 10^{-5}$, shrinks the particle horizon from $47.01$ to $46.13$ Gly, about $2\%$. The age, the event horizon and both crossing redshifts move by less than $0.1\%$. The early universe is where it bites. At $z = 1100$, around the release of the microwave background, radiation raises $H$ by $15\%$. The radiation-free $58c$ for recession there is an underestimate, which is why the redshift slider stops at $10$.
+
+Real galaxies aren't exactly comoving. They carry peculiar velocities of hundreds of kilometres per second, roughly a thousandth of $c$, which matters nearby and is noise at these distances. The model also assumes exact flatness and perfect smoothness.
+
+The event horizon is a statement about the future. It exists here because dark energy is taken to be a cosmological constant for ever. If the acceleration faded, $\chi_{\mathrm{e}}$ would diverge, as the **Einstein-de Sitter: no event horizon** preset shows.
+
+The value of $H_0$ is still argued over, and the slider lets you see how little hangs on it. Raising it to $73$ km s⁻¹ Mpc⁻¹ shrinks every length and time by $7.7\%$, giving a Hubble radius of $13.39$ Gly and an age of $12.74$ Gyr. Every redshift in this essay stays where it was.
+
+One caution about the picture itself. Time and distance are drawn at different scales, so light near the apex doesn't travel at $45^\circ$.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/cosmic-horizons-light-cone/)
+- Tamara Davis and Charles Lineweaver, ["Expanding confusion: common misconceptions of cosmological horizons and the superluminal expansion of the Universe"](https://arxiv.org/abs/astro-ph/0310808), *Publications of the Astronomical Society of Australia* 21, 97 (2004): the three-panel spacetime diagram this Lab turns into a solid, and the source of the argument
+- Wolfgang Rindler, "Visual horizons in world models", *Monthly Notices of the Royal Astronomical Society* 116, 662 (1956): the paper that separated the particle horizon from the event horizon
+- Edward Harrison, "Hubble spheres and particle horizons", *The Astrophysical Journal* 383, 60 (1991): why the Hubble sphere is not a horizon
+- George Ellis and Tony Rothman, "Lost horizons", *American Journal of Physics* 61, 883 (1993): a teaching account built on spacetime diagrams
+- Planck Collaboration, ["Planck 2018 results. VI. Cosmological parameters"](https://arxiv.org/abs/1807.06209), *Astronomy and Astrophysics* 641, A6 (2020): the source of $\Omega_m = 0.315$ and $H_0 = 67.4$ km s⁻¹ Mpc⁻¹

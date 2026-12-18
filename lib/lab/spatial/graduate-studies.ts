@@ -65,6 +65,35 @@ export const GRADUATE_STUDIES = [
   { slug: 'baryon-acoustic-oscillations', blogSlug: 'the-frozen-sound-wave-half-a-billion-light-years-wide', level: 'university' },
   { slug: 'roche-lobe-overflow', blogSlug: 'how-one-star-steals-mass-through-a-saddle-point', level: 'university' },
   { slug: 'chandrasekhar-degeneracy', blogSlug: 'why-heavier-white-dwarfs-are-smaller-until-they-vanish', level: 'university' },
+  // Fifth spatial collection (December 2026): twenty university and master's studies across all eight desks.
+  // Mathematics
+  { slug: 'dandelin-spheres', blogSlug: 'two-spheres-in-a-cone-find-the-foci-of-an-ellipse', level: 'university' },
+  { slug: 'delaunay-paraboloid-lift', blogSlug: 'lifting-points-onto-a-paraboloid-triangulates-them', level: 'masters' },
+  { slug: 'stokes-surface-independence', blogSlug: 'any-surface-on-the-same-loop-catches-the-same-curl', level: 'university' },
+  // Physics
+  { slug: 'bessel-drum-modes', blogSlug: 'a-drum-cannot-play-a-harmonic-series', level: 'university' },
+  { slug: 'relativistic-aberration', blogSlug: 'at-ninety-percent-of-light-speed-the-sky-crowds-ahead', level: 'university' },
+  { slug: 'arago-spot', blogSlug: 'a-round-shadow-has-a-bright-centre', level: 'university' },
+  // Electrical Engineering
+  { slug: 'skin-effect-conductor', blogSlug: 'mains-current-avoids-the-middle-of-a-thick-wire', level: 'university' },
+  { slug: 'symmetrical-components', blogSlug: 'any-unbalanced-three-phase-fault-is-three-balanced-sets', level: 'university' },
+  { slug: 'hertzian-dipole-detachment', blogSlug: 'how-a-field-line-lets-go-of-an-antenna', level: 'masters' },
+  // Chemistry
+  { slug: 'cyclohexane-pucker-sphere', blogSlug: 'a-six-membered-ring-flips-across-a-sphere-of-shapes', level: 'masters' },
+  { slug: 'madelung-sum', blogSlug: 'the-sum-that-holds-salt-together-depends-on-how-you-add-it', level: 'university' },
+  // Life Sciences
+  { slug: 'cochlear-tonotopy', blogSlug: 'the-inner-ear-unrolls-pitch-along-a-spiral', level: 'university' },
+  { slug: 'murray-branching', blogSlug: 'why-an-arterys-radius-cubed-is-shared-by-its-branches', level: 'university' },
+  // Earth & Space
+  { slug: 'euler-pole-plates', blogSlug: 'every-tectonic-plate-turns-about-a-pole', level: 'university' },
+  { slug: 'sun-synchronous-j2', blogSlug: 'earths-bulge-keeps-a-satellite-in-step-with-the-sun', level: 'university' },
+  // AI & Machine Learning
+  { slug: 'relu-folding-regions', blogSlug: 'a-relu-network-folds-space-into-flat-facets', level: 'university' },
+  { slug: 'momentum-ravine', blogSlug: 'why-momentum-crosses-a-ravine-that-stalls-gradient-descent', level: 'university' },
+  { slug: 'high-dimensional-sphere', blogSlug: 'in-high-dimensions-nearly-all-of-a-sphere-sits-at-its-equator', level: 'masters' },
+  // Cosmology
+  { slug: 'cosmic-horizons-light-cone', blogSlug: 'galaxies-receding-faster-than-light-are-still-in-view', level: 'masters' },
+  { slug: 'schwarzschild-isco', blogSlug: 'no-circular-orbit-survives-inside-three-schwarzschild-radii', level: 'university' },
 ] as const
 
 export type GraduateSlug = typeof GRADUATE_STUDIES[number]['slug']

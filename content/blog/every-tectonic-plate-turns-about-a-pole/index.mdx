@@ -1,0 +1,137 @@
+---
+title: "Every tectonic plate turns about a pole"
+date: "2026-12-18T00:00:00.000Z"
+description: "A rigid plate on a sphere can only rotate, so its speed is ωR sin δ: zero at a pole in Quebec, 45.7 mm/yr on the San Andreas Fault and 148.0 mm/yr on the East Pacific Rise."
+labels: earth science,plate-tectonics,geodynamics,geodesy
+draft: true
+release: false
+heroImage: /blog/every-tectonic-plate-turns-about-a-pole/hero.webp
+takeaways:
+  - "A rigid plate on a sphere can only rotate, so a point δ from the Euler pole moves at v = ωR sin δ: 111.19 mm/yr for 1°/Myr at δ = 90°."
+  - "NUVEL-1A turns North America relative to the Pacific at 0.7486°/Myr about 48.7°N 78.2°W, giving 45.7 mm/yr on the San Andreas. A GPS-derived pole gives 49.4 ± 0.3 mm/yr."
+  - "Eurasia and North America part at 12.1 mm/yr on the Gakkel Ridge and 23.1 mm/yr at 40°N, a ratio of 1.908 set by sin δ alone."
+  - "Angular velocities add as vectors, so a three-plate velocity triangle sums to 0.0 mm/yr. Rescaling one leg by 1.046 opens it by 1.1 mm/yr at the Azores."
+---
+
+Ask how fast the Pacific plate slides past North America and there is no single answer. In the NUVEL-1A model of plate motions the rate is 45.7 mm/yr on the San Andreas Fault in central California, 83.2 mm/yr a quarter of the way round the globe, and exactly zero at 48.7°N 78.2°W in western Quebec. What the two plates share is not a speed. It is a rate of turning, 0.7486° per million years, about an axis through that point and the centre of the Earth.
+
+That one vector ties together places that look unrelated. The Queen Charlotte Fault off Haida Gwaii, the San Andreas and the mouth of the Gulf of California lie up to 3,866 km apart, and the motion across them points in directions 38.9° apart. They sit 33.9°, 33.3° and 34.7° from the Quebec pole, so the model moves them at 46.4, 45.7 and 47.4 mm/yr.
+
+You will need vectors, the cross product and spherical coordinates. Earth is a sphere of radius $R = 6371$ km. Angular velocities are in degrees per million years (°/Myr) and speeds in mm/yr, the same unit as km/Myr. Poles and rates are NUVEL-1A values (DeMets, Gordon, Argus and Stein 1994), averages over the past 3.16 Myr, for the first-named plate turning anticlockwise relative to the second. The four-decimal rates come from differencing the paper's Cartesian angular velocities.
+
+## A rigid cap can only turn
+
+Euler's rotation theorem, published in 1776, says that any displacement of a rigid body with one point held fixed is a rotation about an axis through that point. A plate is a rigid cap that stays on the sphere, so Earth's centre is its fixed point and every motion relative to a neighbour is a rotation about an axis through the centre, piercing the surface at two antipodal Euler poles. Instantaneously, an angular velocity vector $\boldsymbol{\omega}$ lies along the axis with length equal to the rate of turning.
+
+<Equation id="eqn:euler-pole-plates-1" number="1" caption="Velocity of a surface point at position r on a plate turning with angular velocity ω relative to its neighbour." latex="\mathbf{v} = \boldsymbol{\omega} \times \mathbf{r}, \qquad |\mathbf{r}| = R">
+
+$$
+\mathbf{v} = \boldsymbol{\omega} \times \mathbf{r}, \qquad |\mathbf{r}| = R
+$$
+
+</Equation>
+
+The cross product has magnitude $\omega R \sin\delta$, where $\delta$ is the angle between the axis and $\mathbf{r}$: the angular distance from the Euler pole to the point. The length $R\sin\delta$ is the perpendicular distance to the axis, the lever arm.
+
+<Equation id="eqn:euler-pole-plates-2" number="2" caption="The sine law for plate speed, for ω in degrees per million years and R = 6371 km." latex="v = \omega R \sin\delta = 111.19\ \frac{\mathrm{mm}}{\mathrm{yr}} \times \frac{\omega}{1^\circ/\mathrm{Myr}} \times \sin\delta">
+
+$$
+v = \omega R \sin\delta = 111.19\ \frac{\mathrm{mm}}{\mathrm{yr}} \times \frac{\omega}{1^\circ/\mathrm{Myr}} \times \sin\delta
+$$
+
+</Equation>
+
+The constant is $6371 \times \pi/180 = 111.19$ km/Myr, the distance one degree of turning carries a point 90° from the pole. To use equation (2) on a map you need $\delta$ from latitudes $\lambda$ and longitudes $\phi$: the spherical law of cosines.
+
+<Equation id="eqn:euler-pole-plates-3" number="3" caption="Angular distance δ between a site (λ, φ) and an Euler pole (λₚ, φₚ)." latex="\cos\delta = \sin\lambda\,\sin\lambda_p + \cos\lambda\,\cos\lambda_p\,\cos(\phi - \phi_p)">
+
+$$
+\cos\delta = \sin\lambda\,\sin\lambda_p + \cos\lambda\,\cos\lambda_p\,\cos(\phi - \phi_p)
+$$
+
+</Equation>
+
+Two things follow. Each point moves at right angles to its great circle to the pole, so it travels along a circle of constant $\delta$, a small circle about the pole. And speed depends on $\delta$ alone: zero at both poles, greatest 90° away.
+
+Take the San Andreas at 36.0°N 120.6°W. Equation (3) gives $\delta = 33.3°$, the lever arm is $6371 \sin 33.3° = 3498$ km, and equation (2) gives $111.19 \times 0.7486 \times \sin 33.3° = 45.7$ mm/yr. North America moves S35.8°E relative to the Pacific, so the Pacific side leaves towards N35.8°W.
+
+![North America and the Pacific after 20 Myr, Euler pole at the top of a translucent globe on a vertical amber axis, ringed by cyan small circles. The sky-blue plate has turned 14.97° anticlockwise and its rose arrows lengthen away from the pole. A white probe 33.3° from the pole ends a 3498 km lever arm. Rose dots for Queen Charlotte and the Gulf of California flank the white ring where the probe started on the San Andreas.](./san-andreas-small-circle.webp)
+
+<SpatialLab slug="euler-pole-plates" />
+
+<Callout type="info">
+The Lab opens paused at 20 Myr with the probe on the San Andreas: 45.7 mm/yr, a 14.97° turn and 914 km of travel. Drag the probe to 90° and the readout climbs to 83.2 mm/yr.
+</Callout>
+
+## One small circle from Haida Gwaii to the Gulf of California
+
+A transform fault is a boundary where two plates slide past each other and crust is neither made nor destroyed, the class of fault Wilson named in 1965. That is only possible if the fault runs parallel to the relative motion, so a transform has to follow a small circle about the Euler pole. McKenzie and Parker (1967) showed that earthquake slip directions around the North Pacific fit rotation about a single pole, and Morgan (1968) found poles for other boundaries from the trends of their transform faults.
+
+North America against the Pacific is the cleanest case, because most of the boundary is itself a transform. The three sites in the opening paragraph differ by only 1.4° in $\delta$, so their speeds differ by less than 4%, while the direction of motion swings from S15.3°E off Haida Gwaii to S54.2°E in the Gulf. A fault system that bends through 38.9° is one small circle seen from the wrong place.
+
+How good is 45.7 mm/yr? From a GPS-derived pole at 50.2°N 74.5°W turning at 0.759°/Myr, DeMets, Gordon and Argus (2010) give the Pacific 49.4 ± 0.3 mm/yr towards N38.1°W ± 0.2° relative to North America at this point. Equations (2) and (3) reproduce 49.4 mm/yr towards N38.0°W from that pole. NUVEL-1A is 3.7 mm/yr slower and about 2° closer to north.
+
+The fault carries less. Sieh and Jahns (1984) measured 33.9 ± 2.9 mm/yr of slip at Wallace Creek over the past 3,700 years, 74% of the 45.6 mm/yr NUVEL-1A predicts there. Other faults between the coast and the interior take up the rest.
+
+<Callout type="warning">
+An Euler pole is not a place where anything happens. Western Quebec sits deep inside North America, more than 3,000 km from any Pacific crust. The pole is where the axis of the relative rotation meets the surface, and it need not lie on either plate.
+</Callout>
+
+## A ridge whose rate nearly doubles
+
+A transform keeps $\delta$ fixed, but a spreading ridge cuts across the small circles, so its opening rate samples the sine law directly. Eurasia turns relative to North America at 0.2137°/Myr about 62.4°N 135.8°E in eastern Siberia, and the boundary runs from the Arctic Ocean down the Atlantic close to one meridian of that pole. These three sites lie within 3.4° of it.
+
+- Gakkel Ridge near 85.0°N 11.0°E: $\delta = 30.7°$, 12.1 mm/yr
+- Krafla rift in north Iceland near 65.7°N 16.8°W: $\delta = 50.3°$, 18.3 mm/yr
+- Mid-Atlantic Ridge near 40.0°N 29.6°W: $\delta = 76.9°$, 23.1 mm/yr
+
+The ratio of the last to the first is $\sin 76.9° / \sin 30.7° = 1.908$, and neither $\omega$ nor $R$ appears in it. MORVEL (DeMets, Gordon and Argus 2010) reports spreading rates of 11 to 12 mm/yr along the Gakkel Ridge rising to 23 mm/yr just north of the Azores, with 22.9 ± 0.1 mm/yr at 40°N.
+
+The fast end of the scale is Nazca relative to the Pacific, 1.3599°/Myr about 55.6°N 90.1°W. The East Pacific Rise at 20°S is 78.2° from that pole with a lever arm of 6236 km, and the plates part at 148.0 mm/yr, 12.2 times the Gakkel rate. Held for 30 Myr, that is a 40.80° turn and 4,441 km of new sea floor at the probe. Near 1°N the model gives 124.5 mm/yr, where MORVEL's average over the past 0.78 Myr is 120 ± 3 mm/yr.
+
+![Front view of Nazca and the Pacific after 30 Myr, Euler pole at the top. A violet band of new sea floor, narrow near both poles and widest mid-globe, is cut into steps by horizontal cyan transform faults on small circles. A white track 4,441 km long marks the probe 78.2° from the pole.](./east-pacific-rise-opening.webp)
+
+Seen from the front, every transform is a horizontal line. Ridges tend to open at right angles to the motion, but only the transforms are pinned to small circles by the kinematics.
+
+## Three plates and a triangle that must close
+
+Angular velocities about a common centre add as vectors: A relative to C is A relative to B plus B relative to C, so a round trip returns nothing.
+
+<Equation id="eqn:euler-pole-plates-4" number="4" caption="Circuit closure for plates A, B and C, where ω with subscript AB is A relative to B. Crossing with r, the velocities sum to zero at every point." latex="\boldsymbol{\omega}_{AB} + \boldsymbol{\omega}_{BC} + \boldsymbol{\omega}_{CA} = \mathbf{0} \quad\Longrightarrow\quad \mathbf{v}_{AB} + \mathbf{v}_{BC} + \mathbf{v}_{CA} = \mathbf{0}">
+
+$$
+\boldsymbol{\omega}_{AB} + \boldsymbol{\omega}_{BC} + \boldsymbol{\omega}_{CA} = \mathbf{0} \quad\Longrightarrow\quad \mathbf{v}_{AB} + \mathbf{v}_{BC} + \mathbf{v}_{CA} = \mathbf{0}
+$$
+
+</Equation>
+
+Where three plates meet, the three relative velocities drawn head to tail form a closed triangle, the construction McKenzie and Morgan (1969) used to classify triple junctions. At the Azores junction, taken here as 39.4°N 29.7°W, NUVEL-1A gives Eurasia relative to North America 23.2 mm/yr towards S83.2°E, North America relative to Africa 19.4 mm/yr towards N75.8°W, and Africa relative to Eurasia 4.7 mm/yr towards S64.4°W. Two fast, nearly opposite legs fix the slow third, a boundary hard to measure directly.
+
+![Plate for Eurasia and North America. A blue sine curve of speed against angular distance from the pole peaks at 23.8 mm/yr, with rose dots for the Gakkel Ridge at 12.1, Iceland at 18.3 and 40°N at 23.1 mm/yr, and a copper bar for the measured 22.9. Below, the Azores triangle of 23.2, 19.4 and 4.7 mm/yr sums to 0.0 mm/yr.](./atlantic-sine-law-closure.svg)
+
+The Lab's rate slider rescales the first leg only, which breaks the circuit on purpose. At 1.046 the Azores triangle opens by 1.1 mm/yr, and the Mendocino triangle of North America, the Pacific and Juan de Fuca by 2.1 mm/yr. NUVEL-1A is the 1990 NUVEL-1 model with every angular velocity multiplied by 0.9562 after the magnetic reversal timescale was revised, and $1/0.9562 = 1.046$. That slowed the San Andreas prediction from 47.8 to 45.7 mm/yr without moving a pole, and every circuit stayed closed.
+
+Real circuits do not all close. MORVEL tests six three-plate circuits and two fail. Pacific, Cocos and Nazca miss by 14 ± 5 mm/yr (95% limits) at the Galápagos triple junction. The slider at 1.114 on Nazca and the Pacific opens a gap of that size. A failed closure is how the method reports a deforming plate or biased data on one boundary.
+
+## What the model leaves out
+
+Plates are not perfectly rigid. Some boundaries are zones hundreds of kilometres wide, and the southern Juan de Fuca plate deforms. Its angular velocity is an addition to the NUVEL-1A table, not part of the global fit. MORVEL also notes that Baja California moves several mm/yr relative to the Pacific, which blurs the Gulf of California site.
+
+The sphere is an approximation. Earth's radius runs from 6357 km at the poles to 6378 km at the equator, within 0.25% of 6371 km, which shifts even an East Pacific Rise speed by only about 0.3 mm/yr.
+
+An angular velocity is instantaneous, and the timeline holds it for 30 Myr. Poles migrate and rates change: MORVEL's 0.78 Myr rates on the East Pacific Rise are 5 mm/yr below the 3.16 Myr averages of NUVEL-1A. The timeline is geometry, not forecast.
+
+The scene is a diagram. The plate is a lune with a stepped ridge drawn through the named sites where it can be, although the real boundary between North America and the Pacific is mostly transform. And kinematics says nothing about why plates move. Slab pull and ridge push belong to a different model.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/euler-pole-plates/)
+- Charles DeMets, Richard Gordon, Donald Argus and Seth Stein, [Effect of recent revisions to the geomagnetic reversal time scale on estimates of current plate motions](https://doi.org/10.1029/94GL02118) (*Geophysical Research Letters* 21, 1994)
+- Charles DeMets, Richard Gordon and Donald Argus, [Geologically current plate motions](https://doi.org/10.1111/j.1365-246X.2009.04491.x) (*Geophysical Journal International* 181, 2010)
+- Charles DeMets, Richard Gordon, Donald Argus and Seth Stein, Current plate motions (*Geophysical Journal International* 101, 1990)
+- Dan McKenzie and Robert Parker, The North Pacific: an example of tectonics on a sphere (*Nature* 216, 1967)
+- W. Jason Morgan, Rises, trenches, great faults, and crustal blocks (*Journal of Geophysical Research* 73, 1968)
+- Dan McKenzie and W. Jason Morgan, Evolution of triple junctions (*Nature* 224, 1969)
+- J. Tuzo Wilson, A new class of faults and their bearing on continental drift (*Nature* 207, 1965)
+- Kerry Sieh and Richard Jahns, Holocene activity of the San Andreas fault at Wallace Creek, California (*Geological Society of America Bulletin* 95, 1984)
+- Allan Cox and Robert Hart, *Plate Tectonics: How It Works* (Blackwell, 1986)

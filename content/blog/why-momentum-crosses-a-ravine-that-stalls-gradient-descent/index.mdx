@@ -1,0 +1,160 @@
+---
+title: "Why momentum crosses a ravine that stalls gradient descent"
+date: "2026-12-18T00:00:00.000Z"
+description: "On a quadratic valley 100 times steeper across than along, gradient descent needs 691 iterations where a heavy ball needs 86, with a step gradient descent could not survive."
+labels: ai,machine-learning,optimisation,gradient-descent
+draft: true
+release: false
+heroImage: /blog/why-momentum-crosses-a-ravine-that-stalls-gradient-descent/hero.webp
+takeaways:
+  - "On a quadratic with condition number 100, the best constant step leaves gradient descent with 98.02% of its distance to the minimum after each iteration, so a million-fold reduction takes 691 iterations."
+  - "Polyak's heavy ball with step 3.306 and momentum 0.6694 has spectral radius 0.8182, exactly the rate gradient descent reaches at condition number 10."
+  - "That rate is asymptotic. A double eigenvalue makes the error decay like k times 0.8182 to the k, so the count is 86 iterations rather than 69, and the loss first rises 9.70-fold."
+  - "The tuning sits 1% inside its stability limit: momentum 0.65 in place of 0.6694 diverges, while momentum 0.95 slows the rate to 0.9749."
+---
+
+Take a bowl-shaped loss $f(x, y) = \tfrac{1}{2}(\lambda_1 x^2 + \lambda_2 y^2)$ whose walls curve 100 times more sharply than its floor. Give gradient descent the best constant step it could ever use on that bowl. Each iteration still leaves it with 98.02% of its distance to the minimum, so shrinking that distance a million-fold takes 691 iterations.
+
+Now add one term to the update: a fraction $\beta$ of the previous step. With the right $\beta$ the same job takes 86 iterations from the same start. The way it gets there is the odd part. Its step is 1.65 times the largest step plain gradient descent can survive, and four iterations in, its loss is 9.70 times higher than where it started.
+
+We'll assume you're comfortable with gradients of a quadratic and with the eigenvalues of a $2 \times 2$ matrix. Everything here is dimensionless. The steep curvature is $\lambda_2 = 1$ and the shallow one is $\lambda_1 = 1/\kappa$, where $\kappa = \lambda_2 / \lambda_1$ is the condition number, so every step size $\alpha$ is in units of $1/\lambda_2$. The minimum is the origin, the error of an iterate $w_k = (x_k, y_k)$ is its distance $\|w_k\|$ from it, and a rate is the factor that distance picks up per iteration. The loss carries the square of that factor. Both methods start at rest from $w_0 = (-1, 0.15)$.
+
+## Gradient descent is as slow as its flattest direction
+
+Because the two coordinates of our bowl don't interact, gradient descent treats each one separately. A coordinate with curvature $\lambda$ is multiplied by the same number every iteration.
+
+<Equation id="eqn:momentum-ravine-1" number="1" caption="Gradient descent on a quadratic: each coordinate is scaled by a fixed factor per step, and the best constant step balances the flattest and steepest coordinates." latex="w_{k+1} = w_k - \alpha \nabla f(w_k) \;\Longrightarrow\; e_{k+1} = (1 - \alpha\lambda)\, e_k, \qquad \min_{\alpha}\, \max_{\lambda \in \{\lambda_1, \lambda_2\}} |1 - \alpha\lambda| = \frac{\kappa - 1}{\kappa + 1} \;\;\text{at}\;\; \alpha = \frac{2}{\lambda_1 + \lambda_2}">
+
+$$
+w_{k+1} = w_k - \alpha \nabla f(w_k) \;\Longrightarrow\; e_{k+1} = (1 - \alpha\lambda)\, e_k, \qquad \min_{\alpha}\, \max_{\lambda \in \{\lambda_1, \lambda_2\}} |1 - \alpha\lambda| = \frac{\kappa - 1}{\kappa + 1} \;\;\text{at}\;\; \alpha = \frac{2}{\lambda_1 + \lambda_2}
+$$
+
+</Equation>
+
+The two coordinates want opposite things. The steep one diverges unless $|1 - \alpha\lambda_2| < 1$, which caps the step at $\alpha < 2/\lambda_2$. The shallow one barely moves unless $\alpha$ is large. The best compromise makes the two factors equal in size and opposite in sign: $+\rho$ along the valley and $-\rho$ across it, with $\rho = (\kappa - 1)/(\kappa + 1)$.
+
+At $\kappa = 100$ that step is $200/101 = 1.980$, 1% short of the limit of 2, and $\rho = 99/101 = 0.9802$. The minus sign is the zigzag. The steep coordinate flips sign every iteration while the shallow one keeps its sign, so the iterates hop between the two lines $y = \pm 0.15x$ and close in on the origin inside a wedge.
+
+![Loss surface of a quadratic ravine with condition number 100 after 30 iterations. The amber gradient-descent path zigzags inside a narrow wedge and has covered 45% of the way to the minimum, while the violet heavy-ball path has swung high up both walls and already sits beside the minimum.](./ravine-race-at-30-iterations.webp)
+
+Since both coordinates shrink by exactly $\rho$ in size, $\|w_k\| = \rho^k \|w_0\|$ holds for every start, with no hidden constant. We can count: $\rho^{690}$ is still above $10^{-6}$ and $\rho^{691}$ is below it. The loss goes as $\rho^{2k}$ and falls a million-fold in 346.
+
+## Momentum makes each coordinate an oscillator
+
+Boris Polyak's 1964 method keeps the gradient step and adds the previous displacement, scaled by $\beta$. It is known as the heavy ball, after a mass rolling through the bowl with friction. One coordinate now needs two numbers to describe it, where it is and where it just was.
+
+Unrolled from a start at rest, each displacement is a weighted sum of every gradient so far, $w_{k+1} - w_k = -\alpha \sum_{j=0}^{k} \beta^j \nabla f(w_{k-j})$. Along the valley the gradients keep pointing the same way, so they pile up to as much as $1/(1 - \beta)$ plain steps, which is 3.0 of them at the $\beta = 0.6694$ we are about to derive. Across the valley they alternate in sign and partly cancel. That picture is a fair first guess. The eigenvalues make it exact, and they show where it is too optimistic.
+
+<Equation id="eqn:momentum-ravine-2" number="2" caption="The heavy-ball update and the 2 by 2 matrix that advances one coordinate of curvature lambda. Its trace is 1 + beta - alpha lambda and its determinant is beta." latex="w_{k+1} = w_k - \alpha \nabla f(w_k) + \beta\,(w_k - w_{k-1}) \;\Longrightarrow\; \begin{pmatrix} e_{k+1} \\ e_k \end{pmatrix} = \begin{pmatrix} 1 + \beta - \alpha\lambda & -\beta \\ 1 & 0 \end{pmatrix} \begin{pmatrix} e_k \\ e_{k-1} \end{pmatrix}">
+
+$$
+w_{k+1} = w_k - \alpha \nabla f(w_k) + \beta\,(w_k - w_{k-1}) \;\Longrightarrow\; \begin{pmatrix} e_{k+1} \\ e_k \end{pmatrix} = \begin{pmatrix} 1 + \beta - \alpha\lambda & -\beta \\ 1 & 0 \end{pmatrix} \begin{pmatrix} e_k \\ e_{k-1} \end{pmatrix}
+$$
+
+</Equation>
+
+How fast a coordinate decays is now set by the eigenvalues of that matrix, the roots of $z^2 - tz + \beta = 0$ with $t = 1 + \beta - \alpha\lambda$.
+
+<Equation id="eqn:momentum-ravine-3" number="3" caption="Eigenvalues of one coordinate. Inside the band they form a complex pair of modulus root beta; the pair stays inside the unit circle up to a step of 2(1 + beta) over lambda." latex="\begin{aligned} z_\pm &= \tfrac{1}{2}\Bigl(t \pm \sqrt{t^2 - 4\beta}\Bigr), \qquad t = 1 + \beta - \alpha\lambda \\ |z_\pm| &= \sqrt{\beta} \iff (1 - \sqrt{\beta})^2 \le \alpha\lambda \le (1 + \sqrt{\beta})^2 \\ |z_\pm| &< 1 \iff 0 < \alpha\lambda < 2(1 + \beta), \qquad 0 \le \beta < 1 \end{aligned}">
+
+$$
+\begin{aligned}
+z_\pm &= \tfrac{1}{2}\Bigl(t \pm \sqrt{t^2 - 4\beta}\Bigr), \qquad t = 1 + \beta - \alpha\lambda \\
+|z_\pm| &= \sqrt{\beta} \iff (1 - \sqrt{\beta})^2 \le \alpha\lambda \le (1 + \sqrt{\beta})^2 \\
+|z_\pm| &< 1 \iff 0 < \alpha\lambda < 2(1 + \beta), \qquad 0 \le \beta < 1
+\end{aligned}
+$$
+
+</Equation>
+
+The middle line is the whole trick. The product of the two roots is the determinant, $\beta$. When the roots are a complex-conjugate pair they have the same modulus, so each has modulus $\sqrt{\beta}$ whatever $\lambda$ is. Inside that band the curvature drops out of the rate entirely. A coordinate with real roots is slower, because two unequal real numbers with product $\beta$ can't both be as small as $\sqrt{\beta}$.
+
+The last line says momentum also moves the wall. Gradient descent ($\beta = 0$) is stable up to $\alpha\lambda_2 = 2$. With momentum the limit becomes $2(1 + \beta)$.
+
+## Polyak's tuning sits at the tip of a horn
+
+So the plan is to get both curvatures inside the band with the smallest $\beta$ we can. The band's ends are in the ratio $\bigl((1 + \sqrt{\beta})/(1 - \sqrt{\beta})\bigr)^2$ and it has to cover $\alpha\lambda_1$ to $\alpha\lambda_2$, a ratio of $\kappa$. The smallest $\beta$ that fits puts one curvature on each edge.
+
+<Equation id="eqn:momentum-ravine-4" number="4" caption="Polyak's optimal step and momentum for curvatures between lambda 1 and lambda 2, and the spectral radius r they give." latex="\alpha^\star = \frac{4}{\bigl(\sqrt{\lambda_1} + \sqrt{\lambda_2}\bigr)^2}, \qquad \beta^\star = \left(\frac{\sqrt{\kappa} - 1}{\sqrt{\kappa} + 1}\right)^{2}, \qquad r = \sqrt{\beta^\star} = \frac{\sqrt{\kappa} - 1}{\sqrt{\kappa} + 1}">
+
+$$
+\alpha^\star = \frac{4}{\bigl(\sqrt{\lambda_1} + \sqrt{\lambda_2}\bigr)^2}, \qquad \beta^\star = \left(\frac{\sqrt{\kappa} - 1}{\sqrt{\kappa} + 1}\right)^{2}, \qquad r = \sqrt{\beta^\star} = \frac{\sqrt{\kappa} - 1}{\sqrt{\kappa} + 1}
+$$
+
+</Equation>
+
+At $\kappa = 100$ these are $\alpha^\star = 400/121 = 3.306$, $\beta^\star = 81/121 = 0.6694$ and $r = 9/11 = 0.8182$. Compare $r$ with $\rho$: it is the same formula with $\sqrt{\kappa}$ in place of $\kappa$. Gradient descent on a bowl with $\kappa = 10$ contracts at exactly $9/11$ too. Momentum takes the square root of the condition number.
+
+The step deserves a second look. It is $1 + \beta^\star = 1.669$ times gradient descent's best step and 1.65 times gradient descent's stability limit. It is legal only because momentum moved the limit to $2(1 + \beta^\star) = 3.339$. Both tuned methods end up the same factor $(\kappa + 1)/\kappa$ inside their own limit, which is 1% here.
+
+![Linked plate at iteration 86 for condition number 100. Top panel: log distance against iteration, with gradient descent falling along its 0.9802 line to 0.179 and heavy ball running parallel to and above its dashed 0.8182 line, crossing one millionth at iteration 86 where the dashed line crossed at 69. Bottom panel: the step and momentum plane, with the stable region, the violet horn where every coordinate contracts at root beta, and the two operating points at step 1.980 with no momentum and step 3.306 with momentum 0.6694.](./error-decay-and-stability-map.svg)
+
+The lower panel of the plate draws this. Left of the slanted line the steep coordinate is stable. Inside the violet horn both coordinates are in the band, so the rate is $\sqrt{\beta}$ and lower is faster. Polyak's tuning is the tip, with the stability line a hair to its right.
+
+<Callout type="info">
+Two coordinates are enough. Any curvature strictly between $\lambda_1$ and $\lambda_2$ lands inside the band at this tuning and contracts at the same modulus $r$. More dimensions change the transient and leave the rate alone.
+</Callout>
+
+## A double root makes the rate asymptotic
+
+At the tip each coordinate sits exactly on a band edge, where the two roots merge: a double root $+r$ for the shallow coordinate and $-r$ for the steep one. A $2 \times 2$ matrix with a repeated eigenvalue of this kind can't be diagonalised, and its powers grow a factor linear in $k$. With a double root $z$ the solutions have the form $(a + bk)z^k$. Starting from rest, with $w_{-1} = w_0$, the first step is a plain gradient step, $e_1 = (1 - \alpha\lambda)e_0$, and that fixes $b$.
+
+<Equation id="eqn:momentum-ravine-5" number="5" caption="The optimally tuned heavy ball started at rest. Each coordinate carries a factor linear in k on top of the geometric decay." latex="x_k = \bigl(1 + (1 - r)\,k\bigr)\, r^{k}\, x_0, \qquad y_k = \bigl(1 + (1 + r)\,k\bigr)\, (-r)^{k}\, y_0">
+
+$$
+x_k = \bigl(1 + (1 - r)\,k\bigr)\, r^{k}\, x_0, \qquad y_k = \bigl(1 + (1 + r)\,k\bigr)\, (-r)^{k}\, y_0
+$$
+
+</Equation>
+
+So $r$ is a spectral radius. It tells us $\|w_k\|^{1/k} \to r$, and it does not tell us $\|w_k\| \le r^k \|w_0\|$. The steep coordinate shows the gap first. Its bracket grows faster than $r^k$ shrinks, and $|y_k|$ peaks at 3.71 times its starting value at iteration 4, close to $\sqrt{\kappa}/e = 3.68$. The loss peaks there as well, at 9.70 times its initial value, and stays above gradient descent's loss for the first 18 iterations. The distance is kinder: it overshoots by 1.6% and is ahead of gradient descent from iteration 5.
+
+The linear factor also moves the finish line. The rate alone predicts $\ln 10^{-6} / \ln r = 68.8$, so 69 iterations. From our start the count is 86. A start along the valley alone needs 83 and one across it needs 95, and every other start falls in between. Against 691 that is still an eightfold saving.
+
+Open the Lab at its entry stop, **k = 30**. Gradient descent reads distance 0.549 and the heavy ball reads 0.0253. Step back to **Transient peak (k = 4)** to catch the heavy ball's loss at 9.70, then forward to **Heavy ball at 10⁻⁶ (k = 86)**, where gradient descent still has 0.179 of its distance to go. The two staffs past the valley mouth show the loss per decade.
+
+<SpatialLab slug="momentum-ravine" />
+
+<PullQuote>
+The path that wins looks reckless at first. Four steps in, it has climbed the walls until its loss is nearly ten times where it began, yet it arrives while the careful one still has 18% of its distance to go.
+</PullQuote>
+
+<Callout type="thinking">
+Some food for thought. Nudge the momentum up to $\beta = 0.686$ and the rate gets worse, 0.8282, yet the count to $10^{-6}$ drops from 86 to 78. The roots split into a complex pair and the linear factor disappears. The asymptotically best tuning and the best tuning for a fixed budget are different things.
+</Callout>
+
+## Too much, too little and too far
+
+Drag **Condition number** to $\kappa = 1000$ and the gap widens to 6,908 iterations against 289. The transient grows as well, to 11.6 times the starting offset at iteration 15, which is why 289 is well above the 219 the rate predicts.
+
+Pick **Too much momentum (β = 0.95)**. The operating point is now deep inside the horn, with both coordinates well within the band, so everything decays at $\sqrt{0.9504} = 0.9749$. That is barely better than gradient descent's 0.9802: 537 iterations against 691. The picture changes character. The shallow coordinate has complex roots, so the ball rolls through the minimum, out to $x = +0.65$ on the far side, and back.
+
+![Top view of the ravine at condition number 100 after 30 iterations with momentum 0.95. The amber gradient-descent zigzag is unchanged, while the violet heavy-ball path has overshot the minimum to the far end of the valley and swung back past it, still ringing across the walls.](./too-much-momentum-overshoot.webp)
+
+Too little momentum is worse. Keeping $\alpha^\star$ fixed, the stability limit $2(1 + \beta)$ slides below the step once $\beta < 0.6529$. At $\beta = 0.66$ the rate has already slipped to 0.9539, and at $\beta = 0.65$ the factor is 1.0161 and the run diverges. **Momentum off, same step (β = 0)** takes this to the end: plain gradient descent at the heavy ball's step multiplies the steep coordinate by $-2.3058$ every iteration.
+
+<Callout type="warning">
+**Step 5% past the limit** scales both steps by 1.05, beyond the shared 1% margin. Gradient descent then grows by 1.0792 per iteration and the heavy ball by 1.2777. Past the wall, momentum throws you out faster.
+</Callout>
+
+On this bowl, if you have to guess, the cheap direction to be wrong in is more momentum and a smaller step. A step 10% short of $\alpha^\star$ at $\beta^\star$ still converges, at 0.8719 per iteration.
+
+## What the model leaves out
+
+Everything above leans on the loss being an exact quadratic with $\lambda_1$ and $\lambda_2$ known in advance. Off quadratics the eigenvalue argument has nothing to stand on, and the tuning can fail outright.
+
+Lessard, Recht and Packard built a one-dimensional function whose gradient has slope 25, then 1, then 25 again. It is as well conditioned as a quadratic with $\kappa = 25$, for which Polyak's tuning is $\alpha = 1/9$, $\beta = 4/9$. Started at rest from $x_0 = 3.3$, the heavy ball settles into the cycle $-1.80 \to 2.12 \to 0.65$ and never reaches the minimum at 0. The model reproduces that cycle. Nesterov's variant, which evaluates the gradient at a look-ahead point, keeps a $\sqrt{\kappa}$-type guarantee on that whole class of functions.
+
+The gradients here are exact. With minibatch noise the iterates settle into a noisy neighbourhood of the minimum whose size depends on $\alpha$ and $\beta$, and the geometric rates describe only the approach to it. Deep networks are not quadratics either, their curvature changes along the path, and nobody hands you $\kappa$. A momentum like 0.9 is then picked by habit and tuned by experiment.
+
+The Lab also fixes the start and draws a window of the surface to scale. A path that leaves the window is cut at the wall, and the gauges stop at $10^{-8.5}$ of the starting loss.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/momentum-ravine/)
+
+- Boris Polyak, *Some methods of speeding up the convergence of iteration methods* (USSR Computational Mathematics and Mathematical Physics 4(5), 1964): introduces the heavy-ball method and its optimal parameters on quadratics.
+- Gabriel Goh, [*Why Momentum Really Works*](https://distill.pub/2017/momentum/) (Distill, 2017): the eigenvalue picture of momentum, with interactive figures.
+- Laurent Lessard, Benjamin Recht and Andrew Packard, *Analysis and Design of Optimization Algorithms via Integral Quadratic Constraints* (SIAM Journal on Optimization 26(1), 2016): the non-quadratic counterexample and a framework for certifying rates.
+- Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (Kluwer, 2004): accelerated gradient methods with guarantees for strongly convex functions.
+- Ilya Sutskever, James Martens, George Dahl and Geoffrey Hinton, *On the importance of initialization and momentum in deep learning* (ICML 2013): momentum in the training of deep networks.

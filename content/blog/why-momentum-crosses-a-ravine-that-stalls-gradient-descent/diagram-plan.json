@@ -1,0 +1,32 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Gradient descent is as slow as its flattest direction": {
+      "figure": "./ravine-race-at-30-iterations.webp",
+      "teaches": "See the gradient-descent path flip between the walls inside a narrowing wedge and compare how far each method has travelled along the valley after the same 30 iterations.",
+      "source": "Equation 1 simulated in the Lab model at condition number 100 from the start (-1, 0.15): gradient descent at step 1.980 has 0.549 of its distance left, heavy ball at step 3.306 and momentum 0.6694 has 0.0253. Polyak (1964)."
+    },
+    "Momentum makes each coordinate an oscillator": {
+      "proseOnly": "Equations 2 and 3 carry the argument: the 2 by 2 iteration matrix, its eigenvalues, the complex band of modulus root beta and the stability limit 2(1 + beta)."
+    },
+    "Polyak's tuning sits at the tip of a horn": {
+      "figure": "./error-decay-and-stability-map.svg",
+      "teaches": "Locate both operating points against the stability line and the horn where every coordinate contracts at root beta, and read off that heavy ball crosses one millionth at iteration 86 while its rate alone predicts 69.",
+      "source": "Equations 3 and 4 evaluated in the Lab model at condition number 100 and iteration 86; error curves are the simulated distance to the minimum, dashed lines are pure geometric decay at 0.9802 and 0.8182. Polyak (1964); Goh (2017)."
+    },
+    "A double root makes the rate asymptotic": {
+      "proseOnly": "Equation 5 gives the closed form with its linear factor and the paragraph works the counts 69, 83, 86 and 95; the interactive Lab sits here and the plate above already draws the offset between the curve and its rate line."
+    },
+    "Too much, too little and too far": {
+      "figure": "./too-much-momentum-overshoot.webp",
+      "teaches": "Contrast the unchanged gradient-descent zigzag with a heavy-ball path at momentum 0.95 that overshoots the minimum along the valley to x = +0.65 and rings back.",
+      "source": "Lab model at condition number 100, step 3.306, momentum 0.9504, iteration 30, seen from above; spectral radius 0.9749 from Equation 3."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the scope boundary: exact quadratic, known curvatures, exact gradients, with the Lessard, Recht and Packard limit cycle as the worked failure off quadratics."
+    },
+    "Reading further": {
+      "proseOnly": "A list of primary sources."
+    }
+  }
+}

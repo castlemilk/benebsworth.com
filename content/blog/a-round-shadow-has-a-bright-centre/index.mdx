@@ -1,0 +1,154 @@
+---
+title: "A round shadow has a bright centre"
+date: "2026-12-18T00:00:00.000Z"
+description: "Put a 2 mm disc in a laser beam and the middle of its shadow is as bright as the open beam. Fresnel zones show why, and why a hole of the same size can go dark."
+labels: physics,optics,diffraction,wave-optics
+draft: true
+release: false
+heroImage: /blog/a-round-shadow-has-a-bright-centre/hero.webp
+takeaways:
+  - "Behind an opaque disc of radius 1 mm, with 633 nm light and a screen 0.79 m away, the centre of the shadow receives 1.000 of the unobstructed intensity."
+  - "A hole of the same size at the same Fresnel number N = a²/(λb) = 2 gives 0.000 on the axis. In general the hole gives 4 sin²(πN/2), anywhere from 0 to 4 times the open beam."
+  - "The hole's on-axis amplitude is 1 − e^{iπN}, and disc plus hole rebuild the open beam, so the disc's amplitude e^{iπN} has length 1 for every N. Obliquity trims the intensity by at most (a/b)² = 1.6 × 10⁻⁶."
+  - "Near the axis the spot follows J₀²(2πar/λb), which puts its first dark ring at 0.383 λb/a = 191 µm. Direct integration of the diffraction integral puts it at 189 µm."
+---
+
+Stand a small ball bearing in a laser beam and look at its shadow on the far wall. The middle of that shadow ought to be the darkest point in the room. Take a disc of radius $a = 1\text{ mm}$, red helium-neon light at $\lambda = 633\text{ nm}$, and a screen $b = 0.79\text{ m}$ behind the disc. Call $I_0$ the intensity the screen would receive with the disc removed. At the centre of the shadow the intensity is $1.000\,I_0$.
+
+Now swap the disc for a hole of the same radius in an opaque sheet, so that the light has a clear run down the axis. The same point on the screen receives $0.000\,I_0$. Blocking the axis lights it, and opening the axis darkens it.
+
+The history is worth a paragraph. In 1818 Augustin Fresnel sent the Paris Académie des Sciences a memoir on diffraction for its prize competition. Siméon Denis Poisson, one of the judges, deduced from Fresnel's integrals that the centre of a round screen's shadow should be as bright as if the screen were absent. François Arago tried it and saw the spot, and the commission's report, which he wrote, records both the deduction and the observation. Delisle and Maraldi had described a bright centre in round shadows about a century earlier, before any theory asked for one.
+
+We'll assume complex amplitudes, Huygens' picture of a wavefront as a sheet of secondary sources, and a first course in Bessel functions for the last section. Lengths are in millimetres across the beam and metres along it. Fields are scalar amplitudes $U$ with time dependence $e^{-i\omega t}$, divided by the unobstructed amplitude at the screen, so the open beam is exactly 1 and every intensity is a multiple of $I_0$. The treatment is paraxial: $a \ll b$ throughout.
+
+## Slicing the wavefront into zones
+
+Let $P$ be the point where the axis meets the screen. A wavelet leaving the obstacle plane at radius $\rho$ travels $\sqrt{b^2 + \rho^2} \approx b + \rho^2/(2b)$ to reach $P$, so it arrives late by a phase $\pi\rho^2/(\lambda b)$. Fresnel's move was to cut the wavefront into rings across which that phase grows by $\pi$.
+
+<Equation id="eqn:arago-spot-1" number="1" caption="Outer radius of the n-th Fresnel zone seen from the axial point P, and the Fresnel number N, which counts how many zones fit inside radius a." latex="\rho_n = \sqrt{n\lambda b}, \qquad N = \frac{a^2}{\lambda b}">
+
+$$
+\rho_n = \sqrt{n\lambda b}, \qquad N = \frac{a^2}{\lambda b}
+$$
+
+</Equation>
+
+Every zone has the same area, $\pi\lambda b$, because $\rho_n^2$ grows linearly in $n$. For our numbers $\lambda b = 0.500\text{ mm}^2$, so the first zone has radius $\rho_1 = 0.707\text{ mm}$ and the second ends at $\rho_2 = 1.000\text{ mm}$. Each zone covers $1.57\text{ mm}^2$ and the disc covers $3.14\text{ mm}^2$. The Fresnel number is $N = 2.000$: the disc hides two zones, and the hole would reveal the same two.
+
+Adding the wavelets from the part of the wavefront between two radii is a one-line integral once we count in zones. Put $\sigma = \rho^2/(\lambda b)$, so that equal steps of $\sigma$ are equal areas and the phase is $\pi\sigma$. In the Huygens-Fresnel sum each unit of area carries a weight $1/(i\lambda b)$, and a ring of area $\pi\lambda b\,d\sigma$ therefore carries $-i\pi\,d\sigma$.
+
+<Equation id="eqn:arago-spot-2" number="2" caption="On-axis amplitude from the part of the wavefront between zone counts σ₁ and σ₂, in units of the unobstructed amplitude." latex="\frac{U(P)}{U_0} = -i\pi\int_{\sigma_1}^{\sigma_2} e^{i\pi\sigma}\,d\sigma = e^{i\pi\sigma_1} - e^{i\pi\sigma_2}">
+
+$$
+\frac{U(P)}{U_0} = -i\pi\int_{\sigma_1}^{\sigma_2} e^{i\pi\sigma}\,d\sigma = e^{i\pi\sigma_1} - e^{i\pi\sigma_2}
+$$
+
+</Equation>
+
+One whole zone, from $\sigma = n-1$ to $n$, contributes $2(-1)^{n-1}$: twice the open-beam amplitude, with a sign that flips from each zone to the next. The whole wavefront has to add up to 1, and it does. As $\sigma_2$ runs to infinity the last term keeps circling, and the slow weakening of the outer zones (obliquity, and the $1/s$ spreading we dropped) lets it average to zero. What survives is $e^{0} = 1$, half the contribution of the first zone alone.
+
+## A hole swings between zero and four
+
+A hole of radius $a$ exposes $\sigma$ from 0 to $N$ and nothing else, so equation (2) gives its on-axis field directly.
+
+<Equation id="eqn:arago-spot-3" number="3" caption="On-axis amplitude and intensity behind a circular hole of Fresnel number N." latex="\frac{U_\text{hole}(P)}{U_0} = 1 - e^{i\pi N}, \qquad \frac{I_\text{hole}}{I_0} = 4\sin^2\frac{\pi N}{2}">
+
+$$
+\frac{U_\text{hole}(P)}{U_0} = 1 - e^{i\pi N}, \qquad \frac{I_\text{hole}}{I_0} = 4\sin^2\frac{\pi N}{2}
+$$
+
+</Equation>
+
+At $N = 1$ the hole passes one zone, the amplitude is 2 and the intensity is four times that of the open beam. A sheet of metal with a pinhole in it puts more light on the axis than no sheet at all. At $N = 2$ the second zone arrives half a cycle late with equal area and cancels the first, which is the $0.000$ we started with. Since $N = a^2/(\lambda b)$, walking the screen away from a $1\text{ mm}$ hole sweeps $N$ downwards. At $b = 0.79\text{ m}$ the centre is dark, and at $b = 1.58\text{ m}$, where $N = 1.000$, it reaches $4.000\,I_0$.
+
+![Perspective view of a 1 mm hole in an opaque violet sheet at N = 2.000. One cyan and one rose Fresnel zone show through the hole, and the gold intensity relief on the screen below has a dark centre surrounded by a bright ring of 1.936 I₀ at 305 µm.](./hole-dark-centre-two-zones.webp)
+
+The energy has not gone anywhere. The relief shows where it went: into a bright ring of $1.936\,I_0$ at $305\,\mu\text{m}$ from the axis. Integrated over the screen, the hole passes its own area's worth of the beam, whatever $N$ is.
+
+## The disc keeps what the hole throws away
+
+An opaque disc exposes everything the hole blocks: $\sigma$ from $N$ to infinity. The upper limit averages away as before, and equation (2) leaves a single term.
+
+<Equation id="eqn:arago-spot-4" number="4" caption="On-axis amplitude behind an opaque disc. Disc and hole together rebuild the unobstructed wave, which is Babinet's principle." latex="\frac{U_\text{disc}(P)}{U_0} = e^{i\pi N} = 1 - \frac{U_\text{hole}(P)}{U_0}, \qquad \frac{I_\text{disc}}{I_0} = 1">
+
+$$
+\frac{U_\text{disc}(P)}{U_0} = e^{i\pi N} = 1 - \frac{U_\text{hole}(P)}{U_0}, \qquad \frac{I_\text{disc}}{I_0} = 1
+$$
+
+</Equation>
+
+The disc's amplitude has length 1 whatever $N$ is. Only its phase turns. The hole's amplitude $1 - e^{i\pi N}$ is a chord of a unit circle centred on the open-beam amplitude, and it can be anything from 0 to 2 long. The disc's amplitude is the radius of that same circle, and a radius doesn't change length.
+
+There is a more physical way to say it. Every point on the rim of the disc is the same distance, $\sqrt{a^2 + b^2}$, from $P$. Whatever the rim sends towards the axis arrives in step, for any wavelength and any distance. That is why the centre stays bright in white light.
+
+<PullQuote>
+The hole's amplitude is a chord of a circle and the disc's is the radius. A radius doesn't change length.
+</PullQuote>
+
+How exact is "1"? The zone argument is paraxial. The scalar diffraction integrals can be done on the axis without that approximation, and then the answer depends on the boundary condition assumed in the obstacle plane. With $\cos\chi = b/\sqrt{a^2+b^2}$, the first Rayleigh-Sommerfeld integral gives $I/I_0 = \cos^2\chi = b^2/(a^2+b^2)$, the second gives exactly 1, and Kirchhoff's, which is their mean, gives $\left(\tfrac{1}{2}(1+\cos\chi)\right)^2$. For our disc those are $1 - 1.60\times10^{-6}$, $1$ and $1 - 8.0\times10^{-7}$. The three disagree only in the sixth decimal place.
+
+![Perspective view of the entry state: a violet 1 mm disc covering two Fresnel zones, 24 cyan rim wavelets converging on the centre of its shadow 0.79 m below, and the gold intensity relief showing a dark bowl with a central spike that rises to the slate unobstructed level, I/I₀ = 1.000.](./disc-shadow-bright-centre.webp)
+
+Open the Lab below on **Disc at N = 2 (bright centre)**. It starts **On the axis**, where the readouts give $N = 2.000$ and $1.000$ behind the disc against $0.000$ behind the matching hole. The upper plane carries the exposed Fresnel zones, cyan for odd and rose for even. The gold relief is $I/I_0$ over the screen, with the slate ring at the open-beam level. Switch the obstacle to **Hole of the same size** and the spike becomes a pit.
+
+<SpatialLab slug="arago-spot" />
+
+Try **Hole at N = 1 (four times brighter)**, which moves the screen to $1.58\text{ m}$ and lifts the axis to $4.000\,I_0$. Then **3 mm bearing at 0.5 m (N = 7.1)**: the disc now hides seven zones, the centre still reads $1.000$, and a hole that size would give $3.884\,I_0$.
+
+## How wide the spot is
+
+Off the axis the rim is no longer equidistant from the detector, and in general there is no closed form. For a detector at radius $r$, with $u = r/a$, the paraxial field of the hole is one integral over the aperture.
+
+<Equation id="eqn:arago-spot-5" number="5" caption="Paraxial field of the hole at radius r = ua on the screen, with the aperture radius scaled to t = ρ/a. The disc's field is 1 minus this." latex="\frac{U_\text{hole}(r)}{U_0} = -2\pi i N\, e^{i\pi N u^2}\int_0^1 e^{i\pi N t^2}\, J_0(2\pi N u t)\, t\, dt, \qquad u = \frac{r}{a}">
+
+$$
+\frac{U_\text{hole}(r)}{U_0} = -2\pi i N\, e^{i\pi N u^2}\int_0^1 e^{i\pi N t^2}\, J_0(2\pi N u t)\, t\, dt, \qquad u = \frac{r}{a}
+$$
+
+</Equation>
+
+The Lab evaluates equation (5) by Gauss-Legendre quadrature for every sample of the relief. Two things check it. Setting $u = 0$ returns equation (3). And Lommel's nineteenth-century series for the same integral, which uses Bessel functions of every order and no quadrature at all, agrees with it to better than $10^{-10}$ across the whole range of the controls.
+
+Near the axis we can do better than numbers. A rim point at azimuth $\varphi$ is $b + (a^2 + r^2 - 2ar\cos\varphi)/(2b)$ from the detector, so around the rim the phase varies as $-2\pi N u\cos\varphi$. The average of $e^{-ix\cos\varphi}$ over a full turn is the Bessel function $J_0(x)$.
+
+<Equation id="eqn:arago-spot-6" number="6" caption="Intensity near the axis behind the disc, and the radius of the first dark ring from the first zero of J₀ at 2.405." latex="\frac{I_\text{disc}(r)}{I_0} \approx J_0^2\!\left(\frac{2\pi a r}{\lambda b}\right), \qquad r_1 \approx \frac{2.405}{2\pi}\,\frac{\lambda b}{a} = 0.383\,\frac{\lambda b}{a}">
+
+$$
+\frac{I_\text{disc}(r)}{I_0} \approx J_0^2\!\left(\frac{2\pi a r}{\lambda b}\right), \qquad r_1 \approx \frac{2.405}{2\pi}\,\frac{\lambda b}{a} = 0.383\,\frac{\lambda b}{a}
+$$
+
+</Equation>
+
+For the entry state equation (6) puts the first dark ring at $191\,\mu\text{m}$. The integral puts it at $189\,\mu\text{m}$, and the ring is not quite black: about 1% of $I_0$ is left there. Scrub the Lab's timeline to that radius and the 24 rim wavelets split evenly: 12 stay within a quarter cycle of the mean phase and 12 fall beyond it. The estimate improves as $N$ grows. It is 1.2% out at $N = 2$ and 0.1% out at $N = 7$, where the bearing preset gives $81\,\mu\text{m}$ either way.
+
+![Linked plate for the 1 mm disc at N = 2.000. Top: computed I/I₀ against r/a from the axis to 1.5a, falling from 1.000 on the axis to a dark ring at 189 µm, staying low across the shaded geometric shadow, reaching 0.335 at r = a and 1.236 at 1.5a, with the dashed J₀² estimate overlaid near the axis. Bottom: on-axis intensity against Fresnel number, flat at 1 for the disc and swinging between 0 and 4 for the hole.](./radial-profile-and-axis-plate.svg)
+
+Read the plate from left to right. The spot drops to its dark ring, the shadow stays dim ($0.105$ at half a radius), and the intensity is $0.335$ on the geometric edge before it overshoots to $1.236$ at $1.5a$. A straight edge would give exactly a quarter at its geometric shadow line. A round rim adds the wavelet from its far side, and on the edge the sum does have a closed form, $\tfrac{1}{4}\left[1 + 2J_0(2\pi N)\cos 2\pi N + J_0^2(2\pi N)\right]$. That is the $0.335$ above. As $N$ changes it swings with period $\tfrac{1}{2}$, mostly above a quarter, and from $N = 2$ up the excess stays within about $0.15/\sqrt{N}$.
+
+<Callout type="thinking">
+Equation (6) has $a$ in the denominator. A bigger disc throws a narrower spot, because wavelets from a wider rim fall out of step over a shorter sideways move. The disc puts a spot on its axis at every distance at once, and moving a point source sideways moves the spot the other way, keeping it on the line from the source through the disc's centre. The rim behaves like a crude ring-shaped lens.
+</Callout>
+
+## What the model leaves out
+
+The Lab is scalar and paraxial. The phase it drops is $(\pi/4)N(a/b)^2$, which is $2.5\times10^{-6}\text{ rad}$ at the entry state, and the obliquity correction above is of the same order. Neither is visible. Polarisation effects are confined to within a few wavelengths of the rim, and ours is some 1,600 wavelengths in radius.
+
+The idealisations that do bite are geometric. The rim must be round and clean on the scale of the Fresnel zones beside it, which are about $\lambda b/(2a) = 250\,\mu\text{m}$ wide here. Roughness comparable to that scrambles the phase of the rim wavelets and the spot fades.
+
+The source must also be small. The spot subtends about $0.383\,\lambda/a = 0.24\text{ mrad}$ from the disc, and a source wider than that smears it out. The Lab also takes a plane wave. A point source at distance $g$ in front of the disc adds its own curvature, and the Fresnel number becomes $a^2(1/g + 1/b)/\lambda$.
+
+<Callout type="info">
+Nothing here is special to light. The same integral describes any coherent wave meeting a round obstacle, and the spot has been observed with a beam of molecules (Reisinger and co-authors, 2009).
+</Callout>
+
+## Reading further
+
+- [Open the standalone Lab](/lab/arago-spot/)
+- François Arago, "Rapport fait par M. Arago à l'Académie des Sciences, au nom de la Commission qui avait été chargée d'examiner les Mémoires envoyés au concours pour le prix de la diffraction", *Annales de Chimie et de Physique* 11 (1819), 5 to 30: the commission's report, with Poisson's deduction and its test.
+- Augustin Fresnel, "Mémoire sur la diffraction de la lumière" (the crowned memoir), reprinted in *Œuvres complètes d'Augustin Fresnel*, vol. 1 (1866): zones, half-period sums and the integrals that carry his name.
+- Giacomo Filippo Maraldi, "Diverses expériences d'optique", *Histoire de l'Académie Royale des Sciences* (1723), 111 to 143: an early description of the bright centre.
+- Eugen Lommel, "Die Beugungserscheinungen einer kreisrunden Oeffnung und eines kreisrunden Schirmchens", *Abhandlungen der Bayerischen Akademie der Wissenschaften* 15, part 2 (1884), from p. 233: the series for the off-axis field of a round hole and a round screen.
+- Max Born and Emil Wolf, *Principles of Optics* (7th ed., 1999), chapter 8: Kirchhoff's theory, Fresnel diffraction and Lommel functions.
+- Joseph W. Goodman, *Introduction to Fourier Optics* (3rd ed., 2005), chapter 3: the Kirchhoff and Rayleigh-Sommerfeld formulations and how they differ.
+- James E. Harvey and James L. Forgham, "The spot of Arago: New relevance for an old phenomenon", *American Journal of Physics* 52 (1984), 243 to 247.
+- Thomas Reisinger and co-authors, "Poisson's spot with molecules", *Physical Review A* 79 (2009), 053823.

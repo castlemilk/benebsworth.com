@@ -1,0 +1,11 @@
+## Tilt an orbit until it keeps time with the Sun
+
+The scene opens on **Sun-synchronous (800 km)** at **Day 46**, paused. Earth is drawn with its 21.4 km equatorial bulge exaggerated 40 times, and the cyan orbit stands at $i = 98.6^\circ$. The violet line of nodes turns at $+0.9853^\circ$ a day against the amber mean Sun's $+0.9856^\circ$ a day. Both have swept 45° since day 0, so the sky-blue band between them still spans 22.5° and the readout shows `13:30 on day 46 · −0.5 min/yr`. Press play, then drag **Inclination i**: the exact answer for this altitude is $98.603^\circ$, and one step of 0.1° is worth 16.6 minutes a year.
+
+Select **Space station (51.6°)** for a prograde orbit whose node regresses at $-4.9510^\circ$ a day, moving the crossing 23.75 minutes earlier each day. **Polar (90°)** has a node rate of exactly zero and loses 3.94 minutes a day, reaching 07:30 on day 91. **Molniya (63.4°)** is an 11.96 hour ellipse whose perigee moves only $+0.0004^\circ$ a day while its node regresses $0.1490^\circ$ a day. Raise **Perigee altitude** past 5,974 km on a circular orbit and the second readout changes to `none`.
+
+## What the plate shows
+
+The upper chart plots node rate against inclination. This orbit is violet. The dashed curve is a 400 km circle and the dotted one a 5,974 km circle. The copper line is the Sun's $+0.9856^\circ$ a day, and the ringed crossing marks the sun-synchronous tilt. The lower chart plots perigee rate, which is zero at $63.43^\circ$ and $116.57^\circ$ for every orbit. The teal cursor is the current inclination.
+
+This is first-order, orbit-averaged $J_2$ theory in mean elements. It leaves out short-period wobble, $J_3$ and higher harmonics, drag, and lunar and solar gravity. Integrating the $J_2$ equations of motion directly gives a node rate within 0.08% of it. The clock is the mean Sun, which the true Sun leads by up to 16.4 minutes or trails by up to 14.2 minutes.

@@ -1,0 +1,11 @@
+## Reading the lattice and its summation region
+
+The silver ion at the centre is the reference cation. The model adds up its Coulomb energy with the ions around it. Silver spokes mark its nearest neighbours at $r_0$. Amber ions share its sign and teal ions oppose it. The sky outline is the region summed so far. Each ion's area shows how much of its charge the sum counts.
+
+The Lab opens on **Evjen cube 2 in rock salt** at stop **Chosen size**. Read the numbers: partial sum $1.7518$ against $M = 1.747565$, error $+0.0042$ ($+0.24\%$), from $124$ neighbours ($26$ whole, $54$ half, $36$ quarter, $8$ eighth) with $Q = 0$. That is $-863.1$ kJ/mol against $-861.0$ kJ/mol at the limit. Click **First shell or cube** to step back to cube 1 at $1.4560$. Then choose **Whole-ion spheres to 3 r₀** and scrub the timeline: the sum starts at $6.0000$, passes $-0.8665$ at $2\,r_0$ and ends on $5.8260$ with $Q = -13\,e$.
+
+## What the convergence plate shows
+
+The top panel plots the partial sum against region size out to $n = 8$. The whole-ion sphere swings between $-8.87$ and $+13.04$ around the dashed Ewald value. The bottom panel puts $|\text{sum} - M|$ on a log scale for all four methods, with the chosen one in blue. Evjen cubes fall to $1.747574$ by cube 8, while whole-ion cubes creep in as $1/n$.
+
+**Whole-ion cube 3 (charge −e)** gives $1.9125$, still $9.44\%$ high. **Evjen cube 3 in CsCl (Cl⁻ faces)** gives $0.4397$ on its way to $0.4023$, yet its mean with cube 2 is $1.7522$ against $M = 1.762675$. The model uses fixed point charges $\pm e$ and Coulomb terms only, draws regions up to $n = 4$ and plots them up to $n = 8$. It has no repulsion, polarisation or thermal motion.

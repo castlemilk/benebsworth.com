@@ -1,0 +1,136 @@
+---
+title: "Two spheres in a cone find the foci of an ellipse"
+date: "2026-12-18T00:00:00.000Z"
+description: "Slice a cone on a gentle slant and the cut is a true ellipse, never an egg. Two spheres wedged inside the cone touch the cut at its foci and prove it with one fact about tangents."
+labels: mathematics,geometry,conic-sections,dandelin-spheres
+draft: true
+release: false
+heroImage: /blog/two-spheres-in-a-cone-find-the-foci-of-an-ellipse/hero.webp
+takeaways:
+  - "A plane at 60° to the axis of a cone of half-angle 30° cuts an ellipse of eccentricity 0.5774 that is symmetric end to end, even though the cone is twice as wide at one end of the cut."
+  - "Two spheres of radius 0.3660 and 1.3660 fit inside that cone and touch the cutting plane at the two foci, 1.0000 apart."
+  - "Tangents from a point to a sphere are equal, so the two focal distances add up to the slant distance between the spheres' tangent circles: 1.7321 at every point of the cut."
+  - "The same figure gives e = cos β / cos α, which is 1 exactly when the plane is parallel to a side of the cone and reaches 1.2022 in the Lab's hyperbola."
+---
+
+Cut a cone on a slant and look at the edge you have made. The cone widens as you move away from its apex, so the low end of the cut passes through a fatter part of the cone than the high end does. It seems obvious that the outline should be an egg, blunt at the wide end and tighter near the tip. Albrecht Dürer drew it that way in his 1525 geometry manual and called the curve an egg line.
+
+It isn't an egg. Take a cone whose sides make $30^\circ$ with its axis and cut it with a plane tilted $60^\circ$ from that axis, passing $1$ unit from the apex. At the high end of the cut the cone has radius $0.5$. At the low end it has radius $1.0$, twice as fat. The curve is still an exact ellipse with semi-axes $0.8660$ and $0.7071$, and both of its ends have the same radius of curvature, $0.5774$.
+
+The classic proof is a construction published by Germinal Dandelin in 1822. Push two balls into the cone, one on each side of the cut, and the whole theory of the ellipse falls out of where they touch.
+
+We'll assume school trigonometry and Pythagoras, plus the idea of a line or plane being tangent to a sphere. Angles are in degrees: $\alpha$ is the cone's half-angle, measured from the axis to any straight line on the cone through the apex (a generator), and $\beta$ is the angle between the cutting plane and the axis. The plane passes a perpendicular distance $d$ from the apex. Lengths are in the unit of $d$, and the worked numbers take $\alpha = 30^\circ$, $\beta = 60^\circ$ and $d = 1$ unless we say otherwise.
+
+## Two balls that fit exactly
+
+A ball centred on the axis of the cone, a distance $c$ from the apex, touches the cone when its radius is $c\sin\alpha$. It then meets the cone along a whole horizontal circle, like a scoop sitting in a wafer. Its centre is $|c\sin\beta - d|$ from the cutting plane, so it also touches the plane when those two lengths agree. That condition has two solutions.
+
+<Equation id="eqn:dandelin-spheres-1" number="1" caption="The two spheres that touch both the cone and the cutting plane: centres at distance c from the apex along the axis, radii r. The minus sign gives the far sphere." latex="c_{1,2} = \frac{d}{\sin\beta \pm \sin\alpha},\qquad r_{1,2} = c_{1,2}\sin\alpha">
+
+$$
+c_{1,2} = \frac{d}{\sin\beta \pm \sin\alpha},\qquad r_{1,2} = c_{1,2}\sin\alpha
+$$
+
+</Equation>
+
+For our cone the near sphere has its centre $0.7321$ from the apex and radius $0.3660$. The far sphere is centred at $2.7321$ with radius $1.3660$. They sit on opposite sides of the plane, and each touches it at a single point. Call those points $F_1$ and $F_2$. Each sphere also touches the cone along a circle: the near circle is $0.6340$ from the apex measured along a generator, and the far one is $2.3660$.
+
+![The default scene: a blue double cone with its apex above a tilted plane. A small cyan sphere rests on the plane and a large rose sphere presses up from below. The amber ellipse runs round the cone where the plane cuts it, and from the lime point P two cyan segments and two rose segments reach the foci and the tangent circles.](./ellipse-two-spheres.webp)
+
+## Equal tangents do the rest
+
+Here is the one fact the proof needs. From a point $P$ outside a sphere, every segment that runs from $P$ to a point of tangency has the same length. Each one is a leg of a right triangle whose hypotenuse joins $P$ to the centre and whose other leg is a radius, so its length is $\sqrt{PC^2 - r^2}$ whichever way it points.
+
+Now pick any point $P$ on the cut and draw the generator through it. That line touches the near sphere at a point $T_1$ on the near circle and the far sphere at $T_2$ on the far circle. The segment $PF_1$ lies in the cutting plane, which is tangent to the near sphere at $F_1$. So $PF_1$ and $PT_1$ are two tangents from $P$ to the same sphere, and they are equal. For the same reason $PF_2 = PT_2$.
+
+On the generator, $P$ lies between $T_1$ and $T_2$. The two tangent lengths therefore join end to end, and their sum is the distance from one circle to the other along the cone. That distance doesn't depend on which generator we chose.
+
+<Equation id="eqn:dandelin-spheres-2" number="2" caption="The focal sum of the section equals the slant distance between the two tangent circles, the same on every generator." latex="PF_1 + PF_2 = PT_1 + PT_2 = T_1T_2 = (c_2 - c_1)\cos\alpha = \frac{d\,\sin 2\alpha}{\sin^2\beta - \sin^2\alpha}">
+
+$$
+PF_1 + PF_2 = PT_1 + PT_2 = T_1T_2 = (c_2 - c_1)\cos\alpha = \frac{d\,\sin 2\alpha}{\sin^2\beta - \sin^2\alpha}
+$$
+
+</Equation>
+
+With our numbers the two circles sit $(3 - \sqrt{3})/2$ and $(3 + \sqrt{3})/2$ from the apex, about $0.6340$ and $2.3660$, so the sum is exactly $\sqrt{3}$, or $1.7321$ to four places. A curve whose points keep a fixed total distance from two fixed points is an ellipse with those points as foci. So the cut is an ellipse, its foci are where the spheres touch the plane, and its long axis is $1.7321$. The definition treats $F_1$ and $F_2$ alike, so the curve has to be a mirror image of itself across the line midway between them. That rules out the egg.
+
+<Callout type="thinking">
+So where does the egg intuition go wrong? The low end of the cut does pass through a part of the cone twice as wide. But the plane meets the cone's side squarely at the high end, at $90^\circ$, and at only $30^\circ$ at the low end. A glancing cut through a wide tube bends as tightly as a square cut through a narrow one, and here the two effects cancel exactly. By Meusnier's theorem the radius of curvature at either end is the slant distance from the apex times $\tan\alpha$ times the sine of that crossing angle: $1 \times 0.5774 \times 1$ at one end and $2 \times 0.5774 \times 0.5$ at the other.
+</Callout>
+
+## Watch the sum hold in the Lab
+
+The [Dandelin spheres Lab](/lab/dandelin-spheres/) opens on this ellipse with $P$ paused on the near side of the cone. The readouts give $PF_1 = 1.0591$ and $PF_2 = 0.6730$, which add to $1.7321$, and a slant gap $T_1T_2 = 1.7321$ between circles $0.6340$ and $2.3660$ from the apex. Each cyan segment leaving $P$ is a tangent to the near sphere and each rose segment is a tangent to the far one, so the colours pair up the equal lengths.
+
+<SpatialLab slug="dandelin-spheres" />
+
+Press Play and $P$ travels once round the cone. At **Near vertex** the two distances are $0.3660$ and $1.3660$. Those match the two radii only because $30^\circ$ and $60^\circ$ add up to a right angle, so don't read anything into it. At **Opposite generator** the two distances have swapped. Use the Front view for the classical cross-section: two circles wedged between two slanted lines, with the cutting plane a single straight line touching both.
+
+## The directrix was in the picture all along
+
+An ellipse has a second description. There is a line, the directrix, such that the distance from any point of the curve to a focus is a fixed fraction $e$ of its distance to that line. The spheres hand us the line as well.
+
+Stand the cone with its axis vertical. The near tangent circle then lies in a horizontal plane, and that plane meets the cutting plane in a straight line $D_1$. From $P$, measure the height $h$ above or below the circle's plane in two ways. Going along the generator to $T_1$, the height is $PT_1\cos\alpha$. Going across the cutting plane, square to $D_1$, it is $PD_1\cos\beta$. Set them equal and replace $PT_1$ by $PF_1$.
+
+<Equation id="eqn:dandelin-spheres-3" number="3" caption="The focus-directrix ratio of the section, and so its eccentricity, depends only on the two angles." latex="e = \frac{PF_1}{PD_1} = \frac{\cos\beta}{\cos\alpha}">
+
+$$
+e = \frac{PF_1}{PD_1} = \frac{\cos\beta}{\cos\alpha}
+$$
+
+</Equation>
+
+For our cone that is $0.5 / 0.8660 = 0.5774$. In the Lab's opening frame the two lengths are $1.0591$ and $1.8344$, and their ratio is the same $0.5774$. There is a cross-check hiding in the earlier numbers too. The foci are $(c_2 - c_1)\cos\beta = 1.0000$ apart and the long axis is $1.7321$, and the ratio of those is again $0.5774$.
+
+![The linked plate. The top panel shows the ellipse flat in its own plane with foci F₁ and F₂, directrices D₁ and D₂, the semi-latus rectum, and the distances from P to both foci and to D₁. The lower panel plots eccentricity against plane angle for a 30° cone, falling from 1.1547 at 0° through 1 at 30° to 0 at 90°, with a marker at 60° and e = 0.5774.](./true-shape-and-eccentricity.svg)
+
+## One tilt, four curves
+
+Equation (3) is a small formula with a lot in it. Hold the cone fixed and swing the plane.
+
+At $\beta = 90^\circ$ the plane is square to the axis, $e = 0$, and the cut is a circle of radius $d\tan\alpha = 0.5774$. The two spheres, of radius $0.3333$ and $1.0000$, touch the plane at the same point from opposite sides: both foci are at the centre.
+
+Tilt the plane and $e$ climbs. The near sphere grows only from $0.3660$ to $0.5000$ on the way to the parabola, but the far one grows without limit, because $\sin\beta - \sin\alpha$ is the denominator of its centre distance. At $\beta = 45^\circ$ the far radius is $2.41$ and the long axis $3.46$. At $35^\circ$ they are $6.80$ and $10.96$. At $31^\circ$ they are $33.25$ and $56.74$, with $e = 0.9898$.
+
+At $\beta = \alpha$ exactly, the plane is parallel to one generator. That generator never meets it, the denominator in equation (1) is zero, and the far sphere is gone. One sphere is left, with radius $0.5000$ for our cone, and the curve is a parabola: $e = 1$, so every point is as far from the focus as from the directrix.
+
+<Callout type="info">
+A parabola is an ellipse whose second focus has left for infinity. The Lab makes this literal. At $\beta = 31^\circ$ the far sphere is centred $66.50$ below the apex. At $29^\circ$ it is $65.83$ above it. It went out through the bottom of the cone and came back in through the top.
+</Callout>
+
+For $\beta < \alpha$ the plane is steep enough to cut both halves of the double cone, and the second sphere sits in the other half. Now both tangent circles are on the same side of $P$ along its generator, so the two tangent lengths overlap instead of joining. Their difference is the fixed gap between the circles, measured through the apex. That is the defining property of a hyperbola. The Lab's preset, $\alpha = 35^\circ$, $\beta = 10^\circ$ and $d = 0.6$, gives $e = 1.2022$, spheres of radius $0.4606$ and $0.8605$, and $|PF_1 - PF_2| = 1.8867$ on both branches.
+
+![The hyperbola preset: the plane stands steeply and cuts both halves of the double cone, giving two amber branches. The cyan sphere sits just below the apex and the rose sphere above it in the other half, each touching the plane at a focus. The lime point P is on the upper branch.](./hyperbola-opposite-nappes.webp)
+
+Two more facts drop out of the same figure, and the Lab's tests check both numerically.
+
+<Equation id="eqn:dandelin-spheres-4" number="4" caption="The semi-latus rectum (half the chord through a focus, square to the long axis) ignores the tilt, and the semi-minor axis of an ellipse is the geometric mean of the two sphere radii." latex="\ell = d\tan\alpha,\qquad b = \sqrt{r_1 r_2}">
+
+$$
+\ell = d\tan\alpha,\qquad b = \sqrt{r_1 r_2}
+$$
+
+</Equation>
+
+The first says that if you keep the plane a fixed distance from the apex and only tilt it, the half-width of the curve at its focus never changes: $0.5774$ for the circle, the ellipse, the parabola and every hyperbola of our cone. The plate's top panel shows it as a dashed line. The second gives $\sqrt{0.3660 \times 1.3660} = 0.7071$ for our ellipse, matching the semi-minor axis from the start of the post.
+
+## What the model leaves out
+
+The Lab draws an ideal right circular cone. An oblique cone, or one with an elliptical base, still has conic sections, but no sphere touches it along a circle, so this proof does not carry over as it stands.
+
+The plane never passes through the apex. If it did, the section would collapse to a point, a single line or a pair of crossing lines, and both spheres would shrink to nothing. The offset control stops at $d = 0.5$.
+
+The cone's half-angle runs from $20^\circ$ to $38^\circ$, so the cylinder is out of reach. It is the limit $\alpha \to 0$ with the width held fixed. The same construction works there with two equal spheres, and equation (3) becomes $e = \cos\beta$.
+
+The plane angle moves in $1^\circ$ steps, so the parabola is hit exactly, which no physical cut could manage. A real cut one degree off is an ellipse $56.74$ long with $e = 0.9898$, and near its vertex you could not tell the two apart.
+
+Finally, the scene stops at the cone's two rims. A far sphere bigger than the stage is cut off there. The readouts and the plate do not clip anything.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/dandelin-spheres/)
+- Germinal Pierre Dandelin, "Mémoire sur quelques propriétés remarquables de la focale parabolique", *Nouveaux mémoires de l'Académie Royale des Sciences et Belles-Lettres de Bruxelles* 2 (1822): the paper the spheres are named for.
+- David Hilbert and Stephan Cohn-Vossen, *Geometry and the Imagination* (1952, English translation of *Anschauliche Geometrie*, 1932): chapter 1 gives the sphere proof for the cylinder and the cone.
+- Roger Herz-Fischler, "Dürer's Paradox or Why an Ellipse Is Not Egg-Shaped", *Mathematics Magazine* 63 (1990): on the egg-shaped ellipse in Dürer's construction.
+- Albrecht Dürer, *Underweysung der Messung* (1525): the manual with the point-by-point conic constructions.

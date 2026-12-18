@@ -1,0 +1,170 @@
+---
+title: "At ninety percent of light speed the sky crowds ahead"
+date: "2026-12-18T00:00:00.000Z"
+description: "At 0.9c every star in the forward half of the sky appears within 25.84 degrees of the direction of travel, and one Doppler factor sets its colour, crowding and brightness."
+labels: physics,special-relativity,astrophysics,optics
+draft: true
+release: false
+heroImage: /blog/at-ninety-percent-of-light-speed-the-sky-crowds-ahead/hero.webp
+takeaways:
+  - "At β = 0.9 the forward hemisphere of the star frame appears inside a cone of half-angle arccos β = 25.84°, which is (1 − β)/2 = 5% of the sky."
+  - "Aberration is a uniform zoom on the stereographic chart of the sky, by e^η = 4.359 at β = 0.9, so every circle on the sky stays a circle."
+  - "The Doppler factor around the sky is an ellipse with semi-axes γ = 2.294 and 1 and the observer at a focus: 4.359 ahead, 0.229 astern and 1 at θ′ = 51.19°."
+  - "Solid angles shrink by D², so stars per steradian and each star's flux rise by D² and surface brightness by D⁴: 85.4% of an even sky's power arrives from the 5% cone."
+---
+
+Fly through a field of distant stars at $0.9c$ and look out to the side, at right angles to your direction of travel. The stars you find there are not the ones that lie abeam of you. A star that sits exactly abeam in its own rest frame appears $25.84°$ from dead ahead. Every star in the forward half of the sky appears inside that angle, in a cone that covers $5\%$ of your sky. The other half of the stars are spread across the remaining $95\%$.
+
+Nothing has moved. A Lorentz boost changes the direction of every light ray that reaches you, and the same boost changes its frequency. At $0.9c$ the light of a star dead ahead arrives at $4.359$ times its emitted frequency, and the light of a star dead astern at $0.229$ times. That one factor also sets how crowded and how bright each part of the sky is.
+
+This essay assumes the Lorentz transformation of four-vectors and the idea of solid angle. Speeds are $\beta = v/c$ with $c = 1$ in the algebra, $\gamma = 1/\sqrt{1-\beta^2}$, and the rapidity is $\eta = \operatorname{artanh}\beta$. Angles run from the direction of motion to the direction of a star: $\theta$ in the frame where the stars are at rest, called the star frame here, and $\theta'$ for the moving observer. The stars are far enough away that only the direction and frequency of their light matter. The Doppler factor is $D = \nu'/\nu$, so $D > 1$ is a blueshift.
+
+## Boost one photon
+
+A star in the direction $\hat{\mathbf{n}}$ sends you a photon that travels along $-\hat{\mathbf{n}}$. In the star frame its wavevector is $k^\mu = \omega(1, -\hat{\mathbf{n}})$. Take your motion along $+x$ at speed $\beta$, so that $k_x = -\omega\cos\theta$. The Lorentz transformation mixes the time and $x$ components and leaves the transverse ones alone:
+
+$$
+\omega' = \gamma(\omega - \beta k_x) = \gamma\omega(1 + \beta\cos\theta), \qquad k'_x = \gamma(k_x - \beta\omega) = -\gamma\omega(\cos\theta + \beta).
+$$
+
+The star appears back along the boosted wavevector, at $\cos\theta' = -k'_x/\omega'$.
+
+<Equation id="eqn:relativistic-aberration-1" number="1" caption="Relativistic aberration: a source at angle θ in the star frame appears at θ′ to an observer moving at β." latex="\cos\theta' = \frac{\cos\theta + \beta}{1 + \beta\cos\theta}, \qquad \sin\theta' = \frac{\sin\theta}{\gamma(1 + \beta\cos\theta)}">
+
+$$
+\cos\theta' = \frac{\cos\theta + \beta}{1 + \beta\cos\theta}, \qquad \sin\theta' = \frac{\sin\theta}{\gamma(1 + \beta\cos\theta)}
+$$
+
+</Equation>
+
+The frequency ratio $\omega'/\omega$ is the Doppler factor. Inverting the boost gives the same factor in terms of the angle you measure.
+
+<Equation id="eqn:relativistic-aberration-2" number="2" caption="Doppler factor D = ν′/ν, written with the star-frame angle θ and with the apparent angle θ′." latex="D = \frac{\nu'}{\nu} = \gamma(1 + \beta\cos\theta) = \frac{1}{\gamma(1 - \beta\cos\theta')}">
+
+$$
+D = \frac{\nu'}{\nu} = \gamma(1 + \beta\cos\theta) = \frac{1}{\gamma(1 - \beta\cos\theta')}
+$$
+
+</Equation>
+
+Both results are in section 7 of Einstein's 1905 paper, written there for the line from source to observer, which swaps the sign of $\beta$.
+
+Put $\theta = 90°$ and $\beta = 0.9$ into equation (1): $\cos\theta' = 0.9$, so $\theta' = 25.84°$. Equation (2) gives that star $D = \gamma = 2.294$. At low speed equation (1) reduces to a tilt of $\beta\sin\theta$ toward the direction of motion. That is the annual aberration James Bradley found in the 1720s. The Earth's orbital speed of $29.78\text{ km/s}$ is $\beta = 9.93\times10^{-5}$, which tilts a star abeam of the motion by $20.49$ arcseconds.
+
+<Callout type="thinking">
+Two different stars can claim the word transverse. The star abeam in the star frame, at $\theta = 90°$, is blueshifted by $\gamma = 2.294$, because your slowed clock counts more wave crests per second. The star you see abeam, at $\theta' = 90°$, is redshifted by $1/\gamma = 0.436$. In the star frame it sits at $\theta = 154.16°$, far behind you.
+</Callout>
+
+## Half the sky fits inside arccos β
+
+Equation (1) is monotonic: $\theta'$ rises with $\theta$ at every speed. So every star with $\theta$ below $90°$ appears inside the image of the $90°$ circle, and that image sits at $\cos\theta' = \beta$. A cap of half-angle $\alpha$ covers a fraction $(1-\cos\alpha)/2$ of a sphere. The forward hemisphere of the star frame therefore fills a cone of half-angle $\arccos\beta$ and takes up $(1-\beta)/2$ of your sky. At $\beta = 0.9$ that is $25.84°$ and $5\%$. At $\beta = 0.6$ it is $53.13°$ and $20\%$, and at $\beta = 0.99$ it is $8.11°$ and $0.5\%$.
+
+The argument runs backwards too. Your rear hemisphere, $\theta' > 90°$, holds only the stars with $\cos\theta$ below $-\beta$, the same fraction $(1-\beta)/2$ of them.
+
+<PullQuote>
+At ninety percent of light speed, half the stars fit in five percent of the sky, and half the sky is left with five percent of the stars.
+</PullQuote>
+
+![Observer's sky at β = 0.9 in perspective. A violet cone of half-angle 25.84° about the direction of motion holds a dense cluster of blue stars, 72 of 144. Cyan, orange and red stars thin out toward the rear, and a yellow source that is overhead in the star frame appears on the cone's edge.](./observer-sky-crowds-ahead.webp)
+
+The Lab's sky carries 144 marker stars, one for each equal patch of the star-frame sky, and grid circles every $15°$ of $\theta$. At $\beta = 0.9$ the circles at $30°$, $60°$ and $90°$ land at $7.04°$, $15.09°$ and $25.84°$, and those at $120°$ and $150°$ at $43.34°$ and $81.14°$. Only the $165°$ circle, at $120.30°$, lies in your rear hemisphere, and 7 of the 144 stars are behind you.
+
+Open the Lab below on **Ninety percent (β = 0.9)** at **Cruise speed**. The readouts give $\gamma = 2.294$ and $\eta = 1.472$, a cone of $25.84°$ over $5.00\%$ of the sky holding 72 of 144 stars, and a Doppler factor from $4.359$ ahead to $0.229$ astern. The yellow source at $\theta = 90°$ appears at $25.84°$ with $D = 2.294$. Scrub from **At rest** to **Cruise speed** and every star slides forward along its meridian.
+
+<SpatialLab slug="relativistic-aberration" />
+
+**One octave ahead (β = 0.6)** has $\gamma = 1.250$ and exactly doubles the frequency dead ahead. **Star from astern (β = 0.99)** puts the source at $\theta = 150°$, thirty degrees from dead astern, and it appears in front of you at $\theta' = 29.64°$ with $D = 1.011$. **Rest-frame sky (β = 0.9)** draws every star at its star-frame angle and keeps the colours.
+
+The timeline is a flight plan. Under a constant proper acceleration $a$ the rapidity climbs in proportion to ship time, $\eta = a\tau/c$. At one standard gravity, $9.807\text{ m/s}^2$, the climb to $\beta = 0.9$ takes $1.43$ years on board.
+
+## Aberration is a zoom
+
+Equation (1) hides a simpler law. Use $\tan^2(\theta'/2) = (1-\cos\theta')/(1+\cos\theta')$, and the numerator and denominator factorise into $(1-\beta)(1-\cos\theta)$ and $(1+\beta)(1+\cos\theta)$.
+
+<Equation id="eqn:relativistic-aberration-3" number="3" caption="Half-angle form of aberration. The factor is e^(−η), the reciprocal of the Doppler factor dead ahead." latex="\tan\frac{\theta'}{2} = \sqrt{\frac{1-\beta}{1+\beta}}\,\tan\frac{\theta}{2} = e^{-\eta}\tan\frac{\theta}{2}">
+
+$$
+\tan\frac{\theta'}{2} = \sqrt{\frac{1-\beta}{1+\beta}}\,\tan\frac{\theta}{2} = e^{-\eta}\tan\frac{\theta}{2}
+$$
+
+</Equation>
+
+Stereographic projection from the point dead astern, onto a plane that touches the sphere dead ahead, sends a direction to the radius $2\tan(\theta/2)$. Equation (3) says that a boost multiplies every radius on that chart by $e^{-\eta}$, which is $0.229$ at $\beta = 0.9$. Aberration is a uniform zoom out, by the same factor $e^{\eta} = 4.359$ that multiplies the frequency dead ahead.
+
+Two properties follow. Zoom factors multiply, so boosts along one axis add their rapidities. Rapidity is therefore the natural clock for the timeline: at **Half the rapidity** the speed is $\beta = 0.627$, not $0.45$.
+
+The stereographic chart also preserves angles and sends circles to circles, as does a zoom. So aberration maps every circle on the sky to a circle. The yellow $10°$ patch around the highlighted source stays round at every speed. At the entry frame its radius is $4.40°$, close to the small-patch value $10°/D = 4.36°$. Roger Penrose's 1959 note on a moving sphere rests on this property: the outline of a sphere on the sky is a circle, and it stays one.
+
+## The Doppler factor draws an ellipse
+
+Write equation (2) as $D = (1/\gamma)/(1-\beta\cos\theta')$ and plot $D$ as a distance from yourself along the direction $\theta'$. That is the polar equation of an ellipse with one focus at the origin, eccentricity $\beta$ and semi-latus rectum $1/\gamma$. Its semi-axes are $\gamma$ along the motion and $1$ across it.
+
+The ellipse is the boosted photon sphere. Photons of unit frequency arriving from every direction fill a unit sphere in wavevector space. The boost stretches that sphere by $\gamma$ along the motion and shifts it by $\gamma\beta$.
+
+<Equation id="eqn:relativistic-aberration-4" number="4" caption="The Doppler ellipse: the star-frame unit vector at angle θ, stretched by γ along the motion and shifted by γβ." latex="(D\cos\theta',\; D\sin\theta') = \bigl(\gamma(\cos\theta + \beta),\; \sin\theta\bigr)">
+
+$$
+(D\cos\theta',\; D\sin\theta') = \bigl(\gamma(\cos\theta + \beta),\; \sin\theta\bigr)
+$$
+
+</Equation>
+
+So the star-frame angle $\theta$ is the eccentric anomaly of the ellipse and the apparent angle $\theta'$ is its true anomaly, both measured from the far vertex. Equation (3) is the relation between those two angles in Kepler's problem, with $\beta$ in the place of the orbital eccentricity.
+
+![Ink-on-paper plate at β = 0.9. Upper panel: apparent angle against rest angle for four speeds, with the 90° line meeting the β = 0.9 curve at 25.84°. Lower panel: polar plot of the Doppler factor, an ellipse with semi-axes 2.294 and 1 and the observer at its left focus, blue outside the dashed D = 1 circle and red inside.](./aberration-and-doppler-ellipse-plate.svg)
+
+Read the lower panel at $\beta = 0.9$. The longest spoke, dead ahead, is $4.359$ and the shortest, astern, is $0.229$. The top of the ellipse is the image of $\theta = 90°$. It lies in the direction $\arccos\beta = 25.84°$ at the distance $\gamma = 2.294$, because the end of a minor axis is one semi-major axis from each focus.
+
+The dashed circle $D = 1$ cuts the ellipse where $\cos\theta' = \tanh(\eta/2) = 0.627$, so the sky is unshifted on the circle $\theta' = 51.19°$. In the star frame that circle sits at $128.81°$, the supplement. The symmetry has a cause. In the frame halfway between the two in rapidity, you and the stars move at equal and opposite speeds. A photon that arrives at right angles to the motion in that frame has the same frequency for both. The blueshifted side of the no-shift circle holds $81.34\%$ of the stars in $18.66\%$ of your sky.
+
+## Crowding multiplies brightness
+
+Differentiate equation (1) with respect to $\cos\theta$. The result is $d\cos\theta'/d\cos\theta = 1/D^2$, and the azimuth does not change.
+
+<Equation id="eqn:relativistic-aberration-5" number="5" caption="Solid angle, bolometric surface brightness I and bolometric flux F of an unresolved star." latex="d\Omega' = \frac{d\Omega}{D^2}, \qquad I' = D^4 I, \qquad F' = D^2 F">
+
+$$
+d\Omega' = \frac{d\Omega}{D^2}, \qquad I' = D^4 I, \qquad F' = D^2 F
+$$
+
+</Equation>
+
+Each part of equation (5) comes from something a boost cannot change. The number of stars is invariant, so stars per steradian rise by $D^2$: 19 times denser dead ahead and 19 times sparser astern. The number of photons in each mode is invariant, which makes $I_\nu/\nu^3$ invariant for the specific intensity $I_\nu$. Integrate over frequency and the bolometric surface brightness scales as $D^4$. An unresolved star has a flux equal to surface brightness times solid angle, so its flux scales as $D^4/D^2 = D^2$. Each photon carries $D$ times the energy, and the photons arrive $D$ times as often.
+
+Stars per steradian times flux per star is $D^4$ again, so both routes agree on the brightness of a patch of sky. At $\beta = 0.9$ it is 361 times brighter dead ahead and 361 times dimmer astern, a contrast of 130,321. Averaged over your sky, $D^4$ is $\gamma^2(1+\beta^2/3) = 6.68$, the rise in the energy density of any isotropic radiation. Of that power, $85.4\%$ arrives from inside the $5\%$ cone.
+
+![The same 144 stars at β = 0.9, drawn at their star-frame angles and coloured by the Doppler factor the moving observer measures. Blue stars cover the forward hemisphere and reach just past the violet 90° disc. A white circle at 128.81° separates cyan stars from the orange and red ones near the stern.](./rest-frame-sky-doppler-classes.webp)
+
+The figure puts every star back at its star-frame angle and keeps the colour you would give it. Blue stars, with $D \ge 2$, reach back to $\theta = 98.19°$ and number 82. Blueshifted stars of any amount reach back to $128.81°$ and number 117. Only 9 stars, beyond $150.34°$, are redshifted by more than an octave.
+
+The invariance of $I_\nu/\nu^3$ has one more consequence. A blackbody stays a blackbody, with $T' = DT$. A Sun-like star at $5772\text{ K}$ dead ahead has the spectrum of a $25{,}160\text{ K}$ body, its peak moved from $502\text{ nm}$ to $115\text{ nm}$. Dead astern it has that of a $1324\text{ K}$ body, peaking at $2188\text{ nm}$.
+
+<Callout type="info">
+A slow version of this experiment already runs. The Solar System moves through the microwave background at $369.82\text{ km/s}$, which is $\beta = 1.2336\times10^{-3}$. To first order the sky temperature varies as $T_0(1+\beta\cos\theta')$, a dipole of amplitude $\beta T_0 = 3362.1\ \mu\text{K}$. The Planck 2018 analysis measured the dipole at $3362.08 \pm 0.99\ \mu\text{K}$ and inferred the speed from it.
+</Callout>
+
+## What the model leaves out
+
+The Lab shows one observer at one instant under point sources at infinity. That removes parallax and light-travel delay, which matter for a nearby object flying past and not for stars light-years away. Acceleration is not a gap: what you see at an instant depends only on your velocity then. Nor are the stars' own motions, because aberration compares two observers at the same place and time, whatever the sources are doing.
+
+Colour in the Lab encodes the Doppler factor, but an eye or a camera records a fixed band. The visible band, about $380\text{ nm}$ to $750\text{ nm}$, spans a ratio of $1.97$, just under one octave. Wherever $D \ge 2$, every visible wavelength a star emits arrives in the ultraviolet, and what you see is its shifted infrared. How bright a star then looks depends on its spectrum, the question John McKinley and Paul Doherty took up in 1979.
+
+The real sky is neither even nor made only of stars. The marker lattice is even on purpose, so crowding reads as crowding. The microwave background and the interstellar gas are left out, and at $0.9c$ that gas arrives from dead ahead as a beam of relativistic particles.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/relativistic-aberration/)
+- James Bradley, a letter to Edmond Halley "Giving an Account of a New Discovered Motion of the Fix'd Stars", *Philosophical Transactions* 35 (1727 to 1728), 637.
+- Albert Einstein, "Zur Elektrodynamik bewegter Körper", *Annalen der Physik* 17 (1905), 891: section 7 for the Doppler and aberration formulas.
+- Roger Penrose, "The apparent shape of a relativistically moving sphere", *Proceedings of the Cambridge Philosophical Society* 55 (1959), 137.
+
+On brightness and colour:
+
+- John McKinley and Paul Doherty, "In search of the 'starbow': The appearance of the starfield from a relativistic spaceship", *American Journal of Physics* 47 (1979), 309.
+- John McKinley, "Relativistic transformations of light power", *American Journal of Physics* 47 (1979), 602.
+- George Rybicki and Alan Lightman, *Radiative Processes in Astrophysics* (1979), chapter 4: section 4.9 for the invariance of $I_\nu/\nu^3$.
+
+On the microwave background:
+
+- P.J.E. Peebles and David Wilkinson, "Comment on the Anisotropy of the Primeval Fireball", *Physical Review* 174 (1968), 2168.
+- Planck Collaboration, "Planck 2018 results. I. Overview and the cosmological legacy of Planck", *Astronomy & Astrophysics* 641 (2020), A1.

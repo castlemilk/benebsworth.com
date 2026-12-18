@@ -1,0 +1,171 @@
+---
+title: "In high dimensions nearly all of a sphere sits at its equator"
+date: "2026-12-18T00:00:00.000Z"
+description: "On a unit sphere in 1000 dimensions, 99.85% of the area lies within 0.1 of any equator you choose, and that one fact explains why random embedding directions are almost perpendicular."
+labels: ai,machine-learning,embeddings,high-dimensional-geometry
+draft: true
+release: false
+heroImage: /blog/in-high-dimensions-nearly-all-of-a-sphere-sits-at-its-equator/hero.webp
+takeaways:
+  - "Each coordinate of a uniform point on the unit sphere in d dimensions has variance exactly 1/d, so the band within 0.1 of an equator holds 10% of a globe, 68.03% of the sphere at d = 100 and 99.85% at d = 1000."
+  - "The band that holds 90% of the area has half-width 0.9000 at d = 3, 0.1646 at d = 100 and 0.0520 at d = 1000, settling on 1.645 divided by the square root of d."
+  - "Two random directions meet at 90 degrees give or take 5.76 degrees in 100 dimensions and 1.81 degrees in 1000, which leaves room for 107,818 directions in 1000 dimensions that are pairwise within 11.54 degrees of perpendicular."
+  - "For one query among 150 seeded points, the farthest neighbour is 27.9 nearest-distances further away than the nearest on a globe and only 0.082 at d = 1000, where every point is about 1.414 from every other."
+---
+
+Take a globe and paint every latitude within 5.74° of the equator. That is the band whose height above the equatorial plane is at most a tenth of the radius, and Archimedes could have told you how much paint it needs: exactly 10% of the surface. Now paint the same band, $|x_1| \le 0.1$, on the unit sphere in 1000 dimensions. It covers 99.85% of the area. Nothing was special about that equator either. Choose any direction as the pole and its band holds the same 99.85%.
+
+That sounds like it can't be consistent. How can nearly everything be near every equator? Working out why explains three things about embedding vectors: random directions are almost perpendicular, nearest and farthest neighbours sit at nearly the same distance, and a high-dimensional ball is nearly all skin.
+
+We'll assume multivariable calculus, the Gamma function and basic probability. Lengths are in units of the sphere's radius. "Area" means surface area divided by the total, so the area of a region is the probability that a uniform random point lands in it.
+
+<Callout type="info">
+A convention to watch. Here $d$ counts the coordinates of the surrounding space, so the sphere is the set of unit vectors in $\mathbb{R}^d$ and a globe is $d = 3$. Topologists name a sphere by its own dimension and would call the globe a 2-sphere.
+</Callout>
+
+## One coordinate of a random point
+
+Fix a pole, call the coordinate along it $x_1$, and ask how $x_1$ is distributed for a uniform point. Slice the sphere with the hyperplane at height $x$. The slice is a sphere one dimension down with radius $\sqrt{1 - x^2}$, so its size scales as $(1 - x^2)^{(d-2)/2}$. The strip between heights $x$ and $x + \mathrm{d}x$ is tilted, which makes its width along the surface $\mathrm{d}x / \sqrt{1 - x^2}$. Multiply the two and normalise.
+
+<Equation id="eqn:high-dimensional-sphere-1" number="1" caption="Density of one coordinate of a uniform point on the unit sphere in d dimensions. The exponent vanishes at d = 3, where the coordinate is uniform." latex="f_d(x) = \frac{\Gamma\!\left(\tfrac{d}{2}\right)}{\sqrt{\pi}\,\Gamma\!\left(\tfrac{d-1}{2}\right)}\,\bigl(1 - x^2\bigr)^{(d-3)/2}, \qquad -1 \le x \le 1">
+
+$$
+f_d(x) = \frac{\Gamma\!\left(\tfrac{d}{2}\right)}{\sqrt{\pi}\,\Gamma\!\left(\tfrac{d-1}{2}\right)}\,\bigl(1 - x^2\bigr)^{(d-3)/2}, \qquad -1 \le x \le 1
+$$
+
+</Equation>
+
+For $d = 3$ the exponent is zero and the density is the constant $\tfrac{1}{2}$. That is Archimedes' hat-box theorem: the area of a zone of a sphere depends only on its height. So the band $|x_1| \le 0.1$ holds exactly 10% of a globe, and a band that holds 90% has to run out to $|x_1| \le 0.9$, nearly pole to pole.
+
+![The ordinary sphere with 150 seeded points on its surface: the amber band holding 90% of the area runs from height −0.9 to +0.9 and leaves 10 rose points in the polar caps.](./archimedes-band-in-3-dimensions.webp)
+
+For larger $d$ the factor $(1 - x^2)^{(d-3)/2}$ punishes any height away from zero, and we don't need the integral to see how hard. The coordinates satisfy $x_1^2 + \dots + x_d^2 = 1$ and are interchangeable by symmetry, so each has $\mathbb{E}[x_i^2] = 1/d$ exactly. One coordinate has typical size $1/\sqrt{d}$, which is 0.1 at $d = 100$ and 0.032 at $d = 1000$. Zoom in by $\sqrt{d}$ and the density tends to a standard Gaussian, because $(1 - x^2)^{(d-3)/2} \approx e^{-d x^2/2}$ for small $x$.
+
+## The band that holds 90% of the area
+
+Integrate equation (1) over $|x_1| \le \varepsilon$ and substitute $t = x^2$. The area of the band becomes a regularised incomplete beta function.
+
+<Equation id="eqn:high-dimensional-sphere-2" number="2" caption="Exact share of the area within height epsilon of an equator. The square of one coordinate has a Beta(1/2, (d − 1)/2) distribution." latex="P\bigl(|x_1| \le \varepsilon\bigr) = I_{\varepsilon^2}\!\left(\tfrac{1}{2},\, \tfrac{d-1}{2}\right) = \frac{\displaystyle\int_0^{\varepsilon^2} t^{-1/2}\,(1 - t)^{(d-3)/2}\,\mathrm{d}t}{B\!\left(\tfrac{1}{2},\, \tfrac{d-1}{2}\right)}">
+
+$$
+P\bigl(|x_1| \le \varepsilon\bigr) = I_{\varepsilon^2}\!\left(\tfrac{1}{2},\, \tfrac{d-1}{2}\right) = \frac{\displaystyle\int_0^{\varepsilon^2} t^{-1/2}\,(1 - t)^{(d-3)/2}\,\mathrm{d}t}{B\!\left(\tfrac{1}{2},\, \tfrac{d-1}{2}\right)}
+$$
+
+</Equation>
+
+There is also a bound that needs no special function, valid for every $d \ge 2$ and every $\varepsilon$ between 0 and 1.
+
+<Equation id="eqn:high-dimensional-sphere-3" number="3" caption="Concentration bound on the area outside the band: the two polar caps beyond height epsilon." latex="P\bigl(|x_1| > \varepsilon\bigr) \le 2\,e^{-d\varepsilon^2/2}">
+
+$$
+P\bigl(|x_1| > \varepsilon\bigr) \le 2\,e^{-d\varepsilon^2/2}
+$$
+
+</Equation>
+
+<Callout type="thinking">
+Where does the bound come from? Join every point of the cap $x_1 \ge \varepsilon$ to the centre, and the cap's share of the area equals this cone's share of the ball's volume. For $\varepsilon \le 1/\sqrt{2}$ the cone fits inside a ball of radius $\sqrt{1 - \varepsilon^2}$ centred at height $\varepsilon$ on the axis, whose share of the volume is $(1 - \varepsilon^2)^{d/2} \le e^{-d\varepsilon^2/2}$, and for larger $\varepsilon$ a ball of radius $1/(2\varepsilon)$ does the same job. Two caps give the factor of 2, and the argument follows Keith Ball's lecture notes.
+</Callout>
+
+Here are both, for two band widths.
+
+| $d$ | Band | Inside, exact | Outside, exact | Outside, bound (3) |
+| --- | --- | --- | --- | --- |
+| 3 | $\varepsilon = 0.1$ | 10.00% | 90.00% | 197% |
+| 100 | $\varepsilon = 0.1$ | 68.03% | 31.97% | 121% |
+| 1000 | $\varepsilon = 0.1$ | 99.85% | 0.154% | 1.35% |
+| 3 | $\varepsilon = 0.2$ | 20.00% | 80.00% | 188% |
+| 100 | $\varepsilon = 0.2$ | 95.51% | 4.49% | 27.1% |
+| 1000 | $\varepsilon = 0.2$ | all but $1.72 \times 10^{-10}$ | $1.72 \times 10^{-10}$ | $4.12 \times 10^{-9}$ |
+
+The bound is honest but loose. At $d = 100$ and $\varepsilon = 0.1$ it allows 121% of the area outside the band, which says nothing, while the exact figure is 31.97%. It only bites once $d\varepsilon^2$ passes $2\ln 2$.
+
+Now turn the question around. How thin can the band be and still hold 90%? Solving equation (2) for $\varepsilon$ gives 0.9000 at $d = 3$, 0.1646 at $d = 100$ and 0.0520 at $d = 1000$. In units of $1/\sqrt{d}$ those are 1.559, 1.646 and 1.645, and the Gaussian limit is 1.645.
+
+<Callout type="warning">
+So the title comes with small print. "Nearly all" means a band a few multiples of $1/\sqrt{d}$ wide. A band of half-width exactly $1/\sqrt{d}$ holds 57.74% of a globe and 68.03% at $d = 100$, and it approaches the 68.27% of one Gaussian standard deviation from below.
+</Callout>
+
+![150 seeded points from the sphere in 100 dimensions, plotted by three coordinates inside the unit ball: they huddle at the centre, 129 inside the thin amber band and 21 just outside.](./equatorial-band-in-100-dimensions.webp)
+
+Inspect the Lab at its entry frame, **Equator of x₁**, with $d = 100$ and a 90% band. Each dot is one of 150 seeded points on that sphere, drawn by its first three coordinates, and the grey wireframe is where the dots would sit if $d$ were 3. They huddle near the expected root-mean-square radius $\sqrt{3/d} = 0.173$, and 129 of them lie inside the amber band $|x_1| \le 0.1646$. Press play, or step through **Tilted 45°**, **Equator of x₂** and **Equator of x₃**. The count reads 139, 144 and 133, scattering around the expected 135 with a binomial spread of 3.67.
+
+<SpatialLab slug="high-dimensional-sphere" />
+
+Drag **Share of the area inside the band** to 99% and the half-width only grows to 0.2552, with 1.0% outside against a bound of 7.7%. Then choose **Embedding scale (d = 1000, 99%)**: the cloud shrinks to a speck and 99% of the area fits inside $|x_1| \le 0.0814$.
+
+So how can almost everything be near every equator at once? For any one equator, almost every point is within a few $1/\sqrt{d}$ of it. Read that the other way and any one point is within a few $1/\sqrt{d}$ of almost every equator. It can't be that close to all of them. Its coordinates square-sum to 1, so at least one of the $d$ coordinate equators is $1/\sqrt{d}$ or more away.
+
+<PullQuote>
+For any one equator, almost every point is close to it. For any one point, almost every equator is close to it. No point is close to all of them.
+</PullQuote>
+
+## Two random directions are almost perpendicular
+
+Take two independent random directions $u$ and $v$. Rotate the sphere so that $u$ is the pole, and $\langle u, v \rangle$ is just the coordinate $x_1$ of a uniform point. So the cosine of the angle between them has the density in equation (1). The angle $\theta$ itself has density proportional to $\sin^{d-2}\theta$, heaped up around 90°, and its variance comes out in closed form.
+
+<Equation id="eqn:high-dimensional-sphere-4" number="4" caption="Variance of the angle between two independent uniform directions, in radians squared. The trigamma function psi_1 makes it slightly more than 1/d." latex="\operatorname{Var}(\theta) = \tfrac{1}{2}\,\psi_1\!\left(\tfrac{d}{2}\right) = \frac{1}{d} + \frac{1}{d^2} + O\!\left(d^{-3}\right)">
+
+$$
+\operatorname{Var}(\theta) = \tfrac{1}{2}\,\psi_1\!\left(\tfrac{d}{2}\right) = \frac{1}{d} + \frac{1}{d^2} + O\!\left(d^{-3}\right)
+$$
+
+</Equation>
+
+Here $\psi_1$ is the trigamma function. Integrating by parts gives the recursion $V_n = V_{n-2} - 2/n^2$ for the variance under $\sin^n\theta$, and summing it down to $V_0 = \pi^2/12$ or $V_1 = \pi^2/4 - 2$ lands on equation (4). The standard deviation is 39.17° on a globe, 5.76° at $d = 100$ and 1.81° at $d = 1000$. The rule of thumb, $1/\sqrt{d}$ radians, gives 33.08°, 5.73° and 1.81°.
+
+![Linked plate for d = 100: the coordinate density for seven dimensions with the d = 100 curve on its dashed Gaussian limit, above a histogram of 11,175 pairwise angles piled within about 15° of 90°.](./coordinate-density-and-angle-histogram.svg)
+
+The plate shows both laws at $d = 100$. On top is the shape $(1 - x^2)^{(d-3)/2}$ for seven dimensions from 3 to 1000, with the violet curve for $d = 100$ sitting on its dashed Gaussian limit. Below it, the 11,175 pairwise angles among the 150 sample points have a standard deviation of 5.81°, against the exact 5.76°.
+
+This is the part that matters for embeddings. A space of $d$ dimensions has room for only $d$ exactly perpendicular directions, but far more that are nearly perpendicular. Ask for every pair to satisfy $|\cos\theta| \le 0.2$, within 11.54° of a right angle, in $d = 1000$. By equation (2) one random pair fails with probability $1.72 \times 10^{-10}$.
+
+Among $n$ random directions the expected number of failing pairs is $\binom{n}{2}$ times that, which stays below 1 up to $n = 107{,}818$. An expected count below 1 means some arrangement has no failing pair at all. Run the same count with the bound (3) and the guarantee drops to $n = 22{,}026$. I think that is the most useful number here: a thousand coordinates can hold more than a hundred thousand directions that barely interfere. It is the geometric room behind superposition, where a network layer represents more features than it has dimensions.
+
+## Nearest and farthest neighbours draw level
+
+Distances inherit the same concentration. For two unit vectors the chord distance $D$ satisfies $D^2 = 2 - 2\cos\theta$, and the cosine has mean 0 and variance $1/d$.
+
+<Equation id="eqn:high-dimensional-sphere-5" number="5" caption="Squared chord distance between two random points on the unit sphere, and the relative contrast between the farthest and nearest of n points from a query." latex="\mathbb{E}\bigl[D^2\bigr] = 2, \qquad \operatorname{Var}\bigl(D^2\bigr) = \frac{4}{d}, \qquad \frac{D_{\max} - D_{\min}}{D_{\min}} \longrightarrow 0 \ \text{ in probability as } d \to \infty \text{ with } n \text{ fixed}">
+
+$$
+\mathbb{E}\bigl[D^2\bigr] = 2, \qquad \operatorname{Var}\bigl(D^2\bigr) = \frac{4}{d}, \qquad \frac{D_{\max} - D_{\min}}{D_{\min}} \longrightarrow 0 \ \text{ in probability as } d \to \infty \text{ with } n \text{ fixed}
+$$
+
+</Equation>
+
+At $d = 1000$ the distance between two random points is $1.4140 \pm 0.0224$, so every point is about $\sqrt{2}$ from every other. Beyer and colleagues made this a theorem in 1999 for much more general data. Whenever the spread of distances shrinks relative to their mean, then for any fixed $\eta > 0$ the farthest point is at most $1 + \eta$ times as far as the nearest, with probability approaching 1. The Lab reports the contrast for its own sample, with point 1 as the query and the other 149 as the data.
+
+| $d$ | Nearest | Farthest | Relative contrast |
+| --- | --- | --- | --- |
+| 3 | 0.069 | 1.993 | 27.9 |
+| 100 | 1.236 | 1.603 | 0.297 |
+| 1000 | 1.349 | 1.459 | 0.082 |
+
+On a globe the farthest point is 27.9 nearest-distances further away. At $d = 1000$ it is 8.2% further, which leaves an index that prunes by distance with almost nothing to prune. The theorem holds the number of points fixed while $d$ grows. With enough points the contrast comes back, but "enough" grows exponentially in $d$.
+
+One more for the collection, an aside really. A solid ball's volume grows as $r^d$, so the fraction within depth $\delta$ of the surface is $1 - (1 - \delta)^d$. For the outer 1% that is 2.97% at $d = 3$, 63.4% at $d = 100$ and 99.996% at $d = 1000$. Archimedes' theorem also has a sequel: drop two coordinates of a uniform point on a sphere and what remains is uniform inside a ball. The **Uniform ball (d = 5)** preset shows it, with the shadow filling the wireframe evenly.
+
+## What the model leaves out
+
+Trained embeddings are not uniform on a sphere. Mu and Viswanath (2018) found that word vectors share a common mean and a few dominant directions, and Ethayarajh (2019) measured contextual embeddings crowded into a narrow cone, so two of them are typically far from perpendicular. The numbers above describe the room available to a model. They don't describe how a trained model fills it.
+
+Concentration also follows the dimension the data really uses, which is usually well below the nominal $d$. Beyer's theorem has the same escape clause, since clustered data keeps its contrast. I'd treat the $d = 1000$ figures as the limit for isotropic noise and expect real corpora to sit short of it.
+
+The Lab is a finite sample and a projection. With 150 points the count inside a 90% band wanders by about 3.67 either way, and dots that overlap in the picture at $d = 1000$ are about 1.41 apart. The bound in equation (3) is never within a factor of 2 of the exact area on the grid we tested, from $d = 2$ to 1200.
+
+The natural next step is the Johnson–Lindenstrauss lemma, which turns the same concentration into a guarantee that random projections preserve distances.
+
+## Reading further
+
+- [Open the standalone Lab](/lab/high-dimensional-sphere/)
+
+- Keith Ball, *An Elementary Introduction to Modern Convex Geometry*, in *Flavors of Geometry* (MSRI Publications 31, Cambridge University Press, 1997): the second lecture proves the cap bound of equation (3).
+- Roman Vershynin, *High-Dimensional Probability: An Introduction with Applications in Data Science* (Cambridge University Press, 2018): Chapters 3 and 5 cover random vectors and concentration on the sphere.
+- Kevin Beyer, Jonathan Goldstein, Raghu Ramakrishnan and Uri Shaft, *When Is "Nearest Neighbor" Meaningful?* (ICDT 1999)
+- Charu Aggarwal, Alexander Hinneburg and Daniel Keim, *On the Surprising Behavior of Distance Metrics in High Dimensional Space* (ICDT 2001): the relative contrast under different norms.
+
+- Jiaqi Mu and Pramod Viswanath, *All-but-the-Top: Simple and Effective Postprocessing for Word Representations* (ICLR 2018)
+- Kawin Ethayarajh, *How Contextual are Contextualized Word Representations? Comparing the Geometry of BERT, ELMo, and GPT-2 Embeddings* (EMNLP 2019)
+- Nelson Elhage and colleagues, *Toy Models of Superposition* (Anthropic, 2022): nearly perpendicular feature directions in small networks.
+- Archimedes, *On the Sphere and Cylinder*, Book I: the surface of a sphere and of its segments.

@@ -40,5 +40,19 @@ describe('spatial science publishing contract', () => {
         expect(lesson.defaults[control.key]).toBeLessThanOrEqual(control.max)
       }
     }
-  })
+  }, 60_000)
+
+  // The browser checks find the timeline slider by this accessible name, then move the first slider control to its
+  // maximum at the end of the timeline and expect the drawing to change.
+  it('names every timeline and lets the first slider change the last frame', async () => {
+    for (const entry of SPATIAL_CATALOG) {
+      const lesson = await loadSpatialLesson(entry.slug)
+      expect(lesson.timelineLabel ?? 'Animation timeline', `${entry.slug}: timeline label`).toMatch(/^Animation timeline/)
+      const slider = lesson.controls.find(control => !control.choices)
+      if (!slider) continue
+      const end = lesson.build(lesson.defaults, 2 * Math.PI)
+      const moved = lesson.build({ ...lesson.defaults, [slider.key]: slider.max }, 2 * Math.PI)
+      expect(JSON.stringify(moved), `${entry.slug}: ${slider.key} at its maximum changes the last frame`).not.toBe(JSON.stringify(end))
+    }
+  }, 120_000)
 })

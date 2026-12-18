@@ -1,0 +1,32 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "One formula for where each pitch lives": {
+      "figure": "./greenwood-map-and-wave-envelopes.svg",
+      "teaches": "Read the place of 440 Hz (25.85 mm from the base) and 880 Hz (21.79 mm) off Greenwood's curve, and see where it leaves the k = 0 exponential near the apex.",
+      "source": "Greenwood (1990) human constants A = 165.4 Hz, a = 2.1, k = 0.88 on a 35 mm membrane, with the passive long-wave envelopes of the model beneath; rendered from the linked plate at the default tones."
+    },
+    "Five millimetres an octave, until the apex": {
+      "figure": "./unrolled-octave-ruler.webp",
+      "teaches": "Compare the spacing of the octave ticks along the unrolled membrane: 4.94 mm between A8 and A9 beside the base, 1.07 mm between A0 and A1 at the apex.",
+      "source": "Places of every A from the closed-form inverse of Greenwood's function, drawn to scale along the 35 mm ribbon; rendered from the Lab scene in its unrolled view."
+    },
+    "Why each tone stops where it does": {
+      "proseOnly": "Derives the long-wave equation and its WKB solution and quotes the solved envelope numbers for 440 Hz. The envelope itself is drawn in the plate of the first section and in the Lab below."
+    },
+    "Two tones on the coil": {
+      "figure": "./two-tones-on-the-coil.webp",
+      "teaches": "Locate concert A and its octave on the 2.5-turn spiral, 4.06 mm apart, each with a wave envelope that rises toward its pin and stops just past it.",
+      "source": "Greenwood places and finite-difference solutions of the passive long-wave equation for 440 Hz and 880 Hz; rendered from the Lab scene at its entry frame."
+    },
+    "What a 20 mm electrode reaches": {
+      "proseOnly": "A worked evaluation of the map at one depth (1,168 Hz at 20 mm) and its sensitivity to duct length; the semitone preset of the Lab shows the same place."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the limits: an empirical map, a passive one-dimensional wave model with illustrative parameters, the strained long-wave assumption and the constant-mass stiffness ratio."
+    },
+    "Reading further": {
+      "proseOnly": "References to the standalone Lab and to the primary sources."
+    }
+  }
+}

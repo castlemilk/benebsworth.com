@@ -1,0 +1,35 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "One field, one loop, three surfaces": {
+      "figure": "./hemisphere-and-disc-threaded.webp",
+      "teaches": "See a hemisphere and a flat disc spanning one loop while the same 20 curl lines cross both, fanning outward as the vertical curl decays, with the θ = 45° ring enclosing 10 piercings on the disc and 3 on the dome.",
+      "source": "Equations 1 and 2, rendered from the Lab model at h = 1, k = 1, τ = 0° and ring θ = 45°."
+    },
+    "The integral that refuses to change": {
+      "proseOnly": "Derives the exact antiderivative in equation 3 and quotes the pole, rim and mean flux densities, which are single numbers better read in the worked passage than off a figure."
+    },
+    "Curl lines cannot end inside the gap": {
+      "figure": "./deep-sock-same-twenty-lines.webp",
+      "teaches": "Trace the 20 equal-flux curl lines from the disc to a sock two radii deep and see that all of them still leave, 17 through the walls below the θ = 45° ring and 3 through the cap, which is equation 4 drawn as flux tubes.",
+      "source": "Equation 4 and the curl-line solution of equation 1, rendered from the Lab model at h = 2, k = 1, τ = 0° and ring θ = 45°."
+    },
+    "Stretch the surface yourself": {
+      "proseOnly": "Guides the reader through the embedded SpatialLab workbench, its presets, stops and live readouts."
+    },
+    "Tilt the loop and hang a bowl below it": {
+      "figure": "./bowl-flux-overshoots-and-returns.svg",
+      "teaches": "Read the bowl's flux per radian crossing zero near θ = 72° and falling to −2.10 at the rim, and its running flux overshooting Γ = 2.8934 to 3.253 (112.4%) before returning, against the disc's monotone climb on the same loop.",
+      "source": "Equation 5 with 32-point Gauss-Legendre and 64-point periodic quadrature of the curl flux, rendered from the linked plate at h = −1, k = 1, τ = 30° and fraction 0.8."
+    },
+    "The same test in electromagnetism": {
+      "proseOnly": "A short aside connecting surface independence to Faraday's law and the displacement current. It makes no quantitative claim that a figure could carry."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States scope limits: one field and one surface family, quadrature against the 1.19% mesh error, the smoothness, orientability and boundary hypotheses, and the coarse 20-line picture."
+    },
+    "Reading further": {
+      "proseOnly": "Lists the standalone Lab link and six references."
+    }
+  }
+}

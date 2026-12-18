@@ -1,0 +1,32 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "One layer draws lines": {
+      "figure": "./one-layer-eleven-facets.webp",
+      "teaches": "Count the eleven flat regions that four straight creases cut from the input square, and see each floor region carry one flat facet of the output above it.",
+      "source": "Equations 1 and 2 rendered from the Lab model: the first four lines of the seeded first-layer arrangement, all six crossings inside the window, R1(4) = 11 counted by exact polygon partition."
+    },
+    "A second layer bends its creases": {
+      "proseOnly": "A short counting argument: each activation cell is cut by at most n segments, which gives the product bound of Equation 3 without a new figure."
+    },
+    "Fold first, then draw": {
+      "figure": "./four-mirrored-copies.webp",
+      "teaches": "See one fold of each coordinate copy the last layer's eleven-region pattern into four mirrored quarters, 44 regions from 8 units against 37 for one layer.",
+      "source": "Equations 4 and 5 rendered from the Lab model at width 4 and depth 2 in top view, counted by exact partition. Construction after Montufar, Pascanu, Cho and Bengio (2014), Section 3.1 and Theorem 4."
+    },
+    "The same argument on a line": {
+      "figure": "./cut-profile-and-region-counts.svg",
+      "teaches": "Read the 16-piece sawtooth along the cut at x2 = -0.38 with its knots coloured by layer, then compare folded, seeded and one-layer region counts against depth on a log axis.",
+      "source": "Lab model at width 4 and depth 3: exact pieces along the cut, exact region counts 11, 44, 176 (folded) and 11, 24, 40 (seeded), and R1(4L) = 11, 37, 79. Sawtooth argument after Telgarsky (2015, 2016)."
+    },
+    "Random weights rarely fold": {
+      "proseOnly": "A two-row table carries the comparison: folded count, one-layer bound and the 2,000-draw seeded ensemble for two and three layers of four units."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States the scope boundary: two inputs, at most 15 units, counts inside the window only, no account of region size, slope or training."
+    },
+    "Reading further": {
+      "proseOnly": "A list of primary papers."
+    }
+  }
+}

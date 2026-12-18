@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "The bulge as a torque on a ring": {
+      "figure": "./node-keeps-pace-with-sun.webp",
+      "teaches": "See the orbit normal carried round a cone about the polar axis: on day 46 the violet line of nodes and the amber mean Sun have both turned 45°, so the sky-blue local-time band between them still spans 22.5°.",
+      "source": "Equation 3 rendered from the Lab model at 800 km, i = 98.6°, e = 0, fraction 0.125 (King-Hele 1958; WGS 84 constants)."
+    },
+    "Matching the Sun's 0.9856° a day": {
+      "figure": "./node-and-perigee-rates.svg",
+      "teaches": "Read the sun-synchronous tilt where the node-rate curve crosses the Sun line at +0.9856° a day, and compare the 400 km and 5,974 km curves, the second only touching the line at 180°.",
+      "source": "Equations 3, 4 and 5 evaluated by the Lab model and drawn by the linked plate (Kozai 1959; Boain 2004)."
+    },
+    "Orbits that do not keep time": {
+      "proseOnly": "Applies equation 3 to the 420 km, 51.6° station orbit and to a polar orbit; both are presets in the interactive Lab embedded in the previous section."
+    },
+    "The inclination where perigee stops": {
+      "figure": "./molniya-frozen-perigee.webp",
+      "teaches": "Compare the white apsidal line, still on its day-0 copy after 91 days at 63.4°, with the violet line of nodes, which has regressed 13.6° in the same time.",
+      "source": "Equation 5 rendered from the Lab model at 500 km perigee, e = 0.741, i = 63.4°, fraction 0.25 (Brouwer 1959; Kozai 1959)."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States scope limits: short-period terms and the 0.08% integration check, higher harmonics, drag, lunisolar gravity, mean against true Sun, and the 40-fold display flattening."
+    },
+    "Reading further": {
+      "proseOnly": "A list of primary papers, textbooks and the WGS 84 report, with a link to the standalone Lab."
+    }
+  }
+}

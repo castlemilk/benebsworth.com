@@ -1,0 +1,11 @@
+## Fold the square, count the facets
+
+The floor square is the input window $\Omega = [-1, 1]^2$ and the surface above it is the network output $f$. Each coloured line is a crease where one unit switches on: amber for layer 1, cyan for layer 2, rose for layer 3. The Lab opens on **Folded 3 × 4 (176 regions)** with the white cut at **Entry cut x₂ = −0.38**. The readouts show $176 = 16 \times 11$ linear regions and a ceiling of 79 for one layer of the same 12 units. Along the cut $f$ has 16 pieces, where one layer allows 13. Press **Top view** to see sixteen mirrored copies of one 11-facet pattern.
+
+Step down with **Folded 2 × 4 (44 regions)**, where four mirrored copies pass the one-layer ceiling of 37. **One layer of 4 (11 regions)** meets its bound exactly, since $1 + 4 + 6 = 11$. Then choose **Seeded 3 × 4 (40 regions)**: the same twelve units with seeded deeper weights reach half the ceiling. That seed was chosen to sit at the median of 2,000 draws. Raise **Width n** to 5 on the folding construction for 576 regions. Press Play to slide the cut from $x_2 = -0.96$ to $+0.96$.
+
+## What the plate shows
+
+The top panel draws $f$ along the white cut and colours each knot by the layer whose unit switches there. Bottom left plots the exact one-layer counts 4, 7, 11 and 16 on the dashed curve $R_1(n) = 1 + n + n(n - 1)/2$. Bottom right plots regions against depth on a log axis: the folding construction in violet, the seeded draw in blue and one layer of the same units dashed.
+
+Every weight is a fixed constant and no training happens. Counts are exact inside $\Omega$ only, the input has two dimensions and the largest network has 15 units. The Lab rescales heights to fit the stage, so slopes are not to scale. Sources: Montúfar, Pascanu, Cho and Bengio, *On the Number of Linear Regions of Deep Neural Networks* (2014). Telgarsky, *Benefits of depth in neural networks* (2016).

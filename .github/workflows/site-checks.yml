@@ -54,36 +54,85 @@ jobs:
         run: node scripts/site-export-archive.mjs pack /tmp/site-export
       - uses: actions/upload-artifact@v4
         with:
-          name: site-export-core-${{ github.run_id }}
-          path: /tmp/site-export/core.tar.zst
+          name: site-export-part-01-${{ github.run_id }}
+          path: /tmp/site-export/part-01.tar.zst
           compression-level: 0
           retention-days: 7
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
-          name: site-export-grounded-${{ github.run_id }}
-          path: /tmp/site-export/grounded.tar.zst
+          name: site-export-part-02-${{ github.run_id }}
+          path: /tmp/site-export/part-02.tar.zst
           compression-level: 0
           retention-days: 7
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
-          name: site-export-og-1-${{ github.run_id }}
-          path: /tmp/site-export/og-1.tar.zst
+          name: site-export-part-03-${{ github.run_id }}
+          path: /tmp/site-export/part-03.tar.zst
           compression-level: 0
           retention-days: 7
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
-          name: site-export-og-2-${{ github.run_id }}
-          path: /tmp/site-export/og-2.tar.zst
+          name: site-export-part-04-${{ github.run_id }}
+          path: /tmp/site-export/part-04.tar.zst
           compression-level: 0
           retention-days: 7
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
-          name: site-export-og-3-${{ github.run_id }}
-          path: /tmp/site-export/og-3.tar.zst
+          name: site-export-part-05-${{ github.run_id }}
+          path: /tmp/site-export/part-05.tar.zst
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-export-part-06-${{ github.run_id }}
+          path: /tmp/site-export/part-06.tar.zst
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-export-part-07-${{ github.run_id }}
+          path: /tmp/site-export/part-07.tar.zst
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-export-part-08-${{ github.run_id }}
+          path: /tmp/site-export/part-08.tar.zst
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-export-part-09-${{ github.run_id }}
+          path: /tmp/site-export/part-09.tar.zst
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-export-part-10-${{ github.run_id }}
+          path: /tmp/site-export/part-10.tar.zst
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-export-part-11-${{ github.run_id }}
+          path: /tmp/site-export/part-11.tar.zst
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-export-part-12-${{ github.run_id }}
+          path: /tmp/site-export/part-12.tar.zst
           compression-level: 0
           retention-days: 7
           if-no-files-found: error
@@ -192,23 +241,51 @@ jobs:
           fi
       - uses: actions/download-artifact@v4
         with:
-          name: site-export-core-${{ github.run_id }}
+          name: site-export-part-01-${{ github.run_id }}
           path: /tmp/site-export
       - uses: actions/download-artifact@v4
         with:
-          name: site-export-grounded-${{ github.run_id }}
+          name: site-export-part-02-${{ github.run_id }}
           path: /tmp/site-export
       - uses: actions/download-artifact@v4
         with:
-          name: site-export-og-1-${{ github.run_id }}
+          name: site-export-part-03-${{ github.run_id }}
           path: /tmp/site-export
       - uses: actions/download-artifact@v4
         with:
-          name: site-export-og-2-${{ github.run_id }}
+          name: site-export-part-04-${{ github.run_id }}
           path: /tmp/site-export
       - uses: actions/download-artifact@v4
         with:
-          name: site-export-og-3-${{ github.run_id }}
+          name: site-export-part-05-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-part-06-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-part-07-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-part-08-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-part-09-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-part-10-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-part-11-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-part-12-${{ github.run_id }}
           path: /tmp/site-export
       - name: Unpack and verify stamped export
         run: |
@@ -261,6 +338,22 @@ jobs:
           path: /tmp/vector-evidence/part-4
           retention-days: 7
           if-no-files-found: ignore
+      - name: Keep vector print and forced-color evidence (part 5)
+        if: ${{ !cancelled() && matrix.group == 'site' && steps.vector-evidence.outputs.part_5 == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: vector-presentation-${{ github.event.pull_request.head.sha || github.sha }}-shard-${{ matrix.shard }}-part-5
+          path: /tmp/vector-evidence/part-5
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Keep vector print and forced-color evidence (part 6)
+        if: ${{ !cancelled() && matrix.group == 'site' && steps.vector-evidence.outputs.part_6 == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: vector-presentation-${{ github.event.pull_request.head.sha || github.sha }}-shard-${{ matrix.shard }}-part-6
+          path: /tmp/vector-evidence/part-6
+          retention-days: 7
+          if-no-files-found: ignore
 
   check:
     needs: [build, lint, unit, e2e]
@@ -285,23 +378,51 @@ jobs:
           node-version-file: .nvmrc
       - uses: actions/download-artifact@v4
         with:
-          name: site-export-core-${{ github.run_id }}
+          name: site-export-part-01-${{ github.run_id }}
           path: /tmp/site-export
       - uses: actions/download-artifact@v4
         with:
-          name: site-export-grounded-${{ github.run_id }}
+          name: site-export-part-02-${{ github.run_id }}
           path: /tmp/site-export
       - uses: actions/download-artifact@v4
         with:
-          name: site-export-og-1-${{ github.run_id }}
+          name: site-export-part-03-${{ github.run_id }}
           path: /tmp/site-export
       - uses: actions/download-artifact@v4
         with:
-          name: site-export-og-2-${{ github.run_id }}
+          name: site-export-part-04-${{ github.run_id }}
           path: /tmp/site-export
       - uses: actions/download-artifact@v4
         with:
-          name: site-export-og-3-${{ github.run_id }}
+          name: site-export-part-05-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-part-06-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-part-07-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-part-08-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-part-09-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-part-10-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-part-11-${{ github.run_id }}
+          path: /tmp/site-export
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-export-part-12-${{ github.run_id }}
           path: /tmp/site-export
       - name: Verify full reconstructed export
         run: |

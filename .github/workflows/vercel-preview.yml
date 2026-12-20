@@ -1,4 +1,4 @@
-name: Vercel preview (build in GitHub Actions)
+name: Vercel preview (build on Cuttlefish)
 
 # Legacy opt-in preview lane. Keep disabled while the separate credential-free
 # artifact/reviewed-publisher lane serves editorial previews. Production and
@@ -33,7 +33,9 @@ jobs:
       github.ref_type == 'branch' && github.ref_name != 'master' &&
       github.ref_name != 'codex/blog-editorial-ci-reconcile-20261027' &&
       github.event.deleted != true
-    runs-on: ubuntu-24.04
+    runs-on:
+      group: cuttlefish-preview
+      labels: [self-hosted, cuttlefish, linux, X64, isolated]
     timeout-minutes: 30
     environment:
       name: preview-deploy

@@ -20,7 +20,14 @@ concurrency:
   cancel-in-progress: false
 jobs:
   controls:
-    runs-on: ubuntu-24.04
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+       !github.event.pull_request.head.repo.fork &&
+       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association))
+    runs-on:
+      group: cuttlefish-ci
+      labels: [self-hosted, cuttlefish, linux, X64, isolated]
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -45,7 +52,9 @@ jobs:
   publish:
     needs: controls
     if: github.repository == 'castlemilk/benebsworth.com' && github.ref == 'refs/heads/codex/gamma-blog-editorial-20261027'
-    runs-on: ubuntu-24.04
+    runs-on:
+      group: cuttlefish-preview
+      labels: [self-hosted, cuttlefish, linux, X64, isolated]
     timeout-minutes: 55
     environment: preview-deploy
     env:

@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   drift:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, cuttlefish, linux]
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4

@@ -19,7 +19,9 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    if: >-
+      (github.event_name != 'pull_request' && github.event_name != 'pull_request_target' || (github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.head.repo.fork && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)))
+    runs-on: [self-hosted, cuttlefish, linux]
     timeout-minutes: 25
     steps:
       - name: Require the PR diff context
@@ -138,7 +140,9 @@ jobs:
           if-no-files-found: error
 
   lint:
-    runs-on: ubuntu-24.04
+    if: >-
+      (github.event_name != 'pull_request' && github.event_name != 'pull_request_target' || (github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.head.repo.fork && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)))
+    runs-on: [self-hosted, cuttlefish, linux]
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -158,7 +162,9 @@ jobs:
       - run: task remote:lint
 
   unit:
-    runs-on: ubuntu-24.04
+    if: >-
+      (github.event_name != 'pull_request' && github.event_name != 'pull_request_target' || (github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.head.repo.fork && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)))
+    runs-on: [self-hosted, cuttlefish, linux]
     timeout-minutes: 20
     strategy:
       fail-fast: true
@@ -188,7 +194,9 @@ jobs:
 
   e2e:
     needs: [build]
-    runs-on: ubuntu-24.04
+    if: >-
+      (github.event_name != 'pull_request' && github.event_name != 'pull_request_target' || (github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.head.repo.fork && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)))
+    runs-on: [self-hosted, cuttlefish, linux]
     # Each shard runs --workers=1 on Linux SwiftShader across a balanced slice of the suite.
     timeout-minutes: 35
     strategy:
@@ -357,7 +365,9 @@ jobs:
 
   check:
     needs: [build, lint, unit, e2e]
-    runs-on: ubuntu-24.04
+    if: >-
+      (github.event_name != 'pull_request' && github.event_name != 'pull_request_target' || (github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.head.repo.fork && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)))
+    runs-on: [self-hosted, cuttlefish, linux]
     timeout-minutes: 10
     steps:
       - name: Detect execution runtime

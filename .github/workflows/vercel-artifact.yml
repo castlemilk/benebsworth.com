@@ -28,7 +28,7 @@ jobs:
        (github.event_name == 'pull_request' &&
         github.event.pull_request.head.repo.full_name == 'castlemilk/benebsworth.com' &&
         contains(github.event.pull_request.labels.*.name, 'ci:vercel-artifact')))
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, cuttlefish, isolated, linux]
     timeout-minutes: 40
     env:
       ARTIFACT_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}

@@ -5,10 +5,10 @@
 // of committed audio, WebP, GLB, PNG, and SVG media) are recorded in a
 // rehydrate list and restored via hardlink/copy on unpack from the shard's own
 // checkout. All remaining generated files are balanced by estimated compressed
-// weight into 12 bounded zstd parts (~11-13 MB each) so both GitHub Actions
+// weight into 24 bounded zstd parts (~6-7 MB each) so both GitHub Actions
 // and Cuttlefish shared artifact storage upload and finalize well inside HTTP
-// timeouts. Downstream jobs always verify every restored byte with
-// `site-release.mjs verify-artifact`.
+// timeouts even on constrained uplinks. Downstream jobs always verify every
+// restored byte with `site-release.mjs verify-artifact`.
 import { createHash } from 'node:crypto'
 import { execFileSync, spawnSync } from 'node:child_process'
 import {
@@ -26,7 +26,7 @@ import {
 import { dirname, extname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-export const PART_NAMES = Array.from({ length: 12 }, (_, i) => `part-${String(i + 1).padStart(2, '0')}`)
+export const PART_NAMES = Array.from({ length: 24 }, (_, i) => `part-${String(i + 1).padStart(2, '0')}`)
 const REHYDRATE_FILE = '.next/site-export-rehydrate.json'
 const INCOMPRESSIBLE_EXTS = new Set([
   '.png', '.webp', '.jpg', '.jpeg', '.avif', '.gif', '.woff2',
@@ -183,7 +183,7 @@ export function unpackSiteExport(root, srcDir) {
 }
 
 const VECTOR_EVIDENCE_RE = /^(gallery-print-.*\.pdf|forced-colors-.*\.png|gallery-view-.*\.png)$/
-export const MAX_EVIDENCE_PARTS = 6
+export const MAX_EVIDENCE_PARTS = 10
 
 function collectVectorEvidence(srcDir) {
   if (!existsSync(srcDir)) return []
@@ -209,7 +209,7 @@ function collectVectorEvidence(srcDir) {
 export function stageEvidenceParts(
   srcDir,
   destDir,
-  { maxParts = MAX_EVIDENCE_PARTS, targetBytes = 12 * 1024 * 1024 } = {},
+  { maxParts = MAX_EVIDENCE_PARTS, targetBytes = Math.round(6.5 * 1024 * 1024) } = {},
 ) {
   rmSync(destDir, { recursive: true, force: true })
   const files = collectVectorEvidence(srcDir)

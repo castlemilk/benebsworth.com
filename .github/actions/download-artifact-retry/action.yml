@@ -1,0 +1,42 @@
+name: Download one artifact pattern with jittered retry
+description: Download a single stamped artifact part (matching base or -r2/-r3 retry names) sequentially with jittered backoff so parallel shards never overwhelm shared artifact storage.
+inputs:
+  pattern:
+    description: Artifact glob pattern matching one part
+    required: true
+  path:
+    description: Destination directory
+    required: true
+runs:
+  using: composite
+  steps:
+    - id: try1
+      continue-on-error: true
+      uses: actions/download-artifact@v4
+      with:
+        pattern: ${{ inputs.pattern }}
+        merge-multiple: false
+        path: ${{ inputs.path }}
+    - name: Back off before retrying part download
+      if: steps.try1.outcome == 'failure'
+      shell: bash
+      run: sleep $(( 2 + RANDOM % 8 ))
+    - id: try2
+      if: steps.try1.outcome == 'failure'
+      continue-on-error: true
+      uses: actions/download-artifact@v4
+      with:
+        pattern: ${{ inputs.pattern }}
+        merge-multiple: false
+        path: ${{ inputs.path }}
+    - name: Back off before final part download retry
+      if: steps.try2.outcome == 'failure'
+      shell: bash
+      run: sleep $(( 6 + RANDOM % 12 ))
+    - id: try3
+      if: steps.try2.outcome == 'failure'
+      uses: actions/download-artifact@v4
+      with:
+        pattern: ${{ inputs.pattern }}
+        merge-multiple: false
+        path: ${{ inputs.path }}

@@ -1,5 +1,5 @@
 name: Download and unpack stamped site export
-description: Download all 24 stamped export parts (including any -r2/-r3 retry names), rehydrate tracked public assets, and clean up temporary archives.
+description: Download all 24 stamped export parts sequentially (matching base or -r2/-r3 retry names) with jittered retries, rehydrate tracked public assets, and clean up temporary archives.
 inputs:
   run-id:
     description: Workflow run ID used to namespace artifact parts
@@ -7,32 +7,110 @@ inputs:
 runs:
   using: composite
   steps:
-    - id: dl1
-      name: Download all stamped export parts
-      continue-on-error: true
-      uses: actions/download-artifact@v4
-      with:
-        pattern: site-export-part-*-${{ inputs.run-id }}*
-        merge-multiple: false
-        path: /tmp/site-export-raw
-    - name: Clean partial download before retry
-      if: steps.dl1.outcome == 'failure'
+    - name: Stagger shard download start
       shell: bash
       run: |
-        rm -rf /tmp/site-export-raw
-        sleep 10
-    - id: dl2
-      name: Download all stamped export parts (retry)
-      if: steps.dl1.outcome == 'failure'
-      uses: actions/download-artifact@v4
+        rm -rf /tmp/site-export-raw /tmp/site-export
+        sleep $(( RANDOM % 15 ))
+    - uses: ./.github/actions/download-artifact-retry
       with:
-        pattern: site-export-part-*-${{ inputs.run-id }}*
-        merge-multiple: false
+        pattern: site-export-part-01-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-02-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-03-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-04-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-05-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-06-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-07-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-08-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-09-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-10-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-11-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-12-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-13-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-14-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-15-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-16-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-17-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-18-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-19-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-20-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-21-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-22-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-23-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-24-${{ inputs.run-id }}*
         path: /tmp/site-export-raw
     - name: Unpack stamped export
       shell: bash
       run: |
-        rm -rf /tmp/site-export
         mkdir -p /tmp/site-export
         find /tmp/site-export-raw -maxdepth 2 -type f -name 'part-*.tar.zst' | sort | while IFS= read -r part; do
           mv -f "$part" "/tmp/site-export/$(basename "$part")"

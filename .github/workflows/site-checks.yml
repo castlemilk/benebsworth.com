@@ -51,7 +51,12 @@ jobs:
             public/artwork/grounded
             public/artwork/grounded-discovery
           key: grounded-${{ runner.os }}-${{ hashFiles('assets/grounded/**', 'scripts/prepare-grounded-artwork.mjs', 'scripts/prepare-grounded-discovery.mts') }}
-      - run: task remote:build
+      - name: Build and stamp static export
+        env:
+          NEXT_BUILD_CPUS: '4'
+          RAYON_NUM_THREADS: '4'
+          UV_THREADPOOL_SIZE: '4'
+        run: task remote:build
       - name: Pack and upload stamped export parts for browser shards
         uses: ./.github/actions/upload-site-export
         with:

@@ -28,6 +28,7 @@ const nextConfig = {
     // Persistent Turbopack compile cache across builds — the dominant build
     // cost is compilation, and most modules don't change between builds.
     turbopackFileSystemCacheForBuild: true,
+    ...(process.env.NEXT_BUILD_CPUS ? { cpus: Number(process.env.NEXT_BUILD_CPUS) } : {}),
   },
 }
 

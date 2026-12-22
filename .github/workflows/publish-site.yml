@@ -83,7 +83,12 @@ jobs:
             public/artwork/grounded
             public/artwork/grounded-discovery
           key: grounded-${{ runner.os }}-${{ hashFiles('assets/grounded/**', 'scripts/prepare-grounded-artwork.mjs', 'scripts/prepare-grounded-discovery.mts') }}
-      - run: task remote:build
+      - name: Build and stamp static export
+        env:
+          NEXT_BUILD_CPUS: '4'
+          RAYON_NUM_THREADS: '4'
+          UV_THREADPOOL_SIZE: '4'
+        run: task remote:build
       - name: Confirm the export carries its public client config
         run: |
           # Client components read these at build time; an unset value builds

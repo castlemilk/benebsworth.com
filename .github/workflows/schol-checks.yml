@@ -1,8 +1,8 @@
 name: Schol integration checks
 # Decoupled full 109-test Schol WebGL integration suite on Cuttlefish + Micropod.
-# Runs ONLY when vendored @schol/viewer, public/schol/ assets, or Schol host
-# integration files change (or via workflow_dispatch), keeping routine blog/site
-# PRs and master releases fast.
+# Runs on PRs ONLY when vendored @schol/viewer, public/schol/ assets, or Schol
+# host integration files change (or via workflow_dispatch), keeping routine
+# blog/site PRs and master publish-site.yml releases fast and uncontended.
 on:
   pull_request:
     branches: [master]
@@ -13,19 +13,7 @@ on:
       - 'app/schol/**'
       - 'components/projects/visuals/schol-live.*'
       - 'e2e/schol*.spec.ts'
-      - 'e2e/schol-browser.ts'
-      - 'scripts/import-schol.mjs'
-      - 'scripts/e2e-shard.mjs'
-      - '.github/workflows/schol-checks.yml'
-  push:
-    branches: [master]
-    paths:
-      - 'vendor/schol-viewer-*.tgz'
-      - 'public/schol/**'
-      - 'integrations/schol/**'
-      - 'app/schol/**'
-      - 'components/projects/visuals/schol-live.*'
-      - 'e2e/schol*.spec.ts'
+      - '!e2e/schol-smoke.spec.ts'
       - 'e2e/schol-browser.ts'
       - 'scripts/import-schol.mjs'
       - 'scripts/e2e-shard.mjs'

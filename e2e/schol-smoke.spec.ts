@@ -52,10 +52,12 @@ test('Schol project page embeds the viewer stage and static reports load cleanly
   await expect(page.locator('.schol-stage')).toBeVisible({ timeout: 30000 })
   await expect(page.getByRole('link', { name: 'Open full viewer' })).toHaveAttribute('href', '/schol/')
 
-  const guide = page.getByRole('button', { name: 'Controls guide' })
+  const guide = page.locator('button[aria-controls="schol-controls"]')
+  await expect(guide).toHaveText(/Controls guide/)
   await expect(guide).toHaveAttribute('aria-expanded', 'false')
   await guide.click()
   await expect(guide).toHaveAttribute('aria-expanded', 'true')
+  await expect(guide).toHaveText(/Hide controls/)
   await expect(page.locator('#schol-controls')).toBeVisible()
 
   for (const path of [

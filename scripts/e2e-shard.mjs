@@ -33,7 +33,8 @@ export function partitionSpecs(specFiles) {
 
   for (const spec of [...specFiles].sort()) {
     const file = basename(spec)
-    if (file === 'schol.spec.ts') groups['schol-core'].push(spec)
+    if (file === 'schol-smoke.spec.ts') groups.site.push(spec)
+    else if (file === 'schol.spec.ts') groups['schol-core'].push(spec)
     else if (file === 'schol-layers.spec.ts') groups['schol-layers'].push(spec)
     else if (file.startsWith('schol-')) groups['schol-other'].push(spec)
     else groups.site.push(spec)

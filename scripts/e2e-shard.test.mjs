@@ -15,8 +15,13 @@ test('partitionSpecs covers every e2e spec file once with zero overlap', () => {
   assert.deepEqual([...new Set(seen)].sort(), [...all].sort())
   assert.deepEqual(groups['schol-core'], ['e2e/schol.spec.ts'])
   assert.deepEqual(groups['schol-layers'], ['e2e/schol-layers.spec.ts'])
-  assert.ok(groups['schol-other'].every((spec) => spec.startsWith('e2e/schol-') && spec !== 'e2e/schol-layers.spec.ts'))
-  assert.ok(groups.site.every((spec) => !spec.startsWith('e2e/schol')))
+  assert.ok(
+    groups['schol-other'].every(
+      (spec) => spec.startsWith('e2e/schol-') && spec !== 'e2e/schol-layers.spec.ts' && spec !== 'e2e/schol-smoke.spec.ts',
+    ),
+  )
+  assert.ok(groups.site.includes('e2e/schol-smoke.spec.ts'))
+  assert.ok(groups.site.every((spec) => !spec.startsWith('e2e/schol') || spec === 'e2e/schol-smoke.spec.ts'))
 })
 
 test('toExactPlaywrightFilters anchors basenames so short names cannot collide', () => {

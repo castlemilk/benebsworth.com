@@ -6,10 +6,10 @@
 // SHA-256-verified grounded artwork restored from CI cache (~36 MB) — are
 // recorded in a rehydrate list and restored via hardlink/copy on unpack from
 // the shard's own workspace. All remaining generated files are balanced by
-// estimated compressed weight into 16 batch-grouped zstd parts (part-a1..d4,
-// ~7-8 MB each) so both GitHub Actions and Cuttlefish shared artifact storage
-// upload and finalize reliably while downstream jobs download in 4 bounded
-// batches (parallel E2E shards) or 1 parallel call (solo publish/check).
+// estimated compressed weight into 16 batch-grouped zstd parts (part-a1..h2,
+// ~9 MB each) so both GitHub Actions and Cuttlefish shared artifact storage
+// upload and finalize reliably while downstream jobs download in 8 bounded
+// pairs (parallel E2E shards) or 1 parallel call (solo publish/check).
 // Downstream jobs always verify every restored byte with
 // `site-release.mjs verify-artifact`.
 import { createHash } from 'node:crypto'
@@ -29,8 +29,8 @@ import {
 import { dirname, extname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-export const PART_GROUPS = ['a', 'b', 'c', 'd']
-export const PART_NAMES = PART_GROUPS.flatMap((group) => [1, 2, 3, 4].map((index) => `part-${group}${index}`))
+export const PART_GROUPS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']
+export const PART_NAMES = PART_GROUPS.flatMap((group) => [1, 2].map((index) => `part-${group}${index}`))
 const GROUNDED_PUBLIC_SUBDIRS = ['artwork/grounded', 'artwork/grounded-discovery']
 const REHYDRATE_FILE = '.next/site-export-rehydrate.json'
 const INCOMPRESSIBLE_EXTS = new Set([

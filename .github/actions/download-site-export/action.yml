@@ -1,5 +1,5 @@
 name: Download and unpack stamped site export
-description: Download all 16 stamped export parts (either in 4 bounded batches for parallel E2E shards or in 1 parallel call for solo publish/check jobs), rehydrate tracked public and grounded assets, and clean up temporary archives.
+description: Download all 16 stamped export parts (either in 8 bounded pairs for parallel E2E shards or in 1 parallel call for solo publish/check jobs), rehydrate tracked public and grounded assets, and clean up temporary archives.
 inputs:
   run-id:
     description: Workflow run ID used to namespace artifact parts
@@ -20,36 +20,60 @@ runs:
       shell: bash
       run: |
         rm -rf /tmp/site-export-raw /tmp/site-export
-        sleep $(( RANDOM % 8 ))
+        sleep $(( RANDOM % 16 ))
     - name: Download all 16 parts in parallel
       if: inputs.mode == 'parallel'
       uses: ./.github/actions/download-artifact-retry
       with:
         pattern: site-export-part-*-${{ inputs.run-id }}*
         path: /tmp/site-export-raw
-    - name: Download part batch A (a1-a4)
+    - name: Download part pair A (a1-a2)
       if: inputs.mode != 'parallel'
       uses: ./.github/actions/download-artifact-retry
       with:
         pattern: site-export-part-a*-${{ inputs.run-id }}*
         path: /tmp/site-export-raw
-    - name: Download part batch B (b1-b4)
+    - name: Download part pair B (b1-b2)
       if: inputs.mode != 'parallel'
       uses: ./.github/actions/download-artifact-retry
       with:
         pattern: site-export-part-b*-${{ inputs.run-id }}*
         path: /tmp/site-export-raw
-    - name: Download part batch C (c1-c4)
+    - name: Download part pair C (c1-c2)
       if: inputs.mode != 'parallel'
       uses: ./.github/actions/download-artifact-retry
       with:
         pattern: site-export-part-c*-${{ inputs.run-id }}*
         path: /tmp/site-export-raw
-    - name: Download part batch D (d1-d4)
+    - name: Download part pair D (d1-d2)
       if: inputs.mode != 'parallel'
       uses: ./.github/actions/download-artifact-retry
       with:
         pattern: site-export-part-d*-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - name: Download part pair E (e1-e2)
+      if: inputs.mode != 'parallel'
+      uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-e*-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - name: Download part pair F (f1-f2)
+      if: inputs.mode != 'parallel'
+      uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-f*-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - name: Download part pair G (g1-g2)
+      if: inputs.mode != 'parallel'
+      uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-g*-${{ inputs.run-id }}*
+        path: /tmp/site-export-raw
+    - name: Download part pair H (h1-h2)
+      if: inputs.mode != 'parallel'
+      uses: ./.github/actions/download-artifact-retry
+      with:
+        pattern: site-export-part-h*-${{ inputs.run-id }}*
         path: /tmp/site-export-raw
     - name: Unpack stamped export
       shell: bash

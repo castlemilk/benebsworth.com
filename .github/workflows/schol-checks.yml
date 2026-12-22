@@ -1,0 +1,191 @@
+name: Schol integration checks
+# Decoupled full 109-test Schol WebGL integration suite on Cuttlefish + Micropod.
+# Runs ONLY when vendored @schol/viewer, public/schol/ assets, or Schol host
+# integration files change (or via workflow_dispatch), keeping routine blog/site
+# PRs and master releases fast.
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - 'vendor/schol-viewer-*.tgz'
+      - 'public/schol/**'
+      - 'integrations/schol/**'
+      - 'app/schol/**'
+      - 'components/projects/visuals/schol-live.*'
+      - 'e2e/schol*.spec.ts'
+      - 'e2e/schol-browser.ts'
+      - 'scripts/import-schol.mjs'
+      - 'scripts/e2e-shard.mjs'
+      - '.github/workflows/schol-checks.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'vendor/schol-viewer-*.tgz'
+      - 'public/schol/**'
+      - 'integrations/schol/**'
+      - 'app/schol/**'
+      - 'components/projects/visuals/schol-live.*'
+      - 'e2e/schol*.spec.ts'
+      - 'e2e/schol-browser.ts'
+      - 'scripts/import-schol.mjs'
+      - 'scripts/e2e-shard.mjs'
+      - '.github/workflows/schol-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: schol-checks-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  CI: 'true'
+  NEXT_TELEMETRY_DISABLED: '1'
+  EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  PROSE_BASE: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
+  E2E_PORT: '4339'
+
+jobs:
+  schol-assets:
+    if: >-
+      (github.event_name != 'pull_request' && github.event_name != 'pull_request_target' || (github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.head.repo.fork && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)))
+    runs-on: [self-hosted, cuttlefish, linux]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node-safe
+      - run: npm ci --no-audit --no-fund
+      - name: Verify Schol importer and asset contracts
+        run: |
+          node --test scripts/import-schol.test.mjs scripts/e2e-shard.test.mjs
+          node_modules/.bin/vitest run integrations/schol/assets.test.ts
+
+  build:
+    if: >-
+      (github.event_name != 'pull_request' && github.event_name != 'pull_request_target' || (github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.head.repo.fork && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)))
+    runs-on: [self-hosted, cuttlefish, linux]
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node-safe
+      - uses: go-task/setup-task@v1
+        with:
+          version: '3.x'
+      - run: npm ci --no-audit --no-fund
+      - name: Cache verified grounded artwork
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/artwork/grounded
+            public/artwork/grounded-discovery
+          key: grounded-${{ runner.os }}-${{ hashFiles('assets/grounded/**', 'scripts/prepare-grounded-artwork.mjs', 'scripts/prepare-grounded-discovery.mts') }}
+      - name: Build and stamp static export
+        env:
+          NEXT_BUILD_CPUS: '2'
+          RAYON_NUM_THREADS: '2'
+          UV_THREADPOOL_SIZE: '2'
+          NODE_OPTIONS: '--max-old-space-size=4096'
+        run: task remote:build
+      - name: Pack and upload stamped export parts for Schol browser shards
+        uses: ./.github/actions/upload-site-export
+        with:
+          run-id: ${{ github.run_id }}
+          retention-days: '3'
+
+  e2e:
+    needs: [build]
+    if: >-
+      (github.event_name != 'pull_request' && github.event_name != 'pull_request_target' || (github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.head.repo.fork && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)))
+    runs-on: [self-hosted, cuttlefish, linux]
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { group: schol-core, shard: 1, total: 2, workers: 2 }
+          - { group: schol-core, shard: 2, total: 2, workers: 2 }
+          - { group: schol-layers, shard: 1, total: 1, workers: 2 }
+          - { group: schol-other, shard: 1, total: 3, workers: 2 }
+          - { group: schol-other, shard: 2, total: 3, workers: 2 }
+          - { group: schol-other, shard: 3, total: 3, workers: 2 }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node-safe
+      - uses: go-task/setup-task@v1
+        with:
+          version: '3.x'
+      - run: |
+          npm ci --no-audit --no-fund
+          if [ -d "${HOME}/.npm" ] && [ "${NPM_CONFIG_CACHE:-}" != "${HOME}/.npm" ]; then
+            rm -rf "${HOME}/.npm"
+          fi
+      - name: Check pre-installed Playwright Chromium
+        id: pw-present
+        run: |
+          chromium_bin="$(node -e "import('@playwright/test').then(({ chromium }) => console.log(chromium.executablePath()))" 2>/dev/null || true)"
+          if [ -n "$chromium_bin" ] && [ -x "$chromium_bin" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+            echo "Playwright Chromium already present at $chromium_bin (skipping cache restore)"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Cache Playwright Chromium
+        if: steps.pw-present.outputs.present != 'true'
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+      - name: Install Playwright Chromium
+        run: |
+          chromium_bin="$(node -e "import('@playwright/test').then(({ chromium }) => console.log(chromium.executablePath()))" 2>/dev/null || true)"
+          if [ -n "$chromium_bin" ] && [ -x "$chromium_bin" ]; then
+            if command -v ldd >/dev/null 2>&1 \
+              && ! ldd "$chromium_bin" 2>/dev/null | grep -q 'not found' \
+              && dpkg -s libgbm1 libgl1-mesa-dri libasound2t64 libcups2t64 libdbus-1-3 libpango-1.0-0 libnss3 xvfb fonts-liberation >/dev/null 2>&1; then
+              echo "Playwright Chromium and system dependencies already present at $chromium_bin"
+            else
+              node_modules/.bin/playwright install-deps chromium
+            fi
+          else
+            node_modules/.bin/playwright install --with-deps chromium
+          fi
+      - name: Cache verified grounded artwork
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/artwork/grounded
+            public/artwork/grounded-discovery
+          key: grounded-${{ runner.os }}-${{ hashFiles('assets/grounded/**', 'scripts/prepare-grounded-artwork.mjs', 'scripts/prepare-grounded-discovery.mts') }}
+      - name: Ensure verified grounded artwork
+        run: |
+          if [ ! -d public/artwork/grounded ] || [ ! -d public/artwork/grounded-discovery ]; then
+            task build:gen:grounded
+          fi
+      - name: Download and unpack stamped export
+        uses: ./.github/actions/download-site-export
+        with:
+          run-id: ${{ github.run_id }}
+          mode: batched
+      - name: Verify stamped export
+        run: node scripts/site-release.mjs verify-artifact "$EXPECTED_SHA"
+      - name: Run Schol Playwright shard (${{ matrix.group }} ${{ matrix.shard }}/${{ matrix.total }}, ${{ matrix.workers }}w)
+        run: task remote:e2e -- ${{ matrix.group }} ${{ matrix.shard }} ${{ matrix.total }} ${{ matrix.workers }}
+      - name: Keep browser evidence when checks fail
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: schol-e2e-failures-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.group }}-${{ matrix.shard }}
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore

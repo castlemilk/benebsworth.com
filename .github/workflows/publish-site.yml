@@ -173,23 +173,19 @@ jobs:
     if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: [build]
     runs-on: [self-hosted, cuttlefish, linux]
-    # 9 balanced shards all capped at --workers=2 (18 total Chromium instances
-    # across rigs) eliminate 3w reload starvation while cutting container setup
-    # contention vs 16 single-worker shards and running 100% of remote E2E specs.
-    timeout-minutes: 35
+    # Decoupled site E2E: runs all site specs plus the lightweight Schol host
+    # smoke contract (e2e/schol-smoke.spec.ts) across 4 fast 2w shards. Full
+    # 109-test Schol WebGL regression runs in skunkworq/schol and the dedicated
+    # path-filtered schol-checks.yml workflow when Schol assets/viewer change.
+    timeout-minutes: 25
     strategy:
       fail-fast: true
       matrix:
         include:
-          - { group: schol-core, shard: 1, total: 2, workers: 2 }
-          - { group: schol-core, shard: 2, total: 2, workers: 2 }
-          - { group: schol-layers, shard: 1, total: 1, workers: 2 }
-          - { group: schol-other, shard: 1, total: 3, workers: 2 }
-          - { group: schol-other, shard: 2, total: 3, workers: 2 }
-          - { group: schol-other, shard: 3, total: 3, workers: 2 }
-          - { group: site, shard: 1, total: 3, workers: 2 }
-          - { group: site, shard: 2, total: 3, workers: 2 }
-          - { group: site, shard: 3, total: 3, workers: 2 }
+          - { group: site, shard: 1, total: 4, workers: 2 }
+          - { group: site, shard: 2, total: 4, workers: 2 }
+          - { group: site, shard: 3, total: 4, workers: 2 }
+          - { group: site, shard: 4, total: 4, workers: 2 }
     steps:
       - uses: actions/checkout@v4
         with:

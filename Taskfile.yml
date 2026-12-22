@@ -65,6 +65,22 @@ tasks:
     cmds:
       - node --import tsx scripts/index-knowledge.mts check
 
+  schol:import:
+    desc: Import a verified @schol/viewer release from skunkworq/schol (or --from <dist-dir>)
+    summary: |
+      Downloads schol-viewer-<ver>.tgz, schol-assets-<ver>.tgz and sha256sums.txt
+      from a skunkworq/schol GitHub Release (built by Schol's Cuttlefish pipeline),
+      verifies SHA-256 digests, swaps vendor/ and public/schol/ (preserving the
+      site's credits.txt unless --replace-credits is passed), updates package.json
+      and package-lock.json, and runs integrations/schol/assets.test.ts.
+
+      Examples:
+        task schol:import -- viewer-v0.7.4
+        task schol:import -- --latest
+        task schol:import -- --from ../schol/dist
+    cmds:
+      - node scripts/import-schol.mjs {{.CLI_ARGS}}
+
   setup:
     desc: Install dependencies and wire up git hooks (run once per clone)
     summary: |

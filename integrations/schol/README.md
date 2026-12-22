@@ -62,4 +62,14 @@ Run `e2e/schol-forces.spec.ts`, `e2e/schol-pressure.spec.ts`, `e2e/schol-flow.sp
 
 ## Refresh the package
 
-Run `npm run package:viewer` in Schol, copy the tarball to `vendor/`, and install it with npm so the lockfile records the new integrity hash. Run the asset checks and browser tests before updating the host.
+Schol builds, verifies, and publishes `@schol/viewer` + `schol-assets` in its own Cuttlefish pipeline (`skunkworq/schol` `.github/workflows/release-viewer.yml`). Import a verified release into this repository in one command:
+
+```bash
+task schol:import -- viewer-v0.7.4
+# or import the newest viewer-v* release:
+task schol:import -- --latest
+# or import a local build from ../schol/dist:
+task schol:import -- --from ../schol/dist
+```
+
+Normal site PRs and deploys (`site-checks.yml`, `publish-site.yml`) run the fast host-integration smoke test (`e2e/schol-smoke.spec.ts`) and `integrations/schol/assets.test.ts`. Any PR or push touching Schol assets, `vendor/schol-viewer-*.tgz`, `integrations/schol/`, or `e2e/schol*.spec.ts` automatically triggers the decoupled full 109-test WebGL regression suite in `.github/workflows/schol-checks.yml` on Cuttlefish.

@@ -1,8 +1,9 @@
 name: Site checks
+# Secret-free PR validation on Cuttlefish + Micropod. Pushes to master run the
+# full checked release pipeline in publish-site.yml so merges do not duplicate
+# 23 containers.
 on:
   pull_request:
-    branches: [master]
-  push:
     branches: [master]
   workflow_dispatch:
 permissions:
@@ -37,9 +38,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
+      - uses: ./.github/actions/setup-node-safe
       - uses: go-task/setup-task@v1
         with:
           version: '3.x'
@@ -75,9 +74,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
+      - uses: ./.github/actions/setup-node-safe
       - uses: go-task/setup-task@v1
         with:
           version: '3.x'
@@ -101,9 +98,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 1
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
+      - uses: ./.github/actions/setup-node-safe
       - uses: go-task/setup-task@v1
         with:
           version: '3.x'
@@ -150,9 +145,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 1
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
+      - uses: ./.github/actions/setup-node-safe
       - uses: go-task/setup-task@v1
         with:
           version: '3.x'
@@ -230,9 +223,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 1
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
+      - uses: ./.github/actions/setup-node-safe
       - name: Download and unpack stamped export
         uses: ./.github/actions/download-site-export
         with:

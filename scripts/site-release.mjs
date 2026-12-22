@@ -141,20 +141,83 @@ export function articleFiles(root, files, articlePath) {
   }
   return { htmlFile, paths: [...paths] }
 }
-export async function verifyLive(root, base, commit, articlePath, fetcher = fetch) {
+export function pickArticlePath(root, files, { expected = '', base = '' } = {}) {
+  const hasExportedArticle = (slug) => Boolean(files[`blog/${slug}/index.html`] && files[`blog/${slug}/index.md`])
+  if (
+    /^[0-9a-f]{40}$/.test(expected) &&
+    /^[0-9a-f]{40}$/.test(base) &&
+    base !== expected &&
+    isAncestor(root, base, expected)
+  ) {
+    const changed = execFileSync('git', ['diff', '--name-only', `${base}..${expected}`, '--', 'content/blog'], {
+      cwd: root,
+      encoding: 'utf8',
+    })
+      .split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .sort()
+    for (const file of changed) {
+      const match = /^content\/blog\/([a-z0-9]+(?:-[a-z0-9]+)*)\/index\.mdx?$/.exec(file)
+      if (match && hasExportedArticle(match[1])) {
+        return validateArticlePath(`/blog/${match[1]}/`)
+      }
+    }
+  }
+  if (hasExportedArticle('flamechart-driven-micropod-optimizations')) {
+    return '/blog/flamechart-driven-micropod-optimizations/'
+  }
+  const exported = Object.keys(files)
+    .sort()
+    .map((file) => /^blog\/([a-z0-9]+(?:-[a-z0-9]+)*)\/index\.html$/.exec(file)?.[1])
+    .filter((slug) => slug && hasExportedArticle(slug))
+  if (!exported.length) throw new Error('No published article found in the validated export')
+  return validateArticlePath(`/blog/${exported[exported.length - 1]}/`)
+}
+export async function verifyLive(
+  root,
+  base,
+  commit,
+  articlePath,
+  fetcher = fetch,
+  { attempts = 1, delayMs = 0, sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), onRetry } = {},
+) {
   const { info, files } = verifyArtifact(root, commit)
   const { htmlFile, paths } = articleFiles(root, files, articlePath)
-  const liveInfo = JSON.parse((await readPublic(`${base}/build-info.json?release-check=${Date.now()}`, fetcher)).toString())
-  if (liveInfo.commit !== info.commit || liveInfo.artifactSha256 !== info.artifactSha256) throw new Error('Live build receipt differs from the validated export')
-  for (const path of paths) {
-    const file = path === articlePath ? htmlFile : path.slice(1)
-    const data = await readPublic(`${base}${path}?release-check=${Date.now()}`, fetcher)
-    const matches = file.endsWith('.html')
-      ? normalizeEdgeHtml(data.toString()) === normalizeEdgeHtml(readFileSync(join(root, 'out', file), 'utf8'))
-      : sha256(data) === files[file]
-    if (!matches) throw new Error(`Live bytes differ from validated export: ${path}`)
+  const maxAttempts = Math.max(1, attempts)
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const liveInfo = JSON.parse((await readPublic(`${base}/build-info.json?release-check=${Date.now()}`, fetcher)).toString())
+    if (liveInfo.commit !== info.commit || liveInfo.artifactSha256 !== info.artifactSha256) {
+      const message = 'Live build receipt differs from the validated export'
+      if (attempt < maxAttempts) {
+        onRetry?.(attempt, maxAttempts, message)
+        if (delayMs > 0) await sleep(delayMs)
+        continue
+      }
+      throw new Error(message)
+    }
+    let mismatch = ''
+    for (const path of paths) {
+      const file = path === articlePath ? htmlFile : path.slice(1)
+      const data = await readPublic(`${base}${path}?release-check=${Date.now()}`, fetcher)
+      const matches = file.endsWith('.html')
+        ? normalizeEdgeHtml(data.toString()) === normalizeEdgeHtml(readFileSync(join(root, 'out', file), 'utf8'))
+        : sha256(data) === files[file]
+      if (!matches) {
+        mismatch = `Live bytes differ from validated export: ${path}`
+        break
+      }
+    }
+    if (mismatch) {
+      if (attempt < maxAttempts) {
+        onRetry?.(attempt, maxAttempts, mismatch)
+        if (delayMs > 0) await sleep(delayMs)
+        continue
+      }
+      throw new Error(mismatch)
+    }
+    return { commit, artifactSha256: info.artifactSha256, checked: [...paths], attempts: attempt }
   }
-  return { commit, artifactSha256: info.artifactSha256, checked: [...paths] }
 }
 
 // Production may only move forward along master: a release must contain the
@@ -210,9 +273,22 @@ async function main() {
   else if (command === 'drift') { result = await drift(root, base); if (!result.ok) process.exitCode = 1 }
   else if (command === 'verify-artifact') { result = verifyArtifact(root, expected).info }
   else if (command === 'check-article') { result = articleFiles(root, verifyArtifact(root, expected).files, articlePath) }
+  else if (command === 'pick-article') {
+    const { files } = verifyArtifact(root, expected)
+    process.stdout.write(pickArticlePath(root, files, { expected, base: articlePath ?? '' }) + '\n')
+    return
+  }
   else if (command === 'preflight') result = await preflight(root, base)
-  else if (command === 'verify-live') result = await verifyLive(root, base, expected, articlePath)
-  else throw new Error('Usage: site-release.mjs assert-clean|stamp|stamp-local|verify-artifact|assert-forward <sha> | preflight | drift | verify-live <sha> /blog/<slug>/')
+  else if (command === 'verify-live') {
+    result = await verifyLive(root, base, expected, articlePath, fetch, {
+      attempts: 12,
+      delayMs: 5000,
+      onRetry: (attempt, total, reason) => {
+        process.stderr.write(`[verify-live] attempt ${attempt}/${total}: ${reason}; waiting 5s for Cloudflare Pages edge propagation...\n`)
+      },
+    })
+  }
+  else throw new Error('Usage: site-release.mjs assert-clean|stamp|stamp-local|verify-artifact|assert-forward <sha> | pick-article <sha> [base] | preflight | drift | verify-live <sha> /blog/<slug>/')
   process.stdout.write(JSON.stringify(result, null, 2) + '\n')
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

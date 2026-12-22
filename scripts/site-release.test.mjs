@@ -4,7 +4,7 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { articleFiles, assertAnalytics, assertCommit, assertForward, assessDrift, readLiveCommit, assertPreservesRoutes, normalizeEdgeHtml, readPublic, stamp, validateArticlePath, validateSha, verifyArtifact, verifyLive } from './site-release.mjs'
+import { articleFiles, assertAnalytics, assertCommit, assertForward, assessDrift, readLiveCommit, assertPreservesRoutes, normalizeEdgeHtml, pickArticlePath, readPublic, stamp, validateArticlePath, validateSha, verifyArtifact, verifyLive } from './site-release.mjs'
 
 const xml = (...paths) => `<urlset>${paths.map((p) => `<url><loc>https://benebsworth.com${p}</loc></url>`).join('')}</urlset>`
 function fixture(t) {
@@ -83,16 +83,18 @@ test('selected draft, missing article and missing Markdown fail before upload', 
   delete files['blog/post/index.md']
   assert.throws(() => articleFiles(f.root, files, '/blog/post/'), /asset absent/)
 })
-test('upload entry point refuses unconfirmed, push and non-master requests before tooling runs', () => {
+test('upload entry point refuses unconfirmed, pull_request and non-master requests before tooling runs', () => {
   const env = { PATH: process.env.PATH, EXPECTED_SHA: 'a'.repeat(40), ARTICLE_PATH: '/blog/post/', CLOUDFLARE_API_TOKEN: 'fixture', CLOUDFLARE_ACCOUNT_ID: 'fixture' }
   for (const extra of [
     { GITHUB_EVENT_NAME: 'workflow_dispatch', GITHUB_REF: 'refs/heads/master' },
-    { GITHUB_EVENT_NAME: 'push', GITHUB_REF: 'refs/heads/master', PUBLISH_CONFIRMATION: 'publish-benebsworth.com' },
+    { GITHUB_EVENT_NAME: 'push', GITHUB_REF: 'refs/heads/master' },
+    { GITHUB_EVENT_NAME: 'pull_request', GITHUB_REF: 'refs/heads/master', PUBLISH_CONFIRMATION: 'publish-benebsworth.com' },
+    { GITHUB_EVENT_NAME: 'push', GITHUB_REF: 'refs/heads/draft', PUBLISH_CONFIRMATION: 'publish-benebsworth.com' },
     { GITHUB_EVENT_NAME: 'workflow_dispatch', GITHUB_REF: 'refs/heads/draft', PUBLISH_CONFIRMATION: 'publish-benebsworth.com' },
   ]) {
     const result = spawnSync('bash', ['scripts/publish-checked-site.sh'], { env: { ...env, ...extra }, encoding: 'utf8' })
     assert.equal(result.status, 1)
-    assert.match(result.stderr, /confirmation is required|manual release workflow on master/)
+    assert.match(result.stderr, /confirmation is required|release workflow on master/)
     assert.equal(result.stdout, '')
   }
 })
@@ -107,6 +109,50 @@ test('live receipt, article, Markdown and image must match the validated bytes',
   assert.equal(receipt.checked.length, 3)
   await assert.rejects(verifyLive(f.root, 'https://example.invalid', f.commit, '/blog/draft/', fetcher), /possibly a draft/)
   await assert.rejects(verifyLive(f.root, 'https://example.invalid', f.commit, '/blog/post/', async () => new Response(JSON.stringify({ commit: 'b'.repeat(40) }))), /Live build receipt/)
+})
+test('verifyLive retries bounded edge propagation lag on stale receipt but never retries HTTP errors', async (t) => {
+  const { readFileSync } = await import('node:fs')
+  const f = fixture(t); stamp(f.root, f.commit)
+  let receiptReads = 0
+  const propagatingFetcher = async (url) => {
+    const path = new URL(url).pathname
+    if (path === '/build-info.json') {
+      receiptReads++
+      if (receiptReads < 3) return new Response(JSON.stringify({ commit: 'b'.repeat(40), artifactSha256: 'stale' }))
+    }
+    return new Response(readFileSync(join(f.root, 'out', path === '/blog/post/' ? 'blog/post/index.html' : path)))
+  }
+  const retried = []
+  const receipt = await verifyLive(f.root, 'https://example.invalid', f.commit, '/blog/post/', propagatingFetcher, {
+    attempts: 4,
+    delayMs: 0,
+    onRetry: (attempt) => retried.push(attempt),
+  })
+  assert.equal(receipt.attempts, 3)
+  assert.deepEqual(retried, [1, 2])
+
+  let forbiddenCalls = 0
+  await assert.rejects(
+    verifyLive(f.root, 'https://example.invalid', f.commit, '/blog/post/', async () => {
+      forbiddenCalls++
+      return new Response('Forbidden', { status: 403 })
+    }, { attempts: 4, delayMs: 0 }),
+    /HTTP 403/,
+  )
+  assert.equal(forbiddenCalls, 1)
+})
+test('pickArticlePath selects changed published post or falls back deterministically to exported post', (t) => {
+  const f = fixture(t)
+  f.write('content/blog/new-post/index.mdx', '# New post\n')
+  f.git('add', 'content/blog/new-post/index.mdx')
+  f.git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', '-c', 'core.hooksPath=/dev/null', 'commit', '-q', '-m', 'add post')
+  const head = f.git('rev-parse', 'HEAD')
+  f.write('out/blog/new-post/index.html', '<html>new</html>')
+  f.write('out/blog/new-post/index.md', '# New post')
+  stamp(f.root, head)
+  const { files } = verifyArtifact(f.root, head)
+  assert.equal(pickArticlePath(f.root, files, { expected: head, base: f.commit }), '/blog/new-post/')
+  assert.equal(pickArticlePath(f.root, files), '/blog/post/')
 })
 test('only the known Cloudflare analytics injection is ignored in HTML comparison', () => {
   const original = '<body>Article</body>'

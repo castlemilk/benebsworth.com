@@ -2,13 +2,16 @@
 // Delta + bounded-chunk zstd archiver for the stamped static export.
 //
 // Files in out/ that are byte-identical to git-tracked public/ files (~358 MB
-// of committed audio, WebP, GLB, PNG, and SVG media) are recorded in a
-// rehydrate list and restored via hardlink/copy on unpack from the shard's own
-// checkout. All remaining generated files are balanced by estimated compressed
-// weight into 24 bounded zstd parts (~6-7 MB each) so both GitHub Actions
-// and Cuttlefish shared artifact storage upload and finalize well inside HTTP
-// timeouts even on constrained uplinks. Downstream jobs always verify every
-// restored byte with `site-release.mjs verify-artifact`.
+// of committed audio, WebP, GLB, PNG, and SVG media) — and optionally the
+// SHA-256-verified grounded artwork restored from CI cache (~36 MB) — are
+// recorded in a rehydrate list and restored via hardlink/copy on unpack from
+// the shard's own workspace. All remaining generated files are balanced by
+// estimated compressed weight into 16 batch-grouped zstd parts (part-a1..h2,
+// ~9 MB each) so both GitHub Actions and Cuttlefish shared artifact storage
+// upload and finalize reliably while downstream jobs download in 8 bounded
+// pairs (parallel E2E shards) or 1 parallel call (solo publish/check).
+// Downstream jobs always verify every restored byte with
+// `site-release.mjs verify-artifact`.
 import { createHash } from 'node:crypto'
 import { execFileSync, spawnSync } from 'node:child_process'
 import {
@@ -26,7 +29,9 @@ import {
 import { dirname, extname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-export const PART_NAMES = Array.from({ length: 24 }, (_, i) => `part-${String(i + 1).padStart(2, '0')}`)
+export const PART_GROUPS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']
+export const PART_NAMES = PART_GROUPS.flatMap((group) => [1, 2].map((index) => `part-${group}${index}`))
+const GROUNDED_PUBLIC_SUBDIRS = ['artwork/grounded', 'artwork/grounded-discovery']
 const REHYDRATE_FILE = '.next/site-export-rehydrate.json'
 const INCOMPRESSIBLE_EXTS = new Set([
   '.png', '.webp', '.jpg', '.jpeg', '.avif', '.gif', '.woff2',
@@ -47,6 +52,26 @@ export function trackedPublicPaths(root) {
   const set = new Set()
   for (const entry of raw.split('\0')) {
     if (entry.startsWith('public/')) set.add(entry.slice('public/'.length))
+  }
+  return set
+}
+
+function collectRelativeFiles(baseDir, prefix, into) {
+  if (!existsSync(baseDir)) return
+  for (const entry of readdirSync(baseDir, { withFileTypes: true })) {
+    const full = join(baseDir, entry.name)
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name
+    if (entry.isDirectory()) collectRelativeFiles(full, rel, into)
+    else if (entry.isFile()) into.add(rel)
+  }
+}
+
+export function rehydratablePublicPaths(root, { rehydrateGrounded = false } = {}) {
+  const set = trackedPublicPaths(root)
+  if (rehydrateGrounded) {
+    for (const subdir of GROUNDED_PUBLIC_SUBDIRS) {
+      collectRelativeFiles(join(root, 'public', subdir), subdir, set)
+    }
   }
   return set
 }
@@ -98,7 +123,7 @@ function tarZstdPack(root, fileList, archivePath) {
     if (tar.error) throw tar.error
     if (tar.status !== 0) throw new Error(`tar failed for ${archivePath} (exit ${tar.status})`)
 
-    const zstd = spawnSync('zstd', ['-T0', '-6', '-q', '-f', '--rm', tarPath, '-o', archivePath], {
+    const zstd = spawnSync('zstd', ['-T0', '-3', '-q', '-f', '--rm', tarPath, '-o', archivePath], {
       cwd: root,
       stdio: 'inherit',
     })
@@ -128,10 +153,11 @@ function tarZstdUnpack(root, archivePath) {
   }
 }
 
-export function packSiteExport(root, destDir) {
+export function packSiteExport(root, destDir, { rehydrateGrounded = false } = {}) {
   const manifestPath = join(root, '.next/site-release.json')
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
-  const { rehydrate, packed } = classifyExportFiles(root, manifest.files)
+  const candidates = rehydratablePublicPaths(root, { rehydrateGrounded })
+  const { rehydrate, packed } = classifyExportFiles(root, manifest.files, candidates)
 
   mkdirSync(destDir, { recursive: true })
   writeFileSync(join(root, REHYDRATE_FILE), JSON.stringify({ rehydrate }, null, 2) + '\n')
@@ -169,7 +195,7 @@ export function unpackSiteExport(root, srcDir) {
   for (const rel of rehydrate) {
     const src = join(root, 'public', rel)
     const dst = join(root, 'out', rel)
-    if (!existsSync(src)) throw new Error(`Missing git-tracked public asset: public/${rel}`)
+    if (!existsSync(src)) throw new Error(`Missing public asset for rehydration: public/${rel}`)
     mkdirSync(dirname(dst), { recursive: true })
     rmSync(dst, { force: true })
     try {
@@ -253,7 +279,9 @@ export function stageEvidenceParts(
 }
 
 function main() {
-  const [command, dir, destDir] = process.argv.slice(2)
+  const rawArgs = process.argv.slice(2)
+  const rehydrateGrounded = rawArgs.includes('--rehydrate-grounded')
+  const [command, dir, destDir] = rawArgs.filter((arg) => arg !== '--rehydrate-grounded')
   const root = process.cwd()
   if (command === 'stage-evidence') {
     if (!dir || !destDir) {
@@ -272,9 +300,12 @@ function main() {
     return
   }
   if (!dir || (command !== 'pack' && command !== 'unpack')) {
-    throw new Error('Usage: site-export-archive.mjs <pack|unpack|stage-evidence> <directory> [dest-dir]')
+    throw new Error('Usage: site-export-archive.mjs <pack|unpack|stage-evidence> <directory> [dest-dir] [--rehydrate-grounded]')
   }
-  const result = command === 'pack' ? packSiteExport(root, resolve(dir)) : unpackSiteExport(root, resolve(dir))
+  const result =
+    command === 'pack'
+      ? packSiteExport(root, resolve(dir), { rehydrateGrounded })
+      : unpackSiteExport(root, resolve(dir))
   process.stdout.write(JSON.stringify(result, null, 2) + '\n')
 }
 

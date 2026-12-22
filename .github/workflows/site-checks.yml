@@ -1,7 +1,7 @@
 name: Site checks
 # Secret-free PR validation on Cuttlefish + Micropod. Pushes to master run the
 # full checked release pipeline in publish-site.yml so merges do not duplicate
-# 23 containers.
+# workflow containers.
 on:
   pull_request:
     branches: [master]
@@ -91,7 +91,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -110,35 +110,30 @@ jobs:
             public/artwork/grounded
             public/artwork/grounded-discovery
           key: grounded-${{ runner.os }}-${{ hashFiles('assets/grounded/**', 'scripts/prepare-grounded-artwork.mjs', 'scripts/prepare-grounded-discovery.mts') }}
-      - run: task remote:unit -- --shard=${{ matrix.shard }}/4
+      - run: task remote:unit -- --shard=${{ matrix.shard }}/2
 
   e2e:
     needs: [build]
     if: >-
       (github.event_name != 'pull_request' && github.event_name != 'pull_request_target' || (github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.head.repo.fork && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)))
     runs-on: [self-hosted, cuttlefish, linux]
-    # Each shard runs --workers=1 on Linux SwiftShader across a balanced slice of the suite.
+    # 8 balanced shards (12 SwiftShader workers on schol-* at 2w + 6 lightweight
+    # non-WebGL workers on site at 3w = 18 total Chromium instances across rigs)
+    # halve container setup contention vs 16 single-worker shards without
+    # oversubscribing SwiftShader CPU while still executing 100% of remote E2E specs.
     timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { group: schol-core, shard: 1, total: 5 }
-          - { group: schol-core, shard: 2, total: 5 }
-          - { group: schol-core, shard: 3, total: 5 }
-          - { group: schol-core, shard: 4, total: 5 }
-          - { group: schol-core, shard: 5, total: 5 }
-          - { group: schol-layers, shard: 1, total: 3 }
-          - { group: schol-layers, shard: 2, total: 3 }
-          - { group: schol-layers, shard: 3, total: 3 }
-          - { group: schol-other, shard: 1, total: 4 }
-          - { group: schol-other, shard: 2, total: 4 }
-          - { group: schol-other, shard: 3, total: 4 }
-          - { group: schol-other, shard: 4, total: 4 }
-          - { group: site, shard: 1, total: 4 }
-          - { group: site, shard: 2, total: 4 }
-          - { group: site, shard: 3, total: 4 }
-          - { group: site, shard: 4, total: 4 }
+          - { group: schol-core, shard: 1, total: 2, workers: 2 }
+          - { group: schol-core, shard: 2, total: 2, workers: 2 }
+          - { group: schol-layers, shard: 1, total: 1, workers: 2 }
+          - { group: schol-other, shard: 1, total: 3, workers: 2 }
+          - { group: schol-other, shard: 2, total: 3, workers: 2 }
+          - { group: schol-other, shard: 3, total: 3, workers: 2 }
+          - { group: site, shard: 1, total: 2, workers: 3 }
+          - { group: site, shard: 2, total: 2, workers: 3 }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -154,7 +149,18 @@ jobs:
           if [ -d "${HOME}/.npm" ] && [ "${NPM_CONFIG_CACHE:-}" != "${HOME}/.npm" ]; then
             rm -rf "${HOME}/.npm"
           fi
+      - name: Check pre-installed Playwright Chromium
+        id: pw-present
+        run: |
+          chromium_bin="$(node -e "import('@playwright/test').then(({ chromium }) => console.log(chromium.executablePath()))" 2>/dev/null || true)"
+          if [ -n "$chromium_bin" ] && [ -x "$chromium_bin" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+            echo "Playwright Chromium already present at $chromium_bin (skipping cache restore)"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Cache Playwright Chromium
+        if: steps.pw-present.outputs.present != 'true'
         id: playwright-cache
         uses: actions/cache@v4
         with:
@@ -174,14 +180,27 @@ jobs:
           else
             node_modules/.bin/playwright install --with-deps chromium
           fi
+      - name: Cache verified grounded artwork
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/artwork/grounded
+            public/artwork/grounded-discovery
+          key: grounded-${{ runner.os }}-${{ hashFiles('assets/grounded/**', 'scripts/prepare-grounded-artwork.mjs', 'scripts/prepare-grounded-discovery.mts') }}
+      - name: Ensure verified grounded artwork
+        run: |
+          if [ ! -d public/artwork/grounded ] || [ ! -d public/artwork/grounded-discovery ]; then
+            task build:gen:grounded
+          fi
       - name: Download and unpack stamped export
         uses: ./.github/actions/download-site-export
         with:
           run-id: ${{ github.run_id }}
+          mode: batched
       - name: Verify stamped export
         run: node scripts/site-release.mjs verify-artifact "$EXPECTED_SHA"
-      - name: Run Playwright shard (${{ matrix.group }} ${{ matrix.shard }}/${{ matrix.total }})
-        run: task remote:e2e -- ${{ matrix.group }} ${{ matrix.shard }} ${{ matrix.total }}
+      - name: Run Playwright shard (${{ matrix.group }} ${{ matrix.shard }}/${{ matrix.total }}, ${{ matrix.workers }}w)
+        run: task remote:e2e -- ${{ matrix.group }} ${{ matrix.shard }} ${{ matrix.total }} ${{ matrix.workers }}
       - name: Keep browser evidence when checks fail
         if: failure()
         uses: actions/upload-artifact@v4
@@ -224,16 +243,31 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
       - uses: ./.github/actions/setup-node-safe
+      - name: Cache verified grounded artwork
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/artwork/grounded
+            public/artwork/grounded-discovery
+          key: grounded-${{ runner.os }}-${{ hashFiles('assets/grounded/**', 'scripts/prepare-grounded-artwork.mjs', 'scripts/prepare-grounded-discovery.mts') }}
+      - name: Ensure verified grounded artwork on cold cache
+        run: |
+          if [ ! -d public/artwork/grounded ] || [ ! -d public/artwork/grounded-discovery ]; then
+            npm ci --no-audit --no-fund
+            node scripts/prepare-grounded-artwork.mjs
+            node --import tsx scripts/prepare-grounded-discovery.mts
+          fi
       - name: Download and unpack stamped export
         uses: ./.github/actions/download-site-export
         with:
           run-id: ${{ github.run_id }}
+          mode: parallel
       - name: Verify full reconstructed export
         run: node scripts/site-release.mjs verify-artifact "$EXPECTED_SHA"
       # upload-artifact rejects paths containing ':' and other characters that
       # are legal in exported routes (e.g. OpenRouter model ids ending ':free'),
       # so ship the export as one tarball on GitHub Actions (Cuttlefish keeps
-      # the five verified site-export-* parts directly).
+      # the 16 verified site-export-* parts directly).
       - name: Pack the reviewed export
         if: steps.runtime.outputs.is_cuttlefish != 'true'
         run: tar -czf site-review.tar.gz out .next/site-release.json

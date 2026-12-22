@@ -39,7 +39,7 @@ if (renamedFiles.length > 0) {
       bytesBefore += raw.length
       try {
         const optimized = await sharp(raw)
-          .png({ palette: true, quality: 90, compressionLevel: 9 })
+          .png({ palette: true, quality: 90, compressionLevel: 6, effort: 4 })
           .toBuffer()
         if (optimized.length < raw.length) {
           writeFileSync(file, optimized)

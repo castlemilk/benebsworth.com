@@ -1,5 +1,5 @@
 name: Upload stamped site export
-description: Pack the stamped static export into 24 bounded (~6-7 MB) zstd parts and upload them as workflow artifacts.
+description: Pack the stamped static export into 16 batch-grouped (~9 MB) zstd parts (part-a1..h2, rehydrating tracked public files and cached grounded artwork) and upload them as workflow artifacts.
 inputs:
   run-id:
     description: Workflow run ID used to namespace artifact parts
@@ -13,172 +13,120 @@ runs:
   steps:
     - name: Pack stamped export delta parts
       shell: bash
-      run: node scripts/site-export-archive.mjs pack /tmp/site-export
+      run: node scripts/site-export-archive.mjs pack /tmp/site-export --rehydrate-grounded
     - uses: ./.github/actions/upload-artifact-retry
       with:
-        name: site-export-part-01-${{ inputs.run-id }}
-        path: /tmp/site-export/part-01.tar.zst
+        name: site-export-part-a1-${{ inputs.run-id }}
+        path: /tmp/site-export/part-a1.tar.zst
         compression-level: 0
         retention-days: ${{ inputs.retention-days }}
         if-no-files-found: error
     - uses: ./.github/actions/upload-artifact-retry
       with:
-        name: site-export-part-02-${{ inputs.run-id }}
-        path: /tmp/site-export/part-02.tar.zst
+        name: site-export-part-a2-${{ inputs.run-id }}
+        path: /tmp/site-export/part-a2.tar.zst
         compression-level: 0
         retention-days: ${{ inputs.retention-days }}
         if-no-files-found: error
     - uses: ./.github/actions/upload-artifact-retry
       with:
-        name: site-export-part-03-${{ inputs.run-id }}
-        path: /tmp/site-export/part-03.tar.zst
+        name: site-export-part-b1-${{ inputs.run-id }}
+        path: /tmp/site-export/part-b1.tar.zst
         compression-level: 0
         retention-days: ${{ inputs.retention-days }}
         if-no-files-found: error
     - uses: ./.github/actions/upload-artifact-retry
       with:
-        name: site-export-part-04-${{ inputs.run-id }}
-        path: /tmp/site-export/part-04.tar.zst
+        name: site-export-part-b2-${{ inputs.run-id }}
+        path: /tmp/site-export/part-b2.tar.zst
         compression-level: 0
         retention-days: ${{ inputs.retention-days }}
         if-no-files-found: error
     - uses: ./.github/actions/upload-artifact-retry
       with:
-        name: site-export-part-05-${{ inputs.run-id }}
-        path: /tmp/site-export/part-05.tar.zst
+        name: site-export-part-c1-${{ inputs.run-id }}
+        path: /tmp/site-export/part-c1.tar.zst
         compression-level: 0
         retention-days: ${{ inputs.retention-days }}
         if-no-files-found: error
     - uses: ./.github/actions/upload-artifact-retry
       with:
-        name: site-export-part-06-${{ inputs.run-id }}
-        path: /tmp/site-export/part-06.tar.zst
+        name: site-export-part-c2-${{ inputs.run-id }}
+        path: /tmp/site-export/part-c2.tar.zst
         compression-level: 0
         retention-days: ${{ inputs.retention-days }}
         if-no-files-found: error
     - uses: ./.github/actions/upload-artifact-retry
       with:
-        name: site-export-part-07-${{ inputs.run-id }}
-        path: /tmp/site-export/part-07.tar.zst
+        name: site-export-part-d1-${{ inputs.run-id }}
+        path: /tmp/site-export/part-d1.tar.zst
         compression-level: 0
         retention-days: ${{ inputs.retention-days }}
         if-no-files-found: error
     - uses: ./.github/actions/upload-artifact-retry
       with:
-        name: site-export-part-08-${{ inputs.run-id }}
-        path: /tmp/site-export/part-08.tar.zst
+        name: site-export-part-d2-${{ inputs.run-id }}
+        path: /tmp/site-export/part-d2.tar.zst
         compression-level: 0
         retention-days: ${{ inputs.retention-days }}
         if-no-files-found: error
     - uses: ./.github/actions/upload-artifact-retry
       with:
-        name: site-export-part-09-${{ inputs.run-id }}
-        path: /tmp/site-export/part-09.tar.zst
+        name: site-export-part-e1-${{ inputs.run-id }}
+        path: /tmp/site-export/part-e1.tar.zst
         compression-level: 0
         retention-days: ${{ inputs.retention-days }}
         if-no-files-found: error
     - uses: ./.github/actions/upload-artifact-retry
       with:
-        name: site-export-part-10-${{ inputs.run-id }}
-        path: /tmp/site-export/part-10.tar.zst
+        name: site-export-part-e2-${{ inputs.run-id }}
+        path: /tmp/site-export/part-e2.tar.zst
         compression-level: 0
         retention-days: ${{ inputs.retention-days }}
         if-no-files-found: error
     - uses: ./.github/actions/upload-artifact-retry
       with:
-        name: site-export-part-11-${{ inputs.run-id }}
-        path: /tmp/site-export/part-11.tar.zst
+        name: site-export-part-f1-${{ inputs.run-id }}
+        path: /tmp/site-export/part-f1.tar.zst
         compression-level: 0
         retention-days: ${{ inputs.retention-days }}
         if-no-files-found: error
     - uses: ./.github/actions/upload-artifact-retry
       with:
-        name: site-export-part-12-${{ inputs.run-id }}
-        path: /tmp/site-export/part-12.tar.zst
+        name: site-export-part-f2-${{ inputs.run-id }}
+        path: /tmp/site-export/part-f2.tar.zst
         compression-level: 0
         retention-days: ${{ inputs.retention-days }}
         if-no-files-found: error
     - uses: ./.github/actions/upload-artifact-retry
       with:
-        name: site-export-part-13-${{ inputs.run-id }}
-        path: /tmp/site-export/part-13.tar.zst
+        name: site-export-part-g1-${{ inputs.run-id }}
+        path: /tmp/site-export/part-g1.tar.zst
         compression-level: 0
         retention-days: ${{ inputs.retention-days }}
         if-no-files-found: error
     - uses: ./.github/actions/upload-artifact-retry
       with:
-        name: site-export-part-14-${{ inputs.run-id }}
-        path: /tmp/site-export/part-14.tar.zst
+        name: site-export-part-g2-${{ inputs.run-id }}
+        path: /tmp/site-export/part-g2.tar.zst
         compression-level: 0
         retention-days: ${{ inputs.retention-days }}
         if-no-files-found: error
     - uses: ./.github/actions/upload-artifact-retry
       with:
-        name: site-export-part-15-${{ inputs.run-id }}
-        path: /tmp/site-export/part-15.tar.zst
+        name: site-export-part-h1-${{ inputs.run-id }}
+        path: /tmp/site-export/part-h1.tar.zst
         compression-level: 0
         retention-days: ${{ inputs.retention-days }}
         if-no-files-found: error
     - uses: ./.github/actions/upload-artifact-retry
       with:
-        name: site-export-part-16-${{ inputs.run-id }}
-        path: /tmp/site-export/part-16.tar.zst
+        name: site-export-part-h2-${{ inputs.run-id }}
+        path: /tmp/site-export/part-h2.tar.zst
         compression-level: 0
         retention-days: ${{ inputs.retention-days }}
         if-no-files-found: error
-    - uses: ./.github/actions/upload-artifact-retry
-      with:
-        name: site-export-part-17-${{ inputs.run-id }}
-        path: /tmp/site-export/part-17.tar.zst
-        compression-level: 0
-        retention-days: ${{ inputs.retention-days }}
-        if-no-files-found: error
-    - uses: ./.github/actions/upload-artifact-retry
-      with:
-        name: site-export-part-18-${{ inputs.run-id }}
-        path: /tmp/site-export/part-18.tar.zst
-        compression-level: 0
-        retention-days: ${{ inputs.retention-days }}
-        if-no-files-found: error
-    - uses: ./.github/actions/upload-artifact-retry
-      with:
-        name: site-export-part-19-${{ inputs.run-id }}
-        path: /tmp/site-export/part-19.tar.zst
-        compression-level: 0
-        retention-days: ${{ inputs.retention-days }}
-        if-no-files-found: error
-    - uses: ./.github/actions/upload-artifact-retry
-      with:
-        name: site-export-part-20-${{ inputs.run-id }}
-        path: /tmp/site-export/part-20.tar.zst
-        compression-level: 0
-        retention-days: ${{ inputs.retention-days }}
-        if-no-files-found: error
-    - uses: ./.github/actions/upload-artifact-retry
-      with:
-        name: site-export-part-21-${{ inputs.run-id }}
-        path: /tmp/site-export/part-21.tar.zst
-        compression-level: 0
-        retention-days: ${{ inputs.retention-days }}
-        if-no-files-found: error
-    - uses: ./.github/actions/upload-artifact-retry
-      with:
-        name: site-export-part-22-${{ inputs.run-id }}
-        path: /tmp/site-export/part-22.tar.zst
-        compression-level: 0
-        retention-days: ${{ inputs.retention-days }}
-        if-no-files-found: error
-    - uses: ./.github/actions/upload-artifact-retry
-      with:
-        name: site-export-part-23-${{ inputs.run-id }}
-        path: /tmp/site-export/part-23.tar.zst
-        compression-level: 0
-        retention-days: ${{ inputs.retention-days }}
-        if-no-files-found: error
-    - uses: ./.github/actions/upload-artifact-retry
-      with:
-        name: site-export-part-24-${{ inputs.run-id }}
-        path: /tmp/site-export/part-24.tar.zst
-        compression-level: 0
-        retention-days: ${{ inputs.retention-days }}
-        if-no-files-found: error
+    - name: Clean temporary export archives
+      if: always()
+      shell: bash
+      run: rm -rf /tmp/site-export

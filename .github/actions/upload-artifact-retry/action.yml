@@ -1,5 +1,5 @@
 name: Upload artifact with retry and finalize verification
-description: Upload one artifact and survive Cuttlefish FinalizeArtifact HTTP timeouts by verifying whether the rig completed publication before retrying.
+description: Upload one artifact and survive Cuttlefish FinalizeArtifact HTTP timeouts by verifying publication and retrying under fresh artifact names so unfinalized reservations never collide.
 inputs:
   name:
     description: Artifact name
@@ -31,10 +31,10 @@ runs:
         compression-level: ${{ inputs.compression-level }}
         retention-days: ${{ inputs.retention-days }}
         if-no-files-found: ${{ inputs.if-no-files-found }}
-    - name: Wait for in-flight finalization before checking
+    - name: Wait for in-flight finalization before checking try1
       if: steps.try1.outcome == 'failure'
       shell: bash
-      run: sleep 8
+      run: sleep 12
     - id: verify1
       if: steps.try1.outcome == 'failure'
       continue-on-error: true
@@ -42,7 +42,7 @@ runs:
       with:
         name: ${{ inputs.name }}
         path: /tmp/verify-artifact-retry
-    - name: Clean verification scratch
+    - name: Clean verification scratch after try1
       if: steps.try1.outcome == 'failure'
       shell: bash
       run: rm -rf /tmp/verify-artifact-retry
@@ -51,34 +51,47 @@ runs:
       continue-on-error: true
       uses: actions/upload-artifact@v4
       with:
-        name: ${{ inputs.name }}
+        name: ${{ inputs.name }}-r2
         path: ${{ inputs.path }}
         compression-level: ${{ inputs.compression-level }}
         retention-days: ${{ inputs.retention-days }}
         if-no-files-found: ${{ inputs.if-no-files-found }}
-        overwrite: true
-    - name: Wait for in-flight finalization before final check
+    - name: Wait for in-flight finalization before checking try2
       if: steps.try2.outcome == 'failure'
       shell: bash
-      run: sleep 10
+      run: sleep 12
     - id: verify2
       if: steps.try2.outcome == 'failure'
       continue-on-error: true
       uses: actions/download-artifact@v4
       with:
-        name: ${{ inputs.name }}
+        name: ${{ inputs.name }}-r2
         path: /tmp/verify-artifact-retry
-    - name: Clean verification scratch
+    - name: Clean verification scratch after try2
       if: steps.try2.outcome == 'failure'
       shell: bash
       run: rm -rf /tmp/verify-artifact-retry
     - id: try3
       if: steps.try2.outcome == 'failure' && steps.verify2.outcome == 'failure'
+      continue-on-error: true
       uses: actions/upload-artifact@v4
       with:
-        name: ${{ inputs.name }}
+        name: ${{ inputs.name }}-r3
         path: ${{ inputs.path }}
         compression-level: ${{ inputs.compression-level }}
         retention-days: ${{ inputs.retention-days }}
         if-no-files-found: ${{ inputs.if-no-files-found }}
-        overwrite: true
+    - name: Wait for in-flight finalization before final verification
+      if: steps.try3.outcome == 'failure'
+      shell: bash
+      run: sleep 12
+    - id: verify3
+      if: steps.try3.outcome == 'failure'
+      uses: actions/download-artifact@v4
+      with:
+        name: ${{ inputs.name }}-r3
+        path: /tmp/verify-artifact-retry
+    - name: Clean verification scratch after try3
+      if: always() && steps.try3.outcome == 'failure'
+      shell: bash
+      run: rm -rf /tmp/verify-artifact-retry

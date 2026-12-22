@@ -1,5 +1,5 @@
 name: Setup Node without shared toolcache race
-description: Serialize first-time Node installation into /opt/hostedtoolcache with flock so parallel Cuttlefish containers on trusted refs never clobber each other, falling back to an isolated per-job toolcache if needed.
+description: Serialize first-time Node installation into /opt/hostedtoolcache with flock so parallel Cuttlefish containers never clobber each other, add the toolcache bin directory directly to GITHUB_PATH without calling api.github.com, and fall back to actions/setup-node@v4 only if needed.
 runs:
   using: composite
   steps:
@@ -19,9 +19,18 @@ runs:
         target="${tool_cache}/node/${ver}/${tool_arch}"
         complete="${target}.complete"
 
-        if [ -f "$complete" ] && [ -x "${target}/bin/node" ] && [ -x "${target}/bin/npm" ]; then
-          echo "Shared toolcache warm for Node ${ver} (${tool_arch})"
-          echo "tool_cache=${tool_cache}" >> "$GITHUB_OUTPUT"
+        use_ready_target() {
+          if [ -x "${target}/bin/node" ] && [ -x "${target}/bin/npm" ] && [ "$("${target}/bin/node" -v)" = "v${ver}" ]; then
+            echo "${target}/bin" >> "$GITHUB_PATH"
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "tool_cache=${tool_cache}" >> "$GITHUB_OUTPUT"
+            return 0
+          fi
+          return 1
+        }
+
+        if [ -f "$complete" ] && use_ready_target; then
+          echo "Shared toolcache warm for Node ${ver} (${tool_arch}) at ${target}/bin"
           exit 0
         fi
 
@@ -29,9 +38,8 @@ runs:
           lock_file="${tool_cache}/.setup-node-${ver}-${tool_arch}.lock"
           exec 9>"$lock_file"
           if flock -w 180 9; then
-            if [ -f "$complete" ] && [ -x "${target}/bin/node" ] && [ -x "${target}/bin/npm" ]; then
-              echo "Shared toolcache warmed by sibling container for Node ${ver} (${tool_arch})"
-              echo "tool_cache=${tool_cache}" >> "$GITHUB_OUTPUT"
+            if [ -f "$complete" ] && use_ready_target; then
+              echo "Shared toolcache warmed by sibling container for Node ${ver} (${tool_arch}) at ${target}/bin"
               exit 0
             fi
             tmp_base="${tool_cache}/node/${ver}"
@@ -48,9 +56,10 @@ runs:
               rm -rf "$target"
               mv "$tmp_dir" "$target"
               touch "$complete"
-              echo "Populated shared toolcache at ${target}"
-              echo "tool_cache=${tool_cache}" >> "$GITHUB_OUTPUT"
-              exit 0
+              if use_ready_target; then
+                echo "Populated shared toolcache at ${target}/bin"
+                exit 0
+              fi
             else
               rm -rf "$tmp_dir" "$tarball"
               echo "Shared toolcache pre-warm failed; falling back to per-job isolated toolcache"
@@ -60,8 +69,10 @@ runs:
 
         mkdir -p /tmp/node-toolcache
         echo "Using isolated per-job toolcache for Node ${ver} (${tool_arch})"
+        echo "ready=false" >> "$GITHUB_OUTPUT"
         echo "tool_cache=/tmp/node-toolcache" >> "$GITHUB_OUTPUT"
-    - uses: actions/setup-node@v4
+    - if: steps.cache.outputs.ready != 'true'
+      uses: actions/setup-node@v4
       env:
         RUNNER_TOOL_CACHE: ${{ steps.cache.outputs.tool_cache }}
       with:

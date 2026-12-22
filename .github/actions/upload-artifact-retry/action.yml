@@ -1,0 +1,63 @@
+name: Upload artifact with retry
+description: Upload one artifact with bounded retries (overwrite=true) to survive transient residential uplink FinalizeArtifact timeouts without weakening integrity checks.
+inputs:
+  name:
+    description: Artifact name
+    required: true
+  path:
+    description: File or directory path to upload
+    required: true
+  compression-level:
+    description: Zip compression level (0-9)
+    required: false
+    default: '6'
+  retention-days:
+    description: Artifact retention in days
+    required: false
+    default: '7'
+  if-no-files-found:
+    description: Behavior when no files match path
+    required: false
+    default: 'error'
+runs:
+  using: composite
+  steps:
+    - id: try1
+      continue-on-error: true
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.name }}
+        path: ${{ inputs.path }}
+        compression-level: ${{ inputs.compression-level }}
+        retention-days: ${{ inputs.retention-days }}
+        if-no-files-found: ${{ inputs.if-no-files-found }}
+        overwrite: true
+    - name: Backoff before retry 2
+      if: steps.try1.outcome == 'failure'
+      shell: bash
+      run: sleep 3
+    - id: try2
+      if: steps.try1.outcome == 'failure'
+      continue-on-error: true
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.name }}
+        path: ${{ inputs.path }}
+        compression-level: ${{ inputs.compression-level }}
+        retention-days: ${{ inputs.retention-days }}
+        if-no-files-found: ${{ inputs.if-no-files-found }}
+        overwrite: true
+    - name: Backoff before retry 3
+      if: steps.try2.outcome == 'failure'
+      shell: bash
+      run: sleep 6
+    - id: try3
+      if: steps.try2.outcome == 'failure'
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.name }}
+        path: ${{ inputs.path }}
+        compression-level: ${{ inputs.compression-level }}
+        retention-days: ${{ inputs.retention-days }}
+        if-no-files-found: ${{ inputs.if-no-files-found }}
+        overwrite: true

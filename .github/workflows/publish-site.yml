@@ -92,92 +92,11 @@ jobs:
             grep -rqF -- "$value" out/_next/static || { echo "::error::a NEXT_PUBLIC value is missing from the built JS"; exit 1; }
           done
           grep -rqF --include='*.html' -- "$NEXT_PUBLIC_GA_MEASUREMENT_ID" out || grep -rqF -- "$NEXT_PUBLIC_GA_MEASUREMENT_ID" out/_next/static
-      - name: Pack stamped export delta parts for browser shards and upload
-        run: node scripts/site-export-archive.mjs pack /tmp/site-export
-      - uses: actions/upload-artifact@v4
+      - name: Pack and upload stamped export parts for browser shards and publish
+        uses: ./.github/actions/upload-site-export
         with:
-          name: site-export-part-01-${{ github.run_id }}
-          path: /tmp/site-export/part-01.tar.zst
-          compression-level: 0
-          retention-days: 1
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: site-export-part-02-${{ github.run_id }}
-          path: /tmp/site-export/part-02.tar.zst
-          compression-level: 0
-          retention-days: 1
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: site-export-part-03-${{ github.run_id }}
-          path: /tmp/site-export/part-03.tar.zst
-          compression-level: 0
-          retention-days: 1
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: site-export-part-04-${{ github.run_id }}
-          path: /tmp/site-export/part-04.tar.zst
-          compression-level: 0
-          retention-days: 1
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: site-export-part-05-${{ github.run_id }}
-          path: /tmp/site-export/part-05.tar.zst
-          compression-level: 0
-          retention-days: 1
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: site-export-part-06-${{ github.run_id }}
-          path: /tmp/site-export/part-06.tar.zst
-          compression-level: 0
-          retention-days: 1
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: site-export-part-07-${{ github.run_id }}
-          path: /tmp/site-export/part-07.tar.zst
-          compression-level: 0
-          retention-days: 1
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: site-export-part-08-${{ github.run_id }}
-          path: /tmp/site-export/part-08.tar.zst
-          compression-level: 0
-          retention-days: 1
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: site-export-part-09-${{ github.run_id }}
-          path: /tmp/site-export/part-09.tar.zst
-          compression-level: 0
-          retention-days: 1
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: site-export-part-10-${{ github.run_id }}
-          path: /tmp/site-export/part-10.tar.zst
-          compression-level: 0
-          retention-days: 1
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: site-export-part-11-${{ github.run_id }}
-          path: /tmp/site-export/part-11.tar.zst
-          compression-level: 0
-          retention-days: 1
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: site-export-part-12-${{ github.run_id }}
-          path: /tmp/site-export/part-12.tar.zst
-          compression-level: 0
-          retention-days: 1
-          if-no-files-found: error
+          run-id: ${{ github.run_id }}
+          retention-days: '1'
 
   lint:
     if: github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch'
@@ -284,59 +203,12 @@ jobs:
           else
             node_modules/.bin/playwright install --with-deps chromium
           fi
-      - uses: actions/download-artifact@v4
+      - name: Download and unpack stamped export
+        uses: ./.github/actions/download-site-export
         with:
-          name: site-export-part-01-${{ github.run_id }}
-          path: /tmp/site-export
-      - uses: actions/download-artifact@v4
-        with:
-          name: site-export-part-02-${{ github.run_id }}
-          path: /tmp/site-export
-      - uses: actions/download-artifact@v4
-        with:
-          name: site-export-part-03-${{ github.run_id }}
-          path: /tmp/site-export
-      - uses: actions/download-artifact@v4
-        with:
-          name: site-export-part-04-${{ github.run_id }}
-          path: /tmp/site-export
-      - uses: actions/download-artifact@v4
-        with:
-          name: site-export-part-05-${{ github.run_id }}
-          path: /tmp/site-export
-      - uses: actions/download-artifact@v4
-        with:
-          name: site-export-part-06-${{ github.run_id }}
-          path: /tmp/site-export
-      - uses: actions/download-artifact@v4
-        with:
-          name: site-export-part-07-${{ github.run_id }}
-          path: /tmp/site-export
-      - uses: actions/download-artifact@v4
-        with:
-          name: site-export-part-08-${{ github.run_id }}
-          path: /tmp/site-export
-      - uses: actions/download-artifact@v4
-        with:
-          name: site-export-part-09-${{ github.run_id }}
-          path: /tmp/site-export
-      - uses: actions/download-artifact@v4
-        with:
-          name: site-export-part-10-${{ github.run_id }}
-          path: /tmp/site-export
-      - uses: actions/download-artifact@v4
-        with:
-          name: site-export-part-11-${{ github.run_id }}
-          path: /tmp/site-export
-      - uses: actions/download-artifact@v4
-        with:
-          name: site-export-part-12-${{ github.run_id }}
-          path: /tmp/site-export
-      - name: Unpack and verify stamped export
-        run: |
-          node scripts/site-export-archive.mjs unpack /tmp/site-export
-          rm -rf /tmp/site-export
-          node scripts/site-release.mjs verify-artifact "$EXPECTED_SHA"
+          run-id: ${{ github.run_id }}
+      - name: Verify stamped export
+        run: node scripts/site-release.mjs verify-artifact "$EXPECTED_SHA"
       - name: Run Playwright shard (${{ matrix.group }} ${{ matrix.shard }}/${{ matrix.total }})
         run: task remote:e2e -- ${{ matrix.group }} ${{ matrix.shard }} ${{ matrix.total }}
 
@@ -361,58 +233,10 @@ jobs:
         with:
           version: '3.x'
       - run: npm ci --no-audit --no-fund
-      - uses: actions/download-artifact@v4
+      - name: Download and unpack validated export
+        uses: ./.github/actions/download-site-export
         with:
-          name: site-export-part-01-${{ github.run_id }}
-          path: /tmp/site-export
-      - uses: actions/download-artifact@v4
-        with:
-          name: site-export-part-02-${{ github.run_id }}
-          path: /tmp/site-export
-      - uses: actions/download-artifact@v4
-        with:
-          name: site-export-part-03-${{ github.run_id }}
-          path: /tmp/site-export
-      - uses: actions/download-artifact@v4
-        with:
-          name: site-export-part-04-${{ github.run_id }}
-          path: /tmp/site-export
-      - uses: actions/download-artifact@v4
-        with:
-          name: site-export-part-05-${{ github.run_id }}
-          path: /tmp/site-export
-      - uses: actions/download-artifact@v4
-        with:
-          name: site-export-part-06-${{ github.run_id }}
-          path: /tmp/site-export
-      - uses: actions/download-artifact@v4
-        with:
-          name: site-export-part-07-${{ github.run_id }}
-          path: /tmp/site-export
-      - uses: actions/download-artifact@v4
-        with:
-          name: site-export-part-08-${{ github.run_id }}
-          path: /tmp/site-export
-      - uses: actions/download-artifact@v4
-        with:
-          name: site-export-part-09-${{ github.run_id }}
-          path: /tmp/site-export
-      - uses: actions/download-artifact@v4
-        with:
-          name: site-export-part-10-${{ github.run_id }}
-          path: /tmp/site-export
-      - uses: actions/download-artifact@v4
-        with:
-          name: site-export-part-11-${{ github.run_id }}
-          path: /tmp/site-export
-      - uses: actions/download-artifact@v4
-        with:
-          name: site-export-part-12-${{ github.run_id }}
-          path: /tmp/site-export
-      - name: Unpack validated export
-        run: |
-          node scripts/site-export-archive.mjs unpack /tmp/site-export
-          rm -rf /tmp/site-export
+          run-id: ${{ github.run_id }}
       - name: Publish the checked export and verify production bytes
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

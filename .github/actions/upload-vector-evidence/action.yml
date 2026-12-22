@@ -1,0 +1,86 @@
+name: Upload bounded vector presentation evidence
+description: Stage gallery print PDFs and screenshots into bounded (~6.5 MB) parts and upload each non-empty part.
+inputs:
+  sha:
+    description: Commit SHA for artifact naming
+    required: true
+  shard:
+    description: Matrix shard number
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Stage bounded vector presentation evidence
+      id: stage
+      shell: bash
+      run: node scripts/site-export-archive.mjs stage-evidence test-results /tmp/vector-evidence
+    - uses: actions/upload-artifact@v4
+      if: steps.stage.outputs.part_1 == 'true'
+      with:
+        name: vector-presentation-${{ inputs.sha }}-shard-${{ inputs.shard }}-part-1
+        path: /tmp/vector-evidence/part-1
+        retention-days: 7
+        if-no-files-found: ignore
+    - uses: actions/upload-artifact@v4
+      if: steps.stage.outputs.part_2 == 'true'
+      with:
+        name: vector-presentation-${{ inputs.sha }}-shard-${{ inputs.shard }}-part-2
+        path: /tmp/vector-evidence/part-2
+        retention-days: 7
+        if-no-files-found: ignore
+    - uses: actions/upload-artifact@v4
+      if: steps.stage.outputs.part_3 == 'true'
+      with:
+        name: vector-presentation-${{ inputs.sha }}-shard-${{ inputs.shard }}-part-3
+        path: /tmp/vector-evidence/part-3
+        retention-days: 7
+        if-no-files-found: ignore
+    - uses: actions/upload-artifact@v4
+      if: steps.stage.outputs.part_4 == 'true'
+      with:
+        name: vector-presentation-${{ inputs.sha }}-shard-${{ inputs.shard }}-part-4
+        path: /tmp/vector-evidence/part-4
+        retention-days: 7
+        if-no-files-found: ignore
+    - uses: actions/upload-artifact@v4
+      if: steps.stage.outputs.part_5 == 'true'
+      with:
+        name: vector-presentation-${{ inputs.sha }}-shard-${{ inputs.shard }}-part-5
+        path: /tmp/vector-evidence/part-5
+        retention-days: 7
+        if-no-files-found: ignore
+    - uses: actions/upload-artifact@v4
+      if: steps.stage.outputs.part_6 == 'true'
+      with:
+        name: vector-presentation-${{ inputs.sha }}-shard-${{ inputs.shard }}-part-6
+        path: /tmp/vector-evidence/part-6
+        retention-days: 7
+        if-no-files-found: ignore
+    - uses: actions/upload-artifact@v4
+      if: steps.stage.outputs.part_7 == 'true'
+      with:
+        name: vector-presentation-${{ inputs.sha }}-shard-${{ inputs.shard }}-part-7
+        path: /tmp/vector-evidence/part-7
+        retention-days: 7
+        if-no-files-found: ignore
+    - uses: actions/upload-artifact@v4
+      if: steps.stage.outputs.part_8 == 'true'
+      with:
+        name: vector-presentation-${{ inputs.sha }}-shard-${{ inputs.shard }}-part-8
+        path: /tmp/vector-evidence/part-8
+        retention-days: 7
+        if-no-files-found: ignore
+    - uses: actions/upload-artifact@v4
+      if: steps.stage.outputs.part_9 == 'true'
+      with:
+        name: vector-presentation-${{ inputs.sha }}-shard-${{ inputs.shard }}-part-9
+        path: /tmp/vector-evidence/part-9
+        retention-days: 7
+        if-no-files-found: ignore
+    - uses: actions/upload-artifact@v4
+      if: steps.stage.outputs.part_10 == 'true'
+      with:
+        name: vector-presentation-${{ inputs.sha }}-shard-${{ inputs.shard }}-part-10
+        path: /tmp/vector-evidence/part-10
+        retention-days: 7
+        if-no-files-found: ignore

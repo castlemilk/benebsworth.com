@@ -52,7 +52,7 @@ test('packSiteExport and unpackSiteExport round-trip byte-identically and never 
   assert.equal(packed.rehydratedFromPublic, 2)
   assert.equal(packed.packedFiles, 10)
   assert.equal(Object.keys(packed.sizes).length, PART_NAMES.length)
-  assert.equal(PART_NAMES.length, 12)
+  assert.equal(PART_NAMES.length, 24)
 
   // Simulate downstream shard: remove out/, .next/, and gitignored generated public dirs.
   rmSync(join(root, 'out'), { recursive: true, force: true })

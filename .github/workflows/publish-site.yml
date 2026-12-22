@@ -38,9 +38,7 @@ jobs:
   build:
     if: github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch'
     environment: Production
-    runs-on:
-      group: cuttlefish-release
-      labels: [self-hosted, cuttlefish, linux, X64, isolated, release-publishing]
+    runs-on: [self-hosted, cuttlefish, linux]
     timeout-minutes: 25
     env:
       NEXT_PUBLIC_GA_MEASUREMENT_ID: ${{ vars.NEXT_PUBLIC_GA_MEASUREMENT_ID }}
@@ -183,9 +181,7 @@ jobs:
 
   lint:
     if: github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch'
-    runs-on:
-      group: cuttlefish-ci
-      labels: [self-hosted, cuttlefish, linux, X64, isolated]
+    runs-on: [self-hosted, cuttlefish, linux]
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -206,9 +202,7 @@ jobs:
 
   unit:
     if: github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch'
-    runs-on:
-      group: cuttlefish-ci
-      labels: [self-hosted, cuttlefish, linux, X64, isolated]
+    runs-on: [self-hosted, cuttlefish, linux]
     timeout-minutes: 20
     strategy:
       fail-fast: true
@@ -239,9 +233,7 @@ jobs:
   e2e:
     if: github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch'
     needs: [build]
-    runs-on:
-      group: cuttlefish-ci
-      labels: [self-hosted, cuttlefish, linux, X64, isolated]
+    runs-on: [self-hosted, cuttlefish, linux]
     # Each shard runs --workers=1 on Linux SwiftShader across a balanced slice of the suite.
     timeout-minutes: 35
     strategy:
@@ -352,9 +344,7 @@ jobs:
     if: github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch'
     needs: [build, lint, unit, e2e]
     environment: Production
-    runs-on:
-      group: cuttlefish-release
-      labels: [self-hosted, cuttlefish, linux, X64, isolated, release-publishing]
+    runs-on: [self-hosted, cuttlefish, linux]
     timeout-minutes: 15
     env:
       NEXT_PUBLIC_GA_MEASUREMENT_ID: ${{ vars.NEXT_PUBLIC_GA_MEASUREMENT_ID }}

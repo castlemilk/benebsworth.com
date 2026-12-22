@@ -7,7 +7,23 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Download all stamped export parts
+    - id: dl1
+      name: Download all stamped export parts
+      continue-on-error: true
+      uses: actions/download-artifact@v4
+      with:
+        pattern: site-export-part-*-${{ inputs.run-id }}*
+        merge-multiple: false
+        path: /tmp/site-export-raw
+    - name: Clean partial download before retry
+      if: steps.dl1.outcome == 'failure'
+      shell: bash
+      run: |
+        rm -rf /tmp/site-export-raw
+        sleep 10
+    - id: dl2
+      name: Download all stamped export parts (retry)
+      if: steps.dl1.outcome == 'failure'
       uses: actions/download-artifact@v4
       with:
         pattern: site-export-part-*-${{ inputs.run-id }}*

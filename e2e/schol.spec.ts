@@ -745,6 +745,82 @@ test('a paused jaw pose receives the final skin correction when eyes load before
   expect(await page.evaluate(() => window.__scholStore!.getState().time)).toBe(0.5)
 })
 
+test('every expression and movement study drives the shared scene without reloading it', async ({ page }) => {
+  // Each selection must drive the same renderer through a fresh frame.
+  // Placed at the start of the second half so shard 2/2 schedules this longest
+  // SwiftShader study on worker 1 at t=0 while worker 2 clears shorter tests.
+  test.setTimeout(900000)
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/schol/?mode=head', { waitUntil: 'domcontentloaded' })
+  const menu = page.getByLabel('Explore anatomy')
+  await page.waitForFunction(() => window.__scholBody?.ready && window.__scholFocus?.getState().settled)
+  const renderer = await page.evaluateHandle(() => window.__scholRenderer)
+  const phases: Record<string, number> = { blink: 0.3, 'blink-voluntary': 0.225, 'speech-jaw': 0.33 }
+  for (const { group, id } of scholStudies) {
+    if (group !== 'Face' || id === 'face') continue
+    await menu.selectOption(id)
+    await page.waitForFunction(
+      (id) => window.__scholBody?.getFace()?.expressionId === id && window.__scholStore?.getState().playing,
+      id,
+    )
+    await page.evaluate((t) => {
+      window.__scholStore!.setPlaying(false)
+      window.__scholStore!.setTime(t)
+    }, phases[id] ?? 0.5)
+    await page.waitForFunction(
+      ({ id, t }) => {
+        const b = window.__scholBody,
+          face = b?.getFace()
+        return (
+          b?.ready &&
+          b.getFaceStats().projection.path === 'exact' &&
+          face?.expressionId === id &&
+          Math.abs(face.tNorm - t) < 0.04
+        )
+      },
+      { id, t: phases[id] ?? 0.5 },
+      { timeout: 25000 },
+    )
+    const stats = await page.evaluate(() => {
+      const api = window.__scholBody!,
+        f = api.getFace()!
+      return {
+        active: Math.max(...f.au, f.jawDeg, Math.abs(f.gaze?.yawDeg ?? 0)),
+        failed: api.failedLayers,
+        frames: api.getFaceStats().faceOn,
+      }
+    })
+    expect(stats.active, id).toBeGreaterThan(0.05)
+    expect(stats.frames, id).toBe(1)
+    expect(stats.failed, id).toEqual([])
+  }
+  // Verify that an explicit movement selection plays when animation is enabled.
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  for (const { group, id } of scholStudies) {
+    if (group !== 'Movement') continue
+    await menu.selectOption(id)
+    await page.waitForFunction(
+      (id) => {
+        const api = window.__scholBody
+        return (
+          api?.ready &&
+          api.getSource().id === id &&
+          api.getTimeSec() > 0 &&
+          api.getFace() === null &&
+          window.__scholScene?.getObjectByName('body-muscular')?.visible
+        )
+      },
+      id,
+      { timeout: 120000 },
+    )
+    expect(await page.evaluate(() => window.__scholBody!.failedLayers), id).toEqual([])
+    await expect(menu).toHaveValue(id)
+  }
+  expect(await page.evaluate((r) => r === window.__scholRenderer, renderer)).toBe(true)
+  expect(errors).toEqual([])
+})
+
 test('project gallery keeps a paused expression and its layers when opening the full viewer', async ({ page }) => {
   test.setTimeout(300000)
   await page.setViewportSize({ width: 390, height: 840 })
@@ -1052,80 +1128,6 @@ test('a failed face download is visible on a phone and can be retried on the sam
   await expect(status).toHaveCount(0)
   expect(await page.evaluate(() => window.__scholBody!.getFace()?.phase)).toBe('apex')
   expect(await page.evaluate(() => window.__scholStore!.getState().time)).toBe(0.5)
-})
-
-test('every expression and movement study drives the shared scene without reloading it', async ({ page }) => {
-  // Each selection must drive the same renderer through a fresh frame.
-  test.setTimeout(900000)
-  const errors: string[] = []
-  page.on('pageerror', (e) => errors.push(e.message))
-  await page.goto('/schol/?mode=head', { waitUntil: 'domcontentloaded' })
-  const menu = page.getByLabel('Explore anatomy')
-  await page.waitForFunction(() => window.__scholBody?.ready && window.__scholFocus?.getState().settled)
-  const renderer = await page.evaluateHandle(() => window.__scholRenderer)
-  const phases: Record<string, number> = { blink: 0.3, 'blink-voluntary': 0.225, 'speech-jaw': 0.33 }
-  for (const { group, id } of scholStudies) {
-    if (group !== 'Face' || id === 'face') continue
-    await menu.selectOption(id)
-    await page.waitForFunction(
-      (id) => window.__scholBody?.getFace()?.expressionId === id && window.__scholStore?.getState().playing,
-      id,
-    )
-    await page.evaluate((t) => {
-      window.__scholStore!.setPlaying(false)
-      window.__scholStore!.setTime(t)
-    }, phases[id] ?? 0.5)
-    await page.waitForFunction(
-      ({ id, t }) => {
-        const b = window.__scholBody,
-          face = b?.getFace()
-        return (
-          b?.ready &&
-          b.getFaceStats().projection.path === 'exact' &&
-          face?.expressionId === id &&
-          Math.abs(face.tNorm - t) < 0.04
-        )
-      },
-      { id, t: phases[id] ?? 0.5 },
-      { timeout: 25000 },
-    )
-    const stats = await page.evaluate(() => {
-      const api = window.__scholBody!,
-        f = api.getFace()!
-      return {
-        active: Math.max(...f.au, f.jawDeg, Math.abs(f.gaze?.yawDeg ?? 0)),
-        failed: api.failedLayers,
-        frames: api.getFaceStats().faceOn,
-      }
-    })
-    expect(stats.active, id).toBeGreaterThan(0.05)
-    expect(stats.frames, id).toBe(1)
-    expect(stats.failed, id).toEqual([])
-  }
-  // Verify that an explicit movement selection plays when animation is enabled.
-  await page.emulateMedia({ reducedMotion: 'no-preference' })
-  for (const { group, id } of scholStudies) {
-    if (group !== 'Movement') continue
-    await menu.selectOption(id)
-    await page.waitForFunction(
-      (id) => {
-        const api = window.__scholBody
-        return (
-          api?.ready &&
-          api.getSource().id === id &&
-          api.getTimeSec() > 0 &&
-          api.getFace() === null &&
-          window.__scholScene?.getObjectByName('body-muscular')?.visible
-        )
-      },
-      id,
-      { timeout: 120000 },
-    )
-    expect(await page.evaluate(() => window.__scholBody!.failedLayers), id).toEqual([])
-    await expect(menu).toHaveValue(id)
-  }
-  expect(await page.evaluate((r) => r === window.__scholRenderer, renderer)).toBe(true)
-  expect(errors).toEqual([])
 })
 
 test('choosing an expression from Motion reveals the face and returns to the paused walk', async ({ page }) => {

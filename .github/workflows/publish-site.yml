@@ -148,7 +148,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -167,14 +167,15 @@ jobs:
             public/artwork/grounded
             public/artwork/grounded-discovery
           key: grounded-${{ runner.os }}-${{ hashFiles('assets/grounded/**', 'scripts/prepare-grounded-artwork.mjs', 'scripts/prepare-grounded-discovery.mts') }}
-      - run: task remote:unit -- --shard=${{ matrix.shard }}/4
+      - run: task remote:unit -- --shard=${{ matrix.shard }}/2
 
   e2e:
     if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: [build]
     runs-on: [self-hosted, cuttlefish, linux]
-    # 11 balanced shards with per-group Playwright workers cut container
-    # contention across rigs while still executing 100% of remote E2E specs.
+    # 8 balanced shards at --workers=2 (16 total Chromium instances across rigs)
+    # halve container setup contention vs 16 single-worker shards without
+    # oversubscribing SwiftShader CPU while still executing 100% of remote E2E specs.
     timeout-minutes: 35
     strategy:
       fail-fast: true
@@ -182,15 +183,12 @@ jobs:
         include:
           - { group: schol-core, shard: 1, total: 2, workers: 2 }
           - { group: schol-core, shard: 2, total: 2, workers: 2 }
-          - { group: schol-layers, shard: 1, total: 3, workers: 2 }
-          - { group: schol-layers, shard: 2, total: 3, workers: 2 }
-          - { group: schol-layers, shard: 3, total: 3, workers: 2 }
-          - { group: schol-other, shard: 1, total: 4, workers: 3 }
-          - { group: schol-other, shard: 2, total: 4, workers: 3 }
-          - { group: schol-other, shard: 3, total: 4, workers: 3 }
-          - { group: schol-other, shard: 4, total: 4, workers: 3 }
-          - { group: site, shard: 1, total: 2, workers: 4 }
-          - { group: site, shard: 2, total: 2, workers: 4 }
+          - { group: schol-layers, shard: 1, total: 1, workers: 2 }
+          - { group: schol-other, shard: 1, total: 3, workers: 2 }
+          - { group: schol-other, shard: 2, total: 3, workers: 2 }
+          - { group: schol-other, shard: 3, total: 3, workers: 2 }
+          - { group: site, shard: 1, total: 2, workers: 2 }
+          - { group: site, shard: 2, total: 2, workers: 2 }
     steps:
       - uses: actions/checkout@v4
         with:

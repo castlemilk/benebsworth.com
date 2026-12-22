@@ -173,7 +173,8 @@ jobs:
     if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: [build]
     runs-on: [self-hosted, cuttlefish, linux]
-    # 8 balanced shards at --workers=2 (16 total Chromium instances across rigs)
+    # 8 balanced shards (12 SwiftShader workers on schol-* at 2w + 6 lightweight
+    # non-WebGL workers on site at 3w = 18 total Chromium instances across rigs)
     # halve container setup contention vs 16 single-worker shards without
     # oversubscribing SwiftShader CPU while still executing 100% of remote E2E specs.
     timeout-minutes: 35
@@ -187,8 +188,8 @@ jobs:
           - { group: schol-other, shard: 1, total: 3, workers: 2 }
           - { group: schol-other, shard: 2, total: 3, workers: 2 }
           - { group: schol-other, shard: 3, total: 3, workers: 2 }
-          - { group: site, shard: 1, total: 2, workers: 2 }
-          - { group: site, shard: 2, total: 2, workers: 2 }
+          - { group: site, shard: 1, total: 2, workers: 3 }
+          - { group: site, shard: 2, total: 2, workers: 3 }
     steps:
       - uses: actions/checkout@v4
         with:

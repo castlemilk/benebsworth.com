@@ -8,6 +8,9 @@ if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Inv
 // base server and this one on the same port. Replace the base server instead.
 export default defineConfig({
   ...base,
+  // Recover from rare Linux ARM64 headless_shell startup SIGSEGVs on CI without
+  // masking deterministic regressions (which still fail on retry).
+  retries: process.env.CI ? 1 : 0,
   webServer: {
     command: `node_modules/.bin/serve out -l ${port}`,
     port,

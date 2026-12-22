@@ -85,9 +85,10 @@ jobs:
           key: grounded-${{ runner.os }}-${{ hashFiles('assets/grounded/**', 'scripts/prepare-grounded-artwork.mjs', 'scripts/prepare-grounded-discovery.mts') }}
       - name: Build and stamp static export
         env:
-          NEXT_BUILD_CPUS: '4'
-          RAYON_NUM_THREADS: '4'
-          UV_THREADPOOL_SIZE: '4'
+          NEXT_BUILD_CPUS: '2'
+          RAYON_NUM_THREADS: '2'
+          UV_THREADPOOL_SIZE: '2'
+          NODE_OPTIONS: '--max-old-space-size=4096'
         run: task remote:build
       - name: Confirm the export carries its public client config
         run: |

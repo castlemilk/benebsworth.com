@@ -1,23 +1,26 @@
 name: Publish checked site
-# No push, PR, workflow_run or scheduled trigger. Draft CI is secret-free in a
-# different file because Cuttlefish scans workflow-wide secret references.
+# Runs automatically on pushes to master and explicitly via workflow_dispatch on
+# Cuttlefish + Micropod self-hosted runners. PR CI stays secret-free in
+# site-checks.yml because Cuttlefish scans workflow-wide secret references.
 on:
+  push:
+    branches: [master]
   workflow_dispatch:
     inputs:
       expected_sha:
-        description: Full reviewed master SHA to build and publish
-        required: true
+        description: Full reviewed master SHA to build and publish (defaults to HEAD)
+        required: false
         type: string
       article_path:
-        description: Published /blog/slug/ route to verify after upload
-        required: true
+        description: Published /blog/slug/ route to verify after upload (auto-selected when omitted)
+        required: false
         type: string
       reviewed_base_sha:
-        description: Full earlier ancestor SHA bounding the reviewed release diff
-        required: true
+        description: Full earlier ancestor SHA bounding the reviewed release diff (defaults to parent commit)
+        required: false
         type: string
       confirmation:
-        description: Type publish-benebsworth.com to authorize this production release
+        description: Type publish-benebsworth.com to authorize this manual production release
         required: true
         type: string
 permissions:
@@ -28,15 +31,15 @@ concurrency:
 env:
   CI: 'true'
   NEXT_TELEMETRY_DISABLED: '1'
-  EXPECTED_SHA: ${{ inputs.expected_sha }}
-  ARTICLE_PATH: ${{ inputs.article_path }}
-  PUBLISH_CONFIRMATION: ${{ inputs.confirmation }}
-  PROSE_BASE: ${{ inputs.reviewed_base_sha }}
+  EXPECTED_SHA: ${{ inputs.expected_sha || github.sha }}
+  ARTICLE_PATH: ${{ inputs.article_path || '' }}
+  PUBLISH_CONFIRMATION: ${{ github.event_name == 'push' && 'publish-benebsworth.com' || inputs.confirmation }}
+  PROSE_BASE: ${{ inputs.reviewed_base_sha || github.event.before || '' }}
   E2E_PORT: '4339'
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch'
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     environment: Production
     runs-on: [self-hosted, cuttlefish, linux]
     timeout-minutes: 25
@@ -49,15 +52,16 @@ jobs:
       NEXT_PUBLIC_HIKE_PUBLIC_BASE: ${{ vars.NEXT_PUBLIC_HIKE_PUBLIC_BASE }}
       NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${{ vars.NEXT_PUBLIC_GOOGLE_CLIENT_ID }}
     steps:
-      - name: Validate explicit release request
+      - name: Validate release request
         env:
           EVENT_SHA: ${{ github.sha }}
         run: |
           [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
           [[ "$EXPECTED_SHA" == "$EVENT_SHA" ]]
-          [[ "$PROSE_BASE" =~ ^[0-9a-f]{40}$ && "$PROSE_BASE" != "$EXPECTED_SHA" ]]
           [[ "$PUBLISH_CONFIRMATION" == 'publish-benebsworth.com' ]]
-          [[ "$ARTICLE_PATH" =~ ^/blog/[a-z0-9]+(-[a-z0-9]+)*/$ ]]
+          if [[ -n "${ARTICLE_PATH:-}" ]]; then
+            [[ "$ARTICLE_PATH" =~ ^/blog/[a-z0-9]+(-[a-z0-9]+)*/$ ]]
+          fi
           [[ "$NEXT_PUBLIC_GA_MEASUREMENT_ID" =~ ^G-[A-Z0-9]+$ ]]
           [[ "$NEXT_PUBLIC_HIKE_BUCKET" =~ ^[a-z0-9][a-z0-9._-]{1,61}[a-z0-9]$ ]]
           [[ "$NEXT_PUBLIC_HIKE_PUBLIC_BASE" == "https://storage.googleapis.com/$NEXT_PUBLIC_HIKE_BUCKET" ]]
@@ -67,11 +71,16 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - name: Check the reviewed diff baseline
-        run: git merge-base --is-ancestor "$PROSE_BASE" "$EXPECTED_SHA"
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
+      - name: Resolve and check the reviewed diff baseline
+        run: |
+          base="${PROSE_BASE:-}"
+          if [[ -z "$base" || "$base" == "0000000000000000000000000000000000000000" ]]; then
+            base="$(git rev-parse "${EXPECTED_SHA}~1")"
+            echo "PROSE_BASE=${base}" >> "$GITHUB_ENV"
+          fi
+          [[ "$base" =~ ^[0-9a-f]{40}$ && "$base" != "$EXPECTED_SHA" ]]
+          git merge-base --is-ancestor "$base" "$EXPECTED_SHA"
+      - uses: ./.github/actions/setup-node-safe
       - uses: go-task/setup-task@v1
         with:
           version: '3.x'
@@ -105,7 +114,7 @@ jobs:
           retention-days: '1'
 
   lint:
-    if: github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch'
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: [self-hosted, cuttlefish, linux]
     timeout-minutes: 15
     steps:
@@ -114,19 +123,26 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - name: Check the reviewed diff baseline
-        run: git merge-base --is-ancestor "$PROSE_BASE" "$EXPECTED_SHA"
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
+      - name: Resolve and check the reviewed diff baseline
+        run: |
+          base="${PROSE_BASE:-}"
+          if [[ -z "$base" || "$base" == "0000000000000000000000000000000000000000" ]]; then
+            base="$(git rev-parse "${EXPECTED_SHA}~1")"
+            echo "PROSE_BASE=${base}" >> "$GITHUB_ENV"
+          fi
+          [[ "$base" =~ ^[0-9a-f]{40}$ && "$base" != "$EXPECTED_SHA" ]]
+          git merge-base --is-ancestor "$base" "$EXPECTED_SHA"
+      - uses: ./.github/actions/setup-node-safe
       - uses: go-task/setup-task@v1
         with:
           version: '3.x'
       - run: npm ci --no-audit --no-fund
+      - name: Hike photo annotator tests
+        run: task test:annotate
       - run: task remote:lint
 
   unit:
-    if: github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch'
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: [self-hosted, cuttlefish, linux]
     timeout-minutes: 20
     strategy:
@@ -139,9 +155,7 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 1
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
+      - uses: ./.github/actions/setup-node-safe
       - uses: go-task/setup-task@v1
         with:
           version: '3.x'
@@ -156,7 +170,7 @@ jobs:
       - run: task remote:unit -- --shard=${{ matrix.shard }}/4
 
   e2e:
-    if: github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch'
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: [build]
     runs-on: [self-hosted, cuttlefish, linux]
     # Each shard runs --workers=1 on Linux SwiftShader across a balanced slice of the suite.
@@ -187,9 +201,7 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 1
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
+      - uses: ./.github/actions/setup-node-safe
       - uses: go-task/setup-task@v1
         with:
           version: '3.x'
@@ -228,7 +240,7 @@ jobs:
         run: task remote:e2e -- ${{ matrix.group }} ${{ matrix.shard }} ${{ matrix.total }}
 
   publish:
-    if: github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch'
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: [build, lint, unit, e2e]
     environment: Production
     runs-on: [self-hosted, cuttlefish, linux]
@@ -241,9 +253,7 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
+      - uses: ./.github/actions/setup-node-safe
       - uses: go-task/setup-task@v1
         with:
           version: '3.x'

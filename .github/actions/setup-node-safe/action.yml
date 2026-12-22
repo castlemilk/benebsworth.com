@@ -1,0 +1,68 @@
+name: Setup Node without shared toolcache race
+description: Serialize first-time Node installation into /opt/hostedtoolcache with flock so parallel Cuttlefish containers on trusted refs never clobber each other, falling back to an isolated per-job toolcache if needed.
+runs:
+  using: composite
+  steps:
+    - name: Pre-warm shared Node toolcache safely
+      id: cache
+      shell: bash
+      run: |
+        set -euo pipefail
+        ver="$(tr -d '[:space:]v' < .nvmrc)"
+        arch="$(uname -m)"
+        case "$arch" in
+          aarch64|arm64) tool_arch="arm64" ;;
+          x86_64|amd64)  tool_arch="x64" ;;
+          *)             tool_arch="$arch" ;;
+        esac
+        tool_cache="${RUNNER_TOOL_CACHE:-/opt/hostedtoolcache}"
+        target="${tool_cache}/node/${ver}/${tool_arch}"
+        complete="${target}.complete"
+
+        if [ -f "$complete" ] && [ -x "${target}/bin/node" ] && [ -x "${target}/bin/npm" ]; then
+          echo "Shared toolcache warm for Node ${ver} (${tool_arch})"
+          echo "tool_cache=${tool_cache}" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+
+        if [ "$(uname -s)" = "Linux" ] && [ -d "$tool_cache" ] && [ -w "$tool_cache" ] && command -v flock >/dev/null 2>&1; then
+          lock_file="${tool_cache}/.setup-node-${ver}-${tool_arch}.lock"
+          exec 9>"$lock_file"
+          if flock -w 180 9; then
+            if [ -f "$complete" ] && [ -x "${target}/bin/node" ] && [ -x "${target}/bin/npm" ]; then
+              echo "Shared toolcache warmed by sibling container for Node ${ver} (${tool_arch})"
+              echo "tool_cache=${tool_cache}" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            tmp_base="${tool_cache}/node/${ver}"
+            mkdir -p "$tmp_base"
+            tmp_dir="$(mktemp -d "${tmp_base}/.tmp-${tool_arch}-XXXXXX")"
+            tarball="${tmp_dir}.tar.gz"
+            url="https://nodejs.org/dist/v${ver}/node-v${ver}-linux-${tool_arch}.tar.gz"
+            echo "Pre-warming shared toolcache under flock from ${url}"
+            if curl -fsSL --retry 3 --retry-delay 2 "$url" -o "$tarball" \
+              && tar -xzf "$tarball" --strip-components=1 -C "$tmp_dir" \
+              && [ -x "${tmp_dir}/bin/node" ] \
+              && [ -x "${tmp_dir}/bin/npm" ]; then
+              rm -f "$tarball"
+              rm -rf "$target"
+              mv "$tmp_dir" "$target"
+              touch "$complete"
+              echo "Populated shared toolcache at ${target}"
+              echo "tool_cache=${tool_cache}" >> "$GITHUB_OUTPUT"
+              exit 0
+            else
+              rm -rf "$tmp_dir" "$tarball"
+              echo "Shared toolcache pre-warm failed; falling back to per-job isolated toolcache"
+            fi
+          fi
+        fi
+
+        mkdir -p /tmp/node-toolcache
+        echo "Using isolated per-job toolcache for Node ${ver} (${tool_arch})"
+        echo "tool_cache=/tmp/node-toolcache" >> "$GITHUB_OUTPUT"
+    - uses: actions/setup-node@v4
+      env:
+        RUNNER_TOOL_CACHE: ${{ steps.cache.outputs.tool_cache }}
+      with:
+        node-version-file: .nvmrc

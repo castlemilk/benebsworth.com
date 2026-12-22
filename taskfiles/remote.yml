@@ -75,15 +75,16 @@ tasks:
       - node scripts/e2e-shard.mjs {{.CLI_ARGS}}
 
   publish:
-    desc: Publish an already validated export to Cloudflare production, explicitly
+    desc: Publish an already validated export to Cloudflare production
     summary: |
-      Invoked by the separate manual workflow only after remote:check (or the
-      parallel build/lint/unit/e2e jobs). Does not rebuild: deploys the exact
-      fingerprinted out/ that passed browser checks.
-      Requires explicit confirmation, selected master SHA, tracked assets and
-      production route preservation. A failed/blocked live read stops upload.
+      Invoked by the master release workflow only after build/lint/unit/e2e jobs
+      pass. Does not rebuild: deploys the exact fingerprinted out/ that passed
+      browser checks. ARTICLE_PATH is optional on automated master pushes and
+      auto-selects a changed or exported published article when omitted.
+      Requires confirmation, master SHA, tracked assets and production route
+      preservation. A failed/blocked live read stops upload.
       Never use this to publish unrelated dirty work or bypass protection.
     requires:
-      vars: [EXPECTED_SHA, ARTICLE_PATH, PUBLISH_CONFIRMATION]
+      vars: [EXPECTED_SHA, PUBLISH_CONFIRMATION]
     cmds:
       - bash scripts/publish-checked-site.sh

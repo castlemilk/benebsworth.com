@@ -28,14 +28,22 @@ test('toExactPlaywrightFilters anchors basenames so short names cannot collide',
   assert.equal(re.test('e2e/labXspec.ts'), false)
 })
 
-test('buildPlaywrightArgs enforces valid groups, shard bounds, and remote single-worker execution', () => {
+test('buildPlaywrightArgs enforces valid groups, shard bounds, and configurable worker concurrency', () => {
   const all = discoverSpecs(process.cwd())
   const args = buildPlaywrightArgs({ group: 'schol-core', shardIndex: 2, shardTotal: 5, specFiles: all })
   assert.ok(args.includes('playwright.remote.config.ts'))
   assert.ok(args.includes('--fully-parallel'))
   assert.ok(args.includes('--workers=1'))
   assert.ok(args.includes('--shard=2/5'))
+
+  const multiWorker = buildPlaywrightArgs({ group: 'site', shardIndex: 1, shardTotal: 2, workers: 4, specFiles: all })
+  assert.ok(multiWorker.includes('--workers=4'))
+  assert.ok(multiWorker.includes('--shard=1/2'))
+
   assert.throws(() => buildPlaywrightArgs({ group: 'unknown', shardIndex: 1, shardTotal: 2, specFiles: all }), /Unknown E2E group/)
   assert.throws(() => buildPlaywrightArgs({ group: 'site', shardIndex: 0, shardTotal: 4, specFiles: all }), /Invalid shard/)
   assert.throws(() => buildPlaywrightArgs({ group: 'site', shardIndex: 5, shardTotal: 4, specFiles: all }), /Invalid shard/)
+  assert.throws(() => buildPlaywrightArgs({ group: 'site', shardIndex: 1, shardTotal: 2, workers: 0, specFiles: all }), /Invalid workers/)
+  assert.throws(() => buildPlaywrightArgs({ group: 'site', shardIndex: 1, shardTotal: 2, workers: 9, specFiles: all }), /Invalid workers/)
+  assert.throws(() => buildPlaywrightArgs({ group: 'site', shardIndex: 1, shardTotal: 2, workers: Number.NaN, specFiles: all }), /Invalid workers/)
 })

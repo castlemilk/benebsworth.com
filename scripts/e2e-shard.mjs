@@ -2,8 +2,8 @@
 // Balanced Playwright shard runner for CI/release pipelines.
 // Partitions every e2e/*.spec.ts file into four disjoint groups so slow
 // SwiftShader WebGL suites (schol.spec.ts, schol-layers.spec.ts) never
-// bottleneck a single runner while still executing 100% of remote E2E specs
-// at --workers=1 per runner.
+// bottleneck a single runner while executing 100% of remote E2E specs
+// with configurable per-shard worker concurrency (default --workers=1).
 import { spawnSync } from 'node:child_process'
 import { readdirSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
@@ -52,12 +52,15 @@ export function toExactPlaywrightFilters(specFiles) {
   return specFiles.map((spec) => `(?:^|/)${escapeRegex(basename(spec))}$`)
 }
 
-export function buildPlaywrightArgs({ group, shardIndex, shardTotal, specFiles, listOnly = false }) {
+export function buildPlaywrightArgs({ group, shardIndex, shardTotal, specFiles, workers = 1, listOnly = false }) {
   if (!E2E_GROUPS.includes(group)) {
     throw new Error(`Unknown E2E group "${group}". Expected one of: ${E2E_GROUPS.join(', ')}`)
   }
   if (!Number.isInteger(shardIndex) || !Number.isInteger(shardTotal) || shardIndex < 1 || shardIndex > shardTotal) {
     throw new Error(`Invalid shard ${shardIndex}/${shardTotal}`)
+  }
+  if (!Number.isInteger(workers) || workers < 1 || workers > 8) {
+    throw new Error(`Invalid workers "${workers}". Expected integer 1..8`)
   }
   const groups = partitionSpecs(specFiles)
   const filters = toExactPlaywrightFilters(groups[group])
@@ -66,7 +69,7 @@ export function buildPlaywrightArgs({ group, shardIndex, shardTotal, specFiles, 
     '--config',
     'playwright.remote.config.ts',
     '--fully-parallel',
-    '--workers=1',
+    `--workers=${workers}`,
     `--shard=${shardIndex}/${shardTotal}`,
     ...(listOnly ? ['--list'] : []),
     ...filters,
@@ -77,13 +80,19 @@ function main() {
   const args = process.argv.slice(2)
   const listOnly = args.includes('--list')
   const positional = args.filter((arg) => arg !== '--list')
-  const [group, rawIndex, rawTotal] = positional
+  const [group, rawIndex, rawTotal, rawWorkers] = positional
   const shardIndex = Number(rawIndex)
   const shardTotal = Number(rawTotal)
+  const workers =
+    rawWorkers !== undefined
+      ? Number(rawWorkers)
+      : process.env.E2E_WORKERS !== undefined
+        ? Number(process.env.E2E_WORKERS)
+        : 1
 
   const root = process.cwd()
   const specFiles = discoverSpecs(root)
-  const pwArgs = buildPlaywrightArgs({ group, shardIndex, shardTotal, specFiles, listOnly })
+  const pwArgs = buildPlaywrightArgs({ group, shardIndex, shardTotal, specFiles, workers, listOnly })
   const bin = join(root, 'node_modules', '.bin', 'playwright')
   const result = spawnSync(bin, pwArgs, { cwd: root, stdio: 'inherit' })
   if (result.error) throw result.error

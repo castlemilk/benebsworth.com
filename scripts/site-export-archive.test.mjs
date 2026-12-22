@@ -52,7 +52,9 @@ test('packSiteExport and unpackSiteExport round-trip byte-identically and never 
   assert.equal(packed.rehydratedFromPublic, 2)
   assert.equal(packed.packedFiles, 10)
   assert.equal(Object.keys(packed.sizes).length, PART_NAMES.length)
-  assert.equal(PART_NAMES.length, 24)
+  assert.equal(PART_NAMES.length, 16)
+  assert.equal(PART_NAMES[0], 'part-a1')
+  assert.equal(PART_NAMES.at(-1), 'part-d4')
 
   // Simulate downstream shard: remove out/, .next/, and gitignored generated public dirs.
   rmSync(join(root, 'out'), { recursive: true, force: true })
@@ -67,6 +69,65 @@ test('packSiteExport and unpackSiteExport round-trip byte-identically and never 
   assert.equal(readFileSync(join(root, 'out/blog-thumbs/post-400.webp'), 'utf8'), 'generated-thumb-bytes')
   assert.equal(readFileSync(join(root, 'out/artwork/grounded/piece/main.webp'), 'utf8'), 'generated-grounded-bytes')
   assert.equal(readFileSync(join(root, 'out/lab/b/opengraph-image.png'), 'utf8'), 'og-lab-b')
+})
+
+test('packSiteExport with rehydrateGrounded omits verified grounded artwork and still packs blog thumbs', (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'site-export-grounded-'))
+  const bundleDir = mkdtempSync(join(tmpdir(), 'site-export-grounded-parts-'))
+  t.after(() => {
+    rmSync(root, { recursive: true, force: true })
+    rmSync(bundleDir, { recursive: true, force: true })
+  })
+
+  const write = (rel, value) => {
+    mkdirSync(join(root, rel, '..'), { recursive: true })
+    writeFileSync(join(root, rel), value)
+  }
+  const git = (...args) =>
+    execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+
+  git('init')
+  write('.gitignore', 'out/\n.next/\npublic/blog-thumbs/\npublic/artwork/grounded/\npublic/artwork/grounded-discovery/\n')
+  write('public/blog/post/hero.webp', 'tracked-hero-bytes')
+  git('add', '.gitignore', 'public')
+  git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', '-c', 'core.hooksPath=/dev/null', 'commit', '-m', 'fixture')
+  const commit = git('rev-parse', 'HEAD')
+
+  write('public/blog-thumbs/post-400.webp', 'generated-thumb-bytes')
+  write('public/artwork/grounded/piece/main.webp', 'generated-grounded-bytes')
+  write('public/artwork/grounded-discovery/index.json', '{"works":1}')
+
+  write('out/index.html', '<html>home</html>')
+  write('out/blog/index.html', '<html>blog</html>')
+  write('out/sitemap.xml', '<urlset><url><loc>https://benebsworth.com/</loc></url></urlset>')
+  write('out/pagefind/pagefind.js', 'console.log("pf")')
+  write('out/blog/post/hero.webp', 'tracked-hero-bytes')
+  write('out/blog-thumbs/post-400.webp', 'generated-thumb-bytes')
+  write('out/artwork/grounded/piece/main.webp', 'generated-grounded-bytes')
+  write('out/artwork/grounded-discovery/index.json', '{"works":1}')
+
+  stamp(root, commit)
+  const packed = packSiteExport(root, bundleDir, { rehydrateGrounded: true })
+  assert.equal(packed.rehydratedFromPublic, 3)
+  assert.equal(packed.packedFiles, 5)
+
+  // Downstream job has restored grounded artwork cache, but NOT out/, .next/, or public/blog-thumbs/.
+  rmSync(join(root, 'out'), { recursive: true, force: true })
+  rmSync(join(root, '.next'), { recursive: true, force: true })
+  rmSync(join(root, 'public/blog-thumbs'), { recursive: true, force: true })
+
+  const unpacked = unpackSiteExport(root, bundleDir)
+  assert.equal(unpacked.rehydrated, 3)
+  assert.equal(verifyArtifact(root, commit).info.commit, commit)
+  assert.equal(readFileSync(join(root, 'out/blog-thumbs/post-400.webp'), 'utf8'), 'generated-thumb-bytes')
+  assert.equal(readFileSync(join(root, 'out/artwork/grounded/piece/main.webp'), 'utf8'), 'generated-grounded-bytes')
+  assert.equal(readFileSync(join(root, 'out/artwork/grounded-discovery/index.json'), 'utf8'), '{"works":1}')
+
+  // If grounded artwork was missing on a downstream shard, unpack fails explicitly.
+  rmSync(join(root, 'out'), { recursive: true, force: true })
+  rmSync(join(root, '.next'), { recursive: true, force: true })
+  rmSync(join(root, 'public/artwork/grounded'), { recursive: true, force: true })
+  assert.throws(() => unpackSiteExport(root, bundleDir), /Missing public asset for rehydration/)
 })
 
 test('stageEvidenceParts balances vector evidence files into bounded parts without dropping files', (t) => {

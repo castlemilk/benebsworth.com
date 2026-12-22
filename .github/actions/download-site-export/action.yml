@@ -1,112 +1,55 @@
 name: Download and unpack stamped site export
-description: Download all 24 stamped export parts sequentially (matching base or -r2/-r3 retry names) with jittered retries, rehydrate tracked public assets, and clean up temporary archives.
+description: Download all 16 stamped export parts (either in 4 bounded batches for parallel E2E shards or in 1 parallel call for solo publish/check jobs), rehydrate tracked public and grounded assets, and clean up temporary archives.
 inputs:
   run-id:
     description: Workflow run ID used to namespace artifact parts
     required: true
+  mode:
+    description: Concurrency mode ('batched' for parallel E2E shards, 'parallel' for solo publish/check jobs)
+    required: false
+    default: 'batched'
 runs:
   using: composite
   steps:
+    - name: Prepare solo parallel download
+      if: inputs.mode == 'parallel'
+      shell: bash
+      run: rm -rf /tmp/site-export-raw /tmp/site-export
     - name: Stagger shard download start
+      if: inputs.mode != 'parallel'
       shell: bash
       run: |
         rm -rf /tmp/site-export-raw /tmp/site-export
-        sleep $(( RANDOM % 15 ))
-    - uses: ./.github/actions/download-artifact-retry
+        sleep $(( RANDOM % 8 ))
+    - name: Download all 16 parts in parallel
+      if: inputs.mode == 'parallel'
+      uses: ./.github/actions/download-artifact-retry
       with:
-        pattern: site-export-part-01-${{ inputs.run-id }}*
+        pattern: site-export-part-*-${{ inputs.run-id }}*
         path: /tmp/site-export-raw
-    - uses: ./.github/actions/download-artifact-retry
+    - name: Download part batch A (a1-a4)
+      if: inputs.mode != 'parallel'
+      uses: ./.github/actions/download-artifact-retry
       with:
-        pattern: site-export-part-02-${{ inputs.run-id }}*
+        pattern: site-export-part-a*-${{ inputs.run-id }}*
         path: /tmp/site-export-raw
-    - uses: ./.github/actions/download-artifact-retry
+    - name: Download part batch B (b1-b4)
+      if: inputs.mode != 'parallel'
+      uses: ./.github/actions/download-artifact-retry
       with:
-        pattern: site-export-part-03-${{ inputs.run-id }}*
+        pattern: site-export-part-b*-${{ inputs.run-id }}*
         path: /tmp/site-export-raw
-    - uses: ./.github/actions/download-artifact-retry
+    - name: Download part batch C (c1-c4)
+      if: inputs.mode != 'parallel'
+      uses: ./.github/actions/download-artifact-retry
       with:
-        pattern: site-export-part-04-${{ inputs.run-id }}*
+        pattern: site-export-part-c*-${{ inputs.run-id }}*
         path: /tmp/site-export-raw
-    - uses: ./.github/actions/download-artifact-retry
+    - name: Download part batch D (d1-d4)
+      if: inputs.mode != 'parallel'
+      uses: ./.github/actions/download-artifact-retry
       with:
-        pattern: site-export-part-05-${{ inputs.run-id }}*
-        path: /tmp/site-export-raw
-    - uses: ./.github/actions/download-artifact-retry
-      with:
-        pattern: site-export-part-06-${{ inputs.run-id }}*
-        path: /tmp/site-export-raw
-    - uses: ./.github/actions/download-artifact-retry
-      with:
-        pattern: site-export-part-07-${{ inputs.run-id }}*
-        path: /tmp/site-export-raw
-    - uses: ./.github/actions/download-artifact-retry
-      with:
-        pattern: site-export-part-08-${{ inputs.run-id }}*
-        path: /tmp/site-export-raw
-    - uses: ./.github/actions/download-artifact-retry
-      with:
-        pattern: site-export-part-09-${{ inputs.run-id }}*
-        path: /tmp/site-export-raw
-    - uses: ./.github/actions/download-artifact-retry
-      with:
-        pattern: site-export-part-10-${{ inputs.run-id }}*
-        path: /tmp/site-export-raw
-    - uses: ./.github/actions/download-artifact-retry
-      with:
-        pattern: site-export-part-11-${{ inputs.run-id }}*
-        path: /tmp/site-export-raw
-    - uses: ./.github/actions/download-artifact-retry
-      with:
-        pattern: site-export-part-12-${{ inputs.run-id }}*
-        path: /tmp/site-export-raw
-    - uses: ./.github/actions/download-artifact-retry
-      with:
-        pattern: site-export-part-13-${{ inputs.run-id }}*
-        path: /tmp/site-export-raw
-    - uses: ./.github/actions/download-artifact-retry
-      with:
-        pattern: site-export-part-14-${{ inputs.run-id }}*
-        path: /tmp/site-export-raw
-    - uses: ./.github/actions/download-artifact-retry
-      with:
-        pattern: site-export-part-15-${{ inputs.run-id }}*
-        path: /tmp/site-export-raw
-    - uses: ./.github/actions/download-artifact-retry
-      with:
-        pattern: site-export-part-16-${{ inputs.run-id }}*
-        path: /tmp/site-export-raw
-    - uses: ./.github/actions/download-artifact-retry
-      with:
-        pattern: site-export-part-17-${{ inputs.run-id }}*
-        path: /tmp/site-export-raw
-    - uses: ./.github/actions/download-artifact-retry
-      with:
-        pattern: site-export-part-18-${{ inputs.run-id }}*
-        path: /tmp/site-export-raw
-    - uses: ./.github/actions/download-artifact-retry
-      with:
-        pattern: site-export-part-19-${{ inputs.run-id }}*
-        path: /tmp/site-export-raw
-    - uses: ./.github/actions/download-artifact-retry
-      with:
-        pattern: site-export-part-20-${{ inputs.run-id }}*
-        path: /tmp/site-export-raw
-    - uses: ./.github/actions/download-artifact-retry
-      with:
-        pattern: site-export-part-21-${{ inputs.run-id }}*
-        path: /tmp/site-export-raw
-    - uses: ./.github/actions/download-artifact-retry
-      with:
-        pattern: site-export-part-22-${{ inputs.run-id }}*
-        path: /tmp/site-export-raw
-    - uses: ./.github/actions/download-artifact-retry
-      with:
-        pattern: site-export-part-23-${{ inputs.run-id }}*
-        path: /tmp/site-export-raw
-    - uses: ./.github/actions/download-artifact-retry
-      with:
-        pattern: site-export-part-24-${{ inputs.run-id }}*
+        pattern: site-export-part-d*-${{ inputs.run-id }}*
         path: /tmp/site-export-raw
     - name: Unpack stamped export
       shell: bash

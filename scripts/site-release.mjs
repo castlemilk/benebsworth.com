@@ -1,10 +1,14 @@
 #!/usr/bin/env node
 // Portable release evidence. This script never uploads or changes source files.
 import { createHash } from 'node:crypto'
-import { execFileSync, spawnSync } from 'node:child_process'
+import { execFile, execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { readFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { promisify } from 'node:util'
+
+const execFileAsync = promisify(execFile)
 
 const sha256 = (value) => createHash('sha256').update(value).digest('hex')
 export function validateSha(value) {
@@ -41,10 +45,42 @@ export function inventory(directory) {
   }
   return files
 }
-export function assertAnalytics(root, measurementId) {
+export async function inventoryAsync(directory, concurrency = 32) {
+  const entries = []
+  function visit(dir, prefix = '') {
+    for (const name of readdirSync(dir).sort()) {
+      const path = join(dir, name), rel = prefix + name
+      const stat = lstatSync(path)
+      if (stat.isSymbolicLink()) throw new Error(`Export contains symlink: ${rel}`)
+      if (stat.isDirectory()) visit(path, rel + '/')
+      else if (stat.isFile() && rel !== 'build-info.json') entries.push([rel, path])
+      else if (!stat.isFile()) throw new Error(`Export contains unsupported entry: ${rel}`)
+    }
+  }
+  visit(directory)
+  const hashes = new Array(entries.length)
+  let cursor = 0
+  const worker = async () => {
+    while (cursor < entries.length) {
+      const idx = cursor++
+      hashes[idx] = sha256(await readFile(entries[idx][1]))
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(concurrency, entries.length) }, worker))
+  const files = {}
+  for (let i = 0; i < entries.length; i++) files[entries[i][0]] = hashes[i]
+  for (const required of ['index.html', 'blog/index.html', 'sitemap.xml', 'pagefind/pagefind.js']) {
+    if (!files[required]) throw new Error(`Incomplete export: ${required}`)
+  }
+  return files
+}
+export function assertAnalytics(root, measurementId, knownFiles) {
   if (!/^G-[A-Z0-9]+$/.test(measurementId ?? '')) throw new Error('Production requires NEXT_PUBLIC_GA_MEASUREMENT_ID (existing public GA4 setting)')
   const marker = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`
-  if (!Object.keys(inventory(join(root, 'out'))).some((file) => file.endsWith('.html') && readFileSync(join(root, 'out', file), 'utf8').includes(marker))) {
+  const htmlFiles = Object.keys(knownFiles ?? inventory(join(root, 'out'))).filter((file) => file.endsWith('.html'))
+  // Prioritize index.html so the check finishes in a single file read on valid exports.
+  htmlFiles.sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)))
+  if (!htmlFiles.some((file) => readFileSync(join(root, 'out', file), 'utf8').includes(marker))) {
     throw new Error('Export is missing the configured production GA4 loader')
   }
 }
@@ -57,12 +93,29 @@ export function stamp(root, commit, options) {
   writeFileSync(join(root, 'out/build-info.json'), JSON.stringify(info, null, 2) + '\n')
   return info
 }
+export async function stampAsync(root, commit, options) {
+  assertCommit(root, commit, options)
+  const files = await inventoryAsync(join(root, 'out'))
+  const info = { commit, artifactSha256: sha256(JSON.stringify(files)), builtAt: new Date().toISOString() }
+  mkdirSync(join(root, '.next'), { recursive: true })
+  writeFileSync(join(root, '.next/site-release.json'), JSON.stringify({ info, files }, null, 2) + '\n')
+  writeFileSync(join(root, 'out/build-info.json'), JSON.stringify(info, null, 2) + '\n')
+  return info
+}
 export function verifyArtifact(root, commit) {
   assertCommit(root, commit)
   const manifest = JSON.parse(readFileSync(join(root, '.next/site-release.json'), 'utf8'))
   const info = JSON.parse(readFileSync(join(root, 'out/build-info.json'), 'utf8'))
   if (info.commit !== commit || JSON.stringify(info) !== JSON.stringify(manifest.info)) throw new Error('Build receipt does not match selected commit')
   if (sha256(JSON.stringify(inventory(join(root, 'out')))) !== info.artifactSha256) throw new Error('Export changed after validation')
+  return manifest
+}
+export async function verifyArtifactAsync(root, commit) {
+  assertCommit(root, commit)
+  const manifest = JSON.parse(readFileSync(join(root, '.next/site-release.json'), 'utf8'))
+  const info = JSON.parse(readFileSync(join(root, 'out/build-info.json'), 'utf8'))
+  if (info.commit !== commit || JSON.stringify(info) !== JSON.stringify(manifest.info)) throw new Error('Build receipt does not match selected commit')
+  if (sha256(JSON.stringify(await inventoryAsync(join(root, 'out')))) !== info.artifactSha256) throw new Error('Export changed after validation')
   return manifest
 }
 export function sitemapPaths(xml) {
@@ -182,7 +235,7 @@ export async function verifyLive(
   fetcher = fetch,
   { attempts = 1, delayMs = 0, sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), onRetry } = {},
 ) {
-  const { info, files } = verifyArtifact(root, commit)
+  const { info, files } = await verifyArtifactAsync(root, commit)
   const { htmlFile, paths } = articleFiles(root, files, articlePath)
   const maxAttempts = Math.max(1, attempts)
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
@@ -196,10 +249,15 @@ export async function verifyLive(
       }
       throw new Error(message)
     }
+    const fetched = await Promise.all(
+      paths.map(async (path) => ({
+        path,
+        data: await readPublic(`${base}${path}?release-check=${Date.now()}`, fetcher),
+      })),
+    )
     let mismatch = ''
-    for (const path of paths) {
+    for (const { path, data } of fetched) {
       const file = path === articlePath ? htmlFile : path.slice(1)
-      const data = await readPublic(`${base}${path}?release-check=${Date.now()}`, fetcher)
       const matches = file.endsWith('.html')
         ? normalizeEdgeHtml(data.toString()) === normalizeEdgeHtml(readFileSync(join(root, 'out', file), 'utf8'))
         : sha256(data) === files[file]
@@ -220,14 +278,69 @@ export async function verifyLive(
   }
 }
 
+export async function preparePublish(
+  root,
+  base,
+  commit,
+  {
+    articlePath = '',
+    baseSha = '',
+    measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? '',
+    rollbackOverride = process.env.ALLOW_PROD_ROLLBACK ?? '',
+    fetcher = fetch,
+    checkRemoteMaster = true,
+  } = {},
+) {
+  const manifest = await verifyArtifactAsync(root, commit)
+  assertAnalytics(root, measurementId, manifest.files)
+  let resolvedBase = baseSha
+  if (!resolvedBase || resolvedBase === '0'.repeat(40)) {
+    const parent = spawnSync('git', ['rev-parse', `${commit}~1`], { cwd: root, encoding: 'utf8' })
+    resolvedBase = parent.status === 0 ? parent.stdout.trim() : ''
+  }
+  const resolvedArticle = articlePath || pickArticlePath(root, manifest.files, { expected: commit, base: resolvedBase })
+  const article = articleFiles(root, manifest.files, resolvedArticle)
+  const [routes, liveCommit, remoteMaster] = await Promise.all([
+    preflight(root, base, fetcher),
+    readLiveCommit(base, fetcher),
+    checkRemoteMaster
+      ? execFileAsync('git', ['ls-remote', 'origin', 'refs/heads/master'], { cwd: root, encoding: 'utf8' })
+          .then(({ stdout }) => stdout.split(/\s+/)[0]?.trim() ?? '')
+      : Promise.resolve(commit),
+  ])
+  const forward = assertForward(root, liveCommit, commit, rollbackOverride)
+  if (checkRemoteMaster && remoteMaster !== commit) {
+    throw new Error(`Selected commit is no longer remote master (remote=${remoteMaster.slice(0, 12)}, expected=${commit.slice(0, 12)}); review the new commit`)
+  }
+  return {
+    commit,
+    artifactSha256: manifest.info.artifactSha256,
+    articlePath: resolvedArticle,
+    article,
+    routes,
+    forward,
+  }
+}
+
 // Production may only move forward along master: a release must contain the
 // commit production already serves. Publishing anything else silently drops
 // work that is live (docs/postmortem/0010). ALLOW_PROD_ROLLBACK must name the
 // live commit exactly, so a deliberate rollback is a typed decision, not a default.
 export function isAncestor(root, ancestor, descendant) {
-  const result = spawnSync('git', ['merge-base', '--is-ancestor', ancestor, descendant], { cwd: root })
+  let result = spawnSync('git', ['merge-base', '--is-ancestor', ancestor, descendant], { cwd: root })
   if (result.status === 0) return true
   if (result.status === 1) return false
+  // Shallow checkouts (e.g. fetch-depth: 20) may not yet hold an older live commit;
+  // unshallow once before failing closed.
+  const isShallow = spawnSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: root, encoding: 'utf8' })
+  if (isShallow.status === 0 && isShallow.stdout.trim() === 'true') {
+    const fetched = spawnSync('git', ['fetch', '--no-tags', '--unshallow', 'origin'], { cwd: root })
+    if (fetched.status === 0) {
+      result = spawnSync('git', ['merge-base', '--is-ancestor', ancestor, descendant], { cwd: root })
+      if (result.status === 0) return true
+      if (result.status === 1) return false
+    }
+  }
   throw new Error(`Commit ${ancestor} is not in this checkout's history; fetch master (full depth) and retry`)
 }
 export async function readLiveCommit(base, fetcher = fetch) {
@@ -262,21 +375,27 @@ export async function drift(root, base, fetcher = fetch, now = Date.now()) {
 }
 
 async function main() {
-  const [command, expected, articlePath] = process.argv.slice(2), root = process.cwd()
+  const [command, expected, articlePath, baseSha] = process.argv.slice(2), root = process.cwd()
   const base = 'https://benebsworth.com'
   let result
   if (command === 'assert-clean') { assertCommit(root, expected); result = { commit: expected, clean: true } }
   else if (command === 'assert-analytics') { assertAnalytics(root, process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID); result = { analytics: 'present' } }
-  else if (command === 'stamp') result = stamp(root, expected)
-  else if (command === 'stamp-local') result = stamp(root, expected, { allowLocalEnv: true })
+  else if (command === 'stamp') result = await stampAsync(root, expected)
+  else if (command === 'stamp-local') result = await stampAsync(root, expected, { allowLocalEnv: true })
   else if (command === 'assert-forward') result = assertForward(root, await readLiveCommit(base), expected, process.env.ALLOW_PROD_ROLLBACK ?? '')
   else if (command === 'drift') { result = await drift(root, base); if (!result.ok) process.exitCode = 1 }
-  else if (command === 'verify-artifact') { result = verifyArtifact(root, expected).info }
-  else if (command === 'check-article') { result = articleFiles(root, verifyArtifact(root, expected).files, articlePath) }
+  else if (command === 'verify-artifact') { result = (await verifyArtifactAsync(root, expected)).info }
+  else if (command === 'check-article') { result = articleFiles(root, (await verifyArtifactAsync(root, expected)).files, articlePath) }
   else if (command === 'pick-article') {
-    const { files } = verifyArtifact(root, expected)
+    const { files } = await verifyArtifactAsync(root, expected)
     process.stdout.write(pickArticlePath(root, files, { expected, base: articlePath ?? '' }) + '\n')
     return
+  }
+  else if (command === 'prepare-publish') {
+    result = await preparePublish(root, base, expected, {
+      articlePath: articlePath || '',
+      baseSha: baseSha || process.env.PROSE_BASE || '',
+    })
   }
   else if (command === 'preflight') result = await preflight(root, base)
   else if (command === 'verify-live') {
@@ -288,7 +407,7 @@ async function main() {
       },
     })
   }
-  else throw new Error('Usage: site-release.mjs assert-clean|stamp|stamp-local|verify-artifact|assert-forward <sha> | pick-article <sha> [base] | preflight | drift | verify-live <sha> /blog/<slug>/')
+  else throw new Error('Usage: site-release.mjs assert-clean|stamp|stamp-local|verify-artifact|assert-forward <sha> | pick-article <sha> [base] | prepare-publish <sha> [articlePath] [base] | preflight | drift | verify-live <sha> /blog/<slug>/')
   process.stdout.write(JSON.stringify(result, null, 2) + '\n')
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

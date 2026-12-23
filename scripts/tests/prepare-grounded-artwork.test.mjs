@@ -1,4 +1,4 @@
-import test from 'node:test'
+import { describe, test } from 'node:test'
 import { localTimeout } from './local-timeout.mjs'
 import { spawnSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { brotliCompressSync } from 'node:zlib'
 import { ROOT, THEMES, sha256, checkCatalogue } from '../import-grounded-artwork.mjs'
-import { CHUNK_BYTES, MAX_PART_TEXT_BYTES, MAX_CATALOGUE_BYTES, encodeArtwork, decodeArtwork, prepareGroundedAssets } from '../prepare-grounded-artwork.mjs'
+import { CHUNK_BYTES, MAX_PART_TEXT_BYTES, MAX_CATALOGUE_BYTES, encodeArtwork, encodeArtworkAsync, decodeArtwork, prepareGroundedAssets } from '../prepare-grounded-artwork.mjs'
 
 const catalogue = JSON.parse(await readFile(resolve(ROOT, 'lib/grounded-artwork/catalogue.json')))
 const manifest = JSON.parse(await readFile(resolve(ROOT, 'assets/grounded/manifest.json')))
@@ -25,24 +25,30 @@ async function fixture(t, outputs = true) {
 }
 const writeManifest = (root, data) => writeFile(join(root, 'assets/grounded/manifest.json'), JSON.stringify(data))
 
+describe('grounded artwork packaging', { concurrency: 4 }, () => {
 test('all original SVG bytes round-trip and packaging is deterministic with the installed runtime', async () => {
  let originalBytes = 0, compressedBytes = 0, encodedBytes = 0, parts = 0
- for (let index = 0; index < catalogue.length; index++) {
-  const art = catalogue[index], entry = manifest.artworks[index]
-  const originals = await Promise.all(THEMES.map(theme => readFile(assetPath(ROOT, art.variants[theme]))))
-  const first = encodeArtwork(art, originals), second = encodeArtwork(art, originals)
-  assert.deepEqual(first, second)
-  // Do not require a future Brotli version to reproduce the same compressed bits:
-  // the committed stream hash pins transport, original hashes pin artwork identity.
-  const committed = []
-  for (const part of entry.parts) {
-   const text = await readFile(partPath(ROOT, part)); assert(text.length <= MAX_PART_TEXT_BYTES)
-   encodedBytes += text.length; committed.push(Buffer.from(text.toString().trim(), 'base64')); parts++
+ let cursor = 0
+ const worker = async () => {
+  while (cursor < catalogue.length) {
+   const index = cursor++
+   const art = catalogue[index], entry = manifest.artworks[index]
+   const originals = await Promise.all(THEMES.map(theme => readFile(assetPath(ROOT, art.variants[theme]))))
+   const [first, second] = await Promise.all([encodeArtworkAsync(art, originals), encodeArtworkAsync(art, originals)])
+   assert.deepEqual(first, second)
+   // Do not require a future Brotli version to reproduce the same compressed bits:
+   // the committed stream hash pins transport, original hashes pin artwork identity.
+   const committed = []
+   for (const part of entry.parts) {
+    const text = await readFile(partPath(ROOT, part)); assert(text.length <= MAX_PART_TEXT_BYTES)
+    encodedBytes += text.length; committed.push(Buffer.from(text.toString().trim(), 'base64')); parts++
+   }
+   const decoded = decodeArtwork(entry, art, committed)
+   decoded.forEach((bytes, theme) => assert(bytes.equals(originals[theme])))
+   originalBytes += entry.rawBytes; compressedBytes += entry.compressedBytes
   }
-  const decoded = decodeArtwork(entry, art, committed)
-  decoded.forEach((bytes, theme) => assert(bytes.equals(originals[theme])))
-  originalBytes += entry.rawBytes; compressedBytes += entry.compressedBytes
  }
+ await Promise.all(Array.from({ length: 8 }, worker))
  assert.deepEqual({ originalBytes, compressedBytes, encodedBytes, parts }, { originalBytes: 14181219, compressedBytes: 1114462, encodedBytes: 1486339, parts: 171 })
 })
 
@@ -233,4 +239,5 @@ test('reviewed catalogue rejects undersized and same-size mutated metadata befor
   await assert.rejects(prepareGroundedAssets({ root }), difference === -1 ? /Catalogue length mutation/ : /Catalogue metadata mutation/)
   await assert.rejects(lstat(join(root, 'public')), { code: 'ENOENT' })
  }
+})
 })

@@ -8,10 +8,15 @@
  * - Uses source mtime + size comparison so repeat builds are near-instant.
  * - Cleans up stale thumbnails for unpublished or removed posts.
  */
+import { createHash, randomUUID } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
 import sharp from 'sharp'
+
+const CACHE_ROOT = process.env.BUILD_MEDIA_CACHE_DIR || ''
+const THUMB_CACHE_DIR = CACHE_ROOT ? path.join(CACHE_ROOT, 'thumbs-v1') : ''
+const THUMB_EFFORT = 4
 
 const ROOT = process.cwd()
 const BLOG_DIR = path.join(ROOT, 'content/blog')
@@ -112,20 +117,60 @@ async function main() {
   }
 
   let generated = 0
-  const CONCURRENCY = 8
-  for (let i = 0; i < jobs.length; i += CONCURRENCY) {
-    await Promise.all(
-      jobs.slice(i, i + CONCURRENCY).map(async (job) => {
-        await sharp(job.srcPath)
-          .resize(job.width, job.height, { fit: 'cover', position: 'centre' })
-          .webp({ quality: job.quality, effort: 6 })
-          .toFile(job.destPath)
-        generated++
-      }),
-    )
+  let cacheHits = 0
+  const CONCURRENCY = 16
+  let cursor = 0
+  const worker = async () => {
+    while (cursor < jobs.length) {
+      const job = jobs[cursor++]
+      const srcBytes = fs.readFileSync(job.srcPath)
+      let cachePath = ''
+      if (THUMB_CACHE_DIR) {
+        const key = createHash('sha256')
+          .update(`v1:${job.width}x${job.height}:q${job.quality}:e${THUMB_EFFORT}\0`)
+          .update(srcBytes)
+          .digest('hex')
+        cachePath = path.join(THUMB_CACHE_DIR, `${key}.webp`)
+        try {
+          if (fs.existsSync(cachePath)) {
+            const cached = fs.readFileSync(cachePath)
+            if (cached.length > 12) {
+              fs.writeFileSync(job.destPath, cached)
+              generated++
+              cacheHits++
+              continue
+            }
+          }
+        } catch {
+          // Fall through to fresh encode.
+        }
+      }
+      const outBytes = await sharp(srcBytes)
+        .resize(job.width, job.height, { fit: 'cover', position: 'centre' })
+        .webp({ quality: job.quality, effort: THUMB_EFFORT })
+        .toBuffer()
+      fs.writeFileSync(job.destPath, outBytes)
+      if (cachePath) {
+        try {
+          fs.mkdirSync(THUMB_CACHE_DIR, { recursive: true })
+          const tmp = `${cachePath}.${process.pid}.${randomUUID().slice(0, 8)}.tmp`
+          fs.writeFileSync(tmp, outBytes)
+          try {
+            fs.renameSync(tmp, cachePath)
+          } catch {
+            fs.rmSync(tmp, { force: true })
+          }
+        } catch {
+          // Best-effort cache write.
+        }
+      }
+      generated++
+    }
   }
+  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, jobs.length) }, worker))
 
-  console.log(`gen-blog-thumbs: ${expectedFiles.size} blog + ${expectedLabFiles.size} lab tracked (${generated} generated, ${removed} removed)`)
+  const cacheNote = THUMB_CACHE_DIR && generated > 0 ? `, ${cacheHits} cached` : ''
+  console.log(`gen-blog-thumbs: ${expectedFiles.size} blog + ${expectedLabFiles.size} lab tracked (${generated} generated${cacheNote}, ${removed} removed)`)
 }
 
 main().catch((err) => {

@@ -69,7 +69,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 0
+          fetch-depth: 2
+          fetch-tags: false
           persist-credentials: false
       - name: Resolve and check the reviewed diff baseline
         run: |
@@ -79,12 +80,21 @@ jobs:
             echo "PROSE_BASE=${base}" >> "$GITHUB_ENV"
           fi
           [[ "$base" =~ ^[0-9a-f]{40}$ && "$base" != "$EXPECTED_SHA" ]]
-          git merge-base --is-ancestor "$base" "$EXPECTED_SHA"
+          if ! git merge-base --is-ancestor "$base" "$EXPECTED_SHA" 2>/dev/null; then
+            git fetch --no-tags --unshallow origin
+            git merge-base --is-ancestor "$base" "$EXPECTED_SHA"
+          fi
       - uses: ./.github/actions/setup-node-safe
-      - uses: go-task/setup-task@v1
+      - uses: ./.github/actions/setup-task-safe
+      - name: Cache node_modules
+        id: nm-cache
+        uses: actions/cache@v4
         with:
-          version: '3.x'
-      - run: npm ci --no-audit --no-fund
+          path: node_modules
+          key: node-modules-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.nvmrc', 'package-lock.json') }}
+      - uses: ./.github/actions/setup-deps-safe
+        with:
+          cache-hit: ${{ steps.nm-cache.outputs.cache-hit }}
       - name: Cache verified grounded artwork
         uses: actions/cache@v4
         with:
@@ -93,12 +103,29 @@ jobs:
             public/artwork/grounded-discovery
           key: grounded-${{ runner.os }}-${{ hashFiles('assets/grounded/**', 'scripts/prepare-grounded-artwork.mjs', 'scripts/prepare-grounded-discovery.mts') }}
       - name: Build and stamp static export
-        env:
-          NEXT_BUILD_CPUS: '2'
-          RAYON_NUM_THREADS: '2'
-          UV_THREADPOOL_SIZE: '2'
-          NODE_OPTIONS: '--max-old-space-size=4096'
-        run: task remote:build
+        run: |
+          set -euo pipefail
+          # Bound native worker thread pools (Tokio, Rayon, libuv, libvips) so
+          # concurrent Next.js export workers stay well within container pids.max
+          # and 12 GB memory limits while saturating static page generation.
+          export NEXT_BUILD_CPUS=3
+          export NEXT_STATIC_GEN_CONCURRENCY=12
+          export RAYON_NUM_THREADS=2
+          export UV_THREADPOOL_SIZE=4
+          export TOKIO_WORKER_THREADS=2
+          export VIPS_CONCURRENCY=2
+          export NODE_OPTIONS='--max-old-space-size=4096'
+          tool_cache="${RUNNER_TOOL_CACHE:-/opt/hostedtoolcache}"
+          media_cache="${tool_cache}/benebsworth-media-v1"
+          if [ -d "$media_cache" ] || { [ -d "$tool_cache" ] && [ -w "$tool_cache" ]; }; then
+            export BUILD_MEDIA_CACHE_DIR="$media_cache"
+            cached_count=0
+            if [ -d "$media_cache" ]; then
+              cached_count="$(find "$media_cache" -type f 2>/dev/null | wc -l | tr -d ' ')"
+            fi
+            echo "Media cache enabled at $media_cache (${cached_count} existing entries)"
+          fi
+          task remote:build
       - name: Confirm the export carries its public client config
         run: |
           # Client components read these at build time; an unset value builds
@@ -107,11 +134,23 @@ jobs:
             grep -rqF -- "$value" out/_next/static || { echo "::error::a NEXT_PUBLIC value is missing from the built JS"; exit 1; }
           done
           grep -rqF --include='*.html' -- "$NEXT_PUBLIC_GA_MEASUREMENT_ID" out || grep -rqF -- "$NEXT_PUBLIC_GA_MEASUREMENT_ID" out/_next/static
-      - name: Pack and upload stamped export parts for browser shards and publish
-        uses: ./.github/actions/upload-site-export
+      - name: Pack stamped export parts in parallel
+        run: |
+          rm -rf .next/site-export-stage
+          node scripts/site-export-archive.mjs pack .next/site-export-stage --rehydrate-grounded
+      - name: Upload stamped export parts for cross-rig jobs
+        run: |
+          node scripts/ci/upload-site-export.mjs \
+            --skip-pack \
+            --staging-dir .next/site-export-stage \
+            --run-id "${{ github.run_id }}" \
+            --retention-days 1 \
+            --concurrency 6
+      - name: Publish staged export via rig-local actions/cache
+        uses: actions/cache@v4
         with:
-          run-id: ${{ github.run_id }}
-          retention-days: '1'
+          path: .next/site-export-stage
+          key: site-export-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
   lint:
     if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
@@ -121,7 +160,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 0
+          fetch-depth: 2
+          fetch-tags: false
           persist-credentials: false
       - name: Resolve and check the reviewed diff baseline
         run: |
@@ -131,35 +171,56 @@ jobs:
             echo "PROSE_BASE=${base}" >> "$GITHUB_ENV"
           fi
           [[ "$base" =~ ^[0-9a-f]{40}$ && "$base" != "$EXPECTED_SHA" ]]
-          git merge-base --is-ancestor "$base" "$EXPECTED_SHA"
+          if ! git merge-base --is-ancestor "$base" "$EXPECTED_SHA" 2>/dev/null; then
+            git fetch --no-tags --unshallow origin
+            git merge-base --is-ancestor "$base" "$EXPECTED_SHA"
+          fi
       - uses: ./.github/actions/setup-node-safe
-      - uses: go-task/setup-task@v1
+      - uses: ./.github/actions/setup-task-safe
+      - name: Cache node_modules
+        id: nm-cache
+        uses: actions/cache@v4
         with:
-          version: '3.x'
-      - run: npm ci --no-audit --no-fund
-      - name: Hike photo annotator tests
-        run: task test:annotate
-      - run: task remote:lint
+          path: node_modules
+          key: node-modules-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.nvmrc', 'package-lock.json') }}
+      - uses: ./.github/actions/setup-deps-safe
+        with:
+          cache-hit: ${{ steps.nm-cache.outputs.cache-hit }}
+      - name: Run static checks and annotator tests in parallel
+        run: |
+          set -euo pipefail
+          task test:annotate & p1=$!
+          task remote:lint & p2=$!
+          rc=0
+          wait "$p1" || rc=1
+          wait "$p2" || rc=1
+          exit "$rc"
 
   unit:
     if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: [self-hosted, cuttlefish, linux]
-    timeout-minutes: 20
+    timeout-minutes: 15
     strategy:
       fail-fast: true
       matrix:
-        shard: [1, 2]
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
           fetch-depth: 1
+          fetch-tags: false
           persist-credentials: false
       - uses: ./.github/actions/setup-node-safe
-      - uses: go-task/setup-task@v1
+      - name: Cache node_modules
+        id: nm-cache
+        uses: actions/cache@v4
         with:
-          version: '3.x'
-      - run: npm ci --no-audit --no-fund
+          path: node_modules
+          key: node-modules-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.nvmrc', 'package-lock.json') }}
+      - uses: ./.github/actions/setup-deps-safe
+        with:
+          cache-hit: ${{ steps.nm-cache.outputs.cache-hit }}
       - name: Cache verified grounded artwork
         uses: actions/cache@v4
         with:
@@ -167,40 +228,52 @@ jobs:
             public/artwork/grounded
             public/artwork/grounded-discovery
           key: grounded-${{ runner.os }}-${{ hashFiles('assets/grounded/**', 'scripts/prepare-grounded-artwork.mjs', 'scripts/prepare-grounded-discovery.mts') }}
-      - run: task remote:unit -- --shard=${{ matrix.shard }}/2
+      - name: Run unit shard (${{ matrix.shard }}/4)
+        run: |
+          node scripts/site-release.mjs assert-clean "$EXPECTED_SHA"
+          node scripts/prepare-grounded-artwork.mjs
+          node --import tsx scripts/prepare-grounded-discovery.mts
+          node_modules/.bin/vitest run --maxWorkers=2 --testTimeout=15000 --shard=${{ matrix.shard }}/4
 
   e2e:
     if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: [build]
     runs-on: [self-hosted, cuttlefish, linux]
-    # Decoupled site E2E: runs all site specs plus the lightweight Schol host
-    # smoke contract (e2e/schol-smoke.spec.ts) across 4 fast 2w shards. Full
-    # 109-test Schol WebGL regression runs in skunkworq/schol and the dedicated
-    # path-filtered schol-checks.yml workflow when Schol assets/viewer change.
-    timeout-minutes: 25
+    # Balanced 8-shard site E2E: splits spatial-science.spec.ts (Three.js labs +
+    # 8-chunk mobile sweeps) across 4 shards x 4w and the remaining 39 site specs
+    # (including e2e/schol-smoke.spec.ts and pattern-atlas.spec.ts) across 4 shards x 4w.
+    # Full 109-test Schol WebGL regression runs in skunkworq/schol and schol-checks.yml.
+    timeout-minutes: 20
     strategy:
       fail-fast: true
       matrix:
         include:
-          - { group: site, shard: 1, total: 4, workers: 2 }
-          - { group: site, shard: 2, total: 4, workers: 2 }
-          - { group: site, shard: 3, total: 4, workers: 2 }
-          - { group: site, shard: 4, total: 4, workers: 2 }
+          - { group: spatial, shard: 1, total: 4, workers: 4 }
+          - { group: spatial, shard: 2, total: 4, workers: 4 }
+          - { group: spatial, shard: 3, total: 4, workers: 4 }
+          - { group: spatial, shard: 4, total: 4, workers: 4 }
+          - { group: site-core, shard: 1, total: 4, workers: 4 }
+          - { group: site-core, shard: 2, total: 4, workers: 4 }
+          - { group: site-core, shard: 3, total: 4, workers: 4 }
+          - { group: site-core, shard: 4, total: 4, workers: 4 }
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
           fetch-depth: 1
+          fetch-tags: false
           persist-credentials: false
       - uses: ./.github/actions/setup-node-safe
-      - uses: go-task/setup-task@v1
+      - name: Cache node_modules
+        id: nm-cache
+        uses: actions/cache@v4
         with:
-          version: '3.x'
-      - run: |
-          npm ci --no-audit --no-fund
-          if [ -d "${HOME}/.npm" ] && [ "${NPM_CONFIG_CACHE:-}" != "${HOME}/.npm" ]; then
-            rm -rf "${HOME}/.npm"
-          fi
+          path: node_modules
+          key: node-modules-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.nvmrc', 'package-lock.json') }}
+      - uses: ./.github/actions/setup-deps-safe
+        with:
+          cache-hit: ${{ steps.nm-cache.outputs.cache-hit }}
+          clean-npm-cache: 'true'
       - name: Check pre-installed Playwright Chromium
         id: pw-present
         run: |
@@ -242,17 +315,26 @@ jobs:
       - name: Ensure verified grounded artwork
         run: |
           if [ ! -d public/artwork/grounded ] || [ ! -d public/artwork/grounded-discovery ]; then
-            task build:gen:grounded
+            node scripts/prepare-grounded-artwork.mjs
+            node --import tsx scripts/prepare-grounded-discovery.mts
           fi
-      - name: Download and unpack stamped export
+      - name: Restore staged export via actions/cache
+        id: export-cache
+        uses: actions/cache@v4
+        with:
+          path: .next/site-export-stage
+          key: site-export-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Unpack stamped export
         uses: ./.github/actions/download-site-export
         with:
           run-id: ${{ github.run_id }}
-          mode: batched
+          cache-hit: ${{ steps.export-cache.outputs.cache-hit }}
+          mode: parallel
+          jitter: 'true'
       - name: Verify stamped export
         run: node scripts/site-release.mjs verify-artifact "$EXPECTED_SHA"
       - name: Run Playwright shard (${{ matrix.group }} ${{ matrix.shard }}/${{ matrix.total }}, ${{ matrix.workers }}w)
-        run: task remote:e2e -- ${{ matrix.group }} ${{ matrix.shard }} ${{ matrix.total }} ${{ matrix.workers }}
+        run: node scripts/e2e-shard.mjs ${{ matrix.group }} ${{ matrix.shard }} ${{ matrix.total }} ${{ matrix.workers }}
 
   publish:
     if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
@@ -266,13 +348,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 0
+          fetch-depth: 5
+          fetch-tags: false
           persist-credentials: false
       - uses: ./.github/actions/setup-node-safe
-      - uses: go-task/setup-task@v1
-        with:
-          version: '3.x'
-      - run: npm ci --no-audit --no-fund
+      - uses: ./.github/actions/setup-wrangler-safe
       - name: Cache verified grounded artwork
         uses: actions/cache@v4
         with:
@@ -280,18 +360,27 @@ jobs:
             public/artwork/grounded
             public/artwork/grounded-discovery
           key: grounded-${{ runner.os }}-${{ hashFiles('assets/grounded/**', 'scripts/prepare-grounded-artwork.mjs', 'scripts/prepare-grounded-discovery.mts') }}
-      - name: Ensure verified grounded artwork
+      - name: Ensure verified grounded artwork on cold cache
         run: |
           if [ ! -d public/artwork/grounded ] || [ ! -d public/artwork/grounded-discovery ]; then
-            task build:gen:grounded
+            npm ci --prefer-offline --no-audit --no-fund
+            node scripts/prepare-grounded-artwork.mjs
+            node --import tsx scripts/prepare-grounded-discovery.mts
           fi
-      - name: Download and unpack validated export
+      - name: Restore staged export via actions/cache
+        id: export-cache
+        uses: actions/cache@v4
+        with:
+          path: .next/site-export-stage
+          key: site-export-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Unpack validated export
         uses: ./.github/actions/download-site-export
         with:
           run-id: ${{ github.run_id }}
+          cache-hit: ${{ steps.export-cache.outputs.cache-hit }}
           mode: parallel
       - name: Publish the checked export and verify production bytes
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: task remote:publish
+        run: bash scripts/publish-checked-site.sh

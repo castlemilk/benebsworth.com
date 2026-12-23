@@ -1,3 +1,6 @@
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ogFonts } from './og-fonts'
 import { renderOgCard, renderBlogOgCard } from './og'
@@ -47,4 +50,24 @@ describe('local OpenGraph fonts', () => {
     }
     expect(networkFetch).not.toHaveBeenCalled()
   }, 60_000)
+
+  it('round-trips OG cards cleanly through BUILD_MEDIA_CACHE_DIR', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'og-cache-test-'))
+    const prev = process.env.BUILD_MEDIA_CACHE_DIR
+    process.env.BUILD_MEDIA_CACHE_DIR = dir
+    try {
+      const first = new Uint8Array(
+        await renderOgCard({ eyebrow: 'Cache test', title: 'Deterministic OG', footer: 'benebsworth.com' }).arrayBuffer(),
+      )
+      const second = new Uint8Array(
+        await renderOgCard({ eyebrow: 'Cache test', title: 'Deterministic OG', footer: 'benebsworth.com' }).arrayBuffer(),
+      )
+      expect([...first.slice(0, 8)]).toEqual([137, 80, 78, 71, 13, 10, 26, 10])
+      expect(second).toEqual(first)
+    } finally {
+      if (prev === undefined) delete process.env.BUILD_MEDIA_CACHE_DIR
+      else process.env.BUILD_MEDIA_CACHE_DIR = prev
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
 })

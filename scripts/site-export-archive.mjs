@@ -13,7 +13,7 @@
 // Downstream jobs always verify every restored byte with
 // `site-release.mjs verify-artifact`.
 import { createHash } from 'node:crypto'
-import { execFileSync, spawnSync } from 'node:child_process'
+import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import {
   appendFileSync,
   copyFileSync,
@@ -183,6 +183,157 @@ export function packSiteExport(root, destDir, { rehydrateGrounded = false } = {}
   }
 }
 
+async function tarZstdPackAsync(root, fileList, archivePath) {
+  const listPath = `${archivePath}.files`
+  writeFileSync(listPath, fileList.join('\n') + (fileList.length ? '\n' : ''))
+  try {
+    const tarArgs = fileList.length > 0 ? ['-cf', '-', '-T', listPath] : ['-cf', '-', '-T', '/dev/null']
+    await new Promise((resolvePromise, reject) => {
+      const tar = spawn('tar', tarArgs, { cwd: root, stdio: ['ignore', 'pipe', 'inherit'] })
+      const zstd = spawn('zstd', ['-1', '-q', '-f', '-o', archivePath], {
+        cwd: root,
+        stdio: ['pipe', 'inherit', 'inherit'],
+      })
+      tar.stdout.pipe(zstd.stdin)
+      let settled = false
+      const fail = (err) => {
+        if (settled) return
+        settled = true
+        tar.kill()
+        zstd.kill()
+        reject(err)
+      }
+      let tarDone = false
+      let zstdDone = false
+      const maybeResolve = () => {
+        if (!settled && tarDone && zstdDone) {
+          settled = true
+          resolvePromise()
+        }
+      }
+      tar.on('error', fail)
+      zstd.on('error', fail)
+      tar.on('exit', (code, signal) => {
+        if (code !== 0) fail(new Error(`tar failed for ${archivePath} (code=${code}, signal=${signal})`))
+        else { tarDone = true; maybeResolve() }
+      })
+      zstd.on('exit', (code, signal) => {
+        if (code !== 0) fail(new Error(`zstd failed for ${archivePath} (code=${code}, signal=${signal})`))
+        else { zstdDone = true; maybeResolve() }
+      })
+    })
+  } finally {
+    rmSync(listPath, { force: true })
+  }
+}
+
+export async function packSiteExportAsync(root, destDir, { rehydrateGrounded = false, concurrency = 8 } = {}) {
+  const manifestPath = join(root, '.next/site-release.json')
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
+  const candidates = rehydratablePublicPaths(root, { rehydrateGrounded })
+  const { rehydrate, packed } = classifyExportFiles(root, manifest.files, candidates)
+
+  mkdirSync(destDir, { recursive: true })
+  writeFileSync(join(root, REHYDRATE_FILE), JSON.stringify({ rehydrate }, null, 2) + '\n')
+
+  try {
+    const splits = splitBalancedWeighted(packed, PART_NAMES.length)
+    splits[0] = [...splits[0], 'out/build-info.json', '.next/site-release.json', REHYDRATE_FILE]
+    let cursor = 0
+    const worker = async () => {
+      while (cursor < PART_NAMES.length) {
+        const i = cursor++
+        await tarZstdPackAsync(root, splits[i], join(destDir, `${PART_NAMES[i]}.tar.zst`))
+      }
+    }
+    await Promise.all(Array.from({ length: Math.min(concurrency, PART_NAMES.length) }, worker))
+  } finally {
+    rmSync(join(root, REHYDRATE_FILE), { force: true })
+  }
+
+  const sizes = {}
+  for (const part of PART_NAMES) {
+    sizes[`${part}.tar.zst`] = statSync(join(destDir, `${part}.tar.zst`)).size
+  }
+  return {
+    rehydratedFromPublic: rehydrate.length,
+    packedFiles: packed.length,
+    sizes,
+  }
+}
+
+async function tarZstdUnpackStream(root, archivePath) {
+  await new Promise((resolvePromise, reject) => {
+    const zstd = spawn('zstd', ['-dcq', archivePath], { cwd: root, stdio: ['ignore', 'pipe', 'inherit'] })
+    const tar = spawn('tar', ['-xf', '-'], { cwd: root, stdio: ['pipe', 'inherit', 'inherit'] })
+    zstd.stdout.pipe(tar.stdin)
+    let settled = false
+    const fail = (err) => {
+      if (settled) return
+      settled = true
+      zstd.kill()
+      tar.kill()
+      reject(err)
+    }
+    let zstdDone = false
+    let tarDone = false
+    const maybeResolve = () => {
+      if (!settled && zstdDone && tarDone) {
+        settled = true
+        resolvePromise()
+      }
+    }
+    zstd.on('error', fail)
+    tar.on('error', fail)
+    zstd.on('exit', (code, signal) => {
+      if (code !== 0) fail(new Error(`zstd -dcq failed for ${archivePath} (code=${code}, signal=${signal})`))
+      else { zstdDone = true; maybeResolve() }
+    })
+    tar.on('exit', (code, signal) => {
+      if (code !== 0) fail(new Error(`tar -xf failed for ${archivePath} (code=${code}, signal=${signal})`))
+      else { tarDone = true; maybeResolve() }
+    })
+  })
+}
+
+export async function unpackSiteExportAsync(root, srcDir, { deleteArchives = false } = {}) {
+  const archivePaths = []
+  for (const part of PART_NAMES) {
+    const archivePath = join(srcDir, `${part}.tar.zst`)
+    if (!existsSync(archivePath)) throw new Error(`Missing export archive part: ${archivePath}`)
+    archivePaths.push(archivePath)
+  }
+  // Stream each part directly from zstd into tar with zero temporary .tar disk
+  // staging so tight container filesystems never hit ENOSPC, and optionally
+  // unlink each compressed part immediately after extraction.
+  for (const archivePath of archivePaths) {
+    await tarZstdUnpackStream(root, archivePath)
+    if (deleteArchives) rmSync(archivePath, { force: true })
+  }
+
+  const rehydratePath = join(root, REHYDRATE_FILE)
+  const { rehydrate } = JSON.parse(readFileSync(rehydratePath, 'utf8'))
+  const dirs = new Set()
+  for (const rel of rehydrate) {
+    const src = join(root, 'public', rel)
+    const dst = join(root, 'out', rel)
+    if (!existsSync(src)) throw new Error(`Missing public asset for rehydration: public/${rel}`)
+    const parent = dirname(dst)
+    if (!dirs.has(parent)) {
+      mkdirSync(parent, { recursive: true })
+      dirs.add(parent)
+    }
+    rmSync(dst, { force: true })
+    try {
+      linkSync(src, dst)
+    } catch {
+      copyFileSync(src, dst)
+    }
+  }
+  rmSync(rehydratePath, { force: true })
+  return { rehydrated: rehydrate.length }
+}
+
 export function unpackSiteExport(root, srcDir) {
   for (const part of PART_NAMES) {
     const archivePath = join(srcDir, `${part}.tar.zst`)
@@ -278,10 +429,11 @@ export function stageEvidenceParts(
   }
 }
 
-function main() {
+async function main() {
   const rawArgs = process.argv.slice(2)
   const rehydrateGrounded = rawArgs.includes('--rehydrate-grounded')
-  const [command, dir, destDir] = rawArgs.filter((arg) => arg !== '--rehydrate-grounded')
+  const deleteArchives = rawArgs.includes('--delete-archives')
+  const [command, dir, destDir] = rawArgs.filter((arg) => arg !== '--rehydrate-grounded' && arg !== '--delete-archives')
   const root = process.cwd()
   if (command === 'stage-evidence') {
     if (!dir || !destDir) {
@@ -300,15 +452,18 @@ function main() {
     return
   }
   if (!dir || (command !== 'pack' && command !== 'unpack')) {
-    throw new Error('Usage: site-export-archive.mjs <pack|unpack|stage-evidence> <directory> [dest-dir] [--rehydrate-grounded]')
+    throw new Error('Usage: site-export-archive.mjs <pack|unpack|stage-evidence> <directory> [dest-dir] [--rehydrate-grounded] [--delete-archives]')
   }
   const result =
     command === 'pack'
-      ? packSiteExport(root, resolve(dir), { rehydrateGrounded })
-      : unpackSiteExport(root, resolve(dir))
+      ? await packSiteExportAsync(root, resolve(dir), { rehydrateGrounded })
+      : await unpackSiteExportAsync(root, resolve(dir), { deleteArchives })
   process.stdout.write(JSON.stringify(result, null, 2) + '\n')
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main()
+  main().catch((error) => {
+    process.stderr.write(`${error.message}\n`)
+    process.exit(1)
+  })
 }

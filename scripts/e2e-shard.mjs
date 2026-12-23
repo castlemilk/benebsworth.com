@@ -10,6 +10,8 @@ import { basename, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 export const E2E_GROUPS = ['schol-core', 'schol-layers', 'schol-other', 'site']
+export const SITE_SUBGROUPS = ['spatial', 'site-core']
+export const ALL_SELECTABLE_GROUPS = [...E2E_GROUPS, ...SITE_SUBGROUPS]
 
 function escapeRegex(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -53,9 +55,22 @@ export function toExactPlaywrightFilters(specFiles) {
   return specFiles.map((spec) => `(?:^|/)${escapeRegex(basename(spec))}$`)
 }
 
+export function partitionSiteSubgroups(siteSpecs) {
+  const spatial = []
+  const siteCore = []
+  for (const spec of [...siteSpecs].sort()) {
+    if (basename(spec) === 'spatial-science.spec.ts') spatial.push(spec)
+    else siteCore.push(spec)
+  }
+  if (spatial.length === 0 || siteCore.length === 0) {
+    throw new Error('Site subgroup partition produced an empty group')
+  }
+  return { spatial, 'site-core': siteCore }
+}
+
 export function buildPlaywrightArgs({ group, shardIndex, shardTotal, specFiles, workers = 1, listOnly = false }) {
-  if (!E2E_GROUPS.includes(group)) {
-    throw new Error(`Unknown E2E group "${group}". Expected one of: ${E2E_GROUPS.join(', ')}`)
+  if (!ALL_SELECTABLE_GROUPS.includes(group)) {
+    throw new Error(`Unknown E2E group "${group}". Expected one of: ${ALL_SELECTABLE_GROUPS.join(', ')}`)
   }
   if (!Number.isInteger(shardIndex) || !Number.isInteger(shardTotal) || shardIndex < 1 || shardIndex > shardTotal) {
     throw new Error(`Invalid shard ${shardIndex}/${shardTotal}`)
@@ -64,7 +79,11 @@ export function buildPlaywrightArgs({ group, shardIndex, shardTotal, specFiles, 
     throw new Error(`Invalid workers "${workers}". Expected integer 1..8`)
   }
   const groups = partitionSpecs(specFiles)
-  const filters = toExactPlaywrightFilters(groups[group])
+  const selected =
+    group === 'spatial' || group === 'site-core'
+      ? partitionSiteSubgroups(groups.site)[group]
+      : groups[group]
+  const filters = toExactPlaywrightFilters(selected)
   return [
     'test',
     '--config',

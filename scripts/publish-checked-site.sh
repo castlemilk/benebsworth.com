@@ -6,22 +6,26 @@ cd "$(dirname "$0")/.."
 : "${CLOUDFLARE_ACCOUNT_ID:?set CLOUDFLARE_ACCOUNT_ID in the authorized release environment}"
 [[ "${PUBLISH_CONFIRMATION:-}" == 'publish-benebsworth.com' ]] || { echo 'Explicit production confirmation is required' >&2; exit 1; }
 [[ "${GITHUB_REF:-}" == 'refs/heads/master' && ( "${GITHUB_EVENT_NAME:-}" == 'push' || "${GITHUB_EVENT_NAME:-}" == 'workflow_dispatch' ) ]] || { echo 'Use the release workflow on master (push or workflow_dispatch)' >&2; exit 1; }
-node scripts/site-release.mjs verify-artifact "$EXPECTED_SHA"
-node scripts/site-release.mjs assert-analytics
-if [[ -z "${ARTICLE_PATH:-}" ]]; then
-  base="${PROSE_BASE:-}"
-  if [[ -z "$base" || "$base" == "0000000000000000000000000000000000000000" ]]; then
-    base="$(git rev-parse "${EXPECTED_SHA}~1" 2>/dev/null || true)"
+
+# Single-pass cryptographic verification, analytics check, route preservation
+# preflight, forward-only master check, and remote master tip check.
+prepare_json="$(node scripts/site-release.mjs prepare-publish "$EXPECTED_SHA" "${ARTICLE_PATH:-}" "${PROSE_BASE:-}")"
+printf '%s\n' "$prepare_json"
+ARTICLE_PATH="$(printf '%s' "$prepare_json" | node -e "const d = JSON.parse(require('node:fs').readFileSync(0, 'utf8')); process.stdout.write(d.articlePath)")"
+
+WRANGLER_BIN="${WRANGLER_BIN:-}"
+if [[ -z "$WRANGLER_BIN" ]]; then
+  if [[ -x node_modules/.bin/wrangler ]]; then
+    WRANGLER_BIN="node_modules/.bin/wrangler"
+  elif command -v wrangler >/dev/null 2>&1; then
+    WRANGLER_BIN="$(command -v wrangler)"
+  else
+    echo 'wrangler binary not found (run npm ci or setup-wrangler-safe)' >&2
+    exit 1
   fi
-  ARTICLE_PATH="$(node scripts/site-release.mjs pick-article "$EXPECTED_SHA" "$base")"
 fi
-node scripts/site-release.mjs check-article "$EXPECTED_SHA" "$ARTICLE_PATH"
-node scripts/site-release.mjs preflight
-# Forward-only: the release must contain what production serves now.
-node scripts/site-release.mjs assert-forward "$EXPECTED_SHA"
-remote_sha="$(git ls-remote origin refs/heads/master | cut -f1)"
-[[ "$remote_sha" == "$EXPECTED_SHA" ]] || { echo 'Selected commit is no longer remote master; review the new commit' >&2; exit 1; }
+
 # Existing Pages project and production branch; no infrastructure mutations.
 # Explicit SHA/clean metadata replaces the legacy script's commit-dirty=true.
-node_modules/.bin/wrangler pages deploy out --project-name=benebsworth --branch=master --commit-hash="$EXPECTED_SHA" --commit-dirty=false
+"$WRANGLER_BIN" pages deploy out --project-name=benebsworth --branch=master --commit-hash="$EXPECTED_SHA" --commit-dirty=false
 node scripts/site-release.mjs verify-live "$EXPECTED_SHA" "$ARTICLE_PATH"

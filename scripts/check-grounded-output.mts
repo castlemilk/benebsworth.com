@@ -18,12 +18,12 @@ export async function checkGroundedOutput(site = 'out') {
   const read = (relative: string) => fs.readFile(path.join(root, relative))
   const collection = new JSDOM(await read('vectors/grounded/index.html'))
   const sitemap = new JSDOM(await read('sitemap.xml'), { contentType: 'text/xml' })
-  const locations = [...sitemap.window.document.querySelectorAll('loc')].map(n => n.textContent)
+  const locations = new Set([...sitemap.window.document.querySelectorAll('loc')].map(n => n.textContent))
   const page = (document: Document, route: string) => {
     assert.equal(document.querySelectorAll('h1').length, 1, `Grounded title structure: ${route}`)
     assert.equal(document.querySelector('h1')?.closest('main')?.id, 'main-content', `Grounded final main: ${route}`)
     assert.equal(document.querySelector('link[rel="canonical"]')?.getAttribute('href'), `https://benebsworth.com${route}`, `Grounded canonical: ${route}`)
-    assert(locations.includes(`https://benebsworth.com${route}`), `Grounded sitemap: ${route}`)
+    assert(locations.has(`https://benebsworth.com${route}`), `Grounded sitemap: ${route}`)
   }
   let bytesChecked = 0, assetsChecked = 0
   try {
@@ -45,33 +45,47 @@ export async function checkGroundedOutput(site = 'out') {
       assert.equal(img?.getAttribute('width'), img?.getAttribute('height'), 'Square grounded thumbnail')
     }
     assert(!doc.querySelector('img[src$=".svg"],object,embed'), 'No grounded master fetched on arrival')
-    for (const art of GROUNDED_ARTWORK) {
-      const route = groundedArtworkUrl(art)
-      const detail = new JSDOM(await read(`${route.slice(1)}index.html`))
-      try {
-        const document = detail.window.document
-        page(document, route)
-        assert.equal(document.querySelector('h1')?.textContent, art.title, `Grounded title: ${art.slug}`)
-        assert(document.querySelector('a[href="/vectors/grounded/"]'), `Collection link: ${art.slug}`)
-        assert.equal(document.querySelector('[data-grounded-preview]')?.getAttribute('src'), art.variants.light.preview, `Grounded preview: ${art.slug}`)
-        assert.equal(document.querySelector('[data-grounded-download]')?.getAttribute('href'), art.variants.light.master, `Grounded original download: ${art.slug}`)
-        assert.equal(document.querySelector('[data-grounded-basis]')?.textContent, art.basis, `Grounded basis: ${art.slug}`)
-        assert.equal(document.querySelector('[data-grounded-limitations]')?.textContent, art.limitations, `Grounded limitations: ${art.slug}`)
-        assert.equal(document.querySelector('[data-grounded-provenance]')?.textContent, art.provenance, `Grounded provenance: ${art.slug}`)
-        const notes = scientificNotesFor(art.batchId)
-        assert.equal(document.querySelector('[data-grounded-scientific-notes]')?.getAttribute('href') ?? null, notes?.url ?? null, 'Grounded complete scientific notes link')
-        assert(document.querySelector('[data-grounded-basis]')?.closest('[data-pagefind-ignore]'), 'Scientific caveats excluded from automated fulltext index')
-      } finally { detail.window.close() }
-      for (const theme of GROUNDED_THEMES) {
-        const v = art.variants[theme]
-        for (const [url, sha, size] of [[v.master, v.sha256, v.bytes], [v.thumbnail, v.thumbnailSha256, v.thumbnailBytes], [v.preview, v.previewSha256, v.previewBytes]] as const) {
-          const bytes = await read(url.slice(1))
-          assert.equal(bytes.length, size, `Grounded asset size: ${url}`)
-          assert.equal(digest(bytes), sha, `Grounded asset hash: ${url}`)
-          bytesChecked += bytes.length; assetsChecked++
-        }
+    const CONCURRENCY = 16
+    let cursor = 0
+    const worker = async () => {
+      while (cursor < GROUNDED_ARTWORK.length) {
+        const art = GROUNDED_ARTWORK[cursor++]
+        const route = groundedArtworkUrl(art)
+        const detail = new JSDOM(await read(`${route.slice(1)}index.html`))
+        try {
+          const document = detail.window.document
+          page(document, route)
+          assert.equal(document.querySelector('h1')?.textContent, art.title, `Grounded title: ${art.slug}`)
+          assert(document.querySelector('a[href="/vectors/grounded/"]'), `Collection link: ${art.slug}`)
+          assert.equal(document.querySelector('[data-grounded-preview]')?.getAttribute('src'), art.variants.light.preview, `Grounded preview: ${art.slug}`)
+          assert.equal(document.querySelector('[data-grounded-download]')?.getAttribute('href'), art.variants.light.master, `Grounded original download: ${art.slug}`)
+          assert.equal(document.querySelector('[data-grounded-basis]')?.textContent, art.basis, `Grounded basis: ${art.slug}`)
+          assert.equal(document.querySelector('[data-grounded-limitations]')?.textContent, art.limitations, `Grounded limitations: ${art.slug}`)
+          assert.equal(document.querySelector('[data-grounded-provenance]')?.textContent, art.provenance, `Grounded provenance: ${art.slug}`)
+          const notes = scientificNotesFor(art.batchId)
+          assert.equal(document.querySelector('[data-grounded-scientific-notes]')?.getAttribute('href') ?? null, notes?.url ?? null, 'Grounded complete scientific notes link')
+          assert(document.querySelector('[data-grounded-basis]')?.closest('[data-pagefind-ignore]'), 'Scientific caveats excluded from automated fulltext index')
+        } finally { detail.window.close() }
+        const checks = GROUNDED_THEMES.flatMap((theme) => {
+          const v = art.variants[theme]
+          return [
+            [v.master, v.sha256, v.bytes],
+            [v.thumbnail, v.thumbnailSha256, v.thumbnailBytes],
+            [v.preview, v.previewSha256, v.previewBytes],
+          ] as const
+        })
+        await Promise.all(
+          checks.map(async ([url, sha, size]) => {
+            const bytes = await read(url.slice(1))
+            assert.equal(bytes.length, size, `Grounded asset size: ${url}`)
+            assert.equal(digest(bytes), sha, `Grounded asset hash: ${url}`)
+            bytesChecked += bytes.length
+            assetsChecked++
+          }),
+        )
       }
     }
+    await Promise.all(Array.from({ length: Math.min(CONCURRENCY, GROUNDED_ARTWORK.length) }, worker))
     return { fixedArtworks: GROUNDED_ARTWORK.length, assetsChecked, bytesChecked, originalSvgMasters: GROUNDED_ARTWORK.length * 3, initialCards: cards.length, discovery: { ...discovery, htmlBytes: (await read('vectors/grounded/index.html')).length, onDemandFiles: files.size, onDemandBytes: [...files.values()].reduce((sum, body) => sum + Buffer.byteLength(body), 0) }, staticOutput: 'passed', browserAcceptance: 'NOT RUN', deployment: 'NOT RUN' }
   } finally { collection.window.close(); sitemap.window.close() }
 }

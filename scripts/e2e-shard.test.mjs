@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { buildPlaywrightArgs, discoverSpecs, E2E_GROUPS, partitionSpecs, toExactPlaywrightFilters } from './e2e-shard.mjs'
+import { buildPlaywrightArgs, discoverSpecs, E2E_GROUPS, partitionSiteSubgroups, partitionSpecs, toExactPlaywrightFilters } from './e2e-shard.mjs'
 
 test('partitionSpecs covers every e2e spec file once with zero overlap', () => {
   const all = discoverSpecs(process.cwd())
@@ -22,6 +22,12 @@ test('partitionSpecs covers every e2e spec file once with zero overlap', () => {
   )
   assert.ok(groups.site.includes('e2e/schol-smoke.spec.ts'))
   assert.ok(groups.site.every((spec) => !spec.startsWith('e2e/schol') || spec === 'e2e/schol-smoke.spec.ts'))
+
+  const sub = partitionSiteSubgroups(groups.site)
+  assert.deepEqual(sub.spatial, ['e2e/spatial-science.spec.ts'])
+  assert.ok(sub['site-core'].includes('e2e/schol-smoke.spec.ts'))
+  assert.ok(!sub['site-core'].includes('e2e/spatial-science.spec.ts'))
+  assert.deepEqual([...sub.spatial, ...sub['site-core']].sort(), [...groups.site].sort())
 })
 
 test('toExactPlaywrightFilters anchors basenames so short names cannot collide', () => {

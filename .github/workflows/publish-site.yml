@@ -147,7 +147,15 @@ jobs:
         run: |
           rm -rf .next/site-export-stage
           node scripts/site-export-archive.mjs pack .next/site-export-stage --rehydrate-grounded
-      - name: Publish staged export via actions/cache
+      - name: Upload stamped export parts for cross-rig jobs
+        run: |
+          node scripts/ci/upload-site-export.mjs \
+            --skip-pack \
+            --staging-dir .next/site-export-stage \
+            --run-id "${{ github.run_id }}" \
+            --retention-days 1 \
+            --concurrency 10
+      - name: Publish staged export via rig-local actions/cache
         uses: actions/cache@v4
         with:
           path: .next/site-export-stage

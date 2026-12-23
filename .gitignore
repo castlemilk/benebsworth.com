@@ -153,3 +153,6 @@ graphify-out/*/
 # Compact responsive blog & lab card thumbnails generated before build.
 /public/blog-thumbs/
 /public/lab-thumbs/
+
+# Cloudflare Wrangler local bundle/state cache
+.wrangler/

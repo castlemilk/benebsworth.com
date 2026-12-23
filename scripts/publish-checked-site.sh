@@ -28,4 +28,5 @@ fi
 # Existing Pages project and production branch; no infrastructure mutations.
 # Explicit SHA/clean metadata replaces the legacy script's commit-dirty=true.
 "$WRANGLER_BIN" pages deploy out --project-name=benebsworth --branch=master --commit-hash="$EXPECTED_SHA" --commit-dirty=false
+rm -rf .wrangler
 node scripts/site-release.mjs verify-live "$EXPECTED_SHA" "$ARTICLE_PATH"

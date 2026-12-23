@@ -1,0 +1,313 @@
+/* Gamma select — ArcSelect surface & menu language on semantic <select> */
+.gamma-select {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: var(--gamma-ink);
+  font: 400 14px/1.35 var(--gamma-font-ui);
+}
+
+.gamma-select[data-layout="inline"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gamma-select__label {
+  color: var(--gamma-muted);
+  font: 600 12px/1.3 var(--gamma-font-ui);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.gamma-select[data-layout="inline"] .gamma-select__label {
+  flex: none;
+}
+
+.gamma-select__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+}
+
+.gamma-select[data-layout="inline"] .gamma-select__field {
+  width: auto;
+  flex: 1 1 auto;
+}
+
+.gamma-select__control {
+  box-sizing: border-box;
+  appearance: none;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 36px 0 12px;
+  border: var(--gamma-hairline, 1px) solid var(--gamma-border);
+  border-radius: var(--gamma-radius-control, 8px);
+  background: var(--gamma-surface);
+  color: var(--gamma-ink);
+  font: 500 14px/1.35 var(--gamma-font-ui);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--gamma-shadow-low, none);
+  transition:
+    background-color var(--gamma-duration-fast, 120ms) var(--gamma-ease-standard, ease),
+    border-color var(--gamma-duration-fast, 120ms) var(--gamma-ease-standard, ease),
+    box-shadow var(--gamma-duration-fast, 120ms) var(--gamma-ease-standard, ease);
+}
+
+.gamma-select[data-size="sm"] .gamma-select__control {
+  min-height: 38px;
+  padding: 0 32px 0 11px;
+  font-size: 13px;
+}
+
+.gamma-select__control:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--gamma-ink) 4%, var(--gamma-surface));
+  border-color: color-mix(in srgb, var(--gamma-ink) 28%, var(--gamma-border));
+}
+
+.gamma-select__control:focus-visible {
+  outline: 2px solid var(--gamma-control-focus-color, var(--gamma-accent));
+  outline-offset: 2px;
+}
+
+.gamma-select__control:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.gamma-select__chevron {
+  position: absolute;
+  right: 11px;
+  width: 15px;
+  height: 15px;
+  pointer-events: none;
+  background: var(--gamma-muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transition:
+    transform 170ms var(--gamma-ease-emphasized, ease-out),
+    background-color 120ms ease;
+}
+
+.gamma-select__field:hover .gamma-select__chevron {
+  background: var(--gamma-ink);
+}
+
+.gamma-select__description {
+  margin: 0;
+  color: var(--gamma-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* Progressive enhancement: Gamma ArcSelect floating picker on Chromium 135+ */
+@supports (appearance: base-select) {
+  select.gamma-select__control,
+  select.gamma-select__control::picker(select) {
+    appearance: base-select;
+  }
+
+  .gamma-select__chevron {
+    display: none;
+  }
+
+  select.gamma-select__control {
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 12px;
+  }
+
+  .gamma-select[data-size="sm"] select.gamma-select__control {
+    padding: 0 11px;
+  }
+
+  select.gamma-select__control::picker-icon {
+    content: "";
+    flex: none;
+    width: 15px;
+    height: 15px;
+    margin-inline-start: auto;
+    background: var(--gamma-muted);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    transition:
+      rotate 170ms var(--gamma-ease-emphasized, ease-out),
+      background-color 120ms ease;
+  }
+
+  select.gamma-select__control:hover::picker-icon,
+  select.gamma-select__control:open::picker-icon {
+    background: var(--gamma-ink);
+  }
+
+  select.gamma-select__control:open {
+    border-color: color-mix(in srgb, var(--gamma-accent) 55%, var(--gamma-border));
+    background: color-mix(in srgb, var(--gamma-ink) 3%, var(--gamma-surface));
+  }
+
+  select.gamma-select__control:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  select.gamma-select__control::picker(select) {
+    box-sizing: border-box;
+    min-width: max(anchor-size(width), 196px);
+    max-width: min(340px, calc(100vw - 24px));
+    max-height: min(370px, 62vh);
+    margin-block: 5px;
+    padding: 6px;
+    border: var(--gamma-hairline, 1px) solid var(--gamma-border);
+    border-radius: var(--gamma-radius-panel, 12px);
+    background: color-mix(in srgb, var(--gamma-surface) 97%, transparent);
+    color: var(--gamma-ink);
+    box-shadow: var(--gamma-shadow-mid);
+    font: 400 14px/1.35 var(--gamma-font-ui);
+    backdrop-filter: blur(12px);
+    overflow: auto;
+    scrollbar-width: thin;
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+    transform-origin: top center;
+    transition:
+      opacity 130ms var(--gamma-ease-emphasized, ease-out),
+      transform 175ms var(--gamma-ease-emphasized, ease-out),
+      display 130ms allow-discrete,
+      overlay 130ms allow-discrete;
+  }
+
+  select.gamma-select__control:open::picker(select) {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    select.gamma-select__control:open::picker(select) {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.975);
+    }
+  }
+
+  select.gamma-select__control option {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 36px;
+    padding: 6px 10px;
+    border: 0;
+    border-inline-start: 2px solid transparent;
+    border-radius: calc(var(--gamma-radius-control, 8px) - 2px);
+    background: transparent;
+    color: var(--gamma-ink);
+    font: 450 13.5px/1.35 var(--gamma-font-ui);
+    cursor: pointer;
+    transition:
+      background-color 110ms ease,
+      color 110ms ease;
+  }
+
+  select.gamma-select__control option:hover,
+  select.gamma-select__control option:focus-visible {
+    background: var(--gamma-surface-2);
+    outline: none;
+  }
+
+  select.gamma-select__control option:focus-visible {
+    border-inline-start-color: var(--gamma-accent);
+  }
+
+  select.gamma-select__control option:checked {
+    background: var(--gamma-accent-soft);
+    color: var(--gamma-ink);
+    font-weight: 600;
+  }
+
+  select.gamma-select__control option:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  select.gamma-select__control option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    content: "";
+    width: 14px;
+    height: 14px;
+    flex: none;
+    opacity: 0;
+  }
+
+  select.gamma-select__control option:checked::checkmark {
+    opacity: 1;
+    background: var(--gamma-accent);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  @supports (appearance: base-select) {
+    select.gamma-select__control::picker(select) {
+      background: var(--gamma-surface);
+      backdrop-filter: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gamma-select__control,
+  .gamma-select__chevron {
+    transition: none;
+  }
+  @supports (appearance: base-select) {
+    select.gamma-select__control::picker(select),
+    select.gamma-select__control::picker-icon,
+    select.gamma-select__control option {
+      transition: none;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .gamma-select__control {
+    border-color: ButtonBorder;
+    background: Field;
+    color: FieldText;
+  }
+  .gamma-select__chevron {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+  @supports (appearance: base-select) {
+    select.gamma-select__control::picker-icon {
+      background: ButtonText;
+      forced-color-adjust: none;
+    }
+    select.gamma-select__control::picker(select) {
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonBorder;
+    }
+    select.gamma-select__control option:checked::checkmark {
+      background: Highlight;
+      forced-color-adjust: none;
+    }
+    select.gamma-select__control option:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}

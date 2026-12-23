@@ -21,6 +21,6 @@ export default function GroundedPage() {
       breadcrumbLd([{ name: 'Home', url: `${SITE_URL}/` }, { name: 'Asset library', url: `${SITE_URL}/vectors/` }, { name: 'Grounded forms', url: `${SITE_URL}/vectors/grounded/` }]),
       collectionPageLd({ name: 'Grounded forms', description: metadata.description!, url: `${SITE_URL}/vectors/grounded/`, items: bootstrap.initial.map(a => ({ name: a.title, url: `${SITE_URL}${groundedArtworkUrl(a)}` })) }),
     ]} />
-    <div className="flex min-h-screen flex-col bg-[var(--color-bg)] text-[var(--color-fg)]" data-pagefind-ignore><SiteNav /><main id="main-content" className="flex-1"><Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Asset library', href: '/vectors/' }, { label: 'Grounded forms', href: '/vectors/grounded/' }]} /><GroundedCollection bootstrap={bootstrap} /></main><SiteFooter /></div>
+    <div className="vectors-library flex min-h-screen flex-col bg-[var(--color-bg)] text-[var(--color-fg)]" data-pagefind-ignore><SiteNav /><main id="main-content" className="flex-1"><Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Asset library', href: '/vectors/' }, { label: 'Grounded forms', href: '/vectors/grounded/' }]} /><GroundedCollection bootstrap={bootstrap} /></main><SiteFooter /></div>
   </>
 }

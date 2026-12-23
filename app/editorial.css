@@ -533,3 +533,71 @@ td[data-benchmark-best] .benchmark-score-track > span { background: var(--chart-
 .elsewhere-list span{flex:1;min-width:min(16rem,100%);font:400 1.05rem/1.5 var(--font-serif);color:var(--muted)}
 .elsewhere-list a:hover{color:var(--editorial-search-focus)}
 @media(max-width:600px){.elsewhere-list li{display:block}.elsewhere-list span{display:block}}
+
+/* Gamma semantic extensions and Vectors editorial instrument adapter. */
+:root{
+  --gamma-control-focus-color:var(--gamma-accent);
+  --gamma-success:#1c7c54;
+  --gamma-success-soft:color-mix(in srgb,#1c7c54 13%,var(--bg));
+  --gamma-warning:#a15c13;
+  --gamma-warning-soft:color-mix(in srgb,#a15c13 13%,var(--bg));
+  --gamma-danger:#b32624;
+  --gamma-danger-soft:color-mix(in srgb,#b32624 12%,var(--bg));
+}
+.dark{
+  --gamma-success:#5ad1a0;
+  --gamma-success-soft:color-mix(in srgb,#5ad1a0 15%,var(--bg));
+  --gamma-warning:#f2b66d;
+  --gamma-warning-soft:color-mix(in srgb,#f2b66d 15%,var(--bg));
+  --gamma-danger:#ff8f89;
+  --gamma-danger-soft:color-mix(in srgb,#ff8f89 15%,var(--bg));
+  --gamma-shadow-low:0 1px 2px rgb(0 0 0 / .35);
+  --gamma-shadow-mid:0 14px 36px -4px rgb(0 0 0 / .55),0 2px 8px rgb(0 0 0 / .35);
+}
+
+.vectors-library{
+  --gamma-bg:var(--bg);
+  --gamma-surface:#faf7ef;
+  --gamma-surface-2:#ece7da;
+  --gamma-ink:var(--fg);
+  --gamma-muted:#57626b;
+  --gamma-border:#d4cfc2;
+  --gamma-accent:#b32624;
+  --gamma-accent-ink:#fbf9f4;
+  --gamma-accent-soft:color-mix(in srgb,#b32624 11%,#faf7ef);
+  --gamma-control-focus-color:#b32624;
+  --gamma-radius-small:5px;
+  --gamma-radius-button:8px;
+  --gamma-radius-control:8px;
+  --gamma-radius-panel:12px;
+  --gamma-shadow-low:0 1px 2px rgb(24 32 38 / .05);
+  --gamma-shadow-mid:0 14px 34px -6px rgb(24 32 38 / .16),0 2px 6px rgb(24 32 38 / .06);
+}
+.dark .vectors-library{
+  --gamma-surface:#1c211f;
+  --gamma-surface-2:#262c29;
+  --gamma-muted:#9ca39e;
+  --gamma-border:#363e3a;
+  --gamma-accent:#ffaaa5;
+  --gamma-accent-ink:#161a18;
+  --gamma-accent-soft:color-mix(in srgb,#ffaaa5 15%,#1c211f);
+  --gamma-control-focus-color:#ffaaa5;
+  --gamma-shadow-low:0 1px 2px rgb(0 0 0 / .32);
+  --gamma-shadow-mid:0 18px 42px -6px rgb(0 0 0 / .62),0 3px 10px rgb(0 0 0 / .38);
+}
+.vectors-library .gamma-button-md{min-height:42px;font-size:13.5px;font-weight:600;letter-spacing:-.005em}
+.vectors-library .gamma-button-sm{min-height:36px;padding:0 12px;font-size:12.5px;font-weight:600}
+.vectors-library .gamma-button-secondary{background:var(--gamma-surface);box-shadow:var(--gamma-shadow-low)}
+.vectors-library .gamma-button-secondary:hover:not(:disabled){background:color-mix(in srgb,var(--gamma-ink) 4%,var(--gamma-surface));border-color:color-mix(in srgb,var(--gamma-ink) 28%,var(--gamma-border))}
+.vectors-library .gamma-button[aria-pressed=true]{background:var(--gamma-ink);border-color:var(--gamma-ink);color:var(--gamma-bg)}
+.vectors-library .range-slider[data-size="sm"] .range-slider-heading{margin-bottom:2px}
+.vectors-library .range-slider[data-size="sm"] .range-slider-heading label{color:var(--gamma-muted);font-size:12px;font-weight:600}
+.vectors-library .range-slider[data-size="sm"] .range-slider-heading output{font:600 12px/1.3 var(--gamma-font-code);color:var(--gamma-ink)}
+.vectors-library .range-slider[data-size="sm"] .range-slider-input{height:28px;margin:2px 0 0}
+.vectors-library .range-slider-input::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--gamma-accent) var(--range-fill),var(--gamma-border) var(--range-fill))}
+.vectors-library .range-slider-input::-moz-range-track{height:4px;background:linear-gradient(to right,var(--gamma-accent) var(--range-fill),var(--gamma-border) var(--range-fill))}
+.vectors-library .range-slider-input::-webkit-slider-thumb{width:16px;height:16px;margin-top:-6px;border:2.5px solid var(--gamma-surface);box-shadow:0 1px 3px rgb(0 0 0 / .22)}
+.vectors-library .range-slider-input::-moz-range-thumb{width:16px;height:16px;border:2.5px solid var(--gamma-surface);box-shadow:0 1px 3px rgb(0 0 0 / .22)}
+@media(forced-colors:active){
+  .vectors-library .gamma-button[aria-pressed=true]{background:Highlight;border-color:Highlight;color:HighlightText}
+}

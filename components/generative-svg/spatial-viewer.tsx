@@ -11,11 +11,20 @@ import {
   type View,
 } from '@/lib/generative-svg/spatial'
 import { useVectorCopy } from '@/components/vectors/use-vector-copy'
+import { GammaButton } from '@/components/gamma/GammaButton'
+import { GammaSelect } from '@/components/gamma/GammaSelect'
+import { RangeSlider } from '@/components/gamma/RangeSlider'
 import styles from './atlas.module.css'
 
 const clamp = (v: number, limit: number) => Math.max(-limit, Math.min(limit, v))
 const angle = (v: number) => ((((v + 540) % 360) + 360) % 360) - 180
 type Coord = { x: number; y: number }
+
+const SPATIAL_OPTIONS = spatialIds.map((key) => ({
+  value: key,
+  label: STUDY_REGISTRY.get(key)!.title,
+}))
+
 export function SpatialViewer({
   theme,
   id,
@@ -71,27 +80,22 @@ export function SpatialViewer({
   }
   function slider(key: 'yaw' | 'pitch' | 'roll' | 'zoom', name: string) {
     const scale = key === 'zoom'
+    const current = Math.round(view[key] * (scale ? 100 : 1))
     return (
-      <label className={styles.slider}>
-        {name}
-        <input
-          type="range"
-          aria-label={name}
-          min={scale ? 50 : -180}
-          max={scale ? 500 : 180}
-          step={1}
-          value={Math.round(view[key] * (scale ? 100 : 1))}
-          onChange={(e) => change({ [key]: Number(e.target.value) / (scale ? 100 : 1) })}
-        />
-        <output>
-          {Math.round(view[key] * (scale ? 100 : 1))}
-          {scale ? '%' : '°'}
-        </output>
-      </label>
+      <RangeSlider
+        size="sm"
+        label={name}
+        min={scale ? 50 : -180}
+        max={scale ? 500 : 180}
+        step={1}
+        value={current}
+        formatValue={(v) => `${v}${scale ? '%' : '°'}`}
+        onChange={(next) => change({ [key]: next / (scale ? 100 : 1) })}
+      />
     )
   }
   return (
-    <div className={styles.composer}>
+    <div className={`${styles.composer} ${styles.spatialComposer}`}>
       <div className={styles.proof}>
         <div
           className={styles.space}
@@ -159,77 +163,88 @@ export function SpatialViewer({
             src={'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)}
           />
         </div>
-        <p id="camera-help">
+        <p id="camera-help" className={styles.caption}>
           Drag or use arrow keys to rotate. Pinch, use + / − or click then scroll to zoom. Shift-drag to pan.
         </p>
       </div>
       <div className={styles.settings}>
-        <label>
-          3D model
-          <select
-            value={id}
-            onChange={(e) => {
-              select(e.target.value as SpatialId)
-              setView(homeView)
-            }}
-          >
-            {spatialIds.map((key) => (
-              <option key={key} value={key}>
-                {STUDY_REGISTRY.get(key)!.title}
-              </option>
-            ))}
-          </select>
-        </label>
-        <div className={styles.switches}>
-          <button type="button" aria-pressed={!pan} onClick={() => setPan(false)}>
+        <GammaSelect
+          label="3D model"
+          size="sm"
+          value={id}
+          options={SPATIAL_OPTIONS}
+          onChange={(e) => {
+            select(e.target.value as SpatialId)
+            setView(homeView)
+          }}
+        />
+        <div className={styles.buttonGroup}>
+          <GammaButton type="button" variant="secondary" size="sm" aria-pressed={!pan} onClick={() => setPan(false)}>
             Rotate
-          </button>
-          <button type="button" aria-pressed={pan} onClick={() => setPan(true)}>
+          </GammaButton>
+          <GammaButton type="button" variant="secondary" size="sm" aria-pressed={pan} onClick={() => setPan(true)}>
             Pan
-          </button>
-          <button
+          </GammaButton>
+          <GammaButton
             type="button"
+            variant="quiet"
+            size="sm"
             onClick={() => {
               setView(homeView)
               setPan(false)
             }}
           >
             Reset view
-          </button>
+          </GammaButton>
         </div>
         {slider('yaw', 'Yaw')}
         {slider('pitch', 'Pitch')}
         {slider('roll', 'Roll')}
         {slider('zoom', 'Zoom')}
-        <div className={styles.switches}>
+        <div className={styles.buttonGroup}>
           {(['Front', 'Side', 'Top'] as const).map((label) => (
-            <button
+            <GammaButton
               type="button"
+              variant="secondary"
+              size="sm"
               key={label}
               onClick={() =>
                 setView({ ...homeView, yaw: label === 'Side' ? 90 : 0, pitch: label === 'Top' ? 90 : 0 })
               }
             >
               {label}
-            </button>
+            </GammaButton>
           ))}
         </div>
-        <div className={styles.controls}>
-          <a href={'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)} download={id + '-view.svg'}>
+        <div className={styles.exportRow}>
+          <a
+            className="gamma-button gamma-button-primary gamma-button-md"
+            href={'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)}
+            download={id + '-view.svg'}
+          >
             Save view as SVG ↓
           </a>
           <CopyView key={JSON.stringify([id, view, theme])} svg={svg} />
         </div>
-        <p>The SVG captures this angle and crop on a transparent background. Models are illustrative.</p>
+        <p className={styles.caption}>
+          The SVG captures this angle and crop on a transparent background. Models are illustrative.
+        </p>
       </div>
     </div>
   )
 }
+
 function CopyView({ svg }: { svg: string }) {
   const { feedback, copy } = useVectorCopy()
   return (
-    <button type="button" disabled={feedback.status === 'copying'} onClick={() => void copy('SVG', () => svg)}>
+    <GammaButton
+      type="button"
+      variant="secondary"
+      size="md"
+      disabled={feedback.status === 'copying'}
+      onClick={() => void copy('SVG', () => svg)}
+    >
       {feedback.status === 'copied' ? 'Copied' : feedback.status === 'error' ? 'Retry copy' : 'Copy view'}
-    </button>
+    </GammaButton>
   )
 }

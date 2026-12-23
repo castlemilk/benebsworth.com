@@ -2,13 +2,16 @@
 
 import { memo, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { ChevronDown, ChevronLeft, Download, Shuffle } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ChevronDown, ChevronLeft, Download, Shuffle } from 'lucide-react'
 import { STUDIES, type Study } from '@/lib/generative-svg/model'
 import { SpatialViewer } from './spatial-viewer'
 import { homeView, spatialIds, type SpatialId } from '@/lib/generative-svg/spatial'
 import { Composer } from './composer'
 import { presets } from '@/lib/generative-svg/composition'
 import { renderStudySvg, type Appearance } from '@/lib/generative-svg/render'
+import { GammaButton } from '@/components/gamma/GammaButton'
+import { GammaSelect } from '@/components/gamma/GammaSelect'
+import { Badge } from '@/components/gamma/Badge'
 import {
   edition,
   instruments,
@@ -50,23 +53,31 @@ function Graph({
   const visit = (study: Study) => setTrail([...trail, study])
   return (
     <>
-      <div className={styles.controls}>
-        <label>
-          Explore{' '}
-          <select value={root.id} onChange={(e) => visit(STUDIES.find((s) => s.id === e.target.value)!)}>
-            {STUDIES.map((s) => (
-              <option value={s.id} key={s.id}>
-                {s.title}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button type="button" disabled={trail.length === 1} onClick={() => setTrail(trail.slice(0, -1))}>
-          ← Back one step
-        </button>
-        <button type="button" onClick={() => compose(root)}>
-          Build related sheet
-        </button>
+      <div className={styles.toolbar}>
+        <GammaSelect
+          label="Explore"
+          layout="inline"
+          size="sm"
+          className={styles.toolbarSelect}
+          value={root.id}
+          onChange={(e) => visit(STUDIES.find((s) => s.id === e.target.value)!)}
+          options={STUDIES.map((s) => ({ value: s.id, label: s.title }))}
+        />
+        <div className={styles.toolbarActions}>
+          <GammaButton
+            type="button"
+            variant="secondary"
+            size="sm"
+            disabled={trail.length === 1}
+            onClick={() => setTrail(trail.slice(0, -1))}
+          >
+            <ArrowLeft size={14} aria-hidden />
+            Back one step
+          </GammaButton>
+          <GammaButton type="button" variant="primary" size="sm" onClick={() => compose(root)}>
+            Build related sheet
+          </GammaButton>
+        </div>
       </div>
       <div className={styles.graph}>
         <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -84,26 +95,32 @@ function Graph({
           ))}
         </svg>
         <button type="button" className={styles.hub} onClick={() => edit(root)}>
-          <img src={thumbnail(renderStudySvg(root, {}, specimenInk(root, ink)))} width={320} height={240} alt="" />
+          <span className={styles.graphThumb}>
+            <img src={thumbnail(renderStudySvg(root, {}, specimenInk(root, ink)))} width={320} height={240} alt="" />
+          </span>
           <strong aria-live="polite">{root.title}</strong>
           <small>Edit study ↗</small>
         </button>
         {edges.map(({ study, reason }, i) => (
           <button key={i} type="button" className={styles.node} onClick={() => visit(study)}>
-            <img
-              src={thumbnail(renderStudySvg(study, {}, specimenInk(study, ink)))}
-              width={320}
-              height={240}
-              alt=""
-            />
-            <span>
-              {study.title}
-              <small>{reason}</small>
+            <span className={styles.graphThumb}>
+              <img
+                src={thumbnail(renderStudySvg(study, {}, specimenInk(study, ink)))}
+                width={320}
+                height={240}
+                alt=""
+              />
+            </span>
+            <span className={styles.nodeMeta}>
+              <span className={styles.nodeTitle}>{study.title}</span>
+              <Badge tone="accent" variant="soft" size="sm">
+                {reason}
+              </Badge>
             </span>
           </button>
         ))}
       </div>
-      <p>
+      <p className={styles.caption}>
         Follow a thumbnail to move through the graph. Shared tags, subject and drawing method determine the nearest
         studies.
       </p>
@@ -151,7 +168,7 @@ export const Atlas = memo(function Atlas({ edit, theme }: { edit: Edit; theme: A
   return (
     <section className={styles.atlas} aria-label="Vector atlas" id="atlas" data-theme={theme}>
       <div className={styles.bar}>
-        <div className={styles.switches}>
+        <div className={styles.switches} role="group" aria-label="Atlas workspace mode">
           <button type="button" aria-pressed={mode === 'sheet'} onClick={() => tab('sheet')}>
             {source ? 'Related sheet' : 'Gallery'}
           </button>
@@ -167,19 +184,26 @@ export const Atlas = memo(function Atlas({ edit, theme }: { edit: Edit; theme: A
             aria-label="Knowledge graph"
             onClick={() => tab('graph')}
           >
-            <span className={styles.longLabel}>Knowledge </span>graph
+            <span className={styles.switchText}>
+              <span className={styles.longLabel}>Knowledge </span>graph
+            </span>
           </button>
         </div>
         <div className={styles.browse}>
-          <a href="#svg-studies">All {STUDIES.length} studies ↓</a>
-          <button
+          <a href="#svg-studies" className={styles.browseLink}>
+            All {STUDIES.length} studies <ArrowDown size={14} aria-hidden />
+          </a>
+          <GammaButton
             type="button"
+            variant="secondary"
+            size="sm"
+            className={styles.collectionsToggle}
             aria-expanded={collections}
             aria-controls="library-collections"
             onClick={() => setCollections(!collections)}
           >
-            Collections <ChevronDown size={16} aria-hidden />
-          </button>
+            Collections <ChevronDown size={15} aria-hidden className={styles.collectionsChevron} />
+          </GammaButton>
         </div>
       </div>
       <nav
@@ -214,76 +238,88 @@ export const Atlas = memo(function Atlas({ edit, theme }: { edit: Edit; theme: A
       ) : (
         <>
           {source && (
-            <div className={styles.controls}>
-              <span>Related to {source.title}</span>
-              <button type="button" onClick={() => compose()}>
+            <div className={styles.relatedBanner}>
+              <span>Related to <strong>{source.title}</strong></span>
+              <GammaButton type="button" variant="secondary" size="sm" onClick={() => compose()}>
                 Back to gallery
-              </button>
+              </GammaButton>
             </div>
           )}
-          <div className={`${styles.controls} ${styles.sheets}`}>
+          <div className={`${styles.toolbar} ${styles.sheets}`}>
             {!source && (
-              <label>
-                Series
-                <select
-                  value={group}
-                  onChange={(e) => {
-                    setGroup(e.target.value as keyof typeof series)
-                    setNumber(0)
-                  }}
-                >
-                  {Object.keys(series).map((name) => (
-                    <option key={name}>{name}</option>
-                  ))}
-                </select>
-              </label>
+              <GammaSelect
+                label="Series"
+                layout="inline"
+                size="sm"
+                className={styles.seriesSelect}
+                value={group}
+                onChange={(e) => {
+                  setGroup(e.target.value as keyof typeof series)
+                  setNumber(0)
+                }}
+                options={Object.keys(series).map((name) => ({ value: name, label: name }))}
+              />
             )}
-            <span aria-live="polite">
-              Sheet {String(number + 1).padStart(3, '0')} / {items.length} SVGs
+            <span className={styles.sheetCounter} aria-live="polite">
+              <Badge tone="neutral" variant="soft">
+                Sheet {String(number + 1).padStart(3, '0')} / {items.length} SVGs
+              </Badge>
             </span>
-            <button
-              type="button"
-              disabled={!number}
-              aria-label="Previous sheet"
-              onClick={() => setNumber(number - 1)}
-            >
-              <ChevronLeft size={18} aria-hidden />
-            </button>
-            <button
-              type="button"
-              aria-label="Generate variation"
-              title="Generate variation"
-              disabled={number === 9999}
-              onClick={() => setNumber(number + 1)}
-            >
-              <Shuffle size={16} aria-hidden /> <span>Generate variation</span>
-            </button>
-            <button
-              type="button"
-              aria-label="Download sheet"
-              title="Download sheet"
-              onClick={() => downloadSheet(items, number + 1)}
-            >
-              <Download size={17} aria-hidden /> <span>Download sheet</span>
-            </button>
+            <div className={styles.toolbarActions}>
+              <GammaButton
+                type="button"
+                variant="secondary"
+                size="sm"
+                className={styles.iconBtn}
+                disabled={!number}
+                aria-label="Previous sheet"
+                onClick={() => setNumber(number - 1)}
+              >
+                <ChevronLeft size={16} aria-hidden />
+              </GammaButton>
+              <GammaButton
+                type="button"
+                variant="secondary"
+                size="sm"
+                aria-label="Generate variation"
+                title="Generate variation"
+                disabled={number === 9999}
+                onClick={() => setNumber(number + 1)}
+              >
+                <Shuffle size={15} aria-hidden /> <span className={styles.actionText}>Generate variation</span>
+              </GammaButton>
+              <GammaButton
+                type="button"
+                variant="primary"
+                size="sm"
+                aria-label="Download sheet"
+                title="Download sheet"
+                onClick={() => downloadSheet(items, number + 1)}
+              >
+                <Download size={15} aria-hidden /> <span className={styles.actionText}>Download sheet</span>
+              </GammaButton>
+            </div>
           </div>
           <div className={styles.grid}>
             {items.map(({ study, values, svg }, i) => (
               <button
                 key={study.id}
                 type="button"
+                className={styles.tile}
                 aria-label={'Edit ' + study.title}
                 onClick={() => edit(study, values)}
               >
-                <img src={thumbnail(svg)} width={320} height={240} alt="" />
-                <span>
+                <span className={styles.tilePlate}>
+                  <img src={thumbnail(svg)} width={320} height={240} alt="" />
+                </span>
+                <span className={styles.tileLabel}>
                   <small aria-hidden>{String(i + 1).padStart(2, '0')}</small>
-                  {study.title}
+                  <span>{study.title}</span>
                 </span>
               </button>
             ))}
           </div>
-          <p>
+          <p className={styles.caption}>
             Pick a drawing to edit it. The transparent SVG contains {items.length} separate groups using the
             current theme.
           </p>

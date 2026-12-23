@@ -21,3 +21,16 @@ Retrieved through the authenticated Gamma MCP during FOLIO-005 review. The maint
 - action-menu.css: SHA256 f72c9e53d40d0733255da356913ca19bccec95598ef2d62c0b79af0113d4472a
 
 No upstream commit identifier was supplied; these are snapshot content hashes, not runtime acceptance evidence.
+
+## Vectors controls extension — 23 December 2026
+
+Adapted from the local canonical Gamma repository (`~/projects/gamma/src/components/`, upstream `https://github.com/skunkworq/gamma`) to bring `/vectors/` and `/vectors/grounded/` onto the Gamma control language (ArcSelect visual menu/trigger, SearchField, Badge) while preserving semantic `<select>` form contracts, explicit label bindings, and zero inline `<svg>` nodes inside collection filter regions.
+
+- GammaSelect.tsx: SHA256 e44bc32ba73aad6527abd398c3595fe71529ad5d40e2627b5b66b71dd55bb38e
+- select.css: SHA256 99f03529a9c20059c3e7d1234140d7c8263683a50e3cbb13c22418df004b0a19
+- SearchField.tsx: SHA256 dff1d71a5fad1f1a321ec83cf48e5e65a29f3b0bfdf9ed338d84d9ae26c0f71f
+- search-field.css: SHA256 8dfb52a51962f2001bb12b94d3f6126844f05c69a3ad270f080bb148c9688fe6
+- Badge.tsx: SHA256 11188bcad5b1d918fb6593ad45a344f9c05b4786d0cd1eb8e95c3abc0b2a4a45
+- badge.css: SHA256 4070301f720d4983695030a65a372ef30a2ca507f1ed5c0a33f61b2c669e46a6
+
+Scoped Vectors editorial tokens live in `app/editorial.css` (`.vectors-library`); stylesheets are imported in `app/globals.css`.

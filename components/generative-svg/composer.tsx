@@ -4,7 +4,15 @@ import { STUDIES, STUDY_REGISTRY } from '@/lib/generative-svg/model'
 import { composeSvg, effects, frames, presets, type Composition } from '@/lib/generative-svg/composition'
 import type { Appearance } from '@/lib/generative-svg/render'
 import { useVectorCopy } from '@/components/vectors/use-vector-copy'
+import { GammaButton } from '@/components/gamma/GammaButton'
+import { GammaSelect } from '@/components/gamma/GammaSelect'
+import { RangeSlider } from '@/components/gamma/RangeSlider'
 import styles from './atlas.module.css'
+
+const STUDY_OPTIONS = STUDIES.map((s) => ({ value: s.id, label: s.title }))
+const OVERLAY_OPTIONS = [{ value: '', label: 'None' }, ...STUDY_OPTIONS]
+const EFFECT_OPTIONS = effects.map((k) => ({ value: k, label: k }))
+const FRAME_OPTIONS = frames.map((k) => ({ value: k, label: k }))
 
 export function Composer({
   recipe: c,
@@ -18,30 +26,25 @@ export function Composer({
   const svg = useMemo(() => composeSvg(c, appearance), [c, appearance])
   const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)
   const update = (change: Partial<Composition>) => setRecipe((prev) => ({ ...prev, ...change }))
-  const options = STUDIES.map((s) => (
-    <option key={s.id} value={s.id}>
-      {s.title}
-    </option>
-  ))
+
   function parameters(layer: 'base' | 'overlay') {
     const key = layer === 'base' ? 'baseValues' : 'overlayValues'
     const study = STUDY_REGISTRY.get(c[layer])
     return study?.parameters.map((p) => (
-      <label key={p.key} className={styles.slider}>
-        {p.label}
-        <input
-          type="range"
-          aria-label={layer + ' ' + p.label}
-          min={p.min}
-          max={p.max}
-          step={p.step}
-          value={c[key]?.[p.key] ?? p.initial}
-          onChange={(e) => update({ [key]: { ...c[key], [p.key]: +e.target.value } })}
-        />
-        <output>{c[key]?.[p.key] ?? p.initial}</output>
-      </label>
+      <RangeSlider
+        key={`${layer}-${p.key}`}
+        size="sm"
+        label={p.label}
+        aria-label={layer + ' ' + p.label}
+        min={p.min}
+        max={p.max}
+        step={p.step}
+        value={c[key]?.[p.key] ?? p.initial}
+        onChange={(next) => update({ [key]: { ...c[key], [p.key]: next } })}
+      />
     ))
   }
+
   const slider = (
     key: 'rotation' | 'scale' | 'opacity' | 'count',
     label: string,
@@ -49,95 +52,101 @@ export function Composer({
     max: number,
     unit = '',
   ) => (
-    <label className={styles.slider}>
-      {label}
-      <input
-        type="range"
-        aria-label={label}
-        min={min}
-        max={max}
-        value={c[key]}
-        onChange={(e) => update({ [key]: +e.target.value })}
-      />
-      <output>
-        {c[key]}
-        {unit}
-      </output>
-    </label>
+    <RangeSlider
+      size="sm"
+      label={label}
+      aria-label={label}
+      min={min}
+      max={max}
+      step={1}
+      value={c[key]}
+      formatValue={(v) => `${v}${unit}`}
+      onChange={(next) => update({ [key]: next })}
+    />
   )
+
   return (
     <>
-      <div className={styles.controls}>
-        <span>Start with a preset</span>
-        {Object.entries(presets).map(([name, value]) => (
-          <button key={name} type="button" aria-pressed={c === value} onClick={() => setRecipe(value)}>
-            {name}
-          </button>
-        ))}
+      <div className={styles.presetBar}>
+        <span className={styles.presetLabel}>Start with a preset</span>
+        <div className={styles.presetRow}>
+          {Object.entries(presets).map(([name, value]) => (
+            <GammaButton
+              key={name}
+              type="button"
+              variant="secondary"
+              size="sm"
+              aria-pressed={c === value}
+              onClick={() => setRecipe(value)}
+            >
+              {name}
+            </GammaButton>
+          ))}
+        </div>
       </div>
       <div className={styles.composer}>
         <div className={styles.proof}>
-          <img
-            src={url}
-            width={320}
-            height={240}
-            alt={`${c.base} · ${c.effect}${c.overlay ? ' with ' + c.overlay : ''}`}
-          />
-          <div className={styles.controls}>
-            <a href={url} download={c.base + '-' + c.effect.toLowerCase() + '.svg'}>
+          <div className={styles.proofFrame}>
+            <img
+              src={url}
+              width={320}
+              height={240}
+              alt={`${c.base} · ${c.effect}${c.overlay ? ' with ' + c.overlay : ''}`}
+            />
+          </div>
+          <div className={styles.exportRow}>
+            <a
+              className="gamma-button gamma-button-primary gamma-button-md"
+              href={url}
+              download={c.base + '-' + c.effect.toLowerCase() + '.svg'}
+            >
               Download composition ↓
             </a>
             <Copy key={JSON.stringify([c, appearance])} svg={svg} />
           </div>
         </div>
         <div className={styles.settings}>
-          <label>
-            Base drawing
-            <select value={c.base} onChange={(e) => update({ base: e.target.value, baseValues: undefined })}>
-              {options}
-            </select>
-          </label>
+          <GammaSelect
+            label="Base drawing"
+            size="sm"
+            value={c.base}
+            options={STUDY_OPTIONS}
+            onChange={(e) => update({ base: e.target.value, baseValues: undefined })}
+          />
           {parameters('base')}
           <div className={styles.pair}>
-            <label>
-              Repeat
-              <select
-                value={c.effect}
-                onChange={(e) =>
-                  update({
-                    effect: e.target.value as Composition['effect'],
-                    count: Math.min(c.count, e.target.value === 'Tiles' ? 6 : 12),
-                  })
-                }
-              >
-                {effects.map((k) => (
-                  <option key={k}>{k}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Frame
-              <select value={c.frame} onChange={(e) => update({ frame: e.target.value as Composition['frame'] })}>
-                {frames.map((k) => (
-                  <option key={k}>{k}</option>
-                ))}
-              </select>
-            </label>
+            <GammaSelect
+              label="Repeat"
+              size="sm"
+              value={c.effect}
+              options={EFFECT_OPTIONS}
+              onChange={(e) =>
+                update({
+                  effect: e.target.value as Composition['effect'],
+                  count: Math.min(c.count, e.target.value === 'Tiles' ? 6 : 12),
+                })
+              }
+            />
+            <GammaSelect
+              label="Frame"
+              size="sm"
+              value={c.frame}
+              options={FRAME_OPTIONS}
+              onChange={(e) => update({ frame: e.target.value as Composition['frame'] })}
+            />
           </div>
           {c.effect !== 'Single' &&
             c.effect !== 'Mirror' &&
             slider('count', c.effect === 'Tiles' ? 'Grid size' : 'Copies', 2, c.effect === 'Tiles' ? 6 : 12)}
           {slider('rotation', 'Rotation', -180, 180, '°')}
-          <label>
-            Overlay
-            <select
-              value={c.overlay}
-              onChange={(e) => update({ overlay: e.target.value, overlayValues: undefined })}
-            >
-              <option value="">None</option>
-              {options}
-            </select>
-          </label>
+          <div className={styles.settingsDivider} />
+          <GammaSelect
+            label="Overlay"
+            size="sm"
+            value={c.overlay}
+            options={OVERLAY_OPTIONS}
+            onChange={(e) => update({ overlay: e.target.value, overlayValues: undefined })}
+          />
           {c.overlay && (
             <>
               {parameters('overlay')}
@@ -147,18 +156,25 @@ export function Composer({
           )}
         </div>
       </div>
-      <p>
+      <p className={styles.caption}>
         Tune each layer independently. The frame clips both layers. The SVG keeps the layers separate and includes
         the recipe.
       </p>
     </>
   )
 }
+
 function Copy({ svg }: { svg: string }) {
   const { copy, feedback } = useVectorCopy()
   return (
-    <button type="button" disabled={feedback.status === 'copying'} onClick={() => void copy('SVG', () => svg)}>
+    <GammaButton
+      type="button"
+      variant="secondary"
+      size="md"
+      disabled={feedback.status === 'copying'}
+      onClick={() => void copy('SVG', () => svg)}
+    >
       {feedback.status === 'copied' ? 'Copied' : feedback.status === 'error' ? 'Retry copy' : 'Copy composition'}
-    </button>
+    </GammaButton>
   )
 }

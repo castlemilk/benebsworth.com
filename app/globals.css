@@ -13,6 +13,9 @@
 @source not "../**/*.test.tsx";
 @source not "../**/*.spec.ts";
 @import "../components/gamma/controls.css";
+@import "../components/gamma/select.css";
+@import "../components/gamma/search-field.css";
+@import "../components/gamma/badge.css";
 @import "./editorial.css";
 @import "../components/blog/article-navigation.css";
 @plugin "@tailwindcss/typography";

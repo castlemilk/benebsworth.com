@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { stamp, verifyArtifact } from './site-release.mjs'
@@ -196,8 +196,9 @@ test('packSiteExportAsync and unpackSiteExportAsync round-trip byte-identically 
   rmSync(join(root, 'out'), { recursive: true, force: true })
   rmSync(join(root, '.next'), { recursive: true, force: true })
 
-  const unpacked = await unpackSiteExportAsync(root, bundleDir, { concurrency: 4 })
+  const unpacked = await unpackSiteExportAsync(root, bundleDir, { deleteArchives: true })
   assert.equal(unpacked.rehydrated, 1)
   assert.equal(verifyArtifact(root, commit).info.commit, commit)
   assert.equal(readFileSync(join(root, 'out/opengraph-image.png'), 'utf8'), 'og-root')
+  assert.equal(existsSync(join(bundleDir, 'part-a1.tar.zst')), false)
 })

@@ -98,5 +98,5 @@ runs:
           done
           rm -rf /tmp/site-export-raw
         fi
-        node scripts/site-export-archive.mjs unpack .next/site-export-stage
+        node scripts/site-export-archive.mjs unpack .next/site-export-stage --delete-archives
         rm -rf .next/site-export-stage

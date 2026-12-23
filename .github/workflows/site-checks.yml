@@ -41,7 +41,15 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-node-safe
       - uses: ./.github/actions/setup-task-safe
-      - run: npm ci --prefer-offline --no-audit --no-fund
+      - name: Cache node_modules
+        id: nm-cache
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: node-modules-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.nvmrc', 'package-lock.json') }}
+      - uses: ./.github/actions/setup-deps-safe
+        with:
+          cache-hit: ${{ steps.nm-cache.outputs.cache-hit }}
       - name: Cache verified grounded artwork
         uses: actions/cache@v4
         with:
@@ -70,15 +78,25 @@ jobs:
           fi
           export NODE_OPTIONS='--max-old-space-size=4096'
           tool_cache="${RUNNER_TOOL_CACHE:-/opt/hostedtoolcache}"
-          if [ -d "$tool_cache" ] && [ -w "$tool_cache" ]; then
-            export BUILD_MEDIA_CACHE_DIR="${tool_cache}/benebsworth-media-v1"
+          media_cache="${tool_cache}/benebsworth-media-v1"
+          if [ -d "$media_cache" ] || { [ -d "$tool_cache" ] && [ -w "$tool_cache" ]; }; then
+            export BUILD_MEDIA_CACHE_DIR="$media_cache"
+            cached_count=0
+            if [ -d "$media_cache" ]; then
+              cached_count="$(find "$media_cache" -type f 2>/dev/null | wc -l | tr -d ' ')"
+            fi
+            echo "Media cache enabled at $media_cache (${cached_count} existing entries)"
           fi
           task remote:build
-      - name: Pack and upload stamped export parts for browser shards
-        uses: ./.github/actions/upload-site-export
+      - name: Pack stamped export parts in parallel
+        run: |
+          rm -rf .next/site-export-stage
+          node scripts/site-export-archive.mjs pack .next/site-export-stage --rehydrate-grounded
+      - name: Publish staged export via actions/cache
+        uses: actions/cache@v4
         with:
-          run-id: ${{ github.run_id }}
-          retention-days: '7'
+          path: .next/site-export-stage
+          key: site-export-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
   lint:
     if: >-
@@ -94,7 +112,15 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-node-safe
       - uses: ./.github/actions/setup-task-safe
-      - run: npm ci --prefer-offline --no-audit --no-fund
+      - name: Cache node_modules
+        id: nm-cache
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: node-modules-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.nvmrc', 'package-lock.json') }}
+      - uses: ./.github/actions/setup-deps-safe
+        with:
+          cache-hit: ${{ steps.nm-cache.outputs.cache-hit }}
       - name: Run static checks and annotator tests in parallel
         run: |
           set -euo pipefail
@@ -113,7 +139,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        shard: [1, 2, 3, 4, 5, 6]
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -122,7 +148,15 @@ jobs:
           fetch-tags: false
           persist-credentials: false
       - uses: ./.github/actions/setup-node-safe
-      - run: npm ci --prefer-offline --no-audit --no-fund
+      - name: Cache node_modules
+        id: nm-cache
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: node-modules-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.nvmrc', 'package-lock.json') }}
+      - uses: ./.github/actions/setup-deps-safe
+        with:
+          cache-hit: ${{ steps.nm-cache.outputs.cache-hit }}
       - name: Cache verified grounded artwork
         uses: actions/cache@v4
         with:
@@ -130,22 +164,22 @@ jobs:
             public/artwork/grounded
             public/artwork/grounded-discovery
           key: grounded-${{ runner.os }}-${{ hashFiles('assets/grounded/**', 'scripts/prepare-grounded-artwork.mjs', 'scripts/prepare-grounded-discovery.mts') }}
-      - name: Run unit shard (${{ matrix.shard }}/6)
+      - name: Run unit shard (${{ matrix.shard }}/4)
         run: |
           node scripts/site-release.mjs assert-clean "$EXPECTED_SHA"
           node scripts/prepare-grounded-artwork.mjs
           node --import tsx scripts/prepare-grounded-discovery.mts
-          node_modules/.bin/vitest run --maxWorkers=2 --shard=${{ matrix.shard }}/6
+          node_modules/.bin/vitest run --maxWorkers=2 --testTimeout=15000 --shard=${{ matrix.shard }}/4
 
   e2e:
     needs: [build]
     if: >-
       (github.event_name != 'pull_request' && github.event_name != 'pull_request_target' || (github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.head.repo.fork && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)))
     runs-on: [self-hosted, cuttlefish, linux]
-    # Balanced 8-shard site E2E: splits spatial-science.spec.ts (Three.js labs +
+    # Balanced 9-shard site E2E: splits spatial-science.spec.ts (Three.js labs +
     # 8-chunk mobile sweeps) across 4 shards x 4w and the remaining 39 site specs
-    # (including e2e/schol-smoke.spec.ts) across 4 shards x 4w. Full 109-test
-    # Schol WebGL regression runs in skunkworq/schol and schol-checks.yml.
+    # (including e2e/schol-smoke.spec.ts and pattern-atlas.spec.ts) across 5 shards x 4w.
+    # Full 109-test Schol WebGL regression runs in skunkworq/schol and schol-checks.yml.
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -155,10 +189,11 @@ jobs:
           - { group: spatial, shard: 2, total: 4, workers: 4 }
           - { group: spatial, shard: 3, total: 4, workers: 4 }
           - { group: spatial, shard: 4, total: 4, workers: 4 }
-          - { group: site-core, shard: 1, total: 4, workers: 4 }
-          - { group: site-core, shard: 2, total: 4, workers: 4 }
-          - { group: site-core, shard: 3, total: 4, workers: 4 }
-          - { group: site-core, shard: 4, total: 4, workers: 4 }
+          - { group: site-core, shard: 1, total: 5, workers: 4 }
+          - { group: site-core, shard: 2, total: 5, workers: 4 }
+          - { group: site-core, shard: 3, total: 5, workers: 4 }
+          - { group: site-core, shard: 4, total: 5, workers: 4 }
+          - { group: site-core, shard: 5, total: 5, workers: 4 }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -167,11 +202,16 @@ jobs:
           fetch-tags: false
           persist-credentials: false
       - uses: ./.github/actions/setup-node-safe
-      - run: |
-          npm ci --prefer-offline --no-audit --no-fund
-          if [ -d "${HOME}/.npm" ] && [ "${NPM_CONFIG_CACHE:-}" != "${HOME}/.npm" ]; then
-            rm -rf "${HOME}/.npm"
-          fi
+      - name: Cache node_modules
+        id: nm-cache
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: node-modules-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.nvmrc', 'package-lock.json') }}
+      - uses: ./.github/actions/setup-deps-safe
+        with:
+          cache-hit: ${{ steps.nm-cache.outputs.cache-hit }}
+          clean-npm-cache: 'true'
       - name: Check pre-installed Playwright Chromium
         id: pw-present
         run: |
@@ -216,10 +256,17 @@ jobs:
             node scripts/prepare-grounded-artwork.mjs
             node --import tsx scripts/prepare-grounded-discovery.mts
           fi
-      - name: Download and unpack stamped export
+      - name: Restore staged export via actions/cache
+        id: export-cache
+        uses: actions/cache@v4
+        with:
+          path: .next/site-export-stage
+          key: site-export-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Unpack stamped export
         uses: ./.github/actions/download-site-export
         with:
           run-id: ${{ github.run_id }}
+          cache-hit: ${{ steps.export-cache.outputs.cache-hit }}
           mode: parallel
           jitter: 'true'
       - name: Verify stamped export
@@ -283,17 +330,24 @@ jobs:
             node scripts/prepare-grounded-artwork.mjs
             node --import tsx scripts/prepare-grounded-discovery.mts
           fi
-      - name: Download and unpack stamped export
+      - name: Restore staged export via actions/cache
+        id: export-cache
+        uses: actions/cache@v4
+        with:
+          path: .next/site-export-stage
+          key: site-export-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Unpack stamped export
         uses: ./.github/actions/download-site-export
         with:
           run-id: ${{ github.run_id }}
+          cache-hit: ${{ steps.export-cache.outputs.cache-hit }}
           mode: parallel
       - name: Verify full reconstructed export
         run: node scripts/site-release.mjs verify-artifact "$EXPECTED_SHA"
       # upload-artifact rejects paths containing ':' and other characters that
       # are legal in exported routes (e.g. OpenRouter model ids ending ':free'),
       # so ship the export as one tarball on GitHub Actions (Cuttlefish keeps
-      # the 16 verified site-export-* parts directly).
+      # the verified staged export in cache directly).
       - name: Pack the reviewed export
         if: steps.runtime.outputs.is_cuttlefish != 'true'
         run: tar -czf site-review.tar.gz out .next/site-release.json

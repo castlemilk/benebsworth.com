@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { uploadAllExportParts, uploadPartWithRetry } from './upload-site-export.mjs'
+import { parseCliArgs, uploadAllExportParts, uploadPartWithRetry } from './upload-site-export.mjs'
 
 test('uploadPartWithRetry accepts artifacts that finalized after an HTTP timeout', async () => {
   const calls = []
@@ -105,4 +105,23 @@ test('uploadAllExportParts uploads parts concurrently with bounded concurrency a
     assert.equal(call.options.compressionLevel, 0)
     assert.equal(call.options.retentionDays, 1)
   }
+})
+
+test('parseCliArgs supports --skip-pack and custom staging dir', () => {
+  const parsed = parseCliArgs([
+    '--run-id',
+    '777',
+    '--retention-days',
+    '3',
+    '--concurrency',
+    '4',
+    '--staging-dir',
+    '.next/site-export-stage',
+    '--skip-pack',
+  ])
+  assert.equal(parsed.runId, '777')
+  assert.equal(parsed.retentionDays, 3)
+  assert.equal(parsed.concurrency, 4)
+  assert.equal(parsed.skipPack, true)
+  assert.ok(parsed.stagingDir.endsWith('.next/site-export-stage'))
 })

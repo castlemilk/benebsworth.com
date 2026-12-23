@@ -96,12 +96,13 @@ export async function uploadAllExportParts(
   return results
 }
 
-function parseCliArgs(argv) {
+export function parseCliArgs(argv) {
   let runId = process.env.GITHUB_RUN_ID ?? ''
   let retentionDays = 7
   let concurrency = DEFAULT_CONCURRENCY
   let stagingDir = '/tmp/site-export'
   let rehydrateGrounded = true
+  let skipPack = false
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i]
@@ -110,6 +111,7 @@ function parseCliArgs(argv) {
     else if (arg === '--concurrency') concurrency = Number(argv[++i])
     else if (arg === '--staging-dir') stagingDir = argv[++i] ?? stagingDir
     else if (arg === '--no-rehydrate-grounded') rehydrateGrounded = false
+    else if (arg === '--skip-pack') skipPack = true
     else throw new Error(`Unknown option: ${arg}`)
   }
   if (!runId) throw new Error('Missing --run-id (or GITHUB_RUN_ID)')
@@ -119,19 +121,23 @@ function parseCliArgs(argv) {
   if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 16) {
     throw new Error(`Invalid --concurrency: ${concurrency}`)
   }
-  return { runId, retentionDays, concurrency, stagingDir: resolve(stagingDir), rehydrateGrounded }
+  return { runId, retentionDays, concurrency, stagingDir: resolve(stagingDir), rehydrateGrounded, skipPack }
 }
 
 async function main() {
   const opts = parseCliArgs(process.argv.slice(2))
   const root = process.cwd()
   const t0 = performance.now()
-  rmSync(opts.stagingDir, { recursive: true, force: true })
+  if (!opts.skipPack) {
+    rmSync(opts.stagingDir, { recursive: true, force: true })
+  }
   try {
-    const packed = await packSiteExportAsync(root, opts.stagingDir, {
-      rehydrateGrounded: opts.rehydrateGrounded,
-    })
-    const packMs = Math.round(performance.now() - t0)
+    const packed = opts.skipPack
+      ? null
+      : await packSiteExportAsync(root, opts.stagingDir, {
+          rehydrateGrounded: opts.rehydrateGrounded,
+        })
+    const packMs = opts.skipPack ? 0 : Math.round(performance.now() - t0)
     const tUpload = performance.now()
     const client = new DefaultArtifactClient()
     const uploaded = await uploadAllExportParts(client, {
@@ -141,12 +147,14 @@ async function main() {
       concurrency: opts.concurrency,
     })
     const uploadMs = Math.round(performance.now() - tUpload)
-    const totalBytes = Object.values(packed.sizes).reduce((sum, n) => sum + n, 0)
+    const totalBytes = packed
+      ? Object.values(packed.sizes).reduce((sum, n) => sum + n, 0)
+      : uploaded.reduce((sum, entry) => sum + (entry.size ?? 0), 0)
     process.stdout.write(
       JSON.stringify(
         {
-          rehydratedFromPublic: packed.rehydratedFromPublic,
-          packedFiles: packed.packedFiles,
+          rehydratedFromPublic: packed?.rehydratedFromPublic ?? null,
+          packedFiles: packed?.packedFiles ?? null,
           parts: uploaded.length,
           totalBytes,
           packMs,
@@ -158,7 +166,9 @@ async function main() {
       ) + '\n',
     )
   } finally {
-    rmSync(opts.stagingDir, { recursive: true, force: true })
+    if (!opts.skipPack) {
+      rmSync(opts.stagingDir, { recursive: true, force: true })
+    }
   }
 }
 

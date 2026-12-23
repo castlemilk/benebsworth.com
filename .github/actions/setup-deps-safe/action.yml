@@ -1,0 +1,32 @@
+name: Setup npm dependencies with cache verification
+description: Install npm dependencies when the caller's top-level node_modules cache misses or lacks expected CLI binaries, with optional ~/.npm cleanup.
+inputs:
+  cache-hit:
+    description: Value of steps.<cache>.outputs.cache-hit from a top-level actions/cache@v4 step
+    required: false
+    default: 'false'
+  clean-npm-cache:
+    description: Remove ~/.npm after npm ci to conserve container disk space
+    required: false
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - name: Ensure node_modules installed and executable
+      shell: bash
+      run: |
+        set -euo pipefail
+        if [ "${{ inputs.cache-hit }}" = "true" ] \
+          && [ -x node_modules/.bin/next ] \
+          && [ -x node_modules/.bin/vitest ] \
+          && [ -x node_modules/.bin/playwright ]; then
+          echo "Using cached node_modules (verified next, vitest, playwright binaries)"
+          exit 0
+        fi
+        if [ "${{ inputs.cache-hit }}" = "true" ]; then
+          echo "Cached node_modules missing expected binaries; reinstalling via npm ci"
+        fi
+        npm ci --prefer-offline --no-audit --no-fund
+        if [ "${{ inputs.clean-npm-cache }}" = "true" ] && [ -d "${HOME}/.npm" ] && [ "${NPM_CONFIG_CACHE:-}" != "${HOME}/.npm" ]; then
+          rm -rf "${HOME}/.npm"
+        fi

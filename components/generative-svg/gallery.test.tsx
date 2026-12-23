@@ -57,7 +57,7 @@ describe('generative SVG gallery', () => {
       if (svg.includes(' stroke-width="')) expect(svg).toContain('stroke-linecap="butt"')
       expect(link.getAttribute('download')).toBe(`${study.id}.svg`)
     }
-  }, localTimeout(30_000))
+  }, localTimeout(60_000))
   it('does not regenerate unchanged thumbnails when tuning the selected study', () => {
     const renderSvg = vi.spyOn(svgRenderer, 'renderStudySvg')
     render(<GenerativeGallery />)

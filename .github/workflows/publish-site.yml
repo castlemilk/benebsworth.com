@@ -145,7 +145,7 @@ jobs:
             --staging-dir .next/site-export-stage \
             --run-id "${{ github.run_id }}" \
             --retention-days 1 \
-            --concurrency 10
+            --concurrency 6
       - name: Publish staged export via rig-local actions/cache
         uses: actions/cache@v4
         with:
@@ -239,9 +239,9 @@ jobs:
     if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: [build]
     runs-on: [self-hosted, cuttlefish, linux]
-    # Balanced 9-shard site E2E: splits spatial-science.spec.ts (Three.js labs +
+    # Balanced 8-shard site E2E: splits spatial-science.spec.ts (Three.js labs +
     # 8-chunk mobile sweeps) across 4 shards x 4w and the remaining 39 site specs
-    # (including e2e/schol-smoke.spec.ts and pattern-atlas.spec.ts) across 5 shards x 4w.
+    # (including e2e/schol-smoke.spec.ts and pattern-atlas.spec.ts) across 4 shards x 4w.
     # Full 109-test Schol WebGL regression runs in skunkworq/schol and schol-checks.yml.
     timeout-minutes: 20
     strategy:
@@ -252,11 +252,10 @@ jobs:
           - { group: spatial, shard: 2, total: 4, workers: 4 }
           - { group: spatial, shard: 3, total: 4, workers: 4 }
           - { group: spatial, shard: 4, total: 4, workers: 4 }
-          - { group: site-core, shard: 1, total: 5, workers: 4 }
-          - { group: site-core, shard: 2, total: 5, workers: 4 }
-          - { group: site-core, shard: 3, total: 5, workers: 4 }
-          - { group: site-core, shard: 4, total: 5, workers: 4 }
-          - { group: site-core, shard: 5, total: 5, workers: 4 }
+          - { group: site-core, shard: 1, total: 4, workers: 4 }
+          - { group: site-core, shard: 2, total: 4, workers: 4 }
+          - { group: site-core, shard: 3, total: 4, workers: 4 }
+          - { group: site-core, shard: 4, total: 4, workers: 4 }
     steps:
       - uses: actions/checkout@v4
         with:

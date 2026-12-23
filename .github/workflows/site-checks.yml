@@ -60,22 +60,12 @@ jobs:
       - name: Build and stamp static export
         run: |
           set -euo pipefail
-          mem_bytes=0
-          if [ -r /sys/fs/cgroup/memory.max ]; then
-            raw="$(cat /sys/fs/cgroup/memory.max)"
-            if [[ "$raw" =~ ^[0-9]+$ ]]; then mem_bytes="$raw"; fi
-          fi
-          if [ "$mem_bytes" -eq 0 ] || [ "$mem_bytes" -ge 15000000000 ]; then
-            export NEXT_BUILD_CPUS=5
-            export NEXT_STATIC_GEN_CONCURRENCY=14
-            export RAYON_NUM_THREADS=6
-            export UV_THREADPOOL_SIZE=8
-          else
-            export NEXT_BUILD_CPUS=3
-            export NEXT_STATIC_GEN_CONCURRENCY=10
-            export RAYON_NUM_THREADS=4
-            export UV_THREADPOOL_SIZE=6
-          fi
+          export NEXT_BUILD_CPUS=3
+          export NEXT_STATIC_GEN_CONCURRENCY=12
+          export RAYON_NUM_THREADS=2
+          export UV_THREADPOOL_SIZE=4
+          export TOKIO_WORKER_THREADS=2
+          export VIPS_CONCURRENCY=2
           export NODE_OPTIONS='--max-old-space-size=4096'
           tool_cache="${RUNNER_TOOL_CACHE:-/opt/hostedtoolcache}"
           media_cache="${tool_cache}/benebsworth-media-v1"

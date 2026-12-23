@@ -4,8 +4,11 @@ import { constants } from 'node:fs'
 import { lstat, mkdir, open, readdir } from 'node:fs/promises'
 import { dirname, join, parse, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { brotliCompressSync, brotliDecompressSync, constants as zlib } from 'node:zlib'
+import { brotliCompress, brotliCompressSync, brotliDecompressSync, constants as zlib } from 'node:zlib'
+import { promisify } from 'node:util'
 import { ROOT, THEMES, CATALOGUE_SHA256, CATALOGUE_BYTES, REVIEWED_ARTWORK_COUNT, sha256, renderWebp } from './import-grounded-artwork.mjs'
+
+const brotliCompressAsync = promisify(brotliCompress)
 
 export const CHUNK_BYTES = 32768
 // Exact reviewed server-only source size, not a growth budget or client payload cap.
@@ -120,6 +123,21 @@ export function encodeArtwork(art, originals) {
  validateEntry(entry, art)
  return { entry, chunks }
 }
+export async function encodeArtworkAsync(art, originals) {
+ assert.equal(originals.length, THEMES.length)
+ originals.forEach((data, index) => {
+  const variant = art.variants[THEMES[index]]
+  integer(data.length, MAX_SVG_BYTES)
+  assert.equal(data.length, variant.bytes); assert.equal(sha256(data), variant.sha256, 'Original SVG hash mutation')
+ })
+ const raw = Buffer.concat(originals)
+ const compressed = await brotliCompressAsync(raw, { params: { [zlib.BROTLI_PARAM_QUALITY]: 11, [zlib.BROTLI_PARAM_LGWIN]: 22 } })
+ const chunks = []
+ for (let offset = 0; offset < compressed.length; offset += CHUNK_BYTES) chunks.push(compressed.subarray(offset, offset + CHUNK_BYTES))
+ const entry = { slug: art.slug, rawBytes: raw.length, rawSha256: sha256(raw), compressedBytes: compressed.length, compressedSha256: sha256(compressed), parts: chunks.map(data => ({ sha256: sha256(data), bytes: data.length })) }
+ validateEntry(entry, art)
+ return { entry, chunks }
+}
 export function decodeArtwork(entry, art, chunks) {
  validateEntry(entry, art)
  assert.equal(chunks.length, entry.parts.length)
@@ -169,13 +187,20 @@ async function existingOutputs(root, catalogue, create) {
  const missing = new Set()
  for (const art of catalogue) {
   await directory(resolve(root, `public/artwork/grounded/${art.slug}`), create)
-  for (const asset of assetsFor(art)) {
+ }
+ const allAssets = catalogue.flatMap(assetsFor)
+ const CONCURRENCY = 24
+ let cursor = 0
+ const worker = async () => {
+  while (cursor < allAssets.length) {
+   const asset = allAssets[cursor++]
    const data = await readBounded(resolve(root, asset.path), asset.bytes, true)
    if (!data) { missing.add(asset.path); continue }
    assert.equal(data.length, asset.bytes, `Existing asset byte count mutation: ${asset.path}`)
    assert.equal(sha256(data), asset.hash, `Existing asset hash mutation: ${asset.path}`)
   }
  }
+ await Promise.all(Array.from({ length: Math.min(CONCURRENCY, allAssets.length) }, worker))
  return missing
 }
 export async function packageGroundedAssets({ root = ROOT } = {}) {
@@ -211,22 +236,30 @@ export async function prepareGroundedAssets({ root = ROOT, check = false, render
  manifest.artworks.forEach((entry, index) => validateEntry(entry, catalogue[index]))
  const missing = await existingOutputs(root, catalogue, !check)
  let written = 0
- // Sequential artwork and render loops bound native raster memory. Reuse the
- // importer's exact renderer; encoder drift fails before writing this artwork.
- for (let index = 0; index < catalogue.length; index++) {
-  const art = catalogue[index], originals = await readSources(root, manifest.artworks[index], art)
-  const pending = []
-  for (const asset of assetsFor(art)) {
-   if (!missing.has(asset.path)) continue
-   assert(!check, `Missing prepared asset: ${asset.path}`)
-   const master = originals[THEMES.indexOf(asset.theme)]
-   const data = asset.kind === 'master' ? master : await renderer(master, asset.size)
-   assert.equal(data.length, asset.bytes, `Renderer byte count drift: ${asset.path}`)
-   assert.equal(sha256(data), asset.hash, `Renderer hash drift: ${asset.path}`)
-   pending.push([asset.path, data])
+ // Bounded artwork + render concurrency keeps native raster memory tight while
+ // restoring a fresh checkout cleanly across cores. Every asset for an artwork
+ // is verified against its pinned byte length and SHA-256 before any file for
+ // that artwork is written.
+ const ARTWORK_CONCURRENCY = 6
+ let artCursor = 0
+ const artWorker = async () => {
+  while (artCursor < catalogue.length) {
+   const index = artCursor++
+   const art = catalogue[index], originals = await readSources(root, manifest.artworks[index], art)
+   const needed = assetsFor(art).filter(asset => missing.has(asset.path))
+   if (needed.length === 0) continue
+   for (const asset of needed) assert(!check, `Missing prepared asset: ${asset.path}`)
+   const pending = await Promise.all(needed.map(async asset => {
+    const master = originals[THEMES.indexOf(asset.theme)]
+    const data = asset.kind === 'master' ? master : await renderer(master, asset.size)
+    assert.equal(data.length, asset.bytes, `Renderer byte count drift: ${asset.path}`)
+    assert.equal(sha256(data), asset.hash, `Renderer hash drift: ${asset.path}`)
+    return [asset.path, data]
+   }))
+   for (const [path, data] of pending) { await writeMissing(resolve(root, path), data); written++ }
   }
-  for (const [path, data] of pending) { await writeMissing(resolve(root, path), data); written++ }
  }
+ await Promise.all(Array.from({ length: Math.min(ARTWORK_CONCURRENCY, catalogue.length) }, artWorker))
  assert.equal((await existingOutputs(root, catalogue, false)).size, 0, 'Incomplete prepared assets')
  return { ...sourceStats(manifest), files: catalogue.length * 9, written, verified: catalogue.length * 9 - written }
 }

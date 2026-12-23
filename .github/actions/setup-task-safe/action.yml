@@ -1,0 +1,78 @@
+name: Setup Go Task with shared toolcache
+description: Reuse or pre-warm pinned go-task binary in /opt/hostedtoolcache under flock so warm Cuttlefish jobs add Task to GITHUB_PATH in 0.0s, falling back cleanly to go-task/setup-task@v1.
+inputs:
+  version:
+    description: Exact go-task version without leading v
+    required: false
+    default: '3.55.0'
+runs:
+  using: composite
+  steps:
+    - name: Pre-warm shared Task toolcache safely
+      id: cache
+      shell: bash
+      env:
+        TASK_VER: ${{ inputs.version }}
+      run: |
+        set -euo pipefail
+        arch="$(uname -m)"
+        case "$arch" in
+          aarch64|arm64) tool_arch="arm64" ;;
+          x86_64|amd64)  tool_arch="amd64" ;;
+          *)             tool_arch="$arch" ;;
+        esac
+        tool_cache="${RUNNER_TOOL_CACHE:-/opt/hostedtoolcache}"
+        target="${tool_cache}/task/${TASK_VER}/${tool_arch}"
+        complete="${target}.complete"
+
+        use_ready() {
+          if [ -x "${target}/bin/task" ]; then
+            echo "${target}/bin" >> "$GITHUB_PATH"
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            return 0
+          fi
+          return 1
+        }
+
+        if [ -f "$complete" ] && use_ready; then
+          echo "Shared toolcache warm for Task v${TASK_VER} (${tool_arch}) at ${target}/bin"
+          exit 0
+        fi
+
+        if [ "$(uname -s)" = "Linux" ] && [ -d "$tool_cache" ] && [ -w "$tool_cache" ] && command -v flock >/dev/null 2>&1; then
+          lock_file="${tool_cache}/.setup-task-${TASK_VER}-${tool_arch}.lock"
+          exec 9>"$lock_file"
+          if flock -w 120 9; then
+            if [ -f "$complete" ] && use_ready; then
+              echo "Shared toolcache warmed by sibling container for Task v${TASK_VER} (${tool_arch})"
+              exit 0
+            fi
+            tmp_base="${tool_cache}/task/${TASK_VER}"
+            mkdir -p "$tmp_base"
+            tmp_dir="$(mktemp -d "${tmp_base}/.tmp-${tool_arch}-XXXXXX")"
+            tarball="${tmp_dir}.tar.gz"
+            url="https://github.com/go-task/task/releases/download/v${TASK_VER}/task_linux_${tool_arch}.tar.gz"
+            echo "Pre-warming Task v${TASK_VER} under flock from ${url}"
+            if curl -fsSL --retry 3 --retry-delay 2 "$url" -o "$tarball" \
+              && mkdir -p "${tmp_dir}/bin" \
+              && tar -xzf "$tarball" -C "${tmp_dir}/bin" task \
+              && [ -x "${tmp_dir}/bin/task" ]; then
+              rm -f "$tarball"
+              rm -rf "$target"
+              mv "$tmp_dir" "$target"
+              touch "$complete"
+              if use_ready; then
+                echo "Populated shared toolcache for Task v${TASK_VER} at ${target}/bin"
+                exit 0
+              fi
+            else
+              rm -rf "$tmp_dir" "$tarball"
+              echo "Shared Task toolcache pre-warm failed; falling back to go-task/setup-task@v1"
+            fi
+          fi
+        fi
+        echo "ready=false" >> "$GITHUB_OUTPUT"
+    - if: steps.cache.outputs.ready != 'true'
+      uses: go-task/setup-task@v1
+      with:
+        version: '3.x'

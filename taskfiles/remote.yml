@@ -15,7 +15,7 @@ tasks:
       - node scripts/site-release.mjs assert-clean "$EXPECTED_SHA"
       - task: ":build:gen:grounded"
       - node scripts/check-blog-assets.mjs --base "${PROSE_BASE:-$EXPECTED_SHA}"
-      - node --test scripts/check-blog-assets.test.mjs scripts/site-release.test.mjs scripts/e2e-shard.test.mjs scripts/site-export-archive.test.mjs scripts/import-schol.test.mjs
+      - node --test scripts/check-blog-assets.test.mjs scripts/site-release.test.mjs scripts/e2e-shard.test.mjs scripts/site-export-archive.test.mjs scripts/import-schol.test.mjs scripts/ci/upload-site-export.test.mjs
       - task: ':verify'
       - node scripts/lint-prose.mjs --changed --ci
       - task: ':clean'
@@ -36,13 +36,31 @@ tasks:
       vars: [EXPECTED_SHA]
     cmds:
       - node scripts/site-release.mjs assert-clean "$EXPECTED_SHA"
-      - node --test scripts/check-blog-assets.test.mjs scripts/site-release.test.mjs scripts/e2e-shard.test.mjs scripts/site-export-archive.test.mjs scripts/import-schol.test.mjs
-      - node --test scripts/check-diagram-coverage.test.mjs scripts/task-env.test.mjs scripts/study-engine/*.test.mjs
-      - task: ':lint:diagrams'
-      - task: ':lint:eslint'
-      - task: ':lint:types'
-      - task: ':lint:prose'
-      - node scripts/lint-prose.mjs --changed --ci
+      - |
+        set -euo pipefail
+        pids=()
+        names=()
+        run_bg() {
+          local name="$1"; shift
+          "$@" &
+          pids+=($!)
+          names+=("$name")
+        }
+        run_bg "ci-node-tests" node --test scripts/check-blog-assets.test.mjs scripts/site-release.test.mjs scripts/e2e-shard.test.mjs scripts/site-export-archive.test.mjs scripts/import-schol.test.mjs scripts/ci/upload-site-export.test.mjs
+        run_bg "script-node-tests" node --test scripts/check-diagram-coverage.test.mjs scripts/task-env.test.mjs scripts/study-engine/*.test.mjs
+        run_bg "lint:diagrams" node scripts/check-diagram-coverage.mjs
+        run_bg "lint:eslint" "{{.BIN}}/eslint" .
+        run_bg "lint:types" "{{.BIN}}/tsc" --noEmit
+        run_bg "lint:prose" node scripts/lint-prose.mjs
+        run_bg "lint:prose:changed" node scripts/lint-prose.mjs --changed --ci
+        failed=0
+        for i in "${!pids[@]}"; do
+          if ! wait "${pids[$i]}"; then
+            echo "::error::remote:lint check failed: ${names[$i]}" >&2
+            failed=1
+          fi
+        done
+        exit "$failed"
 
   unit:
     desc: Vitest unit suite for parallel CI/release pipelines (supports --shard=i/N)
@@ -62,11 +80,31 @@ tasks:
       - task: ':build:gen:grounded'
       - node scripts/check-blog-assets.mjs --base "${PROSE_BASE:-$EXPECTED_SHA}"
       - task: ':clean'
-      - task: ':build'
-        vars: { CLI_ARGS: '' }
-        force: true
-      - node scripts/gen-md-siblings.mjs --check
+      - |
+        set -euo pipefail
+        # Run disjoint prebuild generators concurrently before knowledge index & Next.js export.
+        pids=()
+        node scripts/gen-blog-thumbs.mjs & pids+=($!)
+        node scripts/gen-md-siblings.mjs & pids+=($!)
+        node scripts/gen-study-md.mjs & pids+=($!)
+        node --import tsx scripts/gen-benchmark-outputs.mjs & pids+=($!)
+        failed=0
+        for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
+        exit "$failed"
+      - node --import tsx scripts/index-knowledge.mts index
+      - '{{.BIN}}/next build'
+      - node scripts/og-rewrite.mjs
       - node scripts/check-blog-assets.mjs --base "${PROSE_BASE:-$EXPECTED_SHA}" --sanitize-export
+      - |
+        set -euo pipefail
+        # Run independent postbuild checks + Pagefind build/verify concurrently.
+        pids=()
+        (node --import tsx scripts/build-search.mts out && node --import tsx scripts/check-study-search.mts out) & pids+=($!)
+        node --import tsx scripts/check-grounded-output.mts out & pids+=($!)
+        node scripts/gen-md-siblings.mjs --check & pids+=($!)
+        failed=0
+        for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
+        exit "$failed"
       - node scripts/site-release.mjs stamp "$EXPECTED_SHA"
 
   e2e:

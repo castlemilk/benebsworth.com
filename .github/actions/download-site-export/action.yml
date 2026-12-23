@@ -1,21 +1,29 @@
 name: Download and unpack stamped site export
-description: Download all 16 stamped export parts (either in 8 bounded pairs for parallel E2E shards or in 1 parallel call for solo publish/check jobs), rehydrate tracked public and grounded assets, and clean up temporary archives.
+description: Download all 16 stamped export parts (in 1 parallel call or 8 bounded pairs), unpack zstd parts concurrently, rehydrate tracked public and grounded assets, and clean up temporary archives.
 inputs:
   run-id:
     description: Workflow run ID used to namespace artifact parts
     required: true
   mode:
-    description: Concurrency mode ('batched' for parallel E2E shards, 'parallel' for solo publish/check jobs)
+    description: Concurrency mode ('parallel' for 1 concurrent call, 'batched' for 8 sequential pairs)
     required: false
-    default: 'batched'
+    default: 'parallel'
+  jitter:
+    description: Add a brief 0-2s jitter before parallel download to smooth concurrent shard starts
+    required: false
+    default: 'false'
 runs:
   using: composite
   steps:
-    - name: Prepare solo parallel download
+    - name: Prepare parallel download
       if: inputs.mode == 'parallel'
       shell: bash
-      run: rm -rf /tmp/site-export-raw /tmp/site-export
-    - name: Stagger shard download start
+      run: |
+        rm -rf /tmp/site-export-raw /tmp/site-export
+        if [ "${{ inputs.jitter }}" = "true" ]; then
+          sleep $(( RANDOM % 3 ))
+        fi
+    - name: Stagger batched shard download start
       if: inputs.mode != 'parallel'
       shell: bash
       run: |

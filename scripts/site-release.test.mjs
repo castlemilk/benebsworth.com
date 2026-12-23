@@ -4,7 +4,7 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { articleFiles, assertAnalytics, assertCommit, assertForward, assessDrift, readLiveCommit, assertPreservesRoutes, normalizeEdgeHtml, pickArticlePath, readPublic, stamp, validateArticlePath, validateSha, verifyArtifact, verifyLive } from './site-release.mjs'
+import { articleFiles, assertAnalytics, assertCommit, assertForward, assessDrift, inventory, inventoryAsync, preparePublish, readLiveCommit, assertPreservesRoutes, normalizeEdgeHtml, pickArticlePath, readPublic, stamp, stampAsync, validateArticlePath, validateSha, verifyArtifact, verifyArtifactAsync, verifyLive } from './site-release.mjs'
 
 const xml = (...paths) => `<urlset>${paths.map((p) => `<url><loc>https://benebsworth.com${p}</loc></url>`).join('')}</urlset>`
 function fixture(t) {
@@ -203,4 +203,31 @@ test('drift flags production off master and long-unreleased master work', () => 
   assert.equal(assessDrift({ live: master, master, liveOnMaster: true, unreleased: 0, oldestUnreleasedHours: 0 }).ok, true)
   assert.equal(assessDrift({ live, master, liveOnMaster: true, unreleased: 3, oldestUnreleasedHours: 5 }).ok, true)
   assert.match(assessDrift({ live, master, liveOnMaster: true, unreleased: 3, oldestUnreleasedHours: 80 }).reason, /Publish checked site/)
+})
+
+test('inventoryAsync matches sync inventory byte-for-byte and preparePublish verifies everything in one pass', async (t) => {
+  const f = fixture(t)
+  f.write('out/index.html', '<html><script src="https://www.googletagmanager.com/gtag/js?id=G-TEST1234"></script></html>')
+  const syncFiles = inventory(f.root + '/out')
+  const asyncFiles = await inventoryAsync(f.root + '/out')
+  assert.deepEqual(Object.keys(asyncFiles), Object.keys(syncFiles))
+  assert.deepEqual(asyncFiles, syncFiles)
+
+  const info = await stampAsync(f.root, f.commit)
+  const verified = await verifyArtifactAsync(f.root, f.commit)
+  assert.equal(verified.info.artifactSha256, info.artifactSha256)
+
+  const prepared = await preparePublish(f.root, 'https://example.invalid', f.commit, {
+    measurementId: 'G-TEST1234',
+    checkRemoteMaster: false,
+    fetcher: async (url) => {
+      const pathname = new URL(url).pathname
+      if (pathname === '/sitemap.xml') return new Response(xml('/', '/blog/post/'))
+      if (pathname === '/build-info.json') return new Response(JSON.stringify({ commit: f.commit }))
+      return new Response('not found', { status: 404 })
+    },
+  })
+  assert.equal(prepared.articlePath, '/blog/post/')
+  assert.equal(prepared.forward.forward, true)
+  assert.equal(prepared.routes.missing.length, 0)
 })

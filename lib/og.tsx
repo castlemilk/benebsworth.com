@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og'
+import { createHash, randomUUID } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { ogFonts } from './og-fonts'
@@ -6,6 +7,92 @@ import { ogFonts } from './og-fonts'
 /** Shared 1200×630 OpenGraph card. Rendered at build time (static export). */
 export const OG_SIZE = { width: 1200, height: 630 }
 export const OG_CONTENT_TYPE = 'image/png'
+
+const OG_CACHE_VERSION = 'v1'
+let cachedTemplateHash: string | undefined
+
+function ogCacheRoot(): string {
+  return process.env.BUILD_MEDIA_CACHE_DIR || process.env.OG_CARD_CACHE_DIR || ''
+}
+
+function ogTemplateHash(): string {
+  if (cachedTemplateHash) return cachedTemplateHash
+  const hash = createHash('sha256').update(OG_CACHE_VERSION)
+  try {
+    hash.update(fs.readFileSync(path.join(/* turbopackIgnore: true */ process.cwd(), 'lib/og.tsx')))
+  } catch {
+    hash.update('source-unavailable')
+  }
+  for (const font of ogFonts()) {
+    hash.update('\0').update(font.name).update(String(font.weight ?? '')).update(String(font.style ?? ''))
+    hash.update(font.data instanceof ArrayBuffer ? new Uint8Array(font.data) : font.data)
+  }
+  cachedTemplateHash = hash.digest('hex').slice(0, 24)
+  return cachedTemplateHash
+}
+
+function atomicWriteCache(filePath: string, bytes: Buffer): void {
+  try {
+    fs.mkdirSync(path.dirname(filePath), { recursive: true })
+    const tmp = `${filePath}.${process.pid}.${randomUUID().slice(0, 8)}.tmp`
+    fs.writeFileSync(tmp, bytes)
+    try {
+      fs.renameSync(tmp, filePath)
+    } catch {
+      fs.rmSync(tmp, { force: true })
+    }
+  } catch {
+    // Cache writes are best-effort; never fail a build on a read-only cache volume.
+  }
+}
+
+function isPngBuffer(buf: Buffer): boolean {
+  return buf.length > 8 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47
+}
+
+function cachedImageResponse(kind: string, payload: unknown, render: () => ImageResponse): Response {
+  const cacheRoot = ogCacheRoot()
+  if (!cacheRoot) return render()
+
+  const key = createHash('sha256')
+    .update(kind)
+    .update('\0')
+    .update(ogTemplateHash())
+    .update('\0')
+    .update(JSON.stringify(payload))
+    .digest('hex')
+  const cachePath = path.join(cacheRoot, 'og-cards-v1', `${key}.png`)
+
+  try {
+    if (fs.existsSync(cachePath)) {
+      const cached = fs.readFileSync(cachePath)
+      if (isPngBuffer(cached)) {
+        return new Response(new Uint8Array(cached), {
+          headers: { 'content-type': OG_CONTENT_TYPE },
+        })
+      }
+    }
+  } catch {
+    // Fall through to fresh render if cache read fails.
+  }
+
+  const upstream = render()
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      try {
+        const bytes = Buffer.from(await upstream.arrayBuffer())
+        if (isPngBuffer(bytes)) atomicWriteCache(cachePath, bytes)
+        controller.enqueue(new Uint8Array(bytes))
+        controller.close()
+      } catch (error) {
+        controller.error(error)
+      }
+    },
+  })
+  return new Response(stream, {
+    headers: { 'content-type': OG_CONTENT_TYPE },
+  })
+}
 
 /**
  * Read a file under `public/` and inline it as a base64 data URI — Satori can't
@@ -50,13 +137,35 @@ export async function publicOgImageDataUri(
     const buf = fs.readFileSync(path.join(process.cwd(), 'public', cleanPath))
 
     if (mime === 'image/webp' || options.width || options.height) {
+      const cacheRoot = ogCacheRoot()
+      const useJpeg = mime === 'image/webp' || mime === 'image/jpeg'
+      const outMime = useJpeg ? 'image/jpeg' : 'image/png'
+      let cachePath = ''
+      if (cacheRoot) {
+        const key = createHash('sha256')
+          .update(`v1:${cleanPath}:${options.width ?? ''}x${options.height ?? ''}:${options.fit ?? 'cover'}:${outMime}\0`)
+          .update(buf)
+          .digest('hex')
+        cachePath = path.join(cacheRoot, 'og-inputs-v1', `${key}.${useJpeg ? 'jpg' : 'png'}`)
+        try {
+          if (fs.existsSync(cachePath)) {
+            const cached = fs.readFileSync(cachePath)
+            if (cached.length > 16) return `data:${outMime};base64,${cached.toString('base64')}`
+          }
+        } catch {
+          // Fall through to fresh resize.
+        }
+      }
       const sharp = (await import('sharp')).default
       let img = sharp(buf)
       if (options.width || options.height) {
         img = img.resize({ width: options.width, height: options.height, fit: options.fit ?? 'cover' })
       }
-      const png = await img.png().toBuffer()
-      return `data:image/png;base64,${png.toString('base64')}`
+      const encoded = useJpeg
+        ? await img.jpeg({ quality: 92, mozjpeg: false }).toBuffer()
+        : await img.png({ compressionLevel: 0 }).toBuffer()
+      if (cachePath) atomicWriteCache(cachePath, encoded)
+      return `data:${outMime};base64,${encoded.toString('base64')}`
     }
 
     return `data:${mime};base64,${buf.toString('base64')}`
@@ -101,7 +210,11 @@ export function renderOgCard({
   /** Opt-in for detailed hiking photographs: a full-size scrim and light metadata. */
   backgroundContrast?: 'standard' | 'high'
 }) {
-  return new ImageResponse(
+  return cachedImageResponse(
+    'og-card',
+    { eyebrow, title, description, footer, accent, glyph, iconDataUri, tags, backgroundUri, backgroundContrast },
+    () =>
+      new ImageResponse(
     (
       <div
         style={{
@@ -231,6 +344,7 @@ export function renderOgCard({
       </div>
     ),
     { ...OG_SIZE, fonts: ogFonts() },
+  ),
   )
 }
 
@@ -262,7 +376,11 @@ export function renderBlogOgCard({
 }) {
   const hasHero = Boolean(heroUri)
 
-  return new ImageResponse(
+  return cachedImageResponse(
+    'blog-og-card',
+    { title, description, topicLabel, dateText, accent, heroUri, iconUri, authorUri },
+    () =>
+      new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', background: '#08080b', position: 'relative', fontFamily: 'sans-serif' }}>
         {/* accent glow + dot grid + inner frame */}
@@ -342,5 +460,6 @@ export function renderBlogOgCard({
       </div>
     ),
     { ...OG_SIZE, fonts: ogFonts() },
+  ),
   )
 }

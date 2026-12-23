@@ -77,7 +77,9 @@ const nextConfig = {
     ...(process.env.NEXT_BUILD_CPUS
       ? {
           cpus: Number(process.env.NEXT_BUILD_CPUS),
-          staticGenerationMaxConcurrency: 4,
+          staticGenerationMaxConcurrency: Number(
+            process.env.NEXT_STATIC_GEN_CONCURRENCY || Math.max(4, Number(process.env.NEXT_BUILD_CPUS) * 2),
+          ),
         }
       : {}),
   },

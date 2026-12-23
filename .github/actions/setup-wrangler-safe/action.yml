@@ -1,0 +1,69 @@
+name: Setup pinned Wrangler with shared toolcache
+description: Install the exact wrangler version pinned in package-lock.json into /opt/hostedtoolcache under flock so publish jobs never pay a full 1,000-package npm ci just to run wrangler.
+runs:
+  using: composite
+  steps:
+    - name: Pre-warm pinned Wrangler in shared toolcache
+      shell: bash
+      run: |
+        set -euo pipefail
+        ver="$(node -p "require('./package-lock.json').packages['node_modules/wrangler'].version")"
+        if [[ ! "$ver" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+          echo "Failed to resolve pinned wrangler version from package-lock.json: ${ver}" >&2
+          exit 1
+        fi
+        arch="$(uname -m)"
+        case "$arch" in
+          aarch64|arm64) tool_arch="arm64" ;;
+          x86_64|amd64)  tool_arch="x64" ;;
+          *)             tool_arch="$arch" ;;
+        esac
+        tool_cache="${RUNNER_TOOL_CACHE:-/opt/hostedtoolcache}"
+        target="${tool_cache}/wrangler/${ver}/${tool_arch}"
+        complete="${target}.complete"
+
+        use_ready() {
+          if [ -x "${target}/node_modules/.bin/wrangler" ]; then
+            echo "${target}/node_modules/.bin" >> "$GITHUB_PATH"
+            return 0
+          fi
+          return 1
+        }
+
+        if [ -f "$complete" ] && use_ready; then
+          echo "Shared toolcache warm for wrangler@${ver} (${tool_arch}) at ${target}/node_modules/.bin"
+          exit 0
+        fi
+
+        if [ "$(uname -s)" = "Linux" ] && [ -d "$tool_cache" ] && [ -w "$tool_cache" ] && command -v flock >/dev/null 2>&1; then
+          lock_file="${tool_cache}/.setup-wrangler-${ver}-${tool_arch}.lock"
+          exec 9>"$lock_file"
+          if flock -w 180 9; then
+            if [ -f "$complete" ] && use_ready; then
+              echo "Shared toolcache warmed by sibling container for wrangler@${ver} (${tool_arch})"
+              exit 0
+            fi
+            tmp_base="${tool_cache}/wrangler/${ver}"
+            mkdir -p "$tmp_base"
+            tmp_dir="$(mktemp -d "${tmp_base}/.tmp-${tool_arch}-XXXXXX")"
+            echo "Pre-warming wrangler@${ver} under flock into ${target}"
+            if npm install --prefix "$tmp_dir" --no-save --no-audit --no-fund --prefer-offline "wrangler@${ver}" \
+              && [ -x "${tmp_dir}/node_modules/.bin/wrangler" ]; then
+              rm -rf "$target"
+              mv "$tmp_dir" "$target"
+              touch "$complete"
+              if use_ready; then
+                echo "Populated shared toolcache for wrangler@${ver} at ${target}/node_modules/.bin"
+                exit 0
+              fi
+            else
+              rm -rf "$tmp_dir"
+              echo "Shared wrangler toolcache pre-warm failed; falling back to local /tmp install"
+            fi
+          fi
+        fi
+
+        fallback="/tmp/wrangler-${ver}"
+        mkdir -p "$fallback"
+        npm install --prefix "$fallback" --no-save --no-audit --no-fund --prefer-offline "wrangler@${ver}"
+        echo "${fallback}/node_modules/.bin" >> "$GITHUB_PATH"

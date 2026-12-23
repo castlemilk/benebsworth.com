@@ -5,7 +5,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { stamp, verifyArtifact } from './site-release.mjs'
-import { PART_NAMES, packSiteExport, stageEvidenceParts, unpackSiteExport } from './site-export-archive.mjs'
+import { PART_NAMES, packSiteExport, packSiteExportAsync, stageEvidenceParts, unpackSiteExport, unpackSiteExportAsync } from './site-export-archive.mjs'
 
 test('packSiteExport and unpackSiteExport round-trip byte-identically and never rehydrate untracked public files', (t) => {
   const root = mkdtempSync(join(tmpdir(), 'site-export-archive-'))
@@ -161,4 +161,43 @@ test('stageEvidenceParts balances vector evidence files into bounded parts witho
   t.after(() => rmSync(emptySrc, { recursive: true, force: true }))
   const empty = stageEvidenceParts(emptySrc, dst)
   assert.deepEqual(empty, { files: 0, totalBytes: 0, parts: [] })
+})
+
+test('packSiteExportAsync and unpackSiteExportAsync round-trip byte-identically in parallel', async (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'site-export-async-'))
+  const bundleDir = mkdtempSync(join(tmpdir(), 'site-export-async-parts-'))
+  t.after(() => {
+    rmSync(root, { recursive: true, force: true })
+    rmSync(bundleDir, { recursive: true, force: true })
+  })
+  const write = (rel, value) => {
+    mkdirSync(join(root, rel, '..'), { recursive: true })
+    writeFileSync(join(root, rel), value)
+  }
+  const git = (...args) =>
+    execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+  git('init')
+  write('.gitignore', 'out/\n.next/\n')
+  write('public/blog/post/hero.webp', 'tracked-hero-bytes')
+  git('add', '.gitignore', 'public')
+  git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', '-c', 'core.hooksPath=/dev/null', 'commit', '-m', 'fixture')
+  const commit = git('rev-parse', 'HEAD')
+  write('out/index.html', '<html>home</html>')
+  write('out/blog/index.html', '<html>blog</html>')
+  write('out/sitemap.xml', '<urlset><url><loc>https://benebsworth.com/</loc></url></urlset>')
+  write('out/pagefind/pagefind.js', 'console.log("pf")')
+  write('out/blog/post/hero.webp', 'tracked-hero-bytes')
+  write('out/opengraph-image.png', 'og-root')
+
+  stamp(root, commit)
+  const packed = await packSiteExportAsync(root, bundleDir, { concurrency: 4 })
+  assert.equal(packed.rehydratedFromPublic, 1)
+  assert.equal(packed.packedFiles, 5)
+  rmSync(join(root, 'out'), { recursive: true, force: true })
+  rmSync(join(root, '.next'), { recursive: true, force: true })
+
+  const unpacked = await unpackSiteExportAsync(root, bundleDir, { concurrency: 4 })
+  assert.equal(unpacked.rehydrated, 1)
+  assert.equal(verifyArtifact(root, commit).info.commit, commit)
+  assert.equal(readFileSync(join(root, 'out/opengraph-image.png'), 'utf8'), 'og-root')
 })

@@ -1,0 +1,38 @@
+<LabSide effect="pulsar-lighthouse" height={360} params={{ spinHz: 1.2, obliquity: 45, dm: 45, showField: true }} caption="A rotating magnetised neutron star sweeping twin synchrotron beams past Earth's line of sight, paired with its folded pulse profile and dispersed radio dynamic spectrum.">
+
+## The core idea
+
+When a massive star collapses in a supernova, its core crushes down to a city-sized ball of neutrons roughly 20 kilometres across. Conservation of angular momentum spins it up to revolutions measured in seconds or milliseconds, and conservation of magnetic flux cranks its magnetic field to trillions of times Earth's strength. Charged particles accelerated above the magnetic poles radiate tight cones of radio waves.
+
+Because the magnetic axis is tilted at an obliquity angle $\alpha$ away from the spin axis $\Omega$, those twin beams sweep through space like a cosmic lighthouse. Earth only registers a flash when a beam swings across our line of sight, turning steady rotation into a clockwork train of radio pulses.
+
+## How it works
+
+If the observer sits at angle $\zeta$ from the spin axis and the magnetic pole sits at obliquity $\alpha$, spherical geometry gives the instantaneous angle $\theta(\phi)$ between the north beam and Earth's sightline at rotational phase $\phi$:
+
+$$
+\cos \theta(\phi) = \sin \alpha \sin \zeta \cos \phi + \cos \alpha \cos \zeta
+$$
+
+The opposite south pole sits at angle $\pi - \theta(\phi)$. For moderate tilt, only one cone crosses Earth and the top plot shows a single crisp pulse per rotation. Tilt $\alpha$ toward $85^\circ$ and both poles graze the sightline half a turn apart, raising a second peak (an interpulse) at $\phi = 0.5$.
+
+Before those radio waves reach a telescope, they travel through the thin ionised gas between the stars. Free electrons slow lower radio frequencies slightly more than higher ones, smearing each sharp pulse into a curved sweep across the bottom frequency–time spectrum:
+
+$$
+\Delta t(\nu) = K_{\text{DM}} \cdot \text{DM} \cdot \left(\frac{1}{\nu^2} - \frac{1}{\nu_{\text{ref}}^2}\right), \qquad K_{\text{DM}} \approx 4.15 \times 10^3\;\text{MHz}^2\,\text{pc}^{-1}\,\text{cm}^3\,\text{s}
+$$
+
+Here $\text{DM} = \int n_e\,\mathrm{d}\ell$ is the dispersion measure: the total column of free electrons along the path in parsecs per cubic centimetre. Measuring that $\nu^{-2}$ curve lets astronomers weigh the interstellar medium and estimate a pulsar's distance.
+
+</LabSide>
+
+## Where it shows up
+
+Millisecond pulsars keep time as accurately as atomic clocks over years of observation. Pulsar timing arrays, including Australia's Parkes radio telescope, NANOGrav, and MeerKAT, track dozens of pulsars across the sky to spot tiny correlated arrival-time ripples caused by nanohertz gravitational waves from supermassive black-hole binaries. The same $\nu^{-2}$ dispersion sweep also identifies extragalactic Fast Radio Bursts and maps missing baryonic matter in the intergalactic web.
+
+## The knobs
+
+- **Spin rate**: rotations per second in Hz. Faster rotation compresses the pulse period $P = 1/f$, stacking pulses closer together across the waterfall display.
+- **Magnetic tilt α**: the angle between the spin axis and the magnetic dipole. Low $\alpha$ produces a broad single pulse; pushing $\alpha$ toward $85^\circ$ brings the opposite magnetic pole into view as a distinct interpulse.
+- **Dispersion DM**: the integrated electron column between the pulsar and Earth. Set DM to 0 and all frequencies arrive in a vertical bar; raise it to watch 600 MHz signals lag hundreds of milliseconds behind 1400 MHz.
+- **Dipole field**: toggles the 3D-projected dipolar magnetic field lines $r(\theta) = R_{\max}\sin^2\theta$ surrounding the neutron star.

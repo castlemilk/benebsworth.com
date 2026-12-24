@@ -1,0 +1,46 @@
+<LabSide effect="coral-dla" height={360} params={{ stickiness: 1.0, seedMode: 'point', radialBias: 0.04, speed: 18 }} caption="Randomly wandering particles freeze onto a growing seed, screening interior bays so luminous amber coral tips branch outward with fractal dimension near 1.71.">
+
+## The core idea
+
+Drop a wandering particle onto a grid and let it drift until it hits a fixed seed and sticks. Repeat that thousands of times and you might expect a round, solid blob. Instead you get an intricate, tree-like coral with deep open fjords and delicate glowing tips.
+
+The secret is geometric screening. A random walker drifting in from outside hits an exposed outer arm far more often than it threads down a narrow channel into the core. Any tiny bump on the edge catches more walkers, grows faster, and shadows the valleys beside it. That feedback loop splits smooth edges into branching fingers that look self-similar at every scale. Arrival order sets the colour, from deep teal at the core through warm sage to luminous amber at the active tips.
+
+## How it works
+
+Thomas Witten and Leonard Sander introduced Diffusion-Limited Aggregation (DLA) in 1981 on a square lattice. Each walker spawns on a ring (or top ceiling in **Line** mode) just outside the cluster radius $R_{\max}$. It then performs a random walk, with optional inward drift:
+
+```
+spawn walker on launch circle outside R_max
+repeat until walker sticks or escapes past kill radius:
+    if adjacent to an occupied site:
+        with prob stickiness -> freeze particle into cluster
+    step randomly (with radialBias toward the seed)
+```
+
+To measure how wispy or dense the aggregate is, we track its radius of gyration $R_g$ around its centre of mass $(\bar{x}, \bar{y})$:
+
+$$
+R_g = \sqrt{\frac{1}{N} \sum_{i=1}^{N} \left[(x_i - \bar{x})^2 + (y_i - \bar{y})^2\right]}
+$$
+
+In a fractal cluster, particle count scales as $N \propto R_g^D$. Taking logs gives a live mass-radius fractal dimension:
+
+$$
+D = \frac{\ln N}{\ln R_g}
+$$
+
+In two dimensions with full stickiness and zero drift, classic DLA settles near $D \approx 1.71$. That sits well above a one-dimensional line ($D = 1$) yet stays far more open than a filled disc ($D = 2$). Once the outer tips reach the margin, the finished coral holds briefly before regrowing cleanly.
+
+</LabSide>
+
+## Where it shows up
+
+DLA branches emerge whenever slow diffusion sets the pace of growth. You see them in manganese oxide mineral dendrites pressed into limestone, zinc plating inside a battery cell, and frost crystals spreading across glass. Starving bacterial colonies on hard agar and water pushing through thicker oil in porous rock follow the same branching geometry.
+
+## The knobs
+
+- **Stickiness**: the probability a walker freezes on first contact. Lowering it lets particles bounce deeper into bays before sticking, thickening branches and pushing $D$ closer to $2$.
+- **Seed geometry**: choose a central **Point** for radial lichen, a bottom **Line** for reef-like vertical plumes, or a **Ring** for starburst fingers.
+- **Radial drift**: adds a steady inward pull toward the seed. Turning drift up suppresses screening and compacts the cluster into a denser core.
+- **Particles / frame**: how many walkers aggregate each frame, speeding up full-branch growth without changing the underlying geometry.

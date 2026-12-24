@@ -1,0 +1,48 @@
+<LabSide effect="predator-prey-lattice" height={360} params={{ preyBirth: 0.24, predGain: 0.34, predDeath: 0.11, speed: 2 }} caption="Rabbits in emerald and foxes in vermilion chase each other across an 84×84 periodic lattice, tracing coupled population waves and a phase-space loop.">
+
+## The core idea
+
+In a well-mixed textbook pond, predators and prey rise and fall together like a pendulum. More rabbits feed more foxes, more foxes eat down the rabbits, hungry foxes starve, and the rabbits bounce back. Put both species on a real landscape where animals only meet their immediate neighbours, and a richer pattern emerges. Green carpets of prey spread into bare soil while vermilion fronts of predators sweep right behind them.
+
+Those chasing waves and spirals keep the ecosystem alive. Even when one patch gets stripped bare, another patch across the field regrows, so total counts settle into noisy, self-sustaining cycles instead of crashing to zero. On the right, the top plot tracks live prey and predator shares over time. Below it, the phase portrait traces their joint orbit around the coexistence balance point.
+
+## How it works
+
+The classic well-mixed Lotka-Volterra equations couple prey density $x$ and predator density $y$:
+
+$$
+\frac{dx}{dt} = \alpha x - \beta x y, \qquad \frac{dy}{dt} = \delta x y - \gamma y
+$$
+
+Setting both derivatives to zero gives the coexistence fixed point:
+
+$$
+x^* = \frac{\gamma}{\delta}, \qquad y^* = \frac{\alpha}{\beta}
+$$
+
+Here we move those interactions onto an $84 \times 84$ periodic grid where every cell is empty soil ($0$), prey ($1$), or predator ($2$). Each Monte Carlo sweep picks $84^2$ random sites and checks one of the four neighbouring cells:
+
+```
+pick a random cell i and one of its 4 neighbours j
+if i is prey and j is empty:
+    with prob preyBirth -> j becomes prey
+if i is predator:
+    if j is prey and rand() < predGain -> j becomes predator
+    else if j is empty and rand() < 0.14 -> predator steps into j
+    with prob predDeath -> predator starves to empty
+```
+
+Space is finite, so prey can only breed into vacant neighbouring soil. Behind every predator front lies a cleared wake of empty cells that slows the foxes until they starve. Surviving rabbits then recolonise that open soil and launch the next wave.
+
+</LabSide>
+
+## Where it shows up
+
+Spatial predator-prey lattices appear wherever local contact beats global mixing. Ecologists study them in lynx-hare cycles across boreal forests, coral-reef grazing fronts, and phage-bacteria waves on agar plates. The same travelling waves turn up in excitable heart tissue, catalytic reactions on metal surfaces, and cyclic rock-paper-scissors competition in microbial colonies.
+
+## The knobs
+
+- **Prey birth**: how fast rabbits spread into empty neighbouring soil. Raise it and prey fronts race across the field, feeding denser predator waves.
+- **Predation gain**: how readily a fox turns an adjacent rabbit into a new fox. Higher gain tightens the chase and sharpens the trailing fronts.
+- **Predator death**: the starvation rate of foxes each sweep. Lower it and predators linger longer, risking overgrazing. Raise it and foxes thin out so green prey carpets expand.
+- **Speed**: how many full lattice sweeps run each frame. Turn it up to watch fast orbital cycles without altering the ecological rates.

@@ -1,0 +1,38 @@
+<LabSide effect="doppler-mach-cone" height={360} params={{ mach: 1.35, emitRate: 3, showCone: true, speed: 1 }} caption="A supersonic source outruns its own expanding circular wavefronts, stacking their tangent edges into a sharp Mach cone.">
+
+## The core idea
+
+Drop pebbles into a pond from a drifting boat and every ripple still expands as a neat circle around the spot where it hit the water. Because the boat keeps moving between drops, the centres of newer circles sit closer to the front edge of older ones. Ahead of the boat, crests bunch up and arrive more often. Behind the boat, crests stretch apart and arrive more slowly.
+
+Speed the boat up past the wave speed $c$ and the geometry flips completely. The source now outruns every ripple it makes, leaving a trailing wedge of overlapping circles behind it. Along the two outer tangent lines of that wedge, crests from every past emission arrive at the exact same instant, stacking into a moving shock wall: the Mach cone.
+
+## How it works
+
+Let the medium carry waves at speed $c$ while the source moves straight ahead at speed $v = M c$, where $M$ is the Mach number. While the source stays subsonic ($M < 1$), a stationary listener ahead of the source hears compressed waves shifted higher in frequency, and a listener behind hears stretched waves shifted lower:
+
+$$
+\frac{f_{\text{front}}}{f_0} = \frac{1}{1 - M} \quad (M < 1), \qquad \frac{f_{\text{back}}}{f_0} = \frac{1}{1 + M}
+$$
+
+At $M = 1$, the denominator $1 - M$ drops to zero. Every forward crest rides right on top of the source, piling up into a vertical caustic wall perpendicular to the flight path.
+
+For supersonic motion ($M > 1$), consider a wave emitted a time $\Delta t$ earlier. It has expanded to radius $c \Delta t$, while the source has raced ahead by $v \Delta t = M c \Delta t$. The line tangent to every past circle meets the flight axis at the Mach half-angle $\mu$:
+
+$$
+\sin\mu = \frac{c\Delta t}{v\Delta t} = \frac{1}{M}, \qquad \mu = \arcsin\!\left(\frac{1}{M}\right)
+$$
+
+Faster motion narrows the cone: at Mach $1$ the angle sits flat at $90^\circ$, at Mach $\sqrt{2}$ it closes to $45^\circ$, and at Mach $2$ it sharpens to $30^\circ$.
+
+</LabSide>
+
+## Where it shows up
+
+The subsonic shift is the drop in pitch you hear as an ambulance passes, the frequency shift that lets police radar measure car speeds, and the redshift that tells astronomers how fast distant galaxies recede. Cross $M = 1$ in air and the Mach cone sweeps across the ground as a sonic boom behind a supersonic jet or the sharp crack of a bullwhip tip. The same cone appears in nuclear reactors as blue Cherenkov glow when a charged particle travels through water faster than light travels in water.
+
+## The knobs
+
+- **Mach number $M$**: the ratio of source speed to wave speed. Drag it smoothly across $1.0$ to watch blue-shifted subsonic ripples bunch into a sonic wall and then peel back into a Mach cone.
+- **Emit rate**: how many circular wavefronts the source releases each second. Higher rates trace out the tangent envelope more densely.
+- **Mach cone**: shows or hides the dashed tangent shock rays, shaded cone interior, and live half-angle $\mu$ readout.
+- **Speed**: scales the playback pace without altering the Mach number or cone geometry.

@@ -1,0 +1,57 @@
+<LabSide effect="buffon-needle" height={360} params={{ ratio: 0.8, lines: 6, dropRate: 6, showError: true }} caption="Needles tossed at random onto ruled floorboards: coral crossings and indigo misses steadily pull the live estimate toward π.">
+
+## The core idea
+
+Drop a matchstick onto wooden floorboards and ask whether it crosses a seam between two planks. Do that a few thousand times, count the crossings, and out pops $\pi$ — even though there is not a single circle on the floor. Georges-Louis Leclerc, Comte de Buffon, posed this puzzle in 1733 and solved it in 1777, making it one of the earliest problems in geometric probability and the ancestor of modern Monte Carlo simulation.
+
+The circle hides inside the needle's angle. Each toss picks both a vertical landing position and a random orientation $\theta$ uniformly around the compass. A needle lying parallel to the planks almost never crosses a seam; one landing perpendicular reaches half its length in both directions. Averaging that vertical reach over every angle integrates $\sin\theta$, and that integral carries a factor of $2/\pi$.
+
+## How it works
+
+Suppose parallel plank seams sit a distance $t$ apart, and each needle has length $\ell \le t$. Let $y \in [0, t/2]$ be the distance from the needle's centre to the nearest seam, and let $\theta \in [0, \pi/2]$ be the acute angle it makes with the seam direction. The needle crosses a seam whenever its vertical half-span reaches the line:
+
+$$
+y \le \frac{\ell}{2} \sin\theta
+$$
+
+Because $y$ and $\theta$ are uniform and independent over the rectangle $[0, t/2] \times [0, \pi/2]$, the crossing probability is the ratio of the area under that sine curve to the area of the rectangle:
+
+$$
+P(\text{hit}) = \frac{1}{(t/2)(\pi/2)} \int_0^{\pi/2} \frac{\ell}{2} \sin\theta\, d\theta = \frac{2\ell}{\pi t}
+$$
+
+After $N$ independent tosses with $H$ crossings, replacing $P(\text{hit})$ with the observed fraction $H/N$ rearranges directly into an estimator for $\pi$:
+
+$$
+\hat{\pi} = \frac{2\ell N}{t H}
+$$
+
+```
+for each tossed needle:
+  y ~ Uniform(0, boardHeight)
+  θ ~ Uniform(0, π)
+  if (ℓ/2)·|sin θ| ≥ distance to nearest plank line:
+    hits += 1
+  π̂ = 2·(ℓ/t)·total / hits
+```
+
+Every drop is independent, so the standard error shrinks only as $1/\sqrt{N}$:
+
+$$
+\sigma_{\hat{\pi}} \approx \pi \sqrt{\frac{\pi t / (2\ell) - 1}{N}}
+$$
+
+Cutting the typical error by a factor of ten costs one hundred times as many needles. You can watch that slow squeeze directly in the right-hand trace, where the shaded $\pm 1\sigma$ funnel narrows around the dashed $\pi$ line.
+
+</LabSide>
+
+## Where it shows up
+
+Buffon's needle is a slow way to compute digits of $\pi$, yet the same sampling principle drives physics, finance, and graphics whenever an integral has too many dimensions for a grid. Neutron transport codes trace random particle paths through reactor shielding; ray-traced path renderers bounce random light rays across a room; and stereology estimates the total length of fibres or blood vessels in a tissue slice by counting how often they cross a grid of test lines — Buffon's formula run in reverse.
+
+## The knobs
+
+- **Length / spacing ℓ/t**: sets how long each needle is compared with the gap between planks. Longer needles cross more often, raising the hit rate and shrinking the variance of $\hat{\pi}$ for the same sample size.
+- **Plank lines**: changes how many ruled floorboards span the canvas. Both the spacing $t$ and needle length $\ell$ scale together so the ratio $\ell/t$ stays exact.
+- **Needles / frame**: controls how many fresh tosses land on each animation frame. Push it up to race through tens of thousands of drops and watch convergence tighten.
+- **Show error band**: toggles the shaded $\pm 1\sigma$ theoretical standard-error funnel around $\pi$ on the convergence plot.

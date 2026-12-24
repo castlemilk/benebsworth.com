@@ -1,0 +1,42 @@
+<LabSide effect="maxwell-boltzmann-effusion" height={360} params={{ heavyMass: 40, aperture: 28, temperature: 1.2, count: 60 }} caption="Helium (cyan) and a heavier gas (coral) start as a 50/50 mix on the left. Faster helium molecules escape through the pinhole first, enriching the right chamber near Graham's theoretical √(m₂/m₁) ratio.">
+
+## The core idea
+
+Trap a 50/50 mixture of light helium and heavy argon at the same temperature in one half of a sealed box, then open a tiny pinhole into an empty chamber next door. Even though both gases share the exact same average kinetic energy, they do not move at the same speed. Helium atoms are ten times lighter than argon atoms, so to match argon's kinetic energy they zip around more than three times faster.
+
+Because the light molecules cover more ground every second, they strike the dividing wall — and the pinhole inside it — over three times as often. The first gas trickling into the vacuum chamber is sharply enriched in helium. As pressure builds on the right, fast helium atoms also bounce back to the left sooner, and the ratio gradually relaxes toward 1:1 at equilibrium.
+
+## How it works
+
+At thermal equilibrium both species share the same mean translational kinetic energy, fixed by the temperature $T$:
+
+$$
+\frac{1}{2} m_1 \langle v_1^2 \rangle = \frac{1}{2} m_2 \langle v_2^2 \rangle
+$$
+
+Solving for the ratio of root-mean-square speeds cancels temperature out completely:
+
+$$
+\frac{v_{\text{rms},1}}{v_{\text{rms},2}} = \sqrt{\frac{m_2}{m_1}}
+$$
+
+In molecular effusion, the pinhole is small enough that molecules slip through one by one rather than rushing out as a bulk jet. The rate $R$ at which a species crosses the opening is proportional to its number density $n$ times its mean thermal speed $\bar{v} \propto \sqrt{T/m}$. For an equal starting mixture ($n_1 = n_2$), Thomas Graham's 1848 law of effusion predicts the initial enrichment ratio in the vacuum chamber:
+
+$$
+\frac{R_1}{R_2} = \sqrt{\frac{m_2}{m_1}}
+$$
+
+With helium ($m_1 = 4\text{ u}$) and argon ($m_2 = 40\text{ u}$), that ratio is $\sqrt{40/4} = \sqrt{10} \approx 3.16$. In the simulation each molecule draws its starting speed from the 2D Maxwell–Boltzmann distribution and bounces elastically off the chamber walls and barrier. The strip chart on the right plots the live count ratio $N_1 / N_2$ in the right chamber against Graham's dashed reference line; once the chambers approach equal pressure, the vacuum side re-evacuates so you can watch a fresh separation.
+
+</LabSide>
+
+## Where it shows up
+
+Graham's law explains why a helium party balloon goes flat overnight while an air-filled balloon stays plump for days: tiny, fast helium atoms effuse through microscopic pores in latex far faster than nitrogen and oxygen. On an industrial scale, gaseous diffusion plants chained thousands of porous barriers in cascade to separate $^{235}\text{UF}_6$ from $^{238}\text{UF}_6$, where the mass ratio is only $352/349$ and a single stage yields an enrichment factor of just $1.0043$. Mass spectrometers and vacuum-leak detectors rely on the same mass-dependent molecular flux.
+
+## The knobs
+
+- **Heavy mass m₂ (u)**: varies the molecular mass of the coral species from methane ($16\text{ u}$) up to krypton ($84\text{ u}$). Heavier molecules lumber more slowly, lifting Graham's theoretical enrichment line $\sqrt{m_2/m_1}$.
+- **Pinhole size (px)**: widens or narrows the central aperture. A narrower pinhole slows equilibration and keeps the early effusion pulse cleanly separated longer.
+- **Temperature**: heats or cools both species together, rescaling every velocity by $\sqrt{T}$. Everything speeds up, yet the Graham ratio $\sqrt{m_2/m_1}$ stays unchanged because temperature cancels out.
+- **Molecules / species**: sets how many molecules of each gas start in the left chamber. Higher counts smooth out statistical noise on the enrichment strip chart.

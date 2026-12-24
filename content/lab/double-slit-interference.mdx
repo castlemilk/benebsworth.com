@@ -1,0 +1,40 @@
+<LabSide effect="double-slit-interference" height={360} params={{ wavelength: 24, separation: 72, slitWidth: 14, showEnvelope: true }} caption="A monochromatic plane wave passes through two finite apertures onto a live detector screen, where rapid interference fringes sit inside a broader single-slit diffraction envelope.">
+
+## The core idea
+
+Shine a pure single-colour beam through two narrow slits and you do not get two bright bars on the wall behind. You get a comb of bright and dark stripes fanning across the whole screen. Bright stripes appear where waves from the two openings arrive in step and add up. Dark stripes appear where a crest from one slit meets a trough from the other and cancels to zero.
+
+Because each opening has a real width $a$ rather than being an ideal pinpoint, waves spreading from opposite edges of a single slit also interfere with one another. That broader single-slit pattern acts like a smooth envelope (drawn as the dashed cyan curve on the right) that fades the double-slit fringes down near the edges and can wipe out whole peaks altogether.
+
+## How it works
+
+Every point across each slit acts as a small circular wavelet source. At a point on the far screen at angle $\theta$ from the centreline, the path from the lower slit is longer than the path from the upper slit by $\Delta r = d \sin\theta$, where $d$ is the centre-to-centre slit spacing. That path difference shifts the phase by $2\pi \Delta r / \lambda$.
+
+Summing the two slit contributions gives the two-beam interference factor, and integrating uniformly across each slit of width $a$ supplies the diffraction envelope:
+
+$$
+I(\theta) = I_0 \cos^2\!\left(\frac{\pi d \sin\theta}{\lambda}\right) \operatorname{sinc}^2\!\left(\frac{\pi a \sin\theta}{\lambda}\right)
+$$
+
+Here $\operatorname{sinc}(u) = \sin(u)/u$ with $\operatorname{sinc}(0) = 1$. Constructive maxima sit wherever the path difference is a whole number of wavelengths:
+
+$$
+d \sin\theta = m\lambda, \qquad m = 0, \pm 1, \pm 2, \dots
+$$
+
+Dark destructive troughs sit halfway between them at $d\sin\theta = (m + \tfrac{1}{2})\lambda$. Whenever $a \sin\theta$ hits a nonzero multiple of $\lambda$, the $\operatorname{sinc}^2$ envelope drops to zero and erases any interference peak that would have landed there, a classic effect known as a missing order.
+
+On the canvas, the left tank evaluates Huygens wavelets across both apertures in real time so you can watch the glowing constructive beams line up directly with the bright orange bands on the detector strip and the analytical curve beside it.
+
+</LabSide>
+
+## Where it shows up
+
+Thomas Young ran the original optical version in 1801 to settle whether light travels as a wave. The same equation governs radio interferometers such as the Event Horizon Telescope, where dishes separated by a planet act like two giant slits with razor-thin angular fringes, as well as phased-array radar and ultrasound beamforming. Run the experiment with single electrons, neutrons, or even large buckyball molecules one at a time and the exact same striped histogram still builds up hit by hit, making double-slit interference the sharpest gateway into quantum mechanics.
+
+## The knobs
+
+- **Wavelength $\lambda$**: the distance between neighbouring crests. Longer wavelengths spread the fringes further apart and widen the central diffraction lobe.
+- **Slit spacing $d$**: the centre-to-centre gap between the two apertures. Pushing the slits further apart packs more rapid fringes inside the same envelope.
+- **Slit width $a$**: the opening size of each individual slit. Narrow slits spread light smoothly across the screen, whereas wider slits squeeze the dashed $\operatorname{sinc}^2$ envelope tight around the centre.
+- **Diffraction envelope**: toggles the dashed single-slit $\operatorname{sinc}^2$ curve so you can compare the pure fringe peaks against their outer ceiling.

@@ -1,0 +1,42 @@
+<LabSide effect="hopfield-memory" height={360} params={{ patterns: 4, noisePct: 25, speed: 10, showWeights: true }} caption="A 100-neuron Hopfield network healing a corrupted geometric glyph through asynchronous updates, driving Lyapunov energy down toward the stored attractor.">
+
+## The core idea
+
+Human memory is associative: hear three bars of a song and the rest of the melody snaps back into place. Conventional computer RAM works the opposite way — you need an exact numeric address to fetch what you stored. In 1982, John Hopfield showed that a fully connected network of simple binary switches can behave like content-addressable memory, pulling a damaged or partial input straight back to the complete stored picture.
+
+On the left sits a $10 \times 10$ sheet of $N = 100$ binary neurons, each taking state $s_i = +1$ (coral) or $s_i = -1$ (dark slate). Each cycle picks one of the $P$ memorised geometric glyphs, flips a chosen percentage of its pixels to inject noise, and lets the network relax one neuron at a time. Flipped cells flash teal as the shape repairs itself without any external supervisor.
+
+## How it works
+
+Memories are not saved in separate slots; they are superposed inside a single symmetric $N \times N$ weight matrix using Hebb's rule ("cells that fire together wire together"). Given $P$ binary patterns $\xi^1, \dots, \xi^P \in \{-1, +1\}^N$, the coupling between neuron $i$ and neuron $j$ is:
+
+$$
+W_{ij} = \frac{1}{N} \sum_{\mu=1}^{P} \xi_i^\mu \xi_j^\mu \quad (i \neq j), \qquad W_{ii} = 0
+$$
+
+During recall, the network updates one randomly chosen neuron $i$ at a time by taking the sign of its weighted local field:
+
+$$
+s_i \leftarrow \operatorname{sgn}\!\left(\sum_{j=1}^{N} W_{ij} s_j\right)
+$$
+
+Because $W$ is symmetric with zero diagonal, the entire network obeys a Lyapunov energy function borrowed straight from spin-glass physics:
+
+$$
+E(s) = -\frac{1}{2} \sum_{i=1}^{N} \sum_{j=1}^{N} s_i W_{ij} s_j
+$$
+
+Every single flip strictly lowers $E(s)$ or leaves it unchanged. Each stored glyph carves a valley into this energy landscape, so a noisy pattern simply rolls downhill until it rests at the bottom of the nearest basin. On the right, watch $E(s)$ step downward monotonically while the overlap $m = \frac{1}{N} s \cdot \xi^{\text{target}}$ climbs toward $1.00$.
+
+</LabSide>
+
+## Where it shows up
+
+Hopfield networks bridged statistical mechanics and machine learning, earning John Hopfield a share of the 2024 Nobel Prize in Physics. Their energy-minimisation view underpins Boltzmann machines, Ising solvers for combinatorial optimisation, and modern continuous Hopfield networks — which turn out to be mathematically equivalent to the scaled dot-product attention mechanism at the heart of Transformer models.
+
+## The knobs
+
+- **Stored patterns P**: how many geometric glyphs are superposed into the same weight matrix. A classic Hopfield network stores roughly $0.14\,N$ uncorrelated patterns cleanly; push $P$ up toward 8–10 and cross-talk merges valleys into spurious mixed attractors that fail to match any single memory.
+- **Corruption %**: the share of pixels flipped at the start of each cycle. Moderate noise stays inside the target basin and heals completely; heavy corruption can tip the state across a ridge into another memory.
+- **Updates / frame**: how many asynchronous neuron checks run per animation frame. Slow it down to watch individual pixels snap into line one by one.
+- **Pattern gallery**: toggles the row of stored glyph thumbnails and live overlap bars, making cross-talk against non-target memories easy to spot as $P$ grows.

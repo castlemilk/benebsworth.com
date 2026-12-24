@@ -37,6 +37,7 @@ export const LAB_EFFECTS: LabEntry[] = [
   { slug: 'dot-lattice', title: 'Dot Lattice', blurb: 'A breathing dot grid modulated by layered noise waves.', tags: ['grid', 'noise'], category: 'art', homeEmbedSafe: true },
   { slug: 'boids-flocking', title: 'Boids Flocking', blurb: 'Separation, alignment, and cohesion steering leaderless agents into murmuration-like flocks.', tags: ['boids', 'flocking', 'emergence', 'swarm'], category: 'art', homeEmbedSafe: true },
   { slug: 'truchet-tiles', title: 'Truchet Tiles', blurb: 'A grid of coin-flip tiles whose arcs join into one continuous, slowly reseeding labyrinth.', tags: ['tiling', 'generative', 'grid', 'labyrinth'], category: 'art', homeEmbedSafe: true },
+  { slug: 'langtons-ant-turmites', title: "Langton's Ant & Turmites", blurb: 'Multi-rule cellular turmites turning on coloured tiles until apparent chaos snaps into a straight diagonal highway.', tags: ['cellular automata', 'emergence', 'turmites', 'art'], category: 'art', homeEmbedSafe: true },
   // ── Maths ───────────────────────────────────────────────────────────
   { slug: 'double-pendulum', title: 'Double Pendulum', blurb: 'Chaotic pendulums diverging from near-identical starting conditions.', tags: ['chaos', 'ode'], category: 'maths', homeEmbedSafe: true },
   { slug: 'logistic-bifurcation', title: 'Logistic Bifurcation', blurb: 'The period-doubling cascade of x → r·x·(1−x): fixed point, 2-cycle, 4-cycle, then chaos, with a live cobweb inset.', tags: ['chaos', 'bifurcation', 'dynamical systems'], category: 'maths', homeEmbedSafe: true },
@@ -50,6 +51,9 @@ export const LAB_EFFECTS: LabEntry[] = [
   { slug: 'reaction-diffusion', title: 'Reaction-Diffusion', blurb: 'Gray-Scott Turing patterns — spots, stripes, mazes, and mitosis from two PDEs.', tags: ['pde', 'turing', 'pattern formation'], category: 'maths', homeEmbedSafe: true },
   { slug: 'turing-patterns', title: 'Turing Patterns', blurb: 'Local reaction plus uneven diffusion can draw stripes, spots, and labyrinths without a central planner.', tags: ['reaction diffusion', 'turing', 'pattern formation'], category: 'maths', homeEmbedSafe: false },
   { slug: 'mandelbrot-julia', title: 'Mandelbrot & Julia', blurb: 'Escape-time fractals of z² + c — a morphing Julia set and the Mandelbrot atlas, smooth-coloured through a brand palette.', tags: ['fractals', 'complex dynamics', 'escape-time'], category: 'maths', homeEmbedSafe: true },
+  { slug: 'galton-board', title: 'Galton Board', blurb: 'Beads cascading through staggered pegs into histogram bins, converging live onto the Binomial and Gaussian curves.', tags: ['probability', 'binomial', 'gaussian', 'central limit theorem'], category: 'maths', homeEmbedSafe: true },
+  { slug: 'buffon-needle', title: "Buffon's Needle", blurb: 'Needles tossed onto ruled floorboards estimating π in real time from the crossing probability 2ℓ/(πt).', tags: ['monte carlo', 'probability', 'pi', 'geometry'], category: 'maths', homeEmbedSafe: true },
+  { slug: 'voronoi-relaxation', title: 'Voronoi Relaxation', blurb: "Lloyd's algorithm relaxing scattered seeds toward a centroidal Voronoi honeycomb while tracking quantisation energy.", tags: ['voronoi', 'delaunay', 'lloyd', 'computational geometry'], category: 'maths', homeEmbedSafe: true },
   // ── Physics ─────────────────────────────────────────────────────────
   { slug: 'wave-superposition', title: 'Wave Superposition', blurb: 'Interference of two plane waves — beats, standing waves, and nodes.', tags: ['waves', 'interference'], category: 'physics', homeEmbedSafe: true },
   { slug: 'bloch-sphere', title: 'Bloch Sphere', blurb: 'Qubit state precessing on the Bloch sphere under a magnetic Hamiltonian.', tags: ['quantum', 'qm'], category: 'physics', homeEmbedSafe: true },
@@ -58,6 +62,20 @@ export const LAB_EFFECTS: LabEntry[] = [
   { slug: 'coupled-oscillators', title: 'Coupled Oscillators', blurb: 'Two mass-spring systems exchanging energy via normal-mode beating.', tags: ['mechanics', 'normal modes', 'beats'], category: 'physics', homeEmbedSafe: true },
   { slug: 'ising-model', title: 'Ising Model', blurb: 'Magnetic spins ordering into domains below the critical temperature and melting into noise above it.', tags: ['statistical mechanics', 'monte carlo', 'phase transition', 'magnetism'], category: 'physics', homeEmbedSafe: true },
   { slug: 'kinetic-gas', title: 'Kinetic Theory of Gases', blurb: 'Hard discs colliding in a box relax into the 2D Maxwell-Boltzmann speed distribution.', tags: ['thermodynamics', 'statistical mechanics', 'collisions', 'maxwell-boltzmann'], category: 'physics', homeEmbedSafe: true },
+  { slug: 'double-slit-interference', title: 'Double-Slit Interference', blurb: 'Live 2D wave ripples through two slits combining Young’s interference fringes with the single-slit diffraction envelope.', tags: ['optics', 'waves', 'interference', 'diffraction'], category: 'physics', homeEmbedSafe: true },
+  { slug: 'doppler-mach-cone', title: 'Doppler Shift & Mach Cone', blurb: 'A moving source compressing wavefronts ahead until it breaks Mach 1 and carves a supersonic shock cone.', tags: ['waves', 'doppler', 'acoustics', 'supersonic'], category: 'physics', homeEmbedSafe: true },
+  { slug: 'chladni-plate', title: 'Chladni Plate', blurb: 'Sand grains bouncing off antinodes on a vibrating square plate until they settle along standing-wave nodal lines.', tags: ['acoustics', 'standing waves', 'eigenmodes', 'pde'], category: 'physics', homeEmbedSafe: true },
+  // ── Chemistry ───────────────────────────────────────────────────────
+  { slug: 'maxwell-boltzmann-effusion', title: "Graham's Law & Gas Effusion", blurb: 'Light and heavy gas molecules escaping through a pinhole at rates proportional to 1/√M, enriching the vacuum chamber.', tags: ['kinetic theory', 'effusion', 'graham', 'thermodynamics'], category: 'chemistry', homeEmbedSafe: true },
+  { slug: 'chemical-clock-bz', title: 'Belousov–Zhabotinsky Clock', blurb: 'Self-sustaining excitable chemical spiral waves sweeping across a Barkley reaction-diffusion petri dish.', tags: ['reaction diffusion', 'oscillating reaction', 'excitable medium', 'spirals'], category: 'chemistry', homeEmbedSafe: true },
+  // ── Biology ─────────────────────────────────────────────────────────
+  { slug: 'predator-prey-lattice', title: 'Spatial Predator–Prey Waves', blurb: 'Stochastic Lotka–Volterra prey and predators forming chasing spiral waves alongside a live phase-space orbit.', tags: ['ecology', 'lotka-volterra', 'spatial dynamics', 'population'], category: 'biology', homeEmbedSafe: true },
+  { slug: 'firefly-kuramoto', title: 'Firefly Synchronisation', blurb: 'Coupled Kuramoto firefly oscillators snapping from scattered flashes into global synchrony above critical coupling.', tags: ['kuramoto', 'synchronisation', 'oscillators', 'emergence'], category: 'biology', homeEmbedSafe: true },
+  { slug: 'coral-dla', title: 'Coral & Lichen Growth (DLA)', blurb: 'Random-walking particles sticking onto a dendritic diffusion-limited cluster with live fractal dimension readouts.', tags: ['fractal', 'dla', 'morphogenesis', 'growth'], category: 'biology', homeEmbedSafe: true },
+  // ── Earth & Space ───────────────────────────────────────────────────
+  { slug: 'seismic-wave-tank', title: '2D Seismic Wave Tank', blurb: 'An acoustic wave-equation tank firing earthquake pulses across a crust-mantle boundary with Snell refraction and reflections.', tags: ['seismology', 'wave equation', 'geophysics', 'refraction'], category: 'earth', homeEmbedSafe: true },
+  { slug: 'sandpile-avalanche', title: 'Abelian Sandpile', blurb: 'Toppling cascades in a Bak–Tang–Wiesenfeld sandpile tracing a power-law avalanche distribution at criticality.', tags: ['criticality', 'power law', 'earthquakes', 'cellular automata'], category: 'earth', homeEmbedSafe: true },
+  { slug: 'convection-cells', title: 'Rayleigh–Bénard Convection', blurb: 'A bottom-heated Boussinesq fluid breaking out of conduction into rolling thermal plumes as Rayleigh number climbs.', tags: ['fluid dynamics', 'convection', 'mantle', 'thermodynamics'], category: 'earth', homeEmbedSafe: true },
   // ── Engineering ──────────────────────────────────────────────────────
   { slug: 'rlc-resonance', title: 'RLC Resonance', blurb: 'Transient step response of a series RLC circuit — underdamped ringing vs critical damping.', tags: ['circuits', 'transient'], category: 'engineering', homeEmbedSafe: true },
   { slug: 'fft-spectrum', title: 'FFT Spectrum', blurb: 'Real-time frequency analyzer with log-scale bins — sine, square, sawtooth, chirp waveforms.', tags: ['dsp', 'spectrum'], category: 'engineering', homeEmbedSafe: true },
@@ -73,12 +91,16 @@ export const LAB_EFFECTS: LabEntry[] = [
   { slug: 'am-modulation', title: 'AM Modulation', blurb: 'Carrier, message, modulated signal, and spectrum — envelope, sidebands, overmodulation.', tags: ['communications', 'modulation', 'rf'], category: 'engineering', homeEmbedSafe: true },
   { slug: 'pole-zero', title: 'Pole-Zero Explorer', blurb: 'A conjugate pole pair on the s-plane, live-mapped to step response and Bode magnitude.', tags: ['control', 's-plane', 'poles', 'bode'], category: 'engineering', homeEmbedSafe: false },
   { slug: 'eye-diagram', title: 'Eye Diagram', blurb: 'Overlaid symbol traces forming a digital-comms eye — SNR, bandwidth, and roll-off open or close the decision margin.', tags: ['communications', 'dsp', 'signal integrity'], category: 'engineering', homeEmbedSafe: true },
+  { slug: 'buck-converter-pwm', title: 'Buck Converter PWM', blurb: 'A live DC-DC step-down regulator transitioning across continuous and discontinuous inductor current with output ripple.', tags: ['power electronics', 'pwm', 'circuits', 'dc-dc'], category: 'engineering', homeEmbedSafe: true },
+  { slug: 'kalman-tracker-2d', title: '2D Kalman Radar Tracker', blurb: 'A constant-velocity Kalman filter tracking a maneuvering target with a live breathing 2σ covariance ellipse.', tags: ['kalman', 'estimation', 'radar', 'control'], category: 'engineering', homeEmbedSafe: true },
   // ── AI & Machine Learning ───────────────────────────────────────────
   { slug: 'self-attention', title: 'Self-Attention', blurb: 'Multi-head self-attention as a live particle network — query tokens cycle, heads drift, weights flow.', tags: ['attention', 'transformer', 'deep-learning', 'neural networks'], category: 'ai', homeEmbedSafe: true },
   { slug: 'gradient-descent', title: 'Gradient Descent', blurb: 'SGD, Momentum, RMSProp, and Adam racing down a loss landscape — ravines, saddles, and local minima.', tags: ['optimization', 'deep-learning', 'training'], category: 'ai', homeEmbedSafe: true },
   { slug: 'pathfinding', title: 'A* Pathfinder', blurb: 'A*, Dijkstra, and greedy best-first search — the heuristic pulling the frontier toward the goal.', tags: ['search', 'graphs', 'a-star'], category: 'ai', homeEmbedSafe: true },
   { slug: 'k-means', title: 'k-Means Clustering', blurb: "Lloyd's algorithm on Gaussian blobs — points snap to their nearest centroid, then centroids glide to each mean.", tags: ['clustering', 'unsupervised', 'lloyd', 'voronoi'], category: 'ai', homeEmbedSafe: true },
   { slug: 'neural-boundary', title: 'Neural Decision Boundary', blurb: 'A tiny MLP trained live, its decision boundary bending to separate spirals, moons, circles, and XOR.', tags: ['neural networks', 'backpropagation', 'classification', 'decision boundary'], category: 'ai', homeEmbedSafe: true },
+  { slug: 'q-learning-grid', title: 'Q-Learning Gridworld', blurb: 'A tabular reinforcement-learning agent discovering optimal policy arrows and value heatmaps across cliff and maze worlds.', tags: ['reinforcement learning', 'q-learning', 'bellman', 'mdp'], category: 'ai', homeEmbedSafe: true },
+  { slug: 'hopfield-memory', title: 'Hopfield Associative Memory', blurb: 'Corrupted binary glyphs relaxing down a Hebbian Lyapunov energy landscape until capacity breaks past 0.14N.', tags: ['hopfield', 'associative memory', 'energy models', 'neural networks'], category: 'ai', homeEmbedSafe: true },
   { slug: 'circuit-sim', title: 'Circuit Simulator', blurb: 'Drag-and-drop circuit builder with SPICE-style transient simulation and a built-in oscilloscope.', tags: ['circuits', 'spice', 'mna', 'oscilloscope'], category: 'engineering', homeEmbedSafe: false },
   // ── Cosmology ───────────────────────────────────────────────────────
   { slug: 'universe-scale', title: 'Universe Scale', blurb: 'A logarithmic zoom from the Planck length to the observable universe — ant, whale, Everest, Earth, Sun, galaxy.', tags: ['scale', 'cosmology', 'powers of ten', 'log'], category: 'cosmology', homeEmbedSafe: false },
@@ -94,6 +116,7 @@ export const LAB_EFFECTS: LabEntry[] = [
   { slug: 'fine-tuning', title: 'Fine-Tuning Dials', blurb: 'Nudge the constants of nature and watch a habitability readout collapse off-tune.', tags: ['anthropic', 'fine-tuning', 'multiverse'], category: 'cosmology', homeEmbedSafe: false },
   { slug: 'gravitational-lensing', title: 'Gravitational Lensing', blurb: 'A foreground mass bends background light into twin arcs and a full Einstein ring.', tags: ['general relativity', 'lensing', 'einstein ring'], category: 'cosmology', homeEmbedSafe: true },
   { slug: 'exoplanet-transit', title: 'Exoplanet Transit', blurb: 'A planet crossing a limb-darkened star, drawing its dip in the measured light curve.', tags: ['exoplanets', 'photometry', 'transit'], category: 'cosmology', homeEmbedSafe: true },
+  { slug: 'pulsar-lighthouse', title: 'Pulsar Lighthouse & Dispersion', blurb: 'A tilted magnetised neutron star sweeping twin radio cones past Earth with interstellar plasma dispersion delay.', tags: ['pulsar', 'neutron star', 'radio astronomy', 'dispersion'], category: 'cosmology', homeEmbedSafe: true },
 ]
 
 export function getEffect(slug: string): LabEntry | undefined {
@@ -192,4 +215,24 @@ export const EFFECT_LOADERS: Record<string, () => Promise<EffectModule>> = {
   'fine-tuning': () => import('@/components/lab/effects/fine-tuning').then(m => m.fineTuning),
   'gravitational-lensing': () => import('@/components/lab/effects/gravitational-lensing').then(m => m.GravitationalLensing),
   'exoplanet-transit': () => import('@/components/lab/effects/exoplanet-transit').then(m => m.ExoplanetTransit),
+  'double-slit-interference': () => import('@/components/lab/effects/double-slit-interference').then(m => m.DoubleSlitInterference),
+  'doppler-mach-cone': () => import('@/components/lab/effects/doppler-mach-cone').then(m => m.DopplerMachCone),
+  'chladni-plate': () => import('@/components/lab/effects/chladni-plate').then(m => m.ChladniPlate),
+  'galton-board': () => import('@/components/lab/effects/galton-board').then(m => m.GaltonBoard),
+  'buffon-needle': () => import('@/components/lab/effects/buffon-needle').then(m => m.BuffonNeedle),
+  'voronoi-relaxation': () => import('@/components/lab/effects/voronoi-relaxation').then(m => m.VoronoiRelaxation),
+  'maxwell-boltzmann-effusion': () => import('@/components/lab/effects/maxwell-boltzmann-effusion').then(m => m.MaxwellBoltzmannEffusion),
+  'chemical-clock-bz': () => import('@/components/lab/effects/chemical-clock-bz').then(m => m.ChemicalClockBz),
+  'predator-prey-lattice': () => import('@/components/lab/effects/predator-prey-lattice').then(m => m.PredatorPreyLattice),
+  'firefly-kuramoto': () => import('@/components/lab/effects/firefly-kuramoto').then(m => m.FireflyKuramoto),
+  'coral-dla': () => import('@/components/lab/effects/coral-dla').then(m => m.CoralDla),
+  'seismic-wave-tank': () => import('@/components/lab/effects/seismic-wave-tank').then(m => m.SeismicWaveTank),
+  'sandpile-avalanche': () => import('@/components/lab/effects/sandpile-avalanche').then(m => m.SandpileAvalanche),
+  'convection-cells': () => import('@/components/lab/effects/convection-cells').then(m => m.ConvectionCells),
+  'buck-converter-pwm': () => import('@/components/lab/effects/buck-converter-pwm').then(m => m.BuckConverterPwm),
+  'kalman-tracker-2d': () => import('@/components/lab/effects/kalman-tracker-2d').then(m => m.KalmanTracker2d),
+  'q-learning-grid': () => import('@/components/lab/effects/q-learning-grid').then(m => m.QLearningGrid),
+  'hopfield-memory': () => import('@/components/lab/effects/hopfield-memory').then(m => m.HopfieldMemory),
+  'pulsar-lighthouse': () => import('@/components/lab/effects/pulsar-lighthouse').then(m => m.PulsarLighthouse),
+  'langtons-ant-turmites': () => import('@/components/lab/effects/langtons-ant-turmites').then(m => m.LangtonsAntTurmites),
 }

@@ -1,0 +1,44 @@
+<LabSide effect="kalman-tracker-2d" height={360} params={{ measNoise: 20, procNoise: 1.4, dropout: false, speed: 1.0 }} caption="A 2D constant-velocity Kalman filter tracking a curved target from noisy coral radar hits, with its live 2σ covariance ellipse expanding during radar blackouts and snapping tight on re-lock.">
+
+## The core idea
+
+A radar dish never hands you a clean position — every ping arrives jittered by sensor noise, and sometimes terrain or jamming hides the target altogether. If you just plot the raw pings, the track jumps wildly. If you heavily average past pings, you lag behind every turn. A Kalman filter resolves that trade-off optimally at every tick: it predicts where momentum says the target should be, weighs how certain it feels about that prediction against how noisy the radar is, and blends the two into a tighter estimate.
+
+On the canvas, the faint dashed line is the true figure-eight flight path, coral dots are raw radar measurements, and the cyan trail is the filter's posterior track. Surrounding the estimated position is the live $2\sigma$ uncertainty ellipse computed directly from the filter's $4 \times 4$ error covariance matrix.
+
+## How it works
+
+The filter tracks a four-element state vector $\mathbf{x}_k = [p_x,\, p_y,\, v_x,\, v_y]^T$ using a constant-velocity transition matrix $F$ and continuous white-noise acceleration covariance $Q(\Delta t, \sigma_q)$:
+
+$$
+\hat{\mathbf{x}}_{k|k-1} = F \hat{\mathbf{x}}_{k-1|k-1}, \qquad P_{k|k-1} = F P_{k-1|k-1} F^T + Q
+$$
+
+Between radar sweeps, position uncertainty grows quadratically with $\Delta t$ because velocity errors integrate over time. When a 2D position measurement $\mathbf{z}_k = H \mathbf{x}_k + \mathbf{v}_k$ arrives with noise covariance $R = \sigma_r^2 I_2$, the filter computes the optimal **Kalman gain** $K_k$ and updates both state and covariance:
+
+$$
+K_k = P_{k|k-1} H^T \left(H P_{k|k-1} H^T + R\right)^{-1}
+$$
+
+$$
+\hat{\mathbf{x}}_{k|k} = \hat{\mathbf{x}}_{k|k-1} + K_k\left(\mathbf{z}_k - H \hat{\mathbf{x}}_{k|k-1}\right)
+$$
+
+$$
+P_{k|k} = (I - K_k H) P_{k|k-1} (I - K_k H)^T + K_k R K_k^T
+$$
+
+The symmetric Joseph form for $P_{k|k}$ keeps the covariance strictly positive-definite. Extracting the eigenvalues $\lambda_1, \lambda_2$ and principal angle of the upper-left $2 \times 2$ position block gives the exact semi-axes $2\sqrt{\lambda_1}$ and $2\sqrt{\lambda_2}$ of the $2\sigma$ ellipse. When radar drops out, the update step is skipped: the tracker coasts on prediction alone while $P_{k|k-1}$ inflates visibly until the next measurement snaps it shut.
+
+</LabSide>
+
+## Where it shows up
+
+Kalman filtering began on the Apollo guidance computer, fusing sextant sightings and inertial gyroscopes to steer spacecraft to the Moon. Today the same predict-and-update Riccati recursion runs inside air-traffic radar trackers, GPS-aided inertial navigation units on phones and aircraft, autonomous vehicle sensor fusion, robotic SLAM, and battery state-of-charge estimators.
+
+## The knobs
+
+- **Radar noise $\sigma_r$**: standard deviation of each 2D measurement ping in pixels. Higher $\sigma_r$ lowers the Kalman gain $\text{tr}(K)$ so the filter leans harder on its motion model and smooths out wild hits.
+- **Process noise $\sigma_q$**: how much unmodelled acceleration the filter expects from manoeuvres. Set it too low and the tracker cuts corners on tight bends; set it high and it hugs turns closely at the cost of extra jitter.
+- **Radar blackout**: switches on periodic occlusion windows where radar returns vanish, letting you watch the amber coasting track and inflating $2\sigma$ ellipse before lock returns.
+- **Target speed**: adjusts how quickly the target flies around the figure-eight, increasing centripetal acceleration along the curves.

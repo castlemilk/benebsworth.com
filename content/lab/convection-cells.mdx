@@ -1,0 +1,46 @@
+<LabSide effect="convection-cells" height={360} params={{ rayleigh: 12, prandtl: 1.5, showVectors: true, speed: 1.0 }} caption="A 2D fluid tank heated along its lower plate and cooled along its upper plate, organising into counter-rotating Rayleigh–Bénard plumes tracked by live velocity arrows and Nusselt number.">
+
+## The core idea
+
+Heat a shallow pan of oil gently from below and nothing moves: warmth simply diffuses upward by conduction through still fluid. Turn the stove up past a crisp threshold and the motionless state loses stability. Warm, buoyant fluid near the bottom rises in glowing plumes while cool, dense fluid near the lid sinks to replace it, locking the tank into tidy counter-rotating rolls known as Rayleigh–Bénard convection cells.
+
+The canvas renders a $72 \times 36$ cross-section of that tank. Deep Prussian blue marks cold fluid at the top plate ($T = 0$), and glowing vermilion marks hot fluid at the bottom plate ($T = 1$). Faint white arrows trace the local velocity field, while the readout tracks the live Nusselt number $\text{Nu}$ — the ratio of total convective heat transport to pure conduction.
+
+## How it works
+
+In the Boussinesq approximation, density variations are tiny everywhere except in the gravity term that drives buoyancy. Writing the incompressible 2D velocity $\mathbf{u} = (u, w)$ via a streamfunction $\psi$ ($u = \partial_z \psi$, $w = -\partial_x \psi$) and scalar vorticity $\omega = \partial_x w - \partial_z u$ gives three coupled nondimensional equations:
+
+$$
+\frac{\partial \omega}{\partial t} + \mathbf{u} \cdot \nabla \omega = \text{Pr}\,\nabla^2 \omega + \text{Pr}\,\text{Ra}\,\frac{\partial T}{\partial x}
+$$
+
+$$
+\nabla^2 \psi = -\omega, \qquad \frac{\partial T}{\partial t} + \mathbf{u} \cdot \nabla T = \nabla^2 T
+$$
+
+Two dimensionless numbers govern the entire tank. The **Rayleigh number** $\text{Ra}$ compares buoyant driving against viscous drag and thermal diffusion; the **Prandtl number** $\text{Pr} = \nu / \kappa$ compares momentum diffusivity to thermal diffusivity. For free-slip isothermal plates, Lord Rayleigh proved in 1916 that convection starts above an exact critical value:
+
+$$
+\text{Ra}_c = \frac{27}{4}\pi^4 \approx 657.5
+$$
+
+At each substep the solver advects $\omega$ and $T$ with semi-Lagrangian backtracing, adds the horizontal temperature gradient torque $\text{Pr}\,\text{Ra}\,\partial_x T$, applies unconditionally stable implicit diffusion, and solves $\nabla^2 \psi = -\omega$ via over-relaxation. Heat transfer efficiency is measured at the top and bottom walls by the Nusselt number:
+
+$$
+\text{Nu} = \frac{1}{2}\left(\left\langle -\left.\frac{\partial T}{\partial z}\right|_{z=0} \right\rangle_x + \left\langle -\left.\frac{\partial T}{\partial z}\right|_{z=1} \right\rangle_x\right)
+$$
+
+Pure conduction has a linear vertical gradient and $\text{Nu} = 1$; vigorous plumes compress the thermal boundary layers and push $\text{Nu}$ well above 1.
+
+</LabSide>
+
+## Where it shows up
+
+Rayleigh–Bénard cells are the engine behind Earth's mantle convection, which drags tectonic plates at centimetres per year over geological time. The same instability shapes cumulus cloud streets in the lower atmosphere, ocean deep-water overturning, boiling granules across the surface of the Sun, and cooling loops inside nuclear reactors and magma chambers.
+
+## The knobs
+
+- **Rayleigh Ra ($\times 10^3$)**: thermal driving strength. Near $1 \times 10^3$ gentle rolls barely beat conduction ($\text{Nu}$ close to 1); crank it toward $30 \times 10^3$ to watch steep boundary layers shed lively, time-dependent plumes.
+- **Prandtl Pr**: fluid viscosity relative to thermal diffusivity. Low $\text{Pr}$ behaves like liquid metal where inertia swings rolls easily; higher $\text{Pr}$ behaves like viscous oil or mantle rock where thermal plumes stay sharp and deliberate.
+- **Velocity arrows**: toggle the overlaid circulation vectors on or off to inspect either the raw temperature plumes or the roll structure.
+- **Speed**: scales the simulation time step per frame without altering $\text{Ra}$ or $\text{Pr}$.

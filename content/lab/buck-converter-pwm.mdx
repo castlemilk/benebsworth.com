@@ -1,0 +1,38 @@
+<LabSide effect="buck-converter-pwm" height={360} params={{ duty: 0.44, loadR: 8, inductance: 100, vin: 24 }} caption="Live DC–DC buck converter schematic paired with a three-lane oscilloscope showing switching node voltage, triangular inductor current, and output ripple across CCM and DCM.">
+
+## The core idea
+
+Stepping 24 V down to 10.6 V with a plain resistor throws away more than half your power as heat. A buck converter avoids that waste by chopping the input supply with a fast MOSFET switch, then smoothing the rectangular pulses through an LC low-pass filter. While the switch is closed, current climbs through the inductor and feeds the load; while it is open, the inductor's magnetic field keeps pushing current around the loop through the freewheeling diode.
+
+The top panel animates the live circuit, lighting the active path amber during the ON interval and teal during freewheeling. Below it, a synchronised three-lane oscilloscope tracks the switching node voltage $v_{\text{sw}}(t)$, the triangular inductor current $i_L(t)$, and the magnified AC output ripple $\Delta v_o(t)$ at $f_s = 50\text{ kHz}$ with $C = 47\,\mu\text{F}$.
+
+## How it works
+
+During the ON phase ($0 \le t < D T_s$), the voltage across the inductor is $V_{\text{in}} - V_o$, so current rises linearly. During the OFF phase, the diode clamps the switching node to ground and the inductor sees $-V_o$, so current falls linearly. In steady state the net volt-seconds over one period must balance to zero.
+
+When the inductor current never drops to zero, the converter operates in **Continuous Conduction Mode (CCM)**, where the output voltage depends only on the duty cycle $D$:
+
+$$
+V_o = D V_{\text{in}}, \qquad \Delta i_L = \frac{V_{\text{in}} D (1 - D)}{L f_s}, \qquad \Delta V_o = \frac{\Delta i_L}{8 f_s C}
+$$
+
+Define the dimensionless conduction parameter $K = \frac{2 L f_s}{R}$. CCM holds whenever $K \ge 1 - D$. Lighten the load (raise $R$) or shrink $L$ until $K < 1 - D$, and the falling current hits zero before the period ends, entering **Discontinuous Conduction Mode (DCM)**. With a dead-time interval where neither the MOSFET nor the diode conducts, volt-second balance shifts the voltage gain upward:
+
+$$
+\frac{V_o}{V_{\text{in}}} = \frac{2}{1 + \sqrt{1 + 4 K / D^2}} > D
+$$
+
+Notice both clues on the oscilloscope the moment the badge flips from **CCM** to **DCM**: $i_L(t)$ sits flat on the zero axis during dead time, and $v_{\text{sw}}(t)$ floats at $V_o$ instead of ground until the next gate pulse arrives.
+
+</LabSide>
+
+## Where it shows up
+
+Buck converters sit on almost every modern circuit board: USB-C power delivery bricks, laptop voltage regulator modules feeding multi-core CPUs at sub-volt rails, electric vehicle auxiliary DC buses, and battery-powered microcontrollers. Understanding the CCM/DCM transition matters in every one of them because feedback loops change their dynamic phase margin when light-load current goes discontinuous.
+
+## The knobs
+
+- **Duty cycle D**: fraction of each switching period the MOSFET stays closed. In CCM it sets $V_o / V_{\text{in}}$ directly; near small $D$ the converter slips into DCM much sooner.
+- **Load R**: output load resistance in ohms. Raising $R$ lowers average load current until the valley of $i_L(t)$ touches zero and the converter crosses into DCM.
+- **Inductance L**: energy storage in microhenries. Larger $L$ shrinks the triangular current ripple $\Delta i_L$ and pushes the DCM threshold to much lighter loads.
+- **Input Vin**: DC bus voltage feeding the switch, scaling both output voltage and peak-to-peak ripple proportionally.

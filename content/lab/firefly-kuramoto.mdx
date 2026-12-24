@@ -1,0 +1,44 @@
+<LabSide effect="firefly-kuramoto" height={360} params={{ coupling: 1.8, spread: 0.6, count: 80, speed: 1.0 }} caption="Eighty fireflies with distinct natural rhythms drift across a twilight meadow, locking into a shared golden pulse once coupling crosses the Kuramoto threshold.">
+
+## The core idea
+
+Along mangrove rivers in Southeast Asia, thousands of male fireflies gather in one tree and flash in unison. The whole riverbank blinks bright and dark together every couple of seconds, with no leader conducting the choir. Each insect carries its own slightly fast or slow internal clock. It watches the flashes nearby and nudges its own phase forward or back by a tiny step.
+
+That local nudge has a sharp tipping point. When coupling is weak, each firefly keeps its own rhythm and the meadow twinkles at random. Push coupling past a critical value $K_c$, and a core cluster locks together. They pull neighbours into step until the meadow breathes as one warm amber wave. On the right, the polar circle plots every phase around the rim, while the bold central arrow tracks how tightly the swarm has locked.
+
+## How it works
+
+Yoshiki Kuramoto distilled collective synchronisation into $N$ phase oscillators $\theta_i(t)$. Each spins at a natural frequency $\omega_i$ and pulls on every other oscillator through the sine of their phase gap:
+
+$$
+\frac{d\theta_i}{dt} = \omega_i + \frac{K}{N} \sum_{j=1}^{N} \sin(\theta_j - \theta_i)
+$$
+
+Writing the swarm's average phase as a complex order parameter collapses all $N^2$ pairwise terms into one mean-field pull:
+
+$$
+r e^{i\psi} = \frac{1}{N} \sum_{j=1}^{N} e^{i\theta_j}, \qquad \frac{d\theta_i}{dt} = \omega_i + K r \sin(\psi - \theta_i)
+$$
+
+Here $r \in [0, 1]$ measures coherence and $\psi$ is the collective phase. When phases scatter around the rim, $r$ stays near $0$; when they bunch together, $r$ climbs toward $1$. Each firefly flashes brightest as its phase $\theta_i \bmod 2\pi$ crosses $0$.
+
+When the natural frequencies $\omega_i$ follow a centred Lorentzian curve of half-width $\Delta\omega = \gamma$, Kuramoto's exact threshold for spontaneous synchronisation is:
+
+$$
+K_c = 2\gamma
+$$
+
+Below $K_c$ the order parameter $r(t)$ fluctuates near zero. Above $K_c$ a locked core forms and $r(t)$ climbs smoothly along $r = \sqrt{1 - K_c / K}$.
+
+</LabSide>
+
+## Where it shows up
+
+The Kuramoto transition appears across biology, physics, and engineering. Pacemaker cells in the human heart fire in unison through the same phase pull. Neurons in the brain's circadian clock also align to a shared 24-hour cycle. Engineers see the same maths in power grids keeping AC generators phase-locked, Josephson junction arrays, and crowds synchronising the sway of footbridges.
+
+## The knobs
+
+- **Coupling K**: how strongly each firefly adjusts its phase toward the group mean. Slide it below $K_c$ to scatter the meadow, or push it well past $K_c$ to snap $r$ near $1$.
+- **Freq. spread Δω**: the half-width $\gamma$ of the fireflies' natural frequencies. A wider spread raises $K_c = 2\gamma$, making unison harder to hold.
+- **Fireflies N**: how many oscillators drift across the meadow and orbit the phase circle. Larger swarms smooth out finite-size jitter in $r(t)$.
+- **Speed**: scales simulation time so you can watch slow flash pulses or track the $r(t)$ transition rapidly.

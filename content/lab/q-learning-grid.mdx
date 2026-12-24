@@ -1,0 +1,39 @@
+<LabSide effect="q-learning-grid" height={360} params={{ world: 'cliff', alpha: 0.3, gamma: 0.95, epsilon: 0.15 }} caption="A tabular Q-learning agent solving the cliff-walk gridworld: state values brighten from deep indigo to gold as the optimal policy arrows align along the safe edge.">
+
+## The core idea
+
+Drop a blank-slate agent into an unfamiliar room with a goal, a few walls, and a row of crimson hazards. Give it no map and no rules about where the traps sit — only a small penalty for every step it takes, a heavy sting when it falls into a hazard, and a reward when it reaches the gold square. Can it work out the shortest safe route purely by trial and error?
+
+Q-learning does this by keeping a small lookup table: for every grid cell $s$ and every direction $a \in \{\uparrow, \rightarrow, \downarrow, \leftarrow\}$, it stores a single number $Q(s, a)$ estimating the total future score of stepping in direction $a$ from cell $s$ and playing smartly thereafter. Each cell on the canvas is tinted by its best value $V(s) = \max_a Q(s, a)$, shifting from deep indigo through teal to warm amber near the goal, while its arrow points along the highest-scoring action.
+
+## How it works
+
+At every step, the agent picks a random move with probability $\varepsilon$ to keep exploring, and otherwise follows the highest entry in its table for the current cell. After taking action $a$, observing reward $r$, and landing in cell $s'$, it nudges its old estimate toward a fresher target using the Bellman backup:
+
+$$
+Q(s, a) \leftarrow Q(s, a) + \alpha \Big[\, r + \gamma \max_{a'} Q(s', a') - Q(s, a) \,\Big]
+$$
+
+The term inside the brackets is the temporal-difference error: the difference between what just happened plus the discounted best score from the next cell, and what the agent previously expected. Notice the $\max_{a'}$ operator. Even if the agent stumbles into a hazard on its next exploratory move, the update still backs up the best action available in $s'$. That makes Q-learning *off-policy*: it learns the value of the optimal cliff-hugging path even while behaving cautiously or randomly during training.
+
+```
+pick action a: random with prob ε, else argmax_a Q(s, a)
+step to s', collect reward r
+target = r + γ · max_{a'} Q(s', a')   (or r if s' is goal)
+Q(s, a) ← Q(s, a) + α · (target − Q(s, a))
+```
+
+Watch the return plot on the right. Early episodes plunge deep into negative scores as the agent wanders and trips into hazards. Once the gold cell's reward propagates backward cell by cell across the grid, the smoothed teal curve climbs steadily toward the dashed optimal return line.
+
+</LabSide>
+
+## Where it shows up
+
+Tabular Q-learning is the conceptual foundation of modern reinforcement learning. Swap the small lookup table for a neural network and you get Deep Q-Networks (DQN), the algorithm that learned to play Atari games from raw pixels. The same Bellman backup drives packet routing in adaptive networks, inventory and pricing control, battery dispatch on electrical grids, and robot locomotion controllers that refine their gait through simulated trials.
+
+## The knobs
+
+- **Gridworld**: switch between Sutton and Barto's classic cliff walk, a walled labyrinth with dead-end traps, and a narrow bridge where a risky shortcut competes with a longer detour.
+- **Learning rate α**: how aggressively each transition overwrites the table. Low $\alpha$ learns smoothly but slowly; high $\alpha$ reacts fast to new rewards at the cost of noisy value estimates.
+- **Discount γ**: how far ahead the agent cares. Push $\gamma$ close to 1 and the goal's reward carries all the way back to the start; lower it and distant rewards fade before reaching early cells.
+- **Exploration ε**: the fraction of random moves. Small $\varepsilon$ lets the agent hug the cliff edge cleanly; higher $\varepsilon$ keeps testing detours and occasionally knocks the agent into hazards even after the table converges.

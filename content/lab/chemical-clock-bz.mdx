@@ -1,0 +1,40 @@
+<LabSide effect="chemical-clock-bz" height={360} params={{ a: 0.75, b: 0.04, epsilon: 0.02, speed: 1.25 }} caption="Twin counter-rotating spiral waves in a Belousov–Zhabotinsky excitable medium: rust-amber oxidised wavefronts sweep across Prussian-indigo reagent and leave warm cream refractory tails behind.">
+
+## The core idea
+
+Most chemical reactions run downhill in one quiet direction until their ingredients are spent. The Belousov–Zhabotinsky (BZ) reaction refuses to go quietly. Mix malonic acid, bromate ions, and a metal redox indicator in a shallow petri dish, and the solution pulses between deep blue and warm orange-red on a regular beat. Leave the dish unstirred and those oscillations organise into travelling concentric rings and self-sustaining spiral waves that spin for minutes.
+
+A spiral forms because the medium is excitable: a small nudge dies away, while a nudge past threshold triggers a full chemical spike followed by a refractory cooldown during which the fluid cannot fire again. Slice an advancing wave front in two and its broken ends curl inward into the fresh medium, chasing their own cooling tails forever.
+
+## How it works
+
+Full BZ kinetics track dozens of elementary steps, yet the wave geometry comes down to two coupled fields — a fast autocatalytic activator $u$ (bromous acid, $\text{HBrO}_2$) and a slow recovery inhibitor $v$ (oxidised catalyst). Dwight Barkley's reaction-diffusion model captures that fast–slow separation cleanly on a 2D periodic grid:
+
+$$
+\frac{\partial u}{\partial t} = \frac{1}{\varepsilon}\, u(1 - u)\!\left(u - \frac{v + b}{a}\right) + D_u \nabla^2 u
+$$
+
+$$
+\frac{\partial v}{\partial t} = u - v
+$$
+
+Because $\varepsilon \ll 1$, the activator $u$ reacts far faster than the inhibitor $v$:
+
+- **Rest state** ($u \approx 0, v \approx 0$, Prussian indigo): any disturbance below the excitation threshold $u_{\text{th}} = b/a$ decays straight back to zero.
+- **Excitation front** ($u \to 1$, rust-amber): diffusing activator pushes neighbouring cells past $u_{\text{th}}$, triggering an explosive autocatalytic jump to $u \approx 1$.
+- **Refractory tail** ($u \to 0$ with $v > 0$, warm cream): high $u$ drives $v$ upward until the moving threshold $(v+b)/a$ overtakes $u$, shutting the spike off. Until $v$ relaxes back down, no new wave can pass through.
+
+The inset in the bottom-right corner plots a single probe cell's live trajectory in the $(u, v)$ phase plane against the two nullclines $v = u$ and $v = au - b$, tracing the characteristic excitable loop each time a spiral arm sweeps past.
+
+</LabSide>
+
+## Where it shows up
+
+Spiral waves are a universal signature of excitable media, not a quirk of bromate chemistry. Electrical action potentials in heart muscle obey the same fast-activator, slow-recovery dynamics: a healthy beat travels as a smooth wave, whereas a broken wave front curling into a spiral rotor causes life-threatening arrhythmias and fibrillation. The same equations model spreading depression waves in cerebral cortex, cyclic-AMP signalling spirals that guide *Dictyostelium* slime-mould amoebae into fruiting bodies, and catalytic oxidation waves on platinum surfaces.
+
+## The knobs
+
+- **Excitability a**: controls how readily the medium fires and how wide the spiral arms grow. Raising $a$ lowers the threshold $b/a$, tightening the spirals and speeding up wave fronts.
+- **Threshold b**: raises or lowers the chemical barrier to ignition. Push $b$ high enough and spiral tips widen, meander, or extinguish completely.
+- **Time-scale ε**: sets how much faster the activator $u$ reacts than the inhibitor $v$. Smaller $\varepsilon$ sharpens the rust-amber wave crest; larger $\varepsilon$ softens the front into broader bands.
+- **Speed**: changes how many reaction-diffusion substeps advance per frame without altering the underlying PDE parameters.

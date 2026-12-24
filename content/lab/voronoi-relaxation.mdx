@@ -1,0 +1,48 @@
+<LabSide effect="voronoi-relaxation" height={360} params={{ sites: 32, relaxSpeed: 0.18, distribution: 'clustered', showDelaunay: true }} caption="Clustered sites relaxing under Lloyd's algorithm: each dot chases its Voronoi cell centroid until the plane settles into a near-hexagonal honeycomb.">
+
+## The core idea
+
+Scatter points into a tight clump inside a box and divide the box into territories, where every pixel belongs to whichever site sits closest. Those territories form a Voronoi diagram. Left alone, the crowded sites own sliver-thin cells while outer sites claim huge wedges of empty space.
+
+Lloyd's algorithm fixes that imbalance with one repeated move: find the centre of mass of each cell and nudge its site toward that centroid. As cramped neighbours spread apart and oversized territories shrink, the irregular polygons smooth into equal-area tiles. Across the interior of the plane, almost every cell settles on six sides — a Centroidal Voronoi Tessellation (CVT) that looks remarkably like a beehive or basalt columns.
+
+## How it works
+
+For a set of sites $\{s_1, \dots, s_N\}$ inside a bounded domain $\Omega$, the Voronoi cell $V_i$ holds every point closer to $s_i$ than to any other site:
+
+$$
+V_i = \bigl\{\, x \in \Omega \;\big|\; \|x - s_i\| \le \|x - s_j\| \text{ for all } j \neq i \,\bigr\}
+$$
+
+Each cell is the intersection of the bounding box with the half-planes carved by the perpendicular bisectors between $s_i$ and every other site $s_j$. Clipping a convex polygon against each bisector gives exact vertex coordinates, so the cell area $A_i$ and centroid $c_i$ follow analytically:
+
+$$
+c_i = \frac{1}{A_i} \int_{V_i} x\, dA
+$$
+
+A damped Lloyd update moves each site a fraction $\alpha$ of the way toward its own centroid:
+
+$$
+s_i^{(k+1)} = (1 - \alpha)\, s_i^{(k)} + \alpha\, c_i^{(k)}
+$$
+
+What makes this descent settle cleanly is an underlying Lyapunov energy: the total quantisation error, measuring the squared distance from every point in the box to its nearest site:
+
+$$
+E(s_1, \dots, s_N) = \sum_{i=1}^{N} \int_{V_i} \|x - s_i\|^2\, dA
+$$
+
+Taking the gradient with respect to $s_i$ gives $\nabla_{s_i} E = 2 A_i (s_i - c_i)$. Moving toward the centroid walks directly downhill on $E$, so the energy drops strictly on every full step until $s_i = c_i$ everywhere. Connecting pairs of sites whose cells share a border draws the dual Delaunay triangulation, whose triangles become nearly equilateral as the honeycomb forms.
+
+</LabSide>
+
+## Where it shows up
+
+Lloyd's algorithm is the continuous geometric cousin of $k$-means clustering: replace the continuous box with a finite cloud of data points and the exact same centroid-update rule partitions the dataset. In computer graphics, relaxed Voronoi points produce blue-noise stippling and halftoning without grid artefacts. Finite-element solvers use Centroidal Voronoi Tessellations to build well-shaped triangular meshes, and cellular biology sees the same hexagonal packing in soap foams, dragonfly eyes, and epithelial tissue.
+
+## The knobs
+
+- **Sites N**: chooses how many generators partition the box. More sites shrink each cell and produce a larger interior where six-sided hexagons dominate.
+- **Relax step α**: sets the fraction of the seed-to-centroid arrow traversed on each iteration. Smaller values glide slowly so you can read the motion vectors; larger values snap toward convergence faster.
+- **Initial layout**: switches how new sites start: two tight clusters, uniform random scatter, or a hollow ring that inflates inward and outward.
+- **Delaunay dual**: overlays the dashed cyan dual graph connecting neighbouring sites that share a Voronoi border.

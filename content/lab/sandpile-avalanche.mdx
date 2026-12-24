@@ -1,0 +1,44 @@
+<LabSide effect="sandpile-avalanche" height={360} params={{ dropMode: 'random', dropsPerFrame: 3, toppleBudget: 180, showPowerLaw: true }} caption="A 75×75 Abelian sandpile fed grain by grain, flashing cream-gold as cascades sweep across the lattice and trace a straight power-law line on the log-log plot.">
+
+## The core idea
+
+Drop sand onto a table one grain at a time. At first the grains pile up quietly, forming a shallow cone. Once the slope reaches a critical angle, the very next grain might stay put, shift three neighbours, or trigger a landslide that crosses the entire table. Nobody tuned a dial to put the pile at that knife-edge: the slow trickle of grains and the sharp toppling threshold steer the pile there on their own.
+
+That phenomenon is self-organised criticality, introduced by Per Bak, Chao Tang, and Kurt Wiesenfeld in 1987. Each square on the canvas holds 0, 1, 2, or 3 grains, shaded from deep slate through teal and ochre to coral. Whenever a cell reaches 4 grains it flashes cream-gold and topples, handing one grain to each of its four orthogonal neighbours. Grains pushed past the open rim fall off the table and vanish.
+
+## How it works
+
+On a $75 \times 75$ grid with integer heights $z_{i,j} \in \{0, 1, 2, 3\}$, each driving step drops a single grain onto a site $(i, j)$:
+
+$$
+z_{i,j} \leftarrow z_{i,j} + 1
+$$
+
+Whenever any cell satisfies $z_{i,j} \ge 4$, it relaxes by shedding four grains to its four nearest neighbours:
+
+$$
+z_{i,j} \leftarrow z_{i,j} - 4, \qquad z_{i\pm 1, j} \leftarrow z_{i\pm 1, j} + 1, \qquad z_{i, j\pm 1} \leftarrow z_{i, j\pm 1} + 1
+$$
+
+At the boundary, neighbours outside the grid do not exist, so grains crossing the edge leave the system permanently. Because toppling updates commute, the final stable pattern does not depend on which unstable site topples first, giving it the name *Abelian* sandpile.
+
+Count the total number of topplings $s$ triggered by each grain drop. Once the pile reaches its statistically stationary critical state, avalanche sizes have no characteristic scale and follow a power law:
+
+$$
+P(s) \propto s^{-\tau}
+$$
+
+On the log-log panel to the right, a power law appears as a straight line with slope $-\tau$. For the 2D Bak–Tang–Wiesenfeld lattice, finite-size measurements sit near $\tau \approx 1.1\text{–}1.2$, with a steep drop-off only where cascades reach the table edge.
+
+</LabSide>
+
+## Where it shows up
+
+Earthquakes obey the Gutenberg–Richter relation, where the frequency of tremors falls as a power law of released energy across many orders of magnitude. Tectonic plates creep slowly like the grain dropper, stress builds along fault patches, and slip cascades when local friction gives way. Solar flares, power-grid blackouts, neuronal avalanches in cortical tissue, and rainfall bursts display similar heavy-tailed statistics whenever slow driving meets fast threshold relaxation.
+
+## The knobs
+
+- **Drop site**: choose between **Random site**, which feeds the whole table uniformly and builds a clean statistical sample for the log-log plot, and **Centre column**, which drops every grain onto the middle cell and carves striking four-fold fractal diamonds.
+- **Drops / frame**: how many grains land between animation frames whenever the pile is stable. Raise it to gather thousands of avalanches quickly and tighten the fitted slope $-\tau$.
+- **Topple budget**: maximum toppling events processed per frame. Lower values slow large cascades into visible cream-gold shockwaves; higher values resolve giant avalanches almost at once.
+- **Power-law plot**: toggle the right-hand log-log distribution panel on or off to focus on the full lattice.

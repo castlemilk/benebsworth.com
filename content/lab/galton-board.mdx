@@ -1,0 +1,36 @@
+<LabSide effect="galton-board" height={360} params={{ rows: 12, bias: 0.5, dropRate: 4, showTheory: true }} caption="Beads bounce independently left or right down twelve rows of pegs, building a histogram that converges onto the Binomial distribution and its Gaussian bell curve.">
+
+## The core idea
+
+Drop a single steel bead into the top of a pegboard and its path looks pure chaos: left, right, right, left, clattering down row after row into a random slot at the bottom. Drop a few hundred beads and chaos turns into clockwork. Almost every bead lands near the middle, fewer reach the flanks, and the skyline of stacked columns rises cleanly into the familiar bell curve.
+
+Francis Galton built this quincunx in the 1870s to make the Central Limit Theorem visible without a single line of algebra. Every bead makes $N$ independent coin-flip decisions, and there are far more distinct paths that end near the middle than paths that bounce the same way at every peg.
+
+## How it works
+
+At each of the $N$ peg rows, a bead kicks right with probability $p$ and left with probability $1 - p$. Its final bin index $k \in \{0, 1, \dots, N\}$ simply counts how many right turns it took. The number of distinct paths reaching bin $k$ is the binomial coefficient $\binom{N}{k}$ from Pascal's triangle, so the exact chance of landing in bin $k$ is the Binomial probability mass function:
+
+$$
+P(X = k) = \binom{N}{k} p^k (1 - p)^{N - k}
+$$
+
+Its theoretical mean is $\mu = Np$ and its standard deviation is $\sigma = \sqrt{Np(1 - p)}$. As the number of rows $N$ grows, the De Moivre–Laplace theorem states that this discrete staircase hugs a smooth Gaussian density with the exact same mean and spread:
+
+$$
+f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\!\left(-\frac{(x - \mu)^2}{2\sigma^2}\right)
+$$
+
+In the bottom panel, the cyan dots plot the exact discrete Binomial probabilities, the orange curve traces the continuous Gaussian approximation, and the live readout compares the empirical mean $\bar{k}$ and spread $s$ against $Np$ and $\sigma$ as beads pour in. After 1,500 beads, the board pauses briefly and clears for a fresh run.
+
+</LabSide>
+
+## Where it shows up
+
+Any measurement shaped by many small independent nudges inherits this bell curve: sensor noise in electronics, thermal velocity spread in a gas, random walk diffusion of ink in water, and polling errors in large samples. Tilt the board by moving $p$ away from $0.5$ and you see skewed binomial outcomes such as defective parts in a factory batch, click-through counts in A/B experiments, or packet drops across a noisy link.
+
+## The knobs
+
+- **Peg rows $N$**: how many binary decisions each bead makes on the way down. More rows narrow the relative spread and pull the Binomial dots tighter onto the orange Gaussian curve.
+- **Right bias $p$**: the probability of deflecting right at each peg. Keep it at $0.5$ for a centred symmetric bell, or tilt it toward either side to shift $\mu = Np$ and watch the distribution skew.
+- **Drop rate**: how fast beads pour out of the top hopper into the pegs.
+- **Theory overlay**: toggles the exact cyan Binomial PMF dots and orange Gaussian curve so you can test your intuition against the raw bars first.

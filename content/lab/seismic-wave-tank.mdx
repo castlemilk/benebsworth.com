@@ -1,0 +1,44 @@
+<LabSide effect="seismic-wave-tank" height={360} params={{ velocityRatio: 1.65, interfaceDepth: 0.5, dipAngle: 0, damping: 0.004 }} caption="A Ricker earthquake pulse in the upper crust reflects off the Moho, refracts into the faster mantle, and launches a straight head wave back toward the surface seismometer.">
+
+## The core idea
+
+No drill has ever reached Earth's mantle. Yet seismologists know the depth and tilt of that boundary beneath our feet, the Mohorovičić discontinuity or Moho, down to a few kilometres. They map it by listening to how earthquake waves bend and echo when rock stiffness jumps.
+
+In this cross-section, a periodic quake fires at the golden star in the slower upper crust. A circular wavefront expands outward in Prussian blue and warm amber. Where it meets the Moho line, part of the wave bounces back toward the surface as a reflection. The rest enters the faster mantle below and stretches ahead. When the mantle is faster than the crust ($c_2 > c_1$), that speeding wave races along the boundary and leaks a straight **head wave** back up into the crust. At wide offsets, this head wave hits the blue surface seismometer before the direct crustal wave arrives.
+
+## How it works
+
+The tank steps the 2D acoustic wave equation on a $140 \times 90$ grid with spatially varying wave speed $c(x, y)$:
+
+$$
+\frac{\partial^2 u}{\partial t^2} = c(x, y)^2 \left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right)
+$$
+
+A second-order central finite difference updates each cell from its two previous frames and four neighbours. The fixed step size stays inside the Courant-Friedrichs-Lewy (CFL) stability limit $c_{\max} \Delta t / \Delta x \le 1/\sqrt{2}$. The top edge acts as Earth's free surface ($\partial u / \partial y = 0$). Absorbing sponge layers line the sides and bottom so waves exit cleanly without box echoes.
+
+Every cycle, the source injects a zero-phase Ricker wavelet of dominant frequency $f_0$:
+
+$$
+w(t) = \left(1 - 2\pi^2 f_0^2 t^2\right) e^{-\pi^2 f_0^2 t^2}
+$$
+
+Across the Moho interface, Snell's law relates incident angle $\theta_1$ and refracted angle $\theta_2$:
+
+$$
+\frac{\sin \theta_1}{c_1} = \frac{\sin \theta_2}{c_2}
+$$
+
+Whenever $c_2 > c_1$, rays striking at the critical angle $\theta_c = \arcsin(c_1 / c_2)$ skim along the mantle top. As they glide across the boundary, they radiate planar head waves up to the surface seismogram strip.
+
+</LabSide>
+
+## Where it shows up
+
+Refraction seismology led Andrija Mohorovičić to discover the crust-mantle boundary in 1909 after spotting two distinct P-wave arrivals from one Croatian quake. The same wave physics drives offshore geothermal imaging, shallow bedrock surveys, and medical ultrasound across tissue layers. Planetary scientists used it to measure the lunar and Martian crusts from Apollo and InSight seismograms.
+
+## The knobs
+
+- **Velocity c₂/c₁**: the ratio of mantle speed to crust speed. Above $1$, the lower wave outruns the crust and spawns a head wave at angle $\theta_c$. Drop it below $1$ to see a slow lower layer bend waves downward instead.
+- **Moho depth**: moves the crust-mantle boundary shallower or deeper, shifting when reflected and refracted arrivals hit the surface seismometer.
+- **Dip angle**: tilts the Moho up or down by up to $20^\circ$, creating asymmetric up-dip and down-dip arrival times across the tank.
+- **Damping**: sets how rapidly seismic energy attenuates in the rock, from long-ringing echoes to heavily absorbed pulses.

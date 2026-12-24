@@ -1,0 +1,32 @@
+<LabSide effect="chladni-plate" height={360} params={{ m: 3, n: 5, symmetry: 'symmetric', excitation: 1.0 }} caption="Fine sand dances off the vibrating antinodes of a square metal plate and settles along the quiet nodal curves where the standing wave stays flat.">
+
+## The core idea
+
+Sprinkle dry sand onto a flat brass square and draw a violin bow along its edge. At most frequencies nothing tidy happens, but hit a natural resonance of the plate and the grains leap off the bouncing regions and gather into crisp geometric loops and stars. Those bright sand ridges trace the nodal lines: the exact curves where the plate stands still while neighbouring patches flex up and down around them.
+
+Ernst Chladni toured Europe in the late 1700s turning invisible sound waves into these sharp sand drawings. In this simulation, 1,800 grains feel a random bounce proportional to the local vibration amplitude $|Z(x, y)|$. Any grain sitting on a loud antinode keeps getting tossed until chance drops it onto a quiet nodal curve where the shaking vanishes.
+
+## How it works
+
+A square plate with free edges supports standing bending waves labelled by two integer mode numbers $m$ and $n$, counting half-wavelengths along the two axes. Because the square looks identical after swapping $x$ and $y$, the modes $(m, n)$ and $(n, m)$ share the same natural frequency and combine into two distinct standing patterns on $[0, 1]^2$:
+
+$$
+Z(x, y) = \cos(m\pi x)\cos(n\pi y) + s\cos(n\pi x)\cos(m\pi y), \qquad s \in \{+1, -1\}
+$$
+
+Picking $s = +1$ gives a symmetric mode where $Z(x, y) = Z(y, x)$. Picking $s = -1$ gives an antisymmetric mode where $Z(x, y) = -Z(y, x)$, forcing the main diagonal $y = x$ to stay quiet for every choice of $m$ and $n$. If you set $m = n$ in antisymmetric mode, the two cosine products cancel identically and the whole plate goes flat.
+
+The subtle dark-to-warm glow behind the sand maps $|Z(x, y)|$: dark valleys mark the nodal curves $Z = 0$, and warmer bronze patches mark the vibrating antinodes. Whenever you switch mode numbers or symmetry, the plate gives every grain a gentle jolt so you can watch the old figure dissolve and re-form along the new curves.
+
+</LabSide>
+
+## Where it shows up
+
+Violin and guitar luthiers still sprinkle tea leaves or glitter onto spruce soundboards to tune tap tones and check symmetry before gluing an instrument shut. Aerospace and MEMS engineers study the exact same eigenmodes to spot resonant fatigue in turbine blades, silicon resonator chips, and micro-mirrors. In quantum mechanics, the standing wavefunctions of an electron in a two-dimensional box share identical nodal-line topology, turning Chladni figures into a hands-on portrait of quantum eigenstates.
+
+## The knobs
+
+- **Mode $m$**: number of half-waves along one axis. Raising $m$ adds finer ripples and extra nodal loops across the plate.
+- **Mode $n$**: number of half-waves along the perpendicular axis. Pairs with large $m + n$ create intricate woven figures.
+- **Symmetry**: flips the sign $s$ between symmetric ($+$) and antisymmetric ($-$), swapping which diagonals and corners stay still.
+- **Excitation**: scales how vigorously the plate shakes. Higher excitation tosses grains off antinodes faster, while gentle excitation lets sand settle into razor-thin ridges.

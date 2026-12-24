@@ -1,0 +1,36 @@
+<LabSide effect="langtons-ant-turmites" height={360} params={{ rule: 'RL', ants: 1, stepsPerFrame: 140, palette: 'mineral' }} caption="Langton's Ant stepping across a 120×90 toroidal lattice under rule RL, moving from early symmetry through ten thousand steps of disorder into its sudden 104-step diagonal highway.">
+
+## The core idea
+
+Can a creature with zero memory and two one-line instructions invent complex order out of nothing? Chris Langton's 1986 automaton answers yes with startling economy. Place an ant on a blank grid. If it stands on a dark tile, turn right, paint the tile ochre, and step forward. If it stands on an ochre tile, turn left, paint it dark again, and step forward.
+
+For the first few hundred steps, the ant traces neat symmetric shapes. Then the symmetry breaks, and for roughly ten thousand steps the trail looks like aimless scribbling. Without warning, around step 10,000, the ant locks onto a repeating 104-step cycle that marches diagonally across the lattice forever: an emergent "highway" that nobody programmed in and nobody has yet proved must always appear from arbitrary starting grids.
+
+## How it works
+
+Generalise the two colours to a cyclic rule string $R = r_0 r_1 \cdots r_{k-1}$ where each letter is `'L'` (turn $90^\circ$ anticlockwise) or `'R'` (turn $90^\circ$ clockwise). At step $t$, an ant at cell $(x, y)$ with heading $d \in \{0, 1, 2, 3\}$ reads tile colour $c = G(x, y) \in \{0, \dots, k-1\}$ and applies three local updates:
+
+$$
+d' = \begin{cases} (d + 1) \bmod 4 & \text{if } r_c = \text{R} \\ (d + 3) \bmod 4 & \text{if } r_c = \text{L} \end{cases}, \qquad G'(x, y) = (c + 1) \bmod k
+$$
+
+It then advances one square along heading $d'$, wrapping across the opposite edge of the $120 \times 90$ torus:
+
+$$
+(x', y') = \big((x + \Delta x_{d'}) \bmod W,\; (y + \Delta y_{d'}) \bmod H\big)
+$$
+
+Because every rule step is a bijection on the combined grid-and-ant state, the entire system is strictly reversible: turn the ant around and invert the colour cycle, and it will erase its own trail back to an empty sheet. Yet adding just one or two extra tile states transforms the macroscopic geometry completely: `LLRR` grows a crystal with bilateral symmetry, `RLR` blooms into organic chaos, and `RRLR` tiles nested fractal squares.
+
+</LabSide>
+
+## Where it shows up
+
+Langton's Ant is a 2D Turing machine (often called a "turmite") and is known to be Turing-complete: carefully arranged starting tiles can wire together logic gates that compute arbitrary Boolean circuits. Its sudden transition from microscopic disorder to a self-sustaining macroscopic highway makes it a favourite benchmark in complexity science, algorithmic information theory, and generative design, where minimal local rules produce rich mineral textures and architectural patterns.
+
+## The knobs
+
+- **Rule string**: selects the cyclic turn table. Try `RL` to watch the 104-step highway snap into existence, `LLRR` for an ever-growing symmetric crystal, `RLR` for chaotic organic growth, or `RRLR` for nested fractal blocks.
+- **Ants**: releases up to four simultaneous ants on the same torus. When their trails collide, highways shatter back into chaos and fresh structures form from the wreckage.
+- **Steps / frame**: controls simulation speed from slow step-by-step inspection up to rapid highway formation.
+- **Palette**: switches between warm mineral tones (obsidian, Prussian blue, sage teal, ochre) and a crisp indigo-cyan colour scale.

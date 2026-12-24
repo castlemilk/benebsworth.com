@@ -212,5 +212,7 @@ test('a press on the still library is repeated once its code arrives', async ({ 
   await page.setViewportSize({ width: 1280, height: 900 })
   await gotoSettled(page, '/vectors/')
   await page.locator('[data-gallery]').getByRole('button', { name: 'List', exact: true }).dispatchEvent('click')
+  // The gallery's code can take a while on a busy rig; what matters is that the press is not lost.
+  await page.locator('[data-gallery="live"]').waitFor({ timeout: 30_000 })
   await expect(page.locator('[data-view="list"]')).toBeVisible()
 })

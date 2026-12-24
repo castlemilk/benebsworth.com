@@ -33,6 +33,8 @@ async function collectionEvidence(page: Page, testInfo: TestInfo, name: string) 
 for (const width of [390, 1180]) test.describe(`Grounded forms ${width}px`, () => {
   test.use({ viewport: { width, height: 900 } })
   test('paginates all seven bounded pages without loading SVG masters', async ({ page }, testInfo) => {
+    // 155 lazy thumbnails and seven full-page pictures: 15 s on an idle machine, over 30 s on a busy rig.
+    test.slow()
     const masters: string[] = []
     page.on('request', request => { if (request.url().includes('/artwork/grounded/') && request.url().endsWith('.svg')) masters.push(request.url()) })
     await gotoSettled(page, '/vectors/grounded/')

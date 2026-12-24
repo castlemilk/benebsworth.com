@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
+import { flushSync } from 'react-dom'
 import { SEARCH_ANCHOR_EVENT } from '@/components/search/search-navigation'
 
 type Gallery = ComponentType<{ query?: string }>
@@ -40,13 +41,15 @@ export function GalleryGate({ children }: { children: ReactNode }) {
       loading ??= import('./gallery').then(({ GenerativeGallery }) => {
         if (signal.aborted) return
         const typed = el.querySelector<HTMLInputElement>('input[type="search"]')?.value ?? ''
+        // Swap in one go. A press during a deferred render would land on a still page nobody is listening
+        // to, and on a slow device the repeat below would find the still button instead of the live one.
+        flushSync(() => setLive({ Gallery: GenerativeGallery, query: typed }))
         abort.abort()
-        setLive({ Gallery: GenerativeGallery, query: typed })
-        // After React has painted the live gallery: put the reader back where they were.
+        const control = find?.(el)
+        if (control && document.activeElement !== control) control.focus({ preventScroll: true })
+        if (control && press) control.click()
+        // Once it is laid out, go to whatever the address names.
         requestAnimationFrame(() => requestAnimationFrame(() => {
-          const control = find?.(el)
-          if (control && document.activeElement !== control) control.focus({ preventScroll: true })
-          if (control && press) control.click()
           const { hash } = window.location
           if (hash.length > 1) document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ block: 'start' })
         }))

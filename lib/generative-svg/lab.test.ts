@@ -2,8 +2,8 @@
 import { describe, expect, it } from 'vitest'
 import { STUDIES, geometryFor, type Mark } from './model'
 import { appearanceFor, activePreset, contrastRatio, DEFAULT_APPEARANCE, lowContrastInks, presetAppearance, renderStudySvg } from './render'
+import { parseSvg as parse } from '@/scripts/tests/parse-svg'
 const study = (id: string) => STUDIES.find(s => s.id === id)!
-const parse = (svg: string) => new DOMParser().parseFromString(svg, 'image/svg+xml')
 const coordinates = (svg: string) => [...parse(svg).querySelectorAll('polyline,polygon,circle,text,path')].map(n => ['points', 'cx', 'cy', 'r', 'x', 'y', 'd'].map(a => n.getAttribute(a)))
 
 describe('three additional declared models', () => {

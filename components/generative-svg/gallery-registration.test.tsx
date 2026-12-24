@@ -31,12 +31,17 @@ import { renderStudySvg } from '@/lib/generative-svg/render'
 afterEach(() => { cleanup(); window.history.replaceState(null, '', '/') })
 const selected = () => screen.getByRole('region', { name: 'Selected study' })
 const source = () => decodeURIComponent(within(selected()).getByRole('link', { name: 'Download SVG' }).getAttribute('href')!.split(',')[1])
+/** Search first: role queries across the whole wall take minutes in jsdom. */
+const open = (title: string) => {
+  fireEvent.change(screen.getByLabelText('Find a study'), { target: { value: title } })
+  fireEvent.click(document.querySelector(`button[aria-label="Open ${title}"]`)!)
+}
 const fixture = STUDY_REGISTRY.get('constructor')!
 
 describe('registered study identity boundaries', () => {
   it('opens an inherited-property ID, retains own tuning and resets to model defaults', () => {
     render(<GenerativeGallery />)
-    fireEvent.click(screen.getByRole('button', { name: `Open ${fixture.title}` }))
+    open(fixture.title)
     expect((screen.getByLabelText('Model scale') as HTMLInputElement).value).toBe('2')
     expect((screen.getByLabelText('Model offset') as HTMLInputElement).value).toBe('1')
     expect(source()).toBe(renderStudySvg(fixture))
@@ -44,8 +49,8 @@ describe('registered study identity boundaries', () => {
     fireEvent.change(screen.getByLabelText('Model offset'), { target: { value: '2' } })
     const tuned = renderStudySvg(fixture, { name: 3, prototype: 2 })
     expect(source()).toBe(tuned)
-    fireEvent.click(screen.getByRole('button', { name: 'Open Sine wave' }))
-    fireEvent.click(screen.getByRole('button', { name: `Open ${fixture.title}` }))
+    open('Sine wave')
+    open(fixture.title)
     expect(source()).toBe(tuned)
     fireEvent.click(screen.getByRole('button', { name: 'Reset parameters' }))
     expect(source()).toBe(renderStudySvg(fixture))

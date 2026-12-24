@@ -63,6 +63,11 @@ tasks:
       - exclude: public/artwork/grounded/**/*
       - exclude: public/artwork/grounded-discovery/**/*
       - exclude: public/blog-thumbs/**/*
+      - exclude: public/ink/studies/**/*
+      - exclude: public/ink/plates/**/*
+      - exclude: public/ink/artwork/**/*
+      - exclude: public/ink/*.avif
+      - exclude: public/ink/field.json
       - exclude: public/lab-thumbs/**/*
       - next.config.mjs
       - postcss.config.mjs
@@ -80,6 +85,8 @@ tasks:
       - scripts/prepare-grounded-artwork.mjs
       - scripts/import-grounded-artwork.mjs
       - scripts/gen-blog-thumbs.mjs
+      - scripts/gen-ink.mts
+      - scripts/ink-*.ts
     generates:
       - '{{.OUT_DIR}}/index.html'
       - '{{.OUT_DIR}}/pagefind/pagefind.js'
@@ -88,6 +95,7 @@ tasks:
     cmds:
       - task: gen:grounded
       - task: gen:blog-thumbs
+      - task: gen:ink
       - task: gen:md
       - task: gen:study-md
       - task: gen:outputs
@@ -120,6 +128,7 @@ tasks:
       - rm -rf {{.OUT_DIR}}
       - task: gen:grounded
       - task: gen:blog-thumbs
+      - task: gen:ink
       - task: gen:md
       - task: gen:study-md
       - task: gen:outputs
@@ -171,6 +180,11 @@ tasks:
     desc: Generate compact responsive WebP card thumbnails for published blog posts
     cmds:
       - node scripts/gen-blog-thumbs.mjs
+
+  gen:ink:
+    desc: Print the still drawings, article plates and vector thumbnails (docs/design/TWO-INKS.md)
+    cmds:
+      - node --import tsx scripts/gen-ink.mts
 
   gen:md:
     desc: Generate LLM-friendly .md siblings for every published blog post

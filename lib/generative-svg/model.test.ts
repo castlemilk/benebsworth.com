@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest'
 import { STUDIES, geometryFor, parametersFor, sampleCurve, type Mark } from './model'
+import { parseSvg } from '@/scripts/tests/parse-svg'
 import { appearanceFor, DEFAULT_APPEARANCE, renderStudySvg } from './render'
-const parseSvg = (svg: string) => new DOMParser().parseFromString(svg, 'image/svg+xml')
 
 const study = (id: string) => STUDIES.find(s => s.id === id)!
 const polyline = (mark: Mark) => { if (mark.kind !== 'line') throw new Error('Not a polyline'); return mark.points }

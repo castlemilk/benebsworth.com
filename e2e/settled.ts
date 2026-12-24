@@ -26,3 +26,15 @@ export async function waitForSettled(page: Page) {
   await page.waitForFunction(() => !document.querySelector('div[hidden][id^="S:"]'))
   await page.waitForFunction(() => !document.querySelector('[data-site-nav]') || document.documentElement.style.getPropertyValue('--site-nav-height') !== '')
 }
+
+/**
+ * The vector library's gallery loads its own code when a reader comes to it. Go there the way they
+ * would and wait for it, then optionally hang all the drawings.
+ */
+export async function openGallery(page: Page, { all = false } = {}) {
+  // The still copy is swapped out as soon as it is in view, so scroll without waiting for it to settle.
+  await page.locator('[data-gallery]').first().evaluate((el) => el.scrollIntoView())
+  await page.locator('[data-gallery="live"]').waitFor({ timeout: 30_000 })
+  if (all) await page.getByRole('button', { name: /^Show all [\d,]+$/ }).click()
+  return page.getByRole('search', { name: 'Search and filter vectors' })
+}

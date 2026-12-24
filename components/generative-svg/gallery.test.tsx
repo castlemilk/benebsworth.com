@@ -6,6 +6,7 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { renderToString } from 'react-dom/server'
 import { localTimeout } from '@/scripts/tests/local-timeout.mjs'
 import { GenerativeGallery } from './gallery'
+import { FIRST_SHOWN, studyFile } from './wall'
 import { STUDIES } from '@/lib/generative-svg/model'
 import { renderStudySvg } from '@/lib/generative-svg/render'
 import * as svgRenderer from '@/lib/generative-svg/render'
@@ -13,8 +14,14 @@ import * as svgRenderer from '@/lib/generative-svg/render'
 const writeText = vi.fn<(_text: string) => Promise<void>>()
 const selected = () => document.getElementById('study-editor') as HTMLElement
 const collectionRegion = () => document.getElementById('svg-studies') as HTMLElement
-const openButtons = (root: Element = collectionRegion()) =>
+const cards = (root: Element = collectionRegion()) =>
   [...root.querySelectorAll<HTMLButtonElement>('button[aria-label^="Open "]')]
+/** Every card, asking for the rest of the wall first when only its opening is hung. */
+const openButtons = (root: Element = collectionRegion()) => {
+  const more = [...root.querySelectorAll('button')].find((b) => /^\s*Show all [\d,]+$/.test(b.textContent ?? ''))
+  if (more) fireEvent.click(more)
+  return cards(root)
+}
 const openButton = (title: string, root: Element = collectionRegion()) => {
   const el = openButtons(root).find((b) => b.getAttribute('aria-label') === `Open ${title}`)
   if (!el) throw new Error(`Missing button: Open ${title}`)
@@ -29,7 +36,8 @@ const buttonByText = (label: string, root: Element = document.body) => {
 }
 const controlByLabel = (label: string, root: Element = document.body) => {
   for (const el of root.querySelectorAll<HTMLLabelElement>('label')) {
-    if (el.textContent?.trim() === label) {
+    // A label may hold its select, whose options are part of its text.
+    if ([el, el.firstElementChild].some((part) => part?.textContent?.trim() === label)) {
       const target = el.htmlFor
         ? document.getElementById(el.htmlFor)
         : el.querySelector('input,select,textarea')
@@ -72,12 +80,13 @@ afterEach(() => {
 })
 
 describe('generative SVG gallery', () => {
-  it('renders every registered study and a usable server-rendered default export', () => {
+  it('opens with the first rows, then shows every registered study and a usable default export', () => {
     const html = renderToString(<GenerativeGallery />)
-    expect(html).toContain('Drawing with')
-    expect(html).toContain('data:image/svg+xml')
+    expect(html).toContain('/ink/studies/light/')
+    expect(html).toContain('download="sine-wave.svg"')
     expect(html).not.toContain('BrandBrain')
     render(<GenerativeGallery />)
+    expect(cards()).toHaveLength(FIRST_SHOWN)
     expect(openButtons()).toHaveLength(STUDIES.length)
     expect(source()).toBe(renderStudySvg(STUDIES[0]))
   }, localTimeout(30_000))
@@ -135,25 +144,27 @@ describe('generative SVG gallery', () => {
     fireEvent.change(controlByLabel('Amplitude', selected()), { target: { value: '0.4' } })
     expect(renderSvg.mock.calls.map(([study]) => study.id)).toEqual(['sine-wave'])
   })
-  it('keeps vector thumbnails self-contained without a catalogue-sized inline path tree', () => {
+  it('fetches thumbnails as files until the reader picks other inks', () => {
     render(<GenerativeGallery />)
     const collection = collectionRegion()
     expect(collection.getAttribute('aria-labelledby')).toBe('collection-title')
     expect(document.getElementById('collection-title')?.textContent?.trim()).toBe('The collection')
     expect(collection.querySelectorAll('svg,polyline,polygon,circle')).toHaveLength(0)
+    openButtons()
     const images = [...collection.querySelectorAll('img')]
-    expect(images).toHaveLength(STUDIES.length)
-    for (const [i, image] of images.entries()) {
-      expect(decodeURIComponent(image.getAttribute('src')!.split(',').slice(1).join(','))).toBe(renderStudySvg(STUDIES[i]))
+    expect(images.map((image) => image.getAttribute('src')).sort()).toEqual(STUDIES.map((study) => studyFile(study.id, 'light')).sort())
+    for (const image of images) {
       expect(image.getAttribute('alt')).toBe('')
-      expect(image.getAttribute('loading')).toBe('eager')
+      expect(image.getAttribute('loading')).toBe('lazy')
       expect(image.getAttribute('width')).toBe('320')
       expect(image.getAttribute('height')).toBe('240')
     }
     fireEvent.change(controlByLabel('Preview surface'), { target: { value: 'dark' } })
-    const first = collection.querySelector('img')!
-    expect(decodeURIComponent(first.getAttribute('src')!.split(',').slice(1).join(','))).toBe(
-      renderStudySvg(STUDIES[0], {}, { theme: 'dark' }),
+    const thumbnail = () => openButton(STUDIES[0].title).querySelector('img')!.getAttribute('src')!
+    expect(thumbnail()).toBe(studyFile(STUDIES[0].id, 'dark'))
+    fireEvent.change(controlByLabel('Ink'), { target: { value: 'monochrome' } })
+    expect(decodeURIComponent(thumbnail().split(',').slice(1).join(','))).toBe(
+      renderStudySvg(STUDIES[0], {}, { theme: 'dark', palette: 'monochrome' }),
     )
     expect(selected().querySelector('svg')).not.toBeNull()
   })

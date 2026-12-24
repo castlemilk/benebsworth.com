@@ -20,9 +20,9 @@ it('server-renders real images, anchor targets and original PNG download names',
   render(<ArtworkCollection />)
   for (const asset of ARTWORK) {
     const img = screen.getByAltText(asset.alt)
-    expect(img.getAttribute('src')).toBe(asset.src)
-    expect(img.getAttribute('loading')).toBe('eager')
-    expect(img.getAttribute('fetchpriority')).toBe('low')
+    // A small copy on the page; the download below is the untouched master.
+    expect(img.getAttribute('src')).toBe(`/ink/artwork/${asset.id}.webp`)
+    expect(img.getAttribute('loading')).toBe('lazy')
     expect(img.getAttribute('decoding')).toBe('async')
     const link = screen.getByRole('link', { name: `Download ${asset.title} PNG` })
     expect(link.getAttribute('href')).toBe(asset.src)
@@ -44,21 +44,21 @@ it('intersects name/tag filters and recovers empty results to a focused input', 
   expect(screen.getAllByRole('link', { name: /^Download .* PNG$/ })).toHaveLength(ARTWORK.length)
 })
 it('changes the matte without altering images/downloads or SVG tuning', () => {
-  render(<GenerativeGallery />)
+  render(<><GenerativeGallery /><ArtworkCollection /></>)
   fireEvent.change(screen.getByLabelText('Amplitude'), { target: { value: '0.4' } })
   fireEvent.change(screen.getByLabelText('Line weight'), { target: { value: '3.7' } })
   const before = screen.getByRole('link', { name: 'Download SVG' }).getAttribute('href')
   fireEvent.change(screen.getByLabelText('Artwork preview surface'), { target: { value: 'dark' } })
   for (const asset of ARTWORK) {
     expect(screen.getByAltText(asset.alt).parentElement?.getAttribute('data-surface')).toBe('dark')
-    expect(screen.getByAltText(asset.alt).getAttribute('src')).toBe(asset.src)
+    expect(screen.getByAltText(asset.alt).getAttribute('src')).toBe(`/ink/artwork/${asset.id}.webp`)
   }
   fireEvent.change(screen.getByLabelText('Find artwork'), { target: { value: 'missing' } })
   fireEvent.click(screen.getByRole('button', { name: 'Clear artwork filters' }))
   expect(screen.getByRole('link', { name: 'Download SVG' }).getAttribute('href')).toBe(before)
 })
 it('reveals a hidden native anchor on hash navigation and restores focus without touching SVG parameters', () => {
-  render(<GenerativeGallery />)
+  render(<><GenerativeGallery /><ArtworkCollection /></>)
   fireEvent.change(screen.getByLabelText('Amplitude'), { target: { value: '0.4' } })
   const svg = screen.getByRole('link', { name: 'Download SVG' }).getAttribute('href')
   fireEvent.change(screen.getByLabelText('Find artwork'), { target: { value: 'no-match' } })

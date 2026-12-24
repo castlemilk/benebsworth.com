@@ -1,0 +1,106 @@
+/* Blog. The rule under the title is a curve, and the curve is the subject. */
+.notes-head { padding-top: clamp(.5rem, 1.6svh, 1rem) }
+.notes-title { font-size: min(13.72vw, 14.2rem); white-space: nowrap }
+
+.curve { position: relative; height: clamp(8rem, 22svh, 13.75rem); margin-top: clamp(4.25rem, 7.4vw, 7.25rem) }
+.curve > svg { width: 100%; height: 100%; overflow: visible }
+.curve path { fill: none; vector-effect: non-scaling-stroke }
+.curve .axis { stroke: var(--border); stroke-width: 1 }
+.curve .drawn { stroke: var(--ink); stroke-width: 1.75; stroke-linejoin: round }
+.dot { position: absolute; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px var(--bg); pointer-events: none }
+.curve-note { position: absolute; width: 0; height: 0; pointer-events: none; transition: opacity 260ms linear }
+.curve-note .note { position: absolute; white-space: nowrap; line-height: 1 }
+.curve-note .pen { position: absolute; max-width: none; width: 54px; height: 34px }
+.curve[data-dir$='l'] .note { text-align: right }
+.curve[data-dir='ul'] .pen { right: 8px; bottom: 9px } .curve[data-dir='ul'] .note { right: 62px; bottom: 28px }
+.curve[data-dir='ur'] .pen { left: 8px; bottom: 9px; transform: scaleX(-1) } .curve[data-dir='ur'] .note { left: 62px; bottom: 28px }
+.curve[data-dir='dl'] .pen { right: 8px; top: 9px; transform: scaleY(-1) } .curve[data-dir='dl'] .note { right: 62px; top: 24px }
+.curve[data-quiet] .curve-note, .curve[data-reading] .curve-note { opacity: 0 }
+.curve-ends { display: flex; justify-content: space-between; margin-top: .625rem; min-height: 1.4em }
+.curve-law { margin-top: clamp(1.5rem, 2.6vw, 2.25rem); align-items: start }
+.curve-law .t-deck { grid-column: 1 / span 6 }
+.curve-law .law { grid-column: 8 / -1; min-height: 7.75rem }
+.curve-law .eq { display: flex; align-items: center; min-height: 3.25rem; font-size: clamp(1.25rem, 1.7vw, 1.5rem) }
+.curve-law .eq[data-code] { font: 400 1.25rem/1 var(--font-mono), monospace }
+.law .say { margin-top: .25rem; text-wrap: pretty }
+.law-read { color: var(--red); min-height: 1.4em }
+.law { transition: opacity 260ms linear }
+
+/* Topics are words, their counts are superscripts */
+.finder { margin-top: clamp(2.5rem, 4.5vw, 4rem) }
+.topics { display: flex; flex-wrap: wrap; gap: 0 1.625rem }
+/* inline-flex keeps the name and its count apart for screen readers */
+.topics button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font: 400 clamp(1.25rem, 1.75vw, 1.5rem)/1.2 var(--serif); letter-spacing: -.016em; color: var(--ink); cursor: pointer }
+.topics sup { margin-left: .2em; font: 600 .8125rem/1 var(--label); letter-spacing: 0; color: var(--muted); position: relative; top: -.42em }
+.topics button:hover, .topics [aria-pressed='true'] { color: var(--red) }
+.topics [aria-pressed='true'] sup { color: var(--red) }
+.find { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; margin-top: 1.75rem }
+.find > div { grid-column: 1 / span 6 }
+.find > p { grid-column: 8 / -1; padding-bottom: .5rem }
+.search { position: relative; display: block }
+.search input { appearance: none; width: 100%; min-height: 48px; padding: 0 3rem 0 0; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; background: transparent; font: 400 1.125rem/1.3 var(--serif); color: var(--ink) }
+.search input::placeholder { color: var(--muted); opacity: 1 }
+.search input::-webkit-search-cancel-button { display: none }
+.search input:focus-visible { outline: 0; border-bottom: 2px solid var(--red) }
+.clear { position: absolute; right: -12px; bottom: 2px; width: 44px; height: 44px; display: grid; place-items: center; font-size: 1.5rem; line-height: 1; color: var(--ink); cursor: pointer }
+.clear:hover { color: var(--red) }
+
+.lead a { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end }
+.lead-plate { grid-column: 1 / span 8 }
+.lead a > div { grid-column: 9 / -1; padding-bottom: .5rem }
+.lead h2 { margin-top: .75rem } .lead .t-body { margin-top: 1rem }
+.lead a:hover h2, .recent a:hover h3, .month a:hover .row-t { color: var(--red) }
+.recent ul { row-gap: clamp(2.5rem, 4.5vw, 4rem) }
+.recent li { grid-column: span 4 }
+.recent h3 { margin-top: 1rem } .recent .t-label { margin-top: .375rem }
+
+.more-topics { display: none; min-height: 44px; font: 600 1rem/1 var(--label); color: var(--muted); cursor: pointer }
+.more-topics:hover { color: var(--red) }
+
+/* the ink comes in from the right and leaves the left for the heading */
+@media (min-width: 900px) {
+  .film-over + .archive { position: relative; margin-top: clamp(-15rem, -13.5vw, -7rem) }
+  .film-over + .archive .archive-head { flex-direction: column; margin-bottom: clamp(4rem, 7vw, 6.5rem) }
+}
+@media (max-width: 899px) { .film-over + .archive { margin-top: 2.5rem } }
+
+/* The archive: month in the margin, then day, title, leader, topic */
+.month { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-top: 2.5rem; content-visibility: auto }
+.month h3 { grid-column: 1 / span 3; position: sticky; top: 1.5rem; align-self: start; font-weight: 400 }
+.month ol { grid-column: 4 / -1 }
+.month a { display: grid; grid-template-columns: 2.75rem auto minmax(1.5rem, 1fr) auto; align-items: baseline; min-height: 40px; padding: .4375rem 0 }
+.month time { font: 400 1.125rem/1.35 var(--text); color: var(--muted); font-variant-numeric: normal }
+.row-t { grid-column: 2; font: 400 1.25rem/1.35 var(--serif); letter-spacing: -.01em; color: var(--ink) }
+.month a::after { content: ''; grid-column: 3; grid-row: 1; height: 1px; margin-inline: .75rem; align-self: end; transform: translateY(-.55em); background: radial-gradient(circle, var(--muted) .6px, transparent .9px) 0 0 / 7px 2px repeat-x; height: 2px }
+.month .t-label { grid-column: 4 }
+.month a:hover time { color: var(--red) }
+.show-all { margin-top: 2rem }
+.late { display: none }
+.none { margin-top: 3rem } .none p { margin-top: .5rem }
+
+@media (max-width: 1199px) { .month h3 { grid-column: 1 / span 2 } .month ol { grid-column: 3 / -1 } .row-t { font-size: 1.125rem } }
+@media (max-width: 899px) {
+  .curve-law .t-deck, .curve-law .law, .lead-plate, .lead a > div { grid-column: 1 / -1 }
+  .curve-law .law { margin-top: 1.5rem; min-height: 0 }
+  .lead a > div { margin-top: 1.25rem }
+  .find > div { grid-column: 1 / -1 } .find > p { grid-column: 1 / -1; padding: .75rem 0 0 }
+  .recent li { grid-column: span 6 }
+  .month h3, .month ol { grid-column: 1 / -1 } .month h3 { position: static; margin-bottom: .75rem }
+}
+/* ── Phones ── */
+@media (max-width: 699px) {
+  .notes-title { font-size: 18.4vw; white-space: normal }
+  .curve { height: 6.5rem; margin-top: 4.25rem }
+  .curve-note .note { font-size: 1.375rem }
+  .topics { gap: 0 1.125rem }
+  /* four topics to begin with, then all of them */
+  .more-topics { display: inline-flex; align-items: center }
+  .topics[data-compact='true'] button:nth-child(n + 5):not([aria-pressed='true']) { display: none }
+  .lead-plate { margin-inline: calc(var(--margin) * -1) }
+  .recent ul { row-gap: 0 }
+  .recent li { grid-column: 1 / -1; border-top: 1px solid var(--border) } .recent li:last-child { border-bottom: 1px solid var(--border) }
+  .recent a { display: grid; grid-template-columns: 38% 1fr; gap: 1rem; align-items: center; padding: 1rem 0 }
+  .recent h3 { margin-top: 0; font-size: 1.1875rem }
+  .month { content-visibility: visible; padding-top: 2.5rem }
+  .month a { grid-template-columns: 2.25rem 1fr; padding: .75rem 0; border-top: 1px solid var(--border) } .month a::after { content: none } .month .t-label { grid-column: 2; margin-top: .25rem }
+}

@@ -7,9 +7,10 @@ const sections = [
   ['Hiking', '/hiking/'], ['About', '/about/'], ['Now', '/now/'], ['Uses', '/uses/'],
 ]
 
-export function SiteFooter() {
+/** `open` matches the wide, unruled pages that use the two-inks navigation. */
+export function SiteFooter({ open = false }: { open?: boolean } = {}) {
   return (
-    <footer className={styles.footer}>
+    <footer className={open ? `${styles.footer} ${styles.openFooter}` : styles.footer}>
       <div>
         <Link href="/" prefetch={false} className={styles.brand}>Ben Ebsworth</Link>
         <p>Melbourne, Australia</p>

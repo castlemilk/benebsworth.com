@@ -1,10 +1,9 @@
 // @vitest-environment jsdom
 import React from 'react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
 import { BlogContent } from './blog-content'
 import type { BlogPostSummary } from '@/lib/content'
-vi.mock('@/components/motion/reveal', () => ({ Reveal: ({ children }: { children: React.ReactNode }) => <div>{children}</div> }))
 afterEach(() => {
   cleanup()
   history.replaceState(null, '', '/')
@@ -15,30 +14,48 @@ const posts: BlogPostSummary[] = [
   { slug: 'third', title: 'Third note', description: 'An ordinary description', tags: ['Kubernetes'], date: '2026-10-20', readingTime: 3, heroImage: '/third.webp' },
   { slug: 'fourth', title: 'Fourth note', description: 'No shared term', tags: ['Istio'], date: '2026-10-19', readingTime: 2, heroImage: '' },
 ]
-function titles(container: HTMLElement) { return Array.from(container.querySelectorAll('h2')).map(h => h.textContent) }
+// Every article has one row in the archive list; the lead and recent plates repeat the newest.
+function titles(container: HTMLElement) { return Array.from(container.querySelectorAll('[data-archive-row] a')).map(a => a.querySelector('time + span')?.textContent) }
+function plates(container: HTMLElement) { return [...container.querySelectorAll('section[aria-label="Newest"] img, section[aria-label="Recent"] img')].map(img => img.getAttribute('src')) }
 describe('archive discovery interactions', () => {
   it('keeps full counts, stable topic ties, source order, dates and exact destinations', () => {
     const v = render(<BlogContent posts={posts} />)
     expect(v.getAllByRole('button').map(b => b.textContent)).toEqual(['All topics4', 'Kubernetes2', 'Service Mesh1', 'React1'])
     expect(titles(v.container)).toEqual(posts.map(p => p.title))
-    expect(v.getAllByRole('link').map(a => a.getAttribute('href')?.replace(/\/$/, ''))).toEqual(posts.map(p => `/blog/${p.slug}`))
+    expect([...v.container.querySelectorAll('[data-archive-row] a')].map(a => a.getAttribute('href')?.replace(/\/$/, ''))).toEqual(posts.map(p => `/blog/${p.slug}`))
     expect(v.container.querySelector('time')?.getAttribute('datetime')).toBe(posts[0].date)
+    expect(plates(v.container)).toEqual(['/first.webp', '/third.webp'])
     for (const src of ['/first.webp', '/third.webp']) expect(v.container.querySelector(`img[src="${src}"]`)?.getAttribute('alt')).toBe('')
     expect(v.queryByRole('button', { name: 'Clear search' })).toBeNull()
   })
-  it('uses the cover on the lead and smaller artwork in the list and search results', () => {
+  it('prints our own artwork as ink plates and puts the plates away while the list is filtered', () => {
     const v = render(<BlogContent posts={[
-      { ...posts[0], thumbnail: '/first-thumb.webp' },
-      { ...posts[2], thumbnail: '/third-thumb.webp' },
+      { ...posts[0], heroImage: '/blog/first/hero.webp' },
+      { ...posts[2], heroImage: '/blog/third/hero.svg' },
     ]} />)
-    const images = () => [...v.container.querySelectorAll('article > img[loading]')].map(img => img.getAttribute('src'))
-    expect(images()).toEqual(['/first.webp', '/third-thumb.webp'])
-    expect(v.container.querySelector('img[src="/first.webp"]')?.getAttribute('loading')).toBe('eager')
+    // Each printed plate has an ink file for the light theme and a sheet for the dark one.
+    const all = ['/ink/plates/first-960.webp', '/blog-thumbs/first-800.webp', '/blog/third/hero.svg']
+    expect(plates(v.container)).toEqual(all)
+    expect([...v.container.querySelectorAll('img')].every(img => img.getAttribute('loading') === 'lazy')).toBe(true)
     fireEvent.change(v.getByRole('searchbox'), { target: { value: 'kubernetes' } })
-    expect(images()).toEqual(['/first-thumb.webp', '/third-thumb.webp'])
-    expect(v.container.querySelector('img[loading="eager"]')).toBeNull()
+    expect(plates(v.container)).toEqual([])
+    expect(titles(v.container)).toEqual(['Signal alpha', 'Third note'])
     fireEvent.click(v.getByRole('button', { name: 'Clear search' }))
-    expect(images()).toEqual(['/first.webp', '/third-thumb.webp'])
+    expect(plates(v.container)).toEqual(all)
+  })
+  it('opens with 24 rows, shows the rest on request and searches all of them', () => {
+    const many = Array.from({ length: 30 }, (_, i) => ({ ...posts[1], slug: `note-${i}`, title: `Note ${i}`, description: '' }))
+    const v = render(<BlogContent posts={many} />)
+    const late = () => [...v.container.querySelectorAll('[data-archive-row]')].filter(row => row.className).length
+    expect(titles(v.container)).toHaveLength(30)
+    expect(late()).toBe(6)
+    fireEvent.change(v.getByRole('searchbox'), { target: { value: 'note 29' } })
+    expect(titles(v.container)).toEqual(['Note 29'])
+    expect(late()).toBe(0)
+    fireEvent.click(v.getByRole('button', { name: 'Clear search' }))
+    fireEvent.click(v.getByRole('button', { name: 'Show all 30 articles' }))
+    expect(late()).toBe(0)
+    expect(v.queryByRole('button', { name: /^Show all/ })).toBeNull()
   })
   it.each([['  SIGNAL  ', ['Signal alpha', 'Second note']], ['RARE-TAG', ['Signal alpha']], ['ordinary', ['Third note']]])('matches title, description and tags for %s', (query, expected) => {
     const v = render(<BlogContent posts={posts} />)
@@ -141,15 +158,12 @@ describe('archive discovery interactions', () => {
     expect(v.queryAllByRole('link')).toHaveLength(0)
     expect(v.queryByRole('button', { name: 'Clear filters' })).toBeNull()
   })
-  it('preserves long copy and existing tag limits without inventing missing thumbnails', () => {
+  it('keeps long copy whole and leaves out a picture that does not exist', () => {
     const long = 'LongUnbrokenToken'.repeat(20)
-    const v = render(<BlogContent posts={[{ ...posts[0], title: long, description: long, heroImage: '', tags: [long, 'one', 'two', 'three', 'four', 'five'] }]} />)
-    expect(v.getByRole('heading', { name: long }).textContent).toBe(long)
-    expect(v.container.querySelector('article p')?.textContent).toBe(long)
-    expect(v.container.querySelector('article')?.textContent).toContain(long)
+    const v = render(<BlogContent posts={[{ ...posts[0], title: long, description: long, heroImage: '' }]} />)
+    expect(v.getByRole('heading', { name: long, level: 2 }).textContent).toBe(long)
+    expect(titles(v.container)).toEqual([long])
+    expect(plates(v.container)).toEqual([])
     expect(v.container.querySelector('img[src=""]')).toBeNull()
-    expect(v.container.querySelector('img[aria-hidden]')).toBeTruthy()
-    expect(v.queryByText('five')).toBeNull()
-    expect(v.getAllByRole('link')).toHaveLength(1)
   })
 })

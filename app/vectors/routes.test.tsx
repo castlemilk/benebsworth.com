@@ -8,6 +8,7 @@ import { getAllVectors, getVectorBatches } from '@/lib/vectors/registry'
 import { STUDIES } from '@/lib/generative-svg/model'
 import { GROUNDED_ARTWORK, groundedArtworkUrl } from '@/lib/grounded-artwork/registry'
 import { ARTWORK } from '@/lib/editorial-artwork/registry'
+import { FIRST_SHOWN } from '@/components/generative-svg/wall'
 import { SITE_URL } from '@/components/seo/json-ld'
 
 vi.mock('@/components/site/site-nav', () => ({ SiteNav: () => <nav aria-label="Site" /> }))
@@ -27,7 +28,9 @@ describe('SVG library and preserved original gallery routes', () => {
     expect(doc.querySelector('a[href="/vectors/originals/"]')?.textContent).toBe('Original vectors')
     expect(doc.querySelector('a[href="/vectors/grounded/"],a[href="/vectors/grounded"]')).toBeTruthy()
     expect(doc.querySelector('input[type="range"]')).toBeTruthy()
-    expect(doc.querySelector('a[download="sine-wave.svg"]')).toBeTruthy()
+    // The first drawings and the controls are on the page before the gallery's own code arrives.
+    expect(doc.querySelectorAll('#svg-studies button[aria-label^="Open "]')).toHaveLength(FIRST_SHOWN)
+    expect(doc.querySelector('#vector-central-search')).toBeTruthy()
     for (const asset of ARTWORK) expect(doc.querySelector(`a[download="${asset.id}-v1.png"]`)).toBeTruthy()
     const collection = structured(doc).find(item => item['@type'] === 'CollectionPage')!
     for (const art of GROUNDED_ARTWORK) expect(JSON.stringify(collection)).toContain(`${SITE_URL}${groundedArtworkUrl(art)}`)

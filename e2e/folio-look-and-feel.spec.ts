@@ -8,23 +8,18 @@ test('home has one main the skip link can reach, and both entry sections share a
   await page.goto('/')
   await expect(page.locator('main')).toHaveCount(1)
   await expect(page.locator('main#main-content')).toHaveCount(1)
-  await expect(page.getByLabel('Primary')).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'Primary' })).toBeVisible()
   await page.keyboard.press('Tab')
   await expect(page.locator('.skip-link')).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/#main-content$/)
-  await expect(page.getByRole('heading', { name: 'Latest writing' })).toHaveClass(/latest-writing__title/)
-  await expect(page.getByRole('heading', { name: 'From the lab' })).toHaveClass(/latest-writing__title/)
-  await expect(page.getByRole('link', { name: /All \d+ effects/ })).toHaveAttribute('href', /\/lab\/?$/)
-  // Captions follow the paper theme unless the scene paints its own night sky.
-  const gallery = page.locator('#lab-previews')
-  await expect(gallery.getByRole('heading')).toHaveCount(6)
-  expect(await gallery.locator('a').evaluateAll(cards => cards.every(card => {
-    const caption = getComputedStyle(card.querySelector('h3')!)
-    const ink = card.hasAttribute('data-night-sky') ? 'rgb(255, 255, 255)' : getComputedStyle(document.body).color
-    return caption.color === ink && caption.webkitTextStrokeColor !== ink
-      && parseFloat(caption.webkitTextStrokeWidth) > 0
-  }))).toBe(true)
+  const looks = await page.locator('#projects-heading, #latest-writing-heading, #from-the-lab-heading').evaluateAll(headings => headings.map(heading => {
+    const { fontFamily, fontSize, letterSpacing } = getComputedStyle(heading)
+    return [fontFamily, fontSize, letterSpacing].join()
+  }))
+  expect(looks).toHaveLength(3)
+  expect(new Set(looks).size).toBe(1)
+  await expect(page.getByRole('link', { name: /All \d+ experiments/ })).toHaveAttribute('href', /\/lab\/?$/)
 })
 
 test('project filter survives a detail visit and browser Back, then resets', async ({ page }) => {

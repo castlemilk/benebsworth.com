@@ -473,7 +473,7 @@ export const FullKnowledgeGraph = memo(function FullKnowledgeGraph({
                         x={node.x + radius + 4}
                         y={node.y + 3.5}
                         className={isSelected || isHovered ? styles.nodeLabelActive : styles.nodeLabel}
-                        fontSize={10.5 / Math.pow(zoom, 0.4)}
+                        fontSize={12 / Math.pow(zoom, 0.4)}
                       >
                         {s.title}
                       </text>

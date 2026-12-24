@@ -1,6 +1,7 @@
 'use client'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
+import { useSectionReturn } from './section-return'
 import { Shuffle } from 'lucide-react'
 import styles from './intro.module.css'
 import { pack, type Placement } from './packer'
@@ -47,46 +48,8 @@ export function GridNav({ latest }: { latest: Latest }) {
   const [cell, setCell] = useState(84)
   const [mounted, setMounted] = useState(false)
   const [blobNeeded, setBlobNeeded] = useState(false)
-  const contents = useRef<HTMLElement>(null)
 
-  useEffect(() => {
-    const sections = Array.from(contents.current?.querySelectorAll('a') ?? [], link => link.hash)
-    const { hash } = window.location
-    // Chromium and WebKit may follow the fragment again on Back when the
-    // streamed content replaces the loading screen. Keep the offset per entry.
-    function rememberPosition() {
-      const { hash } = window.location
-      if (!sections.includes(hash)) return
-      history.replaceState({ ...history.state, homeSection: { hash, top: window.scrollY } }, '')
-    }
-    // In-app links leave the document alive, so pagehide won't fire.
-    function onLink(event: MouseEvent) {
-      const link = event.target instanceof Element ? event.target.closest('a[href]') : null
-      if (link instanceof HTMLAnchorElement && link.pathname !== window.location.pathname) rememberPosition()
-    }
-    document.addEventListener('click', onLink, true)
-    window.addEventListener('pagehide', rememberPosition)
-    const frame = requestAnimationFrame(() => {
-      if (!sections.includes(hash) || hash !== window.location.hash) return
-      const saved = history.state?.homeSection
-      if (saved?.hash === hash && Number.isFinite(saved.top)) {
-        window.scrollTo({ top: saved.top, behavior: 'instant' })
-        return
-      }
-      // A cold load can miss a heading while the streamed main is hidden.
-      const navigation = performance.getEntriesByType?.('navigation')[0] as PerformanceNavigationTiming | undefined
-      if ((navigation && navigation.type !== 'navigate') || window.scrollY !== 0) return
-      const target = document.getElementById(hash.slice(1))
-      if (target && target.getBoundingClientRect().top >= window.innerHeight) {
-        target.scrollIntoView({ block: 'start', behavior: 'instant' })
-      }
-    })
-    return () => {
-      document.removeEventListener('click', onLink, true)
-      window.removeEventListener('pagehide', rememberPosition)
-      cancelAnimationFrame(frame)
-    }
-  }, [])
+  useSectionReturn()
 
   // Effect chosen from the same seed so SSR/first-paint never read it (gated by
   // `mounted`). When the mount effect flips seed + mounted, this re-derives and
@@ -210,7 +173,7 @@ export function GridNav({ latest }: { latest: Latest }) {
   return (
     <section className={styles.intro}>
       <div className={styles.contents}>
-        <nav ref={contents} aria-label="On this page">
+        <nav aria-label="On this page">
           <a href="#projects-heading"><span aria-hidden>01</span>Projects</a>
           <a href="#latest-writing-heading"><span aria-hidden>02</span>Writing</a>
           <a href="#from-the-lab-heading"><span aria-hidden>03</span>Lab</a>

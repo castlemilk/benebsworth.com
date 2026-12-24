@@ -1,0 +1,85 @@
+/* The vector library. One drawing made by one rule, then the wall, then the tools. */
+
+/* ── The rule ──────────────────────────────────────────────────────────── */
+.rule { grid-template-rows: auto auto 1fr; align-items: start; padding-top: clamp(.5rem, 1.6svh, 1rem) }
+.rule h1 { grid-area: 1 / 1 / 2 / 7; position: relative; z-index: 1; font-size: clamp(4rem, 11.1vw, 11.25rem) }
+.rule h1 em { font-style: normal; color: var(--red) }
+.rule h1 span { margin-left: .035em } /* the w has no stem to stand on the margin */
+.deck { grid-area: 2 / 1 / 3 / 5; margin-top: clamp(1.25rem, 2.2vw, 2rem) }
+.law { grid-area: 3 / 1 / 4 / 5; margin-top: clamp(1.5rem, 2.6vw, 2.5rem) }
+.law-eq { font-size: clamp(1.25rem, 1.9vw, 1.6875rem) }
+.law-eq i:nth-of-type(3) { margin-left: .5em }
+.law-eq b { font: 400 1em/1 var(--serif); letter-spacing: -.01em; font-variant-numeric: tabular-nums lining-nums; color: var(--red) }
+.law-range { position: relative; margin-top: .25rem; padding-bottom: 1.75rem }
+.law-range input { position: relative; z-index: 1; height: 40px }
+.law-range ul { position: absolute; inset: 20px 9px 0 }
+.law-range li { position: absolute; top: 0 }
+.law-range li::before { content: ''; position: absolute; left: 0; top: 0; width: 1px; height: 9px; background: var(--ink) }
+.law-range button { position: absolute; top: 18px; left: 0; min-width: 24px; height: 28px; padding: 0; border: 0; background: none; font: 600 .8125rem/28px var(--label); letter-spacing: .015em; color: var(--muted); white-space: nowrap; cursor: pointer }
+.law-range [data-side='end'] button { left: auto; right: 0; transform: translateX(4px) }
+.law-range [data-side='mid'] button { transform: translateX(-50%) }
+.law-range button:hover { color: var(--red) }
+.law-say { min-height: 2.8em; margin-top: .375rem }
+.law-say button { min-height: 28px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; cursor: pointer }
+.law-say button:hover { color: var(--red) }
+.law-say button[hidden] { display: none }
+
+.seedhead { grid-area: 1 / 5 / 4 / 13; position: relative; aspect-ratio: 1; margin: -.5% -3.4% 0 0 }
+.seedhead > img, .seedhead > canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none }
+.seedhead > canvas[hidden] { display: none }
+.for-light, .for-dark { display: block }
+:global(html:not(.dark)) .for-dark, :global(.dark) .for-light { display: none }
+.seedhead[data-live] > img, .seedhead[data-drawn] > img { display: none }
+.seed-phone { display: none; width: 100%; height: auto; overflow: visible }
+.seed-phone [data-part='ink'] { fill: var(--ink) }
+.seed-phone [data-part='red'] { fill: var(--red) }
+.seed-phone [data-part='vein'] { fill: none; stroke: var(--bg); stroke-width: .6 }
+.seedhead[data-drawn] .seed-phone { display: block }
+.seedhead > .note { position: absolute; right: 2.6%; top: 1.2%; transform: rotate(-3deg) }
+.seedhead > .pen { position: absolute; left: 80.3%; top: 5%; width: 9% }
+.n-phone { display: none }
+
+/* ── The wall and its tools ────────────────────────────────────────────── */
+.wall { margin-top: clamp(4rem, 8vw, 7rem) }
+.after { margin-top: var(--section) }
+.elsewhere { display: flex; flex-wrap: wrap; gap: 0 2rem; margin-top: 1.25rem }
+.notes h2 { grid-column: 1 / span 5 }
+.notes-text { grid-column: 7 / -1; display: grid; gap: 1.25rem; padding-top: .5rem }
+.closing-film { grid-column: 1 / -1; margin-top: var(--head) }
+
+@media (max-width: 899px) {
+  .seedhead > img, .seedhead > canvas, .seedhead > .note, .seedhead > .pen { display: none }
+  .seed-phone { display: block }
+  .n-desk { display: none }
+  .n-phone { display: inline }
+  .rule h1 { grid-area: auto / 1 / auto / -1; font-size: clamp(4rem, 21vw, 9rem) }
+  .deck, .law { grid-area: auto / 1 / auto / -1; margin-top: 1.5rem }
+  .seedhead { grid-area: auto / 1 / auto / -1; aspect-ratio: auto; margin: 2rem 0 0 }
+  .notes h2, .notes-text { grid-column: 1 / -1 }
+  .notes-text { padding-top: 1.5rem }
+}
+
+/* ── Gamma's controls on this page: flat, square, on the paper ─────────── */
+.library {
+  --gamma-surface: var(--bg);
+  --gamma-surface-2: transparent;
+  --gamma-border: var(--border);
+  --gamma-ink: var(--ink);
+  --gamma-muted: var(--muted);
+  --gamma-accent: var(--red);
+  --gamma-accent-ink: var(--bg);
+  --gamma-accent-soft: transparent;
+  --gamma-font-ui: var(--label);
+  --gamma-radius-small: 0;
+  --gamma-radius-button: 0;
+  --gamma-radius-control: 0;
+  --gamma-radius-panel: 0;
+  --gamma-radius-pill: 0;
+  --gamma-shadow-low: none;
+  --gamma-shadow-mid: none;
+  --gamma-shadow-high: none;
+  --font-label: var(--label);
+  --font-mono: var(--label);
+  --gamma-font-code: var(--label);
+  --rule: var(--border);
+}

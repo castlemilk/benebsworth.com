@@ -212,4 +212,5 @@ tasks:
     cmds:
       - task: knowledge:index
       - task: build:gen:grounded
+      - task: build:gen:ink
       - '{{.BIN}}/next dev'

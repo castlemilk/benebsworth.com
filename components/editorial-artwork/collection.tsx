@@ -2,13 +2,12 @@
 
 import { memo, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import Image from 'next/image'
 import { ARTWORK, ARTWORK_TAGS, searchArtwork } from '@/lib/editorial-artwork/registry'
 import { SEARCH_ANCHOR_EVENT } from '@/components/search/search-navigation'
 import { GammaButton } from '@/components/gamma/GammaButton'
 import { GammaSelect } from '@/components/gamma/GammaSelect'
 import { SearchField } from '@/components/gamma/SearchField'
-import styles from '../generative-svg/gallery.module.css'
+import { cx } from '../generative-svg/gallery-cx'
 
 const ARTWORK_TAG_OPTIONS = [
   { value: '', label: 'All artwork tags' },
@@ -20,8 +19,8 @@ const ARTWORK_SURFACE_OPTIONS = [
   { value: 'dark', label: 'Charcoal' },
 ]
 
-/** Native anchors and downloads remain useful without JavaScript. PNGs are not SVG models.
- * Eager low-priority originals prevent blank unvisited rows in native print output. */
+/** Native anchors and downloads work without JavaScript. The previews are small copies (scripts/gen-ink.mts);
+ * each download is the untouched PNG master. */
 export const ArtworkCollection = memo(function ArtworkCollection() {
   const [query, setQuery] = useState('')
   const [tag, setTag] = useState('')
@@ -57,82 +56,61 @@ export const ArtworkCollection = memo(function ArtworkCollection() {
     }
   }, [])
   return (
-    <section id="artwork" className={styles.collection} aria-labelledby="artwork-title">
-      <div className={styles.collectionHeader}>
-        <h2 id="artwork-title">Editorial artwork</h2>
-        <p>{ARTWORK.length} transparent PNGs. Ready for article openers and thumbnails.</p>
-      </div>
-      <p className={styles.artworkIntro}>
+    <section id="artwork" className={cx('stage')} aria-labelledby="artwork-title">
+      <header className={cx('head')}>
+        <h2 className={cx('t-section')} id="artwork-title">Editorial artwork</h2>
+        <p className={cx('t-label')}>{ARTWORK.length} transparent PNGs. Ready for article openers and thumbnails.</p>
+      </header>
+      <p className={cx('t-body artworkIntro')}>
         Generated illustrations in graphite, ivory and red. These are raster artwork, not editable SVGs or validated
         scientific diagrams. The SVG styling controls above do not recolor these files.
       </p>
-      <div className={styles.filters}>
+      <div className={cx('filters')}>
         <SearchField
           label="Find artwork"
           inputRef={searchRef}
-          className={styles.filterSearch}
           value={query}
           onChange={setQuery}
           placeholder="Name, tag or alias…"
         />
         <GammaSelect
           label="Artwork tag"
-          className={styles.filterSelect}
           value={tag}
           options={ARTWORK_TAG_OPTIONS}
           onChange={(e) => setTag(e.target.value)}
         />
         <GammaSelect
           label="Artwork preview surface"
-          className={styles.filterSelect}
           value={surface}
           options={ARTWORK_SURFACE_OPTIONS}
           onChange={(e) => setSurface(e.target.value)}
         />
-        <GammaButton type="button" variant="secondary" size="md" className={styles.clearBtn} onClick={clear}>
+        <GammaButton type="button" variant="secondary" size="md" onClick={clear}>
           Clear artwork filters
         </GammaButton>
-        <p role="status" aria-live="polite" className={styles.filterCount}>
+        <p role="status" aria-live="polite" className={cx('filterCount')}>
           {filtered.length} {filtered.length === 1 ? 'artwork' : 'artworks'}
         </p>
       </div>
-      <div className={styles.artworkGrid}>
+      <div className={cx('artworkGrid')}>
         {ARTWORK.map((asset) => (
           <article
             key={asset.id}
             id={`artwork-${asset.id}`}
             tabIndex={-1}
             hidden={!filtered.includes(asset)}
-            className={styles.artworkCard}
+            className={cx('artworkCard')}
           >
-            <div className={styles.artworkImage} data-surface={surface}>
-              <Image
-                src={asset.src}
-                width={asset.width}
-                height={asset.height}
-                alt={asset.alt}
-                unoptimized
-                loading="eager"
-                fetchPriority="low"
-                decoding="async"
-              />
+            <div className={cx('artworkImage')} data-surface={surface}>
+              <img src={`/ink/artwork/${asset.id}.webp`} width={640} height={Math.round((640 * asset.height) / asset.width)} alt={asset.alt} loading="lazy" decoding="async" />
             </div>
-            <div className={styles.artworkBody}>
-              <h3>{asset.title}</h3>
-              <p className={styles.tags}>
-                {asset.tags.map((value) => (
-                  <span key={value} className={styles.tagChip}>
-                    {value.replaceAll('-', ' ')}
-                  </span>
-                ))}
+            <div className={cx('artworkBody')}>
+              <h3 className={cx('t-item')}>{asset.title}</h3>
+              <p className={cx('artworkMeta')}>
+                Generated PNG, {asset.width} × {asset.height}, {(asset.bytes / 1024 / 1024).toFixed(2)} MB
               </p>
-              <p className={styles.artworkMeta}>
-                Generated PNG · {asset.width} × {asset.height} · {(asset.bytes / 1024 / 1024).toFixed(2)} MB ·
-                Transparent
-              </p>
-              <p>{asset.use}</p>
-              <p className={styles.artworkBasis}>{asset.basis}</p>
-              <div className={styles.actions}>
+              <p className={cx('t-label artworkBasis')}>{asset.use} {asset.basis}</p>
+              <div className={cx('actions')}>
                 <a
                   className="gamma-button gamma-button-primary gamma-button-sm"
                   href={asset.src}
@@ -149,14 +127,14 @@ export const ArtworkCollection = memo(function ArtworkCollection() {
                   Link to artwork
                 </a>
               </div>
-              <details className={styles.artworkProvenance}>
+              <details className={cx('artworkProvenance')}>
                 <summary>Generation and provenance</summary>
                 <p>
                   {asset.generator}, {asset.generatedAt}. Unmodified master; original alpha retained. A preview surface
                   is not part of the download.
                 </p>
                 <p>
-                  SHA-256: <span className={styles.assetHash}>{asset.sha256}</span>
+                  SHA-256: <span className={cx('assetHash')}>{asset.sha256}</span>
                 </p>
                 <p>{asset.prompt}</p>
               </details>
@@ -165,17 +143,16 @@ export const ArtworkCollection = memo(function ArtworkCollection() {
         ))}
       </div>
       {filtered.length === 0 && (
-        <div className={styles.empty}>
-          <h3>No matching artwork</h3>
-          <p>Try another name or tag.</p>
+        <div className={cx('empty')}>
+          <h3 className={cx('t-lead')}>No matching artwork</h3>
+          <p className={cx('t-body')}>Try another name or tag.</p>
           <GammaButton type="button" variant="primary" size="md" onClick={clear}>
             Show all artwork
           </GammaButton>
         </div>
       )}
-      <p className={styles.provenanceLink}>
+      <p className={cx('provenanceLink')}>
         <a
-          className={styles.permalink}
           href="/artwork/editorial/provenance.json"
           download="editorial-artwork-provenance.json"
         >

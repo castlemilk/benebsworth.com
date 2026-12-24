@@ -163,6 +163,8 @@ jobs:
             public/artwork/grounded-discovery
           key: grounded-${{ runner.os }}-${{ hashFiles('assets/grounded/**', 'scripts/prepare-grounded-artwork.mjs', 'scripts/prepare-grounded-discovery.mts') }}
       - name: Run unit shard (${{ matrix.shard }}/4)
+        env:
+          NODE_OPTIONS: '--max-old-space-size=4096'
         run: |
           node scripts/site-release.mjs assert-clean "$EXPECTED_SHA"
           node scripts/prepare-grounded-artwork.mjs

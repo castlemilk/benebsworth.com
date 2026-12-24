@@ -1,11 +1,20 @@
-import { useId, type ReactNode } from 'react'
+import { useId, type CSSProperties, type ReactNode } from 'react'
 
 /** Spot-colour prints. The same geometry is used at both scales, without
  * loading raster thumbnails or a second copy of the interactive project. */
 const paper = 'var(--bg)'
 const ink = 'currentColor'
 const red = 'var(--print-accent)'
-type Screens = { fine: string; shadow: string; hatch: string }
+type Screens = { fine: string; shadow: string; hatch: string; large: boolean }
+
+/** At landing-page size a print is cropped to its ink and its halftone is finer. */
+const LARGE: Record<string, { box: string; screen?: number }> = {
+  schol: { box: '70 8 290 238', screen: 0.72 },
+  micropod: { box: '43 26 274 220', screen: 0.86 },
+  paprika: { box: '33 12 300 230' },
+  cuttlefish: { box: '21 18 300 230' },
+  loom: { box: '24 10 308 236' },
+}
 
 function series(count: number, mark: (i: number) => ReactNode) {
   return Array.from({ length: count }, (_, i) => mark(i))
@@ -66,6 +75,17 @@ function paprika(t: Screens) {
       {unit(130, 188)}
       {unit(230, 188)}
       {unit(180, 118, true)}
+      {/* A second impression in red waits on each unit until the release reaches it. */}
+      {t.large && <g data-rest="">
+        {[[130, 53], [230, 53], [286, 121], [230, 188], [130, 188], [74, 121]].map(([x, y], i) => (
+          <g key={i} transform={`translate(${x} ${y})`} style={{ '--i': i } as CSSProperties}>
+            <path d="M0-36l40 20v42L0 46l-40-20v-42Z" fill={red} />
+            <path d="M0 4l40-20v42L0 46Z" fill={ink} opacity=".55" />
+            <path d="M-40-16L0 4v42" />
+            <path d="M-14-16l14-7 14 7-14 7Z" fill={ink} />
+          </g>
+        ))}
+      </g>}
     </>
   )
 }
@@ -97,7 +117,7 @@ function cuttlefish(t: Screens) {
       <circle cx="133" cy="111" r="17" fill={paper} />
       <circle cx="133" cy="111" r="11" fill={red} />
       <path d="M124 110q4 7 9 0t9 1" strokeWidth="4" />
-      <path data-lift="" d="M45 164q21-6 31-1 24 14 36-29" stroke={red} strokeWidth="4" />
+      <path data-lift="" pathLength={1} d="M45 164q21-6 31-1 24 14 36-29" stroke={red} strokeWidth="4" />
     </g>
   )
 }
@@ -401,18 +421,20 @@ const prints: Record<string, (t: Screens) => ReactNode> = {
   'this-site': website,
 }
 
-export function ProjectPrint({ slug, className }: { slug: string; className?: string }) {
+export function ProjectPrint({ slug, className, large = false }: { slug: string; className?: string; large?: boolean }) {
   const id = useId()
   const screen = (name: string) => `url(#${id}-${name})`
   const draw = prints[slug]
   if (!draw) return null
+  const { box, screen: scale } = (large && LARGE[slug]) || { box: '0 0 360 260', screen: undefined }
+  const finer = scale ? `scale(${scale})` : undefined
   return (
     <svg
       className={className}
       data-project-print={slug}
       aria-hidden="true"
       focusable="false"
-      viewBox="0 0 360 260"
+      viewBox={box}
       strokeWidth="1.7"
       strokeLinejoin="round"
       strokeLinecap="round"
@@ -427,6 +449,7 @@ export function ProjectPrint({ slug, className }: { slug: string; className?: st
             width="5"
             height="5"
             patternUnits="userSpaceOnUse"
+            patternTransform={finer}
             stroke="none"
           >
             <rect width="5" height="5" fill={paper} />
@@ -439,13 +462,13 @@ export function ProjectPrint({ slug, className }: { slug: string; className?: st
           width="4"
           height="4"
           patternUnits="userSpaceOnUse"
-          patternTransform="rotate(32)"
+          patternTransform={['rotate(32)', finer].filter(Boolean).join(' ')}
         >
           <rect width="4" height="4" stroke="none" fill={paper} />
           <path d="M1 0v4" strokeWidth="1.4" />
         </pattern>
       </defs>
-      {draw({ fine: screen('fine'), shadow: screen('shadow'), hatch: screen('hatch') })}
+      {draw({ fine: screen('fine'), shadow: screen('shadow'), hatch: screen('hatch'), large })}
     </svg>
   )
 }

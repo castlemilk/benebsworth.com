@@ -11,9 +11,9 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-function clickButton(root: Element, label: string) {
+function clickButton(root: Element, label: string | RegExp) {
   const btn = Array.from(root.querySelectorAll('button')).find(
-    (b) => b.textContent?.trim() === label || b.getAttribute('aria-label') === label,
+    (b) => typeof label === 'string' ? b.textContent?.trim() === label || b.getAttribute('aria-label') === label : label.test(b.textContent ?? ''),
   )
   if (!btn) throw new Error(`Button not found: ${label}`)
   fireEvent.click(btn)
@@ -22,12 +22,13 @@ function clickButton(root: Element, label: string) {
 describe('top central search, dense masonry gallery, list view and synced knowledge graph', () => {
   it('switches masonry density and optionally hides study names while keeping accessible labels', () => {
     const { container } = render(<GenerativeGallery />)
+    clickButton(container, /^Show all [\d,]+$/)
     const searchDock = container.querySelector('[role="search"]') as HTMLElement
     const collection = container.querySelector('#svg-studies') as HTMLElement
     const masonry = collection.querySelector('[data-view="gallery"]') as HTMLElement
     expect(masonry.getAttribute('data-density')).toBe('compact')
     expect(masonry.getAttribute('data-labels')).toBe('shown')
-    expect(collection.querySelectorAll('[data-aspect]').length).toBe(STUDIES.length)
+    expect(collection.querySelectorAll('article').length).toBe(STUDIES.length)
 
     // Switch to Dense and Ultra masonry density
     clickButton(searchDock, 'Dense')
@@ -49,6 +50,7 @@ describe('top central search, dense masonry gallery, list view and synced knowle
 
   it('switches between Gallery masonry, List index and synced 1,000-node Knowledge Graph from the top command bar', () => {
     const { container } = render(<GenerativeGallery />)
+    clickButton(container, /^Show all [\d,]+$/)
     const searchDock = container.querySelector('[role="search"]') as HTMLElement
 
     // Quick spotlight filter pill narrows results
@@ -79,6 +81,7 @@ describe('top central search, dense masonry gallery, list view and synced knowle
 
   it('keeps atlas density, label toggle and local-focus knowledge graph working', () => {
     const { container } = render(<GenerativeGallery />)
+    clickButton(container, /^Show all [\d,]+$/)
     const atlas = container.querySelector('#atlas') as HTMLElement
     const grid = atlas.querySelector('[data-density]') as HTMLElement
     expect(grid.getAttribute('data-density')).toBe('6')

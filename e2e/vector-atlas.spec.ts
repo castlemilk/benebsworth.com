@@ -1,11 +1,12 @@
 import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
-import { gotoSettled } from './settled'
+import { gotoSettled, openGallery } from './settled'
 import { atlasInk, edition, sheetSvg } from '../lib/generative-svg/atlas'
 
 test('regenerates, exports and edits exactly the displayed vector sheet', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await gotoSettled(page, '/vectors/')
+  await openGallery(page)
   const atlas = page.locator('#atlas')
   await atlas.getByLabel('Series').selectOption('Instruments')
   const tile = atlas.getByRole('button', { name: 'Edit Meridian cage' })
@@ -40,6 +41,7 @@ test('follows labelled thumbnail links, builds a related sheet and returns to th
 }) => {
   await page.setViewportSize({ width: 375, height: 820 })
   await gotoSettled(page, '/vectors/')
+  await openGallery(page)
   const atlas = page.locator('#atlas')
   const graph = atlas.getByRole('button', { name: 'Knowledge graph' })
   await graph.click()
@@ -62,8 +64,9 @@ test('keeps a layered composition intact as the site switches theme', async ({ p
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.emulateMedia({ colorScheme: 'light' })
   await gotoSettled(page, '/vectors/')
+  await openGallery(page)
   const atlas = page.locator('#atlas')
-  await expect(atlas.locator('img')).toHaveCount(16)
+  await expect(atlas.locator('img')).toHaveCount(12)
   await atlas.getByRole('button', { name: 'Compose', exact: true }).click()
   await atlas.getByRole('button', { name: 'Signal seal' }).click()
   await atlas.getByRole('combobox', { name: 'Repeat', exact: true }).selectOption('Echo')
@@ -150,6 +153,7 @@ test('exports the displayed 3D view after dragging, zooming and panning', async 
 test('links from a biology sheet to a rotatable specimen on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await gotoSettled(page, '/vectors/')
+  await openGallery(page)
   const a = page.locator('#atlas')
   await a.getByLabel('Series').selectOption('Biology')
   await a.getByRole('button', { name: 'Edit Animal cell' }).click()

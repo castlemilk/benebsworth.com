@@ -6,7 +6,7 @@ import { BlogFilter } from './blog-filter'
 afterEach(cleanup)
 function Harness(){
  const [q,setQ]=useState('');const [topic,setTopic]=useState<string|null>(null)
- return <BlogFilter topics={[{key:'ai',label:'AI',accent:'#7c5cff',count:5}]} searchQuery={q} onSearchChange={setQ} activeTopic={topic} onTopicChange={setTopic}/>
+ return <BlogFilter topics={[{key:'ai',label:'AI',count:5}]} searchQuery={q} onSearchChange={setQ} activeTopic={topic} onTopicChange={setTopic}/>
 }
 describe('archive discovery interaction',()=>{
  it('clears the query back into the input without losing the selected topic',()=>{

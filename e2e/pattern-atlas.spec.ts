@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { PATTERN_ATLAS_BATCHES } from '../lib/generative-svg/pattern-atlas'
-import { gotoSettled } from './settled'
+import { gotoSettled, openGallery } from './settled'
 
 for (const [batchIndex, batch] of PATTERN_ATLAS_BATCHES.entries()) for (const width of [1180, 390]) for (const colorScheme of ['light', 'dark'] as const) {
   test.describe(`pattern atlas batch ${batchIndex + 1}, ${width}px ${colorScheme}`, () => {
@@ -8,10 +8,13 @@ for (const [batchIndex, batch] of PATTERN_ATLAS_BATCHES.entries()) for (const wi
     test('discovers each construction, tunes it by keyboard and exports its displayed recipe', async ({ page }, testInfo) => {
       test.slow()
       await gotoSettled(page, `/vectors/?study=${batch[0].id}`)
+      const controls = await openGallery(page)
       const selected = page.getByRole('region', { name: 'Selected study' })
       const collection = page.getByRole('region', { name: 'The collection', exact: true })
       await expect(selected.getByRole('heading', { name: batch[0].title, exact: true })).toBeVisible()
-      await collection.getByRole('combobox', { name: 'Tag', exact: true }).selectOption('pattern')
+      await controls.getByRole('combobox', { name: 'Tag', exact: true }).selectOption('pattern')
+      // A phone shows eighteen until asked for the rest; a wide screen already has them all.
+      if (width === 390) await page.getByRole('button', { name: /^Show all [\d,]+$/ }).click()
       await page.getByRole('combobox', { name: 'Preview surface', exact: true }).selectOption(colorScheme)
       await page.getByRole('combobox', { name: 'Ink', exact: true }).selectOption('monochrome')
       await page.getByRole('slider', { name: 'Line weight', exact: true }).press('End')

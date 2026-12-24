@@ -178,7 +178,9 @@ test('unexpected files and oversized source parts cannot be silently ignored', a
 
 test('npm, Task, remote verification and watch paths prepare before consumers without worker races', async () => {
  const pkg = JSON.parse(await readFile(join(ROOT, 'package.json')))
- for (const hook of ['predev', 'pretest', 'pretest:watch']) assert.equal(pkg.scripts[hook], 'node scripts/prepare-grounded-artwork.mjs && node --import tsx scripts/prepare-grounded-discovery.mts')
+ const prepare = 'node scripts/prepare-grounded-artwork.mjs && node --import tsx scripts/prepare-grounded-discovery.mts'
+ for (const hook of ['pretest', 'pretest:watch']) assert.equal(pkg.scripts[hook], prepare)
+ assert.equal(pkg.scripts.predev, `${prepare} && node --import tsx scripts/gen-ink.mts`)
  assert(pkg.scripts.prebuild.startsWith('node scripts/prepare-grounded-artwork.mjs && '))
  const build = await readFile(join(ROOT, 'taskfiles/build.yml'), 'utf8')
  for (const name of ['default', 'clean']) {
@@ -194,7 +196,7 @@ test('npm, Task, remote verification and watch paths prepare before consumers wi
  const remote = await readFile(join(ROOT, 'taskfiles/remote.yml'), 'utf8')
  assert(remote.indexOf('task: ":build:gen:grounded"') < remote.indexOf("task: ':verify'"))
  const tasks = await readFile(join(ROOT, 'Taskfile.yml'), 'utf8')
- assert.match(tasks, /task: build:gen:grounded\n {6}- '\{\{.BIN\}\}\/next dev'/)
+ assert.match(tasks, /task: build:gen:grounded\n {6}- task: build:gen:ink\n {6}- '\{\{.BIN\}\}\/next dev'/)
 })
 
 test('historical Set05 output validation accepts exactly its 55-work catalogue and 495 assets', async t => {

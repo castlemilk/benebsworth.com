@@ -92,6 +92,7 @@ tasks:
         for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
         exit "$failed"
       - node --import tsx scripts/index-knowledge.mts index
+      - node --import tsx scripts/gen-ink.mts
       - '{{.BIN}}/next build'
       - node scripts/og-rewrite.mjs
       - node scripts/check-blog-assets.mjs --base "${PROSE_BASE:-$EXPECTED_SHA}" --sanitize-export

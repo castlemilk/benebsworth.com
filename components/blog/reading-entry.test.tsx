@@ -12,8 +12,7 @@ vi.mock('@/lib/content', async importOriginal => ({
   ...await importOriginal<object>(),
   getPublishedPosts: vi.fn(),
 }))
-vi.mock('@/components/landing/grid-nav', () => ({ GridNav: () => <div data-testid="grid-nav" /> }))
-vi.mock('@/components/landing/lab-matrix', () => ({ LabMatrix: () => <div data-testid="lab-matrix" /> }))
+vi.mock('@/components/site/site-nav', () => ({ SiteNav: () => <nav data-site-nav /> }))
 
 function post(slug: string, date = '2026-10-22', tags = ['Kubernetes']): LoadedPost {
   return {
@@ -71,12 +70,10 @@ describe('reading contexts', () => {
     }
     vi.mocked(getPublishedPosts).mockReturnValue([featured, post('regular')])
     const home = renderToStaticMarkup(<Home />)
-    expect(home).toContain('aria-label="Short headline"')
     expect(home).toMatch(/href="\/blog\/featured\/?"/)
     expect(home).toContain('>Short headline</h3>')
     expect(home).toContain('A single finding.')
-    expect(home).toContain('>Title for regular</h3>')
-    expect(home).toContain('Summary for regular.')
+    expect(home).toContain('>Title for regular</span>')
 
     const related = renderToStaticMarkup(<RelatedPosts currentSlug="regular" tags={['Kubernetes']} />)
     expect(related).toContain('>Title for featured</h3>')
@@ -84,33 +81,33 @@ describe('reading contexts', () => {
     expect(related).not.toContain('Short headline')
   })
 
-  it('keeps the homepage latest three in their input order and leaves the other sections intact', () => {
-    vi.mocked(getPublishedPosts).mockReturnValue(['first', 'second', 'third', 'fourth'].map(slug => post(slug)))
+  it('leads the homepage with the newest article and lists the next six in order', () => {
+    vi.mocked(getPublishedPosts).mockReturnValue(['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'].map(slug => post(slug)))
     const html = renderToStaticMarkup(<Home />)
-    expect(html).toContain('<h2 id="latest-writing-heading"')
-    expect(html.match(/<h3 class="reading-entry__title">/g)).toHaveLength(3)
+    expect(html).toContain('id="latest-writing-heading"')
+    expect(html).toContain('>Title for first</h3>')
+    expect(html.match(/>Title for [a-z]+<\/span>/g)?.filter(title => !title.includes('first'))).toHaveLength(6)
     expect(html).toMatch(/href="\/blog\/?"/)
     expect(html.indexOf('Title for first')).toBeLessThan(html.indexOf('Title for second'))
     expect(html.indexOf('Title for second')).toBeLessThan(html.indexOf('Title for third'))
-    expect(html).not.toContain('Title for fourth')
-    expect(html).toContain('data-testid="grid-nav"')
-    expect(html).toContain('data-testid="lab-matrix"')
+    expect(html).not.toContain('Title for eighth')
+    expect(html).toContain('data-site-nav')
+    expect(html).toContain('aria-label="Index"')
     expect(html).toContain('From the lab')
     expect(html).toContain('Selected projects')
     expect(html).toContain(`All ${getAllProjects().length} projects`)
-    for (const slug of ['micropod', 'paprika', 'cuttlefish', 'loom']) {
+    for (const slug of ['schol', 'micropod', 'paprika', 'cuttlefish', 'loom']) {
       expect(html).toContain('href="/projects/' + slug)
     }
   })
 
-  it('shows the four project use cases with accessible links and original artwork', () => {
+  it('shows the project use cases beside their prints, and still renders with no articles', () => {
     const home = renderToStaticMarkup(<Home />)
     for (const project of getAllProjects().slice(0, 4)) {
       expect(project.homepage).toBeDefined()
       expect(home).toContain(project.homepage!.category)
       expect(home).toContain(project.homepage!.description)
-      expect(home).toContain(`aria-labelledby="project-${project.slug}"`)
-      expect(home).toContain(`src="${project.image}"`)
+      expect(home).toContain(`data-project-print="${project.slug}"`)
     }
   })
 

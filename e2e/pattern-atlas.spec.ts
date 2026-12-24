@@ -57,6 +57,8 @@ for (const [batchIndex, batch] of PATTERN_ATLAS_BATCHES.entries()) for (const wi
       await expect(result).toHaveAttribute('href', `/vectors/?study=${batch[0].id}`)
       await result.click()
       await expect(dialog).toHaveCount(0)
+      // The result is a full page load, so the gallery fetches its code again.
+      await openGallery(page)
       await expect(selected.getByRole('heading', { name: batch[0].title, exact: true })).toBeVisible()
     })
   })

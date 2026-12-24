@@ -131,6 +131,8 @@ for (const viewport of [{ width: 1180, height: 900 }, { width: 390, height: 844 
         await study.click()
         await expect(dialog).toHaveCount(0)
         await expect(page).toHaveURL(/\/vectors\/\?study=binary-search-tree$/)
+        // The result is a full page load, so the gallery fetches its code again.
+        await openGallery(page)
         await expect(page.getByRole('region', { name: 'Selected study' }).getByRole('heading', { name: 'Binary search tree', exact: true })).toBeVisible()
 
         // An in-page search destination must also reveal artwork hidden by the

@@ -50,6 +50,8 @@ for (const width of [1180, 390]) for (const colorScheme of ['light', 'dark'] as 
       await expect(result).toHaveAttribute('href', '/vectors/?study=guilloche-rosette')
       await result.click()
       await expect(dialog).toHaveCount(0)
+      // The result is a full page load, so the gallery fetches its code again.
+      await openGallery(page)
       await expect(selected.getByRole('heading', { name: 'Guilloché rosette', exact: true })).toBeVisible()
     })
   })

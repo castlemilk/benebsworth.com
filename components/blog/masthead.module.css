@@ -1,0 +1,16 @@
+/* The top of an article. The subject's own curve is the rule between the words and the picture. */
+.masthead.masthead { padding-top: clamp(1rem, 2.5vw, 2rem); border: 0 }
+.masthead-meta a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em }
+.masthead-meta a:hover { color: var(--red) }
+.masthead.masthead h1 { max-width: none; margin: 1rem 0 0 -.04em; font: 400 clamp(2.75rem, 6.4vw, 5.75rem)/.98 var(--serif); letter-spacing: -.042em; color: var(--ink); text-wrap: balance; overflow-wrap: break-word }
+.masthead-deck { width: min(100%, 42rem); margin: clamp(1.25rem, 2.6vw, 2.25rem) 0 0 auto }
+.masthead-rule { margin: clamp(2rem, 4vw, 3.5rem) 0 0 }
+.masthead-rule svg { display: block; width: 100%; height: clamp(2.5rem, 5vw, 4.5rem); overflow: visible }
+.masthead-rule path { fill: none; stroke: var(--ink); stroke-width: 1.4; vector-effect: non-scaling-stroke }
+.masthead-rule figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.25rem; margin-top: .75rem }
+.masthead-rule figcaption > :first-child { font-size: 1rem }
+.masthead-plate { margin-top: clamp(1.75rem, 3.5vw, 3rem) }
+.masthead-tags { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 1rem 0 0; padding: 0; list-style: none }
+/* A phone goes from the curve straight to the words: the picture would be the slowest thing on the page. */
+@media (max-width: 899px) { .masthead-deck { width: 100% } .masthead .masthead-plate { display: none } }
+@media print { .masthead-plate, .masthead-rule { break-inside: avoid } }

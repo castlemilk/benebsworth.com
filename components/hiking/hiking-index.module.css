@@ -1,0 +1,127 @@
+/* Hiking. Its own paper and inks: stone, forest, and ochre for the sun. */
+.trail { --bg: #f4f3ed; --fg: #2b3b31; --ink: #1e2f25; --muted: #56665a; --border: #cdd3c6; --surface: #e8ebe2; --red: #b4502a }
+:global(.dark) .trail.trail { --bg: #131a16; --fg: #dfe4d8; --ink: #eef1e7; --muted: #a3b09f; --border: #2c3830; --surface: #1b241e; --red: #e58a5c }
+
+.trail-head { padding-top: clamp(.75rem, 2.4svh, 1.75rem); align-items: start }
+.trail-head h1 { grid-column: 1 / span 7 }
+.trail-head p { grid-column: 9 / -1; padding-top: .9rem }
+
+/* ── The index line: every walk, drawn to its length ─────────────────────── */
+.line { position: relative; margin-top: clamp(2.5rem, 5vw, 4.5rem); padding-bottom: 4rem }
+.line svg { width: 100%; height: auto; overflow: visible }
+.line path, .profile path { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; vector-effect: non-scaling-stroke }
+.line .planned, .profile .planned { stroke: var(--muted); stroke-dasharray: 4 4 }
+.line li { position: absolute; bottom: 0; white-space: nowrap }
+.line li::before { content: ''; position: absolute; left: 0; bottom: calc(100% + .25rem); height: .625rem; width: 1px; background: var(--muted) }
+.line li a { display: block; font: 600 .9375rem/1.25rem var(--label); letter-spacing: .01em; color: var(--ink) }
+.line li b { display: block; font-weight: 600 }
+.line li .is-planned, .line li span { color: var(--muted) }
+.line li a:hover, .line li a:hover span { color: var(--red) }
+.line svg[data-pointed] path { stroke: var(--border) }
+.line svg[data-pointed] path[data-on] { stroke: var(--red); stroke-width: 2 }
+/* too narrow for a name to fit its own walk: the names go into columns under the line */
+@media (min-width: 1200px) and (max-width: 1359px) { .line li a { font-size: .875rem } }
+@media (min-width: 700px) and (max-width: 1199px) {
+  .line { padding-bottom: 0 }
+  .line ul { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 1rem 2rem; margin-top: 1.5rem }
+  .line li { position: static }
+  .line li::before { content: none }
+}
+.line-cap { margin-top: 1.25rem; max-width: 44rem }
+.line-cap a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em }
+.line-cap a:hover { color: var(--red) }
+
+/* ── One walk: facts, then the name in the sky, then the land ────────────── */
+.walk { position: relative; margin-top: clamp(5rem, 10vw, 9rem); overflow: clip }
+.facts { position: relative; z-index: 3; display: grid; grid-template-columns: 4fr 3fr 3fr 2fr; gap: 1rem var(--gutter); min-height: 3.75rem }
+.facts dt { font: 600 .9375rem/1.4 var(--label); color: var(--muted) }
+.facts dd { font: 400 1.1875rem/1.35 var(--text); color: var(--ink); letter-spacing: -.005em }
+.walk h2 { position: relative; z-index: 1; margin-top: 5vw; font-weight: 400 }
+.walk h2 a { display: inline-block; font-size: clamp(4rem, 13.2vw, 17rem); white-space: pre }
+.walk h2 a:hover { color: var(--red) }
+.land { display: block; position: relative; z-index: 2; overflow: hidden; pointer-events: none }
+.land img { width: 100%; pointer-events: auto }
+/* where each ridge meets its name: pull = the photograph's top above the end of the title, show = how far down it is kept, hz = the horizon from the first letter */
+.walk-dolomites-alta-via-1 { --pull: 19.4vw; --show: 53vw; --hz: 13vw }
+.walk-larapinta-trail { --pull: 35vw; --show: 67vw; --hz: 12.4vw }
+.walk-overland-track { --pull: 24.4vw; --show: 55vw; --hz: 11.2vw }
+.walk-haute-route { --pull: 13.7vw; --show: 56vw; --hz: 41vw }
+.walk-dolomites-alta-via-1 h2 a { margin-left: max(0px, 28vw - max(var(--margin), (100vw - var(--measure)) / 2)) }
+.land { margin-top: calc(var(--pull) * -1); height: var(--show) }
+
+/* ── The sun. The sky box ends at the horizon; the land and the name are in front of it. ── */
+.sky { position: absolute; z-index: 0; inset: 0 0 auto; height: calc(3.75rem + 5vw + var(--hz)) }
+.sky svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0; transition: opacity 1.6s linear }
+.sky path { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 0 8 }
+.sun { position: absolute; left: 0; top: 0; width: clamp(2.25rem, 4.4vw, 5rem); aspect-ratio: 1; border-radius: 50%; background: var(--red); translate: -50% -50%; opacity: 0 }
+.sky[data-ready] svg { opacity: 1 }
+.sky[data-ready] .sun { opacity: 1 }
+
+.below { position: relative; padding-top: .875rem; row-gap: 0; background: var(--bg) }
+.below-cap { grid-column: 1 / span 6 }
+.below-sun { grid-column: 8 / -1; min-height: 1.4em }
+.below-text { grid-column: 1 / span 6; margin-top: clamp(1.5rem, 3vw, 2.75rem); max-width: 37rem }
+.below-links { grid-column: 1 / span 6; grid-row: 3; display: flex; gap: 2rem; margin-top: 1.25rem }
+.below-profile { grid-column: 8 / -1; grid-row: 2 / span 2; margin-top: clamp(1.5rem, 3vw, 2.75rem); align-self: end }
+.profile svg { width: 100%; height: auto; overflow: visible }
+.profile circle { fill: var(--ink) }
+.profile text { font: 600 16.5px/1 var(--label); fill: var(--muted); letter-spacing: .01em }
+.profile [data-height] { fill: var(--ink) }
+/* drawn text shrinks with its drawing: these keep it at 12px or more */
+@media (max-width: 1199px) { .profile text { font-size: 22px } }
+@media (min-width: 700px) and (max-width: 899px) { .below-profile text { font-size: 16.5px } }
+.below-profile .t-small { margin-top: .5rem }
+
+/* ── On the list ─────────────────────────────────────────────────────────── */
+.plan-note { align-self: end; padding-bottom: .5rem }
+.plans { row-gap: clamp(3.5rem, 6.5vw, 6rem) }
+.plans > li { grid-column: span 6 }
+.plan a { display: block }
+.engraving { position: relative; z-index: 1; width: 100%; mix-blend-mode: multiply; filter: contrast(1.12) }   /* the contrast clips an off-white sky to paper */
+:global(.dark) .engraving { filter: contrast(1.12) invert(1) sepia(.18) brightness(.94); mix-blend-mode: screen }
+.plan h3 { margin-top: 1.25rem }
+.plan .t-label { margin-top: .5rem }
+.plan .t-body { margin-top: .625rem; max-width: 38rem }
+.plan a:hover h3 { color: var(--red) }
+
+@media (max-width: 1039px) {
+  .trail-head h1 { grid-column: 1 / -1 }
+  .trail-head p { grid-column: 1 / span 9; padding-top: 2.5rem }
+}
+@media (max-width: 899px) {
+  .below-cap, .below-sun, .below-text, .below-links, .below-profile { grid-column: 1 / -1; grid-row: auto }
+  .below-links { order: 1 }
+  .below-profile { order: 2; margin-top: 2rem }
+  .facts { grid-template-columns: 1fr 1fr }
+  .walk h2 { margin-top: 2rem }
+  .sky { height: calc(7.5rem + 2rem + var(--hz)) }
+}
+
+/* ── Phones: name, facts, land, words. The line becomes a list. ──────────── */
+@media (max-width: 699px) {
+  .trail-head p { grid-column: 1 / -1 }
+  .line { padding-bottom: 0; margin-top: 2rem }
+  .line path { stroke-width: 1.1 }
+  .line ul { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: .25rem 1rem; margin-top: 1.25rem }
+  .line li { position: static }
+  .line li::before { content: none }
+  .line li a { min-height: 48px; padding-block: 4px }
+  .walk { display: flex; flex-direction: column; margin-top: 5rem }
+  .walk h2 { order: 1; margin-top: 0 }
+  .walk h2 a { font-size: 17.5vw; margin-left: -.045em; white-space: pre-line }
+  .facts { order: 2; margin-top: 1.5rem; gap: 1rem }
+  .facts dd { font-size: 1.0625rem }
+  .land { order: 3; height: auto; margin-top: calc(var(--m-pull) * -1) }
+  .land img { width: 140vw; max-width: none; margin-left: var(--m-left) }
+  .below { order: 4 }
+  .sky { inset: auto 0 auto; order: 3; position: relative; width: 100%; flex: none; height: 26vw; margin-top: 1rem; margin-bottom: 0 }
+  .walk-dolomites-alta-via-1 { --m-pull: 33.5vw; --m-left: -34vw }
+  .walk-larapinta-trail { --m-pull: 60vw; --m-left: -24vw }
+  .walk-overland-track { --m-pull: 38vw; --m-left: -20vw }
+  .walk-haute-route { --m-pull: 34vw; --m-left: -6vw }
+  .below-profile { display: none }
+  .below-sun { margin-top: .5rem }
+  .plans > li { grid-column: 1 / -1 }
+}
+@media (max-width: 699px) { .profile text { font-size: 25px } }
+@media (max-width: 359px) { .line ul { grid-template-columns: repeat(2, auto) } .profile text { font-size: 27px } }

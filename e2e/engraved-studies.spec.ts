@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { STUDY_REGISTRY } from '../lib/generative-svg/model'
 import { searchStudies } from '../lib/generative-svg/registry'
-import { gotoSettled } from './settled'
+import { gotoSettled, openGallery } from './settled'
 
 for (const width of [1180, 390]) for (const colorScheme of ['light', 'dark'] as const) {
   test.describe(`engraved studies ${width}px ${colorScheme}`, () => {
@@ -9,6 +9,7 @@ for (const width of [1180, 390]) for (const colorScheme of ['light', 'dark'] as 
     test('finds original ornaments, tunes with keyboard and exports the displayed geometry', async ({ page }, testInfo) => {
       test.slow()
       await gotoSettled(page, '/vectors/?study=guilloche-rosette')
+      await openGallery(page)
       const selected = page.getByRole('region', { name: 'Selected study' })
       const collection = page.getByRole('region', { name: 'The collection', exact: true })
       await expect(selected.getByRole('heading', { name: 'Guilloché rosette', exact: true })).toBeVisible()

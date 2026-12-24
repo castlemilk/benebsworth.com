@@ -92,3 +92,6 @@ The owner requested another look-and-feel pass and consistent thumbnails across 
 ### Hiking direction, 5 November 2026
 
 Hiking has its own natural trail-journal identity, distinct from the red handwriting and curved annotations of Blog/Lab. Use stone and forest tones in light/dark, plain serif display type, restrained sans-serif utility text, straight navigation rules and authentic imagery. Keep About crisp and professional. Preserve all route facts and explicitly identify schematic traces until geographic source validation is complete.
+
+## Two inks, 24 December 2026
+The owner asked for a new design for the landing page, blog, vectors and hiking: expensive, with unusual and intelligent animation, and simplified forms on phones for Lighthouse. `docs/design/TWO-INKS.md` is the authority for those pages. It overrides, for them only, the 72rem column, the sticky header and breadcrumbs, topic icons and pills, the landing word grid's place, the landing's live lab previews and the hiking card reels. The table there says how to put each one back. Every other page keeps the rules above.

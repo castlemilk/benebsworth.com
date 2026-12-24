@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { gotoSettled, waitForSettled } from './settled'
+import { gotoSettled, openGallery, waitForSettled } from './settled'
 
 test.use({ launchOptions: process.env.BROWSER_EXECUTABLE_PATH ? { executablePath: process.env.BROWSER_EXECUTABLE_PATH } : {} })
 
@@ -136,6 +136,7 @@ for (const viewport of [{ width: 1180, height: 900 }, { width: 390, height: 844 
         // An in-page search destination must also reveal artwork hidden by the
         // local collection filter, close the dialog and retain SVG tuning.
         await gotoSettled(page, '/vectors/')
+        await openGallery(page)
         await page.getByRole('slider', { name: 'Amplitude', exact: true }).press('ArrowRight')
         await expect(page.getByRole('slider', { name: 'Amplitude', exact: true })).toHaveValue('0.9')
         await page.getByRole('searchbox', { name: 'Find artwork' }).fill('no-such-artwork')
@@ -158,7 +159,6 @@ for (const viewport of [{ width: 1180, height: 900 }, { width: 390, height: 844 
 test('the home search finds the live Schol project in the static site index', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await gotoSettled(page, '/')
-  await expect(page.locator('[aria-label="Primary"] canvas[data-lab-preview]')).toBeAttached({ timeout: 45000 })
   await page.getByRole('button', { name: 'Search the site' }).click()
   const dialog = page.getByRole('dialog', { name: 'Search', exact: true })
   await dialog.getByRole('textbox').fill('Schol')

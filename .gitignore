@@ -156,3 +156,11 @@ graphify-out/*/
 
 # Cloudflare Wrangler local bundle/state cache
 .wrangler/
+
+# Two-inks pages: plates, thumbnails and the still field, made by scripts/gen-ink.mts before build and dev.
+/public/ink/plates/
+/public/ink/studies/
+/public/ink/artwork/
+/public/ink/field-*.avif
+/public/ink/seed-*.avif
+/public/ink/field.json

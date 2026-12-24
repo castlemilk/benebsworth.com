@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { ARTISTIC_NATURE } from '../lib/generative-svg/artistic-nature'
 import { ARTISTIC_PAPER_INK } from '../lib/generative-svg/artistic-paper-ink'
-import { gotoSettled } from './settled'
+import { gotoSettled, openGallery } from './settled'
 
 for (const width of [1180, 390]) for (const colorScheme of ['light', 'dark'] as const) {
   test.describe(`bespoke vector factory ${width}px ${colorScheme}`, () => {
@@ -9,10 +9,11 @@ for (const width of [1180, 390]) for (const colorScheme of ['light', 'dark'] as 
     test('discovers authored art, retains tuning and exports the exact transparent paths', async ({ page }, testInfo) => {
       test.slow()
       await gotoSettled(page, '/vectors/?study=offset-portal')
+      const controls = await openGallery(page)
       const selected = page.getByRole('region', { name: 'Selected study' })
       const collection = page.getByRole('region', { name: 'The collection', exact: true })
-      await collection.getByRole('combobox', { name: 'Subject', exact: true }).selectOption('Illustration')
-      await collection.getByRole('combobox', { name: 'Tag', exact: true }).selectOption('bespoke-vector')
+      await controls.getByRole('combobox', { name: 'Subject', exact: true }).selectOption('Illustration')
+      await controls.getByRole('combobox', { name: 'Tag', exact: true }).selectOption('bespoke-vector')
       await expect(collection.getByRole('button', { name: /^Open / })).toHaveCount(6)
       await page.getByRole('combobox', { name: 'Preview surface', exact: true }).selectOption(colorScheme)
       await page.getByRole('combobox', { name: 'Ink', exact: true }).selectOption('monochrome')
@@ -38,8 +39,8 @@ for (const width of [1180, 390]) for (const colorScheme of ['light', 'dark'] as 
         expect(exported.recipe.parameters).toEqual(study.parameters.length ? { arrangement: 3 } : {})
         expect(exported.recipe.appearance).toMatchObject({ theme: colorScheme, palette: 'monochrome', weight: 4 })
       }
-      await collection.getByRole('button', { name: 'Clear filters', exact: true }).click()
-      await expect(collection.getByRole('searchbox', { name: 'Find a study' })).toBeFocused()
+      await controls.getByRole('button', { name: 'Clear filters', exact: true }).click()
+      await expect(controls.getByRole('searchbox', { name: 'Find a study' })).toBeFocused()
       await expect(selected.getByRole('slider', { name: 'Ember lean' })).toHaveValue('3')
       await testInfo.attach('artistic-vector-workbench', { body: await selected.screenshot(), contentType: 'image/png' })
       await page.getByRole('button', { name: 'Search the site' }).click()

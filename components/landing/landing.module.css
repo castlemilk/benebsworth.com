@@ -1,0 +1,178 @@
+/* Landing. Order of the page: the field, prints, watercolours, engravings, a photograph, the word grid. */
+
+/* ── Opening ─────────────────────────────────────────────────────────────── */
+.open { display: flex; flex-direction: column; min-height: calc(min(100svh, 62.5rem) - 88px); overflow: clip }
+.open-top { container-type: inline-size; flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: var(--gutter); padding-top: clamp(.75rem, 2.4svh, 1.75rem) }
+/* 19.7 % of the measure sets the name from the first stem to the last */
+.t-name { grid-column: 1 / -1; font: 400 min(19.7cqw, 34svh)/.8 var(--serif); letter-spacing: -.05em; margin-left: -.042em; color: var(--ink); white-space: nowrap }
+.open-intro { grid-column: 1 / span 5; margin-top: clamp(1.75rem, 3.3cqw, 3rem); color: var(--ink); max-width: 31ch }
+/* the note belongs to the field, not to the text column, so its line always starts at it */
+.open-note { position: absolute; right: 5%; bottom: calc(100% + 1.4vw + .25rem); z-index: 4; display: grid; gap: .35rem; width: 17.5rem; transition: opacity 400ms }
+.open-note .note { transform: rotate(-2.5deg) translateX(-.35rem); transform-origin: 0 100% }
+.open-note-title { font: 400 1.0625rem/1.35 var(--serif); color: var(--ink); text-wrap: pretty }
+.open-note:hover .open-note-title { color: var(--red) }
+
+/* ── The field: 1600 × 380 units across the full width ───────────────────── */
+.field { position: relative; flex: none; aspect-ratio: 1600 / 380; user-select: none }
+.field > img, .field > canvas, .field-pen { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none }
+.field > canvas { opacity: 0; transition: opacity 700ms linear }
+.field[data-live] > canvas { opacity: 1 }
+.field[data-live] > img { visibility: hidden; transition: visibility 0s 700ms }
+.for-dark, :global(.dark) .for-light { display: none }
+:global(.dark) .for-dark { display: block }
+.field-pen { z-index: 3; transition: opacity 400ms }
+.field > .field-phone { display: none }
+.field-link { position: absolute; inset: 5% 0 0; z-index: 2; cursor: pointer; outline-offset: -3px }
+.field[data-picking] .field-pen { opacity: 0 }
+.open:has(.field[data-picking]) .open-note { opacity: 0 }
+/* the name of a stalk sits on clean paper above the canopy, pinned to its ear by a hairline */
+.field-tag { position: absolute; left: 0; top: 0; z-index: 3; width: max-content; max-width: 25rem; pointer-events: none; font: 400 1.25rem/1.25 var(--serif); letter-spacing: -.01em; color: var(--ink); text-wrap: balance }
+.field-tag span, .field-tag b { display: block; background: var(--bg); box-shadow: 0 0 0 .4rem var(--bg) }
+.field-tag b { padding-top: .15rem }
+.field-tag::before { content: ''; position: absolute; left: var(--pin, 0); top: 100%; width: 1px; height: var(--drop, 0); background: var(--red) }
+.field-cap { padding-block: .25rem 1.75rem; position: relative; z-index: 3 }
+.field-cap a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em }
+.field-cap a:hover { color: var(--red) }
+.field-cap-a { grid-column: 1 / span 6; max-width: 40rem; text-wrap: pretty }
+.field-cap-b { grid-column: 9 / -1 }
+.field-cap-b > span { display: block; margin-top: .3rem }
+.only-phone { display: none }
+
+/* ── Projects ────────────────────────────────────────────────────────────── */
+.prints { grid-auto-rows: auto }
+.prints > li { grid-column: span 4; grid-row: span 2; display: grid; grid-template-rows: subgrid; row-gap: 0 }
+.prints > li:nth-child(1) { grid-column: 1 / span 7 }
+.prints > li:nth-child(2) { grid-column: 8 / -1 }
+/* prints share a floor, names share a line */
+.prints a { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid }
+.prints svg { align-self: end; width: 100%; height: auto; overflow: visible; color: var(--ink); stroke-width: 1.15 }
+.prints > li:nth-child(1) svg { stroke-width: .84 }
+.prints > li:nth-child(2) svg { stroke-width: 1 }
+.prints > li:nth-child(n + 3) { margin-top: clamp(4rem, 7.5vw, 7rem) }
+.prints h3 { margin-top: 1.75rem }
+.prints .t-label { margin-top: .5rem }
+.prints .t-body { margin-top: .625rem; max-width: 34ch }
+.prints a:hover h3, .writing-now:hover h3, .figures a:hover h3, .index-list a:hover .t-item { color: var(--red) }
+
+/* One gesture per print, about what the product does. print-link.tsx sets data-play once when it is seen and again on hover. */
+.print :is([data-lift], [data-beat]) { transform-box: fill-box; transform-origin: center }
+.print [data-rest] g { opacity: 0 }
+@media (prefers-reduced-motion: no-preference) {
+  .print[data-play='schol'] [data-beat] { animation: beat 1.034s 4 } /* 58 a minute */
+  .print[data-play='micropod'] [data-lift] { animation: settle 5.2s }
+  .print[data-play='paprika'] [data-lift] { animation: first 3.2s }
+  .print[data-play='paprika'] [data-rest] g { animation: rollout 9s calc(var(--i) * 420ms + 1.6s) both }
+  .print[data-play='cuttlefish'] [data-lift] { stroke-dasharray: 1; animation: rerun 4.6s }
+  .print[data-play='loom'] [data-lift] { animation: shuttle 8s }
+}
+@keyframes beat { 0%, 46%, 100% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .5, 1) } 11% { transform: scale(1.05) } 23% { transform: scale(.992) } 33% { transform: scale(1.022) } }
+@keyframes settle { 0%, 100% { translate: none } 32%, 44% { translate: 0 -20px; animation-timing-function: cubic-bezier(.45, 0, .15, 1) } 0% { animation-timing-function: cubic-bezier(.4, 0, .3, 1) } }
+@keyframes first { 0%, 100% { translate: none } 40% { translate: 0 -7px } 0%, 40% { animation-timing-function: cubic-bezier(.45, 0, .3, 1) } }
+@keyframes rollout { 0% { opacity: 0 } 11%, 62% { opacity: 1 } 90%, 100% { opacity: 0 } }
+@keyframes rerun { 0% { stroke-dashoffset: 0; opacity: 1 } 14% { stroke-dashoffset: 0; opacity: 0 } 15% { stroke-dashoffset: 1; opacity: 0 } 18% { opacity: 1 } 88%, 100% { stroke-dashoffset: 0; opacity: 1 } }
+@keyframes shuttle { 0%, 100% { translate: none } 27% { translate: 149px -9px } 73% { translate: -143px 12px } 0%, 27%, 73% { animation-timing-function: cubic-bezier(.45, 0, .55, 1) } }
+
+/* ── Writing: one plate, seven titles ────────────────────────────────────── */
+.writing { align-items: start }
+.writing-now { grid-column: 1 / span 7 }
+.writing-plate { transition: opacity 260ms linear }
+.writing-now[data-swap] .writing-plate, .writing-now[data-swap] h3, .writing-now[data-swap] p { opacity: 0 }
+.writing-now h3, .writing-now p { transition: opacity 260ms linear }
+.writing-now h3 { margin-top: 1.5rem; max-width: 15em }
+.writing-now p { margin-top: 1rem; max-width: 36rem; font-size: clamp(1.125rem, 1.4vw, 1.25rem); line-height: 1.5 }
+.writing-list { grid-column: 9 / -1 }
+.writing-list a { display: grid; gap: .375rem; padding: 1.125rem 0 1.0625rem }
+.writing-list .t-item { font-size: 1.3125rem; line-height: 1.25 }
+.writing-list a:hover .t-item, .writing-list a[data-current] .t-item { color: var(--red) }
+
+/* ── Lab: four line engravings ───────────────────────────────────────────── */
+.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3rem clamp(1.5rem, 3.4vw, 3rem) }
+.figures a { display: block }
+.line-art { width: 100% }
+:global(.dark) .line-art { filter: invert(1) hue-rotate(180deg) }
+.figures h3 { margin-top: 1.5rem }
+.figures .t-label { margin-top: .25rem }
+.figures .law { display: block; margin-top: .75rem; font-size: 1rem; line-height: 1.6 }
+
+/* ── Horizon ─────────────────────────────────────────────────────────────── */
+.horizon { position: relative; overflow: clip }
+.horizon-sky { position: relative; display: flex; align-items: start; justify-content: space-between; gap: 2rem }
+.horizon-sky .t-deck { max-width: 22ch; padding-top: .55rem }
+.horizon-sky a:hover { color: var(--red) }
+/* the polygon removes the top 45 %; the title stands in the freed sky, a little behind the ridge */
+.horizon-land { width: 100%; margin-top: -36.4%; margin-bottom: -7%; position: relative; pointer-events: none }
+.horizon-cap { position: relative; background: var(--bg); width: 100%; max-width: none; padding: .875rem max(var(--margin), (100% - var(--measure)) / 2) 0 }
+
+/* ── Closing index ───────────────────────────────────────────────────────── */
+.index { align-items: end }
+.index-grid { grid-column: 1 / span 6 }
+.index-list { grid-column: 8 / -1 }
+.index-list .t-section { margin-bottom: 2rem }
+.index-list a { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; align-items: baseline; padding: 1.125rem 0 }
+.index-list .t-body { line-height: 1.45 }
+.shuffle { margin-top: .5rem; background: none; border: 0; padding: 0; cursor: pointer; color: var(--muted) }
+.words { width: 100%; height: auto; overflow: visible; margin-left: -6.6% }
+.words a { color: var(--ink) }
+.words path { fill: none; stroke: currentColor; stroke-width: 1 }
+.words circle { fill: var(--bg) }
+.words text { fill: currentColor; font: 400 82px/1 var(--serif); letter-spacing: 0; text-anchor: middle; dominant-baseline: central }
+.words .glyph { font: 600 24px/1 var(--label) }
+.words .gap { color: var(--muted) }
+.words .gap circle { stroke: var(--border) }
+.words .gap path { stroke-width: 1.5; stroke-linecap: round }
+.words a:hover, .words a:focus-visible { color: var(--red) }
+.words a:hover path { stroke-width: 2.5 }
+.words a:focus-visible { outline: 0 }
+.words a:focus-visible path { stroke-width: 2.5 }
+
+/* ── Tablet ──────────────────────────────────────────────────────────────── */
+@media (max-width: 1199px) {
+  .writing-list { grid-column: 8 / -1 }
+  .writing-now { grid-column: 1 / span 6 }
+  .writing-now h3 { font-size: clamp(1.9rem, 3vw, 2.25rem) }
+  .field-cap-b { grid-column: 8 / -1 }
+}
+@media (max-width: 899px) {
+  .open { min-height: 0 }
+  .open-intro { grid-column: 1 / span 9; max-width: none }
+  .open-note, .field-link, .field-pen, .field > canvas, .field > img:not(.field-phone), .only-wide { display: none !important }
+  .only-phone { display: inline }
+  .field { aspect-ratio: auto; margin-top: 2rem }
+  .field > .field-phone { position: static; display: block; height: auto }
+  .field > .for-dark, :global(.dark) .field > .for-light { display: none }
+  :global(.dark) .field > .field-phone.for-dark { display: block }
+  .field-cap { padding-top: 1rem }
+  .field-cap-a { grid-column: 1 / -1 }
+  .prints > li, .prints > li:nth-child(1) { grid-column: span 6 }
+  .prints > li:nth-child(1) { grid-column: 1 / -1 }
+  .prints > li:nth-child(2) { grid-column: span 6 }
+  .writing-now, .writing-list { grid-column: 1 / -1 }
+  .writing-now h3 { max-width: none }
+  .writing-list { margin-top: 2.5rem }
+  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .index-grid, .index-list { grid-column: 1 / -1 }
+  .index { row-gap: 3rem }
+}
+
+/* ── Phones ──────────────────────────────────────────────────────────────── */
+@media (max-width: 699px) {
+  .t-name { font-size: 28.6cqw; white-space: normal }
+  .t-name span { display: block }
+  .open-top { padding-top: .5rem }
+  .open-intro { grid-column: 1 / -1; margin-top: 1.75rem }
+  .prints > li:nth-child(n) { margin-top: 0 }
+  .prints > li:nth-child(n + 2) { margin-top: 3.5rem }
+  .prints > li, .prints > li:nth-child(1), .prints > li:nth-child(2) { grid-column: 1 / -1 }
+  .prints .t-body { max-width: none }
+  .figures { gap: 2.5rem 1.25rem }
+  .figures .law { font-size: .875rem; white-space: normal }
+  .figures h3 { margin-top: 1rem; font-size: 1.25rem }
+  .horizon-sky { display: block }
+  .horizon-sky .t-page { font-size: 27vw }
+  .horizon-sky .t-deck { margin-top: 1rem; max-width: none; padding: 0 }
+  .horizon-land { width: 150%; max-width: none; margin-left: -28%; margin-top: -43%; margin-bottom: 0 }
+  .index-list a { grid-template-columns: 1fr; gap: .25rem }
+  .words { margin-left: -5%; width: 110% }
+  .words text { font-size: 88px }
+}
+@media (max-width: 359px) { .words .glyph { font-size: 27px } }

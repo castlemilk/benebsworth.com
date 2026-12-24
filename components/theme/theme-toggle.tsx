@@ -30,7 +30,7 @@ function useReducedMotion(): boolean {
  * the thumb snaps to the real theme position on load without an animated jump,
  * then glides for every user toggle after that.
  */
-export function ThemeToggle({ className = '', variant = 'default' }: { className?: string; variant?: 'default' | 'editorial' }) {
+export function ThemeToggle({ className = '', variant = 'default' }: { className?: string; variant?: 'default' | 'editorial' | 'ink' }) {
   const { resolvedTheme, setTheme } = useTheme()
   const reduced = useReducedMotion()
   const [mounted, setMounted] = useState(false)
@@ -50,6 +50,16 @@ export function ThemeToggle({ className = '', variant = 'default' }: { className
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
       className={`inline-flex size-11 shrink-0 items-center justify-center cursor-pointer rounded-full text-fg hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-4 ${className}`}>
       {isDark ? <Moon aria-hidden className="size-5" /> : <Sun aria-hidden className="size-5" />}
+    </button>
+  )
+
+  // Half a disc of ink: the filled side changes with the theme.
+  if (variant === 'ink') return (
+    <button type="button" role="switch" aria-checked={isDark} aria-label="Toggle dark mode"
+      title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      onClick={() => setTheme(isDark ? 'light' : 'dark')}
+      className={`inline-flex size-11 shrink-0 cursor-pointer items-center justify-center ${className}`}>
+      <span aria-hidden className="size-[17px] rounded-full border-[1.5px] border-current bg-[linear-gradient(90deg,currentColor_50%,transparent_50%)] dark:-scale-x-100" />
     </button>
   )
 

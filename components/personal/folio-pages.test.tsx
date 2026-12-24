@@ -12,7 +12,7 @@ import { USES } from '@/content/uses'
 import { NOW, NOW_UPDATED, NOW_UPDATED_ISO } from '@/content/now'
 import { about } from '@/content/about'
 import { hikeImagery } from '@/content/hiking-imagery'
-import { hikeReelFor } from '@/content/hiking-reels'
+import { engravingOf } from '@/content/hiking-places'
 import { completedHikes, plannedHikes } from '@/content/hiking'
 import { getAllProjects } from '@/lib/content'
 import { subjects } from '@/components/projects/subjects'
@@ -64,8 +64,11 @@ describe('personal folio page preservation', () => {
     expect(doc.querySelectorAll('h1')).toHaveLength(1)
     expect(doc.querySelector('[data-site-nav]')).not.toBeNull()
     expect(doc.querySelector('footer')).not.toBeNull()
-    expect(text(doc.querySelector('nav[aria-label="Breadcrumb"]'))).toContain(name)
-    expect(link(doc, '/')).toBeDefined()
+    // Hiking is a two-inks page: its navigation marks the section, so it has no breadcrumb trail.
+    if (name !== 'Hiking') {
+      expect(text(doc.querySelector('nav[aria-label="Breadcrumb"]'))).toContain(name)
+      expect(link(doc, '/')).toBeDefined()
+    }
     expect(metadata.title).toBe(name)
     expect(metadata.alternates?.canonical).toBe(route)
     expect(metadata.openGraph).toMatchObject({ url: route, siteName: 'Ben Ebsworth', locale: 'en_AU' })
@@ -151,26 +154,27 @@ describe('personal folio page preservation', () => {
     expect(text(doc.querySelector('#lab'))).toContain('oscillators, attractors, filters, modulation, signal integrity')
   })
 
-  it('preserves every hike, status, stat, lead image, destination and editorial card content', () => {
+  it('preserves every hike, status, stat, photograph, destination and summary', () => {
     const doc = render(HikingPage)
-    expect(doc.querySelector('main')?.getAttribute('data-hiking-page')).toBe('index')
     expect(doc.querySelector('.hand-underline, .annotated-block, .handwritten-note, [data-annotation-anchor]')).toBeNull()
     expect(text(doc.querySelector('h1'))).toBe('Hiking')
-    expect(doc.querySelectorAll('#completed a[href^="/hiking/"]')).toHaveLength(4)
+    expect(new Set([...doc.querySelectorAll('#completed a[href^="/hiking/"]')].map(a => a.getAttribute('href'))).size).toBe(4)
     expect(doc.querySelectorAll('#planned a[href^="/hiking/"]')).toHaveLength(6)
+    const plain = (value: string) => value.replaceAll(' · ', ', ')
     for (const hike of [...completedHikes, ...plannedHikes]) {
-      const anchor = link(doc, `/hiking/${hike.slug}/`)
-      for (const value of [hike.name, hike.region, hike.country, hike.summary, `${hike.distanceKm} km`, `${hike.days} days`, `${hike.maxAltitudeM.toLocaleString('en-AU')} m`, hike.status === 'planned' ? 'Planned' : hike.year]) expect(text(anchor)).toContain(value)
-      const firstReelItem = hikeReelFor(hike.slug)?.items[0]
-      expect(anchor.querySelector('img')?.getAttribute('src')).toBe(firstReelItem?.type === 'image' ? firstReelItem.src : hikeImagery(hike).src)
-      expect(text(anchor)).toContain('Open journal')
-      const media = hikeImagery(hike)
-      const caption = hikeReelFor(hike.slug)?.items[0].caption ?? (media.kind === 'photograph' ? media.caption : '')
-      if (caption) expect(text(anchor)).toContain(caption)
+      const planned = hike.status === 'planned'
+      const entry = doc.getElementById(hike.slug)!
+      expect(entry.closest(planned ? '#planned' : '#completed')).not.toBeNull()
+      expect(entry.querySelector(`a[href^="/hiking/${hike.slug}"]`)).not.toBeNull()
+      expect(doc.querySelector(`a[href="#${hike.slug}"]`)).not.toBeNull()
+      for (const value of [plain(hike.name), plain(hike.region), plain(hike.country), hike.summary, `${hike.distanceKm} km`, `${hike.days} days`, `${hike.maxAltitudeM.toLocaleString('en-AU')} m`]) expect(text(entry)).toContain(value)
+      if (!planned) expect(text(entry)).toContain(hike.dates)
+      // A walk already done shows its photograph. A planned one shows an engraving that says it is an illustration.
+      const image = entry.querySelector('img')!
+      expect(image.getAttribute('src')).toBe(planned ? `${engravingOf(hike.slug)}.webp` : hikeImagery(hike).src)
+      expect(image.getAttribute('alt')).toBe(planned ? `Generated illustration of ${hike.name}` : hikeImagery(hike).alt)
     }
-    expect(text(link(doc, '/hiking/larapinta-trail/'))).not.toContain('frame')
-    expect(text(link(doc, '/hiking/larapinta-trail/'))).not.toContain('Photograph')
-    expect(text(link(doc, '/hiking/dolomites-alta-via-1/'))).not.toContain('Photograph')
+    expect(text(doc.querySelector('#planned'))).toContain('Generated illustrations, until I’ve walked them.')
     const items = structured(doc).find(item => item['@type'] === 'CollectionPage')?.mainEntity?.itemListElement ?? []
     expect(items).toHaveLength(10)
     expect(items.map((item: { url: string }) => item.url)).toEqual([...completedHikes, ...plannedHikes].map(hike => `${SITE_URL}/hiking/${hike.slug}/`))

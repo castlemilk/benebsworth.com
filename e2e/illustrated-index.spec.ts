@@ -1,47 +1,17 @@
 import { expect, test } from '@playwright/test'
-import { gotoSettled, waitForSettled } from './settled'
+import { gotoSettled, openGallery, waitForSettled } from './settled'
 
-test('home section links lead to the work, and search gives back focus', async ({ page }) => {
+test('home search gives back focus, and a project print leads to its project', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await gotoSettled(page, '/')
-  await expect(page.locator('[aria-label="Primary"] canvas[data-lab-preview]')).toBeAttached({ timeout: 45000 })
-  const contents = page.getByRole('navigation', { name: 'On this page' })
   const search = page.getByRole('button', { name: 'Search the site' })
   await search.click()
   await expect(page.getByRole('dialog', { name: 'Search', exact: true })).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(search).toBeFocused()
-  for (const [name, id] of [
-    ['Lab', 'from-the-lab-heading'],
-    ['Writing', 'latest-writing-heading'],
-    ['Projects', 'projects-heading'],
-  ]) {
-    await contents.getByRole('link', { name, exact: true }).click()
-    await expect(page.locator('#' + id)).toBeInViewport()
-  }
   const link = page.getByRole('region', { name: 'Selected projects' }).getByRole('link', { name: 'Schol' })
   await expect(link).toHaveAttribute('href', '/projects/schol/')
   await expect(link.locator('svg[data-project-print="schol"]')).toBeVisible()
-})
-
-test('a cold Lab link reveals previews and Back respects a subsequent scroll to the top', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 1100 })
-  await page.emulateMedia({ reducedMotion: 'no-preference' })
-  // The fixed clock also exercises a browser without navigation timing entries.
-  await page.clock.setFixedTime(new Date('2026-12-12T12:00:00Z'))
-  await gotoSettled(page, '/#from-the-lab-heading')
-  await expect(page.locator('#from-the-lab-heading')).toBeInViewport()
-  await expect(page.locator('#lab-previews canvas[data-ready=true]')).toHaveCount(6)
-
-  const home = page.getByRole('heading', { name: 'Ben Ebsworth', level: 1 })
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
-  await expect(home).toBeInViewport()
-  await gotoSettled(page, '/projects/')
-  await page.goBack()
-  await waitForSettled(page)
-  await expect(page).toHaveURL(/\/#from-the-lab-heading$/)
-  await expect(page.locator('[aria-label="Primary"] canvas[data-lab-preview]')).toBeAttached()
-  await expect(home).toBeInViewport()
 })
 
 test('Back from the project index restores the project links even after landing on Lab', async ({ page }) => {
@@ -49,7 +19,6 @@ test('Back from the project index restores the project links even after landing 
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await gotoSettled(page, '/#from-the-lab-heading')
   await expect(page.locator('#from-the-lab-heading')).toBeInViewport()
-  await expect(page.locator('[aria-label="Primary"] canvas[data-lab-preview]')).toBeAttached()
   const link = page.getByRole('link', { name: /All 12 projects/ })
   await link.scrollIntoViewIfNeeded()
   await link.click()
@@ -212,12 +181,20 @@ test('archive disclosure keeps the active topic and the query visible on mobile'
   await expect(search).toHaveValue('cluster')
 })
 
-test('mobile gallery shows its first drawings and reveals library destinations on demand', async ({ page }) => {
+test('a phone gets the still library first, then the gallery and its destinations when it reaches them', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
+  const code: string[] = []
+  page.on('response', (response) => { if (response.url().includes('/ink/studies/')) code.push(response.url()) })
   await gotoSettled(page, '/vectors/')
+  await expect(page.locator('[data-gallery="still"]')).toBeAttached()
+  await expect(page.locator('svg path[data-part="ink"]')).toBeVisible()
+  await openGallery(page)
+  // Eighteen on a phone until the reader asks for the rest, and only those near the screen are fetched.
+  const cards = page.getByRole('region', { name: 'The collection', exact: true }).getByRole('button', { name: /^Open / })
+  await expect(cards).toHaveCount(18)
+  await expect.poll(() => code.length).toBeGreaterThan(0)
+  expect(code.length).toBeLessThan(40)
   const atlas = page.locator('#atlas')
-  const art = atlas.getByRole('button', { name: 'Edit Double helix' })
-  await expect(art).toBeInViewport({ ratio: 1 })
   const more = atlas.getByRole('button', { name: 'Collections', exact: true })
   const nav = atlas.getByRole('navigation', { name: 'Library collections' })
   await expect(nav).toBeHidden()
@@ -229,4 +206,11 @@ test('mobile gallery shows its first drawings and reveals library destinations o
   await atlas.getByRole('button', { name: 'Generate variation' }).click()
   await expect(atlas.getByText(/Sheet 002/)).toBeAttached()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+})
+
+test('a press on the still library is repeated once its code arrives', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await gotoSettled(page, '/vectors/')
+  await page.locator('[data-gallery]').getByRole('button', { name: 'List', exact: true }).dispatchEvent('click')
+  await expect(page.locator('[data-view="list"]')).toBeVisible()
 })

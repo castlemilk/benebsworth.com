@@ -4,7 +4,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getPublishedPosts, getPost, isPublished } from '@/lib/content'
 import { hikeForGuide, getHike } from '@/content/hiking'
-import { topicFor } from '@/lib/topics'
+import { hasPlate } from '@/lib/ink/plates'
+import { topicFor, topicKeyFor } from '@/lib/topics'
 import { seoDescription } from '@/lib/seo'
 import { MdxContent } from '@/components/mdx/mdx-content'
 import { ArticleMasthead } from '@/components/blog/article-masthead'
@@ -160,7 +161,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             accent rule fill the screen. Only the long-form prose below is capped
             to a comfortable reading measure (~44rem ≈ 74ch). ── */}
         <ArticleMasthead title={p.title} description={p.description} date={p.date}
-          readingTime={readingTime} tags={p.tags} topic={topic}/>
+          readingTime={readingTime} tags={p.tags} topic={topicKeyFor(p)}
+          plate={p.heroImage && !p.body.includes(p.heroImage) ? { slug: p.slug, image: p.heroImage, printed: hasPlate(p) } : undefined} />
 
         <div className="folio-article-grid mt-6">
         <div className="folio-article-body min-w-0">

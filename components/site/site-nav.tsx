@@ -20,8 +20,12 @@ const navLinks = [
   { href: '/about/', prefix: '/about', label: 'About' },
 ]
 
-/** Editorial navigation with measured sticky clearance and an accessible disclosure. */
-export function SiteNav() {
+/**
+ * Editorial navigation with measured sticky clearance and an accessible disclosure.
+ * `open` is the two-inks form: wide, no rule and not sticky, so the page's drawing has the
+ * screen to itself. `home` also leaves out the name, because there the name is the page.
+ */
+export function SiteNav({ open: inPage = false, home = false }: { open?: boolean; home?: boolean } = {}) {
   const pathname = usePathname()
   const [openPath, setOpenPath] = useState<string | null>(null)
   const [previousPath, setPreviousPath] = useState(pathname)
@@ -40,7 +44,8 @@ export function SiteNav() {
     const root = document.documentElement
     const measure = () => {
       const { width, height } = header.getBoundingClientRect()
-      root.style.setProperty('--site-nav-height', `${height}px`)
+      // Only a sticky header covers what an anchor scrolls to.
+      root.style.setProperty('--site-nav-height', inPage ? '0px' : `${height}px`)
       root.style.setProperty('--site-nav-width', `${width}px`)
     }
     measure()
@@ -53,7 +58,7 @@ export function SiteNav() {
       root.style.setProperty('--site-nav-height', '0px')
       root.style.removeProperty('--site-nav-width')
     }
-  }, [])
+  }, [inPage])
 
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 1024px)')
@@ -83,24 +88,31 @@ export function SiteNav() {
       menuButtonRef.current?.focus()
     }
     document.addEventListener('keydown', onEscape)
-    return () => document.removeEventListener('keydown', onEscape)
-  }, [open])
+    // The two-inks menu is a full sheet; the page behind it stays put.
+    if (inPage) document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onEscape)
+      if (inPage) document.body.style.overflow = ''
+    }
+  }, [open, inPage])
 
   return (
     <header
       ref={headerRef}
       data-site-nav=""
-      className={styles.header}
+      data-open={inPage || undefined}
+      data-home={home || undefined}
+      className={clsx(styles.header, inPage && styles.open)}
     >
       <div className={styles.headerInner}>
-        <Link
+        {!home && <Link
           href="/"
           prefetch={false}
           className={styles.brand}
           onClick={closeMenu}
         >
           Ben Ebsworth
-        </Link>
+        </Link>}
         <div className={styles.actions}>
           <nav aria-label="Primary" data-desktop-nav="" className={styles.desktopNav}>
             {navLinks.map(({ href, label, prefix }) => {
@@ -113,14 +125,14 @@ export function SiteNav() {
                   aria-current={isActive ? (pathname === href || pathname === prefix ? 'page' : 'location') : undefined}
                   className={clsx(styles.navLink, isActive && styles.active)}
                 >
-                  {prefix === '/knowledge' && <Waypoints size={14} aria-hidden />}
+                  {!inPage && prefix === '/knowledge' && <Waypoints size={14} aria-hidden />}
                   {label}
                 </Link>
               )
             })}
           </nav>
           <SiteSearch />
-          <ThemeToggle variant="editorial" />
+          <ThemeToggle variant={inPage ? 'ink' : 'editorial'} />
           <button
             ref={menuButtonRef}
             type="button"
@@ -130,7 +142,7 @@ export function SiteNav() {
             aria-controls="mobile-nav"
             className={styles.menuButton}
           >
-            {open ? <X className="h-4 w-4" aria-hidden /> : <Menu className="h-4 w-4" aria-hidden />}
+            {inPage ? (open ? 'Close' : 'Menu') : open ? <X className="h-4 w-4" aria-hidden /> : <Menu className="h-4 w-4" aria-hidden />}
           </button>
         </div>
       </div>
@@ -154,7 +166,7 @@ export function SiteNav() {
                     onClick={closeMenu}
                     className={clsx(styles.mobileLink, isActive && styles.active)}
                   >
-                    {prefix === '/knowledge' && <Waypoints size={14} aria-hidden />}
+                    {!inPage && prefix === '/knowledge' && <Waypoints size={14} aria-hidden />}
                   {label}
                   </Link>
                 </li>

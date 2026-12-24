@@ -9,11 +9,7 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px 14px;
-  padding: 10px 14px;
-  border: 1px solid var(--edge, var(--gamma-border));
-  border-radius: 12px;
-  background: var(--gamma-surface);
+  gap: 10px 24px;
 }
 
 .searchBox {
@@ -24,7 +20,7 @@
   min-height: 36px;
   padding: 0 12px;
   border: 1px solid var(--edge, var(--gamma-border));
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--paper);
   color: var(--faint, var(--muted));
 }
@@ -58,30 +54,22 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 34px;
-  padding: 0 11px;
-  border: 1px solid var(--edge, var(--gamma-border));
-  border-radius: 8px;
-  background: var(--paper);
-  color: var(--ink);
-  font: 600 0.78rem/1.2 var(--gamma-font-ui);
+  min-height: 40px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 600 .9375rem/1.2 var(--label);
   cursor: pointer;
-  transition: border-color 130ms ease, background-color 130ms ease, color 130ms ease;
 }
 
 .pillToggle[aria-pressed='true'] {
-  background: var(--gamma-accent-soft);
-  border-color: color-mix(in srgb, var(--bright, var(--red)) 45%, var(--edge, var(--gamma-border)));
-  color: var(--bright, var(--red));
+  color: var(--red);
 }
 
 .zoomGroup {
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--edge, var(--gamma-border));
-  border-radius: 8px;
-  background: var(--paper);
-  overflow: hidden;
 }
 
 .zoomGroup button {
@@ -103,7 +91,7 @@
 .zoomReadout {
   min-width: 44px;
   text-align: center;
-  font: 600 0.74rem/1 var(--gamma-font-code);
+  font: 600 .8125rem/1 var(--gamma-font-code);
   font-variant-numeric: tabular-nums;
   color: var(--faint, var(--muted));
 }
@@ -111,22 +99,20 @@
 .categoryPills {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 0 1.25rem;
 }
 
 .catPill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 30px;
-  padding: 0 10px;
-  border: 1px solid var(--edge, var(--gamma-border));
-  border-radius: 999px;
-  background: var(--gamma-surface);
-  color: var(--ink);
-  font: 500 0.76rem/1.2 var(--gamma-font-ui);
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 600 .9375rem/1.2 var(--label);
   cursor: pointer;
-  transition: border-color 130ms ease, background-color 130ms ease;
 }
 
 .catPill i {
@@ -137,13 +123,12 @@
 }
 
 .catPill span {
-  font: 600 0.7rem/1 var(--gamma-font-code);
+  font: 600 .8125rem/1 var(--gamma-font-code);
   color: var(--faint, var(--muted));
 }
 
 .catPill[aria-pressed='true'] {
-  border-color: var(--bright, var(--red));
-  background: var(--gamma-accent-soft);
+  color: var(--red);
 }
 
 .stageGrid {
@@ -157,15 +142,11 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--edge, var(--gamma-border));
-  border-radius: 14px;
-  background:
-    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--bright, var(--red)) 5%, transparent), transparent 64%),
-    var(--paper);
   overflow: hidden;
   cursor: grab;
   user-select: none;
   min-height: 540px;
+  border-top: 1px solid var(--border);
 }
 
 .canvasShell:active {
@@ -188,8 +169,8 @@
 }
 
 .clusterLabel {
-  font: 700 9.5px/1 var(--gamma-font-code);
-  letter-spacing: 0.14em;
+  font: 700 13px/1 var(--gamma-font-code);
+  letter-spacing: 0.01em;
   pointer-events: none;
 }
 
@@ -219,11 +200,10 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 8px 14px;
-  border-top: 1px solid var(--edge, var(--gamma-border));
-  background: var(--gamma-surface);
-  font: 500 0.75rem/1.3 var(--gamma-font-code);
-  color: var(--faint, var(--muted));
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  font: 600 .8125rem/1.3 var(--label);
+  color: var(--muted);
 }
 
 .canvasFooter span {
@@ -236,21 +216,13 @@
 .inspector {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px;
-  border: 1px solid var(--edge, var(--gamma-border));
-  border-radius: 14px;
-  background: var(--gamma-surface);
+  gap: 14px;
 }
 
 .inspectorPlate {
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 3;
-  padding: 8px;
-  border: 1px solid var(--edge, var(--gamma-border));
-  border-radius: 10px;
-  background: var(--paper);
 }
 
 .inspectorPlate img {
@@ -267,29 +239,26 @@
 
 .inspectorHead h3 {
   margin: 0;
-  font: 500 1.25rem/1.15 var(--font-editorial-display), Georgia, serif;
+  font: 400 1.625rem/1.15 var(--serif);
+  letter-spacing: -.014em;
   color: var(--ink);
 }
 
 .inspectorDesc {
   margin: 0;
-  font: 400 0.82rem/1.48 var(--gamma-font-ui);
-  color: var(--faint, var(--muted));
+  font: 400 1.0625rem/1.5 var(--text);
+  color: var(--fg);
 }
 
 .inspectorTags {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 4px 12px;
 }
 
 .inspectorTag {
-  padding: 2px 7px;
-  border-radius: 999px;
-  border: 1px solid var(--edge, var(--gamma-border));
-  background: var(--paper);
-  font: 500 0.7rem/1.3 var(--gamma-font-code);
-  color: var(--faint, var(--muted));
+  font: 600 .8125rem/1.3 var(--label);
+  color: var(--muted);
 }
 
 .inspectorActions {
@@ -305,10 +274,8 @@
 
 .neighborSection h4 {
   margin: 0 0 8px;
-  font: 600 0.72rem/1.2 var(--font-label);
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: var(--faint, var(--muted));
+  font: 600 .9375rem/1.2 var(--label);
+  color: var(--muted);
 }
 
 .neighborSection ul {
@@ -325,27 +292,23 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 8px;
-  border: 1px solid transparent;
-  border-radius: 7px;
-  background: transparent;
+  padding: 6px 0;
+  border: 0;
+  background: none;
   color: var(--ink);
-  font: 500 0.8rem/1.25 var(--gamma-font-ui);
+  font: 600 .9375rem/1.25 var(--label);
   text-align: left;
   cursor: pointer;
-  transition: background-color 120ms ease, border-color 120ms ease;
 }
 
 .neighborSection button:hover {
-  background: var(--paper);
-  border-color: var(--edge, var(--gamma-border));
-  color: var(--bright, var(--red));
+  color: var(--red);
 }
 
 .neighborSection small {
   flex: none;
-  font: 500 0.7rem/1 var(--gamma-font-code);
-  color: var(--faint, var(--muted));
+  font: 600 .8125rem/1 var(--label);
+  color: var(--muted);
 }
 
 @media (max-width: 960px) {

@@ -24,7 +24,8 @@ export async function loadPreview(entry: LabEntry): Promise<Preview> {
   }
 
   const group = groups[entry.category]
-  const preview = group && (await group()).previews[entry.slug]
+  const preview = (group && (await group()).previews[entry.slug])
+    ?? (await import('./canvas-studies')).previews[entry.slug]
   if (!preview) throw new Error(`No homepage preview for ${entry.slug}`)
   return preview
 }

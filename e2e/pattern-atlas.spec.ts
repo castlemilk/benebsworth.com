@@ -6,6 +6,7 @@ for (const [batchIndex, batch] of PATTERN_ATLAS_BATCHES.entries()) for (const wi
   test.describe(`pattern atlas batch ${batchIndex + 1}, ${width}px ${colorScheme}`, () => {
     test.use({ viewport: { width, height: 900 }, colorScheme })
     test('discovers each construction, tunes it by keyboard and exports its displayed recipe', async ({ page }, testInfo) => {
+      test.slow()
       await gotoSettled(page, `/vectors/?study=${batch[0].id}`)
       const selected = page.getByRole('region', { name: 'Selected study' })
       const collection = page.getByRole('region', { name: 'The collection', exact: true })

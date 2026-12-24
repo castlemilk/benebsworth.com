@@ -1,7 +1,6 @@
 'use client'
 
 import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, useTransition } from 'react'
-import { LayoutGrid, List, Network, Search, Sparkles, Tag, X } from 'lucide-react'
 import { STUDIES, STUDY_REGISTRY, parametersFor, type Study } from '@/lib/generative-svg/model'
 import { DEFAULT_APPEARANCE, appearanceFor, renderStudySvg, type Appearance } from '@/lib/generative-svg/render'
 import { useVectorCopy } from '@/components/vectors/use-vector-copy'
@@ -695,248 +694,246 @@ export function GenerativeGallery() {
         </p>
       </header>
 
-      {/* Top Central Search, Filter & View Switcher Command Bar */}
-      <div className={styles.commandDock} role="search" aria-label="Search and filter vectors">
-        <div className={styles.centralSearchRow}>
-          <div className={styles.centralSearchShell}>
-            <Search size={17} className={styles.centralSearchIcon} aria-hidden />
-            <label htmlFor="vector-central-search" className={styles.srOnly}>
-              Find a study
-            </label>
-            <input
-              id="vector-central-search"
-              ref={searchRef}
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={`Search all ${STUDIES.length} vectors — e.g. black hole, skull, fractal, BST…`}
-              className={styles.centralSearchInput}
-            />
-            {query && (
+      <section id="svg-studies" className={styles.collection} aria-labelledby="collection-title">
+        <div className={styles.collectionHeader}>
+          <h2 id="collection-title" className={styles.srOnly}>
+            The collection
+          </h2>
+        </div>
+
+        {/* Top Central Search, Filter & View Switcher Command Bar */}
+        <div className={styles.commandDock} role="search" aria-label="Search and filter vectors">
+          <div className={styles.centralSearchRow}>
+            <div className={styles.centralSearchShell}>
+              <span className={styles.centralSearchIcon} aria-hidden>
+                ⌕
+              </span>
+              <label htmlFor="vector-central-search" className={styles.srOnly}>
+                Find a study
+              </label>
+              <input
+                id="vector-central-search"
+                ref={searchRef}
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={`Search all ${STUDIES.length} vectors — e.g. black hole, skull, fractal, BST…`}
+                className={styles.centralSearchInput}
+              />
+              {query && (
+                <button
+                  type="button"
+                  className={styles.searchClearIcon}
+                  aria-label="Clear search query"
+                  onClick={() => {
+                    setQuery('')
+                    searchRef.current?.focus()
+                  }}
+                >
+                  <span aria-hidden>×</span>
+                </button>
+              )}
+              <span className={styles.searchShortcut} aria-hidden>
+                /
+              </span>
+              <p role="status" aria-live="polite" className={styles.filterCount}>
+                {filtered.length} {filtered.length === 1 ? 'study' : 'studies'}
+              </p>
+            </div>
+          </div>
+
+          <div className={styles.searchExamples}>
+            <span>Try a discovery</span>
+            {EXAMPLE_SEARCHES.map((term) => (
               <button
+                key={term}
                 type="button"
-                className={styles.searchClearIcon}
-                aria-label="Clear search query"
                 onClick={() => {
-                  setQuery('')
-                  searchRef.current?.focus()
+                  setQuery(term)
+                  setCategory('All studies')
+                  setTag('')
                 }}
               >
-                <X size={14} aria-hidden />
+                {term}
               </button>
-            )}
-            <span className={styles.searchShortcut} aria-hidden>
-              /
-            </span>
-            <p role="status" aria-live="polite" className={styles.filterCount}>
-              {filtered.length} {filtered.length === 1 ? 'study' : 'studies'}
-            </p>
-          </div>
-        </div>
-
-        <div className={styles.searchExamples}>
-          <span>Try a discovery</span>
-          {EXAMPLE_SEARCHES.map((term) => (
-            <button
-              key={term}
-              type="button"
-              onClick={() => {
-                setQuery(term)
-                setCategory('All studies')
-                setTag('')
-              }}
-            >
-              {term}
-            </button>
-          ))}
-        </div>
-
-        <div className={styles.commandControlsRow}>
-          <div className={styles.viewSwitcher} role="group" aria-label="Collection view mode">
-            <button
-              type="button"
-              aria-pressed={viewMode === 'gallery'}
-              onClick={() => startTransition(() => setViewMode('gallery'))}
-            >
-              <LayoutGrid size={14} aria-hidden />
-              Gallery
-            </button>
-            <button
-              type="button"
-              aria-pressed={viewMode === 'list'}
-              onClick={() => startTransition(() => setViewMode('list'))}
-            >
-              <List size={14} aria-hidden />
-              List
-            </button>
-            <button
-              type="button"
-              aria-pressed={viewMode === 'graph'}
-              onClick={() => startTransition(() => setViewMode('graph'))}
-            >
-              <Network size={14} aria-hidden />
-              Graph
-            </button>
+            ))}
           </div>
 
-          <div className={styles.selectCluster}>
-            <GammaSelect
-              label="Subject"
-              layout="inline"
-              size="sm"
-              className={styles.inlineSelect}
-              value={category}
-              options={SUBJECT_OPTIONS}
-              onChange={(e) => setCategory(e.target.value)}
-            />
-            <GammaSelect
-              label="Tag"
-              layout="inline"
-              size="sm"
-              className={styles.inlineSelect}
-              value={tag}
-              options={TAG_OPTIONS}
-              onChange={(e) => setTag(e.target.value)}
-            />
-            <GammaButton
+          <div className={styles.quickFilterPills} role="group" aria-label="Quick topic filters">
+            <button
               type="button"
-              variant="secondary"
-              size="sm"
-              className={styles.clearBtn}
-              disabled={!hasFilters}
+              className={styles.quickPill}
+              aria-pressed={!hasFilters}
               onClick={clear}
             >
-              Clear filters
-            </GammaButton>
+              All <span>{STUDIES.length}</span>
+            </button>
+            {SPOTLIGHT_TAGS.map((item) => (
+              <button
+                key={item.tag}
+                type="button"
+                className={styles.quickPill}
+                data-spotlight="true"
+                aria-pressed={tag === item.tag}
+                onClick={() => setTag((cur) => (cur === item.tag ? '' : item.tag))}
+              >
+                {item.label}
+              </button>
+            ))}
+            <span className={styles.pillDivider} aria-hidden />
+            {STUDY_CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                className={styles.quickPill}
+                aria-pressed={category === cat}
+                onClick={() => setCategory((cur) => (cur === cat ? 'All studies' : cat))}
+              >
+                {cat}
+              </button>
+            ))}
           </div>
 
-          {viewMode === 'gallery' && (
-            <div className={styles.displayCluster}>
-              <div className={styles.densityGroup} role="group" aria-label="Grid density">
-                {(
-                  [
-                    ['cozy', 'Cozy'],
-                    ['compact', 'Compact'],
-                    ['dense', 'Dense'],
-                    ['ultra', 'Ultra'],
-                  ] as const
-                ).map(([value, label]) => (
-                  <button
-                    key={value}
-                    type="button"
-                    aria-pressed={density === value}
-                    onClick={() => startTransition(() => setDensity(value))}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
+          <div className={styles.commandControlsRow}>
+            <div className={styles.viewSwitcher} role="group" aria-label="Collection view mode">
               <button
                 type="button"
-                className={styles.namesToggle}
-                aria-pressed={!showNames}
-                onClick={() => startTransition(() => setShowNames((v) => !v))}
+                data-view-tab="gallery"
+                aria-pressed={viewMode === 'gallery'}
+                onClick={() => startTransition(() => setViewMode('gallery'))}
               >
-                <Tag size={13} aria-hidden />
-                {showNames ? 'Hide names' : 'Show names'}
+                Gallery
+              </button>
+              <button
+                type="button"
+                data-view-tab="list"
+                aria-pressed={viewMode === 'list'}
+                onClick={() => startTransition(() => setViewMode('list'))}
+              >
+                List
+              </button>
+              <button
+                type="button"
+                data-view-tab="graph"
+                aria-pressed={viewMode === 'graph'}
+                onClick={() => startTransition(() => setViewMode('graph'))}
+              >
+                Graph
               </button>
             </div>
-          )}
-        </div>
 
-        <div className={styles.quickFilterPills} role="group" aria-label="Quick topic filters">
-          <button
-            type="button"
-            className={styles.quickPill}
-            aria-pressed={!hasFilters}
-            onClick={clear}
-          >
-            All <span>{STUDIES.length}</span>
-          </button>
-          {SPOTLIGHT_TAGS.map((item) => (
-            <button
-              key={item.tag}
-              type="button"
-              className={styles.quickPill}
-              data-spotlight="true"
-              aria-pressed={tag === item.tag}
-              onClick={() => setTag((cur) => (cur === item.tag ? '' : item.tag))}
-            >
-              <Sparkles size={11} aria-hidden />
-              {item.label}
-            </button>
-          ))}
-          <span className={styles.pillDivider} aria-hidden />
-          {STUDY_CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              className={styles.quickPill}
-              aria-pressed={category === cat}
-              onClick={() => setCategory((cur) => (cur === cat ? 'All studies' : cat))}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-      </div>
+            {viewMode === 'gallery' && (
+              <div className={styles.displayCluster}>
+                <div className={styles.densityGroup} role="group" aria-label="Grid density">
+                  {(
+                    [
+                      ['cozy', 'Cozy'],
+                      ['compact', 'Compact'],
+                      ['dense', 'Dense'],
+                      ['ultra', 'Ultra'],
+                    ] as const
+                  ).map(([value, label]) => (
+                    <button
+                      key={value}
+                      type="button"
+                      aria-pressed={density === value}
+                      onClick={() => startTransition(() => setDensity(value))}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  className={styles.namesToggle}
+                  aria-pressed={!showNames}
+                  onClick={() => startTransition(() => setShowNames((v) => !v))}
+                >
+                  {showNames ? 'Hide names' : 'Show names'}
+                </button>
+              </div>
+            )}
 
-      {linkWarning && (
-        <p role="status" className={styles.linkWarning}>
-          {linkWarning}
-        </p>
-      )}
-
-      {/* Primary Stage: Dense Masonry Gallery | List Index | Full 220-Item Knowledge Graph */}
-      {viewMode === 'graph' ? (
-        <section id="vector-graph-stage" className={styles.graphStage} aria-label="Vector knowledge graph">
-          <FullKnowledgeGraph
-            edit={editFromAtlas}
-            compose={openStudy}
-            ink={graphInk}
-            theme={resolvedTheme}
-            activeStudy={graphFocus}
-            onSelectStudy={setGraphFocus}
-            externalQuery={query}
-            externalCategory={category === 'All studies' ? 'All' : (category as Study['category'])}
-            externalTag={tag || undefined}
-            hideInternalSearch
-          />
-        </section>
-      ) : (
-        <section id="svg-studies" className={styles.collection} aria-labelledby="collection-title">
-          <div className={styles.collectionHeader}>
-            <h2 id="collection-title" className={styles.srOnly}>
-              The collection
-            </h2>
-          </div>
-          {filtered.length === 0 ? (
-            <div className={styles.empty}>
-              <h3>No matching studies</h3>
-              <p>Try a different term or clear the filters to see the collection.</p>
-              <GammaButton type="button" variant="primary" size="md" onClick={clear}>
-                Show all studies
+            <div className={styles.selectCluster}>
+              <GammaSelect
+                label="Subject"
+                layout="inline"
+                size="sm"
+                className={styles.inlineSelect}
+                value={category}
+                options={SUBJECT_OPTIONS}
+                onChange={(e) => setCategory(e.target.value)}
+              />
+              <GammaSelect
+                label="Tag"
+                layout="inline"
+                size="sm"
+                className={styles.inlineSelect}
+                value={tag}
+                options={TAG_OPTIONS}
+                onChange={(e) => setTag(e.target.value)}
+              />
+              <GammaButton
+                type="button"
+                variant="secondary"
+                size="sm"
+                className={styles.clearBtn}
+                onClick={clear}
+              >
+                Clear filters
               </GammaButton>
             </div>
-          ) : viewMode === 'list' ? (
-            <ListView
-              studies={filtered}
-              appearance={deferredAppearance}
-              selectedId={selectedId}
-              onOpen={openStudy}
+          </div>
+        </div>
+
+        {linkWarning && (
+          <p role="status" className={styles.linkWarning}>
+            {linkWarning}
+          </p>
+        )}
+
+        {/* Primary Stage: Dense Masonry Gallery | List Index | Full 1,000-Item Knowledge Graph */}
+        {viewMode === 'graph' ? (
+          <div id="vector-graph-stage" className={styles.graphStage} role="region" aria-label="Vector knowledge graph">
+            <FullKnowledgeGraph
+              edit={editFromAtlas}
+              compose={openStudy}
+              ink={graphInk}
+              theme={resolvedTheme}
+              activeStudy={graphFocus}
+              onSelectStudy={setGraphFocus}
+              externalQuery={query}
+              externalCategory={category === 'All studies' ? 'All' : (category as Study['category'])}
+              externalTag={tag || undefined}
+              hideInternalSearch
             />
-          ) : (
-            <MasonryWall
-              studies={filtered}
-              appearance={deferredAppearance}
-              density={density}
-              showNames={showNames}
-              selectedId={selectedId}
-              onOpen={openStudy}
-            />
-          )}
-        </section>
-      )}
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className={styles.empty}>
+            <h3>No matching studies</h3>
+            <p>Try a different term or clear the filters to see the collection.</p>
+            <GammaButton type="button" variant="primary" size="md" onClick={clear}>
+              Show all studies
+            </GammaButton>
+          </div>
+        ) : viewMode === 'list' ? (
+          <ListView
+            studies={filtered}
+            appearance={deferredAppearance}
+            selectedId={selectedId}
+            onOpen={openStudy}
+          />
+        ) : (
+          <MasonryWall
+            studies={filtered}
+            appearance={deferredAppearance}
+            density={density}
+            showNames={showNames}
+            selectedId={selectedId}
+            onOpen={openStudy}
+          />
+        )}
+      </section>
 
       {/* Style Lab & Selected Study Workbench */}
       <div className={styles.studioDivider}>

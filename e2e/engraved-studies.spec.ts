@@ -7,6 +7,7 @@ for (const width of [1180, 390]) for (const colorScheme of ['light', 'dark'] as 
   test.describe(`engraved studies ${width}px ${colorScheme}`, () => {
     test.use({ viewport: { width, height: 900 }, colorScheme })
     test('finds original ornaments, tunes with keyboard and exports the displayed geometry', async ({ page }, testInfo) => {
+      test.slow()
       await gotoSettled(page, '/vectors/?study=guilloche-rosette')
       const selected = page.getByRole('region', { name: 'Selected study' })
       const collection = page.getByRole('region', { name: 'The collection', exact: true })

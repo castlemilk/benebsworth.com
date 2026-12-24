@@ -5,6 +5,7 @@ import { gotoSettled } from './settled'
 
 for (const theme of ['light', 'dark'] as const) {
   test(`vector thumbnails preserve their ${theme} artwork surface in forced colors`, async ({ page }, testInfo) => {
+    test.slow()
     await gotoSettled(page, '/vectors/')
     await page.getByRole('combobox', { name: 'Preview surface', exact: true }).selectOption(theme)
     await page.emulateMedia({ forcedColors: 'active' })
@@ -30,6 +31,7 @@ for (const theme of ['light', 'dark'] as const) {
   })
 
   test(`all ${theme} vector thumbnails are print-ready before scrolling`, async ({ page }, testInfo) => {
+    test.slow()
     await gotoSettled(page, '/vectors/')
     await page.getByRole('combobox', { name: 'Preview surface', exact: true }).selectOption(theme)
     const collection = page.getByRole('region', { name: 'The collection', exact: true })

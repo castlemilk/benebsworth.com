@@ -90,6 +90,8 @@ describe('top central search, dense masonry gallery, list view and synced knowle
     expect(grid.getAttribute('data-labels')).toBe('hidden')
 
     clickButton(atlas, 'Knowledge graph')
+    expect(Array.from(atlas.querySelectorAll('button')).some((b) => /Back one step/.test(b.textContent ?? ''))).toBe(true)
+    clickButton(atlas, `All ${STUDIES.length} items`)
     expect(atlas.querySelectorAll('[data-graph-node]')).toHaveLength(STUDIES.length)
     clickButton(atlas, 'Local focus')
     expect(Array.from(atlas.querySelectorAll('button')).some((b) => /Back one step/.test(b.textContent ?? ''))).toBe(true)

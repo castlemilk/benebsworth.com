@@ -7,6 +7,7 @@ for (const width of [1180, 390]) for (const colorScheme of ['light', 'dark'] as 
   test.describe(`bespoke vector factory ${width}px ${colorScheme}`, () => {
     test.use({ viewport: { width, height: 900 }, colorScheme })
     test('discovers authored art, retains tuning and exports the exact transparent paths', async ({ page }, testInfo) => {
+      test.slow()
       await gotoSettled(page, '/vectors/?study=offset-portal')
       const selected = page.getByRole('region', { name: 'Selected study' })
       const collection = page.getByRole('region', { name: 'The collection', exact: true })

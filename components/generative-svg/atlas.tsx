@@ -142,7 +142,7 @@ export const Atlas = memo(function Atlas({ edit, theme }: { edit: Edit; theme: A
   const [mode, setMode] = useState<'sheet' | 'graph' | 'compose' | 'spatial'>('sheet')
   const [atlasDensity, setAtlasDensity] = useState<'4' | '6' | '8'>('6')
   const [showTileLabels, setShowTileLabels] = useState(true)
-  const [graphScope, setGraphScope] = useState<'all' | 'local'>('all')
+  const [graphScope, setGraphScope] = useState<'all' | 'local'>('local')
   useEffect(() => {
     function follow() {
       if (location.hash === '#atlas-graph') {

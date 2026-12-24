@@ -283,6 +283,36 @@
   box-shadow: var(--gamma-shadow-low);
 }
 
+.viewSwitcher button[data-view-tab='gallery']::before {
+  content: '⊞';
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.viewSwitcher button[data-view-tab='list']::before {
+  content: '≡';
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.viewSwitcher button[data-view-tab='graph']::before {
+  content: '◎';
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.quickPill[data-spotlight='true']::before {
+  content: '✦';
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+.namesToggle::before {
+  content: '◈';
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
 .selectCluster {
   display: inline-flex;
   align-items: center;
@@ -1295,6 +1325,18 @@
   background:
     radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--card-accent) 18%, transparent), transparent 70%),
     color-mix(in srgb, var(--card-accent) 12%, #0e141a);
+}
+
+@media (forced-colors: active), print {
+  .thumbnail,
+  .specimen[data-featured='true'] .thumbnail {
+    background: #f4f1e8;
+  }
+
+  .thumbnail[data-surface='dark'],
+  .specimen[data-featured='true'] .thumbnail[data-surface='dark'] {
+    background: #11171b;
+  }
 }
 
 .plateChrome {

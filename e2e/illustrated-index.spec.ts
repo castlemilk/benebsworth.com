@@ -181,31 +181,33 @@ test('archive disclosure keeps the active topic and the query visible on mobile'
   await expect(search).toHaveValue('cluster')
 })
 
-test('a phone gets the still library first, then the gallery and its destinations when it reaches them', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 812 })
-  const code: string[] = []
-  page.on('response', (response) => { if (response.url().includes('/ink/studies/')) code.push(response.url()) })
-  await gotoSettled(page, '/vectors/')
-  await expect(page.locator('[data-gallery="still"]')).toBeAttached()
-  await expect(page.locator('svg path[data-part="ink"]')).toBeVisible()
-  await openGallery(page)
-  // Eighteen on a phone until the reader asks for the rest, and only those near the screen are fetched.
-  const cards = page.getByRole('region', { name: 'The collection', exact: true }).getByRole('button', { name: /^Open / })
-  await expect(cards).toHaveCount(18)
-  await expect.poll(() => code.length).toBeGreaterThan(0)
-  expect(code.length).toBeLessThan(40)
-  const atlas = page.locator('#atlas')
-  const more = atlas.getByRole('button', { name: 'Collections', exact: true })
-  const nav = atlas.getByRole('navigation', { name: 'Library collections' })
-  await expect(nav).toBeHidden()
-  await more.click()
-  await expect(nav.getByRole('link')).toHaveCount(5)
-  await expect(nav.getByRole('link', { name: /Schol/ })).toHaveAttribute('href', '/schol/')
-  await more.click()
-  await expect(nav).toBeHidden()
-  await atlas.getByRole('button', { name: 'Generate variation' }).click()
-  await expect(atlas.getByText(/Sheet 002/)).toBeAttached()
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true })
+  test('a phone gets the still library first, then the gallery and its destinations when it reaches them', async ({ page }) => {
+    const code: string[] = []
+    page.on('response', (response) => { if (response.url().includes('/ink/studies/')) code.push(response.url()) })
+    await gotoSettled(page, '/vectors/')
+    await expect(page.locator('[data-gallery="still"]')).toBeAttached()
+    await expect(page.locator('svg path[data-part="ink"]')).toBeVisible()
+    await openGallery(page)
+    // Eighteen on a phone until the reader asks for the rest, and only those near the screen are fetched.
+    const cards = page.getByRole('region', { name: 'The collection', exact: true }).getByRole('button', { name: /^Open / })
+    await expect(cards).toHaveCount(18)
+    await expect.poll(() => code.length).toBeGreaterThan(0)
+    expect(code.length).toBeLessThan(40)
+    const atlas = page.locator('#atlas')
+    const more = atlas.getByRole('button', { name: 'Collections', exact: true })
+    const nav = atlas.getByRole('navigation', { name: 'Library collections' })
+    await expect(nav).toBeHidden()
+    await more.click()
+    await expect(nav.getByRole('link')).toHaveCount(5)
+    await expect(nav.getByRole('link', { name: /Schol/ })).toHaveAttribute('href', '/schol/')
+    await more.click()
+    await expect(nav).toBeHidden()
+    await atlas.getByRole('button', { name: 'Generate variation' }).click()
+    await expect(atlas.getByText(/Sheet 002/)).toBeAttached()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  })
 })
 
 test('a press on the still library is repeated once its code arrives', async ({ page }) => {

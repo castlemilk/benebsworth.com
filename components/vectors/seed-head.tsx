@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, type ReactNode } from 'react'
-import { hasMouse, isWide, loopWhileVisible, mayAnimate, onThemeChange, whenPresent } from '@/components/ink/motion'
+import { hasMouse, loopWhileVisible, mayAnimate, onThemeChange, savesData, whenPresent } from '@/components/ink/motion'
 import { DESK, GOLDEN, LINES, PHONE, seedPaths, seedReading } from '@/lib/ink/seed-head'
 import type { SeedHead } from './seed-gl'
 import { cx } from './library-cx'
@@ -46,8 +46,8 @@ export function SeedOpening({ title, children }: { title: ReactNode; children: R
     const abort = new AbortController()
     const { signal } = abort
     const clean: (() => void)[] = []
-    const wide = isWide()
-    let spec = wide ? DESK : PHONE
+    const mouse = hasMouse()
+    const spec = mouse ? DESK : PHONE
     let head: SeedHead | null = null
     let angle = GOLDEN
     let held = false
@@ -102,7 +102,7 @@ export function SeedOpening({ title, children }: { title: ReactNode; children: R
       glide(GOLDEN, () => { held = false; started = shown })
     }, { signal })
 
-    if (wide && hasMouse()) clean.push(whenPresent(() => {
+    if (mouse && !savesData()) clean.push(whenPresent(() => {
       void import('./seed-gl').then(({ createSeedHead }) => {
         if (signal.aborted) return
         canvas.hidden = false
@@ -110,7 +110,6 @@ export function SeedOpening({ title, children }: { title: ReactNode; children: R
           delete figure.dataset.live
           canvas.hidden = true
           head = null
-          spec = DESK
         })
         if (!live) { canvas.hidden = true; return }
         const fit = () => { live.fit((figure.clientWidth * 460) / 960); live.draw(angle) }

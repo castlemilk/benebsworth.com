@@ -148,7 +148,7 @@ button.more { padding: 0; border: 0; background: none; cursor: pointer }
 /* the plotter is a photograph-like plate: no blend */
 .film-plotter > img, .film-plotter > video, :global(.dark) .film-plotter > img, :global(.dark) .film-plotter > video { mix-blend-mode: normal; filter: none; aspect-ratio: 21 / 9; object-position: 50% 55% }
 .film-plotter figcaption { width: auto }
-@media (max-width: 899px) { .film > video { display: none } .film-plotter > img { aspect-ratio: 16 / 9 } }
+@media (max-width: 899px) { .film-plotter > img, .film-plotter > video { aspect-ratio: 16 / 9 } }
 
 @media (max-width: 1023px) { .page { --gutter: 1rem } }
 @media (prefers-reduced-motion: reduce) {

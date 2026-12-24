@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { loopWhileVisible, whenPresent } from './motion'
+import { loopWhileVisible, mayAnimate, whenPresent } from './motion'
 
 let frames: FrameRequestCallback[] = []
 let now = 0
@@ -61,4 +61,14 @@ it('waits for the reader, then runs once', () => {
   vi.advanceTimersByTime(5000)
   expect(run).toHaveBeenCalledTimes(1)
   vi.useRealTimers()
+})
+
+it('moves in a window of any width on a computer, and never on a phone or with reduced motion', () => {
+  const only = (...yes: string[]) => vi.stubGlobal('matchMedia', (query: string) => ({ matches: yes.includes(query) }))
+  only('(hover: hover) and (pointer: fine)') // narrower than 900 px
+  expect(mayAnimate()).toBe(true)
+  only('(min-width: 900px)') // a large touch screen
+  expect(mayAnimate()).toBe(false)
+  only('(min-width: 900px)', '(hover: hover) and (pointer: fine)', '(prefers-reduced-motion: reduce)')
+  expect(mayAnimate()).toBe(false)
 })

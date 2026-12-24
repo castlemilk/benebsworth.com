@@ -48,13 +48,17 @@
 .closing-film { grid-column: 1 / -1; margin-top: var(--head) }
 
 @media (max-width: 899px) {
-  .seedhead > img, .seedhead > canvas, .seedhead > .note, .seedhead > .pen { display: none }
-  .seed-phone { display: block }
-  .n-desk { display: none }
-  .n-phone { display: inline }
+  .seedhead > .note, .seedhead > .pen { display: none }
+  /* a phone gets the simpler drawing; a narrow window on a computer keeps the living one */
+  @media not all and (hover: hover) and (pointer: fine) {
+    .seedhead > img, .seedhead > canvas { display: none }
+    .seed-phone { display: block }
+    .n-desk { display: none }
+    .n-phone { display: inline }
+  }
   .rule h1 { grid-area: auto / 1 / auto / -1; font-size: clamp(4rem, 21vw, 9rem) }
   .deck, .law { grid-area: auto / 1 / auto / -1; margin-top: 1.5rem }
-  .seedhead { grid-area: auto / 1 / auto / -1; aspect-ratio: auto; margin: 2rem 0 0 }
+  .seedhead { grid-area: auto / 1 / auto / -1; margin: 2rem 0 0 }
   .notes h2, .notes-text { grid-column: 1 / -1 }
   .notes-text { padding-top: 1.5rem }
 }

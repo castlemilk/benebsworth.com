@@ -22,15 +22,77 @@ test('the landing page keeps its text inside the page at every width', async ({ 
   }
 })
 
-test('a phone gets the finished field and never fetches the living one or a film', async ({ page }) => {
-  const asked = watchMotion(page)
-  await page.setViewportSize({ width: 390, height: 844 })
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
+  test('the finished field shows, and the living one and the films are never fetched', async ({ page }) => {
+    const asked = watchMotion(page)
+    await gotoSettled(page, '/')
+    await expect(page.locator('img[src^="/ink/field-phone-"]').filter({ visible: true })).toBeVisible()
+    await page.touchscreen.tap(200, 300)
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+    await page.waitForTimeout(1500)
+    expect(asked).toEqual([])
+    await expect(page.locator('[data-live]')).toHaveCount(0)
+  })
+})
+
+/** What a reader can see of a drawing: its picture, its living copy or its film. */
+const showing = (page: Page, selector: string) => page.locator(selector).first().evaluate((box) =>
+  [...box.querySelectorAll(':scope > img, :scope > canvas, :scope > video, :scope > svg')].filter((el) => {
+    const { width, height } = el.getBoundingClientRect()
+    return width > 200 && height > 100 && el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && !el.matches('[class*="pen"]')
+  }).map((el) => el.tagName.toLowerCase()))
+
+const FIELD = 'div:has(> img[src^="/ink/field-light"])'
+const SEA = 'figure:has(> img[src^="/ink/film-sea"])'
+const SEEDS = 'figure:has(> img[src^="/ink/seed-light"])'
+
+test('the field, the sea and the seed head are never empty while a window is narrowed and widened', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Requires WebGL2 in a headless browser')
+  test.slow()
+  await page.setViewportSize({ width: 1280, height: 900 })
   await gotoSettled(page, '/')
-  await expect(page.locator('img[src^="/ink/field-phone-"]').filter({ visible: true })).toBeVisible()
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
-  await page.waitForTimeout(1500)
-  expect(asked).toEqual([])
-  await expect(page.locator('[data-live]')).toHaveCount(0)
+  await page.mouse.move(600, 400)
+  await expect(page.locator(FIELD)).toHaveAttribute('data-live', '', { timeout: 30_000 })
+  for (const width of [1280, 820, 560, 1280]) {
+    await page.setViewportSize({ width, height: 900 })
+    await expect.poll(() => showing(page, FIELD), { message: `the field at ${width}px` }).toContain('canvas')
+    expect(await overflow(page), `at ${width}px`).toBeLessThanOrEqual(0)
+  }
+  await page.locator(SEA).scrollIntoViewIfNeeded()
+  await expect(page.locator(SEA)).toHaveAttribute('data-playing', '', { timeout: 30_000 })
+  for (const width of [820, 560, 1280]) {
+    await page.setViewportSize({ width, height: 900 })
+    await expect.poll(() => showing(page, SEA), { message: `the sea at ${width}px` }).toContain('video')
+  }
+  await gotoSettled(page, '/vectors/')
+  await page.mouse.move(640, 420)
+  await expect(page.locator(SEEDS)).toHaveAttribute('data-live', '', { timeout: 30_000 })
+  for (const width of [820, 560, 1280]) {
+    await page.setViewportSize({ width, height: 900 })
+    await expect.poll(() => showing(page, SEEDS), { message: `the seed head at ${width}px` }).toEqual(['canvas'])
+  }
+})
+
+test('a narrow window on a computer moves too, and a stalk can be picked there', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Requires WebGL2 in a headless browser')
+  test.slow()
+  await page.setViewportSize({ width: 700, height: 900 })
+  await gotoSettled(page, '/')
+  expect(await showing(page, FIELD)).toEqual(['img'])
+  await page.mouse.move(350, 300)
+  await expect(page.locator(FIELD)).toHaveAttribute('data-live', '', { timeout: 30_000 })
+  await expect.poll(() => showing(page, FIELD)).toContain('canvas')
+  const link = page.getByRole('link', { name: /^Browse the field/ })
+  const newest = await link.getAttribute('href')
+  await link.focus()
+  for (let i = 0; i < 90; i++) await page.keyboard.press('ArrowLeft') // more than there are in view
+  await expect(link).not.toHaveAttribute('href', newest!)
+  const name = page.locator(`${FIELD} > p[aria-live]`)
+  await expect(name).toBeVisible()
+  const { x, width } = (await name.boundingBox())!
+  expect(x).toBeGreaterThanOrEqual(0)
+  expect(x + width).toBeLessThanOrEqual(700)
 })
 
 test('reduced motion on a computer plays no film', async ({ page }) => {
@@ -41,6 +103,19 @@ test('reduced motion on a computer plays no film', async ({ page }) => {
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
   await page.waitForTimeout(1500)
   expect(asked.filter((path) => path.includes('film'))).toEqual([])
+})
+
+test('data saving on a computer fetches neither the living field nor a film', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true } }))
+  const asked = watchMotion(page)
+  await page.setViewportSize({ width: 820, height: 900 })
+  await gotoSettled(page, '/')
+  await page.mouse.move(400, 500)
+  await page.waitForTimeout(1500)
+  expect(await showing(page, FIELD)).toEqual(['img'])
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+  await page.waitForTimeout(1500)
+  expect(asked).toEqual([])
 })
 
 test('the field can be browsed from the keyboard once it is alive', async ({ page, browserName }) => {

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, type ReactNode } from 'react'
-import { hasMouse, isWide, loopWhileVisible, onThemeChange, readColour, whenPresent } from '@/components/ink/motion'
+import { hasMouse, loopWhileVisible, onThemeChange, readColour, savesData, whenPresent } from '@/components/ink/motion'
 import type { Work, Works } from '@/lib/ink/field'
 import type { LivePlant } from './live'
 import { cx } from '../landing-cx'
@@ -10,7 +10,7 @@ const KIND = { posts: 'Article', labs: 'Lab experiment', drawings: 'Drawing' }
 
 /**
  * The living drawing on the landing page. The finished field is already on the page as a
- * picture (children); from 900 px, with a mouse, a WebGL2 copy of the same field takes over
+ * picture (children); on a computer with a mouse a WebGL2 copy of the same field takes over
  * at the reader's first move and the wind rises from nothing. Without it nothing is missing.
  */
 export function Field({ newest, children }: { newest: Work; children: ReactNode }) {
@@ -20,7 +20,7 @@ export function Field({ newest, children }: { newest: Work; children: ReactNode 
   const tag = useRef<HTMLParagraphElement>(null)
 
   useEffect(() => {
-    if (!isWide() || !hasMouse()) return
+    if (!hasMouse() || savesData()) return
     let stop = () => {}
     let gone = false
     const cancel = whenPresent(() => {
@@ -70,7 +70,7 @@ async function raiseWind({ field, canvas, link, tag }: Parts, gone: () => boolea
   live.resize()
   live.draw()
   field.dataset.live = ''
-  const resize = new ResizeObserver(() => { live.resize(); live.draw() })
+  const resize = new ResizeObserver(() => { live.resize(); live.draw(); place() })
   resize.observe(canvas)
   const offTheme = onThemeChange(() => { live.retint(); live.draw() })
 
@@ -115,23 +115,32 @@ async function raiseWind({ field, canvas, link, tag }: Parts, gone: () => boolea
     tag.hidden = false
     tag.firstElementChild!.textContent = it.t
     tag.lastElementChild!.textContent = KIND[live!.rows[plant.row].key] + (it.m ? `, ${it.m} min` : '')
-    // The label stands above the canopy; a hairline runs down to the ear, which stands upright while it is held.
-    const k = field.clientWidth / 1600
-    const x = plant.x * k
+    place()
+    redrawStill()
+  }
+
+  /** The label stands above the canopy; a hairline runs down to the ear, which stands upright while it is held. */
+  function place() {
+    if (!target || tag.hidden) return
+    const plant = target
+    const { from, span } = live!.view()
+    if (plant.x < from) return choose(null) // the window has been narrowed past it
+    const k = field.clientWidth / span
+    const x = (plant.x - from) * k
     const left = Math.max(20, Math.min(field.clientWidth - tag.offsetWidth - 20, x - tag.offsetWidth / 2))
     const ear = (plant.y - plant.h - [118, 96, 80][plant.row] * plant.s) * k
     const top = 26 * k - tag.offsetHeight
     tag.style.transform = `translate(${left}px, ${top}px)`
     tag.style.setProperty('--pin', `${x - left}px`)
     tag.style.setProperty('--drop', `${Math.max(0, ear - top - tag.offsetHeight)}px`)
-    redrawStill()
   }
 
   link.addEventListener('pointermove', (event) => {
     if (event.pointerType === 'touch') return
     const box = field.getBoundingClientRect()
-    const k = 1600 / box.width
-    const x = (event.clientX - box.left) * k
+    const { from, span } = live.view()
+    const k = span / box.width
+    const x = from + (event.clientX - box.left) * k
     if (!inside) state.px = x
     handX = x
     inside = true
@@ -145,12 +154,13 @@ async function raiseWind({ field, canvas, link, tag }: Parts, gone: () => boolea
     if (!step) return
     event.preventDefault()
     const from = target ?? newest
+    const seen = (row: { plants: LivePlant[] }) => row.plants.filter((plant) => plant.x >= live.view().from)
     if (step[0]) {
-      const row = live.rows[from.row].plants
+      const row = seen(live.rows[from.row])
       choose(row[Math.max(0, Math.min(row.length - 1, row.indexOf(from) + step[0]))])
     } else {
       const row = live.rows[from.row + step[1]]
-      if (row) choose(row.plants.reduce((a, b) => (Math.abs(b.x - from.x) < Math.abs(a.x - from.x) ? b : a)))
+      if (row) choose(seen(row).reduce((a, b) => (Math.abs(b.x - from.x) < Math.abs(a.x - from.x) ? b : a)))
     }
   }, { signal })
   // If the browser takes the graphics context back, the picture underneath returns.

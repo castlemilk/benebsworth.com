@@ -26,7 +26,7 @@
 .field[data-picking] .field-pen { opacity: 0 }
 .open:has(.field[data-picking]) .open-note { opacity: 0 }
 /* the name of a stalk sits on clean paper above the canopy, pinned to its ear by a hairline */
-.field-tag { position: absolute; left: 0; top: 0; z-index: 3; width: max-content; max-width: 25rem; pointer-events: none; font: 400 1.25rem/1.25 var(--serif); letter-spacing: -.01em; color: var(--ink); text-wrap: balance }
+.field-tag { position: absolute; left: 0; top: 0; z-index: 3; width: max-content; max-width: min(25rem, 100% - 2.5rem); pointer-events: none; font: 400 1.25rem/1.25 var(--serif); letter-spacing: -.01em; color: var(--ink); text-wrap: balance }
 .field-tag span, .field-tag b { display: block; background: var(--bg); box-shadow: 0 0 0 .4rem var(--bg) }
 .field-tag b { padding-top: .15rem }
 .field-tag::before { content: ''; position: absolute; left: var(--pin, 0); top: 100%; width: 1px; height: var(--drop, 0); background: var(--red) }
@@ -135,12 +135,20 @@
 @media (max-width: 899px) {
   .open { min-height: 0 }
   .open-intro { grid-column: 1 / span 9; max-width: none }
-  .open-note, .field-link, .field-pen, .field > canvas, .field > img:not(.field-phone), .only-wide { display: none !important }
+  .open-note, .field-pen, .only-wide { display: none !important }
   .only-phone { display: inline }
-  .field { aspect-ratio: auto; margin-top: 2rem }
-  .field > .field-phone { position: static; display: block; height: auto }
-  .field > .for-dark, :global(.dark) .field > .for-light { display: none }
-  :global(.dark) .field > .field-phone.for-dark { display: block }
+  /* A narrow window on a computer looks at the right-hand end of the same field, where the newest article
+     stands, and the wind still blows. The room above is for the name of a stalk. */
+  .field { aspect-ratio: auto; height: max(44vw, 17rem); margin-top: 4.5rem }
+  .field > img { object-fit: cover; object-position: 100% 0 }
+  /* A phone gets one finished picture made for its size. */
+  @media not all and (hover: hover) and (pointer: fine) {
+    .field-link, .field > canvas, .field > img:not(.field-phone) { display: none }
+    .field { height: auto; margin-top: 2rem }
+    .field > .field-phone { position: static; display: block; height: auto; visibility: visible }
+    .field > .for-dark, :global(.dark) .field > .for-light { display: none }
+    :global(.dark) .field > .field-phone.for-dark { display: block }
+  }
   .field-cap { padding-top: 1rem }
   .field-cap-a { grid-column: 1 / -1 }
   .prints > li, .prints > li:nth-child(1) { grid-column: span 6 }

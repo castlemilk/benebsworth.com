@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Equal areas in equal times": {
+      "figure": "./eccentric-orbit-and-hodograph.webp",
+      "teaches": "Compare the short 84.0° perihelion wedge and narrow 5.6° aphelion wedge on the tilted e = 0.60, a = 1.00 AU orbit, both sweeping 0.1257 AU² in 5% of one year, beside the parallel circular velocity hodograph of radius 7.8540 AU/yr.",
+      "source": "Equations 1–3, rendered from the Lab model at e = 0.60, a = 1.00 AU, i = 18° and timeline 0.14 in the perspective view."
+    },
+    "Why velocity traces a perfect circle": {
+      "proseOnly": "Derives d𝐯/dν = −(μ/h) r̂ directly from the cancellation of r² between Newton's inverse-square acceleration and Kepler's equal-area law, yielding the closed-form shifted circle of radius v₀ and connecting its offset to the Laplace–Runge–Lenz vector."
+    },
+    "Test both spaces side by side in the Lab": {
+      "figure": "./position-and-velocity-space.svg",
+      "teaches": "Read the orbital plane and velocity space flat side by side at e = 0.60, a = 1.00 AU and ν = 122.4°: verify both 5% wedges hold 0.1257 AU² while the dashed radius from C = (0, 4.7124) to the live velocity tip stays at v₀ = 7.8540 AU/yr.",
+      "source": "Equations 1 and 3, rendered from the linked plate at e = 0.60, a = 1.00 AU, i = 18° and timeline 0.14."
+    },
+    "From Earth to a Halley-like comet": {
+      "figure": "./halley-comet-velocity-shift.webp",
+      "teaches": "See how extreme eccentricity (e = 0.85, a = 1.50 AU) wraps the 5% perihelion wedge across 210.4° against 2.8° at aphelion while pushing the velocity origin near the rim of the still-circular hodograph (v₀ = 9.7387 AU/yr, centre shift 8.2779 AU/yr).",
+      "source": "Equations 1 and 3, rendered from the Lab model at e = 0.85, a = 1.50 AU, i = 18° and timeline 0.08 in the perspective view."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States scope limits: ideal two-body 1 M☉ inverse-square dynamics without planetary perturbations or general-relativistic precession, slider bounds for Mercury and Halley presets, and fixed argument of periapsis ω = 0°."
+    },
+    "Reading further": {
+      "proseOnly": "Lists the standalone Lab link and four primary references: Kepler (1609), Hamilton (1846), Goodstein and Goodstein (1996), and Goldstein et al. (2002)."
+    }
+  }
+}

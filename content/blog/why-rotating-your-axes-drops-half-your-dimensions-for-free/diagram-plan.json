@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "The covariance ellipsoid hides the true axes": {
+      "figure": "./pca-aligned-ellipsoid.webp",
+      "teaches": "See the 60-point tilted 3D cloud inside its 2σ covariance ellipsoid with principal axis arrows 2√λₖ vₖ, and see how the aligned cyan PC1–PC2 plane slices cleanly through the slab compared with the unrotated violet x₁x₂ plane.",
+      "source": "Equation 1, rendered from the Lab model at ρ = 0.85, σ₃ = 0.25, Δθ = 0° and timeline 0.50 in the perspective view."
+    },
+    "Pythagoras locks variance and error together": {
+      "figure": "./pca-tilted-residuals.webp",
+      "teaches": "Compare orthogonal residual drop lines when the candidate plane is tilted 40° away from PC1–PC2, visually showing how λ₁ leaks into the reconstruction error and drives orthogonal MSE from 0.0625 up to 0.8011 while conserving total variance 2.0625.",
+      "source": "Equations 2 and 3, rendered from the Lab model at ρ = 0.85, σ₃ = 0.25, Δθ = 40° and timeline 0.50 in the perspective view."
+    },
+    "Test the rotation in the Lab": {
+      "proseOnly": "Guides the reader through the embedded SpatialLab workbench, its entry readouts, timeline projection stops, and the pancake and isotropic presets."
+    },
+    "PCA is not ordinary least squares": {
+      "figure": "./scree-and-ols-comparison.svg",
+      "teaches": "Read the scree spectrum (89.7%, 7.3%, 3.0%) and 2D variance split beside the correlated 2D cross-section comparing perpendicular PCA drop lines (MSE 0.1500) with vertical OLS drop lines at slope 0.85 (MSE 0.2775).",
+      "source": "Equations 1 and 2, rendered from the linked plate at ρ = 0.85, σ₃ = 0.25, Δθ = 0° and timeline 0.50."
+    },
+    "What the model leaves out": {
+      "proseOnly": "Covers linear second-moment limits: curved nonlinear manifolds, unit scaling sensitivity, outlier leverage, and finite-sample eigenvector jitter."
+    },
+    "Reading further": {
+      "proseOnly": "Lists the standalone Lab link and four primary references: Pearson (1901), Hotelling (1933), Jolliffe (2002), and Strang (2019)."
+    }
+  }
+}

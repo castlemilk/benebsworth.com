@@ -97,6 +97,16 @@ export const LESSON_MODULES: Record<string, () => LessonModule> = {
   'high-dimensional-sphere': () => import('./lessons/high-dimensional-sphere'),
   'cosmic-horizons-light-cone': () => import('./lessons/cosmic-horizons-light-cone'),
   'schwarzschild-isco': () => import('./lessons/schwarzschild-isco'),
+  'projectile-envelope': () => import('./lessons/projectile-envelope'),
+  'snell-rainbow-caustic': () => import('./lessons/snell-rainbow-caustic'),
+  'archimedes-hat-box': () => import('./lessons/archimedes-hat-box'),
+  'titration-buffer-surface': () => import('./lessons/titration-buffer-surface'),
+  'hardy-weinberg-simplex': () => import('./lessons/hardy-weinberg-simplex'),
+  'wheatstone-bridge-sensitivity': () => import('./lessons/wheatstone-bridge-sensitivity'),
+  'kepler-equal-areas': () => import('./lessons/kepler-equal-areas'),
+  'euler-buckling-pitchfork': () => import('./lessons/euler-buckling-pitchfork'),
+  'pca-variance-ellipsoid': () => import('./lessons/pca-variance-ellipsoid'),
+  'laplace-harmonic-membrane': () => import('./lessons/laplace-harmonic-membrane'),
 }
 
 export async function loadSpatialLesson(slug: string): Promise<SpatialLesson> {

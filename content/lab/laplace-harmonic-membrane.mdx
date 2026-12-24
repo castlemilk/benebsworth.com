@@ -1,0 +1,13 @@
+## Scrub inward from the rim and watch ripples vanish
+
+The Lab opens on **Four-lobe rim (n = 4)**: a unit disc with boundary temperature $f(\theta) = 1.00 + 0.50\cos\theta + 0.80\cos(4\theta)$ clamped around the amber rim. Inside the disc, steady-state conduction obeys Laplace's equation $\nabla^2 u = 0$, giving $u(r, \theta) = 1.00 + 0.50 r\cos\theta + 0.80 r^4\cos(4\theta)$. At the default probe circle $r_0 = 0.50$, the four-lobe ripple shrinks to $0.5^4 = 6.25\%$ of its rim amplitude. Only $0.0500$ out of $0.80$ survives halfway in.
+
+Press Play or click the stops to sweep the cyan circle from **Near centre (r₀ = 0.10)** out to **Near rim (r₀ = 0.90)**. At every radius, the circle average equals the white centre point $u(0, 0) = 1.0000$. Because every interior value averages its neighbours, no peak can form inside the disc. At $r_0 = 0.50$ the probe range $[0.7568, 1.3000]$ sits strictly inside the rim range $[-0.1583, 2.3000]$, with the peak $2.3000$ pinned at the rose rim marker.
+
+Switch to **High-frequency ripple (n = 8)** and the rim swings from $-0.2623$ to $2.3000$. Halfway in at $r_0 = 0.50$, the eight-lobe ripple collapses to $0.5^8 = 0.39\%$ ($0.0031$ of $0.80$), leaving the cyan circle hugging the violet dipole plane ($[0.7531, 1.2531]$). Select **Pure dipole ramp (aₙ = 0)** for a flat tilted plane with range $[0.7500, 1.2500]$ inside $[0.5000, 1.5000]$. Select **Symmetric crown (a₁ = 0, n = 6)** to watch a six-lobe rim $[0.2000, 1.8000]$ flatten to $[0.9875, 1.0125]$ ($1.56\%$ survival) at $r_0 = 0.50$.
+
+## What the plate shows
+
+The top panel plots radial survival $(r/R)^k$ for $k = 1, 2, 4, 8$ across $r \in [0, 1]$, marking $r = 0.50$ and the live probe radius $r_0$. Higher spatial frequencies die exponentially faster as you move inward from the boundary.
+
+The bottom panel unwraps $\theta \in [0, 2\pi]$ to compare the copper rim wave $f(\theta)$ with the teal probe trace $u(r_0, \theta)$. Both curves balance around the dashed mean line $a_0 = 1.0000$, and the teal trace never touches the copper extrema. The model covers steady-state isotropic conduction with zero internal sources ($\nabla^2 u = 0$) on a unit disc. Transient cooling and internal heaters sit outside it.

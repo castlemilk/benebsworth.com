@@ -1,0 +1,17 @@
+## Compress the column past its critical threshold
+
+The Lab opens on **Just past critical (λ = 1.25)** for a slender pinned-pinned column ($K = 1.0$) of length $L = 1.0\text{ m}$ and bending stiffness $EI = 1.0\text{ N}\cdot\text{m}^2$. Its Euler critical load is $P_{\text{cr}} = \pi^2 EI / L^2 = 9.8696\text{ N}$, and the amber arrow pushes straight down with $P = 12.3370\text{ N}$. On the left, the cyan 3D elastica ribbon bows sideways with arc length $1.0000\text{ m}$. Beside it sit the ghost vertical line and the rose mirror branch. On the right, the violet potential surface $U(a, \lambda)$ splits into a double well at $a_{\text{eq}} = \pm 0.4502$ ($U'' = 0.5000$). Between them sits an unstable hilltop ($U''(0) = -0.2500$) of height $\Delta U = 0.0127$.
+
+Press Play or click the stops (**Initial nudge**, **Mid-snap**, **Entry position**, **Settled equilibrium**). Starting from $a(0) = 0.0400$, the lime state ball rolls off the hilltop into the right valley ($a = 0.4416$ on entry, $0.4502$ settled). The 3D ruler bows out to $w_{\max} = 0.3368\text{ m}$ and shortens vertically by $\Delta L = 0.3615\text{ m}$.
+
+Switch to **Subcritical stable (λ = 0.70)** ($P = 6.9087\text{ N}$): the potential is a single valley with positive stiffness $U''(0) = 0.3000$, so a sideways nudge of $0.3600$ snaps cleanly back to vertical ($a_{\text{eq}} = 0.0000$).
+
+Switch to **Imperfect ruler (ε = 0.08)** at $\lambda = 1.25$: the pitchfork breaks. The energy landscape tilts right away and pushes the primary minimum to $a_{\text{eq}} = 0.5843$ ($U'' = 1.0135$). The opposite negative branch vanishes until the fold threshold $\lambda_{\text{fold}} = 1.4912$. Drag **Load ratio λ** past $1.50$ to watch that detached well reappear.
+
+Switch **Boundary condition (K)** to **Clamped ends (4× critical load)** ($K = 0.5$): clamping both ends forces an S-shaped buckled mode with inflection points at $L/4$ and $3L/4$, quadrupling the critical load to $P_{\text{cr}} = 39.4784\text{ N}$. Choose **Cantilever (K = 2.0)** and the critical load drops by a factor of four to $2.4674\text{ N}$.
+
+## What the plate shows
+
+The top panel maps the bifurcation diagram $a(\lambda)$ across $\lambda \in [0.20, 2.20]$. When $\epsilon = 0$ the sharp supercritical pitchfork opens at $\lambda = 1$, with the dashed rose line marking the unstable straight column. When $\epsilon > 0$ the ideal pitchfork stays visible as a faint dashed guide beside the smooth primary branch and detached secondary branch.
+
+The bottom panel slices the potential energy $U(a)$ at the current load ratio and places the lime ball at $(a(t), U(a(t)))$. The potential uses the fourth-order Landau-Koiter expansion with the exact leading elastica coefficient $\gamma = \pi^2/8$. The 3D ruler integrates the inextensible elastica ODE $\theta'' + \omega^2\sin\theta = 0$. Material yielding and higher buckling modes are outside the model.

@@ -1,0 +1,17 @@
+## Rock the supply and test the null hinge
+
+The Lab opens on **Quarter-bridge strain (δ = +10%)**: four $350\,\Omega$ arms driven by $V_s = 10.00\text{ V}$ with one active gauge shifted by $+10\%$ ($R_2 = 385\,\Omega$) and a high-impedance detector ($R_g = 1000\,R_0 = 350\,\text{k}\Omega$). Node $A$ sits at $5.2381\text{ V}$ and node $B$ at $5.0000\text{ V}$, giving open-circuit $V_{\text{th}} = 0.2381\text{ V}$ and loaded $V_{\text{out}} = 0.2379\text{ V}$. Compared with the violet linear tangent $V_{\text{lin}} = V_s \delta / 4 = 0.2500\text{ V}$, the curved amber quarter-bridge slice sags by $-4.76\%$.
+
+Press Play to ripple the excitation $\pm 20\%$ (from $8.00\text{ V}$ to $12.00\text{ V}$). Off balance, the lime operating marker rides up and down between $0.1903\text{ V}$ and $0.2854\text{ V}$ right alongside the supply.
+
+Switch to **Balanced null (supply drift test)** to set $\delta = 0\%$ with a static $+20\%$ supply shift ($V_s = 12.00\text{ V}$). At **Supply +20% surge** excitation peaks at $14.40\text{ V}$. Both nodes $A$ and $B$ climb together to $7.2000\text{ V}$, the amber surface rocks around the cyan diagonal $R_2 = R_4$, and $V_{\text{out}}$ stays dead flat at $0.0000\text{ V}$.
+
+Switch to **Half-bridge push-pull (exact linear)** to pair opposite-sign active gauges ($R_1 = R_0(1-\delta)$, $R_2 = R_0(1+\delta)$). Nonlinearity drops from $-4.76\%$ to $0.00\%$, open-circuit output doubles to $V_{\text{th}} = 0.5000\text{ V}$, and sensitivity doubles from $2.498$ to $4.995\,\mu\text{V/ppm}$.
+
+Select **Full-bridge loaded (Rg = 2 R0)** to activate all four arms under a $700\,\Omega$ galvanometer. Open-circuit output quadruples to $V_{\text{th}} = 1.0000\text{ V}$ with $0.00\%$ nonlinearity, while the $346.50\,\Omega$ Thévenin source pulls loaded output down by $-33.11\%$ to $V_{\text{out}} = 0.6689\text{ V}$ ($I_g = 0.956\text{ mA}$).
+
+## What the plate shows
+
+The top panel draws the Wheatstone diamond with active arms in copper and reference arms in blue. The detector $R_g$ bridges nodes $A$ and $B$, beside a live Thévenin readout card showing $V_{\text{th}}$, $V_{\text{out}}$, $R_{\text{th}}$ and percentage errors.
+
+The lower panel plots $V_{\text{th}} / V_s$ across $\delta \in [-40\%, +40\%]$. The copper quarter-bridge sags below its dashed linear tangent, while the rose half-bridge and violet full-bridge stay straight. The model assumes ideal matched $350\,\Omega$ arms without lead-wire resistance, thermal EMF or Johnson noise.

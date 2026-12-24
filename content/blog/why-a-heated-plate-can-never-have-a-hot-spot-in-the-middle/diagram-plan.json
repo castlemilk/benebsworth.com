@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Steady heat obeys the averaging rule": {
+      "figure": "./harmonic-membrane-four-lobes.webp",
+      "teaches": "See the smooth harmonic membrane hanging from the four-lobe amber boundary rim (peak 2.3000 at θ = 0), with the cyan averaging circle at r₀ = 0.50 sitting strictly inside the rim range while keeping its mean at the white centre point u(0, 0) = 1.0000.",
+      "source": "Equation 1, rendered from the Lab model at n = 4, aₙ = 0.80, a₁ = 0.50 and timeline 0.50 (r₀ = 0.50) in the perspective view."
+    },
+    "Why high frequencies die as rⁿ": {
+      "figure": "./harmonic-membrane-high-mode.webp",
+      "teaches": "Compare the eight-lobe rim oscillation (−0.2623 to 2.3000) against the interior cyan circle at r₀ = 0.50, where mode n = 8 has decayed to 0.39% and the probe circle hugs the violet dipole plane almost identically.",
+      "source": "Equation 2, rendered from the Lab model at n = 8, aₙ = 0.80, a₁ = 0.50 and timeline 0.50 (r₀ = 0.50) in the perspective view."
+    },
+    "Probe the membrane in the Lab": {
+      "proseOnly": "Guides the reader through the embedded SpatialLab workbench, its entry readouts, radius stops from r₀ = 0.10 to 0.90, and the high-mode and symmetric-crown presets."
+    },
+    "The Poisson kernel as a weighted boundary average": {
+      "figure": "./radial-decay-and-probe-trace.svg",
+      "teaches": "Read the radial survival curves (r/R)^k for k = 1, 2, 4, 8 at r = 0.50 beside the unwrapped boundary wave f(θ), the flatter probe trace u(0.50, θ), and the constant mean line a₀ = 1.0000.",
+      "source": "Equations 2 and 3, rendered from the linked plate at n = 4, aₙ = 0.80, a₁ = 0.50 and timeline 0.50 (r₀ = 0.50)."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States scope limits: internal heat sources (Poisson's equation), transient diffusion, anisotropic media, insulated boundaries, and non-circular domains."
+    },
+    "Reading further": {
+      "proseOnly": "Lists the standalone Lab link and four primary references: Poisson (1820), Evans (2010), Stein and Shakarchi (2003), and Strauss (2008)."
+    }
+  }
+}

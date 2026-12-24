@@ -94,6 +94,17 @@ export const GRADUATE_STUDIES = [
   // Cosmology
   { slug: 'cosmic-horizons-light-cone', blogSlug: 'galaxies-receding-faster-than-light-are-still-in-view', level: 'masters' },
   { slug: 'schwarzschild-isco', blogSlug: 'no-circular-orbit-survives-inside-three-schwarzschild-radii', level: 'university' },
+  // Sixth spatial collection (December 2026): ten high-school-to-university studies across all eight desks.
+  { slug: 'projectile-envelope', blogSlug: 'why-forty-five-degrees-is-rarely-the-best-launch-angle', level: 'high-school' },
+  { slug: 'snell-rainbow-caustic', blogSlug: 'why-a-rainbow-is-always-at-forty-two-degrees', level: 'high-school' },
+  { slug: 'archimedes-hat-box', blogSlug: 'every-belt-around-a-sphere-has-the-same-area', level: 'high-school' },
+  { slug: 'titration-buffer-surface', blogSlug: 'why-one-extra-drop-flips-a-titration-by-six-ph-units', level: 'high-school' },
+  { slug: 'hardy-weinberg-simplex', blogSlug: 'why-recessive-genes-never-disappear-on-their-own', level: 'first-year' },
+  { slug: 'wheatstone-bridge-sensitivity', blogSlug: 'why-a-balanced-bridge-measures-one-part-in-a-million', level: 'first-year' },
+  { slug: 'kepler-equal-areas', blogSlug: 'every-orbit-draws-a-perfect-circle-in-velocity-space', level: 'university' },
+  { slug: 'euler-buckling-pitchfork', blogSlug: 'why-a-straight-ruler-snaps-sideways-at-one-exact-load', level: 'university' },
+  { slug: 'pca-variance-ellipsoid', blogSlug: 'why-rotating-your-axes-drops-half-your-dimensions-for-free', level: 'university' },
+  { slug: 'laplace-harmonic-membrane', blogSlug: 'why-a-heated-plate-can-never-have-a-hot-spot-in-the-middle', level: 'university' },
 ] as const
 
 export type GraduateSlug = typeof GRADUATE_STUDIES[number]['slug']

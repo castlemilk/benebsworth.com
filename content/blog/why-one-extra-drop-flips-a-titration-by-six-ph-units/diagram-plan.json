@@ -1,0 +1,32 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Exact charge balance replaces four textbook recipes": {
+      "figure": "./acetic-buffer-and-cliff.webp",
+      "teaches": "Locate 0.10 M acetic acid (pKₐ 4.76) on the 3D (pKₐ, Vb, pH) charge-balance surface, noting its flat cyan buffer plateau around 12.50 mL, its alkaline equivalence point at 25.00 mL (pH 8.73), and the rising rose equivalence ridge.",
+      "source": "Equation 1, rendered from the Lab model at pKₐ = 4.76, C = 0.10 M, ΔV = 0.05 mL and Vb = 25.00 mL in the perspective view."
+    },
+    "Buffer capacity explains both the plateau and the cliff": {
+      "proseOnly": "Derives Van Slyke buffer capacity β and the exact titration slope d(pH)/dVb (Equation 2), showing why β peaks at 38.42 mM at half-equivalence and collapses over 1,550-fold to 24.70 µM at equivalence."
+    },
+    "Walk the 3D surface and drop stops in the Lab": {
+      "proseOnly": "Guides the reader through the embedded SpatialLab workbench, stepping through all five timeline stops from 0 mL to 25.05 mL and checking how dilution shrinks the cliff while preserving equivalence at 25.00 mL."
+    },
+    "Speciation crosses where the buffer peaks": {
+      "figure": "./titration-speciation-plate.svg",
+      "teaches": "Read the exact alignment between the titration curve (with phenolphthalein 8.2–10.0 and buffer pKₐ ± 1 bands) and the Bjerrum fractions α_HA and α_A⁻ crossing at 0.50 directly above the peak of β and ahead of its collapse at 25.00 mL.",
+      "source": "Equations 1 and 2, rendered from the linked plate at pKₐ = 4.76, C = 0.10 M, ΔV = 0.05 mL and Vb = 25.00 mL."
+    },
+    "Why strong acids leap six units and HCN has no cliff": {
+      "figure": "./strong-acid-six-unit-cliff.webp",
+      "teaches": "Compare the foreground strong-acid edge (pKₐ = 1.0, jumping 5.82 pH units from 4.18 to 10.00 across ±0.05 mL, approaching HCl's 6.00-unit flip) against the flattened background weak acids (formic 3.55, acetic 2.54, HCN 0.05) governed by Equation 3.",
+      "source": "Equations 1 and 3, rendered from the Lab model at pKₐ = 1.0, C = 0.10 M, ΔV = 0.05 mL and Vb = 25.00 mL in the perspective view."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States scope limits: ideal activities vs Debye–Hückel ionic-strength shifts, fixed 25 °C K_w, dissolved atmospheric CO₂ carbonate buffering, and monoprotic vs polyprotic acids."
+    },
+    "Reading further": {
+      "proseOnly": "Lists the standalone Lab link and four primary references: Van Slyke (1922), de Levie (1993), Harris's Quantitative Chemical Analysis, and Butler's Ionic Equilibrium."
+    }
+  }
+}

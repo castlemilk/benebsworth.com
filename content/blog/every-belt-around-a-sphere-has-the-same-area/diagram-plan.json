@@ -1,0 +1,35 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Why a narrower circle does not mean less skin": {
+      "figure": "./belt-radial-projection.webp",
+      "teaches": "See a mid-latitude spherical belt (20° to 43.8°, height Δz = 0.35) projecting horizontally outward along constant-z rays onto the circumscribed cylinder, with a rose meridional slice comparing the slanted arc Δs = 0.4152 against the vertical wall Δz = 0.3500.",
+      "source": "Equation 1, rendered from the Lab model at φ₁ = 20°, Δz = 0.35, R = 1 and projection 55% in the perspective view."
+    },
+    "Integrating a finite belt, not just a razor-thin strip": {
+      "proseOnly": "Integrates dA = 2πR dz over any finite height Δz, proves the finite-belt reciprocal identity (r̄/R)(Δs/Δz) = 1, compares three equal-height belts with identical area 2.1991, and applies the formula to Earth's tropics and polar circles."
+    },
+    "Project the belt onto the hat-box in the Lab": {
+      "proseOnly": "Guides the reader through the embedded SpatialLab workbench, sweeping the projection timeline from sphere to cylinder and checking the constant-area readout across latitudes and the hemisphere preset."
+    },
+    "Reading the cancellation plate": {
+      "figure": "./meridional-cancellation-plate.svg",
+      "teaches": "Compare the meridional cross-section (Δs = 0.4152 vs Δz = 0.3500) directly against the latitude curves for cos φ, sec φ and their flat olive product line pinned at 1.0000.",
+      "source": "Equations 1 and 2, rendered from the linked plate at φ₁ = 20°, Δz = 0.35, R = 1 and projection 55%."
+    },
+    "Near the pole, a narrow collar stretches three-fold": {
+      "figure": "./polar-slant-belt.webp",
+      "teaches": "Inspect the extreme polar trade-off between 65° and 77.5° (Δz = 0.07): a compact collar of mean radius 0.3208 R and slant factor 3.1174 projects onto a thin cylinder ribbon with the exact same area 0.4398.",
+      "source": "Equation 2, rendered from the Lab model at φ₁ = 65°, Δz = 0.07, R = 1 and projection 55% in the perspective view."
+    },
+    "From one belt to the tombstone ratios and world maps": {
+      "proseOnly": "Extends the belt formula across the full height 2R to derive Archimedes' 2:3 total-area and volume ratios (Equation 3) and connects horizontal projection to Lambert's cylindrical equal-area map and uniform sphere sampling."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States scope limits: planetary oblateness on WGS-84, angular shear in equal-area projections by Gauss's Theorema Egregium, and clamping at the north pole when z₁ + Δz exceeds R."
+    },
+    "Reading further": {
+      "proseOnly": "Lists the standalone Lab link and four primary sources: Archimedes' treatise via Heath, Cicero's Tusculan Disputations, Lambert's 1772 projection memoir, and Snyder's USGS map-projection manual."
+    }
+  }
+}

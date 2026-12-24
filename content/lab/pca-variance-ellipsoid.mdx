@@ -1,0 +1,13 @@
+## Rotate the plane and watch the residuals collapse
+
+The Lab opens on **Aligned PCA plane (optimal)**: $N = 60$ centred 3D points with in-plane correlation $\rho = 0.85$ and thickness $\sigma_3 = 0.25$, tilted $25^\circ$ out of the raw $x_1 x_2$ plane. The empirical covariance matrix $\Sigma = \frac{1}{N} X^\top X$ has exact eigenvalues $\lambda_1 = 1.8500$, $\lambda_2 = 0.1500$, and $\lambda_3 = 0.0625$, summing to $\operatorname{tr}(\Sigma) = 2.0625$. At $\Delta\theta = 0^\circ$ the cyan plane aligns with $\mathbf{v}_1$ and $\mathbf{v}_2$, keeping $96.97\%$ of variance ($2.0000$ of $2.0625$). Orthogonal mean squared error (MSE) drops to $0.0625$, over six times smaller than the $0.3818$ error of dropping raw $x_3$.
+
+Press Play to slide the amber points down the coral drop lines from the 3D cloud ($t = 0$) onto the plane ($t = 1$). Each drop line meets the plane at $90^\circ$. By Pythagoras, projected variance plus orthogonal MSE holds identically at $2.0625$.
+
+Switch to **Tilted 40° (lost variance)** and the coral lines stretch sharply. Captured variance drops to $61.16\%$ ($1.2614$ of $2.0625$), while orthogonal MSE climbs to $0.8011$ ($38.84\%$ lost). Select **Nearly flat pancake (σ3 = 0.10)** and two axes keep $99.50\%$ ($2.0000$ of $2.0100$) with MSE $0.0100$. Select **Isotropic cloud (ρ = 0)** and the ellipsoid turns into a sphere ($\lambda_1 = \lambda_2 = \lambda_3 = 1.0000$), where every 2D plane keeps $66.67\%$ ($2.0000$ of $3.0000$).
+
+## What the plate shows
+
+Top left plots the scree bars for $\lambda_1, \lambda_2, \lambda_3$. Top right splits the variance budget into teal captured variance and copper orthogonal MSE. Drag **Candidate plane tilt Δθ** and the two bars trade one-for-one while their sum stays locked at $\operatorname{tr}(\Sigma)$.
+
+The lower panel draws the correlated 2D slice $(u, v)$ where $\operatorname{Var}(u) = \operatorname{Var}(v) = 1$ and $\operatorname{Cov}(u, v) = \rho$. The rose line $v = u$ is the 1D PCA axis, minimising perpendicular error (orthogonal MSE $1 - \rho = 0.1500$). The dashed blue line $v = 0.85u$ is ordinary least squares (OLS) regression, minimising vertical error (vertical MSE $1 - \rho^2 = 0.2775$, versus $0.3000$ vertically for PCA). The model covers linear second-moment geometry on a whitened cloud. Nonlinear manifolds and heavy-tailed outliers sit outside it.

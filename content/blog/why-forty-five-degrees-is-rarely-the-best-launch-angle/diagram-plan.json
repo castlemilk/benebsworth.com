@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "Why height breaks the 45° symmetry": {
+      "figure": "./cliff-safety-paraboloid.webp",
+      "teaches": "See the 3D violet Torricelli paraboloid of safety enclosing all flights from the 15 m cliff at 20 m/s, with the 35° amber path (53.62 m) and 37.20° cyan optimal path (53.72 m) outdistancing the 45° blue path (52.44 m).",
+      "source": "Equations 1 and 2, rendered from the Lab model at θ = 35°, h = 15 m, v₀ = 20 m/s, k = 0 and timeline 0.78 in perspective view."
+    },
+    "Torricelli's paraboloid of safety": {
+      "proseOnly": "Derives the bounding envelope z_env(r) by setting the quadratic discriminant in tan θ to zero, giving exact closed forms for R_max, θ* and t_touch with no calculus."
+    },
+    "Explore the envelope in the Lab": {
+      "figure": "./range-curve-and-envelope.svg",
+      "teaches": "Compare the side-view trajectories inside the safety parabola against the R(θ) curve below, reading θ* = 37.20° (53.72 m) to the left of the 45° marker (52.44 m).",
+      "source": "Equations 1, 2 and 3, rendered from the linked plate at θ = 35°, h = 15 m, v₀ = 20 m/s, k = 0 and timeline 0.78."
+    },
+    "Air drag pushes the best angle lower still": {
+      "figure": "./drag-shrunk-envelope.webp",
+      "teaches": "Observe the violet safety dome shrink under linear drag k = 0.2 s⁻¹, reducing maximum range from 53.72 m to 39.68 m and pulling the optimal launch angle down to 29.26°.",
+      "source": "Equation 4, rendered from the Lab model at θ = 35°, h = 15 m, v₀ = 20 m/s, k = 0.2 s⁻¹ and timeline 0.82 in perspective view."
+    },
+    "What the model leaves out": {
+      "proseOnly": "States scope limits: linear vs quadratic drag, Magnus spin lift, wind, and uphill launches where h < 0 pushes θ* above 45°."
+    },
+    "Reading further": {
+      "proseOnly": "Lists the standalone Lab link and four primary mechanics references from Torricelli (1644) to Taylor (2005) and AJP studies."
+    }
+  }
+}

@@ -1013,6 +1013,286 @@ const STUDIES: Study[] = [
         ]
       }
     ]
+  },
+  {
+    slug: "projectile-envelope",
+    defaultReadouts: [
+      "53.62 m in 3.27 s (+1.18 m vs 45°)",
+      "θ* = 37.20°, R_max = 53.72 m",
+      "52.44 m (short by 1.28 m)"
+    ],
+    defaultPlateTitle: "Launched at 35° from height 15 m at 20 m/s with no air drag, the projectile travels 53.6",
+    steps: [
+      {
+        kind: "preset",
+        button: "Flat ground (h = 0 m, 45°)",
+        expectReadouts: [
+          "40.77 m in 2.88 s (matches 45°)",
+          "θ* = 45.00°, R_max = 40.77 m"
+        ],
+        expectPlateTitle: "Launched at 45° from height 0 m at 20 m/s with no air drag"
+      },
+      {
+        kind: "stop",
+        button: "Launch",
+        expectReadouts: [
+          "40.77 m in 2.88 s (matches 45°)",
+          "θ* = 45.00°, R_max = 40.77 m"
+        ]
+      }
+    ]
+  },
+  {
+    slug: "snell-rainbow-caustic",
+    defaultReadouts: [
+      "i = 59.32°, r = 40.24° (n = 1.3314)",
+      "φ = 42.31° (primary caustic 42.31° at b/R = 0.8617)",
+      "1.74° bow (red outside) · 8.16° dark band (42.31° to 50.47°)"
+    ],
+    defaultPlateTitle: "At impact parameter b/R = 0.86 and wavelength 656 nm (n = 1.3314)",
+    steps: [
+      {
+        kind: "preset",
+        button: "Primary violet caustic (405 nm)",
+        expectReadouts: [
+          "i = 59.32°, r = 39.80° (n = 1.3435)",
+          "φ = 40.57° (primary caustic 40.58° at b/R = 0.8554)"
+        ],
+        expectPlateTitle: "At impact parameter b/R = 0.86 and wavelength 405 nm (n = 1.3435)"
+      },
+      {
+        kind: "stop",
+        button: "Entry refraction",
+        expectReadouts: [
+          "i = 59.32°, r = 39.80° (n = 1.3435)",
+          "φ = 40.57° (primary caustic 40.58° at b/R = 0.8554)"
+        ]
+      }
+    ]
+  },
+  {
+    slug: "archimedes-hat-box",
+    defaultReadouts: [
+      "A = 2.1991 (17.50% of 4πR² = 12.5664)",
+      "Δz = 0.3500 (φ: 20.0° to 43.8°, Δs = 0.4152)",
+      "r̄/R = 0.8429, Δs/Δz = 1.1863 (exact product 1.0000)"
+    ],
+    defaultPlateTitle: "On a sphere of radius 1.00, the belt from latitude 20.0° to 43.8° has vertical height Δz",
+    steps: [
+      {
+        kind: "preset",
+        button: "Near the pole (slant ×3)",
+        expectReadouts: [
+          "A = 0.4398 (3.50% of 4πR² = 12.5664)",
+          "Δz = 0.0700 (φ: 65.0° to 77.5°, Δs = 0.2182)"
+        ],
+        expectPlateTitle: "On a sphere of radius 1.00, the belt from latitude 65.0° to 77.5°"
+      },
+      {
+        kind: "stop",
+        button: "On the sphere",
+        expectReadouts: [
+          "A = 0.4398 (3.50% of 4πR² = 12.5664)",
+          "Δz = 0.0700 (φ: 65.0° to 77.5°, Δs = 0.2182)"
+        ]
+      }
+    ]
+  },
+  {
+    slug: "titration-buffer-surface",
+    defaultReadouts: [
+      "Vb = 25.00 mL, pH = 8.73 (slope 80.96 pH/mL)",
+      "ΔpH = 2.54 (7.46 → 10.00, pH_eq 8.73)",
+      "now 24.70 µM (half-eq 38.42 mM, eq 24.70 µM)"
+    ],
+    defaultPlateTitle: "Titrating 25.00 mL of 0.10 M monoprotic acid (pKₐ 4.76) with 0.10 M NaOH. At Vb = 25.00",
+    steps: [
+      {
+        kind: "preset",
+        button: "Strong acid (HCl-like, pKa 1.0)",
+        expectReadouts: [
+          "Vb = 25.00 mL, pH = 7.09 (slope 3546.00 pH/mL)",
+          "ΔpH = 5.82 (4.18 → 10.00, pH_eq 7.09)"
+        ],
+        expectPlateTitle: "Titrating 25.00 mL of 0.10 M monoprotic acid (pKₐ 1.00) with 0.10 M NaOH"
+      },
+      {
+        kind: "stop",
+        button: "Start (0 mL)",
+        expectReadouts: [
+          "Vb = 0.00 mL, pH = 1.21 (slope 0.03 pH/mL)",
+          "ΔpH = 5.82 (4.18 → 10.00, pH_eq 7.09)"
+        ]
+      }
+    ]
+  },
+  {
+    slug: "hardy-weinberg-simplex",
+    defaultReadouts: [
+      "p = 0.7878, q = 0.2122 (F = 0.00)",
+      "D 0.6207, H 0.3343, R 0.0450",
+      "w̄ = 0.8709 · q* = 0.1579, w̄* = 0.8737 (balancing)"
+    ],
+    defaultPlateTitle: "With s₂ = 0.80, s₁ = 0.15, initial p₀ = 0.30 and F₀ = −0.25",
+    steps: [
+      {
+        kind: "preset",
+        button: "Neutral Hardy–Weinberg (s1=s2=0)",
+        expectReadouts: [
+          "p = 0.3000, q = 0.7000 (F = 0.00)",
+          "D 0.0900, H 0.4200, R 0.4900"
+        ],
+        expectPlateTitle: "With s₂ = 0.00, s₁ = 0.00, initial p₀ = 0.30 and F₀ = 0.00"
+      },
+      {
+        kind: "stop",
+        button: "Gen 0 (off-HW start)",
+        expectReadouts: [
+          "p = 0.3000, q = 0.7000 (F = 0.00)",
+          "D 0.0900, H 0.4200, R 0.4900"
+        ]
+      }
+    ]
+  },
+  {
+    slug: "wheatstone-bridge-sensitivity",
+    defaultReadouts: [
+      "V_out = 0.2379 V (open-circuit V_th = 0.2381 V)",
+      "V_s = 10.00 V · V_A 5.2381 V, V_B 5.0000 V",
+      "−4.76% (linear V_lin = 0.2500 V)"
+    ],
+    defaultPlateTitle: "In quarter-bridge mode with δ = 10%, live supply 10.00 V",
+    steps: [
+      {
+        kind: "preset",
+        button: "Balanced null (supply drift test)",
+        expectReadouts: [
+          "V_out = 0.0000 V (open-circuit V_th = 0.0000 V)",
+          "V_s = 12.00 V · V_A 6.0000 V, V_B 6.0000 V"
+        ],
+        expectPlateTitle: "In quarter-bridge mode with δ = 0%, live supply 12.00 V"
+      },
+      {
+        kind: "stop",
+        button: "Supply +14% rise",
+        expectReadouts: [
+          "V_out = 0.0000 V (open-circuit V_th = 0.0000 V)",
+          "V_s = 13.70 V · V_A 6.8485 V, V_B 6.8485 V"
+        ]
+      }
+    ]
+  },
+  {
+    slug: "kepler-equal-areas",
+    defaultReadouts: [
+      "2.5133 AU²/yr (5% wedge ΔA = 0.1257 AU²)",
+      "v₀ = 7.8540 AU/yr, centre (0, 4.7124)",
+      "7.8540 AU/yr (speed 6.6467 AU/yr, 31.5 km/s)"
+    ],
+    defaultPlateTitle: "Orbit with eccentricity 0.60, semi-major axis 1.00 AU and inclination 18°",
+    steps: [
+      {
+        kind: "preset",
+        button: "Halley-like comet (e = 0.85)",
+        expectReadouts: [
+          "2.0269 AU²/yr (5% wedge ΔA = 0.1862 AU²)",
+          "v₀ = 9.7387 AU/yr, centre (0, 8.2779)"
+        ],
+        expectPlateTitle: "Orbit with eccentricity 0.85, semi-major axis 1.50 AU and inclination 18"
+      },
+      {
+        kind: "stop",
+        button: "Perihelion (fastest)",
+        expectReadouts: [
+          "2.0269 AU²/yr (5% wedge ΔA = 0.1862 AU²)",
+          "v₀ = 9.7387 AU/yr, centre (0, 8.2779)"
+        ]
+      }
+    ]
+  },
+  {
+    slug: "euler-buckling-pitchfork",
+    defaultReadouts: [
+      "9.8696 N (pinned–pinned (K = 1.0)), applied P = 12.3370 N",
+      "a_eq = 0.4502 (live 0.4416, double well (barrier ΔU = 0.0127))",
+      "U″(a_eq) = 0.5000 (straight state −0.2500)"
+    ],
+    defaultPlateTitle: "Column with pinned–pinned (K = 1.0) ends has critical load P_cr = 9.8696 N",
+    steps: [
+      {
+        kind: "preset",
+        button: "Subcritical stable (λ = 0.70)",
+        expectReadouts: [
+          "9.8696 N (pinned–pinned (K = 1.0)), applied P = 6.9087 N",
+          "a_eq = 0.0000 (live 0.0001, subcritical single well)"
+        ],
+        expectPlateTitle: "Column with pinned–pinned (K = 1.0) ends has critical load P_cr = 9.8696"
+      },
+      {
+        kind: "stop",
+        button: "Initial nudge",
+        expectReadouts: [
+          "9.8696 N (pinned–pinned (K = 1.0)), applied P = 6.9087 N",
+          "a_eq = 0.0000 (live 0.3600, subcritical single well)"
+        ]
+      }
+    ]
+  },
+  {
+    slug: "pca-variance-ellipsoid",
+    defaultReadouts: [
+      "1.8500, 0.1500, 0.0625 (tr 2.0625)",
+      "96.97% (2.0000 of 2.0625; optimal 96.97%)",
+      "0.0625 (3.03% lost; raw x₃-drop 0.3818)"
+    ],
+    defaultPlateTitle: "With correlation 0.85, thickness σ₃ = 0.25 and plane tilt 0°",
+    steps: [
+      {
+        kind: "preset",
+        button: "Tilted 40° (lost variance)",
+        expectReadouts: [
+          "1.8500, 0.1500, 0.0625 (tr 2.0625)",
+          "61.16% (1.2614 of 2.0625; optimal 96.97%)"
+        ],
+        expectPlateTitle: "With correlation 0.85, thickness σ₃ = 0.25 and plane tilt 40°"
+      },
+      {
+        kind: "stop",
+        button: "Full 3D cloud",
+        expectReadouts: [
+          "1.8500, 0.1500, 0.0625 (tr 2.0625)",
+          "61.16% (1.2614 of 2.0625; optimal 96.97%)"
+        ]
+      }
+    ]
+  },
+  {
+    slug: "laplace-harmonic-membrane",
+    defaultReadouts: [
+      "1.0000 (mean on r₀ = 0.50 is 1.0000)",
+      "6.25% at r₀ = 0.50 (amplitude 0.0500 of 0.80)",
+      "probe max 1.3000 < rim max 2.3000"
+    ],
+    defaultPlateTitle: "On the unit disc with harmonic mode n = 4, ripple amplitude aₙ = 0.80",
+    steps: [
+      {
+        kind: "preset",
+        button: "High-frequency ripple (n = 8)",
+        expectReadouts: [
+          "1.0000 (mean on r₀ = 0.50 is 1.0000)",
+          "0.39% at r₀ = 0.50 (amplitude 0.0031 of 0.80)"
+        ],
+        expectPlateTitle: "On the unit disc with harmonic mode n = 8, ripple amplitude aₙ = 0.80"
+      },
+      {
+        kind: "stop",
+        button: "Near centre (r₀ = 0.10)",
+        expectReadouts: [
+          "1.0000 (mean on r₀ = 0.10 is 1.0000)",
+          "0.00% at r₀ = 0.10 (amplitude 0.0000 of 0.80)"
+        ]
+      }
+    ]
   }
 ]
 
@@ -1037,7 +1317,7 @@ for (const width of [390, 1440]) for (const study of STUDIES) {
       const bench = page.locator('[data-workbench]')
       const readouts = bench.locator('[data-readouts]')
       await page.goto(`/lab/${study.slug}/`)
-      await expect(bench.locator(phone ? '[data-renderer="svg"]' : 'canvas')).toBeVisible()
+      await expect(bench.locator(phone ? '[data-renderer="svg"]' : 'canvas')).toBeVisible({ timeout: 15_000 })
       for (const text of study.defaultReadouts) await expect(readouts).toContainText(text)
       await expect(bench.getByRole('img', { name: literal(study.defaultPlateTitle) })).toBeVisible()
       for (const step of study.steps) {

@@ -1,0 +1,15 @@
+## Climb the fitness ridge on the De Finetti triangle
+
+The Lab opens on **Heterozygote advantage (sickle-cell)** at generation 8 of 40. Selection is $s_2 = 0.80$ against $aa$ and $s_1 = 0.15$ against $AA$, starting from $p_0 = 0.30$ ($q_0 = 0.70$) and $F_0 = -0.25$. Generation 0 starts off the cyan Hardy-Weinberg parabola at $(0.0375, 0.5250, 0.4375)$ with mean fitness $\bar{w} = 0.6444$. One round of random mating snaps generation 1 onto the parabola at $q = 0.5432$ and $\bar{w} = 0.7327$. At generation 8 the population sits at $q = 0.2122$ and $\bar{w} = 0.8709$. From there it climbs the cyan arch toward the rose equilibrium crest at $q^* = 0.1579$ and $\bar{w}^* = 0.8737$.
+
+Press Play or use the timeline stops to follow the amber path. By generation 40 the population reaches $q = 0.1582$, where $Aa$ carriers ($0.2663$) outnumber $aa$ homozygotes ($0.0250$) by $10.64$ to $1$.
+
+Switch to **Neutral Hardy-Weinberg (s1=s2=0)** to flatten the emerald fitness plane to $\bar{w} = 1.0000$. The allele frequency stays pinned at $q = 0.7000$ across all 40 generations: dominance alone never erodes a recessive allele. Select **Off-equilibrium snap (F = −0.30)** to watch excess heterozygotes $(0.1750, 0.6500, 0.1750)$ drop vertically onto $(0.2500, 0.5000, 0.2500)$ in one generation with $q = 0.5000$ unchanged.
+
+Select **Recessive lethal (s2=1)** to remove every $aa$ homozygote ($s_2 = 1.00, s_1 = 0.00$) from $q_0 = 0.5000$. Selection clears the allele fast at first ($q_1 = 0.3333$, $q_8 = 0.1000$), then slows along $q_t = q_0 / (1 + t q_0)$. At generation 40 the allele still lingers at $q = 0.0238$ because $Aa$ carriers ($0.0465$) outnumber exposed $aa$ homozygotes ($0.0006$) by $82.00$ to $1$.
+
+## What the plate shows
+
+The top panel flattens the De Finetti triangle so vertical lines hold allele frequency $q$ fixed. The teal curve is the Hardy-Weinberg parabola $H = 2pq$. A dashed guide marks the one-step snap from generation 0. The copper trail follows all 40 generations toward the rose equilibrium $q^*$.
+
+The lower panel plots $q(t)$ in copper and mean fitness $\bar{w}(t)$ in teal across 40 generations. Once the population lands on the parabola at generation 1, mean fitness never drops. This is a deterministic infinite-population model for one autosomal locus with constant viabilities and random mating. Genetic drift, mutation and migration sit outside the model.

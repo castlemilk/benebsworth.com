@@ -1,0 +1,29 @@
+{
+  "source": "index.mdx",
+  "sections": {
+    "The critical load and the role of end supports": {
+      "proseOnly": "Derives Euler's critical load P_cr = π² EI / (KL)² from the balance of bending energy and axial shortening, contrasting pinned–pinned (9.8696 N), cantilever (2.4674 N), and clamped–clamped (39.4784 N) columns."
+    },
+    "From single valley to double well": {
+      "figure": "./buckled-elastica-double-well.webp",
+      "teaches": "See the 1 m pinned–pinned elastica ribbon bowing sideways under P = 12.3370 N (λ = 1.25) beside the 3D Landau–Koiter potential surface whose single valley has split into two symmetric minima at ±0.4502 separated by a hilltop of height 0.0127.",
+      "source": "Equations 1–3, rendered from the Lab model at λ = 1.25, ε = 0.00, K = 1.0 and timeline 0.85 in the perspective view."
+    },
+    "Watch the ball roll into the well in the Lab": {
+      "figure": "./pitchfork-and-potential-well.svg",
+      "teaches": "Read the supercritical pitchfork diagram a(λ) across λ ∈ [0.20, 2.20] directly above the double-well potential slice U(a) at λ = 1.25, locating both stable branches (±0.4502), the unstable straight branch, and the live rolling state ball.",
+      "source": "Equations 2 and 3, rendered from the linked plate at λ = 1.25, ε = 0.00, K = 1.0 and timeline 0.85."
+    },
+    "Imperfection breaks the pitchfork": {
+      "figure": "./imperfect-pitchfork-tilt.webp",
+      "teaches": "Observe how an initial bow ε = 0.08 tilts the potential surface so the primary equilibrium shifts smoothly to 0.5843 at λ = 1.25 while the opposite negative branch vanishes until the saddle-node fold threshold λ_fold = 1.4912.",
+      "source": "Equation 2, rendered from the Lab model at λ = 1.25, ε = 0.08, K = 1.0 and timeline 0.85 in the perspective view."
+    },
+    "What the model leaves out": {
+      "proseOnly": "Compares the fourth-order Landau–Koiter truncation (a_eq = 0.4502 at λ = 1.25) against the exact elliptic-integral elastica (w_max/L = 0.3456, end slope 74.74°), and notes plastic yielding, shear deformation, and higher buckling modes."
+    },
+    "Reading further": {
+      "proseOnly": "Lists the standalone Lab link and four primary references: Euler (1744), Koiter (1945), Timoshenko and Gere (1961), and Strogatz (2015)."
+    }
+  }
+}

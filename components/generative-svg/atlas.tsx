@@ -2,9 +2,10 @@
 
 import { memo, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { ArrowDown, ArrowLeft, ChevronDown, ChevronLeft, Download, Shuffle } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ChevronDown, ChevronLeft, Download, Shuffle, Tag } from 'lucide-react'
 import { STUDIES, type Study } from '@/lib/generative-svg/model'
 import { SpatialViewer } from './spatial-viewer'
+import { FullKnowledgeGraph } from './full-graph'
 import { homeView, spatialIds, type SpatialId } from '@/lib/generative-svg/spatial'
 import { Composer } from './composer'
 import { presets } from '@/lib/generative-svg/composition'
@@ -24,7 +25,11 @@ import {
 import styles from './atlas.module.css'
 
 type Edit = (study: Study, values?: Record<string, number>) => void
-const thumbnail = (svg: string) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)
+const thumbnail = (svg: string) =>
+  'data:image/svg+xml;charset=utf-8,' +
+  svg.replace(/[%#"<>]/g, (ch) =>
+    ch === '%' ? '%25' : ch === '#' ? '%23' : ch === '"' ? '%22' : ch === '<' ? '%3C' : '%3E',
+  )
 
 function downloadSheet(items: ReturnType<typeof edition>, number: number) {
   const url = URL.createObjectURL(new Blob([sheetSvg(items)], { type: 'image/svg+xml' }))
@@ -131,12 +136,21 @@ function Graph({
 export const Atlas = memo(function Atlas({ edit, theme }: { edit: Edit; theme: Appearance['theme'] }) {
   const ink = useMemo(() => atlasInk(theme), [theme])
   const [recipe, setRecipe] = useState(presets['Retinal print'])
-  const [group, setGroup] = useState<keyof typeof series>('Life sciences')
+  const [group, setGroup] = useState<keyof typeof series>('Folio plates')
   const [spatial, setSpatial] = useState<SpatialId>('jellyfish-bell')
   const [view, setView] = useState(homeView)
   const [mode, setMode] = useState<'sheet' | 'graph' | 'compose' | 'spatial'>('sheet')
+  const [atlasDensity, setAtlasDensity] = useState<'4' | '6' | '8'>('6')
+  const [showTileLabels, setShowTileLabels] = useState(true)
+  const [graphScope, setGraphScope] = useState<'all' | 'local'>('all')
   useEffect(() => {
     function follow() {
+      if (location.hash === '#atlas-graph') {
+        setMode('graph')
+        setGraphScope('all')
+        document.getElementById('atlas')?.scrollIntoView?.({ block: 'start' })
+        return
+      }
       const id = spatialIds.find((id) => location.hash === '#3d/' + id)
       if (id) {
         setSpatial(id)
@@ -234,7 +248,35 @@ export const Atlas = memo(function Atlas({ edit, theme }: { edit: Edit; theme: A
       ) : mode === 'compose' ? (
         <Composer recipe={recipe} setRecipe={setRecipe} appearance={ink} />
       ) : mode === 'graph' ? (
-        <Graph ink={ink} edit={edit} trail={trail} setTrail={setTrail} compose={compose} />
+        <>
+          <div className={styles.graphScopeBar}>
+            <div className={styles.miniSwitch} role="group" aria-label="Knowledge graph scope">
+              <button type="button" aria-pressed={graphScope === 'all'} onClick={() => setGraphScope('all')}>
+                All {STUDIES.length} items
+              </button>
+              <button type="button" aria-pressed={graphScope === 'local'} onClick={() => setGraphScope('local')}>
+                Local focus
+              </button>
+            </div>
+            <span className={styles.scopeHint}>
+              {graphScope === 'all'
+                ? 'Full constellation across all 8 disciplines — filter, pan, zoom, and inspect.'
+                : 'Step neighbor-by-neighbor around one study.'}
+            </span>
+          </div>
+          {graphScope === 'all' ? (
+            <FullKnowledgeGraph
+              edit={edit}
+              compose={compose}
+              ink={ink}
+              theme={theme}
+              activeStudy={trail[trail.length - 1]}
+              onSelectStudy={(study) => setTrail([...trail, study])}
+            />
+          ) : (
+            <Graph ink={ink} edit={edit} trail={trail} setTrail={setTrail} compose={compose} />
+          )}
+        </>
       ) : (
         <>
           {source && (
@@ -266,6 +308,27 @@ export const Atlas = memo(function Atlas({ edit, theme }: { edit: Edit; theme: A
               </Badge>
             </span>
             <div className={styles.toolbarActions}>
+              <div className={styles.miniSwitch} role="group" aria-label="Atlas grid density">
+                {(['4', '6', '8'] as const).map((cols) => (
+                  <button
+                    key={cols}
+                    type="button"
+                    aria-pressed={atlasDensity === cols}
+                    onClick={() => setAtlasDensity(cols)}
+                  >
+                    {cols}×
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                className={styles.labelToggle}
+                aria-pressed={!showTileLabels}
+                onClick={() => setShowTileLabels((v) => !v)}
+              >
+                <Tag size={13} aria-hidden />
+                {showTileLabels ? 'Hide names' : 'Show names'}
+              </button>
               <GammaButton
                 type="button"
                 variant="secondary"
@@ -300,22 +363,29 @@ export const Atlas = memo(function Atlas({ edit, theme }: { edit: Edit; theme: A
               </GammaButton>
             </div>
           </div>
-          <div className={styles.grid}>
+          <div
+            className={styles.grid}
+            data-density={atlasDensity}
+            data-labels={showTileLabels ? 'shown' : 'hidden'}
+          >
             {items.map(({ study, values, svg }, i) => (
               <button
                 key={study.id}
                 type="button"
                 className={styles.tile}
                 aria-label={'Edit ' + study.title}
+                title={study.title}
                 onClick={() => edit(study, values)}
               >
                 <span className={styles.tilePlate}>
                   <img src={thumbnail(svg)} width={320} height={240} alt="" />
                 </span>
-                <span className={styles.tileLabel}>
-                  <small aria-hidden>{String(i + 1).padStart(2, '0')}</small>
-                  <span>{study.title}</span>
-                </span>
+                {showTileLabels && (
+                  <span className={styles.tileLabel}>
+                    <small aria-hidden>{String(i + 1).padStart(2, '0')}</small>
+                    <span>{study.title}</span>
+                  </span>
+                )}
               </button>
             ))}
           </div>

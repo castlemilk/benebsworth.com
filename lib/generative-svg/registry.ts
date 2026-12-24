@@ -55,18 +55,77 @@ export function studySearchText(study: Study): string {
   return [study.title, study.id, study.category, ...study.tags, ...study.aliases].join(' ')
 }
 
+interface SearchIndexEntry {
+  readonly words: readonly string[]
+  readonly normTitle: string
+  readonly normId: string
+  readonly normAliases: readonly string[]
+  readonly normTags: readonly string[]
+  readonly tagSet: ReadonlySet<string>
+}
+
+const SEARCH_INDEX = new WeakMap<Study, SearchIndexEntry>()
+
+function indexFor(study: Study): SearchIndexEntry {
+  let entry = SEARCH_INDEX.get(study)
+  if (!entry) {
+    entry = {
+      words: normalizeStudySearch(studySearchText(study)).split(' '),
+      normTitle: normalizeStudySearch(study.title),
+      normId: normalizeStudySearch(study.id),
+      normAliases: study.aliases.map(normalizeStudySearch),
+      normTags: study.tags.map(normalizeStudySearch),
+      tagSet: new Set(study.tags),
+    }
+    SEARCH_INDEX.set(study, entry)
+  }
+  return entry
+}
+
 /** All query terms must match a word prefix; selected subject/tag also intersect. */
 export function searchStudies(registry: StudyRegistry, query = '', filters: { category?: string; tag?: string } = {}): readonly Study[] {
-  const normalized = normalizeStudySearch(query), terms = normalized.split(' ').filter(Boolean)
-  return registry.studies.filter(study => {
-    if (filters.category && study.category !== filters.category || filters.tag && !study.tags.includes(filters.tag)) return false
-    const words = normalizeStudySearch(studySearchText(study)).split(' ')
-    return terms.every(term => words.some(word => word.startsWith(term)))
-  }).map((study, index) => {
-    const exact = (value: string) => normalized !== '' && normalizeStudySearch(value) === normalized
-    const rank = exact(study.title) ? 100 : study.aliases.some(exact) ? 90 : exact(study.id) ? 85 : study.tags.some(exact) ? 80 : 0
-    return { study, index, rank }
-  }).sort((a, b) => b.rank - a.rank || a.index - b.index).map(result => result.study)
+  const normalized = normalizeStudySearch(query)
+  const terms = normalized ? normalized.split(' ') : []
+  const hasCat = Boolean(filters.category)
+  const hasTag = Boolean(filters.tag)
+  if (terms.length === 0 && !hasCat && !hasTag) return registry.studies
+
+  const matched: Array<{ study: Study; index: number; rank: number }> = []
+  const studies = registry.studies
+  for (let i = 0; i < studies.length; i++) {
+    const study = studies[i]
+    if (hasCat && study.category !== filters.category) continue
+    const idx = indexFor(study)
+    if (hasTag && !idx.tagSet.has(filters.tag!)) continue
+    if (terms.length > 0) {
+      let ok = true
+      for (let t = 0; t < terms.length; t++) {
+        const term = terms[t]
+        let found = false
+        for (let w = 0; w < idx.words.length; w++) {
+          if (idx.words[w].startsWith(term)) {
+            found = true
+            break
+          }
+        }
+        if (!found) {
+          ok = false
+          break
+        }
+      }
+      if (!ok) continue
+    }
+    let rank = 0
+    if (normalized !== '') {
+      if (idx.normTitle === normalized) rank = 100
+      else if (idx.normAliases.includes(normalized)) rank = 90
+      else if (idx.normId === normalized) rank = 85
+      else if (idx.normTags.includes(normalized)) rank = 80
+    }
+    matched.push({ study, index: i, rank })
+  }
+  if (normalized !== '') matched.sort((a, b) => b.rank - a.rank || a.index - b.index)
+  return matched.map(result => result.study)
 }
 
 /** One existing Pagefind record per study; no negated caveats in searchable content. */

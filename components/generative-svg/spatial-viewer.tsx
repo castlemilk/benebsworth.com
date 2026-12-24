@@ -209,12 +209,42 @@ export function SpatialViewer({
               size="sm"
               key={label}
               onClick={() =>
-                setView({ ...homeView, yaw: label === 'Side' ? 90 : 0, pitch: label === 'Top' ? 90 : 0 })
+                setView((v) => ({
+                  ...homeView,
+                  ...(v.perspective !== undefined ? { perspective: v.perspective } : {}),
+                  ...(v.shading !== undefined ? { shading: v.shading } : {}),
+                  yaw: label === 'Side' ? 90 : 0,
+                  pitch: label === 'Top' ? 90 : 0,
+                }))
               }
             >
               {label}
             </GammaButton>
           ))}
+        </div>
+        <div className={styles.buttonGroup}>
+          <GammaButton
+            type="button"
+            variant="secondary"
+            size="sm"
+            aria-pressed={(view.perspective ?? 0) > 0}
+            onClick={() =>
+              change({ perspective: (view.perspective ?? 0) > 0 ? 0 : 0.45 })
+            }
+          >
+            {(view.perspective ?? 0) > 0 ? 'Perspective' : 'Orthographic'}
+          </GammaButton>
+          <GammaButton
+            type="button"
+            variant="secondary"
+            size="sm"
+            aria-pressed={view.shading === 'engraved'}
+            onClick={() =>
+              change({ shading: view.shading === 'engraved' ? 'shaded' : 'engraved' })
+            }
+          >
+            {view.shading === 'engraved' ? 'Engraved' : 'Shaded'}
+          </GammaButton>
         </div>
         <div className={styles.exportRow}>
           <a

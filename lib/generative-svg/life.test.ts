@@ -7,7 +7,7 @@ import { rotate, homeView, spatialIds, spatialModel, spatialSvg } from './spatia
 
 describe('life sciences', () => {
   it('keeps a 3D counterpart and a bounded tunable illustration for each specimen', () => {
-    expect(series['Life sciences']).toHaveLength(16)
+    expect(series['Life sciences']).toHaveLength(27)
     for (const s of series['Life sciences']) {
       expect(spatialIds).toContain(s.id)
       expect(s.provenance).toBe('illustrative')

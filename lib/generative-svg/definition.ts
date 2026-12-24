@@ -13,15 +13,20 @@ export const lineTo = (to: Point): Extract<PathCommand, { op: 'L' }> => ({ op: '
 export const cubicTo = (control1: Point, control2: Point, to: Point): Extract<PathCommand, { op: 'C' }> => ({ op: 'C', control1, control2, to })
 export const closePath = (): Extract<PathCommand, { op: 'Z' }> => ({ op: 'Z' })
 
-// Fine engraving is an authored stroke tier, not a geometry perturbation or optional guide.
-type StrokeStyle = { emphasis?: boolean; stroke?: 'fine' }
+// Fine and hairline engraving are authored stroke tiers, not geometry perturbations or optional guides.
+export type StrokeTier = 'fine' | 'hairline'
+export type DashStyle = 'dashed' | 'dotted'
+export type FillTone = 'mist' | 'wash' | 'shade' | 'deep'
+type StrokeStyle = { emphasis?: boolean; stroke?: StrokeTier; dash?: DashStyle }
 /** Fill contours are explicitly closed and use even-odd holes, never background-colored paint. */
 export type PathMark = { kind: 'path'; commands: readonly PathCommand[]; role: InkRole } & (
   | ({ paint: 'stroke' } & StrokeStyle)
-  | { paint: 'fill'; tone?: 'wash' | 'shade'; emphasis?: never; stroke?: never })
-export type Mark = PathMark | (StrokeStyle & (
+  | { paint: 'fill'; tone?: FillTone; emphasis?: never; stroke?: never; dash?: never })
+export type CircleMark = { kind: 'circle'; center: Point; radius: number; role: InkRole } & (
+  | ({ paint?: 'stroke'; tone?: never } & StrokeStyle)
+  | { paint: 'fill'; tone?: FillTone; emphasis?: never; stroke?: never; dash?: never })
+export type Mark = PathMark | CircleMark | (StrokeStyle & (
   | { kind: 'line'; points: readonly Point[]; role: InkRole; closed?: boolean }
-  | { kind: 'circle'; center: Point; radius: number; role: InkRole }
   | { kind: 'text'; at: Point; text: string; role: InkRole }))
 
 /** Includes cubic controls, so bounding these points conservatively bounds each curve. */

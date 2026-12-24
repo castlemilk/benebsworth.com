@@ -1,13 +1,18 @@
 import { pathPoints, type PathMark } from './definition'
 
+export const FILL_TONES = ['mist', 'wash', 'shade', 'deep'] as const
+export const STROKE_TIERS = ['fine', 'hairline'] as const
+export const DASH_STYLES = ['dashed', 'dotted'] as const
+
 /** A deliberately small path language, validated even at the direct markup entry point. */
 export function validatePathMark(mark: PathMark): void {
-  const fields = ['kind', 'commands', 'role', 'paint', ...(mark.paint === 'stroke' ? ['emphasis', 'stroke'] : ['tone'])]
+  const fields = ['kind', 'commands', 'role', 'paint', ...(mark.paint === 'stroke' ? ['emphasis', 'stroke', 'dash'] : ['tone'])]
   if (mark.kind !== 'path' || Object.keys(mark).some(key => !fields.includes(key))
     || !['ink', 'accent', 'guide'].includes(mark.role)
     || !['stroke', 'fill'].includes(mark.paint)
-    || mark.paint === 'fill' && mark.tone !== undefined && !['wash','shade'].includes(mark.tone)
-    || mark.stroke !== undefined && mark.stroke !== 'fine'
+    || mark.paint === 'fill' && mark.tone !== undefined && !(FILL_TONES as readonly string[]).includes(mark.tone)
+    || mark.stroke !== undefined && !(STROKE_TIERS as readonly string[]).includes(mark.stroke)
+    || mark.dash !== undefined && !(DASH_STYLES as readonly string[]).includes(mark.dash)
     || mark.emphasis !== undefined && typeof mark.emphasis !== 'boolean') throw new Error('Invalid path paint')
   if (!Array.isArray(mark.commands) || mark.commands.length === 0) throw new Error('Invalid path commands')
 

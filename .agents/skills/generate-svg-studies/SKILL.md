@@ -27,7 +27,16 @@ Sampled curves are approximations. An illustrative prism does not acquire a refr
 - Keep scientific/data marks distinct from optional guides. Selected states need a non-color cue that survives monochrome and minimum emphasis. Do not use accepting-state rings to mean mere selection in an automaton.
 - For dense decorative engraving, the optional `stroke: 'fine'` tier scales the chosen line weight by 0.4 without moving geometry. Do not hide decorative detail in construction guides or silently change existing figures. Inspect the maximum-weight specimen: radial contour spacing is not perpendicular stroke clearance. See `ornamental-studies.ts` for original polar ornaments and an equal-area seed construction.
 
-Read [Model and review checks](references/model-checks.md) for numerical or graph-specific test choices.
+Read [Model and review checks](references/model-checks.md) for numerical or graph-specific test choices, and [Algorithmic Realism Engine](references/realism-engine.md) when building 3D-shaded solids, cutaways, lofted hulls, molecular structures, marching-squares scalar fields, or engraved fauna/anatomical studies.
+
+## Realism, determinism & byte budget at scale
+
+- For realistic 3D models and technical cutaways, use `lib/generative-svg/realism.ts` (`renderScene3D` with `creaseMode: 'crease'`, `shadow: true`, `specularRim: true`, `loftedHull3D`, `revolvedSolid3D`, `sweptTube3D`, `molecule3D`, `marchingSquaresContours`, `hatchPolygon2D`, `shadedSilhouette2D`).
+- Prefer `creaseMode: 'crease'` or `'silhouette'` with `cull: true` on closed 3D solids so smooth surfaces look sculpted rather than wireframed and stay lean (~4–16 KB SVG per study).
+- Never pass `clampPoint` directly as `pts.map(clampPoint)` (its second `pad` argument receives the array index).
+- Keep all depth sorting and tonal thresholds quantized with deterministic tie-breaking so SSR (Node) and browser (Chromium) emit byte-identical SVGs with zero React hydration mismatches.
+- Respect locked test contracts: `STUDY_CATEGORIES`, `life.test.ts` (`'Biology'` / `'Anatomy'` count), `registry.test.ts` (`Electronics` + `modulation`), lowercase letter-leading kebab-case tags, and strict `[8, 312] × [8, 232]` bounds across every parameter step.
+- Render 5×5 dark contact-sheet PNGs via `sharp` and visually inspect every new batch before finalizing tests.
 
 ## Verify the complete journey
 

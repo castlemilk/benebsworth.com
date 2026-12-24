@@ -6,15 +6,51 @@ import { ORNAMENTAL_STUDIES } from './ornamental-studies'
 import { PATTERN_ATLAS_STUDIES } from './pattern-atlas'
 import { ARTISTIC_NATURE } from './artistic-nature'
 import { ARTISTIC_PAPER_INK } from './artistic-paper-ink'
+import { HIGH_FIDELITY_PLATES } from './plates'
+import { FAUNA_STUDIES } from './fauna'
+import { SCIFI_PHYSICS_STUDIES } from './scifi-physics'
+import { SCIFI_TECH_STUDIES } from './scifi-tech'
+import { SCIFI_FORMS_STUDIES } from './scifi-forms'
+import { SCIFI_COSMOS_STUDIES } from './scifi-cosmos'
+import { SCIFI_QUANTUM_STUDIES } from './scifi-quantum'
+import { SCIFI_CYBER_STUDIES } from './scifi-cyber'
+import { SCIFI_HUD_STUDIES } from './scifi-hud'
+import { SCIFI_COMPUTE_STUDIES } from './scifi-compute'
+import { SCIFI_MATH_STUDIES } from './scifi-math'
+import { SCIFI_ARCH_STUDIES } from './scifi-arch'
+import { SCIFI_BIO_STUDIES } from './scifi-bio'
+import { REAL_AEROSPACE_STUDIES } from './real-aerospace'
+import { REAL_MECHA_STUDIES } from './real-mecha'
+import { REAL_ENERGY_STUDIES } from './real-energy'
+import { REAL_OPTICS_STUDIES } from './real-optics'
+import { REAL_FAUNA_STUDIES } from './real-fauna'
+import { REAL_ANATOMY_STUDIES } from './real-anatomy'
+import { REAL_MATERIALS_STUDIES } from './real-materials'
+import { REAL_ARCH_STUDIES } from './real-arch'
+import { REAL_COMPUTE_STUDIES } from './real-compute'
+import { REAL_MATH3D_STUDIES } from './real-math3d'
+import { REAL_INSTRUMENTS_STUDIES } from './real-instruments'
+import { REAL_HUD_STUDIES } from './real-hud'
+import { STUDIO_VEHICLES_STUDIES } from './studio-vehicles'
+import { STUDIO_OPTICS_ART_STUDIES } from './studio-optics-art'
+import { STUDIO_MEGAFAUNA_STUDIES } from './studio-megafauna'
+import { STUDIO_BOTANY_STUDIES } from './studio-botany'
+import { STUDIO_SCIFI_WORLDS_STUDIES } from './studio-scifi-worlds'
+import { STUDIO_ELECTRONICS_STUDIES } from './studio-electronics'
+import { STUDIO_CHEMISTRY_STUDIES } from './studio-chemistry'
+import { STUDIO_ARCHITECTURE_STUDIES } from './studio-architecture'
+import { STUDIO_GADGETS_STUDIES } from './studio-weapons-relics'
+import { STUDIO_FLUID_CHAOS_STUDIES } from './studio-fluid-chaos'
+import { STUDIO_COSMOS2_STUDIES } from './studio-cosmos2'
 
 import { createStudyRegistry } from './registry'
 import { markPoints, parametersFor, type Study, type Point, type InkRole, type Mark, type Geometry } from './definition'
-import { validatePathMark } from './path'
+import { DASH_STYLES, FILL_TONES, STROKE_TIERS, validatePathMark } from './path'
 export { parametersFor, moveTo, lineTo, cubicTo, closePath, pathPoints, markPoints } from './definition'
-export type { Study, Point, InkRole, Mark, PathCommand, PathMark, Geometry, Parameter } from './definition'
+export type { Study, Point, InkRole, Mark, CircleMark, PathCommand, PathMark, Geometry, Parameter, StrokeTier, DashStyle, FillTone } from './definition'
 
 const line = (points: readonly Point[], role: InkRole = 'ink', closed = false): Extract<Mark, { kind: 'line' }> => ({ kind: 'line', points, role, closed })
-const circle = (center: Point, radius: number, role: InkRole = 'ink'): Extract<Mark, { kind: 'circle' }> => ({ kind: 'circle', center, radius, role })
+const circle = (center: Point, radius: number, role: InkRole = 'ink'): Extract<Mark, { kind: 'circle'; paint?: 'stroke' }> => ({ kind: 'circle', center, radius, role })
 const axes = (): Mark[] => [line([[28, 120], [292, 120]], 'guide'), line([[32, 28], [32, 212]], 'guide')]
 export function sampleCurve(fn: (x: number) => number, from: number, to: number, count = 256): Point[] {
   if (!Number.isFinite(from) || !Number.isFinite(to) || to <= from || !Number.isInteger(count) || count < 2 || count > 4096) throw new Error('Invalid sampling domain')
@@ -161,19 +197,84 @@ const DEFINITIONS: readonly Study[] = [
   ...COLLECTION_STUDIES,
   ...BIOLOGY,
   ...ANATOMY,
+  ...HIGH_FIDELITY_PLATES,
+  ...FAUNA_STUDIES,
+  ...SCIFI_PHYSICS_STUDIES,
+  ...SCIFI_TECH_STUDIES,
+  ...SCIFI_FORMS_STUDIES,
+  ...SCIFI_COSMOS_STUDIES,
+  ...SCIFI_QUANTUM_STUDIES,
+  ...SCIFI_CYBER_STUDIES,
+  ...SCIFI_HUD_STUDIES,
+  ...SCIFI_COMPUTE_STUDIES,
+  ...SCIFI_MATH_STUDIES,
+  ...SCIFI_ARCH_STUDIES,
+  ...SCIFI_BIO_STUDIES,
+  ...REAL_AEROSPACE_STUDIES,
+  ...REAL_MECHA_STUDIES,
+  ...REAL_ENERGY_STUDIES,
+  ...REAL_OPTICS_STUDIES,
+  ...REAL_FAUNA_STUDIES,
+  ...REAL_ANATOMY_STUDIES,
+  ...REAL_MATERIALS_STUDIES,
+  ...REAL_ARCH_STUDIES,
+  ...REAL_COMPUTE_STUDIES,
+  ...REAL_MATH3D_STUDIES,
+  ...REAL_INSTRUMENTS_STUDIES,
+  ...REAL_HUD_STUDIES,
+  ...STUDIO_VEHICLES_STUDIES,
+  ...STUDIO_OPTICS_ART_STUDIES,
+  ...STUDIO_MEGAFAUNA_STUDIES,
+  ...STUDIO_BOTANY_STUDIES,
+  ...STUDIO_SCIFI_WORLDS_STUDIES,
+  ...STUDIO_ELECTRONICS_STUDIES,
+  ...STUDIO_CHEMISTRY_STUDIES,
+  ...STUDIO_ARCHITECTURE_STUDIES,
+  ...STUDIO_GADGETS_STUDIES,
+  ...STUDIO_FLUID_CHAOS_STUDIES,
+  ...STUDIO_COSMOS2_STUDIES,
 ]
 
 export const STUDY_REGISTRY = createStudyRegistry(DEFINITIONS)
 export const STUDIES = STUDY_REGISTRY.studies
 
+const DEFAULT_GEOMETRY_CACHE = new WeakMap<Study, Geometry>()
+
+function isDefaultValues(study: Study, values: Readonly<Record<string, number>>): boolean {
+  const keys = Object.keys(values)
+  if (keys.length === 0) return true
+  if (keys.length > study.parameters.length) return false
+  for (const key of keys) {
+    const param = study.parameters.find((p) => p.key === key)
+    if (!param || values[key] !== param.initial) return false
+  }
+  return true
+}
+
 export function geometryFor(study: Study, values: Readonly<Record<string, number>> = {}): Geometry {
+  const useCache = isDefaultValues(study, values)
+  if (useCache) {
+    const cached = DEFAULT_GEOMETRY_CACHE.get(study)
+    if (cached) return cached
+  }
   const geometry = study.model(parametersFor(study, values))
   for (const mark of geometry.marks) {
-    if (mark.stroke !== undefined && mark.stroke !== 'fine') throw new Error('Invalid stroke tier')
-    if (mark.kind === 'path') validatePathMark(mark)
+    if (mark.kind === 'path') {
+      validatePathMark(mark)
+    } else {
+      if (mark.kind === 'circle' && mark.paint === 'fill') {
+        if (mark.stroke !== undefined || mark.emphasis !== undefined || mark.dash !== undefined) throw new Error('Invalid circle paint')
+        if (mark.tone !== undefined && !(FILL_TONES as readonly string[]).includes(mark.tone)) throw new Error('Invalid fill tone')
+      } else {
+        if (mark.kind === 'circle' && ((mark.paint !== undefined && mark.paint !== 'stroke') || mark.tone !== undefined)) throw new Error('Invalid circle paint')
+        if (mark.stroke !== undefined && !(STROKE_TIERS as readonly string[]).includes(mark.stroke)) throw new Error('Invalid stroke tier')
+        if (mark.dash !== undefined && !(DASH_STYLES as readonly string[]).includes(mark.dash)) throw new Error('Invalid dash style')
+      }
+    }
     const points = markPoints(mark)
     for (const [x, y] of points) if (!Number.isFinite(x) || !Number.isFinite(y) || x < 8 || x > 312 || y < 8 || y > 232) throw new Error('Geometry exceeds the drawing bounds')
     if (mark.kind === 'circle' && (!Number.isFinite(mark.radius) || mark.radius <= 0 || mark.center[0] - mark.radius < 8 || mark.center[0] + mark.radius > 312 || mark.center[1] - mark.radius < 8 || mark.center[1] + mark.radius > 232)) throw new Error('Circle exceeds the drawing bounds')
   }
+  if (useCache) DEFAULT_GEOMETRY_CACHE.set(study, geometry)
   return geometry
 }

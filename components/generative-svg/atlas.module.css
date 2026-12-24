@@ -200,39 +200,150 @@
   color: var(--ink);
 }
 
-/* 4-column Gallery specimen tiles */
+/* Compact density / scope pill switchers */
+.miniSwitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--gamma-surface-2);
+}
+
+.miniSwitch button {
+  min-height: 28px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--faint);
+  font: 600 0.76rem/1 var(--gamma-font-code);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.miniSwitch button:hover {
+  color: var(--ink);
+}
+
+.miniSwitch button[aria-pressed='true'] {
+  background: var(--gamma-surface);
+  border-color: color-mix(in srgb, var(--ink) 12%, var(--edge));
+  color: var(--ink);
+  box-shadow: var(--gamma-shadow-low);
+}
+
+.labelToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 0.78rem/1 var(--gamma-font-ui);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.labelToggle:hover {
+  border-color: color-mix(in srgb, var(--ink) 28%, var(--edge));
+}
+
+.labelToggle[aria-pressed='true'] {
+  background: var(--gamma-accent-soft);
+  border-color: color-mix(in srgb, var(--bright) 45%, var(--edge));
+  color: var(--bright);
+}
+
+.graphScopeBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-top: 14px;
+}
+
+.scopeHint {
+  font: 400 0.82rem/1.4 var(--gamma-font-ui);
+  color: var(--faint);
+}
+
+/* Dense Gallery specimen tiles (4 / 6 / 8 columns + optional label-free mode) */
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  gap: 12px;
+}
+
+.grid[data-density='6'] {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.grid[data-density='8'] {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 7px;
 }
 
 .tile {
   display: grid;
   align-content: start;
-  gap: 10px;
-  padding: 12px 12px 14px;
+  gap: 8px;
+  padding: 9px 9px 11px;
   border: 1px solid var(--edge);
-  border-radius: 11px;
+  border-radius: 10px;
   background: var(--gamma-surface);
   color: var(--ink);
   text-align: left;
   cursor: pointer;
   transition:
-    border-color 160ms ease,
-    background-color 160ms ease,
-    box-shadow 160ms ease,
-    transform 180ms ease;
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 170ms ease;
+}
+
+.grid[data-density='6'] .tile {
+  padding: 6px 6px 8px;
+  gap: 6px;
+  border-radius: 8px;
+}
+
+.grid[data-density='8'] .tile {
+  padding: 4px 4px 6px;
+  gap: 4px;
+  border-radius: 7px;
+}
+
+.grid[data-labels='hidden'] .tile {
+  padding: 4px;
+  gap: 0;
 }
 
 .tilePlate {
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 3;
-  padding: 6px;
-  border-radius: 7px;
+  padding: 5px;
+  border-radius: 6px;
   background: var(--paper);
   overflow: hidden;
+}
+
+.grid[data-density='6'] .tilePlate,
+.grid[data-density='8'] .tilePlate {
+  padding: 3px;
+}
+
+.grid[data-labels='hidden'] .tilePlate {
+  border-radius: 5px;
 }
 
 .tilePlate img,
@@ -249,9 +360,31 @@
 .tileLabel {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: 6px;
   padding-inline: 2px;
-  font: 460 clamp(0.95rem, 1.3vw, 1.12rem)/1.2 var(--font-editorial-display), Georgia, serif;
+  font: 460 clamp(0.82rem, 1.05vw, 0.98rem)/1.18 var(--font-editorial-display), Georgia, serif;
+}
+
+.grid[data-density='6'] .tileLabel {
+  font-size: 0.82rem;
+}
+
+.grid[data-density='8'] .tileLabel {
+  font-size: 0.74rem;
+}
+
+@media (max-width: 1020px) {
+  .grid[data-density='6'],
+  .grid[data-density='8'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .grid[data-density='6'],
+  .grid[data-density='8'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .tileLabel small {

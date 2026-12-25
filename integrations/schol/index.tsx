@@ -4,10 +4,13 @@ import '@schol/viewer/styles.css'
 import { ScholViewer as Viewer, type ScholViewerProps } from '@schol/viewer'
 import { ThemeToggle } from '@/components/theme/theme-toggle'
 import { useTheme } from '@/components/theme/use-theme'
+import { LastView, OpeningFigure, OpeningFiles } from './opening-figure'
 
 /** Bind local navigation and the page theme without forking Schol's renderer. */
 export function ScholViewer({ theme = 'site', ...props }: ScholViewerProps) {
   const { resolvedTheme } = useTheme()
+  const page = props.layout === 'page'
+  const plain = !props.initialStudy || props.initialStudy === 'skeleton'
   return (
     <>
       <Viewer
@@ -17,6 +20,9 @@ export function ScholViewer({ theme = 'site', ...props }: ScholViewerProps) {
         {...props}
         theme={theme === 'site' ? resolvedTheme : theme}
       />
+      {plain && <OpeningFigure page={page} />}
+      {page && <OpeningFiles />}
+      {page && <LastView />}
       {/* Chromium can abort the document snapshot when switching between live canvases.
           Mount this rule with Schol so other pages keep their transitions. */}
       <style>{'@view-transition { navigation: none; }'}</style>

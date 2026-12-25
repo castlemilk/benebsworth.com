@@ -1,4 +1,5 @@
 .schol-stage {
+  position: relative;
   --schol-height: 100%;
   height: clamp(445px, calc(100svh - 17.5rem), 820px);
   scroll-margin-top: calc(var(--site-nav-height, 0px) + 1rem);

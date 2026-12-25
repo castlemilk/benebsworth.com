@@ -45,6 +45,12 @@
 [data-schol-link] .schol-opening[data-page] {
   display: none;
 }
+/* One message at a time: the viewer's own would sit behind the picture. A link
+   to another view has no picture, so it keeps that message. */
+.schol:has(+ .schol-opening:not([data-page])) .schol-loading,
+:root:not([data-schol-link]) .schol:has(+ .schol-opening) .schol-loading {
+  visibility: hidden;
+}
 @container (min-width: 800px) {
   .schol-opening:not([data-page]) {
     --figure-top: calc(19.4% + 29px);

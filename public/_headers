@@ -23,6 +23,16 @@
 /blog/*.webp
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
+# The knowledge map, its details and its search are named by their content.
+/knowledge-data/graph-*
+  Cache-Control: public, max-age=31536000, immutable
+
+/knowledge-data/details-*
+  Cache-Control: public, max-age=31536000, immutable
+
+/knowledge-data/search-*
+  Cache-Control: public, max-age=31536000, immutable
+
 /topics/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
 

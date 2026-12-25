@@ -10,6 +10,8 @@ import {
   attachKnowledgePreviews, KNOWLEDGE_CATALOG_PATH, KNOWLEDGE_OUTPUT_DIR, KNOWLEDGE_PUBLIC_PATH,
   type KnowledgeCatalog, type KnowledgePreviewLink,
 } from '../lib/knowledge/library'
+import { settleLayouts } from '../lib/knowledge/layout'
+import { packGraph } from '../lib/knowledge/model'
 
 const CACHE_FILE = 'content/knowledge/enrichment.json'
 const LOCK_FILE = '.knowledge-index.lock'
@@ -83,7 +85,7 @@ async function run() {
   if (model) write(CACHE_FILE, cacheJson(result.cache))
 
   const files = new Map<string, string>()
-  const saveArtifact = (kind: 'preview' | 'search', value: unknown) => {
+  const saveArtifact = (kind: 'preview' | 'search' | 'graph' | 'details', value: unknown) => {
     const text = json(value)
     const name = `${kind}-${digest(text)}.json`
     files.set(`${KNOWLEDGE_OUTPUT_DIR}/${name}`, text)
@@ -112,11 +114,25 @@ async function run() {
     ...(byId.get(node.id) ?? { id: node.id, kind: node.kind, title: node.label, summary: node.blurb }),
     priority: degrees.get(node.id) ?? 0,
   })))
-  const catalog: KnowledgeCatalog = { version: 1, searchUrl: saveArtifact('search', search), previews }
+  // The map opens on these settled positions, so visitors don't wait for a layout.
+  const place = new Map(projected.nodes.map((node, i) => [node.id, i]))
+  const { core, details } = packGraph(projected, settleLayouts({
+    kinds: projected.nodes.map(node => node.kind),
+    art: projected.nodes.map(node => Boolean(node.art)),
+    links: projected.edges.flatMap(({ source, target, kind }) => {
+      const from = place.get(source)
+      const to = place.get(target)
+      return from === undefined || to === undefined ? [] : [{ source: from, target: to, kind }]
+    }),
+  }))
+  const catalog: KnowledgeCatalog = {
+    version: 1, searchUrl: saveArtifact('search', search),
+    graphUrl: saveArtifact('graph', core), detailsUrl: saveArtifact('details', details), previews,
+  }
   files.set(KNOWLEDGE_CATALOG_PATH, json(catalog))
 
   const obsolete = (existsSync(KNOWLEDGE_OUTPUT_DIR) ? readdirSync(KNOWLEDGE_OUTPUT_DIR) : [])
-    .filter(name => /^(?:preview|search)-[a-f0-9]{24}\.json$/.test(name))
+    .filter(name => /^(?:preview|search|graph|details)-[a-f0-9]{24}\.json$/.test(name))
     .map(name => `${KNOWLEDGE_OUTPUT_DIR}/${name}`)
     .filter(file => !files.has(file))
   if (mode === 'check') {

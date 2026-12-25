@@ -78,3 +78,16 @@ test('a slow click draws a line at the top until the next page is ready', async 
   await expect(page).toHaveURL(/\/lab\/$/)
   await expect(page.locator('.page-turn')).toHaveCount(0)
 })
+
+test('a Lab inside an article is already at its full height when a reader reaches it', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await gotoSettled(page, '/blog/every-orbit-draws-a-perfect-circle-in-velocity-space/')
+  const lab = page.locator('[data-spatial-lab="kepler-equal-areas"]')
+  await expect(lab.locator('[data-workbench]')).toBeAttached()
+  await expect(lab.locator('canvas')).toHaveCount(0)
+  const height = async () => (await lab.boundingBox())!.height
+  const before = await height()
+  await lab.scrollIntoViewIfNeeded()
+  await lab.locator('canvas').waitFor()
+  expect(Math.abs(await height() - before)).toBeLessThan(2)
+})

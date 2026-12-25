@@ -5,10 +5,11 @@ import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { Pause, Play, RotateCcw, ScanLine } from 'lucide-react'
 import type { CameraView, SpatialLesson } from '@/lib/lab/spatial/types'
+import { useNear } from '@/components/motion/use-near'
 import { useScrollActivity } from '@/components/mdx/use-scroll-activity'
 import { CurveDiagram, curveDiagramStills } from './curve-diagram'
 
-// Three.js comes last: the drawing's place is already on the page, with everything around it.
+// Three.js comes last, once the reader is near: the drawing's place is already on the page.
 const SpatialScene = dynamic(() => import('./scene').then(m => m.SpatialScene), { ssr: false })
 
 const TAU = 2 * Math.PI
@@ -19,6 +20,7 @@ const buttonClass = 'inline-flex min-h-10 items-center justify-center gap-2 roun
 export function SpatialWorkbench({ lesson, page = false }: { lesson: SpatialLesson; page?: boolean }) {
   const id = useId()
   const root = useRef<HTMLElement>(null)
+  const near = useNear(root)
   const [params, setParams] = useState({ ...lesson.defaults })
   const startingPhase = (lesson.inspectionStart ?? 0) * TAU
   const [phase, setPhase] = useState(startingPhase)
@@ -75,7 +77,7 @@ export function SpatialWorkbench({ lesson, page = false }: { lesson: SpatialLess
     </div>
     <div data-spatial-stage className={hasDiagram ? 'grid items-center bg-[#f4efdf] @min-[700px]:grid-cols-[minmax(0,1fr)_minmax(320px,35%)]' : undefined}>
       <div className="relative h-[330px] overflow-hidden bg-[#080d18] sm:h-[460px]" style={{ backgroundImage: 'radial-gradient(ellipse at 50% 40%, #15233b 0%, #080d18 72%)' }}>
-        <SpatialScene frame={frame} title={lesson.title} view={view} cameraDistance={lesson.cameraDistance} cameraReset={cameraReset} onFallback={onFallback} />
+        {near && <SpatialScene frame={frame} title={lesson.title} view={view} cameraDistance={lesson.cameraDistance} cameraReset={cameraReset} onFallback={onFallback} />}
         <div className="pointer-events-none absolute left-4 top-4 flex items-center gap-2 font-label text-[0.8125rem] font-semibold uppercase tracking-widest text-slate-300"><span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: lesson.accent }} /> {playing ? 'Live model' : 'Inspecting frame'}</div>
         {!projected && <p className="pointer-events-none absolute bottom-4 right-4 hidden font-label text-[0.8125rem] font-semibold tracking-wide text-slate-400 sm:block">Drag to orbit · pinch to zoom</p>}
       </div>

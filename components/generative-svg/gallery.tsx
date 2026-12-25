@@ -12,7 +12,7 @@ import { atlasInk, specimenInk } from '@/lib/generative-svg/atlas'
 import { StyleLab } from './style-lab'
 import { searchStudies, studyUrl } from '@/lib/generative-svg/registry'
 import { RangeSlider } from '@/components/gamma/RangeSlider'
-import { useNear } from './near'
+import { useNear } from '@/components/motion/use-near'
 import { Dock, FIRST_SHOWN, ONE_PHONE_PAGE, Wall, WallCard, hang, isLarge, studyFile, type ViewMode, type WallDensity } from './wall'
 import { cx } from './gallery-cx'
 

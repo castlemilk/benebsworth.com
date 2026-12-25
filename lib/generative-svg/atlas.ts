@@ -133,7 +133,9 @@ export function edition(
         return [p.key, Number((p.min + index * p.step).toFixed(10))]
       }),
     )
-    return { study, values, svg: renderStudySvg(study, values, specimenInk(study, ink)) }
+    // Drawn when first asked for: a sheet is far down its page, and drawing all of it at once blocks a phone.
+    let svg = ''
+    return { study, values, get svg() { return (svg ||= renderStudySvg(study, values, specimenInk(study, ink))) } }
   })
 }
 

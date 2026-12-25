@@ -12,6 +12,7 @@ import { atlasInk, specimenInk } from '@/lib/generative-svg/atlas'
 import { StyleLab } from './style-lab'
 import { searchStudies, studyUrl } from '@/lib/generative-svg/registry'
 import { RangeSlider } from '@/components/gamma/RangeSlider'
+import { useNear } from './near'
 import { Dock, FIRST_SHOWN, ONE_PHONE_PAGE, Wall, WallCard, hang, isLarge, studyFile, type ViewMode, type WallDensity } from './wall'
 import { cx } from './gallery-cx'
 
@@ -51,18 +52,6 @@ function thumbnailFor(study: Study, appearance: Appearance) {
 
 const SPATIAL_SET = new Set<string>(spatialIds)
 const HUNG = hang(STUDIES)
-
-/** True once the element has been near the screen. Always true where that can't be observed. */
-function useNear(ref: React.RefObject<Element | null>, wanted: boolean) {
-  const [near, setNear] = useState(false)
-  useEffect(() => {
-    if (!wanted || near || typeof IntersectionObserver === 'undefined') return
-    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), { rootMargin: '400px' })
-    observer.observe(ref.current!)
-    return () => observer.disconnect()
-  }, [ref, wanted, near])
-  return near || typeof IntersectionObserver === 'undefined'
-}
 
 /**
  * A thumbnail is a file made at build time (scripts/gen-ink.mts) and fetched as it comes near, so a

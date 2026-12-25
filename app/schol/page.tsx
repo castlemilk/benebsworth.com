@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { ScholViewer } from '@/integrations/schol'
+import { openingScript } from '@/integrations/schol/opening'
 
 export const metadata: Metadata = {
   title: 'Schol · Interactive human anatomy',
@@ -8,5 +9,10 @@ export const metadata: Metadata = {
 }
 
 export default function AnatomyPage() {
-  return <ScholViewer layout="page" />
+  return (
+    <>
+      <script dangerouslySetInnerHTML={{ __html: openingScript }} />
+      <ScholViewer layout="page" />
+    </>
+  )
 }

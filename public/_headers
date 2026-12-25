@@ -42,6 +42,22 @@
 /lab/previews/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
+# Schol's rig files are binary, and Cloudflare only compresses the types it
+# lists. Protobuf is on that list; a plain .bin is not. This takes the face
+# from about 15 MB to 8 MB.
+/schol/models/rig/*.bin
+  Content-Type: application/x-protobuf
+
+# The decoder only changes with three.js.
+/schol/draco/*
+  Cache-Control: public, max-age=86400
+
+/schol/studies/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/schol/conditions/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
 # Model-generated benchmark artifacts: opaque origin (CSP sandbox) even when
 # opened top-level, and no network beyond inline content — model HTML must
 # never read site storage/cookies or phone home, whether framed or full-page.

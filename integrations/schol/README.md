@@ -2,6 +2,16 @@
 
 The page and project embed use the private `@schol/viewer` package built in the Schol repository. This adapter supplies site-specific navigation and theme controls. Keep the models, previews, Draco decoder, descriptions and attribution in `public/schol/`. Only one live viewer should be mounted per document. For galleries or metadata import `scholStudies` and `studyHref` from `@schol/viewer/studies`.
 
+## The first seconds
+
+The viewer's script and its first model take a while to arrive, so the page does three things around it (`opening.ts`, `opening-figure.tsx`):
+
+- `public/schol-opening.avif` stands where the skeleton will stand, and goes once the model is drawn. It never shows for a link to another view.
+- The skeleton and its decoder start downloading as soon as the viewer's scripts have arrived, while those still run. Starting any sooner delays the controls. A link starts its own files too: `filesForLink` maps a query to them. When the viewer needs other files first, change that function.
+- Leaving the page saves the current link in the browser. The next plain visit to `/schol/` offers the way back.
+
+`e2e/schol-opening.spec.ts` checks that the picture and the model line up at two sizes, and that no file is fetched twice. If a new viewer frames the skeleton differently, change the four `--figure` pairs in `opening.css`. To redraw the picture, take the canvas alone from the opening view, on a transparent ground.
+
 ## Facial animation
 
 Try [a smile while walking](/schol/?mode=head&movement=walking&expression=smile&camera=front&playing=1).

@@ -1,9 +1,10 @@
 'use client'
 
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { create } from 'zustand'
 import { ScholViewer } from '@/integrations/schol'
+import { fetchAfterScripts, OPENING_FILES } from '@/integrations/schol/opening'
 import './schol-live.css'
 
 const useLaunch = create(() => ({ href: '/schol/' }))
@@ -21,9 +22,25 @@ export function ScholViewerLink({ className, children }: { className: string; ch
 export function ScholLive() {
   useEffect(() => () => setLink('/schol/'), [])
   const [guide, showGuide] = useState(false)
+  const stage = useRef<HTMLDivElement>(null)
+  // The viewer's scripts set off near the window, and its model right behind them.
+  useEffect(() => {
+    if (!stage.current || typeof IntersectionObserver === 'undefined') return
+    let cancel = () => {}
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return
+      observer.disconnect()
+      cancel = fetchAfterScripts(OPENING_FILES)
+    }, { rootMargin: '100% 0px' })
+    observer.observe(stage.current)
+    return () => {
+      observer.disconnect()
+      cancel()
+    }
+  }, [])
   return (
     <>
-      <div className="schol-stage">
+      <div className="schol-stage" ref={stage}>
         <ScholViewer onViewLinkChange={setLink} />
       </div>
       <figcaption className="schol-guide">

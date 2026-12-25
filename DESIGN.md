@@ -95,3 +95,11 @@ Hiking has its own natural trail-journal identity, distinct from the red handwri
 
 ## Two inks, 24 December 2026
 The owner asked for a new design for the landing page, blog, vectors and hiking: expensive, with unusual and intelligent animation, and simplified forms on phones for Lighthouse. `docs/design/TWO-INKS.md` is the authority for those pages. It overrides, for them only, the 72rem column, the sticky header and breadcrumbs, topic icons and pills, the landing word grid's place, the landing's live lab previews and the hiking card reels. The table there says how to put each one back. Every other page keeps the rules above.
+
+## Knowledge, 25 December 2026
+The owner asked to make Knowledge smarter and faster without dropping a feature. The console keeps its hardware look; its red is now the site's red ink, #b32624.
+
+- **Data.** `scripts/index-knowledge.mts` settles the drift, lanes and cloud layouts at build time and writes them with the graph to `public/knowledge-data/graph-*.json` and `details-*.json`. The page holds only counts and eight topics.
+- **Map.** `components/knowledge/graph-map.ts` paints the canvas and stops when nothing moves. The force layout runs in `layout-worker.ts`, on the first drag or layer change. Names stay 11 px or larger at every zoom.
+- **Smarter.** A route between any two items prefers specific topics over busy ones. Closest items share the rarest topics. The search forgives a slip and works from the arrow keys.
+- **Skin.** `scripts/trim-hardware-skin.mjs` writes the console's share of the hardware CSS. Run it after changing `components/ui/hardware`.

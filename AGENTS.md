@@ -15,9 +15,11 @@ search `node_modules/@ui-sdk/react/docs/core.md` by heading, and read
 `rendering.md` next to it.
 
 - Packages: `@ui-sdk/react` + `@ui-sdk/core` (npm).
-- Styles: `app/globals.css` imports `@ui-sdk/core/web.css` in
-  `layer(components)` after Tailwind — keep that order so Tailwind's base
-  doesn't reset the skin.
+- Styles: `components/knowledge/hardware.generated.css` holds the parts of
+  `@ui-sdk/core/web.css` and `components/ui/hardware/*.css` that the console
+  uses. Run `node scripts/trim-hardware-skin.mjs` after changing the skin or
+  giving the console a new hardware part. Keep the SDK rules in
+  `@layer components`, so Tailwind's base doesn't reset the skin.
 - Components come from the SPEC-01 shadcn registry, registered as
   `@spec-01` in `components.json`: `npx shadcn@latest add @spec-01/<name>`.
 - Only the knowledge console is wrapped in `<Hardware>` (`components/ui/hardware.tsx`).

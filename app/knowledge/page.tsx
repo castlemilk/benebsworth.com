@@ -1,12 +1,14 @@
-import './hardware-skin.css'
+import '@/components/knowledge/hardware.generated.css'
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
+import { preload } from 'react-dom'
 import { SiteNav } from '@/components/site/site-nav'
 import { SiteFooter } from '@/components/site/site-footer'
 import { JsonLd, breadcrumbLd } from '@/components/seo/json-ld'
 import { loadKnowledgeLibrary } from '@/lib/knowledge/library'
 import { Hardware } from '@/components/ui/hardware'
-import { KnowledgeConsoleLoader } from '@/components/knowledge/knowledge-console-loader'
+import { summarizeKnowledge } from '@/lib/knowledge/summary'
+import { KnowledgeConsole } from '@/components/knowledge/knowledge-console'
 
 // SPEC-01 hardware skin typeface — scoped to /knowledge so other routes never
 // preload or emit 4 unused IBM Plex Mono font files.
@@ -18,7 +20,12 @@ const plexMono = localFont({
     { path: '../fonts/ibm-plex-mono-500.woff2', weight: '500' },
   ],
   variable: '--font-plex-mono',
+  // The map's data matters more to the first few seconds than its lettering.
+  preload: false,
 })
+
+// The site's red ink, #b32624, as the skin wants it.
+const RED_INK = { l: 0.5, c: 0.18, h: 27.5 }
 
 export const metadata: Metadata = {
   title: 'Knowledge graph',
@@ -28,7 +35,8 @@ export const metadata: Metadata = {
 }
 
 export default function KnowledgePage() {
-  const graph = loadKnowledgeLibrary()
+  const summary = summarizeKnowledge(loadKnowledgeLibrary())
+  if (summary.graphUrl) preload(summary.graphUrl, { as: 'fetch', crossOrigin: 'anonymous' })
   return (
     <>
       <SiteNav />
@@ -39,7 +47,7 @@ export default function KnowledgePage() {
           <p className="max-w-[48ch] font-serif text-base leading-relaxed text-muted">Follow a concept from a chapter or article to the experiments that use it.</p>
         </header>
         <div className={plexMono.variable}>
-          <Hardware keyColor={{ l: 0.64, c: 0.31, h: 48 }}><KnowledgeConsoleLoader graph={graph} /></Hardware>
+          <Hardware keyColor={RED_INK}><KnowledgeConsole summary={summary} /></Hardware>
         </div>
       </main>
       <SiteFooter />

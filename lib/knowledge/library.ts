@@ -18,6 +18,10 @@ export type KnowledgePreviewLink = {
 export type KnowledgeCatalog = {
   version: 1
   searchUrl: string
+  /** What the map draws, with settled positions. */
+  graphUrl: string
+  /** Summaries, previews and the other two layouts, read after the map shows. */
+  detailsUrl: string
   previews: KnowledgePreviewLink[]
 }
 
@@ -54,8 +58,8 @@ export function loadKnowledgeLibrary(): KnowledgeGraph {
   const graph = buildKnowledgeGraph()
   try {
     const catalog = JSON.parse(readFileSync(KNOWLEDGE_CATALOG_PATH, 'utf8')) as KnowledgeCatalog
-    if (catalog.version !== 1) throw new Error('Regenerate the knowledge catalog with task knowledge:index')
-    return { ...attachKnowledgePreviews(graph, catalog.previews), searchUrl: catalog.searchUrl }
+    if (catalog.version !== 1 || !catalog.graphUrl) throw new Error('Regenerate the knowledge catalog with task knowledge:index')
+    return { ...attachKnowledgePreviews(graph, catalog.previews), searchUrl: catalog.searchUrl, graphUrl: catalog.graphUrl, detailsUrl: catalog.detailsUrl }
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT' && process.env.NODE_ENV !== 'production') return graph
     throw error

@@ -718,44 +718,6 @@
 .kg-find input::placeholder { color:#b6b6ad; opacity:1; }
 @media(max-width:860px) { .kg-body,.kg-top { grid-template-columns:minmax(0,1fr); } }
 
-/* Cold start: the same instrument, but reduced to one phosphor ink. The
-   silhouette is a close-up of the thing being built — a small constellation —
-   rather than a generic spinner or a row of gray cards. */
-.kg-boot {
-  overflow: hidden;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-}
-
-.kg-boot-id {
-  margin-left: auto;
-  opacity: 0.62;
-}
-
-.kg-boot-grid {
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr) minmax(190px, 260px);
-  gap: 12px;
-  min-height: 0;
-}
-
-.kg-boot-screen {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 320px;
-  overflow: hidden;
-  color: var(--key-color, #d4501f);
-  background:
-    radial-gradient(circle at 50% 46%, color-mix(in srgb, currentColor 9%, transparent), transparent 34%),
-    linear-gradient(180deg, #101410, #070907);
-  border: 1px solid rgb(27 27 25 / 0.75);
-  border-radius: 12px;
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.04),
-    inset 0 18px 50px rgb(0 0 0 / 0.45);
-}
-
-.kg-boot-screen::after,
 .kg-map-boot::after {
   content: '';
   position: absolute;
@@ -765,7 +727,6 @@
   mix-blend-mode: screen;
 }
 
-.kg-boot-screen svg,
 .kg-map-boot svg {
   width: min(68%, 500px);
   max-height: 72%;
@@ -773,7 +734,6 @@
   filter: drop-shadow(0 0 8px currentColor);
 }
 
-.kg-boot-screen path,
 .kg-map-boot path {
   fill: none;
   stroke: currentColor;
@@ -784,7 +744,6 @@
   animation: kg-boot-trace 2.4s ease-in-out infinite;
 }
 
-.kg-boot-screen circle,
 .kg-map-boot circle {
   fill: currentColor;
   opacity: 0.16;
@@ -793,113 +752,27 @@
   animation: kg-boot-node 1.8s ease-in-out infinite;
 }
 
-.kg-boot-screen circle:nth-of-type(2),
 .kg-map-boot circle:nth-of-type(2) { animation-delay: 0.16s; }
-.kg-boot-screen circle:nth-of-type(3),
+
 .kg-map-boot circle:nth-of-type(3) { animation-delay: 0.31s; }
-.kg-boot-screen circle:nth-of-type(4),
+
 .kg-map-boot circle:nth-of-type(4) { animation-delay: 0.48s; }
-.kg-boot-screen circle:nth-of-type(5),
+
 .kg-map-boot circle:nth-of-type(5) { animation-delay: 0.66s; }
-.kg-boot-screen circle:nth-of-type(6),
+
 .kg-map-boot circle:nth-of-type(6) { animation-delay: 0.82s; }
-.kg-boot-screen circle:nth-of-type(7),
+
 .kg-map-boot circle:nth-of-type(7) { animation-delay: 0.97s; }
 
-.kg-boot-scanline {
-  position: absolute;
-  inset: -30% 0 auto;
-  height: 30%;
-  background: linear-gradient(180deg, transparent, color-mix(in srgb, currentColor 13%, transparent), transparent);
-  animation: kg-boot-scan 2.8s linear infinite;
-}
-
-.kg-boot-caption {
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 15px;
-  display: flex;
-  justify-content: space-between;
-  gap: 18px;
-  font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: currentColor;
-  text-shadow: 0 0 8px currentColor;
-}
-
-.kg-boot-caption span {
-  opacity: 0.58;
-}
-
-.kg-boot-caption strong {
-  font-weight: 500;
-}
-
-.kg-boot-rail,
-.kg-boot-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-  padding-top: 8px;
-}
-
-.kg-boot-rail span {
-  width: 34px;
-  height: 12px;
-  border-radius: 999px;
-  background: rgb(27 27 25 / 0.78);
-  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.4);
-  animation: kg-boot-slot 1.6s ease-in-out infinite;
-}
-
-.kg-boot-rail span:nth-child(2) { animation-delay: 0.14s; }
-.kg-boot-rail span:nth-child(3) { animation-delay: 0.28s; }
-.kg-boot-rail span:nth-child(4) { animation-delay: 0.42s; }
-.kg-boot-rail span:nth-child(5) { animation-delay: 0.56s; }
-
-.kg-boot-panel i {
-  display: block;
-  height: 11px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, rgb(27 27 25 / 0.11), rgb(27 27 25 / 0.24), rgb(27 27 25 / 0.11));
-  background-size: 220% 100%;
-  animation: kg-boot-shimmer 1.8s linear infinite;
-}
-
-.kg-boot-panel i:nth-child(1) { width: 52%; height: 16px; }
-.kg-boot-panel i:nth-child(2) { width: 92%; }
-.kg-boot-panel i:nth-child(3) { width: 76%; }
-.kg-boot-panel i:nth-child(4) { width: 84%; height: 42px; border-radius: 8px; }
-
-.kg-boot-progress {
-  height: 3px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: rgb(27 27 25 / 0.16);
-}
-
-.kg-boot-progress span {
-  display: block;
-  width: 34%;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--key-color, #d4501f);
-  animation: kg-boot-progress 1.35s ease-in-out infinite;
-}
-
-/* First-paint bridge inside the real console. It keeps the phosphor boot alive
-   while the force layout does its synchronous warm-up, then lets the actual
-   nodes take over without a hard cut. */
+/* Covers the glass until the map's data arrives, then fades. */
 .kg-map-boot {
   position: absolute;
   inset: 0;
   z-index: 3;
   display: grid;
   place-items: center;
-  color: var(--key-color, #d4501f);
+  /* The red ink, lifted to read on black glass. */
+  color: #f08a7e;
   pointer-events: auto;
   background: linear-gradient(180deg, rgb(10 13 10 / 0.94), rgb(6 8 6 / 0.9));
   opacity: 1;
@@ -939,60 +812,16 @@
   48% { opacity: 0.92; transform: scale(1.18); }
 }
 
-@keyframes kg-boot-scan {
-  from { transform: translateY(0); }
-  to { transform: translateY(430%); }
-}
-
-@keyframes kg-boot-slot {
-  0%, 100% { box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.4); opacity: 0.72; }
-  50% { box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.4), 0 0 8px var(--key-color, #d4501f); opacity: 1; }
-}
-
-@keyframes kg-boot-shimmer {
-  from { background-position: 120% 0; }
-  to { background-position: -120% 0; }
-}
-
-@keyframes kg-boot-progress {
-  0% { transform: translateX(-110%); }
-  55% { transform: translateX(150%); }
-  100% { transform: translateX(310%); }
-}
-
-@media (max-width: 860px) {
-  .kg-boot-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .kg-boot-rail,
-  .kg-boot-panel {
-    display: none;
-  }
-
-  .kg-boot-screen {
-    min-height: 56svh;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .kg-boot-screen path,
-  .kg-boot-screen circle,
-  .kg-boot-scanline,
-  .kg-boot-rail span,
-  .kg-boot-panel i,
-  .kg-boot-progress span,
   .kg-map-boot path,
   .kg-map-boot circle {
     animation: none;
   }
 
-  .kg-boot-screen path,
   .kg-map-boot path {
     stroke-dashoffset: 0;
   }
 
-  .kg-boot-screen circle,
   .kg-map-boot circle {
     opacity: 0.72;
   }
@@ -1001,3 +830,45 @@
     transition: none;
   }
 }
+
+.kg-map-boot p { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; justify-content:center; padding:1rem; color:#f2f2ee; font:14px/1.5 var(--font-sans),sans-serif; }
+
+/* The results open over the map, so their note scrolls with them. */
+.kg-hits ul { margin:0; padding:0; list-style:none; }
+.kg-hits-note { margin:0; padding:6px 8px; font:12px/1.4 var(--font-sans),sans-serif; color:#55564c; }
+
+/* Routes and close items: short lists of buttons above the connections. */
+.kg-panel > .kg-find { z-index:21; }
+.kg-sel-actions [data-kit="button"] { display:inline-flex; align-items:center; gap:.4rem; text-decoration:none; }
+.kg-route,.kg-closest { display:grid; gap:4px; }
+.kg-route h3,.kg-closest h3 { margin:0; font:600 13px/1.35 var(--font-sans),sans-serif; color:#22251f; }
+.kg-route-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.kg-route-head button { display:grid; place-items:center; width:36px; height:36px; flex-shrink:0; border-radius:4px; color:var(--ink); cursor:pointer; }
+.kg-route ol,.kg-closest ul { margin:0; padding:0; list-style:none; }
+.kg-route ol { counter-reset:step -1; }
+.kg-route li + li { border-top:1px dashed #b9b9ae; }
+:is(.kg-route li,.kg-closest li) > button { display:grid; grid-template-columns:32px minmax(0,1fr); align-items:center; gap:9px; width:100%; min-height:44px; padding:4px 6px; border-radius:4px; text-align:left; font:500 13px/1.3 var(--font-sans),sans-serif; color:var(--ink,#1b1b19); cursor:pointer; }
+:is(.kg-route,.kg-closest) button:hover { background:#deded5; }
+:is(.kg-route,.kg-closest) button:focus-visible { outline:2px solid #88441d; outline-offset:1px; }
+:is(.kg-route,.kg-closest) .kg-row-sub { display:block; margin-top:1px; font-size:11px; text-transform:none; }
+.kg-route li > button[aria-current] { background:#deded5; }
+.kg-deck [data-kit="slider-thumb"] { border:0; }
+
+/* On a computer the panel runs the full height beside the map and its deck. */
+@media(min-width:861px) {
+  .kg-console { grid-template:auto auto minmax(0,1fr) auto / auto minmax(0,1fr) minmax(270px,320px); }
+  .kg-plate,.kg-top { grid-column:1 / -1; }
+  .kg-top { grid-template-columns:minmax(0,1fr) minmax(270px,320px); }
+  .kg-body { display:contents; }
+  .kg-panel { grid-area:3 / 3 / 5 / 4; }
+  .kg-deck { grid-column:1 / 3; }
+}
+/* The connections scroll by themselves, and always keep a few rows open. */
+.kg-panel > * { flex-shrink:0; }
+.kg-neighbors { flex:1 0 auto; min-height:14rem; }
+.kg-neighbors [data-kit='item-list'] { max-height:22rem; }
+.kg-neighbors:has(> .kg-empty) { min-height:0; }
+/* Rows use the whole tray, so a title keeps as many words as fit. */
+.kg-neighbors [data-kit="item-list-body"] { inline-size:100%; }
+.kg-neighbors :is([data-kit="item-list-head"],[data-kit="item-list-row"]) { padding-inline:8px; }
+.kg-display [data-kit="display-label"] { color:#55564c; }

@@ -21,7 +21,7 @@ export type KGNode = {
 }
 
 export type KGEdge = { source: string; target: string; kind: EdgeKind; evidence?: 'authored-glossary' | 'shared-tag' | 'normalized-tag-match' | 'registry-category' | 'model-extracted' | 'companion-article' }
-export type KnowledgeGraph = { nodes: KGNode[]; edges: KGEdge[]; searchUrl?: string }
+export type KnowledgeGraph = { nodes: KGNode[]; edges: KGEdge[]; searchUrl?: string; graphUrl?: string; detailsUrl?: string }
 
 /** Shared normalizer so a glossary term and a content tag collapse onto one hub. */
 export const normalizeKnowledgeHub = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')

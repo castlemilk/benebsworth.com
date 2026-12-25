@@ -31,7 +31,7 @@ html:not(.dark) body:has(.lab-notebook) { --bg:#f7f3ea; --surface:#fffcf6; --sur
 .lab-notebook-feature:hover,.lab-notebook-index li a:hover { border-color:var(--notebook-red); }
 .lab-notebook-index li a:hover strong { text-decoration:underline; text-underline-offset:4px; }
 .lab-notebook .lab-experiment-card { border-radius:4px; background:transparent; padding:1rem 0; border-width:1px 0 0; }
-.lab-notebook .lab-experiment-card:nth-child(n + 5) { content-visibility:auto; contain-intrinsic-size:auto 340px; }
+.lab-notebook .lab-experiment-card:nth-child(n + 5) { content-visibility:auto; contain-intrinsic-size:auto 470px; }
 .lab-notebook .lab-experiment-card h3 { font-family:'Folio Serif',Georgia,serif; font-weight:450; }
 @media(max-width:700px) { .lab-notebook-desk{grid-template-columns:1fr;gap:1.5rem}.lab-notebook-title{padding-bottom:1.75rem}.lab-notebook-index ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}.lab-notebook-index li a{grid-template-columns:minmax(0,1fr) 1rem}.lab-notebook-number{display:none} }
 @media(max-width:420px) { .lab-notebook-index ol{grid-template-columns:1fr}.lab-notebook-feature-meta{font-size:.6rem} }
@@ -80,4 +80,18 @@ html:not(.dark) body:has(.lab-notebook) { --bg:#f7f3ea; --surface:#fffcf6; --sur
   .lab-notebook-title { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: center; }
   .lab-notebook-title h1 { margin: .5rem 0; }
   .lab-notebook-intro { text-wrap: pretty; font: 400 1.15rem/1.55 var(--font-serif); }
+}
+
+/* On a phone the index is a list you can scan: a small picture beside each name, so near 200 Labs take
+   a third of the scrolling. The section already says the subject, and search still finds the topics. */
+@media (max-width: 639px) {
+  .lab-notebook .lab-experiment-card { display: grid; grid-template-columns: clamp(5rem, 26vw, 6.5rem) minmax(0, 1fr); column-gap: 1rem; align-items: start; }
+  .lab-notebook .lab-experiment-card:nth-child(n + 5) { contain-intrinsic-size: auto 7.5rem; }
+  .lab-notebook .lab-experiment-card > :first-child { grid-row: 1 / span 2; }
+  .lab-notebook .lab-experiment-card > :nth-child(2) { margin-top: 0; }
+  .lab-notebook .lab-experiment-card h3 { font-size: 1.1875rem; line-height: 1.2; }
+  .lab-notebook .lab-experiment-card h3 + span { flex-shrink: 1; max-width: 100%; }
+  .lab-notebook .lab-experiment-card p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: 1rem; line-height: 1.45; }
+  .lab-notebook .lab-experiment-card ul, .lab-notebook section[id^='cat-'] .lab-experiment-card h3 + span { display: none; }
+  .lab-notebook section[id^='cat-'] .grid { gap: 0; }
 }

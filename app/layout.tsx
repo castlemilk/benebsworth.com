@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import { preload } from 'react-dom'
 import './globals.css'
+import { PageTurn } from '@/components/site/page-turn'
 import { ThemeProvider } from '@/components/theme/theme-provider'
 import { Analytics } from '@/components/analytics/analytics'
 import { SITE_URL } from '@/components/seo/json-ld'
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        <PageTurn />
         <ThemeProvider>
           {children}
         </ThemeProvider>

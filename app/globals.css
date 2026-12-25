@@ -400,6 +400,12 @@
   * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
 
+/* The next page is on its way (components/site/page-turn.tsx). It gives up after 12 s, in case it never comes. */
+.page-turn { position: fixed; inset: 0 0 auto; z-index: 70; height: 2px; background: #b32624; transform-origin: 0 50%; animation: page-turn 12s cubic-bezier(.1, .7, .1, 1) .2s both; }
+.dark .page-turn { background: #ff8f86; }
+@keyframes page-turn { from { transform: scaleX(0); } 25% { transform: scaleX(.7); } 95% { transform: scaleX(.97); opacity: 1; } to { transform: scaleX(.97); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .page-turn { animation: none; } }
+
 @keyframes fadeglyph { from { opacity: 0; transform: scale(.12); } to { opacity: 1; transform: scale(1); } }
 
 /* --- snake-draw landing animation --- */

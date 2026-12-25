@@ -201,13 +201,16 @@ const LiveCard = memo(function LiveCard({ study, large, appearance, stock, names
   </WallCard>
 })
 
+const studyInAddress = () => STUDY_REGISTRY.get(new URLSearchParams(window.location.search).get('study') ?? '')
+
 /** The wall, the workbench and the atlas. `query` is what a reader typed before this code arrived. */
 export function GenerativeGallery({ query: typed = '' }: { query?: string }) {
   const { resolvedTheme = 'light' } = useTheme()
   const [appearance, setAppearance] = useState<Appearance>(DEFAULT_APPEARANCE)
   const [lastTheme, setLastTheme] = useState<Appearance['theme']>('light')
   const [studyValues, setStudyValues] = useState<Record<string, Record<string, number>>>({})
-  const [selectedId, setSelectedId] = useState(STUDIES[0].id)
+  // This only ever runs in the browser, so the study an address names can be the first one drawn.
+  const [selectedId, setSelectedId] = useState(() => studyInAddress()?.id ?? STUDIES[0].id)
   const [query, setQuery] = useState(typed)
   const [category, setCategory] = useState('All studies')
   const [tag, setTag] = useState('')
@@ -262,15 +265,15 @@ export function GenerativeGallery({ query: typed = '' }: { query?: string }) {
 
   useEffect(() => {
     const restore = () => {
-      const id = new URLSearchParams(window.location.search).get('study')
-      const found = id ? STUDY_REGISTRY.get(id) : undefined
+      const found = studyInAddress()
       setSelectedId(found?.id ?? STUDIES[0].id)
-      setLinkWarning(id && !found ? 'That study link was not found. Showing the first study instead.' : '')
+      setLinkWarning(!found && new URLSearchParams(window.location.search).get('study') ? 'That study link was not found. Showing the first study instead.' : '')
     }
     restore()
-    const entry = new URL(window.location.href)
-    if (!entry.hash && STUDY_REGISTRY.get(entry.searchParams.get('study') ?? '')) {
-      workbenchRef.current?.scrollIntoView?.({ block: 'start' })
+    // Go to the study once the gallery has taken its place, so the page grows first and moves after.
+    let frame = 0
+    if (!window.location.hash && studyInAddress()) {
+      frame = requestAnimationFrame(() => { frame = requestAnimationFrame(() => workbenchRef.current?.scrollIntoView?.({ block: 'start' })) })
     }
     const onKeyDown = (e: KeyboardEvent) => {
       if (
@@ -289,6 +292,7 @@ export function GenerativeGallery({ query: typed = '' }: { query?: string }) {
     window.addEventListener('popstate', restore)
     window.addEventListener('keydown', onKeyDown)
     return () => {
+      cancelAnimationFrame(frame)
       window.removeEventListener('popstate', restore)
       window.removeEventListener('keydown', onKeyDown)
     }

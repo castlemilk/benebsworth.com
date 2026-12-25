@@ -10,7 +10,7 @@ import { LAB_EFFECTS, getEffect, CATEGORIES } from '@/lib/lab/registry'
 import { LabDetailHeader } from '@/components/lab/lab-detail-header'
 import '../notebook.css'
 import { EffectPlayground } from '@/components/lab/effect-playground'
-import { SpatialLab } from '@/components/mdx/spatial-lab'
+import { SpatialLabPage } from '@/components/lab/spatial/lab-page'
 import { getPublishedPosts } from '@/lib/content'
 import { isSpatialLab, SPATIAL_CATALOG } from '@/lib/lab/spatial/catalog'
 import { MdxContent } from '@/components/mdx/mdx-content'
@@ -127,7 +127,7 @@ export default async function LabEffectPage({ params }: { params: Promise<{ slug
         <section id="experiment" aria-label={`${e.title} interactive simulation`} className="lab-detail-experiment mt-10">
           {isSpatialLab(slug) ? <>
             {detailHeader}
-            <SpatialLab slug={slug} />
+            <SpatialLabPage slug={slug} />
           </> : <EffectPlayground slug={slug} variant="editorial" header={detailHeader} />}
         </section>
         {body && <article id="explanation" aria-label={`${e.title} explanation`} className="lab-detail-explanation mt-14 mx-auto max-w-3xl px-4"><MdxContent source={body} /></article>}

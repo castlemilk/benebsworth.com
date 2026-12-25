@@ -68,3 +68,8 @@ machine, a nearby edge or Chrome's throttling profiles never produced.
   header was live within 0.2s of `load` in 1 of 6 loads, against 6 of 6 with
   next-themes, and in every load by 2s. A click in that window is ignored, and
   the reader repeats it. Specs wait with `waitForSettled` (`e2e/settled.ts`).
+- 2026-12-25: the `loading.tsx` files are gone, so posts no longer have the
+  boundary that got stuck. They also made every page arrive as a placeholder
+  with its real words hidden until a script ran. The latency spec stays, and
+  `e2e/steady-pages.spec.ts` checks first paint with scripts turned off. While
+  the next page loads, `components/site/page-turn.tsx` draws a line instead.

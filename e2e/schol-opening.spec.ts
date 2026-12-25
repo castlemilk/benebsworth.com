@@ -62,6 +62,21 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 
   })
 }
 
+test('only one loading message shows before the viewer arrives', async ({ page }) => {
+  // Hold the scripts, so the page stays as it was sent.
+  const waiting = page.getByText('The 3D model is on its way')
+  const own = page.getByText('Loading anatomy…')
+  await page.route('**/*.js', route => /\/_next\//.test(route.request().url()) ? route.abort() : route.continue())
+  for (const path of ['/schol/', '/projects/schol/']) {
+    await page.goto(path)
+    await expect(waiting).toBeVisible()
+    await expect(own).toBeHidden()
+  }
+  await page.goto('/schol/?view=heart')
+  await expect(own).toBeVisible()
+  await expect(waiting).toBeHidden()
+})
+
 test('a shared link starts its own files early and never shows the stand-in', async ({ page }) => {
   await page.setViewportSize({ width: 1100, height: 720 })
   const unused: string[] = []

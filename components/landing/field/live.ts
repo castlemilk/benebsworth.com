@@ -31,7 +31,8 @@ vec2 bend(float s,float T,out float ang){
   ang=T*(2.*s-s2);
   return vec2(T*(s2-s3/3.)-T*T*T*(2.*s4-2.4*s5+s6-s7/7.)/6., s-T*T*(4.*s3/3.-s4+s5/5.)/2.);
 }
-vec4 clip(vec2 q){ return vec4(q.x/${FW / 2}.-1., 1.-q.y/${FH / 2}., 0., 1.); }
+uniform vec2 uView; /* the first unit across and how many are showing */
+vec4 clip(vec2 q){ return vec4((q.x-uView.x)/uView.y*2.-1., 1.-q.y/${FH / 2}., 0., 1.); }
 `
 const STEM_V = `#version 300 es
 precision highp float;
@@ -167,18 +168,19 @@ export function createField(canvas: HTMLCanvasElement, works: Works, colours: ()
   }
 
   const s = { t: 0, wind: 0, px: 0, push: 0, sel: -1, selAmt: 0, sel2: -1, sel2Amt: 0 }
-  let col = colours(), W = 0, H = 0, px = 1
+  let col = colours(), W = 0, H = 0, px = 1, from = 0, span = FW
   const mix = (a: Colour, b: Colour, t: number) => a.map((v, i) => v * t + b[i] * (1 - t))
   function resize() {
     const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr)
     if (!w || (w === W && h === H)) return
-    canvas.width = W = w; canvas.height = H = h; px = FW / W; build(W / FW)
+    // A box too narrow for the whole field shows its right-hand end, exactly as the picture under it is cropped.
+    canvas.width = W = w; canvas.height = H = h; span = Math.min(FW, (FH * w) / h); from = FW - span; px = span / W; build(W / span)
   }
   function common(q: Program) {
     gl.useProgram(q.p)
     gl.uniform1f(q.u.uT, s.t); gl.uniform1f(q.u.uWind, s.wind); gl.uniform1f(q.u.uPX, s.px); gl.uniform1f(q.u.uPush, s.push)
     gl.uniform1f(q.u.uSel, s.sel); gl.uniform1f(q.u.uSelAmt, s.selAmt); gl.uniform1f(q.u.uSel2, s.sel2); gl.uniform1f(q.u.uSel2Amt, s.sel2Amt)
-    gl.uniform3fv(q.u.uBg, col.bg); gl.uniform3fv(q.u.uRed, col.red)
+    gl.uniform2f(q.u.uView, from, span); gl.uniform3fv(q.u.uBg, col.bg); gl.uniform3fv(q.u.uRed, col.red)
   }
   function draw() {
     gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT)
@@ -210,5 +212,5 @@ export function createField(canvas: HTMLCanvasElement, works: Works, colours: ()
     }
     return best
   }
-  return { state: s, plants, rows, resize, draw, ear, pick, retint() { col = colours() }, destroy() { gl.getExtension('WEBGL_lose_context')?.loseContext() } }
+  return { state: s, plants, rows, view: () => ({ from, span }), resize, draw, ear, pick, retint() { col = colours() }, destroy() { gl.getExtension('WEBGL_lose_context')?.loseContext() } }
 }

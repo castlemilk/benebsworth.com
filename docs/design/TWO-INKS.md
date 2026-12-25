@@ -15,7 +15,7 @@ The page is printed, and on each page one drawing is alive. That drawing obeys a
 
 1. One living drawing per page. Everything else is still, or answers a hand.
 2. Slow enough to miss. Movement reads as wind over grass or a tide, never as an effect.
-3. Phones, touch screens and reduced motion get the finished drawing as a picture: no canvas, no loop, no film. A phone's slider redraws the picture when it is moved, and only then.
+3. Phones, touch screens, data saving and reduced motion get the finished drawing as a picture: no canvas, no loop, no film. A phone's slider redraws the picture when it is moved, and only then. The mouse decides, not the width: a narrow window on a computer moves like a wide one, and the field shows its right-hand end there. A style sheet that hides a picture must show its living copy at that same width.
 4. A drawing never delays the page. Scripts for it load when the browser is idle or the reader is near; the field and the seed head wait for the reader's first move.
    It times its first frames too: where they are slow (no graphics card, battery saver) it stops and stays still.
 5. Generated films and engravings say that they are generated. They never stand in for a photograph of a real walk.

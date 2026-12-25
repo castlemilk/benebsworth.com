@@ -76,7 +76,7 @@ export default function Home() {
   return <InkPage home>
     <SectionReturn />
     {/* The first picture on the page. The theme follows the system unless the reader has changed it. */}
-    {(['light', 'dark'] as const).map((theme) => <link key={theme} rel="preload" as="image" type="image/avif" href={`/ink/field-phone-${theme}.avif`} media={`(max-width: 899px) and (prefers-color-scheme: ${theme})`} />)}
+    {(['light', 'dark'] as const).map((theme) => <link key={theme} rel="preload" as="image" type="image/avif" href={`/ink/field-phone-${theme}.avif`} media={`(max-width: 899px) and (hover: none) and (prefers-color-scheme: ${theme})`} />)}
     <JsonLd data={[personLd, websiteLd]} />
     <section className={cx('open')}>
       <div className={cx('wrap open-top')}>

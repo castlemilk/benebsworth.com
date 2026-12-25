@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from 'react'
 import { cx } from './cx'
-import { mayAnimate } from './motion'
+import { mayAnimate, savesData } from './motion'
 
 type Film = 'sea' | 'ink' | 'plotter'
 
@@ -16,9 +16,14 @@ export function Film({ name, className, children }: { name: Film; className?: st
 
   useEffect(() => {
     const el = figure.current
-    const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } }
-    if (!el || !mayAnimate() || connection?.saveData) return
+    if (!el || !mayAnimate() || savesData()) return
     let video: HTMLVideoElement | null = null
+    let watched = false
+    const play = () => {
+      if (!video) return
+      if (watched && !video.ended) void video.play().catch(() => undefined)
+      else video.pause()
+    }
 
     const near = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting || video) return
@@ -34,12 +39,12 @@ export function Film({ name, className, children }: { name: Film; className?: st
       }
       video.addEventListener('playing', () => { el.dataset.playing = '' }, { once: true })
       el.append(video)
+      play() // a jump down the page can put it in view before it exists
     }, { rootMargin: '300px' })
 
     const visible = new IntersectionObserver(([entry]) => {
-      if (!video) return
-      if (entry.isIntersecting && !video.ended) void video.play().catch(() => undefined)
-      else video.pause()
+      watched = entry.isIntersecting
+      play()
     }, { threshold: 0.35 })
 
     near.observe(el)

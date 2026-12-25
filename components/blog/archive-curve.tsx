@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef } from 'react'
-import { hasMouse, isWide, mayAnimate } from '@/components/ink/motion'
+import { hasMouse, mayAnimate } from '@/components/ink/motion'
 import { useFilterParams } from '@/components/site/use-filter-params'
 import { CURVES, TALL, WIDE, archive, path, sample, type Curve, type Drawn } from '@/lib/ink/curves'
 import type { TopicKey } from '@/lib/topic-catalog'
@@ -68,7 +68,7 @@ class CurveView {
     const { signal } = this.abort
     window.addEventListener('resize', () => this.label(this.now.curve, this.now.drawn), { passive: true, signal })
     void document.fonts?.ready.then(() => { if (!signal.aborted) this.label(this.now.curve, this.now.drawn) })
-    if (!hasMouse() || !isWide()) return
+    if (!hasMouse()) return
     // Pointing at the line reads it: the dot goes to the pointer and the exact value is printed.
     const box = this.part('box')
     box.addEventListener('pointermove', (event) => {

@@ -2,10 +2,16 @@
 const media = (query: string) => (typeof window === 'undefined' ? null : window.matchMedia?.(query) ?? null)
 
 export const prefersStill = () => media('(prefers-reduced-motion: reduce)')?.matches ?? true
+/** The reader has asked the browser to spend less data. Films and living drawings are not worth it then. */
+export const savesData = () => (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData ?? false
+/** Is there room for two columns? This is about layout only: a narrow window on a computer still moves. */
 export const isWide = () => media('(min-width: 900px)')?.matches ?? false
 export const hasMouse = () => media('(hover: hover) and (pointer: fine)')?.matches ?? false
-/** Loops and films run only here. Phones, touch screens and reduced motion keep the still drawing. */
-export const mayAnimate = () => isWide() && hasMouse() && !prefersStill()
+/**
+ * Loops and films run only here, whatever the width of the window. Phones, touch screens and reduced motion
+ * keep the still drawing. The style sheets ask the same question, so that one of the two is always showing.
+ */
+export const mayAnimate = () => hasMouse() && !prefersStill()
 
 const BATCH = 16 // frames judged together
 const WATCHED = 600 // about the first ten seconds

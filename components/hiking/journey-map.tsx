@@ -3,7 +3,7 @@
 import { useId, useMemo, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
 import type { Hike, HikeWaypoint } from '@/lib/gen/content'
-import { VB_W, VB_H, project, smoothPath, buildProfile, peakIndex } from './journey-core'
+import { VB_W, VB_H, project, smoothPath, buildProfile, peakIndex, placeLabels, labelShift, reach, LABEL_GAP } from './journey-core'
 
 /**
  * Bespoke stylized "journey map" for a hike — a hand-drawn topographic plate, not
@@ -13,9 +13,10 @@ import { VB_W, VB_H, project, smoothPath, buildProfile, peakIndex } from './jour
  *
  * The SVG is purely decorative (route, glyphs, backdrop). ALL interaction lives in
  * an HTML overlay pinned by percentage over the same box: every waypoint is a real
- * <button> — tabbable, ≥44px touch target, keyboard-operable — and labels are HTML
- * text at a fixed, legible size (they never shrink to unreadable SVG units on a
- * phone). A pinned popover (works on touch, no cursor tracking) gives the day,
+ * <button> — tabbable, up to 44px but never over its neighbour's, keyboard-operable —
+ * and labels are HTML text at a fixed, legible size (they never shrink to unreadable
+ * SVG units on a phone). Names that would run into each other are left out; tapping
+ * the stop gives its name. A pinned popover (works on touch, no cursor tracking) gives the day,
  * altitude and note, and — when a published trail guide exists — a "Day N →"
  * drilldown link into that day's stage. Selecting a waypoint also drives the
  * gallery on the hike page. A schematic elevation strip mirrors the same selection.
@@ -49,6 +50,13 @@ function Glyph({ kind, x, y, r }: { kind: Kind; x: number; y: number; r: number 
     return <path d={`M ${x - 1.2 * r} ${y + r} L ${x - 1.2 * r} ${y - 0.2 * r} L ${x} ${y - 1.3 * r} L ${x + 1.2 * r} ${y - 0.2 * r} L ${x + 1.2 * r} ${y + r} Z`} fill="var(--accent)" stroke={edge} strokeWidth={0.25} strokeLinejoin="round" />
   return <circle cx={x} cy={y} r={r} fill="var(--accent)" stroke={edge} strokeWidth={0.3} />
 }
+
+/** The trail's colour, mixed with ink until small text in it can be read on either theme. */
+const TEXT_ACCENT = 'color-mix(in srgb, var(--accent) 50%, var(--color-fg))'
+
+/** Names are laid out once for each size of map, for the narrowest it gets there: `[width, classes]`. */
+const SIZES = [[310, 'sm:hidden'], [560, 'max-sm:hidden lg:hidden'], [900, 'max-lg:hidden']] as const
+const GAP = `6px + ${(LABEL_GAP / VB_H) * 100}%`
 
 const dayLabel = (day: string) => (/^day\b/i.test(day) ? day : day ? `Day ${day}` : '')
 
@@ -84,6 +92,8 @@ export function JourneyMap({
   const pts = useMemo(() => wps.map(project), [wps])
   const peakIdx = useMemo(() => peakIndex(wps), [wps])
   const route = useMemo(() => smoothPath(pts), [pts])
+  const room = useMemo(() => reach(pts), [pts])
+  const labels = useMemo(() => SIZES.map(([width, only]) => ({ only, sides: placeLabels(pts, wps.map((w) => shortName(w.name)), width, peakIdx) })), [pts, wps, peakIdx])
 
   // ── elevation profile ──────────────────────────────────────────────────
   const profile = useMemo(() => buildProfile(wps), [wps])
@@ -170,12 +180,9 @@ export function JourneyMap({
               const ny = (p.y / VB_H) * 100
               const isActive = activeName === w.name
               const isFocus = focusIdx === i
-              const labelAbove = p.y > VB_H * 0.56
-              // anchor edge labels inward so start/finish names never clip the plate
-              const lx = nx < 15 ? '0%' : nx > 85 ? '-100%' : '-50%'
               return (
                 <div key={i}>
-                  {/* ≥44px hit target, centred on the point */}
+                  {/* hit target centred on the point: 44px where there is room, never over a neighbour's */}
                   <button
                     type="button"
                     onPointerEnter={() => setHover(i)}
@@ -183,22 +190,24 @@ export function JourneyMap({
                     onClick={() => toggle(w.name)}
                     aria-pressed={isActive}
                     aria-label={`${w.name}, ${w.elev.toLocaleString()} metres${w.day ? `, ${dayLabel(w.day)}` : ''}`}
-                    className="absolute flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--color-bg)]"
-                    style={{ left: `${nx}%`, top: `${ny}%` }}
+                    className="absolute aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--color-bg)]"
+                    style={{ left: `${nx}%`, top: `${ny}%`, width: `clamp(1.5rem, ${room[i].toFixed(1)}%, 2.75rem)` }}
                   />
                   {/* legible HTML label pinned to the point (fixed px, not SVG units) */}
-                  <span
-                    className="pointer-events-none absolute whitespace-nowrap text-[0.66rem] font-semibold leading-none sm:text-[0.7rem]"
+                  {labels.map(({ sides, only }) => sides[i] && <span
+                    key={only}
+                    aria-hidden
+                    className={`pointer-events-none absolute whitespace-nowrap text-xs font-semibold leading-none ${only}`}
                     style={{
                       left: `${nx}%`,
-                      top: `${ny}%`,
-                      transform: `translate(${lx}, ${labelAbove ? 'calc(-100% - 12px)' : '12px'})`,
-                      color: isFocus ? 'var(--accent)' : 'color-mix(in srgb, var(--color-fg) 82%, transparent)',
+                      top: `calc(${ny}% ${sides[i] === 'above' ? '-' : '+'} (${GAP}))`,
+                      transform: `translate(${labelShift(nx) * 100}%, ${sides[i] === 'above' ? '-100%' : 0})`,
+                      color: isFocus ? TEXT_ACCENT : 'color-mix(in srgb, var(--color-fg) 82%, transparent)',
                       textShadow: '0 1px 3px var(--color-bg), 0 0 2px var(--color-bg)',
                     }}
                   >
                     {shortName(w.name)}
-                  </span>
+                  </span>)}
                 </div>
               )
             })}
@@ -217,10 +226,10 @@ export function JourneyMap({
           {/* start / end chips */}
           {!compact && (
             <>
-              <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-bg/55 px-2 py-1 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-fg/60 backdrop-blur-sm">
+              <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-bg/55 px-2 py-1 type-label text-fg/75 backdrop-blur-sm">
                 ▸ start
               </span>
-              <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-bg/55 px-2 py-1 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-fg/60 backdrop-blur-sm">
+              <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-bg/55 px-2 py-1 type-label text-fg/75 backdrop-blur-sm">
                 finish ⛰
               </span>
             </>
@@ -282,7 +291,7 @@ export function JourneyMap({
             <Stat v={`+${hike.elevationGainM.toLocaleString()} m`} l="ascent" />
             <Stat v={`${hike.maxAltitudeM.toLocaleString()} m`} l="high point" />
           </dl>
-          <p className="font-mono text-[0.62rem] text-muted/70">
+          <p className="font-mono text-xs text-muted">
             elev {minE.toLocaleString()}–{maxE.toLocaleString()} m · {wps.length} waypoints
           </p>
         </div>
@@ -294,8 +303,8 @@ export function JourneyMap({
 function Stat({ v, l }: { v: string; l: string }) {
   return (
     <div>
-      <dt className="text-base font-semibold text-fg" style={{ color: 'var(--accent)' }}>{v}</dt>
-      <dd className="text-[0.62rem] uppercase tracking-[0.16em]">{l}</dd>
+      <dt className="text-base font-semibold" style={{ color: TEXT_ACCENT }}>{v}</dt>
+      <dd className="type-label">{l}</dd>
     </div>
   )
 }
@@ -316,15 +325,15 @@ function Tooltip({ wp, nx, ny, href }: { wp: HikeWaypoint; nx: number; ny: numbe
     >
       <div className="flex items-baseline justify-between gap-2">
         <p className="font-display text-sm font-semibold leading-tight">{wp.name}</p>
-        <span className="shrink-0 font-mono text-[0.6rem] tabular-nums text-muted">{wp.elev.toLocaleString()} m</span>
+        <span className="shrink-0 font-mono text-xs tabular-nums text-muted">{wp.elev.toLocaleString()} m</span>
       </div>
-      {label && <p className="mt-0.5 font-mono text-[0.58rem] uppercase tracking-[0.14em]" style={{ color: 'var(--accent)' }}>{label}</p>}
-      {wp.note && <p className="mt-1 font-sans text-[0.72rem] leading-snug text-fg/65">{wp.note}</p>}
+      {label && <p className="type-label mt-0.5" style={{ color: TEXT_ACCENT }}>{label}</p>}
+      {wp.note && <p className="mt-1 font-sans text-xs leading-snug text-fg/75">{wp.note}</p>}
       {href && (
         <Link
           href={href}
-          className="mt-2 inline-flex items-center gap-1 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.12em] underline decoration-current/40 underline-offset-2 transition-colors hover:decoration-current"
-          style={{ color: 'var(--accent)' }}
+          className="mt-2 inline-flex items-center type-label gap-1 underline decoration-current/40 underline-offset-2 transition-colors hover:decoration-current"
+          style={{ color: TEXT_ACCENT }}
         >
           {label || 'Read'} →
         </Link>

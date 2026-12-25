@@ -10,6 +10,9 @@ test('regenerates, exports and edits exactly the displayed vector sheet', async 
   const atlas = page.locator('#atlas')
   await atlas.getByLabel('Series').selectOption('Instruments')
   const tile = atlas.getByRole('button', { name: 'Edit Meridian cage' })
+  // The sheet is drawn as it comes near the screen.
+  await tile.scrollIntoViewIfNeeded()
+  await expect(tile.locator('img')).toHaveAttribute('src', /^data:image\/svg/)
   const original = await tile.locator('img').getAttribute('src')
   await atlas.getByRole('button', { name: /Generate variation/ }).click()
   const items = edition(

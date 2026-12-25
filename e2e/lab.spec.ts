@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { gotoSettled } from './settled'
 
 test('lab index lists effects and links to a detail page', async ({ page }) => {
   await page.goto('/lab/')
@@ -24,7 +25,7 @@ test('long experiment titles and categories fit their cards in both grid layouts
 })
 
 test('a knob updates the URL', async ({ page }) => {
-  await page.goto('/lab/orbits/')
+  await gotoSettled(page, '/lab/orbits/')
   const slider = page.locator('input[type="range"]').first()
   await slider.focus()
   await page.keyboard.press('ArrowRight')

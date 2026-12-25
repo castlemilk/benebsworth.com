@@ -1,9 +1,11 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { STUDIES, geometryFor, parametersFor } from './model'
 import { searchStudies } from './registry'
 import { STUDY_REGISTRY } from './model'
 import { edition, instruments, neighbours, sheetSvg } from './atlas'
-import { renderStudySvg } from './render'
+import * as renderer from './render'
+
+const { renderStudySvg } = renderer
 
 describe('Instrument series', () => {
   it('samples every control position inside the production drawing bounds', () => {
@@ -48,6 +50,14 @@ describe('Instrument series', () => {
     expect(svg.match(/<metadata>/g)).toHaveLength(16)
     expect(svg).toContain('translate(960 720)')
     expect(() => edition(-1)).toThrow()
+  })
+  it('draws a sheet only as its drawings are asked for, and each one once', () => {
+    const draw = vi.spyOn(renderer, 'renderStudySvg')
+    const [item] = edition(2)
+    expect(draw).not.toHaveBeenCalled()
+    expect(item.svg).toBe(item.svg)
+    expect(draw).toHaveBeenCalledTimes(1)
+    draw.mockRestore()
   })
   it('ranks only genuine connections and builds a related sheet with no duplicates', () => {
     for (const root of STUDIES) {

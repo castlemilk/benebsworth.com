@@ -93,3 +93,50 @@ export function stageAnchor(day: string | number | undefined | null): string | n
 export function peakIndex(wps: HikeWaypoint[]): number {
   return wps.reduce((best, w, i) => (w.elev > wps[best].elev ? i : best), 0)
 }
+
+export type LabelSide = 'above' | 'below'
+
+const LABEL_PX = 12
+
+/** The gap between a stop and its name: clear of the stop's own mark, which grows with the map, and 6px more. */
+export const LABEL_GAP = 2.2
+const GAP_PX = 6
+
+/** Where a name starts, as a share of its own width: names near an edge turn inward so they never clip. */
+export const labelShift = (x: number) => (x < 15 ? 0 : x > 85 ? -1 : -0.5)
+
+/**
+ * Which names a map of this width has room for, and on which side of its stop each one goes. A name sits
+ * outside the bend of the route if it can, on the other side if it must, and is left out (null) where it
+ * would cover another name or stop. The start, the finish and the highest stop are placed first.
+ */
+export function placeLabels(points: Pt[], names: string[], width: number, peak: number): (LabelSide | null)[] {
+  const px = width / VB_W
+  const gap = LABEL_GAP * px + GAP_PX
+  const mark = 1.5 * px
+  type Box = [number, number, number, number]
+  const taken: Box[] = points.map(({ x, y }) => [x * px - mark, y * px - mark, x * px + mark, y * px + mark])
+  const sides = points.map((): LabelSide | null => null)
+  const last = points.length - 1
+  for (const i of new Set([0, last, peak, ...points.keys()])) {
+    const { x, y } = points[i]
+    const next = [points[i - 1], points[i + 1]].filter(Boolean)
+    const crest = y <= next.reduce((sum, p) => sum + p.y, 0) / next.length
+    const w = names[i].length * LABEL_PX * 0.58
+    const left = x * px + labelShift(x) * w
+    for (const side of crest ? ['above', 'below'] as const : ['below', 'above'] as const) {
+      const top = y * px + (side === 'above' ? -gap - LABEL_PX : gap)
+      const box: Box = [left, top, left + w, top + LABEL_PX]
+      const free = top > 0 && taken.every((other, j) => j === i || box[2] + 3 < other[0] || other[2] + 3 < box[0] || box[3] < other[1] || other[3] < box[1])
+      if (!free) continue
+      sides[i] = side
+      taken.push(box)
+      break
+    }
+  }
+  return sides
+}
+
+/** How wide each stop's button can be, as a share of the map's width, before it covers a neighbour's. */
+export const reach = (points: Pt[]) =>
+  points.map((p, i) => Math.min(...points.map((q, j) => (i === j ? Infinity : Math.hypot(p.x - q.x, p.y - q.y)))))

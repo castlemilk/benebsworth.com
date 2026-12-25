@@ -1,6 +1,6 @@
 'use client'
 
-import { memo, useEffect, useMemo, useState } from 'react'
+import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowDown, ArrowLeft, ChevronDown, ChevronLeft, Download, Shuffle, Tag } from 'lucide-react'
 import { STUDIES, type Study } from '@/lib/generative-svg/model'
@@ -8,6 +8,7 @@ import { SpatialViewer } from './spatial-viewer'
 import { FullKnowledgeGraph } from './full-graph'
 import { homeView, spatialIds, type SpatialId } from '@/lib/generative-svg/spatial'
 import { Composer } from './composer'
+import { useNear } from '@/components/motion/use-near'
 import { presets } from '@/lib/generative-svg/composition'
 import { renderStudySvg, type Appearance } from '@/lib/generative-svg/render'
 import { GammaButton } from '@/components/gamma/GammaButton'
@@ -131,6 +132,13 @@ function Graph({
       </p>
     </>
   )
+}
+
+/** One drawing of the sheet, worked out only once it is near the screen. */
+function SheetDrawing({ item }: { item: ReturnType<typeof edition>[number] }) {
+  const ref = useRef<HTMLImageElement>(null)
+  const near = useNear(ref)
+  return <img ref={ref} src={near ? thumbnail(item.svg) : undefined} width={320} height={240} alt="" />
 }
 
 export const Atlas = memo(function Atlas({ edit, theme }: { edit: Edit; theme: Appearance['theme'] }) {
@@ -368,22 +376,22 @@ export const Atlas = memo(function Atlas({ edit, theme }: { edit: Edit; theme: A
             data-density={atlasDensity}
             data-labels={showTileLabels ? 'shown' : 'hidden'}
           >
-            {items.map(({ study, values, svg }, i) => (
+            {items.map((item, i) => (
               <button
-                key={study.id}
+                key={item.study.id}
                 type="button"
                 className={styles.tile}
-                aria-label={'Edit ' + study.title}
-                title={study.title}
-                onClick={() => edit(study, values)}
+                aria-label={'Edit ' + item.study.title}
+                title={item.study.title}
+                onClick={() => edit(item.study, item.values)}
               >
                 <span className={styles.tilePlate}>
-                  <img src={thumbnail(svg)} width={320} height={240} alt="" />
+                  <SheetDrawing item={item} />
                 </span>
                 {showTileLabels && (
                   <span className={styles.tileLabel}>
                     <small aria-hidden>{String(i + 1).padStart(2, '0')}</small>
-                    <span>{study.title}</span>
+                    <span>{item.study.title}</span>
                   </span>
                 )}
               </button>

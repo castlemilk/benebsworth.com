@@ -114,7 +114,8 @@ test.describe('spatial science collection', () => {
         await expect(page.locator('.katex-error')).toHaveCount(0)
         expect(await page.locator('[data-equation]').count()).toBeGreaterThanOrEqual(3)
         const workbench = page.locator(`[data-workbench="${entry.slug}"]`)
-        await page.locator(`[data-spatial-lab="${entry.slug}"]`).scrollIntoViewIfNeeded()
+        // The Lab is taller than the window and its drawing rests off screen, so go to the drawing itself.
+        await workbench.locator('[data-spatial-stage]').scrollIntoViewIfNeeded()
         await expect(workbench).toBeVisible()
         await expect(workbench).toHaveAttribute('data-playing', 'false')
         const canvas = workbench.locator('canvas')

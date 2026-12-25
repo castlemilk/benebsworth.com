@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { project, smoothPath, buildProfile, peakIndex, stageAnchor, VB_W, VB_H } from './journey-core'
+import { project, smoothPath, buildProfile, labelShift, peakIndex, placeLabels, reach, stageAnchor, VB_W, VB_H } from './journey-core'
+import { hikes } from '@/content/hiking'
 import type { HikeWaypoint } from '@/lib/gen/content'
 
 const wp = (x: number, y: number, elev: number): HikeWaypoint =>
@@ -46,5 +47,36 @@ describe('journey-core', () => {
     expect(stageAnchor('')).toBeNull()
     expect(stageAnchor(null)).toBeNull()
     expect(stageAnchor(undefined)).toBeNull()
+  })
+
+  it.each([['phone', 310], ['tablet', 560], ['desktop', 900]])('never lets two place names cover each other on a %s', (_, width) => {
+    for (const hike of hikes) {
+      const points = hike.waypoints.map(project)
+      const names = hike.waypoints.map((stop) => stop.name)
+      const boxes = placeLabels(points, names, width as number, peakIndex(hike.waypoints)).flatMap((side, i) => {
+        if (!side) return []
+        const w = names[i].length * 6.5
+        const left = points[i].x * (width as number) / VB_W + labelShift(points[i].x) * w
+        return [{ left, right: left + w, top: points[i].y * (width as number) / VB_W + (side === 'above' ? -18 : 6) + (side === 'above' ? -2.2 : 2.2) * (width as number) / VB_W }]
+      })
+      expect(boxes.length, hike.slug).toBeGreaterThanOrEqual(2)
+      boxes.forEach((a, i) => boxes.slice(i + 1).forEach((b) => {
+        expect(a.right <= b.left || b.right <= a.left || Math.abs(a.top - b.top) >= 12, hike.slug).toBe(true)
+      }))
+    }
+  })
+
+  it('names a crest above the route and a dip below it', () => {
+    const line = [wp(0, 0.5, 1), wp(0.5, 0.1, 9), wp(1, 0.5, 1)].map(project)
+    expect(placeLabels(line, ['Start', 'Pass', 'End'], 560, 1)).toEqual(['below', 'above', 'below'])
+  })
+
+  it('keeps each stop within reach of its nearest neighbour', () => {
+    expect(reach([{ x: 0, y: 0 }, { x: 3, y: 4 }, { x: 40, y: 0 }]).map(Math.round)).toEqual([5, 5, 37])
+  })
+
+  it('names every stop on the Larapinta when the map is as wide as a desktop page', () => {
+    const { waypoints } = hikes.find((hike) => hike.slug === 'larapinta-trail')!
+    expect(placeLabels(waypoints.map(project), waypoints.map((stop) => stop.name), 900, 0)).not.toContain(null)
   })
 })

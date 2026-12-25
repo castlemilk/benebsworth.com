@@ -127,7 +127,7 @@ export default async function LabEffectPage({ params }: { params: Promise<{ slug
         <section id="experiment" aria-label={`${e.title} interactive simulation`} className="lab-detail-experiment mt-10">
           {isSpatialLab(slug) ? <>
             {detailHeader}
-            <SpatialLab slug={slug} />
+            <SpatialLab slug={slug} page />
           </> : <EffectPlayground slug={slug} variant="editorial" header={detailHeader} />}
         </section>
         {body && <article id="explanation" aria-label={`${e.title} explanation`} className="lab-detail-explanation mt-14 mx-auto max-w-3xl px-4"><MdxContent source={body} /></article>}

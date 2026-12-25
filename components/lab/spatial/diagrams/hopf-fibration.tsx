@@ -28,7 +28,7 @@ export function HopfFibrationDiagram({ params, fraction }: PlateProps) {
     <path d={`M${mx(-90)} ${my(0)}H${mx(270)}`} stroke={PLATE.guide} strokeDasharray="2 3" />
     {[90, 0, -90].map(lat => <text key={lat} x={mx(-90) - 5} y={my(lat) + 4} textAnchor="end" fontSize="11">{degrees(lat)}</text>)}
     {[0, 180].map(lon => <text key={lon} x={mx(lon)} y={my(-90) + 13} textAnchor="middle" fontSize="11">{lon}°</text>)}
-    <text x={mx(270)} y={my(90) - 4} textAnchor="end" fontSize="11" fill={PLATE.muted}>north pole · unit circle</text>
+    <text x={mx(270)} y={my(90) + 12} textAnchor="end" fontSize="11" fill={PLATE.muted}>north pole · unit circle</text>
     {/* The south-pole label takes whichever end of the map B's meridian is not crossing. */}
     {mx(bLon) > 205
       ? <text x={mx(-90) + 4} y={my(-90) - 5} fontSize="11" fill={PLATE.muted}>south pole · axis</text>
